@@ -7,6 +7,7 @@
   <script src="vendor/vue.global.prod.js"></script>
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
+  <script src="vendor/pinyin-pro.js"></script>
   <script src="data/catalog.js"></script>
   <script src="data/guide_checklist.js"></script>
   <script src="data/snapshot.js"></script>
@@ -317,6 +318,10 @@
               </div>
             </div>
             <n-space :size="8" wrap>
+              <n-button v-if="hasActiveFilter" size="small" type="warning" secondary @click="resetCatalogFilters">
+                <template #icon><l-icon name="RotateCcw" :size="14" /></template>
+                重置筛选
+              </n-button>
               <n-button size="small" secondary @click="toggleAllRegions">
                 <template #icon><l-icon name="FolderOpen" :size="14" /></template>
                 {{ allExpanded ? '全部折叠' : '全部展开' }}
@@ -343,13 +348,13 @@
           </n-tabs>
 
           <n-grid :x-gap="8" :y-gap="8" cols="1 s:2 m:6" responsive="screen">
-            <n-gi><n-select v-model:value="filterRegion" :options="regionFilterOptions" size="small" filterable /></n-gi>
-            <n-gi><n-select v-model:value="filterTag" :options="tagFilterOptions" size="small" filterable /></n-gi>
-            <n-gi><n-select v-model:value="filterTier" :options="tierFilterOptions" size="small" /></n-gi>
-            <n-gi><n-select v-model:value="filterSlot" :options="slotFilterOptions" size="small" /></n-gi>
-            <n-gi><n-select v-model:value="filterOwn" :options="ownFilterOptions" size="small" /></n-gi>
+            <n-gi><n-select v-model:value="filterRegion" :options="regionFilterOptions" size="small" filterable :consistent-menu-width="false" /></n-gi>
+            <n-gi><n-select v-model:value="filterTag" :options="tagFilterOptions" size="small" filterable :consistent-menu-width="false" /></n-gi>
+            <n-gi><n-select v-model:value="filterTier" :options="tierFilterOptions" size="small" :consistent-menu-width="false" /></n-gi>
+            <n-gi><n-select v-model:value="filterSlot" :options="slotFilterOptions" size="small" :consistent-menu-width="false" /></n-gi>
+            <n-gi><n-select v-model:value="filterOwn" :options="ownFilterOptions" size="small" :consistent-menu-width="false" /></n-gi>
             <n-gi>
-              <n-input v-model:value="filterKeyword" size="small" clearable placeholder="搜索装备名、词条、出处或 ID...">
+              <n-input v-model:value="filterKeyword" size="small" clearable placeholder="搜索装备名/拼音/缩写(如 xjyj)/出处/ID...">
                 <template #prefix><l-icon name="Search" :size="13" /></template>
               </n-input>
             </n-gi>
@@ -387,7 +392,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="it in grp.items" :key="it.id">
+                <tr v-for="it in grp.items" :key="grp.region + '::' + it.id">
                   <td style="text-align:center;">
                     <n-button
                       quaternary
@@ -407,6 +412,7 @@
                     <n-space align="center" :size="5" wrap>
                       <span :class="'rarity-' + (it.rarity || 'Common')" style="font-weight:700;font-size:13px;">{{ it.zh }}</span>
                       <n-tag v-if="it.isCore" type="warning" size="tiny" :bordered="false">核心</n-tag>
+                      <n-tag v-if="it._routeTag" :type="it._routeType || 'warning'" size="tiny" :bordered="false">{{ it._routeTag }}</n-tag>
                     </n-space>
                     <div class="mono" style="color:#6d7688;margin-top:2px;">{{ it.id }}</div>
                     <div v-if="it.note" style="font-size:11.5px;color:#f0bc52;margin-top:3px;">备注：{{ it.note }}</div>
@@ -807,6 +813,42 @@
     return [v];
   }
 
+  const pyCache = new Map();
+  function getPinyinPair(text) {
+    if (!text) return { full: "", init: "" };
+    let cached = pyCache.get(text);
+    if (cached) return cached;
+    let full = "", init = "";
+    if (window.pinyinPro && /[\u4e00-\u9fa5]/.test(text)) {
+      try {
+        const arr = window.pinyinPro.pinyin(text, { toneType: "none", type: "array", nonZh: "consecutive" });
+        full = arr.map(x => String(x || "").toLowerCase()).join("");
+        init = arr.map(x => {
+          const s = String(x || "").trim().toLowerCase();
+          return s ? s[0] : "";
+        }).join("");
+      } catch {}
+    }
+    cached = { full, init };
+    pyCache.set(text, cached);
+    return cached;
+  }
+
+  function matchesKeyword(kw, rawText, pyFields) {
+    if (!kw) return true;
+    const low = String(rawText || "").toLowerCase();
+    if (low.includes(kw)) return true;
+    if (/[a-z]/.test(kw)) {
+      const q = kw.replace(/\s+/g, "");
+      for (const f of pyFields) {
+        if (!f) continue;
+        const p = getPinyinPair(f);
+        if (p.full.includes(q) || p.init.includes(q)) return true;
+      }
+    }
+    return false;
+  }
+
   function renderLucideNode(node) {
     if (!Array.isArray(node)) return null;
     const [tag, attrs, children] = node;
@@ -1048,9 +1090,54 @@
 
       const regionEditOptions = REGIONS_LIST.map(r => ({ label: r.region, value: r.region }));
 
+      const catalogDisplayEntries = computed(() => {
+        const out = [];
+        effectiveCatalog.value.forEach(it => {
+          out.push({
+            ...it,
+            _routeTag: it.routeTag || "",
+            _routeType: it.routeType || "info",
+            _isAltRoute: false
+          });
+          if (Array.isArray(it.alsoIn)) {
+            it.alsoIn.forEach(alt => {
+              out.push({
+                ...it,
+                act: alt.act,
+                region: alt.region,
+                regionOrder: alt.order,
+                source: alt.source || it.source,
+                _routeTag: alt.tagText || "其他获取途径",
+                _routeType: alt.tagType || "warning",
+                _isAltRoute: true
+              });
+            });
+          }
+        });
+        return out;
+      });
+
+      const hasActiveFilter = computed(() =>
+        !!(filterKeyword.value || "").trim() ||
+        filterRegion.value !== "ALL" ||
+        filterTag.value !== "ALL" ||
+        filterTier.value !== "ALL" ||
+        filterSlot.value !== "ALL" ||
+        filterOwn.value !== "ALL"
+      );
+
+      function resetCatalogFilters() {
+        filterRegion.value = "ALL";
+        filterTag.value = "ALL";
+        filterTier.value = "ALL";
+        filterSlot.value = "ALL";
+        filterOwn.value = "ALL";
+        filterKeyword.value = "";
+      }
+
       const filteredCatalog = computed(() => {
         const kw = (filterKeyword.value || "").trim().toLowerCase();
-        return effectiveCatalog.value.filter(it => {
+        return catalogDisplayEntries.value.filter(it => {
           if (activeAct.value !== "ALL" && it.act !== activeAct.value) return false;
           if (filterRegion.value !== "ALL" && it.region !== filterRegion.value) return false;
           if (filterTag.value !== "ALL" && !it.tags.includes(filterTag.value)) return false;
@@ -1062,8 +1149,8 @@
           if (filterOwn.value === "OWNED" && !isOwned) return false;
           if (filterOwn.value === "WORLD" && (isOwned || it._own.world.length === 0)) return false;
           if (kw) {
-            const hay = `${it.zh} ${it.id} ${it.effect} ${it.desc} ${it.source} ${it.note} ${it.tags.join(" ")}`.toLowerCase();
-            if (!hay.includes(kw)) return false;
+            const raw = `${it.zh} ${it.id} ${it.slot} ${it.effect} ${it.desc} ${it.source} ${it.note} ${it.tags.join(" ")} ${it._routeTag || ""}`;
+            if (!matchesKeyword(kw, raw, [it.zh, it.slot, it.tags.join(" "), it.source])) return false;
           }
           return true;
         });
@@ -1071,7 +1158,10 @@
 
       const filteredStats = computed(() => {
         let coreTotal = 0, ownedTotal = 0;
+        const seen = new Set();
         filteredCatalog.value.forEach(it => {
+          if (seen.has(it.id)) return;
+          seen.add(it.id);
           if (it.isCore) coreTotal++;
           if (it._own.owned || it._manualDone) ownedTotal++;
         });
@@ -1091,9 +1181,9 @@
         return Array.from(map.values()).sort((a, b) => a.order - b.order);
       });
 
-      function onActChange() {
+      function onActChange(val) {
+        if (val !== undefined) activeAct.value = val;
         filterRegion.value = "ALL";
-        expandedRegions.value = groupedCatalog.value.slice(0, 2).map(g => g.region);
       }
 
       function toggleAllRegions() {
@@ -1201,8 +1291,8 @@
           if (questFilter.value === "completed" && (q.status !== "completed" || isHidden)) return false;
           if (questFilter.value === "hidden" && !isHidden) return false;
           if (kw) {
-            const hay = `${q.title} ${q.id} ${q.currentDesc} ${(q.steps || []).join(" ")}`.toLowerCase();
-            if (!hay.includes(kw)) return false;
+            const raw = `${q.title} ${q.id} ${q.currentDesc} ${(q.steps || []).join(" ")}`;
+            if (!matchesKeyword(kw, raw, [q.title])) return false;
           }
           return true;
         });
@@ -1248,7 +1338,7 @@
         const kw = (invSearch.value || "").trim().toLowerCase();
         return d.ownedItems.filter(it => {
           if (invOwner.value !== "ALL" && it.owner !== invOwner.value) return false;
-          if (kw && !`${it.zh} ${it.stats} ${it.owner}`.toLowerCase().includes(kw)) return false;
+          if (kw && !matchesKeyword(kw, `${it.zh} ${it.stats} ${it.owner}`, [it.zh, it.owner])) return false;
           return true;
         });
       });
@@ -1353,11 +1443,13 @@
         }
       }
 
-      watch([filterKeyword, filterRegion, filterTag, filterTier, filterSlot, filterOwn], () => {
-        if (filterKeyword.value.trim() || filterRegion.value !== "ALL" || filterTag.value !== "ALL" || filterSlot.value !== "ALL" || filterOwn.value !== "ALL") {
-          expandedRegions.value = groupedCatalog.value.slice(0, 6).map(g => g.region);
+      watch([activeAct, filterKeyword, filterRegion, filterTag, filterTier, filterSlot, filterOwn], () => {
+        if (hasActiveFilter.value) {
+          expandedRegions.value = groupedCatalog.value.map(g => g.region);
+        } else {
+          expandedRegions.value = groupedCatalog.value.slice(0, 2).map(g => g.region);
         }
-      });
+      }, { flush: "post" });
 
       onMounted(async () => {
         if (location.protocol.startsWith("http")) {
@@ -1424,7 +1516,7 @@
         modal, subHeaderText, connTagType, connPillText, saveOptions, partySubregion,
         overviewStats, actSummaryList, regionFilterOptions, tagFilterOptions, tierFilterOptions,
         slotFilterOptions, ownFilterOptions, regionEditOptions, allAvailableTags,
-        filteredCatalog, filteredStats, groupedCatalog, filteredQuests,
+        filteredCatalog, filteredStats, groupedCatalog, filteredQuests, hasActiveFilter, resetCatalogFilters,
         milestoneData, filteredMilestones, activeBuild, activeBuildRows,
         invOwnerOptions, filteredInvItems,
         getPartyNotableItems, jumpToAct, onActChange, toggleAllRegions, toggleCoreStar,
