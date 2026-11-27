@@ -79,7 +79,8 @@
 ```text
 BG3存档工作台/
 ├── 启动存档工作台.bat         # Windows 一键启动入口（含 .NET 8 检测）
-├── index.html                  # 单文件前端工作台 UI（原生 HTML/CSS/JS，零构建依赖）
+├── index.html                  # 基于 Vue 3 + Naive UI + Lucide 的单页前端工作台
+├── vendor/                     # 本地离线 UI 依赖（vue / naive-ui / lucide）
 ├── docs/screenshots/           # README 实机界面预览截图
 ├── bin/
 │   ├── Bg3SaveTool.il / .dll   # 轻量 .NET 8 存档解包器（基于 LSLib）

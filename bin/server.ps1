@@ -153,6 +153,17 @@ try {
                     Send-Response -Ctx $ctx -StatusCode 404 -ContentType "application/json; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes("{}"))
                 }
             }
+            elseif ($path -match '^/vendor/([A-Za-z0-9._-]+)$') {
+                $vFile = Join-Path (Join-Path $RootDir "vendor") $Matches[1]
+                if (Test-Path $vFile) {
+                    $ext = [System.IO.Path]::GetExtension($vFile).ToLowerInvariant()
+                    $ct = if ($ext -eq ".css") { "text/css; charset=utf-8" } elseif ($ext -eq ".js") { "application/javascript; charset=utf-8" } else { "application/octet-stream" }
+                    $bytes = [System.IO.File]::ReadAllBytes($vFile)
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType $ct -Bytes $bytes
+                } else {
+                    Send-Response -Ctx $ctx -StatusCode 404 -ContentType "text/plain" -Bytes ($Utf8NoBom.GetBytes("Not found"))
+                }
+            }
             elseif ($path -eq "/api/catalog") {
                 $catPath = Join-Path $RootDir "data\item_catalog.json"
                 $tagPath = Join-Path $RootDir "data\user_tags.json"
