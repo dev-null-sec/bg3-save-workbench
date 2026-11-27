@@ -1905,29 +1905,37 @@
       const evaluatedGates = computed(() => {
         const d = currentSave.value;
         if (d && Array.isArray(d.missableGates) && d.missableGates.length > 0) {
-          // Overlay manualChecks so manually checked items clear out from pending alert too
           return d.missableGates.map(g => {
-            const items = (g.items || []).map(it => ({ ...it, owned: it.owned || !!manualChecks["cat:" + it.stats] }));
-            const perma = (g.perma || []).map(pm => ({ ...pm, acquired: pm.acquired || !!manualChecks["perma:" + pm.id] }));
+            const items = toArr(g.items).map(it => ({ ...it, owned: it.owned || !!manualChecks["cat:" + it.stats] }));
+            const perma = toArr(g.perma).map(pm => ({ ...pm, acquired: pm.acquired || !!manualChecks["perma:" + pm.id] }));
             const missingCount = items.filter(x => !x.owned).length + perma.filter(x => !x.acquired).length;
             return { ...g, items, perma, missingCount };
           });
         }
-        const md = milestoneData.value;
-        if (!md || !Array.isArray(md.missableGates)) return [];
+        const fb = checklistFallback.value;
+        if (!fb || !Array.isArray(fb.missableGates)) return [];
         const catMap = new Map(effectiveCatalog.value.map(x => [x.id, x]));
-        return md.missableGates.map(g => {
-          const items = (g.checkItems || []).map(stId => {
+        const savePermaMap = new Map(((d && d.permaBonuses) || []).map(p => [p.id, p]));
+        const stageByLevel = { TUT_Avernus_C: 0, WLD_Main_A: 1, CRE_Main_A: 2, SCL_Main_A: 3, BGO_Main_A: 4, CTY_Main_A: 4, IRN_Main_A: 4, END_Main: 5 };
+        const curLvl = d && d.level ? d.level : "";
+        const curStage = curLvl && stageByLevel[curLvl] !== undefined ? stageByLevel[curLvl] : 1;
+        return fb.missableGates.map(g => {
+          const items = toArr(g.checkItems).map(stId => {
             const c = catMap.get(stId);
             const owned = !!(c && (c._own.owned || c._manualDone));
             return { stats: stId, zh: c ? c.zh : stId, owned, owners: c ? c._own.owners : [] };
           });
-          const perma = (g.checkPerma || []).map(pid => {
-            const pb = (md.permaBonuses || []).find(p => p.id === pid);
-            return { id: pid, name: pb ? pb.name : pid, acquired: !!manualChecks["perma:" + pid] };
+          const perma = toArr(g.checkPerma).map(pid => {
+            const sp = savePermaMap.get(pid);
+            const pb = (fb.permaBonuses || []).find(p => p.id === pid);
+            const acquired = !!((sp && sp.acquired) || manualChecks["perma:" + pid]);
+            return { id: pid, name: (sp && sp.name) || (pb && pb.name) || pid, acquired };
           });
+          const gState = curLvl
+            ? (toArr(g.levels).includes(curLvl) ? "active_gate" : (g.stageOrder > curStage ? "upcoming" : "passed"))
+            : (g.stageOrder === 1 ? "active_gate" : "upcoming");
           const missingCount = items.filter(x => !x.owned).length + perma.filter(x => !x.acquired).length;
-          return { ...g, state: g.stageOrder === 1 ? "active_gate" : "upcoming", items, perma, missingCount };
+          return { ...g, state: gState, items, perma, missingCount };
         });
       });
 

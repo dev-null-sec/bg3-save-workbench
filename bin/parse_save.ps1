@@ -175,7 +175,12 @@ function Parse-SingleSave {
     $parsedJsonPath = Join-Path $workDir "parsed.json"
 
     if ((-not $ForceParse) -and (Test-Path $parsedJsonPath)) {
-        return ([System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json)
+        try {
+            $cachedObj = [System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json
+            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 2) {
+                return $cachedObj
+            }
+        } catch {}
     }
 
     New-Item -ItemType Directory -Force -Path $workDir | Out-Null
@@ -799,6 +804,7 @@ function Parse-SingleSave {
     }
 
     $result = [ordered]@{
+        schemaVersion = 2
         cacheKey = $key
         saveName = $saveInfo."Save Name"
         folderName = $fi.Directory.Name
