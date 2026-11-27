@@ -177,7 +177,7 @@ function Parse-SingleSave {
     if ((-not $ForceParse) -and (Test-Path $parsedJsonPath)) {
         try {
             $cachedObj = [System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json
-            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 2) {
+            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 3) {
                 return $cachedObj
             }
         } catch {}
@@ -804,7 +804,7 @@ function Parse-SingleSave {
     }
 
     $result = [ordered]@{
-        schemaVersion = 2
+        schemaVersion = 3
         cacheKey = $key
         saveName = $saveInfo."Save Name"
         folderName = $fi.Directory.Name

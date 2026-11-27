@@ -426,6 +426,42 @@
     }
     .ui-pill-coord:active { transform: scale(0.96); }
     .ui-pill-gp { background: rgba(245, 158, 11, 0.11); color: #fcd34d; font-size: 10.5px; }
+    .spell-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(167, 139, 250, 0.42);
+      color: #d8c4ff; cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.14s ease, box-shadow 0.15s ease;
+    }
+    .spell-chip:hover {
+      background: rgba(139, 92, 246, 0.26);
+      border-color: rgba(196, 181, 253, 0.85);
+      color: #f3ecff;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 12px rgba(139, 92, 246, 0.28);
+    }
+    .spell-floating-pop {
+      position: fixed;
+      z-index: 3000;
+      width: 310px;
+      max-width: calc(100vw - 24px);
+      background: #141827;
+      border: 1px solid rgba(167, 139, 250, 0.58);
+      border-radius: 8px;
+      padding: 10px 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(139, 92, 246, 0.18);
+      pointer-events: none;
+      animation: panelFadeIn 0.13s ease-out;
+    }
+    .spell-pop-hd {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 5px; padding-bottom: 5px;
+      border-bottom: 1px solid rgba(167, 139, 250, 0.2);
+    }
+    .spell-pop-name { color: #e9ddff; font-weight: 700; font-size: 13px; }
+    .spell-pop-meta { font-size: 10.5px; color: #f0bc52; background: rgba(240, 188, 82, 0.14); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+    .spell-pop-desc { color: #dce3f0; font-size: 12.5px; line-height: 1.55; }
     .wiki-lnk {
       color: #7eb6ff; text-decoration: none; font-size: 11px;
       display: inline-flex; align-items: center; gap: 2px; opacity: 0.82;
@@ -965,6 +1001,20 @@
                       <span class="meta-k meta-k-fx">词条</span>
                       <span style="color:#dce2ed;font-size:12.5px;">{{ it.effect }}</span>
                     </div>
+                    <div v-if="it.spells && it.spells.length > 0" class="meta-row" style="margin-bottom:0;align-items:center;">
+                      <span class="meta-k" style="background:rgba(139,92,246,0.16);color:#d8c4ff;border:1px solid rgba(167,139,250,0.36);margin-top:0;">法术</span>
+                      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                        <span
+                          v-for="sp in it.spells"
+                          :key="sp.name"
+                          class="spell-chip"
+                          @mouseenter="showSpellTip($event, sp)"
+                          @mouseleave="hideSpellTip"
+                          @click.stop="toggleSpellTip($event, sp)"
+                        >✦ {{ sp.name }}</span>
+                        <span style="font-size:11px;color:#6f7a90;">(悬停查看法术详情)</span>
+                      </div>
+                    </div>
                     <div v-if="it.note" style="font-size:12px;color:#f0bc52;">备注：{{ it.note }}</div>
                     <template v-if="showExtraMeta">
                       <div v-if="it.desc" class="lore-txt">{{ it.desc }}</div>
@@ -1048,6 +1098,20 @@
                       <div v-if="it.effect" class="meta-row" style="margin-bottom:0;">
                         <span class="meta-k meta-k-fx">词条</span>
                         <span style="color:#dce2ed;font-size:12.5px;">{{ it.effect }}</span>
+                      </div>
+                      <div v-if="it.spells && it.spells.length > 0" class="meta-row" style="margin-bottom:0;align-items:center;">
+                        <span class="meta-k" style="background:rgba(139,92,246,0.16);color:#d8c4ff;border:1px solid rgba(167,139,250,0.36);margin-top:0;">法术</span>
+                        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                          <span
+                            v-for="sp in it.spells"
+                            :key="sp.name"
+                            class="spell-chip"
+                            @mouseenter="showSpellTip($event, sp)"
+                            @mouseleave="hideSpellTip"
+                            @click.stop="toggleSpellTip($event, sp)"
+                          >✦ {{ sp.name }}</span>
+                          <span style="font-size:11px;color:#6f7a90;">(悬停查看法术详情)</span>
+                        </div>
                       </div>
                       <template v-if="showExtraMeta">
                         <div v-if="it.desc" class="lore-txt">{{ it.desc }}</div>
@@ -1445,6 +1509,14 @@
       </template>
     </n-modal>
     <n-back-top :right="24" :bottom="28" />
+    <!-- Shared Floating Spell Detail Popover (0 per-row component overhead) -->
+    <div v-if="spellTip.visible" class="spell-floating-pop" :style="{ left: spellTip.x + 'px', top: spellTip.y + 'px' }">
+      <div class="spell-pop-hd">
+        <span class="spell-pop-name">✦ {{ spellTip.name }}</span>
+        <span v-if="spellTip.meta" class="spell-pop-meta">{{ spellTip.meta }}</span>
+      </div>
+      <div class="spell-pop-desc">{{ spellTip.desc }}</div>
+    </div>
   </div>
 </script>
 
@@ -1602,6 +1674,7 @@
       const catalogViewMode = ref("region");
       const showExtraMeta = ref(false);
       const gateToggles = reactive({});
+      const spellTip = reactive({ visible: false, name: "", desc: "", meta: "", x: 0, y: 0 });
       const activeAct = ref("第一幕");
       const filterRegion = ref("ALL");
       const filterTag = ref("ALL");
@@ -1877,6 +1950,29 @@
 
       function toggleTagQuickFilter(tagName) {
         filterTag.value = filterTag.value === tagName ? "ALL" : tagName;
+      }
+
+      function positionSpellTip(ev, sp) {
+        const rect = ev.currentTarget.getBoundingClientRect();
+        const popW = Math.min(310, window.innerWidth - 24);
+        let x = rect.left;
+        if (x + popW > window.innerWidth - 12) x = window.innerWidth - popW - 12;
+        if (x < 12) x = 12;
+        const estH = 120;
+        const y = (rect.bottom + estH + 12 < window.innerHeight) ? (rect.bottom + 8) : Math.max(12, rect.top - estH - 8);
+        spellTip.name = sp.name || "";
+        spellTip.desc = sp.desc || "";
+        spellTip.meta = sp.meta || "";
+        spellTip.x = Math.round(x);
+        spellTip.y = Math.round(y);
+        spellTip.visible = true;
+      }
+
+      function showSpellTip(ev, sp) { positionSpellTip(ev, sp); }
+      function hideSpellTip() { spellTip.visible = false; }
+      function toggleSpellTip(ev, sp) {
+        if (spellTip.visible && spellTip.name === sp.name) spellTip.visible = false;
+        else positionSpellTip(ev, sp);
       }
 
       function isGateExpanded(g) {
@@ -2562,6 +2658,8 @@
 
       onMounted(async () => {
         window.addEventListener("resize", onViewportResize);
+        window.addEventListener("scroll", hideSpellTip, true);
+        window.addEventListener("click", hideSpellTip);
         if (location.protocol.startsWith("http") && (location.hostname === "127.0.0.1" || location.hostname === "localhost")) {
           try {
             const [resSaves, resCat] = await Promise.all([
@@ -2615,11 +2713,13 @@
 
       onUnmounted(() => {
         window.removeEventListener("resize", onViewportResize);
+        window.removeEventListener("scroll", hideSpellTip, true);
+        window.removeEventListener("click", hideSpellTip);
       });
 
       return {
         isMobile, isDemoMode, hasStaticDemo, toggleStaticSaveMode,
-        LOADOUT_SLOTS, catalogViewMode, showExtraMeta, isLive, loadingSave, forceLoading, saves, selectedSavePath, currentSave, thumbUrl,
+        LOADOUT_SLOTS, catalogViewMode, showExtraMeta, spellTip, isLive, loadingSave, forceLoading, saves, selectedSavePath, currentSave, thumbUrl,
         manualChecks, activeTab, activeAct, filterRegion, filterTag, filterTier, filterSlot,
         filterOwn, filterKeyword, expandedRegions, expandedVendors, allExpanded, importFileRef,
         loadoutParty, loadoutSlotOptions, loadoutSelectFilter, loadoutConflicts, loadoutSummary,
@@ -2633,7 +2733,7 @@
         filteredCatalog, filteredStats, groupedCatalog, evaluatedGates, vendorGroups, filteredQuests, hasActiveFilter, resetCatalogFilters,
         milestoneData, filteredMilestones, activeBuild, activeBuildRows,
         invOwnerOptions, filteredInvItems,
-        getWikiUrl, copyCoord, toggleTagQuickFilter, isGateExpanded, toggleGate, jumpToItem, isVendorExpanded, toggleSingleVendor,
+        getWikiUrl, copyCoord, toggleTagQuickFilter, showSpellTip, hideSpellTip, toggleSpellTip, isGateExpanded, toggleGate, jumpToItem, isVendorExpanded, toggleSingleVendor,
         getPartyNotableItems, jumpToAct, onActChange, isRegionExpanded, toggleSingleRegion, toggleAllRegions, toggleCoreStar,
         setManualCheck, openTagModal, addCustomTag, saveModal, resetModalOverride,
         exportUserTags, triggerImportTags, onImportTagsFile,
