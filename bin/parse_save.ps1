@@ -14,6 +14,7 @@ $RootDir = Split-Path -Parent $BinDir
 $DataDir = Join-Path $RootDir "data"
 $CacheDir = Join-Path $RootDir "cache"
 $SaveToolDll = Join-Path $BinDir "Bg3SaveTool.dll"
+$SaveToolExe = Join-Path $BinDir "Bg3SaveTool.exe"
 $DefaultSaveRoot = if ($env:BG3_SAVE_DIR) { $env:BG3_SAVE_DIR } else { Join-Path $env:LOCALAPPDATA "Larian Studios\Baldur's Gate 3\PlayerProfiles\Public\Savegames\Story" }
 
 function Get-SaveSearchRoots {
@@ -178,7 +179,11 @@ function Parse-SingleSave {
     }
 
     New-Item -ItemType Directory -Force -Path $workDir | Out-Null
-    & dotnet exec $SaveToolDll full $LsvFile $workDir | Out-Null
+    if (Test-Path $SaveToolExe) {
+        & $SaveToolExe full $LsvFile $workDir | Out-Null
+    } else {
+        & dotnet exec $SaveToolDll full $LsvFile $workDir | Out-Null
+    }
     if ($LASTEXITCODE -ne 0) { throw "Bg3SaveTool failed with exit code $LASTEXITCODE" }
 
     $dict = Get-GameDict
@@ -263,7 +268,7 @@ function Parse-SingleSave {
     $questsProgress = @{}
 
     # State variables for fast parsing
-    $inCharNode = $false; $charDepth = 0; $cPos = ""; $cTpl = ""; $cLvl = ""; $cFlags = ""
+    $inCharNode = $false; $charDepth = 0; $cPos = ""; $cTpl = ""; $cLvl = ""; $cFlags = ""; $cStatuses = New-Object System.Collections.ArrayList; $inStatusMeta = $false
     $inItemNode = $false; $itemDepth = 0; $iPos = ""; $iStats = ""; $iTpl = ""; $iType = ""; $iLvl = ""
     $inQCat = $false; $qCatId = ""; $qCatName = ""
     $inQP = $false; $qpKey = ""; $qpObj = ""; $qpStep = ""; $qpUnlocked = $false; $qpDisabled = $false; $qpPrio = 0; $qpSteps = $null
@@ -281,18 +286,22 @@ function Parse-SingleSave {
             # Match <node id="Character">
             if (-not $inCharNode) {
                 if ($t -eq '<node id="Character">') {
-                    $inCharNode = $true; $charDepth = 1; $cPos = ""; $cTpl = ""; $cLvl = ""; $cFlags = ""
+                    $inCharNode = $true; $charDepth = 1; $cPos = ""; $cTpl = ""; $cLvl = ""; $cFlags = ""; $cStatuses.Clear(); $inStatusMeta = $false
                 }
             } else {
-                if ($t.StartsWith("<node ") -and -not $t.EndsWith("/>")) { $charDepth++ }
+                if ($t.StartsWith("<node ") -and -not $t.EndsWith("/>")) {
+                    $charDepth++
+                    if ($t -eq '<node id="StatusMeta">') { $inStatusMeta = $true }
+                }
                 elseif ($t -eq "</node>") {
+                    if ($inStatusMeta) { $inStatusMeta = $false }
                     $charDepth--
                     if ($charDepth -eq 0) {
                         $inCharNode = $false
                         if ($cPos -and $cTpl) {
                             $v = Parse-Vec3 $cPos
                             if ($v) {
-                                [void]$rawChars.Add([pscustomobject]@{ tpl = $cTpl; pos = $v; lvl = $cLvl; flags = $cFlags })
+                                [void]$rawChars.Add([pscustomobject]@{ tpl = $cTpl; pos = $v; lvl = $cLvl; flags = $cFlags; statuses = @($cStatuses | Select-Object -Unique) })
                             }
                         }
                     }
@@ -301,6 +310,8 @@ function Parse-SingleSave {
                     elseif ($t -match 'id="CurrentTemplate"[^>]*value="([^"]+)"') { $cTpl = $Matches[1] }
                     elseif ($t -match 'id="Level"[^>]*value="([^"]*)"') { $cLvl = $Matches[1] }
                     elseif ($t -match 'id="Flags"[^>]*value="([^"]*)"') { $cFlags = $Matches[1] }
+                } elseif ($inStatusMeta -and $t -match 'id="ID"[^>]*value="([^"]+)"') {
+                    [void]$cStatuses.Add($Matches[1])
                 }
             }
         }
@@ -659,6 +670,134 @@ function Parse-SingleSave {
         $worldMap[$kv.Key] = @($kv.Value | Select-Object -Unique)
     }
 
+    # Deep Party Inspection: verified StatusMeta buffs/elixirs, camp companions, tadpole jars
+    $ElixirMap = [ordered]@{
+        "POTION_OF_STRENGTH_HILL_GIANT" = "山丘巨人药水 (21力)"
+        "POTION_OF_STRENGTH_CLOUD_GIANT" = "云巨人药水 (27力)"
+        "ELIXIR_BLOODLUST" = "嗜血灵药"
+        "ELIXIR_VICIOUSNESS" = "凶蛮灵药 (降暴击门槛)"
+        "ELIXIR_PEERLESS_FOCUS" = "无双专注灵药"
+        "ELIXIR_ALERTNESS" = "警觉灵药 (+5先攻)"
+        "ELIXIR_BATTLEMENT_RESISTANCE" = "壁垒灵药"
+        "ELIXIR_COLOSSUS" = "巨像灵药"
+    }
+    $PermaStatusMap = [ordered]@{
+        "VOLO_ERSATZ_EYE" = "瓦罗魔眼 (永久反隐)"
+        "DEN_VOLO_ERSATZEYE" = "瓦罗魔眼 (永久反隐)"
+        "LOVIATARS_LOVE" = "洛维塔之爱 (半血+2攻/豁)"
+        "BOOOAL_BENEDICTION" = "布阿尔祝福"
+        "HAG_HAIR" = "鬼婆头皮 (+1)"
+        "FOR_THAY_TOME_BUFF" = "塞尔死灵之语"
+        "AWAKENED_BUFF" = "觉醒 (夺心魔技能转附赠)"
+    }
+    $missingLongstrider = @()
+    $missingAid = @()
+    $missingElixir = @()
+    foreach ($pm in $party) {
+        $matchedChar = $null
+        $bestD = 0.45
+        foreach ($rc in $rawChars) {
+            $d = Get-Dist3 $pm.pos $rc.pos
+            if ($d -lt $bestD) { $bestD = $d; $matchedChar = $rc }
+        }
+        $stList = if ($matchedChar -and $matchedChar.statuses) { @($matchedChar.statuses) } else { @() }
+        $elixirName = ""
+        foreach ($ek in $ElixirMap.Keys) {
+            if ($stList -contains $ek) { $elixirName = $ElixirMap[$ek]; break }
+        }
+        if (-not $elixirName) {
+            $elMatch = $stList | Where-Object { $_ -match '^(ELIXIR_|POTION_OF_)' -and $_ -notmatch 'SYR_CAMPCASTING' } | Select-Object -First 1
+            if ($elMatch) { $elixirName = $elMatch }
+        }
+        $hasLongstrider = ($stList -contains "LONGSTRIDER")
+        $hasAid = ($stList -contains "AID")
+        $hasSeeInvis = ($stList -contains "SEE_INVISIBILITY")
+        $hasHexBind = ($stList -contains "HEXBLADE_BIND_TECHNICAL")
+        $hasSpeakAnimals = ($stList -contains "PETPAL") -or ($stList -contains "SPEAK_WITH_ANIMALS")
+        $permaHit = @()
+        foreach ($pk in $PermaStatusMap.Keys) {
+            if ($stList -contains $pk) { $permaHit += $PermaStatusMap[$pk] }
+        }
+        $pm["elixir"] = $elixirName
+        $pm["campBuffs"] = [ordered]@{
+            longstrider = $hasLongstrider
+            aid = $hasAid
+            seeInvis = $hasSeeInvis
+            hexBind = $hasHexBind
+            speakAnimals = $hasSpeakAnimals
+        }
+        $pm["permaStatuses"] = @($permaHit | Select-Object -Unique)
+        $pm["rawStatuses"] = @($stList | Where-Object { $_ -notmatch '^OUT_OF_COMBAT' })
+        if (-not $hasLongstrider) { $missingLongstrider += $pm.name }
+        if (-not $hasAid) { $missingAid += $pm.name }
+        if (-not $elixirName) { $missingElixir += $pm.name }
+    }
+
+    $campCompanions = @($anchors | Where-Object { $_.kind -eq "camp_companion" } | ForEach-Object { ($_.label -replace '\s*\(营地\)$', '') } | Select-Object -Unique)
+
+    # Tadpole jars unconsumed in party / camp chest / world
+    $tadpolePartyOwners = @()
+    $tadpoleCampCount = 0
+    $tadpoleWorldCount = 0
+    foreach ($it in $rawItems) {
+        if ($it.stats -ne "OBJ_TadpolePowerJar") { continue }
+        $ownerLbl = $null; $ownerK = "world"
+        if ($null -ne $it.pos) {
+            $bd = 0.25
+            foreach ($anc in $anchors) {
+                $d = Get-Dist3 $it.pos $anc.pos
+                if ($d -lt $bd) { $bd = $d; $ownerLbl = $anc.label; $ownerK = $anc.kind }
+            }
+        }
+        if ($ownerK -eq "party" -or $ownerK -eq "camp_companion") { $tadpolePartyOwners += $ownerLbl }
+        elseif ($ownerK -eq "camp_chest") { $tadpoleCampCount++ }
+        else { $tadpoleWorldCount++ }
+    }
+    $tadpoleQuest = $qMap["GLO_UnleashPowers"]
+
+    # Evaluate Missable Point-of-No-Return Gates
+    $stageByLevel = @{
+        "TUT_Avernus_C" = 0; "WLD_Main_A" = 1; "CRE_Main_A" = 2; "SCL_Main_A" = 3
+        "BGO_Main_A" = 4; "CTY_Main_A" = 4; "IRN_Main_A" = 4; "END_Main" = 5
+    }
+    $curStage = if ($stageByLevel.ContainsKey($lvlId)) { $stageByLevel[$lvlId] } else { 1 }
+    $permaMap = @{}
+    foreach ($ep in $evalPerma) { $permaMap[$ep.id] = $ep }
+
+    $evalGates = @()
+    if ($guide.missableGates) {
+        foreach ($g in $guide.missableGates) {
+            $gState = if ($g.levels -contains $lvlId) { "active_gate" } elseif ($g.stageOrder -gt $curStage) { "upcoming" } else { "passed" }
+            $itemChecks = @()
+            $missingCount = 0
+            foreach ($stId in $g.checkItems) {
+                $isOwned = $ownedByStats.ContainsKey($stId)
+                if (-not $isOwned) { $missingCount++ }
+                $sZh = if ($dict.itemsByStats.$stId) { $dict.itemsByStats.$stId.zh } else { $stId }
+                $itemChecks += [ordered]@{
+                    stats = $stId
+                    zh = $sZh
+                    owned = $isOwned
+                    owners = if ($isOwned) { @($ownedByStats[$stId] | Select-Object -Unique) } else { @() }
+                }
+            }
+            $permaChecks = @()
+            foreach ($permaId in $g.checkPerma) {
+                if ($permaMap.ContainsKey($permaId)) {
+                    $ep = $permaMap[$permaId]
+                    if (-not $ep.acquired) { $missingCount++ }
+                    $permaChecks += [ordered]@{ id = $permaId; name = $ep.name; acquired = $ep.acquired }
+                }
+            }
+            $evalGates += [ordered]@{
+                id = $g.id; act = $g.act; stageOrder = $g.stageOrder
+                title = $g.title; severity = $g.severity; warning = $g.warning
+                state = $gState; missingCount = $missingCount
+                items = $itemChecks; perma = $permaChecks
+            }
+        }
+    }
+
     $result = [ordered]@{
         cacheKey = $key
         saveName = $saveInfo."Save Name"
@@ -677,6 +816,17 @@ function Parse-SingleSave {
         leaderName = $metaAttrs["LeaderName"]
         mods = $mods
         party = $party
+        campCompanions = $campCompanions
+        partyInspection = [ordered]@{
+            missingLongstrider = $missingLongstrider
+            missingAid = $missingAid
+            missingElixir = $missingElixir
+            tadpoleUnconsumedParty = $tadpolePartyOwners.Count
+            tadpolePartyOwners = @($tadpolePartyOwners | Select-Object -Unique)
+            tadpoleUnconsumedCamp = $tadpoleCampCount
+            tadpoleWorldRemaining = $tadpoleWorldCount
+            tadpoleAwakenedStep = if ($tadpoleQuest) { $tadpoleQuest.currentStep } else { "" }
+        }
         waypoints = @($waypoints)
         quests = $questsList
         questStats = [ordered]@{
@@ -689,6 +839,7 @@ function Parse-SingleSave {
         worldMap = $worldMap
         permaBonuses = $evalPerma
         milestones = $evalMilestones
+        missableGates = $evalGates
         builds = $evalBuilds
         bossTips = $guide.bossTips
     }

@@ -370,5 +370,126 @@
     { "act": "Act 3", "boss": "龙骨安苏", "tip": "安苏免疫闪电！法师严禁放闪电链，改用《战争艺术》+高环魔法飞弹，全队提前喝闪电抗性药水，配合《无敌法球》卷轴站在冰柱后输出。" },
     { "act": "Act 3", "boss": "希望之邸拉斐尔", "tip": "法师必学《奥图迷舞》（无初始豁免强控1回合）或投掷蛮砸趴；拉斐尔会光耀反伤（每回合1次极痛），先罩《无敌法球》再放至圣斩。" },
     { "act": "终战", "boss": "耐色脑（主脑）", "tip": "全队罩《无敌法球》，本队同时具备穿刺(游侠/圣武)+钝击(投掷蛮)+力场(飞弹)+光耀(至圣斩)+雷电(法师) 5种伤害类型，完美破解荣誉模式每回合属性免疫！" }
+  ],
+  "missableGates": [
+    {
+      "id": "gate_act1_goblin_grove",
+      "act": "Act 1",
+      "stageOrder": 1,
+      "levels": ["WLD_Main_A"],
+      "title": "第1幕绝版关口 · 庆功宴 / 清剿地精营地 / 跨入山隘之前",
+      "severity": "critical",
+      "warning": "开启林地庆功宴、救出哈尔辛与地精翻脸、或跨入山隘后：地精营地葛拉/罗阿将永久离场或敌对！洛维塔鞭笞、瓦罗买完《轻声承诺》再取眼、摩尔偷神像《守护戒指》、散塔林会勃姆《泰坦弦弓》务必在此前完成！",
+      "checkItems": [
+        "MAG_Throwable_Pike",
+        "UNI_ARM_OfArchery_Gloves",
+        "MAG_OfAwareness_Bow",
+        "MAG_ZOC_AdvantageOnMeleeAttackWhileSurounded_Gloves",
+        "MAG_Paladin_MomentumOnConcentration_Boots",
+        "ARM_DrunkGoblinRing",
+        "MAG_PHB_Ring_Of_Protection",
+        "UNI_MassHealRing",
+        "MAG_Harpers_RingOfProjection",
+        "MAG_StrongString_Longbow",
+        "MAG_BG_Harold_HeavyCrossbow",
+        "MAG_GreaterSilver_Greatsword"
+      ],
+      "checkPerma": ["loviatar_love", "volo_eye", "durge_cloak"]
+    },
+    {
+      "id": "gate_act1_underdark_creche",
+      "act": "Act 1 / 1.5",
+      "stageOrder": 2,
+      "levels": ["WLD_Main_A", "CRE_Main_A"],
+      "title": "第1.5幕关口 · 前往第二幕幽影诅咒之地之前",
+      "severity": "warning",
+      "warning": "离开第1幕前往月出/幽影之地前，确认已收齐：鬼婆头皮(+1敏)、奥法高塔19力短棒、救蘑菇猎人巴伦拿《不羁库席戈手套》、古代熔炉2件精金甲、山隘埃斯特与养育间军需官装备！",
+      "checkItems": [
+        "MAG_Monk_Magic_Gloves",
+        "UND_StrengthChair_Leg",
+        "MAG_MeleeDebuff_AttackDebuff2_OnDamage_SplintMail",
+        "MAG_MeleeDebuff_AttackDebuff1_OnDamage_ScaleMail",
+        "MAG_MeleeDebuff_AttackDebuff1_OnDamage_Helmet",
+        "MAG_ChargedLightning_BonusAC_Robe",
+        "FOR_NightWalkers",
+        "MAG_BG_OfDexterity_Gloves",
+        "MAG_BarbMonk_Defensive_Cloth",
+        "MAG_PHB_PeriaptofWoundClosure_Amulet",
+        "MAG_Duergar_Sword_KingsKnife",
+        "MAG_Gish_ArcaneSynergy_Circlet",
+        "MAG_Gish_PsychicDamageBonusWhileConcentrating_Ring",
+        "CRE_BloodOfLathander"
+      ],
+      "checkPerma": ["hag_hair", "thay_book"]
+    },
+    {
+      "id": "gate_act2_shadowfell",
+      "act": "Act 2",
+      "stageOrder": 3,
+      "levels": ["SCL_Main_A"],
+      "title": "第2幕生死关口 · 踏入莎尔试炼场最深处暗影界水池前",
+      "severity": "critical",
+      "warning": "【全游戏最大绝版点】进入暗影界水池后：第1幕所有传送点永久锁死！终焉光芒(塔利/戴摩/巴克斯/马蒂斯)与月出之塔(罗阿/兰恩·塔夫/阿拉吉)全体商人立刻关闭，铁王座前哨囚犯与《永恒活力药水 (+2力)》永久绝版！",
+      "checkItems": [
+        "MAG_PHB_CloakOfProtection_Cloak",
+        "MAG_CKM_SerpenScale_Armor",
+        "MAG_OfAutomaton_Gloves",
+        "MAG_Evasive_Shoes",
+        "MAG_BG_Darkfire_Shortbow",
+        "MAG_MagicMissile_HandCrossbow",
+        "MAG_RiskyAttack_Ring",
+        "MAG_PHB_Sentinel_Shield",
+        "MAG_Radiant_RadiatingOrb_Ring",
+        "MAG_Radiant_DamageBonusOnIlluminatedTarget_Ring",
+        "OBJ_BloodPotion_Astarion"
+      ],
+      "checkPerma": ["araj_potion"]
+    },
+    {
+      "id": "gate_act3_city_cutoffs",
+      "act": "Act 3",
+      "stageOrder": 4,
+      "levels": ["BGO_Main_A", "CTY_Main_A"],
+      "title": "第3幕局部绝版关口 · 弗格对话 / 钢铁铸造厂 / 谋杀裁判所",
+      "severity": "critical",
+      "warning": "1) 先不带影心在利文顿找弗格买《地狱骑士长弓》再推进影心对话；2) 先扫空飞龙关丹瑟隆并救铁王座，再炸钢铁铸造厂；3) 在谋杀裁判所先购买/偷窃回响商人阿巴兹·齐格（《巴尔信徒护甲》《多洛的凄凉》）再触发全员敌对！",
+      "checkItems": [
+        "MAG_WYR_Hellrider_Longbow",
+        "MAG_PHB_CloakOfDisplacement_Cloak",
+        "MAG_Bhaalist_Armor",
+        "MAG_Vicious_Dagger",
+        "MAG_Critical_Force_Gloves",
+        "MAG_EndGame_Plate_Armor",
+        "MAG_EndGame_HalfPlate"
+      ],
+      "checkPerma": ["mirror_of_loss"]
+    },
+    {
+      "id": "gate_act3_morphic_pool",
+      "act": "Act 3 终局",
+      "stageOrder": 5,
+      "levels": ["BGO_Main_A", "CTY_Main_A", "END_Main"],
+      "title": "终局最后关口 · 乘船驶向变形池 (不可逆终战前)",
+      "severity": "warning",
+      "warning": "登船前往变形池即单向进入耐色脑最终决战！请确保第3幕全部核心毕业装（希望之邸、拉玛吉斯塔、马戏团尼鲁纳与神秘无赖、卡扎多尔狂想曲、悲痛之邸镜子+盾）均已收齐。",
+      "checkItems": [
+        "MAG_ofGreaterHealth_Amulet",
+        "MAG_Infernal_Metal_Gloves",
+        "MAG_TheThorns_Trident",
+        "MAG_ArcaneTrickster_Ring",
+        "MAG_TheChromatic_Staff",
+        "MAG_EndGameCaster_Robe",
+        "MAG_EndGameCaster_Hood",
+        "MAG_EndGameCaster_Cloak",
+        "UNI_Cazador_RitualDagger",
+        "UNI_LOW_CurriculumOfStrategyScroll",
+        "MAG_DeadShot_Longbow",
+        "MAG_WYRM_OfBalduran_Helmet",
+        "MAG_TheBulwark_Shield",
+        "MAG_TheCrimson_Shortsword",
+        "MAG_TheDueller_Rapier"
+      ],
+      "checkPerma": ["mirror_of_loss"]
+    }
   ]
 }
