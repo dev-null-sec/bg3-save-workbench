@@ -1,0 +1,16 @@
+@echo off
+chcp 65001 >nul
+title BG3 通用 Web 可视化存档工作台
+cd /d "%~dp0"
+echo 正在启动博德之门3 Web 可视化存档工作台...
+dotnet --list-runtimes 2>nul | findstr /C:"Microsoft.NETCore.App 8." >nul
+if errorlevel 1 (
+  echo.
+  echo [提示] 未检测到 .NET 8 Runtime，自动解析 .lsv 存档需要 .NET 8 运行时。
+  echo        工作台仍会启动（可先正常使用全装备图鉴、流派预设与手动标记）。
+  echo        如需启用本地存档自动识别，请安装 .NET 8 Runtime：
+  echo        winget install Microsoft.DotNet.Runtime.8
+  echo.
+)
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0bin\server.ps1"
+pause

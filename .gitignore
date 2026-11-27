@@ -1,0 +1,13 @@
+# Local parsed savegame cache (contains personal save XMLs & screenshots)
+cache/
+
+# Personal savegame snapshot & personal tag overrides
+data/snapshot.js
+data/user_tags.json
+
+# OS / temp files
+*.lsv
+*.tmp
+*.log
+.DS_Store
+Thumbs.db

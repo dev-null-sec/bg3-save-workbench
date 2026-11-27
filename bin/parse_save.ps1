@@ -1,0 +1,736 @@
+﻿param(
+    [string]$SavePath,
+    [switch]$ListSaves,
+    [switch]$GenerateSnapshot,
+    [switch]$Force
+)
+
+$ErrorActionPreference = 'Stop'
+$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+
+$BinDir = if ($MyInvocation.MyCommand.Path) { Split-Path -Parent $MyInvocation.MyCommand.Path } else { $PSScriptRoot }
+if (-not $BinDir) { $BinDir = Join-Path (Get-Location).Path "bin" }
+$RootDir = Split-Path -Parent $BinDir
+$DataDir = Join-Path $RootDir "data"
+$CacheDir = Join-Path $RootDir "cache"
+$SaveToolDll = Join-Path $BinDir "Bg3SaveTool.dll"
+$DefaultSaveRoot = if ($env:BG3_SAVE_DIR) { $env:BG3_SAVE_DIR } else { Join-Path $env:LOCALAPPDATA "Larian Studios\Baldur's Gate 3\PlayerProfiles\Public\Savegames\Story" }
+
+function Get-SaveSearchRoots {
+    param([string]$SaveRoot)
+    $roots = @()
+    if ($SaveRoot -and (Test-Path $SaveRoot)) {
+        $roots += $SaveRoot
+    }
+    if (-not $PSBoundParameters.ContainsKey('SaveRoot') -or $SaveRoot -eq $DefaultSaveRoot) {
+        $profilesDir = Join-Path $env:LOCALAPPDATA "Larian Studios\Baldur's Gate 3\PlayerProfiles"
+        if (Test-Path $profilesDir) {
+            Get-ChildItem -Path $profilesDir -Directory | ForEach-Object {
+                $storyDir = Join-Path $_.FullName "Savegames\Story"
+                if ((Test-Path $storyDir) -and ($roots -notcontains $storyDir)) {
+                    $roots += $storyDir
+                }
+            }
+        }
+    }
+    return ,@($roots)
+}
+
+function Get-SavesList {
+    param([string]$SaveRoot = $DefaultSaveRoot)
+    $roots = Get-SaveSearchRoots -SaveRoot $SaveRoot
+    if ($roots.Count -eq 0) { return ,@() }
+    $items = @()
+    foreach ($root in $roots) {
+        Get-ChildItem -Path $root -Directory | ForEach-Object {
+            $dir = $_
+            $lsv = Get-ChildItem -Path $dir.FullName -Filter "*.lsv" | Select-Object -First 1
+            if ($lsv) {
+                $saveType = "手动/自动"
+                if ($dir.Name -match "QuickSave") { $saveType = "快速存档" }
+                elseif ($dir.Name -match "AutoSave") { $saveType = "自动存档" }
+                elseif ($dir.Name -match "Honour") { $saveType = "荣誉存档" }
+                $items += [pscustomobject]@{
+                    id = $dir.Name
+                    name = $lsv.BaseName
+                    path = $lsv.FullName
+                    size = [int64]$lsv.Length
+                    mtime = $lsv.LastWriteTime.ToString("yyyy-MM-dd HH:mm:ss")
+                    mtimeUtcTicks = [int64]$lsv.LastWriteTimeUtc.Ticks
+                    type = $saveType
+                }
+            }
+        }
+    }
+    $sorted = @($items | Sort-Object -Property mtimeUtcTicks -Descending)
+    return ,@($sorted)
+}
+
+function Parse-Vec3 {
+    param([string]$s)
+    if (-not $s) { return $null }
+    $parts = $s.Trim() -split '\s+'
+    if ($parts.Count -lt 3) { return $null }
+    try {
+        return @([double]$parts[0], [double]$parts[1], [double]$parts[2])
+    } catch { return $null }
+}
+
+function Get-Dist3 {
+    param($a, $b)
+    $dx = $a[0] - $b[0]
+    $dy = $a[1] - $b[1]
+    $dz = $a[2] - $b[2]
+    return [Math]::Sqrt($dx*$dx + $dy*$dy + $dz*$dz)
+}
+
+function Get-CacheKey {
+    param([System.IO.FileInfo]$fi)
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    $raw = "$($fi.FullName)|$($fi.Length)|$($fi.LastWriteTimeUtc.Ticks)"
+    $bytes = $sha.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($raw))
+    $sha.Dispose()
+    return ([BitConverter]::ToString($bytes) -replace '-', '').Substring(0, 16)
+}
+
+$script:DictCache = $null
+function Get-GameDict {
+    if ($null -eq $script:DictCache) {
+        $p = Join-Path $DataDir "game_dict.json"
+        $raw = [System.IO.File]::ReadAllText($p, $Utf8NoBom)
+        $script:DictCache = $raw | ConvertFrom-Json
+    }
+    return $script:DictCache
+}
+
+$script:ChecklistCache = $null
+function Get-GuideChecklist {
+    if ($null -eq $script:ChecklistCache) {
+        $p = Join-Path $DataDir "guide_checklist.json"
+        $raw = [System.IO.File]::ReadAllText($p, $Utf8NoBom)
+        $script:ChecklistCache = $raw | ConvertFrom-Json
+    }
+    return $script:ChecklistCache
+}
+
+$OriginZhMap = @{
+    "DarkUrge" = "邪念 (主角)"
+    "Astarion" = "阿斯代伦"
+    "Laezel" = "莱埃泽尔"
+    "Gale" = "盖尔"
+    "Shadowheart" = "影心"
+    "Wyll" = "威尔"
+    "Karlach" = "卡菈克"
+    "Halsin" = "哈尔辛"
+    "Minthara" = "明萨拉"
+    "Jaheira" = "贾希拉"
+    "Minsc" = "明斯克"
+    "Custom" = "自定义主角"
+}
+
+$ClassZhMap = @{
+    "Bard" = "吟游诗人"; "SwordsCollege" = "剑咏学院"; "LoreCollege" = "逸闻学院"; "ValorCollege" = "勇气学院"; "GlamourCollege" = "魅惑学院"
+    "Paladin" = "圣武士"; "Vengeance" = "复仇之誓"; "Devotion" = "奉献之誓"; "Ancients" = "古贤之誓"; "Crown" = "王冠之誓"; "Oathbreaker" = "破誓者"
+    "Warlock" = "邪术师"; "Hexblade" = "咒剑"; "Fiend" = "邪魔"; "GreatOldOne" = "旧日支配者"; "Archfey" = "至高妖精"
+    "Sorcerer" = "术士"; "DraconicBloodline" = "龙族血脉"; "WildMagic" = "狂野魔法"; "StormSorcery" = "风暴术士"; "ShadowMagic" = "暗影魔法"
+    "Barbarian" = "野蛮人"; "Berserker" = "狂战士"; "Wildheart" = "野兽之心"; "WildMagicBarbarian" = "狂野魔法"; "Giant" = "巨人道途"
+    "Rogue" = "游荡者"; "Thief" = "盗贼"; "Assassin" = "刺客"; "ArcaneTrickster" = "诡术师"; "Swashbuckler" = "浪客"
+    "Ranger" = "游侠"; "GloomStalker" = "幽域追踪者"; "Hunter" = "猎人"; "BeastMaster" = "驯兽师"; "Swarmkeeper" = "虫群守护者"
+    "Fighter" = "战士"; "EldritchKnight" = "奥法骑士"; "BattleMaster" = "战斗大师"; "Champion" = "冠军勇士"; "ArcaneArcher" = "魔射手"
+    "Wizard" = "法师"; "EvocationSchool" = "塑能学派"; "AbjurationSchool" = "防护学派"; "DivinationSchool" = "预言学派"; "Bladesinging" = "剑咏"
+    "Monk" = "武僧"; "OpenHand" = "散打宗"; "Shadow" = "暗影宗"; "FourElements" = "四象宗"; "DrunkenMaster" = "醉拳"
+    "Cleric" = "牧师"; "LifeDomain" = "生命领域"; "LightDomain" = "光明领域"; "TempestDomain" = "风暴领域"; "WarDomain" = "战争领域"; "TrickeryDomain" = "诡术领域"; "DeathDomain" = "死亡领域"
+    "Druid" = "德鲁伊"; "MoonCircle" = "月亮结社"; "LandCircle" = "大地结社"; "SporesCircle" = "孢子结社"; "StarsCircle" = "星辰结社"
+}
+
+$LevelZhMap = @{
+    "TUT_Avernus_C" = "序章 · 鹦鹉螺"
+    "WLD_Main_A" = "第一幕 · 荒野主地图 / 幽暗地域"
+    "CRE_Main_A" = "第1.5幕 · 罗斯晨修道院 / 养育间"
+    "SCL_Main_A" = "第二幕 · 幽影诅咒之地"
+    "BGO_Main_A" = "第三幕 · 利文顿 / 飞龙关"
+    "CTY_Main_A" = "第三幕 · 博德之门下城区"
+    "IRN_Main_A" = "第三幕 · 钢铁王座"
+    "END_Main" = "终章 · 至上真神"
+}
+
+$SubregionZhMap = @{
+    "PLA_ZhentDungeon_SUB" = "散塔林会地下室"
+    "PLA_Main_A" = "晋升之路"
+    "DEN_Main_A" = "翠绿林地"
+    "FOR_Main_A" = "染疫村落"
+    "GOB_Main_A" = "地精营地"
+    "UND_Main_A" = "幽暗地域"
+    "UND_AdamantineForge" = "复仇之炉"
+    "HAG_Main_A" = "阳谷湿地"
+}
+
+function Parse-SingleSave {
+    param([string]$LsvFile, [switch]$ForceParse)
+    if (-not (Test-Path $LsvFile)) { throw "Save file not found: $LsvFile" }
+    $fi = Get-Item $LsvFile
+    $key = Get-CacheKey $fi
+    $workDir = Join-Path $CacheDir $key
+    $parsedJsonPath = Join-Path $workDir "parsed.json"
+
+    if ((-not $ForceParse) -and (Test-Path $parsedJsonPath)) {
+        return ([System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json)
+    }
+
+    New-Item -ItemType Directory -Force -Path $workDir | Out-Null
+    & dotnet exec $SaveToolDll full $LsvFile $workDir | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "Bg3SaveTool failed with exit code $LASTEXITCODE" }
+
+    $dict = Get-GameDict
+    $guide = Get-GuideChecklist
+
+    # 1. Read SaveInfo.json
+    $saveInfoPath = Join-Path $workDir "SaveInfo.json"
+    $saveInfo = [System.IO.File]::ReadAllText($saveInfoPath, $Utf8NoBom) | ConvertFrom-Json
+
+    # 2. Read meta.lsx
+    $metaPath = Join-Path $workDir "meta.lsx"
+    [xml]$metaXml = [System.IO.File]::ReadAllText($metaPath, $Utf8NoBom)
+    $metaNode = $metaXml.save.region.node.children.node
+    $metaAttrs = @{}
+    foreach ($a in $metaNode.attribute) { $metaAttrs[$a.id] = $a.value }
+
+    $saveTimeStr = $fi.LastWriteTime.ToString("yyyy-MM-dd HH:mm:ss")
+    if ($metaAttrs.ContainsKey("SaveTime") -and [int64]$metaAttrs["SaveTime"] -gt 0) {
+        $epoch = [DateTimeOffset]::FromUnixTimeSeconds([int64]$metaAttrs["SaveTime"]).ToLocalTime()
+        $saveTimeStr = $epoch.ToString("yyyy-MM-dd HH:mm:ss")
+    }
+    $playSec = 0
+    if ($metaAttrs.ContainsKey("TimeStamp")) { $playSec = [int]$metaAttrs["TimeStamp"] }
+    $hrs = [int][Math]::Floor($playSec / 3600)
+    $mins = [int][Math]::Floor(($playSec % 3600) / 60)
+    $playStr = "{0}时{1:D2}分" -f $hrs, $mins
+
+    $mods = @()
+    $modDescs = $metaNode.SelectNodes(".//node[@id='ModuleShortDesc']")
+    foreach ($md in $modDescs) {
+        $mName = ""; $mFolder = ""; $mUuid = ""
+        foreach ($a in $md.attribute) {
+            if ($a.id -eq "Name") { $mName = $a.value }
+            elseif ($a.id -eq "Folder") { $mFolder = $a.value }
+            elseif ($a.id -eq "UUID") { $mUuid = $a.value }
+        }
+        if ($mName -and $mName -notin @("GustavX", "HonourX", "Gustav", "GustavDev", "Shared", "SharedDev")) {
+            $mods += [ordered]@{ name = $mName; folder = $mFolder; uuid = $mUuid }
+        }
+    }
+
+    # Build active party list from SaveInfo.json
+    $party = @()
+    $partyAnchors = @()
+    $idx = 0
+    foreach ($ch in $saveInfo."Active Party".Characters) {
+        $orig = $ch.Origin
+        $zhName = if ($idx -eq 0 -and $metaAttrs["LeaderName"]) { $metaAttrs["LeaderName"] } elseif ($OriginZhMap.ContainsKey($orig)) { $OriginZhMap[$orig] } else { $orig }
+        $clsList = @()
+        foreach ($cl in $ch.Classes) {
+            $mZh = if ($ClassZhMap.ContainsKey($cl.Main)) { $ClassZhMap[$cl.Main] } else { $cl.Main }
+            $sZh = if ($cl.Sub -and $ClassZhMap.ContainsKey($cl.Sub)) { $ClassZhMap[$cl.Sub] } elseif ($cl.Sub) { $cl.Sub } else { "" }
+            if ($sZh) { $clsList += "$mZh($sZh)" } else { $clsList += $mZh }
+        }
+        $pos = @([double]$ch.Position[0], [double]$ch.Position[1], [double]$ch.Position[2])
+        $party += [ordered]@{
+            index = $idx
+            origin = $orig
+            name = $zhName
+            race = $ch.Race
+            level = [int]$ch.Level
+            xpLevel = [int]$ch."Experience Points (Current level)"
+            xpTotal = [int]$ch."Experience Points (Total)"
+            subregion = $ch.Subregion
+            subregionZh = if ($SubregionZhMap.ContainsKey($ch.Subregion)) { $SubregionZhMap[$ch.Subregion] } else { $ch.Subregion }
+            classes = ($clsList -join " / ")
+            pos = $pos
+        }
+        $partyAnchors += @{ label = $zhName; kind = "party"; pos = $pos }
+        $idx++
+    }
+
+    # 3. Stream-parse Globals.lsx for Characters (camp companions), Items, RegisteredWaypoints, Journal
+    $globalsPath = Join-Path $workDir "Globals.lsx"
+    $sr = New-Object System.IO.StreamReader($globalsPath, $Utf8NoBom)
+
+    $region = ""
+    $rawChars = New-Object System.Collections.ArrayList
+    $rawItems = New-Object System.Collections.ArrayList
+    $waypoints = New-Object System.Collections.ArrayList
+    $questCategories = @{}
+    $questsProgress = @{}
+
+    # State variables for fast parsing
+    $inCharNode = $false; $charDepth = 0; $cPos = ""; $cTpl = ""; $cLvl = ""; $cFlags = ""
+    $inItemNode = $false; $itemDepth = 0; $iPos = ""; $iStats = ""; $iTpl = ""; $iType = ""; $iLvl = ""
+    $inQCat = $false; $qCatId = ""; $qCatName = ""
+    $inQP = $false; $qpKey = ""; $qpObj = ""; $qpStep = ""; $qpUnlocked = $false; $qpDisabled = $false; $qpPrio = 0; $qpSteps = $null
+
+    $depth = 0
+    while ($null -ne ($line = $sr.ReadLine())) {
+        $t = $line.Trim()
+        if ($t.StartsWith('<region id="')) {
+            if ($t -match '<region id="([^"]+)"') { $region = $Matches[1] }
+            continue
+        }
+        if ($t -eq "</region>") { $region = ""; continue }
+
+        if ($region -eq "Characters") {
+            # Match <node id="Character">
+            if (-not $inCharNode) {
+                if ($t -eq '<node id="Character">') {
+                    $inCharNode = $true; $charDepth = 1; $cPos = ""; $cTpl = ""; $cLvl = ""; $cFlags = ""
+                }
+            } else {
+                if ($t.StartsWith("<node ") -and -not $t.EndsWith("/>")) { $charDepth++ }
+                elseif ($t -eq "</node>") {
+                    $charDepth--
+                    if ($charDepth -eq 0) {
+                        $inCharNode = $false
+                        if ($cPos -and $cTpl) {
+                            $v = Parse-Vec3 $cPos
+                            if ($v) {
+                                [void]$rawChars.Add([pscustomobject]@{ tpl = $cTpl; pos = $v; lvl = $cLvl; flags = $cFlags })
+                            }
+                        }
+                    }
+                } elseif ($charDepth -eq 1 -and $t.StartsWith("<attribute ")) {
+                    if ($t -match 'id="Translate"[^>]*value="([^"]+)"') { $cPos = $Matches[1] }
+                    elseif ($t -match 'id="CurrentTemplate"[^>]*value="([^"]+)"') { $cTpl = $Matches[1] }
+                    elseif ($t -match 'id="Level"[^>]*value="([^"]*)"') { $cLvl = $Matches[1] }
+                    elseif ($t -match 'id="Flags"[^>]*value="([^"]*)"') { $cFlags = $Matches[1] }
+                }
+            }
+        }
+        elseif ($region -eq "Items") {
+            if (-not $inItemNode) {
+                if ($t -eq '<node id="Item">') {
+                    $inItemNode = $true; $itemDepth = 1; $iPos = ""; $iStats = ""; $iTpl = ""; $iType = ""; $iLvl = ""
+                }
+            } else {
+                if ($t.StartsWith("<node ") -and -not $t.EndsWith("/>")) { $itemDepth++ }
+                elseif ($t -eq "</node>") {
+                    $itemDepth--
+                    if ($itemDepth -eq 0) {
+                        $inItemNode = $false
+                        if ($iStats -or $iTpl) {
+                            $v = Parse-Vec3 $iPos
+                            [void]$rawItems.Add([pscustomobject]@{ stats = $iStats; tpl = $iTpl; type = $iType; lvl = $iLvl; pos = $v })
+                        }
+                    }
+                } elseif ($itemDepth -eq 1 -and $t.StartsWith("<attribute ")) {
+                    if ($t -match 'id="Translate"[^>]*value="([^"]+)"') { $iPos = $Matches[1] }
+                    elseif ($t -match 'id="Stats"[^>]*value="([^"]*)"') { $iStats = $Matches[1] }
+                    elseif ($t -match 'id="CurrentTemplate"[^>]*value="([^"]*)"') { $iTpl = $Matches[1] }
+                    elseif ($t -match 'id="ItemType"[^>]*value="([^"]*)"') { $iType = $Matches[1] }
+                    elseif ($t -match 'id="Level"[^>]*value="([^"]*)"') { $iLvl = $Matches[1] }
+                }
+            }
+        }
+        elseif ($region -eq "RegisteredWaypoints") {
+            if ($t -match 'id="WaypointName"[^>]*value="([^"]+)"') {
+                [void]$waypoints.Add($Matches[1])
+            }
+        }
+        elseif ($region -eq "Journal") {
+            if ($t -eq '<node id="QuestCategory">') {
+                $inQCat = $true; $qCatId = ""; $qCatName = ""
+            } elseif ($inQCat) {
+                if ($t -eq "</node>") {
+                    $inQCat = $false
+                    if ($qCatId) { $questCategories[$qCatId] = $qCatName }
+                } elseif ($t -match 'id="QuestID"[^>]*value="([^"]+)"') { $qCatId = $Matches[1] }
+                elseif ($t -match 'id="CategoryID"[^>]*value="([^"]+)"') { $qCatName = $Matches[1] }
+            }
+            elseif ($t -eq '<node id="QuestsProgress">') {
+                $inQP = $true; $qpKey = ""; $qpObj = ""; $qpStep = ""; $qpUnlocked = $false; $qpDisabled = $false; $qpPrio = 0
+                $qpSteps = New-Object System.Collections.ArrayList
+            } elseif ($inQP) {
+                if ($t -match 'id="MapKey"[^>]*value="([^"]+)"') { $qpKey = $Matches[1] }
+                elseif ($t -match 'id="QuestUnlocked"[^>]*value="([^"]+)"') { $qpUnlocked = ($Matches[1] -eq "True") }
+                elseif ($t -match 'id="QuestDisabled"[^>]*value="([^"]+)"') { $qpDisabled = ($Matches[1] -eq "True") }
+                elseif ($t -match 'id="Priority"[^>]*value="([^"]+)"') { $qpPrio = [int]$Matches[1] }
+                elseif ($t -match 'id="ObjectiveID"[^>]*value="([^"]*)"') { $qpObj = $Matches[1] }
+                elseif ($t -match 'id="UnlockedByStepID"[^>]*value="([^"]*)"') { $qpStep = $Matches[1] }
+                elseif ($t -match 'id="QuestUnlockedSteps"[^>]*value="([^"]+)"') { [void]$qpSteps.Add($Matches[1]) }
+                elseif ($t -eq '<node id="QuestsProgress">' -or $t -eq '</children>') {
+                    # wait for closing </node> of QuestsProgress handled by checking if next block starts, wait: QuestsProgress closes cleanly by tab depth!
+                }
+            }
+        }
+    }
+    $sr.Dispose()
+
+    # Re-parse Journal cleanly with XmlReader or targeted XML snippet for 100% accurate nesting!
+    # Extracting <region id="Journal"> lines is super fast (~20k lines)
+    $srJ = New-Object System.IO.StreamReader($globalsPath, $Utf8NoBom)
+    $jLines = New-Object System.Collections.Generic.List[string]
+    $cap = $false
+    while ($null -ne ($line = $srJ.ReadLine())) {
+        if (-not $cap) {
+            if ($line -match '<region id="Journal">') { $cap = $true; $jLines.Add('<?xml version="1.0" encoding="utf-8"?>'); $jLines.Add($line) }
+        } else {
+            $jLines.Add($line)
+            if ($line -match '^\t</region>') { break }
+        }
+    }
+    $srJ.Dispose()
+    $questCategories = @{}
+    $questsList = @()
+    if ($jLines.Count -gt 2) {
+        [xml]$jXml = ($jLines -join "`n")
+        foreach ($qc in $jXml.SelectNodes("//node[@id='QuestCategory']")) {
+            $qid = ($qc.attribute | Where-Object { $_.id -eq "QuestID" }).value
+            $cid = ($qc.attribute | Where-Object { $_.id -eq "CategoryID" }).value
+            if ($qid) { $questCategories[$qid] = $cid }
+        }
+        foreach ($qp in $jXml.SelectNodes("//node[@id='QuestsProgress']")) {
+            $qid = ($qp.attribute | Where-Object { $_.id -eq "MapKey" }).value
+            $qNode = $qp.SelectSingleNode(".//node[@id='Quest']")
+            if (-not $qid -or -not $qNode) { continue }
+            $unlocked = (($qNode.attribute | Where-Object { $_.id -eq "QuestUnlocked" }).value -eq "True")
+            $disabled = (($qNode.attribute | Where-Object { $_.id -eq "QuestDisabled" }).value -eq "True")
+            $objId = ($qNode.attribute | Where-Object { $_.id -eq "ObjectiveID" }).value
+            $stepId = ($qNode.attribute | Where-Object { $_.id -eq "UnlockedByStepID" }).value
+            $steps = @()
+            foreach ($stNode in $qNode.SelectNodes(".//node[@id='QuestUnlockedSteps']")) {
+                $sv = ($stNode.attribute | Where-Object { $_.id -eq "QuestUnlockedSteps" }).value
+                if ($sv) { $steps += $sv }
+            }
+            $cat = if ($questCategories.ContainsKey($qid)) { $questCategories[$qid] } else { "" }
+            $qMeta = $dict.quests.$qid
+            $qTitle = if ($qMeta -and $qMeta.title) { $qMeta.title } else { $qid }
+            $stepDetails = @()
+            foreach ($sKey in $steps) {
+                $sDesc = ""
+                if ($qMeta -and $qMeta.steps -and $qMeta.steps.$sKey) {
+                    $sDesc = $qMeta.steps.$sKey.desc
+                }
+                $stepDetails += [ordered]@{ id = $sKey; desc = $sDesc }
+            }
+            $curDesc = ""
+            if ($stepId -and $qMeta -and $qMeta.steps -and $qMeta.steps.$stepId) {
+                $curDesc = $qMeta.steps.$stepId.desc
+            }
+            $status = if ($cat -eq "CompletedQuests") { "completed" } elseif ($disabled) { "disabled" } elseif ($unlocked) { "active" } else { "hidden" }
+            $questsList += [ordered]@{
+                id = $qid
+                title = $qTitle
+                category = $cat
+                protoCat = if ($qMeta) { $qMeta.cat } else { "" }
+                status = $status
+                unlocked = $unlocked
+                disabled = $disabled
+                objectiveId = $objId
+                currentStep = $stepId
+                currentDesc = $curDesc
+                steps = $steps
+                stepDetails = $stepDetails
+            }
+        }
+    }
+
+    # Find Camp Chests (OBJ_ImmutableContainer) & Camp Companions
+    $campChests = @($rawItems | Where-Object { $_.stats -eq "OBJ_ImmutableContainer" -and $null -ne $_.pos })
+    $knownCompTpls = @{
+        "3ed74f06-3c60-42dc-83f6-f034cb47c679" = "影心 (营地)"
+        "2ac51f22-e357-4639-b81d-022d462c8c6a" = "影心 (营地)"
+        "2c76687d-93a2-477b-8b18-8a14b549304c" = "卡菈克 (营地)"
+        "3ab0a797-0904-47cb-955d-cdc3ec32409c" = "卡菈克 (营地)"
+        "c7c13742-bacd-460a-8f65-f864fe41f255" = "阿斯代伦 (营地)"
+        "5614c25e-0213-479f-864c-e95895adb30f" = "阿斯代伦 (营地)"
+        "ad9af97d-75da-406a-ae13-7071c563f604" = "盖尔 (营地)"
+        "7d427a86-81f0-418d-a32a-3b5676c86bfa" = "盖尔 (营地)"
+        "58a69333-40bf-8358-1d17-fff240d7fb12" = "莱埃泽尔 (营地)"
+        "3a0351bd-0b2f-4fbf-84a6-30ad80bb3100" = "莱埃泽尔 (营地)"
+        "159cdf9e-6665-4450-9375-8494e233b0e4" = "威尔 (营地)"
+        "7ea87604-e604-4a6d-a7ac-b7b2f293c000" = "威尔 (营地)"
+    }
+
+    $anchors = New-Object System.Collections.ArrayList
+    foreach ($pa in $partyAnchors) { [void]$anchors.Add($pa) }
+    $ccIdx = 1
+    foreach ($cc in $campChests) {
+        [void]$anchors.Add(@{ label = "营地旅人箱"; kind = "camp_chest"; pos = $cc.pos })
+        $ccIdx++
+    }
+    foreach ($rc in $rawChars) {
+        # Skip if already matching active party position
+        $isActive = $false
+        foreach ($pa in $partyAnchors) {
+            if ((Get-Dist3 $rc.pos $pa.pos) -lt 0.2) { $isActive = $true; break }
+        }
+        if ($isActive) { continue }
+        # Check if near any Camp Chest (within 55 units) and either known companion template or playable character
+        $nearCamp = $false
+        foreach ($cc in $campChests) {
+            if ((Get-Dist3 $rc.pos $cc.pos) -lt 55.0) { $nearCamp = $true; break }
+        }
+        if ($nearCamp) {
+            $lbl = $null
+            if ($knownCompTpls.ContainsKey($rc.tpl)) { $lbl = $knownCompTpls[$rc.tpl] }
+            elseif ($dict.charsByTpl.($rc.tpl)) { $lbl = "$($dict.charsByTpl.($rc.tpl).zh) (营地)" }
+            if ($lbl) {
+                [void]$anchors.Add(@{ label = $lbl; kind = "camp_companion"; pos = $rc.pos })
+            }
+        }
+    }
+
+    # Attribute items to Party / Camp vs World
+    $ownedItems = New-Object System.Collections.ArrayList
+    $ownedByStats = @{}   # stats -> list of owners
+    $worldByStats = @{}   # stats -> list of world locations
+
+    foreach ($it in $rawItems) {
+        if (-not $it.stats) { continue }
+        $ownerLabel = $null
+        $ownerKind = "world"
+        if ($null -ne $it.pos) {
+            $bestDist = 0.25
+            foreach ($anc in $anchors) {
+                $d = Get-Dist3 $it.pos $anc.pos
+                if ($d -lt $bestDist) {
+                    $bestDist = $d
+                    $ownerLabel = $anc.label
+                    $ownerKind = $anc.kind
+                }
+            }
+        }
+
+        $sMeta = $dict.itemsByStats.($it.stats)
+        $tMeta = if ($it.tpl) { $dict.itemsByTpl.($it.tpl) } else { $null }
+        $zhName = if ($sMeta -and $sMeta.zh) { $sMeta.zh } elseif ($tMeta -and $tMeta.zh) { $tMeta.zh } else { $it.stats }
+        $rarity = if ($sMeta -and $sMeta.rarity) { $sMeta.rarity } else { "" }
+
+        if ($ownerKind -ne "world") {
+            if (-not $ownedByStats.ContainsKey($it.stats)) { $ownedByStats[$it.stats] = New-Object System.Collections.ArrayList }
+            [void]$ownedByStats[$it.stats].Add($ownerLabel)
+            # Filter out clutter like generic keys/junk unless magic/unique/notable
+            $isNotable = ($it.type -eq "Unique") -or ($rarity -in @("Uncommon","Rare","VeryRare","Legendary")) -or ($it.stats -match "^(MAG_|UNI_|ORI_|DEN_|GOB_|PLA_|FOR_|UND_|CRE_|SHA_|WYR_|LOW_|SCL_|TWN_|HAV_|MOO_|ACT1_|QUEST_|HAG_)")
+            if ($isNotable -and $it.stats -notmatch "^(OBJ_|CONS_|FOOD_|ALCH_|LOOT_|ARM_Camp_|ARM_Underwear_)") {
+                [void]$ownedItems.Add([ordered]@{
+                    stats = $it.stats
+                    zh = $zhName
+                    rarity = $rarity
+                    owner = $ownerLabel
+                    ownerKind = $ownerKind
+                    tpl = $it.tpl
+                })
+            }
+        } else {
+            if (-not $worldByStats.ContainsKey($it.stats)) { $worldByStats[$it.stats] = New-Object System.Collections.ArrayList }
+            $wLoc = if ($it.lvl) { $it.lvl } else { "WLD/未拾取" }
+            [void]$worldByStats[$it.stats].Add($wLoc)
+        }
+    }
+
+    # Quest quick lookup map
+    $qMap = @{}
+    foreach ($q in $questsList) { $qMap[$q.id] = $q }
+
+    # 4. Evaluate Guide Checklists (PermaBonuses, Milestones, 4 Builds Gear)
+    $evalPerma = @()
+    foreach ($pb in $guide.permaBonuses) {
+        $acquired = $false
+        $evidence = @()
+        if ($pb.detectQuest -and $pb.detectQuest.questId) {
+            $dq = $qMap[$pb.detectQuest.questId]
+            if ($dq) {
+                if ($pb.detectQuest.steps -and $pb.detectQuest.steps.Count -gt 0) {
+                    foreach ($st in $pb.detectQuest.steps) {
+                        if ($dq.steps -contains $st) { $acquired = $true; $evidence += "任务节点:$st" }
+                    }
+                } elseif ($dq.status -eq "completed" -or $dq.unlocked) {
+                    $acquired = $true; $evidence += "任务:$($dq.id)"
+                }
+            }
+        }
+        if ($pb.detectStats) {
+            foreach ($ds in $pb.detectStats) {
+                if ($ownedByStats.ContainsKey($ds)) {
+                    $acquired = $true
+                    $evidence += "持有:$($ownedByStats[$ds] -join ',')"
+                }
+            }
+        }
+        $evalPerma += [ordered]@{
+            id = $pb.id; act = $pb.act; name = $pb.name; target = $pb.target
+            detail = $pb.detail; warning = $pb.warning
+            acquired = $acquired; evidence = ($evidence | Select-Object -Unique)
+        }
+    }
+
+    $evalMilestones = @()
+    foreach ($ms in $guide.milestones) {
+        $state = "pending"
+        $evidence = @()
+        if ($ms.questId) {
+            $mq = $qMap[$ms.questId]
+            if ($mq) {
+                $hitDone = $false
+                if ($ms.completeOnCategory -and $mq.category -eq $ms.completeOnCategory) { $hitDone = $true }
+                if ($ms.doneSteps) {
+                    foreach ($ds in $ms.doneSteps) { if ($mq.steps -contains $ds) { $hitDone = $true; $evidence += $ds } }
+                }
+                if ($hitDone) {
+                    $state = "completed"
+                    if ($evidence.Count -eq 0) { $evidence += "任务已完成 ($($mq.title))" }
+                } else {
+                    $state = "active"
+                    $evidence += "进行中 ($($mq.currentStep))"
+                }
+            }
+        }
+        if ($ms.itemStats) {
+            $hits = @()
+            foreach ($is in $ms.itemStats) {
+                if ($ownedByStats.ContainsKey($is)) {
+                    $sZh = if ($dict.itemsByStats.$is) { $dict.itemsByStats.$is.zh } else { $is }
+                    $hits += "$sZh ($($ownedByStats[$is][0]))"
+                }
+            }
+            if ($hits.Count -gt 0) {
+                if ($hits.Count -ge $ms.itemStats.Count) { $state = "completed" }
+                elseif ($state -eq "pending") { $state = "active" }
+                $evidence += $hits
+            }
+        }
+        $evalMilestones += [ordered]@{
+            id = $ms.id; act = $ms.act; name = $ms.name; where = $ms.where
+            reward = $ms.reward; warn = $ms.warn
+            state = $state; evidence = $evidence
+        }
+    }
+
+    $evalBuilds = @()
+    foreach ($b in $guide.builds) {
+        $actResults = [ordered]@{}
+        $totalItems = 0; $ownedCount = 0; $coreTotal = 0; $coreOwned = 0
+        foreach ($actProp in $b.acts.PSObject.Properties) {
+            $actName = $actProp.Name
+            $arr = @()
+            foreach ($gi in $actProp.Value) {
+                $totalItems++
+                if ($gi.core) { $coreTotal++ }
+                $isOwned = $false
+                $owners = @()
+                $matchedNames = @()
+                foreach ($stId in $gi.stats) {
+                    if ($ownedByStats.ContainsKey($stId)) {
+                        $isOwned = $true
+                        $sZh = if ($dict.itemsByStats.$stId) { $dict.itemsByStats.$stId.zh } else { $stId }
+                        $owners += $ownedByStats[$stId]
+                        $matchedNames += $sZh
+                    }
+                }
+                if ($isOwned) {
+                    $ownedCount++
+                    if ($gi.core) { $coreOwned++ }
+                }
+                $arr += [ordered]@{
+                    slot = $gi.slot; name = $gi.name; where = $gi.where; next = $gi.next
+                    core = [bool]$gi.core; stats = $gi.stats
+                    owned = $isOwned
+                    owners = ($owners | Select-Object -Unique)
+                    matchedNames = ($matchedNames | Select-Object -Unique)
+                }
+            }
+            $actResults[$actName] = $arr
+        }
+        $evalBuilds += [ordered]@{
+            id = $b.id; name = $b.name; role = $b.role
+            progression = $b.progression; statsPre = $b.statsPre; statsPost = $b.statsPost
+            tips = $b.tips; acts = $actResults
+            summary = [ordered]@{ total = $totalItems; owned = $ownedCount; coreTotal = $coreTotal; coreOwned = $coreOwned }
+        }
+    }
+
+    $lvlId = $saveInfo."Current Level"
+    $lvlZh = if ($LevelZhMap.ContainsKey($lvlId)) { $LevelZhMap[$lvlId] } else { $lvlId }
+
+    $ownedOwnersMap = [ordered]@{}
+    foreach ($kv in $ownedByStats.GetEnumerator()) {
+        $ownedOwnersMap[$kv.Key] = @($kv.Value | Select-Object -Unique)
+    }
+    $worldMap = [ordered]@{}
+    foreach ($kv in $worldByStats.GetEnumerator()) {
+        $worldMap[$kv.Key] = @($kv.Value | Select-Object -Unique)
+    }
+
+    $result = [ordered]@{
+        cacheKey = $key
+        saveName = $saveInfo."Save Name"
+        folderName = $fi.Directory.Name
+        lsvPath = $fi.FullName
+        saveTime = $saveTimeStr
+        playTime = $playStr
+        playSeconds = $playSec
+        gameVersion = $saveInfo."Game Version"
+        level = $lvlId
+        levelZh = $lvlZh
+        difficulty = $saveInfo.Difficulty
+        isHonour = ($saveInfo.Difficulty -contains "RulesetHonour")
+        modded = ($metaAttrs["Modded"] -eq "True")
+        hasUnofficialMods = ($metaAttrs["HasUnofficialMods"] -eq "True")
+        leaderName = $metaAttrs["LeaderName"]
+        mods = $mods
+        party = $party
+        waypoints = @($waypoints)
+        quests = $questsList
+        questStats = [ordered]@{
+            total = $questsList.Count
+            completed = @($questsList | Where-Object { $_.status -eq "completed" }).Count
+            active = @($questsList | Where-Object { $_.status -eq "active" }).Count
+        }
+        ownedItems = @($ownedItems)
+        ownedOwnersMap = $ownedOwnersMap
+        worldMap = $worldMap
+        permaBonuses = $evalPerma
+        milestones = $evalMilestones
+        builds = $evalBuilds
+        bossTips = $guide.bossTips
+    }
+
+    $jsonOut = $result | ConvertTo-Json -Depth 10
+    [System.IO.File]::WriteAllText($parsedJsonPath, $jsonOut, $Utf8NoBom)
+    return $result
+}
+
+if ($ListSaves) {
+    $list = Get-SavesList
+    Write-Output ($list | ConvertTo-Json -Depth 4)
+    exit 0
+}
+
+if ($GenerateSnapshot) {
+    $list = Get-SavesList
+    if ($list.Count -eq 0) { throw "No saves found in $DefaultSaveRoot" }
+    $latest = Parse-SingleSave -LsvFile $list[0].path -ForceParse:$Force
+    $thumbFile = Join-Path (Join-Path $CacheDir $latest.cacheKey) "thumb.webp"
+    $thumbB64 = ""
+    if (Test-Path $thumbFile) {
+        $thumbB64 = "data:image/webp;base64," + [Convert]::ToBase64String([System.IO.File]::ReadAllBytes($thumbFile))
+    }
+    $snapObj = [ordered]@{
+        generatedAt = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
+        saves = $list
+        current = $latest
+        thumbDataUrl = $thumbB64
+    }
+    $js = "window.__BG3_SNAPSHOT__ = " + ($snapObj | ConvertTo-Json -Depth 10 -Compress) + ";"
+    [System.IO.File]::WriteAllText((Join-Path $DataDir "snapshot.js"), $js, $Utf8NoBom)
+    $catPath = Join-Path $DataDir "item_catalog.json"
+    if (Test-Path $catPath) {
+        $catRaw = [System.IO.File]::ReadAllText($catPath, $Utf8NoBom)
+        [System.IO.File]::WriteAllText((Join-Path $DataDir "catalog.js"), "window.__BG3_CATALOG__ = $catRaw;", $Utf8NoBom)
+    }
+    Write-Output "Snapshot written for: $($latest.saveName) (Party=$($latest.party.Count), Quests=$($latest.questStats.total), OwnedNotable=$($latest.ownedItems.Count))"
+    exit 0
+}
+
+if ($SavePath) {
+    $res = Parse-SingleSave -LsvFile $SavePath -ForceParse:$Force
+    Write-Output ($res | ConvertTo-Json -Depth 10)
+}

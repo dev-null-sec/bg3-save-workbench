@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>博德之门3 · 通用可视化存档工作台</title>
+  <script src="data/catalog.js"></script>
+  <script src="data/guide_checklist.js"></script>
+  <script src="data/snapshot.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0d1017;
+      --card: #161a24;
+      --card2: #10131b;
+      --border: #2a3142;
+      --gold: #d4a754;
+      --gold-bright: #f6e7c8;
+      --text: #e6e2d8;
+      --muted: #9aa3b2;
+      --green: #4ade80;
+      --blue: #60a5fa;
+      --purple: #eb74c7;
+      --orange: #f0bc52;
+      --red: #f87171;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 18px;
+    }
+    .wrap { max-width: 1320px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .header {
+      border-top: 3px solid var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .eyebrow { font-size: 11.5px; color: var(--gold); font-weight: 700; letter-spacing: .6px; margin-bottom: 4px; }
+    h1 { font-size: 21px; font-weight: 800; color: #fff8ea; }
+    h2 { font-size: 16px; font-weight: 700; color: var(--gold-bright); margin-bottom: 4px; }
+    h3 { font-size: 14px; font-weight: 700; color: #f0dfb8; }
+    .muted { color: var(--muted); font-size: 12.5px; }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    select, input[type="text"], textarea {
+      background: var(--card2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      outline: none;
+    }
+    select:focus, input[type="text"]:focus, textarea:focus { border-color: var(--gold); }
+    .btn {
+      background: var(--card2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .15s;
+    }
+    .btn:hover { border-color: var(--gold); color: #fff; }
+    .btn-sm { padding: 3px 8px; font-size: 11.5px; border-radius: 6px; }
+    .btn-gold { background: var(--gold); color: #12141a; border-color: var(--gold); }
+    .btn-gold:hover { filter: brightness(1.08); color: #12141a; }
+
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--card2);
+    }
+    .status-pill.live { color: var(--green); border-color: rgba(74,222,128,.4); background: rgba(74,222,128,.08); }
+    .status-pill.snap { color: var(--orange); border-color: rgba(240,188,82,.4); background: rgba(240,188,82,.08); }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      background: var(--card); color: #cfd5e0; border: 1px solid var(--border); border-radius: 8px;
+      padding: 9px 15px; font-size: 13px; font-weight: 600; cursor: pointer; transition: .15s;
+    }
+    .tab-btn:hover { border-color: var(--gold); color: #fff; }
+    .tab-btn.active { background: var(--gold); color: #12141a; border-color: var(--gold); }
+
+    .subtabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .subtab-btn {
+      background: var(--card2); color: #b7c0ce; border: 1px solid var(--border); border-radius: 7px;
+      padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .subtab-btn.active { background: var(--gold); color: #12141a; border-color: var(--gold); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 1080px) { .grid-5, .grid-4, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .grid-5, .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+    .overview-hero { display: grid; grid-template-columns: 280px 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 820px) { .overview-hero { grid-template-columns: 1fr; } }
+    .thumb-box {
+      width: 100%; aspect-ratio: 16/9; border-radius: 9px; overflow: hidden;
+      background: var(--card2); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .chip { background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; font-size: 12px; }
+    .chip strong { color: #e2b866; margin-left: 4px; }
+
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--card2); color: var(--muted);
+    }
+    .badge-done { color: var(--green); border-color: rgba(74,222,128,.45); background: rgba(74,222,128,.1); }
+    .badge-active { color: var(--blue); border-color: rgba(96,165,250,.45); background: rgba(96,165,250,.1); }
+    .badge-miss { color: var(--orange); border-color: rgba(240,188,82,.45); background: rgba(240,188,82,.1); }
+    .badge-warn { color: var(--red); border-color: rgba(248,113,113,.45); background: rgba(248,113,113,.1); }
+    .badge-core { color: #ffd166; border-color: rgba(255,209,102,.55); background: rgba(212,167,84,.16); }
+
+    .rarity-Legendary { border-color: #d99b26 !important; box-shadow: inset 0 0 10px rgba(217,155,38,.16); }
+    .rarity-VeryRare  { border-color: #c84b9e !important; box-shadow: inset 0 0 10px rgba(200,75,158,.15); }
+    .rarity-Rare      { border-color: #3b82f6 !important; box-shadow: inset 0 0 8px rgba(59,130,246,.14); }
+    .rarity-Uncommon  { border-color: #22c55e !important; box-shadow: inset 0 0 8px rgba(34,197,94,.12); }
+    .text-Legendary { color: #f0bc52; }
+    .text-VeryRare  { color: #eb74c7; }
+    .text-Rare      { color: #60a5fa; }
+    .text-Uncommon  { color: #4ade80; }
+    .text-Common    { color: #d5dae3; }
+
+    .party-card {
+      background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 13px;
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .xp-bar { height: 6px; background: #1e2433; border-radius: 999px; overflow: hidden; }
+    .xp-fill { height: 100%; background: linear-gradient(90deg, #d4a754, #f0bc52); }
+
+    .item-tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #141824; border: 1px solid var(--border); border-radius: 6px;
+      padding: 2px 7px; font-size: 11px; margin: 2px 4px 2px 0;
+    }
+    .tag-pill {
+      display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px;
+      background: #1c2231; border: 1px solid #323c52; color: #c7d0e0; margin: 2px 3px 2px 0;
+    }
+    .tag-pill.hl { border-color: var(--gold); color: #f8deb0; background: rgba(212,167,84,.14); }
+
+    .star-btn {
+      background: transparent; border: 1px solid #323a4d; border-radius: 6px;
+      color: #6d7688; cursor: pointer; padding: 2px 7px; font-size: 12px; transition: .12s;
+    }
+    .star-btn.on { color: #ffd166; border-color: #d4a754; background: rgba(212,167,84,.16); }
+    .star-btn:hover { border-color: var(--gold); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 9px 9px; border-bottom: 1px solid #252c3b; text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    tr:hover td { background: #1a1f2c; }
+
+    .region-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 11px;
+      margin-bottom: 12px; overflow: hidden;
+    }
+    .region-head {
+      padding: 12px 16px; background: #131722; border-bottom: 1px solid #252c3b;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      cursor: pointer;
+    }
+    .region-head:hover { background: #181d2b; }
+    .region-body { padding: 0 12px 10px; }
+    .region-card.collapsed .region-body { display: none; }
+
+    .quest-card {
+      background: var(--card2); border: 1px solid var(--border); border-radius: 9px;
+      padding: 11px 14px; margin-bottom: 8px;
+    }
+    .quest-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; }
+    .quest-steps { margin-top: 9px; padding-top: 9px; border-top: 1px dashed #2a3142; display: none; }
+    .quest-card.open .quest-steps { display: block; }
+    .step-row { font-size: 12px; padding: 4px 0; color: #cbd2df; }
+
+    .warn-box {
+      background: rgba(240,188,82,.07); border: 1px solid rgba(240,188,82,.35);
+      border-radius: 8px; padding: 9px 12px; font-size: 12px; color: #f6dca6; margin-top: 8px;
+    }
+    .manual-chk { cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); }
+    .manual-chk input { accent-color: var(--gold); width: 15px; height: 15px; cursor: pointer; }
+    .hidden { display: none !important; }
+    .progress-outer { width: 100%; height: 8px; background: #0f131c; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; margin-top: 5px; }
+    .progress-inner { height: 100%; background: linear-gradient(90deg, #22c55e, #d4a754); transition: width .25s; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,.68); z-index: 999;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: var(--card); border: 1px solid var(--gold); border-radius: 12px;
+      max-width: 560px; width: 100%; padding: 18px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.6);
+    }
+    .tag-check-grid { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+    .tag-check {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px;
+      border-radius: 999px; border: 1px solid var(--border); background: var(--card2);
+      font-size: 12px; cursor: pointer;
+    }
+    .tag-check input { accent-color: var(--gold); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <!-- Header -->
+  <div class="card header">
+    <div>
+      <div class="eyebrow">BALDUR'S GATE 3 · UNIVERSAL SAVEGAME WORKBENCH</div>
+      <h1>《博德之门3》通用可视化存档工作台</h1>
+      <div class="muted" id="subHeader">全量装备地区图鉴 · 核心必拿 & 多流派标签体系 · 任务进度 & 存档查漏对比</div>
+    </div>
+    <div class="controls">
+      <span id="connPill" class="status-pill snap">📄 离线快照模式</span>
+      <select id="saveSelect" style="max-width:290px;"></select>
+      <button class="btn btn-gold" id="btnRefresh" title="重新扫描存档并刷新当前存档">🔄 刷新存档</button>
+      <button class="btn" id="btnForceReparse" title="忽略缓存重新解包 .lsv">⚡ 重解析</button>
+    </div>
+  </div>
+
+  <!-- Main Tabs -->
+  <div class="tabs" id="mainTabs">
+    <button class="tab-btn active" data-tab="overview">🏕️ 存档总览与小队</button>
+    <button class="tab-btn" data-tab="catalog">🗃️ 全装备图鉴与地区查漏</button>
+    <button class="tab-btn" data-tab="quests">📜 任务进度总览</button>
+    <button class="tab-btn" data-tab="milestones">✨ 永久增益 & 流派参考预设</button>
+    <button class="tab-btn" data-tab="inventory">🎒 贵重背包 & 存档对比</button>
+  </div>
+
+  <!-- Tab 1: Overview -->
+  <div id="tab-overview" class="tab-pane">
+    <div class="card">
+      <div class="overview-hero">
+        <div class="thumb-box" id="thumbBox"><span class="muted">暂无截图</span></div>
+        <div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;">
+            <h2 id="ovSaveName" style="margin:0;">-</h2>
+            <span id="ovHonourBadge" class="badge"></span>
+            <span id="ovModBadge" class="badge"></span>
+          </div>
+          <div class="muted" id="ovRegion">-</div>
+          <div class="chips" id="ovChips"></div>
+          <div class="warn-box" id="ovModeHint" style="display:none;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2>分幕核心 & 全图鉴收集总览（点击任意一幕直接跳转查漏）</h2>
+        <span class="muted" id="ovCatStats"></span>
+      </div>
+      <div class="grid-5" id="ovActProgress"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2>当前出战小队 & 身上关键装备</h2>
+        <span class="muted">只读解析 SaveInfo + Globals 坐标匹配</span>
+      </div>
+      <div class="grid-4" id="partyGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-bottom:8px;">已加载 Mod 与游戏版本信息</h2>
+      <div id="ovModsList" class="muted"></div>
+    </div>
+  </div>
+
+  <!-- Tab 2: Universal Catalog & Region Checklist -->
+  <div id="tab-catalog" class="tab-pane hidden">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+        <div>
+          <h2 style="margin:0;">全游戏装备图鉴 · 阶段地区查漏与自定义标注</h2>
+          <div class="muted" id="catSummaryLine">收录全游戏可收集魔法/独特装备与永久增益道具；支持随时标星「核心必拿」、打流派标签与写备注。</div>
+        </div>
+        <div class="controls">
+          <button class="btn btn-sm" id="btnToggleAllRegions">📂 展开/折叠全部地区</button>
+          <button class="btn btn-sm" id="btnExportTags">📤 导出我的标注</button>
+          <button class="btn btn-sm" id="btnImportTags">📥 导入标注</button>
+          <input type="file" id="importTagsFile" accept=".json" class="hidden" />
+        </div>
+      </div>
+
+      <!-- Act subtabs -->
+      <div class="subtabs" id="catActTabs">
+        <button class="subtab-btn active" data-act="ALL">全部阶段</button>
+        <button class="subtab-btn" data-act="序章">序章</button>
+        <button class="subtab-btn" data-act="第一幕">第一幕</button>
+        <button class="subtab-btn" data-act="第1.5幕">第1.5幕 (养育间)</button>
+        <button class="subtab-btn" data-act="第二幕">第二幕</button>
+        <button class="subtab-btn" data-act="第三幕">第三幕</button>
+      </div>
+
+      <!-- Detailed filters -->
+      <div class="controls" style="gap:8px;">
+        <select id="catRegionFilter"><option value="ALL">全部地区</option></select>
+        <select id="catTagFilter"><option value="ALL">全部流派 / 用途标签</option></select>
+        <select id="catTierFilter">
+          <option value="ALL">全部重要度</option>
+          <option value="CORE">⭐ 仅看核心必拿</option>
+          <option value="STRONG">🌟 核心 + 紫/金/蓝强力</option>
+        </select>
+        <select id="catSlotFilter"><option value="ALL">全部部位</option></select>
+        <select id="catOwnFilter">
+          <option value="ALL">全部获取状态</option>
+          <option value="MISSING">❗ 尚未入手 (查漏)</option>
+          <option value="OWNED">✅ 存档已持有</option>
+          <option value="WORLD">🌍 仍在地图/商人(Global定位)</option>
+        </select>
+        <input type="text" id="catSearch" placeholder="搜索装备名、被动效果、出处或 Stats ID..." style="min-width:250px;flex:1;" />
+      </div>
+    </div>
+
+    <div id="catRegionsWrap"></div>
+  </div>
+
+  <!-- Tab 3: Quests -->
+  <div id="tab-quests" class="tab-pane hidden">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div class="subtabs" id="questStatusTabs" style="margin-bottom:0;">
+          <button class="subtab-btn active" data-qstatus="active">进行中</button>
+          <button class="subtab-btn" data-qstatus="completed">已完成</button>
+          <button class="subtab-btn" data-qstatus="all">全部任务</button>
+          <button class="subtab-btn" data-qstatus="hidden">隐藏/底层触发器</button>
+        </div>
+        <input type="text" id="questSearch" placeholder="搜索任务名、QuestID 或步骤描述..." style="min-width:260px;" />
+      </div>
+    </div>
+    <div id="questsListWrap"></div>
+  </div>
+
+  <!-- Tab 4: Permanent Bonuses & Optional Presets -->
+  <div id="tab-milestones" class="tab-pane hidden">
+    <div class="card">
+      <h2 style="margin-bottom:8px;">💎 永久属性事件与全周目关键节点防漏</h2>
+      <div class="grid-2" id="permaGrid"></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+        <h2>🗺️ 主线/支线高价值易漏节点（自动关联存档任务与物品检测）</h2>
+        <select id="msFilter">
+          <option value="ALL">全部节点</option>
+          <option value="PENDING">❗ 尚未完成 / 待查漏</option>
+          <option value="DONE">✅ 已完成 / 已入手</option>
+        </select>
+      </div>
+      <div id="milestonesWrap"></div>
+    </div>
+    <div class="card">
+      <h2 style="margin-bottom:8px;">☠️ 荣誉模式高危 Boss 机制提醒</h2>
+      <div class="grid-3" id="bossGrid"></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+        <div>
+          <h2>🎯 参考流派配装预设（可选对照视图）</h2>
+          <div class="muted">可参考内置的 4 人荣誉流派配装，也可用上方「全装备图鉴」自由自定义流派标签。</div>
+        </div>
+        <div class="subtabs" id="buildSubtabs" style="margin-bottom:0;"></div>
+      </div>
+      <div id="buildMetaBox"></div>
+      <div id="buildTableWrap" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- Tab 5: Inventory & Diff -->
+  <div id="tab-inventory" class="tab-pane hidden">
+    <div class="card">
+      <h2 style="margin-bottom:8px;">🔍 存档增量对比（对比存档 A → 存档 B 新增进展）</h2>
+      <div class="controls" style="margin-bottom:10px;">
+        <span class="muted">基准存档 A：</span>
+        <select id="diffSelectA" style="max-width:280px;"></select>
+        <span class="muted">→ 目标存档 B：</span>
+        <select id="diffSelectB" style="max-width:280px;"></select>
+        <button class="btn btn-gold" id="btnRunDiff">对比变更</button>
+      </div>
+      <div id="diffOutput" class="muted">选择两个存档并点击「对比变更」（需本地服务运行中）。</div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+        <h2>🎒 队伍与营地持有贵重物品总览</h2>
+        <div class="controls">
+          <select id="invOwnerFilter"><option value="ALL">全部持有者</option></select>
+          <input type="text" id="invSearch" placeholder="筛选物品名称 / Stats ID..." />
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>持有者</th><th>物品名称 (官中)</th><th>稀有度</th><th>Stats ID</th></tr>
+        </thead>
+        <tbody id="invTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Tag Editor Modal -->
+<div class="modal-backdrop hidden" id="tagModal">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h2 id="tmTitle" style="margin:0;">编辑装备标注</h2>
+      <button class="btn btn-sm" id="tmClose">✕</button>
+    </div>
+    <div class="muted mono" id="tmId" style="margin-bottom:10px;"></div>
+    <div style="margin-bottom:10px;">
+      <label class="manual-chk" style="color:var(--gold);font-weight:700;">
+        <input type="checkbox" id="tmCore" /> ⭐ 标记为核心必拿 (T0 / 关键质变)
+      </label>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="muted" style="margin-bottom:4px;">所属阶段/地区调整：</div>
+      <select id="tmRegion" style="width:100%;"></select>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="muted" style="margin-bottom:4px;">📍 来源出处（留空则使用图鉴默认）：</div>
+      <input type="text" id="tmSource" style="width:100%;" placeholder="例如：Act 1 散塔林会勃姆商店购买..." />
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="muted" style="margin-bottom:4px;">⚡ 效果/属性描述补充（留空则使用系统解包面板）：</div>
+      <textarea id="tmEffect" rows="2" style="width:100%;" placeholder="可覆盖或补充详细效果说明..."></textarea>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="muted" style="margin-bottom:4px;">流派 / 用途标签（勾选或新增）：</div>
+      <div class="tag-check-grid" id="tmTagGrid"></div>
+      <div class="controls">
+        <input type="text" id="tmNewTag" placeholder="输入新流派标签，如：剑咏诗人 / 德鲁伊..." style="flex:1;" />
+        <button class="btn btn-sm" id="tmAddTag">+ 添加标签</button>
+      </div>
+    </div>
+    <div style="margin-bottom:12px;">
+      <div class="muted" style="margin-bottom:4px;">个人备注 / 获取路线提示：</div>
+      <textarea id="tmNote" rows="2" style="width:100%;" placeholder="写点自己习惯的获取方法或搭配备注..."></textarea>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button class="btn" id="tmReset">恢复默认</button>
+      <button class="btn btn-gold" id="tmSave">保存标注</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const LS_MANUAL_KEY = "bg3_workbench_manual_v1";
+  const LS_USERTAGS_KEY = "bg3_workbench_usertags_v1";
+  const DEFAULT_TAGS = [
+    "通用强力", "近战/暴击/圣武", "远程/潜行/刺客", "投掷流",
+    "法系/飞弹/敏锐", "光耀/回响/辅助", "武僧/徒手", "近战/常规", "功能/过渡"
+  ];
+  const REGIONS_LIST = [
+    { act: "序章", region: "序章 · 螺壳舰", order: 10 },
+    { act: "第一幕", region: "第一幕 · 翠绿林地 / 废墟沙滩", order: 21 },
+    { act: "第一幕", region: "第一幕 · 染疫村落 / 低语深处", order: 22 },
+    { act: "第一幕", region: "第一幕 · 晋升之路 / 散塔林会", order: 23 },
+    { act: "第一幕", region: "第一幕 · 地精营地 / 破碎圣所", order: 24 },
+    { act: "第一幕", region: "第一幕 · 阳谷湿地(鬼婆茶室)", order: 25 },
+    { act: "第一幕", region: "第一幕 · 幽暗地域(主区)", order: 26 },
+    { act: "第一幕", region: "第一幕 · 幽暗地域(复仇之炉)", order: 27 },
+    { act: "第一幕", region: "第一幕 · 荒野散落/地城区域", order: 28 },
+    { act: "第1.5幕", region: "第1.5幕 · 山隘 & 养育间", order: 29 },
+    { act: "第二幕", region: "第二幕 · 终焉光芒旅店", order: 41 },
+    { act: "第二幕", region: "第二幕 · 幽影之地 / 雷斯文小镇", order: 42 },
+    { act: "第二幕", region: "第二幕 · 莎尔试炼场", order: 43 },
+    { act: "第二幕", region: "第二幕 · 月出之塔 / 殖民地", order: 44 },
+    { act: "第三幕", region: "第三幕 · 利文顿 / 飞龙关", order: 51 },
+    { act: "第三幕", region: "第三幕 · 下城区 & 终章", order: 52 },
+    { act: "通用/待补录", region: "未指定地区 / 通用掉落池", order: 90 }
+  ];
+
+  let state = {
+    isLive: false,
+    saves: [],
+    current: null,
+    catalog: Array.isArray(window.__BG3_CATALOG__) ? window.__BG3_CATALOG__ : [],
+    userTags: loadUserTagsLocal(),
+    manualChecks: loadManualChecks(),
+    activeAct: "ALL",
+    activeBuildIdx: 0,
+    questFilter: "active",
+    allCollapsed: false,
+    editingItemId: null
+  };
+
+  function loadManualChecks() {
+    try { return JSON.parse(localStorage.getItem(LS_MANUAL_KEY) || "{}"); } catch { return {}; }
+  }
+  function saveManualCheck(id, val) {
+    if (val) state.manualChecks[id] = true; else delete state.manualChecks[id];
+    localStorage.setItem(LS_MANUAL_KEY, JSON.stringify(state.manualChecks));
+  }
+  function loadUserTagsLocal() {
+    try {
+      const obj = JSON.parse(localStorage.getItem(LS_USERTAGS_KEY) || "{}");
+      return { items: obj.items || {}, customTags: obj.customTags || [] };
+    } catch { return { items: {}, customTags: [] }; }
+  }
+  async function persistUserTags() {
+    localStorage.setItem(LS_USERTAGS_KEY, JSON.stringify(state.userTags));
+    if (state.isLive) {
+      try {
+        await fetch("/api/tags", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(state.userTags)
+        });
+      } catch (e) { /* ignore if old server not yet restarted */ }
+    }
+  }
+  function esc(s) {
+    return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function toArr(v) {
+    if (Array.isArray(v)) return v;
+    if (v === null || v === undefined || v === "") return [];
+    return [v];
+  }
+
+  function getEffectiveItem(item) {
+    const ov = (state.userTags.items && state.userTags.items[item.id]) || null;
+    const regName = ov && ov.region ? ov.region : item.region;
+    const regObj = REGIONS_LIST.find(r => r.region === regName);
+    const act = regObj ? regObj.act : item.act;
+    const regionOrder = regObj ? regObj.order : item.regionOrder;
+    const isCore = (ov && typeof ov.core === "boolean") ? ov.core : !!item.isCore;
+    const tags = toArr((ov && ov.tags !== undefined && ov.tags !== null) ? ov.tags : item.tags);
+    const note = (ov && ov.note) ? ov.note : "";
+    const source = (ov && ov.source) ? ov.source : (item.source || "");
+    const effect = (ov && ov.effect) ? ov.effect : (item.effect || "");
+    return { ...item, act, region: regName, regionOrder, isCore, tags, note, source, effect, hasOverride: !!ov };
+  }
+
+  function getSaveOwnership(itemId) {
+    const d = state.current;
+    if (!d) return { owned: false, owners: [], world: [] };
+    const ownMap = d.ownedOwnersMap || {};
+    const wMap = d.worldMap || {};
+    let owners = toArr(ownMap[itemId]);
+    if (owners.length === 0 && d.ownedItems) {
+      owners = Array.from(new Set(toArr(d.ownedItems).filter(x => x.stats === itemId).map(x => x.owner)));
+    }
+    const world = toArr(wMap[itemId]);
+    return { owned: owners.length > 0, owners, world };
+  }
+
+  async function init() {
+    bindEvents();
+    const isHttp = location.protocol.startsWith("http");
+    if (isHttp) {
+      try {
+        const [resSaves, resCat] = await Promise.all([
+          fetch("/api/saves"),
+          fetch("/api/catalog").catch(() => null)
+        ]);
+        if (resSaves.ok) {
+          const j = await resSaves.json();
+          if (resCat && resCat.ok) {
+            const cj = await resCat.json();
+            if (cj.ok && Array.isArray(cj.catalog)) state.catalog = cj.catalog;
+            if (cj.userTags && cj.userTags.items && Object.keys(cj.userTags.items).length > 0) {
+              state.userTags = {
+                items: { ...cj.userTags.items, ...state.userTags.items },
+                customTags: Array.from(new Set([...(cj.userTags.customTags || []), ...(state.userTags.customTags || [])]))
+              };
+            }
+          }
+          if (j.ok && j.saves) {
+            state.isLive = true;
+            state.saves = j.saves;
+            updateConnPill(true);
+            populateSaveSelectors();
+            if (state.saves.length > 0) {
+              await loadSave(state.saves[0].path, false);
+              return;
+            }
+          }
+        }
+      } catch (e) { console.warn("Live API unavailable, falling back to snapshot", e); }
+    }
+
+    if (window.__BG3_SNAPSHOT__ && window.__BG3_SNAPSHOT__.current) {
+      state.isLive = false;
+      state.saves = window.__BG3_SNAPSHOT__.saves || [];
+      state.current = window.__BG3_SNAPSHOT__.current;
+      state.thumbDataUrl = window.__BG3_SNAPSHOT__.thumbDataUrl || "";
+      updateConnPill(false);
+      populateSaveSelectors();
+      renderAll();
+    } else {
+      state.current = null;
+      updateConnPill(state.isLive);
+      if (!state.isLive) {
+        const pill = document.getElementById("connPill");
+        pill.className = "status-pill snap";
+        pill.textContent = "📚 纯图鉴 / 手动模式";
+      }
+      document.getElementById("subHeader").textContent = "纯图鉴与手动规划模式（未检测到本地存档或处于静态网页预览）；全装备图鉴、流派标签与手动勾选均可直接使用。";
+      const hint = document.getElementById("ovModeHint");
+      hint.style.display = "block";
+      hint.innerHTML = "当前未加载存档数据。你可以直接切换上方 <b>「全装备图鉴与地区查漏」</b> 或 <b>「永久增益 & 流派参考预设」</b> 浏览与手动勾选；如需自动识别本机 BG3 <code>.lsv</code> 存档，请在 Windows 下双击运行 <b>启动存档工作台.bat</b>。";
+      renderAll();
+      // Default to catalog tab when no save is loaded
+      const catBtn = document.querySelector('#mainTabs .tab-btn[data-tab="tab-catalog"]');
+      if (catBtn) catBtn.click();
+    }
+  }
+
+  function updateConnPill(live) {
+    const el = document.getElementById("connPill");
+    const hint = document.getElementById("ovModeHint");
+    if (live) {
+      el.className = "status-pill live";
+      el.textContent = "🟢 实时服务已连接";
+      hint.style.display = "none";
+    } else {
+      el.className = "status-pill snap";
+      el.textContent = "📄 离线快照模式";
+      hint.style.display = "block";
+      hint.innerHTML = "当前为直接打开 HTML 的离线快照模式。如需<b>实时切换历史存档、打完新存一键刷新、把标注写入本地 JSON 文件或对比存档</b>，请运行目录内的 <b>启动存档工作台.bat</b>。";
+    }
+    document.getElementById("btnForceReparse").disabled = !live;
+  }
+
+  function populateSaveSelectors() {
+    const sel = document.getElementById("saveSelect");
+    const selA = document.getElementById("diffSelectA");
+    const selB = document.getElementById("diffSelectB");
+    const html = state.saves.map((s, idx) =>
+      `<option value="${esc(s.path)}">${idx === 0 ? "★ " : ""}[${esc(s.type)}] ${esc(s.name)} (${esc(s.mtime.slice(5,16))})</option>`
+    ).join("");
+    sel.innerHTML = html;
+    selA.innerHTML = html;
+    selB.innerHTML = html;
+    if (state.saves.length > 1) selA.selectedIndex = 1;
+    if (state.current) sel.value = state.current.lsvPath;
+  }
+
+  async function loadSave(lsvPath, force = false) {
+    if (!state.isLive) return;
+    const btn = document.getElementById("btnRefresh");
+    btn.textContent = "⏳ 解析中...";
+    btn.disabled = true;
+    try {
+      const url = `/api/parse?path=${encodeURIComponent(lsvPath)}&force=${force ? "1" : "0"}`;
+      const res = await fetch(url);
+      const j = await res.json();
+      if (!j.ok) throw new Error(j.error || "解析失败");
+      state.current = j.data;
+      state.thumbDataUrl = `/api/thumb?key=${encodeURIComponent(j.data.cacheKey)}&t=${Date.now()}`;
+      renderAll();
+    } catch (err) {
+      alert("解析存档失败: " + err.message);
+    } finally {
+      btn.textContent = "🔄 刷新存档";
+      btn.disabled = false;
+    }
+  }
+
+  function bindEvents() {
+    document.querySelectorAll("#mainTabs .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#mainTabs .tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.add("hidden"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.remove("hidden");
+      });
+    });
+
+    document.getElementById("saveSelect").addEventListener("change", e => {
+      if (state.isLive) loadSave(e.target.value, false);
+      else alert("离线快照模式仅包含当前快照存档，请运行「启动存档工作台.bat」自由切换全部存档！");
+    });
+
+    document.getElementById("btnRefresh").addEventListener("click", async () => {
+      if (!state.isLive) { alert("请先运行「启动存档工作台.bat」开启实时服务。"); return; }
+      const res = await fetch("/api/saves");
+      const j = await res.json();
+      if (j.ok) {
+        state.saves = j.saves;
+        populateSaveSelectors();
+        await loadSave(document.getElementById("saveSelect").value || state.saves[0].path, false);
+      }
+    });
+
+    document.getElementById("btnForceReparse").addEventListener("click", () => {
+      if (state.isLive && state.current) loadSave(state.current.lsvPath, true);
+    });
+
+    // Catalog filters
+    document.querySelectorAll("#catActTabs .subtab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeAct = btn.dataset.act;
+        document.querySelectorAll("#catActTabs .subtab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("catRegionFilter").value = "ALL";
+        renderCatalogTab();
+      });
+    });
+    ["catRegionFilter", "catTagFilter", "catTierFilter", "catSlotFilter", "catOwnFilter"].forEach(id => {
+      document.getElementById(id).addEventListener("change", renderCatalogTab);
+    });
+    document.getElementById("catSearch").addEventListener("input", renderCatalogTab);
+    document.getElementById("btnToggleAllRegions").addEventListener("click", () => {
+      state.allCollapsed = !state.allCollapsed;
+      document.querySelectorAll("#catRegionsWrap .region-card").forEach(c => {
+        c.classList.toggle("collapsed", state.allCollapsed);
+      });
+    });
+
+    // Export / import user tags
+    document.getElementById("btnExportTags").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state.userTags, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "bg3_user_tags.json";
+      a.click();
+    });
+    document.getElementById("btnImportTags").addEventListener("click", () => document.getElementById("importTagsFile").click());
+    document.getElementById("importTagsFile").addEventListener("change", e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const obj = JSON.parse(r.result);
+          state.userTags = { items: obj.items || {}, customTags: obj.customTags || [] };
+          persistUserTags();
+          renderAll();
+          alert("已导入标注！");
+        } catch (err) { alert("JSON 格式无效: " + err.message); }
+      };
+      r.readAsText(f);
+    });
+
+    // Tag modal
+    document.getElementById("tmClose").addEventListener("click", closeTagModal);
+    document.getElementById("tmAddTag").addEventListener("click", () => {
+      const inp = document.getElementById("tmNewTag");
+      const val = inp.value.trim();
+      if (!val) return;
+      if (!state.userTags.customTags.includes(val) && !DEFAULT_TAGS.includes(val)) {
+        state.userTags.customTags.push(val);
+      }
+      renderModalTags(getCurrentModalSelectedTags().concat([val]));
+      inp.value = "";
+    });
+    document.getElementById("tmSave").addEventListener("click", saveTagModal);
+    document.getElementById("tmReset").addEventListener("click", () => {
+      if (!state.editingItemId) return;
+      delete state.userTags.items[state.editingItemId];
+      persistUserTags();
+      closeTagModal();
+      renderAll();
+    });
+
+    // Quests & Inventory & Diff
+    document.querySelectorAll("#questStatusTabs .subtab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#questStatusTabs .subtab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.questFilter = btn.dataset.qstatus;
+        renderQuestsTab();
+      });
+    });
+    document.getElementById("questSearch").addEventListener("input", renderQuestsTab);
+    document.getElementById("msFilter").addEventListener("change", renderMilestonesTab);
+    document.getElementById("invOwnerFilter").addEventListener("change", renderInventoryTab);
+    document.getElementById("invSearch").addEventListener("input", renderInventoryTab);
+    document.getElementById("btnRunDiff").addEventListener("click", runDiff);
+  }
+
+  function renderAll() {
+    if (state.current) {
+      renderOverview();
+      renderQuestsTab();
+      renderInventoryTab();
+    }
+    populateCatalogFilterOptions();
+    renderCatalogTab();
+    renderMilestonesTab();
+  }
+
+  function renderOverview() {
+    const d = state.current;
+    document.getElementById("ovSaveName").textContent = d.saveName || d.folderName;
+    const hb = document.getElementById("ovHonourBadge");
+    hb.className = "badge " + (d.isHonour ? "badge-done" : "badge-active");
+    hb.textContent = d.isHonour ? "🏆 荣誉模式 (Honour)" : (d.difficulty || []).join(", ");
+
+    const mb = document.getElementById("ovModBadge");
+    mb.className = "badge " + (!d.modded ? "badge-done" : "badge-miss");
+    mb.textContent = !d.modded ? "✅ Modded=False (成就安全)" : "⚠️ Modded=True";
+
+    const sub = d.party && d.party[0] ? d.party[0].subregionZh : "";
+    document.getElementById("ovRegion").textContent = `${d.levelZh}${sub ? " · " + sub : ""} · 游戏版本 ${d.gameVersion}`;
+
+    const thumbSrc = state.isLive ? `/api/thumb?key=${encodeURIComponent(d.cacheKey)}` : state.thumbDataUrl;
+    const tb = document.getElementById("thumbBox");
+    tb.innerHTML = thumbSrc ? `<img src="${thumbSrc}" alt="save thumbnail" />` : `<span class="muted">无缩略图</span>`;
+
+    const effCat = state.catalog.map(getEffectiveItem);
+    let ownedTotal = 0, coreTotal = 0, coreOwned = 0;
+    const actStats = {};
+    ["序章","第一幕","第1.5幕","第二幕","第三幕"].forEach(a => actStats[a] = { total:0, owned:0, coreTotal:0, coreOwned:0 });
+    effCat.forEach(it => {
+      const own = getSaveOwnership(it.id);
+      if (own.owned) ownedTotal++;
+      if (it.isCore) { coreTotal++; if (own.owned) coreOwned++; }
+      if (actStats[it.act]) {
+        actStats[it.act].total++;
+        if (own.owned) actStats[it.act].owned++;
+        if (it.isCore) { actStats[it.act].coreTotal++; if (own.owned) actStats[it.act].coreOwned++; }
+      }
+    });
+
+    document.getElementById("ovChips").innerHTML = `
+      <div class="chip">存档时间<strong>${esc(d.saveTime)}</strong></div>
+      <div class="chip">累计计时<strong>${esc(d.playTime)}</strong></div>
+      <div class="chip">任务完成<strong>${d.questStats.completed}</strong> / 进行中 <strong>${d.questStats.active}</strong></div>
+      <div class="chip">传送点解锁<strong>${(d.waypoints || []).length}</strong></div>
+      <div class="chip">核心必拿<strong>${coreOwned}</strong> / ${coreTotal}</div>
+      <div class="chip">图鉴已收录<strong>${ownedTotal}</strong> / ${effCat.length}</div>
+    `;
+    document.getElementById("ovCatStats").textContent = `全图鉴 ${effCat.length} 件装备（含 ${coreTotal} 件核心必拿）`;
+
+    document.getElementById("ovActProgress").innerHTML = Object.entries(actStats).map(([actName, st]) => {
+      const pct = st.coreTotal ? Math.round((st.coreOwned / st.coreTotal) * 100) : 0;
+      return `
+        <div class="party-card" style="cursor:pointer;" onclick="window.__jumpToAct('${esc(actName)}')">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3>${esc(actName)}</h3>
+            <span class="badge badge-core">核心 ${st.coreOwned}/${st.coreTotal}</span>
+          </div>
+          <div class="muted">全装备已拿 ${st.owned} / ${st.total}</div>
+          <div class="progress-outer"><div class="progress-inner" style="width:${pct}%"></div></div>
+        </div>
+      `;
+    }).join("");
+
+    // Party cards
+    const byOwner = {};
+    (d.ownedItems || []).forEach(it => {
+      if (!byOwner[it.owner]) byOwner[it.owner] = [];
+      byOwner[it.owner].push(it);
+    });
+    document.getElementById("partyGrid").innerHTML = (d.party || []).map(p => {
+      const items = (byOwner[p.name] || []).filter(x => x.rarity || x.stats.startsWith("MAG_") || x.stats.startsWith("PLA_") || x.stats.startsWith("CHA_"));
+      const pct = Math.min(100, Math.round((p.xpLevel / Math.max(1, p.xpLevel + 900)) * 100));
+      const tags = items.slice(0, 10).map(it =>
+        `<span class="item-tag rarity-${esc(it.rarity)}"><span class="text-${esc(it.rarity)}">${esc(it.zh)}</span></span>`
+      ).join("");
+      return `
+        <div class="party-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3>${esc(p.name)}</h3>
+            <span class="badge badge-active">Lv.${p.level}</span>
+          </div>
+          <div class="muted" style="color:#d4a754;font-weight:600;">${esc(p.classes)}</div>
+          <div class="muted">经验: ${p.xpLevel} (累计 ${p.xpTotal})</div>
+          <div class="xp-bar"><div class="xp-fill" style="width:${pct}%"></div></div>
+          <div style="margin-top:4px;">${tags || '<span class="muted">暂无特殊魔法装备</span>'}</div>
+        </div>
+      `;
+    }).join("");
+
+    document.getElementById("ovModsList").innerHTML = (d.mods || []).length
+      ? (d.mods || []).map(m => `<span class="item-tag">🧩 ${esc(m.name)}</span>`).join("")
+      : "未检测到第三方 Mod（原版纯净存档）";
+  }
+
+  window.__jumpToAct = function(actName) {
+    state.activeAct = actName;
+    document.querySelectorAll("#catActTabs .subtab-btn").forEach(b => b.classList.toggle("active", b.dataset.act === actName));
+    document.getElementById("catRegionFilter").value = "ALL";
+    document.querySelector('#mainTabs .tab-btn[data-tab="catalog"]').click();
+    renderCatalogTab();
+  };
+
+  function populateCatalogFilterOptions() {
+    const eff = state.catalog.map(getEffectiveItem);
+    const allTags = new Set(DEFAULT_TAGS.concat(state.userTags.customTags || []));
+    eff.forEach(it => (it.tags || []).forEach(t => allTags.add(t)));
+    const tagSel = document.getElementById("catTagFilter");
+    const prevTag = tagSel.value;
+    tagSel.innerHTML = `<option value="ALL">全部流派 / 用途标签</option>` +
+      Array.from(allTags).map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+    if (allTags.has(prevTag)) tagSel.value = prevTag;
+
+    const slots = Array.from(new Set(eff.map(x => x.slot)));
+    const slotSel = document.getElementById("catSlotFilter");
+    const prevSlot = slotSel.value;
+    slotSel.innerHTML = `<option value="ALL">全部部位</option>` +
+      slots.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+    if (slots.includes(prevSlot)) slotSel.value = prevSlot;
+  }
+
+  function renderCatalogTab() {
+    const eff = state.catalog.map(getEffectiveItem);
+    // Update region dropdown scoped to activeAct
+    const regSel = document.getElementById("catRegionFilter");
+    const prevReg = regSel.value;
+    const availRegs = [];
+    const seenReg = new Set();
+    eff.filter(it => state.activeAct === "ALL" || it.act === state.activeAct)
+      .sort((a,b) => a.regionOrder - b.regionOrder)
+      .forEach(it => { if (!seenReg.has(it.region)) { seenReg.add(it.region); availRegs.push(it.region); } });
+    regSel.innerHTML = `<option value="ALL">全部地区 (${availRegs.length})</option>` +
+      availRegs.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join("");
+    if (seenReg.has(prevReg)) regSel.value = prevReg;
+
+    const regF = regSel.value;
+    const tagF = document.getElementById("catTagFilter").value;
+    const tierF = document.getElementById("catTierFilter").value;
+    const slotF = document.getElementById("catSlotFilter").value;
+    const ownF = document.getElementById("catOwnFilter").value;
+    const kw = (document.getElementById("catSearch").value || "").trim().toLowerCase();
+
+    const filtered = eff.filter(it => {
+      if (state.activeAct !== "ALL" && it.act !== state.activeAct) return false;
+      if (regF !== "ALL" && it.region !== regF) return false;
+      if (tagF !== "ALL" && !(it.tags || []).includes(tagF)) return false;
+      if (tierF === "CORE" && !it.isCore) return false;
+      if (tierF === "STRONG" && !it.isCore && !["Legendary","VeryRare","Rare"].includes(it.rarity)) return false;
+      if (slotF !== "ALL" && it.slot !== slotF) return false;
+
+      const own = getSaveOwnership(it.id);
+      const manualDone = !!state.manualChecks["cat:" + it.id];
+      const isOwned = own.owned || manualDone;
+      if (ownF === "MISSING" && isOwned) return false;
+      if (ownF === "OWNED" && !isOwned) return false;
+      if (ownF === "WORLD" && (isOwned || own.world.length === 0)) return false;
+
+      if (kw) {
+        const hay = `${it.zh} ${it.id} ${it.effect} ${it.desc} ${it.source} ${it.note} ${(it.tags || []).join(" ")}`.toLowerCase();
+        if (!hay.includes(kw)) return false;
+      }
+      return true;
+    });
+
+    // Group by region
+    const groups = new Map();
+    filtered.forEach(it => {
+      if (!groups.has(it.region)) groups.set(it.region, { order: it.regionOrder, items: [] });
+      groups.get(it.region).items.push(it);
+    });
+    const sortedGroups = Array.from(groups.entries()).sort((a,b) => a[1].order - b[1].order);
+
+    let totalShownOwned = 0, totalShownCore = 0;
+    const html = sortedGroups.map(([regName, grp]) => {
+      const items = grp.items;
+      let regOwned = 0, regCore = 0, regCoreOwned = 0;
+      const rows = items.map(it => {
+        const own = getSaveOwnership(it.id);
+        const manualDone = !!state.manualChecks["cat:" + it.id];
+        if (own.owned || manualDone) regOwned++;
+        if (it.isCore) { regCore++; if (own.owned || manualDone) regCoreOwned++; }
+
+        let statusHtml = `<span class="badge badge-miss">⬜ 未获取</span>`;
+        if (own.owned) {
+          statusHtml = `<span class="badge badge-done">✅ 已持有 (${esc(own.owners.join(", "))})</span>`;
+        } else if (manualDone) {
+          statusHtml = `<span class="badge badge-active">☑️ 手动已拿</span>`;
+        } else if (own.world.length > 0) {
+          statusHtml = `<span class="badge">🌍 世界待拾 (${esc(own.world.join(","))})</span>`;
+        }
+
+        const tagPills = (it.tags || []).map(t =>
+          `<span class="tag-pill ${tagF === t || t === "通用强力" ? "hl" : ""}">${esc(t)}</span>`
+        ).join("");
+        const fxLine = it.effect ? `<div style="color:#e6eaf2;margin-bottom:3px;">⚡ ${esc(it.effect)}</div>` : "";
+        const descLine = it.desc ? `<div class="muted" style="font-size:11.5px;">${esc(it.desc)}</div>` : "";
+        const srcLine = it.source
+          ? `<div style="color:var(--gold);margin-bottom:3px;">📍 ${esc(it.source)}</div>`
+          : `<div class="muted" style="font-size:11.5px;margin-bottom:2px;">📍 暂未标明具体点位（可点左侧按钮补充）</div>`;
+
+        return `
+          <tr>
+            <td style="width:44px;text-align:center;">
+              <button class="star-btn ${it.isCore ? "on" : ""}" data-star="${esc(it.id)}" title="切换是否为核心必拿">★</button>
+            </td>
+            <td style="width:82px;"><span class="badge">${esc(it.slot)}</span></td>
+            <td style="min-width:200px;">
+              <div>
+                <span class="text-${esc(it.rarity)}" style="font-weight:700;">${esc(it.zh)}</span>
+                ${it.isCore ? `<span class="badge badge-core" style="margin-left:5px;">核心必拿</span>` : ""}
+              </div>
+              <div class="mono muted">${esc(it.id)}</div>
+              ${it.note ? `<div style="font-size:11.5px;color:#ffd166;margin-top:2px;">📝 ${esc(it.note)}</div>` : ""}
+            </td>
+            <td style="min-width:170px;">
+              <div>${tagPills}</div>
+              <button class="btn btn-sm" style="margin-top:4px;" data-edit="${esc(it.id)}">🏷️ 改标签/来源/效果</button>
+            </td>
+            <td style="min-width:290px;font-size:12px;color:#cbd2df;">
+              ${srcLine}${fxLine}${descLine || (!fxLine ? '<span class="muted">暂无说明</span>' : '')}
+            </td>
+            <td style="width:165px;">
+              <div>${statusHtml}</div>
+              ${!own.owned ? `<label class="manual-chk" style="margin-top:4px;"><input type="checkbox" data-catm="${esc(it.id)}" ${manualDone ? "checked" : ""}/> 手动标记已拿</label>` : ""}
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      totalShownOwned += regOwned;
+      totalShownCore += regCore;
+      return `
+        <div class="region-card ${state.allCollapsed ? "collapsed" : ""}">
+          <div class="region-head" onclick="this.parentElement.classList.toggle('collapsed')">
+            <div>
+              <strong style="color:var(--gold-bright);font-size:14px;">${esc(regName)}</strong>
+              <span class="muted" style="margin-left:8px;">共 ${items.length} 件</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="badge badge-core">核心 ${regCoreOwned}/${regCore}</span>
+              <span class="badge badge-done">已拿 ${regOwned}/${items.length}</span>
+              <span class="muted">▾</span>
+            </div>
+          </div>
+          <div class="region-body">
+            <table>
+              <thead>
+                <tr><th>核心</th><th>部位</th><th>装备名称</th><th>流派 / 用途标签</th><th>来源与效果说明</th><th>当前存档状态</th></tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    document.getElementById("catSummaryLine").textContent =
+      `当前筛选：${filtered.length} 件装备（含 ${totalShownCore} 件核心必拿 · 当前存档已持有/标记 ${totalShownOwned} 件）。星标/标签实时持久化！`;
+
+    const wrap = document.getElementById("catRegionsWrap");
+    wrap.innerHTML = html || `<div class="card muted">当前筛选条件下没有匹配装备。</div>`;
+
+    wrap.querySelectorAll("button[data-star]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.star;
+        const base = state.catalog.find(x => x.id === id);
+        const effItem = getEffectiveItem(base);
+        const ov = state.userTags.items[id] || {};
+        ov.core = !effItem.isCore;
+        state.userTags.items[id] = ov;
+        persistUserTags();
+        renderAll();
+      });
+    });
+    wrap.querySelectorAll("button[data-edit]").forEach(btn => {
+      btn.addEventListener("click", () => openTagModal(btn.dataset.edit));
+    });
+    wrap.querySelectorAll("input[data-catm]").forEach(chk => {
+      chk.addEventListener("change", () => {
+        saveManualCheck("cat:" + chk.dataset.catm, chk.checked);
+        renderCatalogTab();
+        renderOverview();
+      });
+    });
+  }
+
+  function openTagModal(itemId) {
+    const base = state.catalog.find(x => x.id === itemId);
+    if (!base) return;
+    const eff = getEffectiveItem(base);
+    state.editingItemId = itemId;
+    document.getElementById("tmTitle").textContent = `编辑标注：${eff.zh}`;
+    document.getElementById("tmId").textContent = `${eff.id} · ${eff.slot} · ${eff.rarity}`;
+    document.getElementById("tmCore").checked = !!eff.isCore;
+    document.getElementById("tmSource").value = eff.source || "";
+    document.getElementById("tmEffect").value = eff.effect || "";
+    document.getElementById("tmNote").value = eff.note || "";
+
+    const regSel = document.getElementById("tmRegion");
+    regSel.innerHTML = REGIONS_LIST.map(r => `<option value="${esc(r.region)}">${esc(r.region)}</option>`).join("");
+    regSel.value = eff.region;
+
+    renderModalTags(eff.tags || []);
+    document.getElementById("tagModal").classList.remove("hidden");
+  }
+
+  function renderModalTags(selectedTags) {
+    const allTags = Array.from(new Set(DEFAULT_TAGS.concat(state.userTags.customTags || []).concat(selectedTags)));
+    const grid = document.getElementById("tmTagGrid");
+    grid.innerHTML = allTags.map(t => `
+      <label class="tag-check">
+        <input type="checkbox" value="${esc(t)}" ${selectedTags.includes(t) ? "checked" : ""} />
+        <span>${esc(t)}</span>
+      </label>
+    `).join("");
+  }
+
+  function getCurrentModalSelectedTags() {
+    return Array.from(document.querySelectorAll("#tmTagGrid input:checked")).map(c => c.value);
+  }
+
+  function closeTagModal() {
+    state.editingItemId = null;
+    document.getElementById("tagModal").classList.add("hidden");
+  }
+
+  function saveTagModal() {
+    const id = state.editingItemId;
+    if (!id) return;
+    const base = state.catalog.find(x => x.id === id) || {};
+    const srcVal = document.getElementById("tmSource").value.trim();
+    const fxVal = document.getElementById("tmEffect").value.trim();
+    const ov = {
+      core: document.getElementById("tmCore").checked,
+      region: document.getElementById("tmRegion").value,
+      tags: getCurrentModalSelectedTags(),
+      note: document.getElementById("tmNote").value.trim()
+    };
+    if (srcVal && srcVal !== (base.source || "")) ov.source = srcVal;
+    if (fxVal && fxVal !== (base.effect || "")) ov.effect = fxVal;
+    state.userTags.items[id] = ov;
+    persistUserTags();
+    closeTagModal();
+    renderAll();
+  }
+
+  function renderQuestsTab() {
+    const d = state.current;
+    if (!d) return;
+    const kw = (document.getElementById("questSearch").value || "").trim().toLowerCase();
+    const list = (d.quests || []).filter(q => {
+      const isHidden = q.id.startsWith("HIDDEN_");
+      if (state.questFilter === "active" && (q.status !== "active" || isHidden)) return false;
+      if (state.questFilter === "completed" && (q.status !== "completed" || isHidden)) return false;
+      if (state.questFilter === "hidden" && !isHidden) return false;
+      if (kw) {
+        const hay = `${q.title} ${q.id} ${q.currentDesc} ${(q.steps || []).join(" ")}`.toLowerCase();
+        if (!hay.includes(kw)) return false;
+      }
+      return true;
+    });
+
+    document.getElementById("questsListWrap").innerHTML = list.map(q => {
+      const badge = q.status === "completed"
+        ? `<span class="badge badge-done">已完成</span>`
+        : (q.status === "active" ? `<span class="badge badge-active">进行中</span>` : `<span class="badge">${esc(q.status)}</span>`);
+      const stepsHtml = (q.stepDetails || []).map(sd =>
+        `<div class="step-row">• <span class="mono" style="color:var(--gold)">${esc(sd.id)}</span> ${sd.desc ? "— " + esc(sd.desc) : ""}</div>`
+      ).join("");
+      return `
+        <div class="quest-card">
+          <div class="quest-head" onclick="this.parentElement.classList.toggle('open')">
+            <div>
+              <strong>${esc(q.title)}</strong>
+              <span class="mono muted" style="margin-left:8px;">${esc(q.id)}</span>
+              ${q.protoCat ? `<span class="badge" style="margin-left:6px;">${esc(q.protoCat)}</span>` : ""}
+            </div>
+            <div>${badge} <span class="muted" style="margin-left:6px;">(${(q.steps || []).length} 步 ▾)</span></div>
+          </div>
+          ${q.currentDesc ? `<div class="muted" style="margin-top:5px;">当前进展：${esc(q.currentDesc)}</div>` : ""}
+          <div class="quest-steps">${stepsHtml || '<span class="muted">无步骤详情</span>'}</div>
+        </div>
+      `;
+    }).join("") || `<div class="card muted">未匹配到任务。</div>`;
+  }
+
+  function renderMilestonesTab() {
+    const d = state.current || window.__BG3_CHECKLIST__;
+    if (!d) return;
+
+    document.getElementById("permaGrid").innerHTML = (d.permaBonuses || []).map(p => {
+      const mkey = `perma:${p.id}`;
+      const manual = !!state.manualChecks[mkey];
+      const badge = p.acquired
+        ? `<span class="badge badge-done">✅ 已获取 (${esc((p.evidence || []).join(", "))})</span>`
+        : (manual ? `<span class="badge badge-active">☑️ 手动已标记</span>` : `<span class="badge badge-miss">⬜ 尚未获取</span>`);
+      return `
+        <div class="party-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <h3><span class="badge">${esc(p.act)}</span> ${esc(p.name)}</h3>
+            ${badge}
+          </div>
+          <div style="font-size:12px;color:#d4a754;">参考分配：<b>${esc(p.target)}</b></div>
+          <div class="muted">${esc(p.detail)}</div>
+          <div class="warn-box">⚠️ ${esc(p.warning)}</div>
+          <div><label class="manual-chk"><input type="checkbox" data-mkey="${esc(mkey)}" ${manual ? "checked" : ""}/> 手动标记已完成</label></div>
+        </div>
+      `;
+    }).join("");
+
+    const mf = document.getElementById("msFilter").value;
+    const msRows = (d.milestones || []).filter(m => {
+      const mkey = `ms:${m.id}`;
+      const manual = !!state.manualChecks[mkey];
+      const isDone = m.state === "completed" || manual;
+      if (mf === "PENDING") return !isDone;
+      if (mf === "DONE") return isDone;
+      return true;
+    }).map(m => {
+      const mkey = `ms:${m.id}`;
+      const manual = !!state.manualChecks[mkey];
+      let stBadge = `<span class="badge badge-miss">⬜ 待查漏</span>`;
+      if (m.state === "completed") stBadge = `<span class="badge badge-done">✅ 已完成</span>`;
+      else if (manual) stBadge = `<span class="badge badge-active">☑️ 手动已完成</span>`;
+      else if (m.state === "active") stBadge = `<span class="badge badge-active">⏳ 进行中</span>`;
+      return `
+        <div class="quest-card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <span class="badge">${esc(m.act)}</span>
+              <strong style="margin-left:6px;">${esc(m.name)}</strong>
+              <span class="muted" style="margin-left:8px;">📍 ${esc(m.where)}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              ${stBadge}
+              <label class="manual-chk"><input type="checkbox" data-mkey="${esc(mkey)}" ${manual ? "checked" : ""}/> 已清</label>
+            </div>
+          </div>
+          <div class="muted" style="margin-top:5px;">🎁 <b>关键奖励：</b>${esc(m.reward)} ${m.evidence && m.evidence.length ? `· <span style="color:var(--green)">[检测依据: ${esc(m.evidence.join(", "))}]</span>` : ''}</div>
+          <div class="muted" style="color:#f6dca6;margin-top:2px;">⚠️ <b>避坑：</b>${esc(m.warn)}</div>
+        </div>
+      `;
+    }).join("");
+    document.getElementById("milestonesWrap").innerHTML = msRows || `<div class="muted">无记录。</div>`;
+
+    document.querySelectorAll('#tab-milestones input[data-mkey]').forEach(chk => {
+      chk.addEventListener("change", () => {
+        saveManualCheck(chk.dataset.mkey, chk.checked);
+        renderMilestonesTab();
+      });
+    });
+
+    document.getElementById("bossGrid").innerHTML = (d.bossTips || []).map(bt => `
+      <div class="party-card">
+        <div><span class="badge badge-warn">${esc(bt.act)}</span> <strong style="margin-left:4px;">${esc(bt.boss)}</strong></div>
+        <div class="muted">${esc(bt.tip)}</div>
+      </div>
+    `).join("");
+
+    // Render Optional Build Preset Section
+    const builds = d.builds || [];
+    const stWrap = document.getElementById("buildSubtabs");
+    stWrap.innerHTML = builds.map((b, i) => {
+      const cntTxt = b.summary
+        ? `${b.summary.owned}/${b.summary.total}`
+        : `${Object.values(b.acts || {}).reduce((s, a) => s + a.length, 0)}件`;
+      return `<button class="subtab-btn ${i === state.activeBuildIdx ? "active" : ""}" data-bidx="${i}">${esc(b.name)} (${cntTxt})</button>`;
+    }).join("");
+    stWrap.querySelectorAll(".subtab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeBuildIdx = Number(btn.dataset.bidx);
+        renderMilestonesTab();
+      });
+    });
+    if (builds[state.activeBuildIdx]) {
+      const b = builds[state.activeBuildIdx];
+      document.getElementById("buildMetaBox").innerHTML = `
+        <div class="muted"><b>路线：</b>${esc(b.progression)}</div>
+        <div class="muted"><b>加点参考：</b>${esc(b.statsPre)} → ${esc(b.statsPost)}</div>
+      `;
+      const rows = Object.entries(b.acts || {}).flatMap(([actName, items]) => items.map(it => `
+        <tr>
+          <td><span class="badge">${esc(actName)}</span></td>
+          <td><b>${esc(it.slot)}</b></td>
+          <td style="${it.core ? 'color:#f0bc52;font-weight:700;' : ''}">${esc(it.name)}</td>
+          <td>${it.owned ? `<span class="badge badge-done">✅ ${esc((it.owners||[]).join(","))}</span>` : `<span class="badge">⬜ 未拿</span>`}</td>
+          <td class="muted">${esc(it.where)}</td>
+        </tr>
+      `)).join("");
+      document.getElementById("buildTableWrap").innerHTML = `<table><thead><tr><th>阶段</th><th>部位</th><th>装备</th><th>状态</th><th>出处</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+  }
+
+  function renderInventoryTab() {
+    const d = state.current;
+    if (!d) return;
+    const ownerSel = document.getElementById("invOwnerFilter");
+    const prevVal = ownerSel.value;
+    const owners = Array.from(new Set((d.ownedItems || []).map(i => i.owner)));
+    ownerSel.innerHTML = `<option value="ALL">全部持有者 (${(d.ownedItems || []).length})</option>` +
+      owners.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join("");
+    if (owners.includes(prevVal)) ownerSel.value = prevVal;
+
+    const kw = (document.getElementById("invSearch").value || "").trim().toLowerCase();
+    const of = ownerSel.value;
+    const rows = (d.ownedItems || []).filter(it => {
+      if (of !== "ALL" && it.owner !== of) return false;
+      if (kw && !`${it.zh} ${it.stats} ${it.owner}`.toLowerCase().includes(kw)) return false;
+      return true;
+    }).map(it => `
+      <tr>
+        <td><b>${esc(it.owner)}</b></td>
+        <td class="text-${esc(it.rarity)}" style="font-weight:700;">${esc(it.zh)}</td>
+        <td><span class="badge rarity-${esc(it.rarity)}">${esc(it.rarity || "普通/剧情")}</span></td>
+        <td class="mono muted">${esc(it.stats)}</td>
+      </tr>
+    `).join("");
+    document.getElementById("invTbody").innerHTML = rows || `<tr><td colspan="4" class="muted">无匹配物品</td></tr>`;
+  }
+
+  async function runDiff() {
+    if (!state.isLive) { alert("存档对比需运行「启动存档工作台.bat」开启本地服务。"); return; }
+    const a = document.getElementById("diffSelectA").value;
+    const b = document.getElementById("diffSelectB").value;
+    const out = document.getElementById("diffOutput");
+    out.textContent = "⏳ 正在解析并对比两个存档...";
+    try {
+      const res = await fetch(`/api/diff?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}`);
+      const j = await res.json();
+      if (!j.ok) throw new Error(j.error);
+      out.innerHTML = `
+        <div style="margin-bottom:8px;">对比：<b>${esc(j.aName)}</b> (${esc(j.aTime)}) → <b>${esc(j.bName)}</b> (${esc(j.bTime)})</div>
+        <div class="grid-3">
+          <div class="party-card">
+            <h3>✅ 新完成任务 (${j.newCompletedQuests.length})</h3>
+            ${j.newCompletedQuests.map(q => `<div style="font-size:12px;">• ${esc(q.title)} <span class="mono muted">${esc(q.id)}</span></div>`).join("") || '<span class="muted">无</span>'}
+          </div>
+          <div class="party-card">
+            <h3>📌 推进/新增任务 (${j.progressedQuests.length})</h3>
+            ${j.progressedQuests.map(q => `<div style="font-size:12px;">• <b>${esc(q.title)}</b> → ${esc(q.step)}</div>`).join("") || '<span class="muted">无</span>'}
+          </div>
+          <div class="party-card">
+            <h3>🎒 新获得关键物品 (${j.newItems.length})</h3>
+            ${j.newItems.map(it => `<div style="font-size:12px;">• [${esc(it.owner)}] <b class="text-${esc(it.rarity)}">${esc(it.zh)}</b></div>`).join("") || '<span class="muted">无</span>'}
+          </div>
+        </div>
+      `;
+    } catch (e) {
+      out.textContent = "对比失败：" + e.message;
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
