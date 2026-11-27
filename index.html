@@ -10,6 +10,7 @@
   <script src="vendor/pinyin-pro.js"></script>
   <script src="data/catalog.js"></script>
   <script src="data/guide_checklist.js"></script>
+  <script src="data/demo_snapshot.js"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -246,6 +247,60 @@
       display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: #8e97a8; cursor: pointer;
     }
     .ui-chk input { accent-color: #d4a754; width: 14px; height: 14px; cursor: pointer; }
+    .header-save-select { width: 290px; max-width: 100%; }
+    .diff-sel { width: 280px; max-width: 100%; }
+    .quest-seg { width: 420px; max-width: 100%; }
+    .quest-search { width: 280px; max-width: 100%; }
+    .inv-owner-sel { width: 170px; max-width: 100%; }
+    .inv-search-in { width: 220px; max-width: 100%; }
+    .mobile-scroll-x { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    @media (max-width: 768px) {
+      .app-shell { padding: 10px 10px 30px; }
+      .brand-title { font-size: 16.5px; }
+      .header-save-select, .diff-sel, .quest-seg, .quest-search, .inv-owner-sel, .inv-search-in {
+        width: 100% !important;
+      }
+      .act-segment .n-tabs-rail {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+        height: auto !important;
+        padding: 4px !important;
+      }
+      .act-segment .n-tabs-tab-wrapper { width: 100% !important; flex: none !important; }
+      .act-segment .n-tabs-tab { padding: 5px 4px !important; font-size: 11.5px !important; }
+      .act-segment .n-tabs-capsule { display: none !important; }
+      .region-panel-hd { padding: 9px 10px; gap: 6px; }
+      .region-panel-bd { padding: 4px 6px 8px; }
+      .fast-tbl thead { display: none; }
+      .fast-tbl, .fast-tbl tbody { display: block; width: 100%; }
+      .fast-tbl tbody tr {
+        display: block;
+        padding: 10px 6px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      }
+      .fast-tbl tbody tr:last-child { border-bottom: none; }
+      .fast-tbl td {
+        display: block;
+        width: 100% !important;
+        padding: 3px 2px;
+        border-bottom: none;
+      }
+      .fast-tbl tbody tr > td:first-child:has(.ui-star) {
+        display: inline-block;
+        width: auto !important;
+        vertical-align: middle;
+        padding: 0 4px 4px 0;
+      }
+      .fast-tbl tbody tr > td.slot-cell {
+        display: inline-block;
+        width: auto !important;
+        vertical-align: middle;
+        padding: 0 0 4px 0;
+      }
+      .meta-row { flex-wrap: wrap; }
+      .sandbox-slot-row { grid-template-columns: 66px 1fr; gap: 6px; padding: 5px; }
+    }
     [v-cloak] { display: none; }
   </style>
 </head>
@@ -273,15 +328,19 @@
             :options="saveOptions"
             filterable
             size="small"
-            style="width: 290px;"
-            placeholder="选择本地存档..."
+            class="header-save-select"
+            placeholder="选择存档或切换模式..."
             @update:value="onSelectSave"
           />
-          <n-button type="primary" size="small" :loading="loadingSave" @click="refreshSaves">
+          <n-button v-if="!isLive && hasStaticDemo" type="warning" secondary size="small" @click="toggleStaticSaveMode">
+            <template #icon><l-icon :name="currentSave ? 'Layers' : 'Play'" :size="14" /></template>
+            {{ currentSave ? '切到纯空白图鉴' : '载入示例存档' }}
+          </n-button>
+          <n-button v-if="isLive" type="primary" size="small" :loading="loadingSave" @click="refreshSaves">
             <template #icon><l-icon name="RefreshCw" :size="14" /></template>
             刷新存档
           </n-button>
-          <n-button secondary size="small" :disabled="!isLive || !currentSave" :loading="forceLoading" @click="forceReparse">
+          <n-button v-if="isLive" secondary size="small" :disabled="!currentSave" :loading="forceLoading" @click="forceReparse">
             <template #icon><l-icon name="Zap" :size="14" /></template>
             重解析
           </n-button>
@@ -321,7 +380,7 @@
                 <div style="font-size:12.5px;color:#9aa3b2;margin-bottom:10px;">
                   {{ currentSave.levelZh }}{{ partySubregion ? ' · ' + partySubregion : '' }} · 游戏版本 {{ currentSave.gameVersion }}
                 </div>
-                <n-descriptions bordered :column="3" size="small" label-placement="left" class="tabular">
+                <n-descriptions bordered :column="isMobile ? 1 : 3" size="small" label-placement="left" class="tabular">
                   <n-descriptions-item label="存档时间">{{ currentSave.saveTime }}</n-descriptions-item>
                   <n-descriptions-item label="累计计时">{{ currentSave.playTime }}</n-descriptions-item>
                   <n-descriptions-item label="任务进度">完成 {{ currentSave.questStats.completed }} / 进行中 {{ currentSave.questStats.active }}</n-descriptions-item>
@@ -330,7 +389,12 @@
                   <n-descriptions-item label="全图鉴已收录">{{ overviewStats.ownedTotal }} / {{ overviewStats.total }}</n-descriptions-item>
                 </n-descriptions>
                 <n-alert v-if="!isLive" type="warning" size="small" style="margin-top:10px;" :show-icon="false">
-                  当前为离线快照模式。如需实时切换历史存档、保存新进度或把标签写入本地 JSON，请双击运行目录内的 <b>启动存档工作台.bat</b>。
+                  <template v-if="isDemoMode">
+                    当前为 <b>在线示例荣誉存档</b>（第1幕 · 散塔林会地下室，已脱敏不含隐私路径）。可点顶部<b>「切到纯空白图鉴」</b>清空已持有状态做空白规划，或在 Windows 下载运行 <b>启动存档工作台.bat</b> 自动解析你自己的 <code>.lsv</code> 存档。
+                  </template>
+                  <template v-else>
+                    当前为离线快照模式。如需实时切换历史存档、保存新进度或把标签写入本地 JSON，请双击运行目录内的 <b>启动存档工作台.bat</b>。
+                  </template>
                 </n-alert>
               </div>
             </div>
@@ -484,11 +548,12 @@
         </template>
 
         <n-card v-else size="large">
-          <n-empty description="未检测到本机存档数据（当前为纯图鉴 / 手动规划模式）">
+          <n-empty description="当前处于纯图鉴空白规划模式（零持有记录，适合对照自身游戏手动勾选）">
             <template #extra>
-              <n-space justify="center">
-                <n-button type="primary" @click="activeTab = 'catalog'">浏览 572 件全装备图鉴</n-button>
-                <n-button secondary @click="activeTab = 'milestones'">查看永久增益与流派预设</n-button>
+              <n-space justify="center" wrap>
+                <n-button type="primary" @click="activeTab = 'catalog'">浏览 572 件全装备与商人图鉴</n-button>
+                <n-button secondary @click="activeTab = 'loadout'">打开 4 人配装沙盘</n-button>
+                <n-button v-if="hasStaticDemo" type="warning" secondary @click="toggleStaticSaveMode">载入示例荣誉存档预览</n-button>
               </n-space>
             </template>
           </n-empty>
@@ -534,7 +599,7 @@
             </n-space>
           </div>
 
-          <n-tabs v-model:value="activeAct" type="segment" size="small" style="margin-bottom: 12px;" @update:value="onActChange">
+          <n-tabs v-model:value="activeAct" type="segment" size="small" class="act-segment" style="margin-bottom: 12px;" @update:value="onActChange">
             <n-tab name="ALL" tab="全部阶段" />
             <n-tab name="序章" tab="序章" />
             <n-tab name="第一幕" tab="第一幕" />
@@ -726,13 +791,13 @@
         <template v-if="currentSave">
           <n-card size="small" style="margin-bottom: 12px;">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-              <n-tabs v-model:value="questFilter" type="segment" size="small" style="width: 420px;max-width:100%;">
+              <n-tabs v-model:value="questFilter" type="segment" size="small" class="quest-seg">
                 <n-tab name="active" tab="进行中" />
                 <n-tab name="completed" tab="已完成" />
                 <n-tab name="all" tab="全部任务" />
                 <n-tab name="hidden" tab="隐藏/底层触发器" />
               </n-tabs>
-              <n-input v-model:value="questSearch" size="small" clearable placeholder="搜索任务名、QuestID 或步骤描述..." style="width: 280px;">
+              <n-input v-model:value="questSearch" size="small" clearable placeholder="搜索任务名、QuestID 或步骤描述..." class="quest-search">
                 <template #prefix><l-icon name="Search" :size="13" /></template>
               </n-input>
             </div>
@@ -875,23 +940,25 @@
                 <n-descriptions-item label="成长路线">{{ activeBuild.progression }}</n-descriptions-item>
                 <n-descriptions-item label="属性加点">{{ activeBuild.statsPre }} → {{ activeBuild.statsPost }}</n-descriptions-item>
               </n-descriptions>
-              <n-table size="small" :bordered="false" :single-line="true">
-                <thead>
-                  <tr><th style="width:90px;">阶段</th><th style="width:95px;">部位</th><th style="width:220px;">装备</th><th style="width:150px;">状态</th><th>出处</th></tr>
-                </thead>
-                <tbody>
-                  <tr v-for="(row, ridx) in activeBuildRows" :key="ridx">
-                    <td><n-tag size="tiny">{{ row.actName }}</n-tag></td>
-                    <td><strong>{{ row.slot }}</strong></td>
-                    <td :style="row.core ? 'color:#f0bc52;font-weight:700;' : ''">{{ row.name }}</td>
-                    <td>
-                      <n-tag v-if="row.owned" type="success" size="tiny" :bordered="false">已持有 ({{ (row.owners || []).join(',') }})</n-tag>
-                      <n-tag v-else type="default" size="tiny" :bordered="false">未拿 / 待查</n-tag>
-                    </td>
-                    <td style="color:#9aa3b2;font-size:12px;">{{ row.where }}</td>
-                  </tr>
-                </tbody>
-              </n-table>
+              <div class="mobile-scroll-x">
+                <n-table size="small" :bordered="false" :single-line="true" style="min-width:600px;">
+                  <thead>
+                    <tr><th style="width:90px;">阶段</th><th style="width:95px;">部位</th><th style="width:220px;">装备</th><th style="width:150px;">状态</th><th>出处</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="(row, ridx) in activeBuildRows" :key="ridx">
+                      <td><n-tag size="tiny">{{ row.actName }}</n-tag></td>
+                      <td><strong>{{ row.slot }}</strong></td>
+                      <td :style="row.core ? 'color:#f0bc52;font-weight:700;' : ''">{{ row.name }}</td>
+                      <td>
+                        <n-tag v-if="row.owned" type="success" size="tiny" :bordered="false">已持有 ({{ (row.owners || []).join(',') }})</n-tag>
+                        <n-tag v-else type="default" size="tiny" :bordered="false">未拿 / 待查</n-tag>
+                      </td>
+                      <td style="color:#9aa3b2;font-size:12px;">{{ row.where }}</td>
+                    </tr>
+                  </tbody>
+                </n-table>
+              </div>
             </template>
           </n-card>
         </template>
@@ -907,10 +974,10 @@
           <template #header>存档增量对比（对比存档 A → 存档 B 新增进展）</template>
           <n-space align="center" :size="10" wrap style="margin-bottom: 10px;">
             <n-text depth="3" style="font-size:12.5px;">基准存档 A</n-text>
-            <n-select v-model:value="diffPathA" :options="saveOptions" filterable size="small" style="width: 280px;" />
+            <n-select v-model:value="diffPathA" :options="saveOptions" filterable size="small" class="diff-sel" />
             <l-icon name="ArrowRight" :size="15" />
             <n-text depth="3" style="font-size:12.5px;">目标存档 B</n-text>
-            <n-select v-model:value="diffPathB" :options="saveOptions" filterable size="small" style="width: 280px;" />
+            <n-select v-model:value="diffPathB" :options="saveOptions" filterable size="small" class="diff-sel" />
             <n-button type="primary" size="small" :loading="diffLoading" @click="runDiff">
               <template #icon><l-icon name="GitCompare" :size="14" /></template>
               对比变更
@@ -953,19 +1020,21 @@
         <n-card size="small">
           <template #header>队伍与营地持有贵重物品总览</template>
           <template #header-extra>
-            <n-space :size="8">
-              <n-select v-model:value="invOwner" :options="invOwnerOptions" size="small" style="width: 170px;" />
-              <n-input v-model:value="invSearch" size="small" clearable placeholder="筛选物品名 / Stats ID..." style="width: 220px;" />
+            <n-space :size="8" wrap>
+              <n-select v-model:value="invOwner" :options="invOwnerOptions" size="small" class="inv-owner-sel" />
+              <n-input v-model:value="invSearch" size="small" clearable placeholder="筛选物品名 / Stats ID..." class="inv-search-in" />
             </n-space>
           </template>
-          <n-data-table
-            v-if="currentSave"
-            :columns="invColumns"
-            :data="filteredInvItems"
-            :pagination="{ pageSize: 40 }"
-            size="small"
-            :bordered="false"
-          />
+          <div v-if="currentSave" class="mobile-scroll-x">
+            <n-data-table
+              :columns="invColumns"
+              :data="filteredInvItems"
+              :pagination="{ pageSize: 40 }"
+              size="small"
+              :bordered="false"
+              style="min-width:540px;"
+            />
+          </div>
           <n-empty v-else description="加载存档后可查看全队与旅人箱物品清单" />
         </n-card>
       </n-tab-pane>
@@ -1014,8 +1083,8 @@
             <n-card size="small" style="height:100%;background:#12161f;">
               <template #header>
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <n-input v-model:value="member.name" size="small" style="width:130px;font-weight:700;" @update:value="persistLoadout" />
-                  <n-input v-model:value="member.role" size="small" style="width:200px;" placeholder="定位 / 流派备注..." @update:value="persistLoadout" />
+                  <n-input v-model:value="member.name" size="small" style="width:128px;font-weight:700;" @update:value="persistLoadout" />
+                  <n-input v-model:value="member.role" size="small" style="flex:1;min-width:140px;max-width:240px;" placeholder="定位 / 流派备注..." @update:value="persistLoadout" />
                 </div>
               </template>
               <div v-for="sl in LOADOUT_SLOTS" :key="sl.key" class="sandbox-slot-row" :class="{ conflict: isLoadoutSlotConflicted(member.slots[sl.key]) }">
@@ -1091,7 +1160,7 @@
 
 <script>
 (function() {
-  const { createApp, ref, reactive, computed, watch, onMounted, h } = Vue;
+  const { createApp, ref, reactive, computed, watch, onMounted, onUnmounted, h } = Vue;
   const { darkTheme, useMessage } = naive;
 
   const LS_MANUAL_KEY = "bg3_workbench_manual_v1";
@@ -1219,7 +1288,10 @@
         try { return JSON.parse(localStorage.getItem(key) || "null") || fallback; } catch { return fallback; }
       }
 
+      const isMobile = ref(typeof window !== "undefined" ? window.innerWidth <= 768 : false);
       const isLive = ref(false);
+      const isDemoMode = ref(false);
+      const hasStaticDemo = computed(() => !!(window.__BG3_SNAPSHOT__ || window.__BG3_DEMO_SNAPSHOT__));
       const loadingSave = ref(false);
       const forceLoading = ref(false);
       const saves = ref([]);
@@ -1286,9 +1358,10 @@
         if (currentSave.value) return "全量装备地区图鉴 · 核心必拿 & 多流派标签体系 · 任务进度 & 存档查漏对比";
         return "纯图鉴与手动规划模式（未检测到本地存档或处于静态预览）；572 件全装备图鉴、流派标签与手动勾选均可直接使用。";
       });
-      const connTagType = computed(() => isLive.value ? "success" : "warning");
+      const connTagType = computed(() => isLive.value ? "success" : (isDemoMode.value ? "info" : "warning"));
       const connPillText = computed(() => {
         if (isLive.value) return "实时服务已连接";
+        if (isDemoMode.value) return "示例存档预览";
         if (currentSave.value) return "离线快照模式";
         return "纯图鉴 / 手动模式";
       });
@@ -1835,9 +1908,61 @@
         }
       }
 
+      function applyStaticSnapshot(snapObj, isDemoFlag = false) {
+        if (!snapObj || !snapObj.current) return false;
+        isLive.value = false;
+        isDemoMode.value = !!isDemoFlag;
+        const baseSaves = Array.isArray(snapObj.saves) ? snapObj.saves.slice() : [];
+        if (isDemoFlag && !baseSaves.some(s => s.path === "demo://empty")) {
+          baseSaves.push({ type: "图鉴", name: "纯图鉴空白规划模式 (零持有记录)", mtime: "", path: "demo://empty" });
+        }
+        saves.value = baseSaves;
+        currentSave.value = snapObj.current;
+        thumbUrl.value = snapObj.thumbDataUrl || "";
+        if (baseSaves.length > 0) {
+          selectedSavePath.value = baseSaves[0].path;
+          diffPathB.value = baseSaves[0].path;
+          diffPathA.value = baseSaves[0].path;
+        }
+        return true;
+      }
+
+      function toggleStaticSaveMode() {
+        if (isLive.value) return;
+        if (currentSave.value) {
+          currentSave.value = null;
+          thumbUrl.value = "";
+          isDemoMode.value = false;
+          selectedSavePath.value = "demo://empty";
+          message.info("已切换至纯图鉴空白模式（零持有记录）");
+        } else {
+          const snap = window.__BG3_SNAPSHOT__ || window.__BG3_DEMO_SNAPSHOT__;
+          if (snap && snap.current) {
+            applyStaticSnapshot(snap, !window.__BG3_SNAPSHOT__);
+            message.success("已载入示例荣誉存档预览");
+          }
+        }
+      }
+
       function onSelectSave(val) {
-        if (isLive.value) loadSave(val, false);
-        else message.warning("离线快照模式仅含单存档，请运行「启动存档工作台.bat」自由切换全部存档");
+        if (isLive.value) {
+          loadSave(val, false);
+          return;
+        }
+        if (val === "demo://empty") {
+          currentSave.value = null;
+          thumbUrl.value = "";
+          isDemoMode.value = false;
+          message.info("已切换至纯图鉴空白模式");
+          return;
+        }
+        const snap = window.__BG3_SNAPSHOT__ || window.__BG3_DEMO_SNAPSHOT__;
+        if (snap && snap.current) {
+          applyStaticSnapshot(snap, !window.__BG3_SNAPSHOT__);
+          message.success("已切换至示例荣誉存档");
+          return;
+        }
+        message.warning("离线快照模式仅含单存档，请运行「启动存档工作台.bat」自由切换全部存档");
       }
 
       async function refreshSaves() {
@@ -2107,8 +2232,13 @@
         }
       }, { flush: "post", immediate: true });
 
+      function onViewportResize() {
+        isMobile.value = window.innerWidth <= 768;
+      }
+
       onMounted(async () => {
-        if (location.protocol.startsWith("http")) {
+        window.addEventListener("resize", onViewportResize);
+        if (location.protocol.startsWith("http") && (location.hostname === "127.0.0.1" || location.hostname === "localhost")) {
           try {
             const [resSaves, resCat] = await Promise.all([
               fetch("/api/saves"),
@@ -2142,15 +2272,11 @@
         }
 
         if (window.__BG3_SNAPSHOT__ && window.__BG3_SNAPSHOT__.current) {
-          isLive.value = false;
-          saves.value = window.__BG3_SNAPSHOT__.saves || [];
-          currentSave.value = window.__BG3_SNAPSHOT__.current;
-          thumbUrl.value = window.__BG3_SNAPSHOT__.thumbDataUrl || "";
-          if (saves.value.length > 0) {
-            selectedSavePath.value = saves.value[0].path;
-            diffPathB.value = saves.value[0].path;
-            diffPathA.value = saves.value.length > 1 ? saves.value[1].path : saves.value[0].path;
-          }
+          applyStaticSnapshot(window.__BG3_SNAPSHOT__, false);
+          return;
+        }
+        if (window.__BG3_DEMO_SNAPSHOT__ && window.__BG3_DEMO_SNAPSHOT__.current) {
+          applyStaticSnapshot(window.__BG3_DEMO_SNAPSHOT__, true);
           return;
         }
 
@@ -2163,7 +2289,12 @@
         activeTab.value = "catalog";
       });
 
+      onUnmounted(() => {
+        window.removeEventListener("resize", onViewportResize);
+      });
+
       return {
+        isMobile, isDemoMode, hasStaticDemo, toggleStaticSaveMode,
         LOADOUT_SLOTS, catalogViewMode, isLive, loadingSave, forceLoading, saves, selectedSavePath, currentSave, thumbUrl,
         manualChecks, activeTab, activeAct, filterRegion, filterTag, filterTier, filterSlot,
         filterOwn, filterKeyword, expandedRegions, expandedVendors, allExpanded, importFileRef,

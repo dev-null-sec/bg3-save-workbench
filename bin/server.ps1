@@ -126,6 +126,15 @@ try {
                     Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/javascript; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes("window.__BG3_SNAPSHOT__ = null;"))
                 }
             }
+            elseif ($path -eq "/data/demo_snapshot.js") {
+                $jsPath = Join-Path $RootDir "data\demo_snapshot.js"
+                if (Test-Path $jsPath) {
+                    $bytes = [System.IO.File]::ReadAllBytes($jsPath)
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/javascript; charset=utf-8" -Bytes $bytes
+                } else {
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/javascript; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes("window.__BG3_DEMO_SNAPSHOT__ = null;"))
+                }
+            }
             elseif ($path -eq "/data/catalog.js") {
                 $jsPath = Join-Path $RootDir "data\catalog.js"
                 if (Test-Path $jsPath) {

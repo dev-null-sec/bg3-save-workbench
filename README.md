@@ -82,10 +82,10 @@
    - 游戏内新保存存档后，点击网页顶部 **`⚡ 重解析`** 即可增量刷新；
    - 若存档不在默认 `%LOCALAPPDATA%\Larian Studios\Baldur's Gate 3\PlayerProfiles\*\Savegames\Story`，可先 `set BG3_SAVE_DIR=你的Story存档路径` 后再启动。
 
-### 方式 C：纯网页图鉴 & 配装沙盘模式（GitHub Pages 零依赖托管）
+### 方式 C：纯网页图鉴 & 演示存档模式（GitHub Pages 零依赖托管，适配手机/平板/PC）
 
 - 将本仓库开启 **Settings → Pages → Deploy from branch (`main` / `/root`)**，或直接在浏览器打开本地 `index.html`。
-- 572 件全装备图鉴、商人采购清单、4 人配装沙盘、永久增益预设与自定义标注均可在浏览器离线运行（持久化至 `localStorage`）。
+- 线上页面**内置脱敏示例荣誉存档**（第 1 幕 · 散塔林会地下室），支持完整体验小队体检、绝版预警雷达与进度匹配；也可一键切换回「纯图鉴空白模式」手动勾选自己的周目，自定义标注与 4 人配装沙盘自动保存在浏览器 `localStorage` 中，并已全面适配移动端竖屏阅读。
 
 ---
 
@@ -107,6 +107,7 @@ BG3存档工作台/
 └── data/
     ├── item_catalog.json       # 572 件可收集装备全量图鉴（含英文名/底价/坐标/商人列表）
     ├── catalog.js              # 前端零构建直读版图鉴脚本
+    ├── demo_snapshot.js        # GitHub Pages 在线演示用脱敏示例存档快照（不含隐私路径）
     ├── guide_checklist.json    # 永久增益、绝版关口、Boss 提醒与 4 人流派预设
     ├── guide_checklist.js      # 纯静态模式预设脚本
     └── game_dict.json          # 中文本地化物品/角色/任务映射词典
