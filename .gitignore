@@ -11,3 +11,6 @@ data/user_tags.json
 *.log
 .DS_Store
 Thumbs.db
+
+# Editor / Obsidian local config
+.obsidian/
