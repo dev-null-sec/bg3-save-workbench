@@ -10,7 +10,11 @@
   <script src="vendor/pinyin-pro.js"></script>
   <script src="data/catalog.js"></script>
   <script src="data/guide_checklist.js"></script>
-  <script src="data/snapshot.js"></script>
+  <script>
+    if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
+      document.write('<script src="data/snapshot.js"><\/script>');
+    }
+  </script>
   <style>
     * { box-sizing: border-box; }
     html, body {

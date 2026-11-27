@@ -2,6 +2,8 @@
 
 一个**零后端数据库、纯本地只读运行**的《博德之门3》（Baldur's Gate 3）Web 可视化存档分析、不可逆剧情防漏与 4 人配装沙盘工作台。
 
+> 🌐 **在线纯网页体验（GitHub Pages）**：[https://dev-null-sec.github.io/bg3-save-workbench/](https://dev-null-sec.github.io/bg3-save-workbench/)（无需安装，支持全图鉴、按商人清单与 4 人配装沙盘）
+
 既可当作**通用全装备图鉴 + 按商人清单 + 4 人配装规划网页**直接使用（支持 GitHub Pages 静态部署），也可在 Windows 本机**一键读取 `.lsv` 存档**，自动识别全队 Buff/灵药/蝌蚪/营地同行角色、全队背包与旅人箱持有装备、以及不可逆剧情关口防绝版查漏。
 
 ---
