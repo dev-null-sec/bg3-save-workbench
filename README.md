@@ -66,10 +66,10 @@
 
 ## 🚀 普通玩家如何部署 / 使用
 
-### 方式 A：下载免安装便携版（推荐，无需自己装 .NET）
+### 方式 A：直接从 Releases 下载整合包（Windows 推荐）
 
-1. 前往仓库右侧 **[Releases](../../releases)** 下载最新 `bg3-save-workbench-portable-win-x64.zip`（如暂无可按方式 B 使用）。
-2. 解压到任意目录后，直接双击 **`启动存档工作台.bat`** 即可启动。
+1. 前往仓库右侧 **[Releases](../../releases)** 下载最新 `bg3-save-workbench-v1.0.0-win.zip`（如启用自动便携打包则是 `portable-win-x64.zip`）。
+2. 解压到任意目录后，确保已安装 [.NET 8 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)（未安装可在终端运行 `winget install Microsoft.DotNet.Runtime.8`），直接双击 **`启动存档工作台.bat`** 即可启动。
 
 ### 方式 B：源码部署本地完整工作台（Windows）
 
