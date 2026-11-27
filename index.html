@@ -135,13 +135,121 @@
     tr:hover .edit-row-btn {
       opacity: 1;
     }
+    /* Sleek dark scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b0e14; }
+    ::-webkit-scrollbar-thumb { background: #262e40; border-radius: 999px; border: 2px solid #0b0e14; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(212, 167, 84, 0.55); }
+
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .n-tab-pane { animation: panelFadeIn 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Unmistakable Segment Tabs (Act selector & Quest filter) */
+    .act-segment .n-tabs-rail,
+    .quest-seg .n-tabs-rail {
+      background: #0a0d14 !important;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 7px !important;
+      padding: 3px !important;
+      gap: 3px;
+    }
+    .act-segment .n-tabs-capsule,
+    .quest-seg .n-tabs-capsule {
+      background: linear-gradient(180deg, rgba(212, 167, 84, 0.28), rgba(212, 167, 84, 0.14)) !important;
+      border: 1px solid rgba(212, 167, 84, 0.72) !important;
+      box-shadow: 0 2px 10px rgba(212, 167, 84, 0.18), inset 0 1px 0 rgba(255, 240, 195, 0.2) !important;
+      border-radius: 5px !important;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), width 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .act-segment .n-tabs-tab,
+    .quest-seg .n-tabs-tab {
+      border-radius: 5px !important;
+      color: #8f98a8 !important;
+      font-weight: 500;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.12s ease !important;
+    }
+    .act-segment .n-tabs-tab:hover:not(.n-tabs-tab--active),
+    .quest-seg .n-tabs-tab:hover:not(.n-tabs-tab--active) {
+      background: rgba(255, 255, 255, 0.06) !important;
+      color: #f3e9d2 !important;
+    }
+    .act-segment .n-tabs-tab:active,
+    .quest-seg .n-tabs-tab:active {
+      transform: scale(0.985);
+    }
+    .act-segment .n-tabs-tab--active,
+    .quest-seg .n-tabs-tab--active {
+      color: #fde4a8 !important;
+      font-weight: 700 !important;
+    }
+    /* Mobile grid fallback where capsule is hidden: style active tab directly */
+    @media (max-width: 768px) {
+      .act-segment .n-tabs-tab--active {
+        background: linear-gradient(180deg, rgba(212, 167, 84, 0.28), rgba(212, 167, 84, 0.14)) !important;
+        border: 1px solid rgba(212, 167, 84, 0.72) !important;
+        box-shadow: 0 2px 8px rgba(212, 167, 84, 0.18);
+      }
+    }
+
+    /* Primary nav tab active bar glow & hover lift */
+    .n-tabs-bar {
+      box-shadow: 0 0 10px rgba(212, 167, 84, 0.55);
+      transition: max-width 0.22s cubic-bezier(0.22, 1, 0.36, 1), left 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    /* Interactive Overview Act Cards & Party Cards */
+    .act-summary-card {
+      cursor: pointer;
+      background: #0e121a !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease !important;
+    }
+    .act-summary-card:hover {
+      transform: translateY(-2px);
+      background: #131926 !important;
+      border-color: rgba(212, 167, 84, 0.58) !important;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(212, 167, 84, 0.2) !important;
+    }
+    .act-summary-card:active { transform: translateY(0) scale(0.99); }
+    .act-jump-hint {
+      font-size: 11px; color: #d4a754; opacity: 0;
+      transform: translateX(-4px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .act-summary-card:hover .act-jump-hint { opacity: 1; transform: translateX(0); }
+
+    .party-card {
+      height: 100%;
+      background: #0e121a !important;
+      border: 1px solid rgba(255, 255, 255, 0.07) !important;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease !important;
+    }
+    .party-card:hover {
+      border-color: rgba(212, 167, 84, 0.32) !important;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Active filter highlight */
+    .filter-engaged .n-base-selection,
+    .filter-engaged .n-input {
+      border-color: rgba(212, 167, 84, 0.65) !important;
+      box-shadow: 0 0 0 1px rgba(212, 167, 84, 0.18);
+    }
+
     /* High-speed lightweight row primitives inside Naive UI region panels */
     .region-panel {
       background: #12161f;
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 6px;
+      border-radius: 7px;
       margin-bottom: 10px;
       overflow: hidden;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .region-panel:hover {
+      border-color: rgba(212, 167, 84, 0.22);
     }
     .region-panel-hd {
       display: flex;
@@ -154,10 +262,124 @@
       cursor: pointer;
       user-select: none;
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      transition: background 0.15s;
+      transition: background 0.16s ease, box-shadow 0.16s ease;
     }
-    .region-panel-hd:hover { background: #161b27; }
-    .region-panel-bd { padding: 4px 10px 8px; }
+    .region-panel-hd:hover {
+      background: #171d2b;
+      box-shadow: inset 3px 0 0 #d4a754;
+    }
+    .region-chevron {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      color: #8a94a6;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s ease;
+    }
+    .region-chevron.open {
+      transform: rotate(90deg);
+      color: #d4a754;
+    }
+    .region-panel-bd {
+      padding: 10px 12px 12px;
+      background: #0c1018;
+      animation: panelFadeIn 0.16s ease-out;
+    }
+    /* Breathable Equipment Cards (Region & Vendor Views) */
+    .item-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .item-card {
+      position: relative;
+      background: #131823;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: 3px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 11px 14px;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+    .item-card:hover {
+      transform: translateY(-1px);
+      background: #171e2c;
+      border-color: rgba(212, 167, 84, 0.34);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+    .item-card.is-core-miss {
+      border-left-color: #d4a754;
+      background: linear-gradient(135deg, rgba(212, 167, 84, 0.06), #131823 48%);
+    }
+    .item-card.is-world {
+      border-left-color: #60a5fa;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.09), #131823 55%);
+    }
+    .item-card.is-owned {
+      border-color: rgba(52, 211, 153, 0.36);
+      border-left: 3px solid #34d399;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(16, 185, 129, 0.04) 60%, #121a19);
+    }
+    .item-card.is-owned:hover {
+      border-color: rgba(52, 211, 153, 0.62);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.19), rgba(16, 185, 129, 0.06) 60%, #14201e);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.12);
+    }
+    .item-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 12px;
+      margin-bottom: 7px;
+    }
+    .item-card-title-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+    }
+    .item-card-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-left: auto;
+    }
+    .item-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-left: 2px;
+    }
+    .item-card-ft {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.055);
+    }
+    .item-card.is-owned .item-card-ft {
+      border-top-color: rgba(52, 211, 153, 0.16);
+    }
+    .gate-card-hd {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    @media (max-width: 768px) {
+      .region-panel-bd { padding: 8px; }
+      .item-card { padding: 10px 11px; }
+      .item-card-right { margin-left: 0; width: 100%; justify-content: flex-start; }
+    }
     .fast-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     .fast-tbl th {
       text-align: left;
@@ -172,13 +394,16 @@
       padding: 9px 8px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.055);
       vertical-align: top;
+      transition: background 0.14s ease, box-shadow 0.14s ease;
     }
-    .fast-tbl tbody tr:hover td { background: #171c28; }
+    .fast-tbl tbody tr:hover td { background: #181e2c; }
+    .fast-tbl tbody tr:hover td:first-child { box-shadow: inset 2px 0 0 rgba(212, 167, 84, 0.85); }
     .fast-tbl tbody tr:last-child td { border-bottom: none; }
     .ui-pill {
       display: inline-flex; align-items: center; gap: 4px;
       padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 600;
       line-height: 1.4; white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
     }
     .ui-pill-slot { background: #1a202e; color: #b4bdcd; }
     .ui-pill-core { background: rgba(240, 188, 82, 0.16); color: #f2c05c; font-size: 10.5px; padding: 1px 6px; }
@@ -188,13 +413,25 @@
     .ui-pill-manual { background: rgba(96, 165, 250, 0.14); color: #7bb6ff; }
     .ui-pill-world { background: rgba(96, 165, 250, 0.08); color: #82b9ff; border: 1px solid rgba(96, 165, 250, 0.35); }
     .ui-pill-miss { background: rgba(255, 255, 255, 0.06); color: #8f98a8; }
-    .ui-pill-coord { background: rgba(16, 185, 129, 0.12); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.25); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 10.5px; }
+    .ui-pill-coord {
+      background: rgba(16, 185, 129, 0.12); color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 10.5px;
+      cursor: pointer;
+    }
+    .ui-pill-coord:hover {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: rgba(16, 185, 129, 0.65);
+      transform: translateY(-1px);
+    }
+    .ui-pill-coord:active { transform: scale(0.96); }
     .ui-pill-gp { background: rgba(245, 158, 11, 0.11); color: #fcd34d; font-size: 10.5px; }
     .wiki-lnk {
       color: #7eb6ff; text-decoration: none; font-size: 11px;
-      display: inline-flex; align-items: center; gap: 2px; opacity: 0.85;
+      display: inline-flex; align-items: center; gap: 2px; opacity: 0.82;
+      transition: opacity 0.15s ease, color 0.15s ease, transform 0.15s ease;
     }
-    .wiki-lnk:hover { opacity: 1; text-decoration: underline; }
+    .wiki-lnk:hover { opacity: 1; color: #b5d7ff; text-decoration: underline; transform: translateX(1px); }
     .gate-card {
       background: #0e121a;
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -202,50 +439,82 @@
       border-radius: 6px;
       padding: 10px 12px;
       margin-bottom: 10px;
+      transition: border-color 0.18s ease, background 0.18s ease;
     }
+    .gate-card:hover { background: #121723; }
     .gate-card.urgent { border-left-color: #f87171; background: rgba(248, 113, 113, 0.04); }
+    .gate-card.urgent:hover { background: rgba(248, 113, 113, 0.075); }
     .gate-card.upcoming { border-left-color: #d4a754; }
     .gate-miss-btn {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.13);
-      color: #e2e8f0; border-radius: 4px; padding: 2px 8px;
+      color: #e2e8f0; border-radius: 4px; padding: 3px 9px;
       font-size: 11.5px; cursor: pointer; font-family: inherit;
-      transition: border-color 0.15s, background 0.15s;
+      transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
     }
-    .gate-miss-btn:hover { border-color: #d4a754; background: rgba(212, 167, 84, 0.12); color: #f7eed9; }
+    .gate-miss-btn:hover {
+      border-color: rgba(212, 167, 84, 0.78);
+      background: rgba(212, 167, 84, 0.15);
+      color: #fff2cf;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    }
+    .gate-miss-btn:active { transform: translateY(0) scale(0.97); }
     .sandbox-slot-row {
       display: grid; grid-template-columns: 78px 1fr; gap: 8px; align-items: center;
       padding: 5px 6px; border-radius: 5px; margin-bottom: 4px;
       background: rgba(255, 255, 255, 0.02);
       border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .sandbox-slot-row:hover {
+      background: rgba(255, 255, 255, 0.045);
+      border-color: rgba(212, 167, 84, 0.28);
     }
     .sandbox-slot-row.conflict {
-      border-color: rgba(248, 113, 113, 0.65);
-      background: rgba(248, 113, 113, 0.08);
+      border-color: rgba(248, 113, 113, 0.72);
+      background: rgba(248, 113, 113, 0.09);
+      box-shadow: inset 2px 0 0 #f87171;
     }
     .ui-tag {
       display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px;
       background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #c5cddc; margin: 0 4px 4px 0;
+      color: #c5cddc; margin: 0 4px 4px 0; cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, transform 0.12s ease;
     }
-    .ui-tag.hl { border-color: rgba(212, 167, 84, 0.6); color: #f3cf82; background: rgba(212, 167, 84, 0.12); }
+    .ui-tag:hover {
+      border-color: rgba(212, 167, 84, 0.55);
+      background: rgba(212, 167, 84, 0.12);
+      color: #f6e7c8;
+      transform: translateY(-1px);
+    }
+    .ui-tag.hl { border-color: rgba(212, 167, 84, 0.7); color: #f6d58b; background: rgba(212, 167, 84, 0.16); }
     .ui-star {
       background: transparent; border: none; color: #5e6778; cursor: pointer;
       width: 28px; height: 28px; border-radius: 50%;
       display: inline-flex; align-items: center; justify-content: center;
-      transition: background 0.15s, color 0.15s;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), filter 0.15s ease;
     }
-    .ui-star:hover { background: rgba(255, 255, 255, 0.07); color: #e2b866; }
-    .ui-star.on { color: #f0bc52; }
+    .ui-star:hover { background: rgba(212, 167, 84, 0.14); color: #f5ca69; transform: scale(1.16); }
+    .ui-star:active { transform: scale(0.9); }
+    .ui-star.on { color: #f0bc52; filter: drop-shadow(0 0 4px rgba(240, 188, 82, 0.38)); }
     .ui-edit-btn {
-      background: transparent; border: none; color: #d4a754; cursor: pointer;
-      padding: 0; font-size: 11.5px; font-family: inherit;
-      display: inline-flex; align-items: center; gap: 4px; opacity: 0.78;
+      background: rgba(212, 167, 84, 0.06); border: 1px solid rgba(212, 167, 84, 0.22);
+      border-radius: 4px; color: #d4a754; cursor: pointer;
+      padding: 2px 7px; font-size: 11px; font-family: inherit;
+      display: inline-flex; align-items: center; gap: 4px; opacity: 0.85;
+      transition: opacity 0.15s ease, background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
     }
-    .ui-edit-btn:hover { opacity: 1; text-decoration: underline; }
+    .ui-edit-btn:hover {
+      opacity: 1; background: rgba(212, 167, 84, 0.16); border-color: rgba(212, 167, 84, 0.6);
+      color: #fce2a6; transform: translateY(-1px);
+    }
+    .ui-edit-btn:active { transform: scale(0.96); }
     .ui-chk {
       display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: #8e97a8; cursor: pointer;
+      padding: 2px 4px; border-radius: 4px; transition: color 0.15s ease, background 0.15s ease;
     }
+    .ui-chk:hover { color: #e2e8f0; background: rgba(255, 255, 255, 0.04); }
     .ui-chk input { accent-color: #d4a754; width: 14px; height: 14px; cursor: pointer; }
     .header-save-select { width: 290px; max-width: 100%; }
     .diff-sel { width: 280px; max-width: 100%; }
@@ -406,12 +675,15 @@
             <template #header-extra><n-text depth="3" style="font-size:12px;">点击任意一幕直接跳转查漏（全图鉴 {{ overviewStats.total }} 件 / 核心 {{ overviewStats.coreTotal }} 件）</n-text></template>
             <n-grid :x-gap="10" :y-gap="10" cols="1 s:2 m:5" responsive="screen">
               <n-gi v-for="act in actSummaryList" :key="act.name">
-                <n-card size="small" hoverable style="cursor:pointer;background:#0e121a;" @click="jumpToAct(act.name)">
+                <n-card size="small" class="act-summary-card" @click="jumpToAct(act.name)">
                   <n-space justify="space-between" align="center" style="margin-bottom:6px;">
                     <strong style="color:#f0dfb8;">{{ act.name }}</strong>
                     <n-tag type="warning" size="tiny" :bordered="false" class="tabular">核心 {{ act.coreOwned }}/{{ act.coreTotal }}</n-tag>
                   </n-space>
-                  <n-text depth="3" style="font-size:12px;" class="tabular">全装备已拿 {{ act.owned }} / {{ act.total }}</n-text>
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <n-text depth="3" style="font-size:12px;" class="tabular">全装备已拿 {{ act.owned }} / {{ act.total }}</n-text>
+                    <span class="act-jump-hint">查漏 →</span>
+                  </div>
                   <n-progress
                     type="line"
                     :percentage="act.coreTotal ? Math.round((act.coreOwned / act.coreTotal) * 100) : 0"
@@ -449,7 +721,7 @@
 
             <n-grid :x-gap="12" :y-gap="12" cols="1 s:2 m:4" responsive="screen">
               <n-gi v-for="p in (currentSave.party || [])" :key="p.name">
-                <n-card size="small" style="height:100%;background:#0e121a;">
+                <n-card size="small" class="party-card">
                   <n-space justify="space-between" align="center" style="margin-bottom:4px;">
                     <strong style="font-size:14.5px;color:#f6e7c8;">{{ p.name }}</strong>
                     <n-tag type="info" size="small" :bordered="false" class="tabular">Lv.{{ p.level }}</n-tag>
@@ -500,39 +772,44 @@
                 <span>不可逆剧情关口 · 绝版预警雷达</span>
               </n-space>
             </template>
-            <template #header-extra><n-text depth="3" style="font-size:12px;">点击任意未收装备可直接跳转图鉴定位（含坐标与出处）</n-text></template>
+            <template #header-extra><n-text depth="3" style="font-size:12px;">默认仅展开当前阶段关口，点击其他关口可按需展开</n-text></template>
             <div v-for="g in evaluatedGates" :key="g.id" class="gate-card" :class="{ urgent: g.state === 'active_gate', upcoming: g.state === 'upcoming' }">
-              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;">
+              <div class="gate-card-hd" @click="toggleGate(g.id)">
                 <n-space align="center" :size="8" wrap>
-                  <n-tag v-if="g.state === 'active_gate'" type="error" size="small" :bordered="false">当前阶段关口 · 防绝版</n-tag>
-                  <n-tag v-else-if="g.state === 'upcoming'" type="warning" size="small" :bordered="false">后续关口 · {{ g.act }}</n-tag>
-                  <n-tag v-else type="default" size="small" :bordered="false">前置阶段 ({{ g.act }})</n-tag>
+                  <span class="region-chevron" :class="{ open: isGateExpanded(g) }">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </span>
+                  <n-tag v-if="g.state === 'active_gate'" type="error" size="small" :bordered="false">当前阶段 · 防绝版</n-tag>
+                  <n-tag v-else-if="g.state === 'upcoming'" type="warning" size="small" :bordered="false">后续 · {{ g.act }}</n-tag>
+                  <n-tag v-else type="default" size="small" :bordered="false">前置 ({{ g.act }})</n-tag>
                   <strong style="color:#f6e7c8;font-size:13.5px;">{{ g.title }}</strong>
                 </n-space>
                 <n-tag :type="g.missingCount === 0 ? 'success' : 'warning'" size="small" :bordered="false" class="tabular">
-                  {{ g.missingCount === 0 ? '本关口清单已全部收齐' : '尚有 ' + g.missingCount + ' 项待查漏' }}
+                  {{ g.missingCount === 0 ? '本关口已全部收齐' : '待查漏 ' + g.missingCount + ' 项' }}
                 </n-tag>
               </div>
-              <div style="font-size:12px;color:#e9b97a;margin-bottom:8px;line-height:1.5;">{{ g.warning }}</div>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                <button
-                  v-for="pm in g.perma.filter(x => !x.acquired)"
-                  :key="pm.id"
-                  class="gate-miss-btn"
-                  style="border-color:rgba(248,113,113,0.45);color:#fca5a5;"
-                  @click="activeTab = 'milestones'"
-                >
-                  ★ 永久增益: {{ pm.name }} ↗
-                </button>
-                <button
-                  v-for="it in g.items.filter(x => !x.owned)"
-                  :key="it.stats"
-                  class="gate-miss-btn"
-                  @click="jumpToItem(it.zh)"
-                >
-                  ○ {{ it.zh }} ↗
-                </button>
-                <span v-if="g.missingCount === 0" style="font-size:12px;color:#52e0aa;">✓ 本阶段关口全关键项均已在存档持有/完成。</span>
+              <div v-if="isGateExpanded(g)" style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.06);animation:panelFadeIn 0.16s ease-out;">
+                <div style="font-size:12px;color:#e9b97a;margin-bottom:8px;line-height:1.55;">{{ g.warning }}</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                  <button
+                    v-for="pm in g.perma.filter(x => !x.acquired)"
+                    :key="pm.id"
+                    class="gate-miss-btn"
+                    style="border-color:rgba(248,113,113,0.45);color:#fca5a5;"
+                    @click="activeTab = 'milestones'"
+                  >
+                    ★ 永久增益: {{ pm.name }} ↗
+                  </button>
+                  <button
+                    v-for="it in g.items.filter(x => !x.owned)"
+                    :key="it.stats"
+                    class="gate-miss-btn"
+                    @click="jumpToItem(it.zh)"
+                  >
+                    ○ {{ it.zh }} ↗
+                  </button>
+                  <span v-if="g.missingCount === 0" style="font-size:12px;color:#52e0aa;">✓ 本阶段关口全关键项均已在存档持有/完成。</span>
+                </div>
               </div>
             </div>
           </n-card>
@@ -579,6 +856,10 @@
                 <n-radio-button value="region">按地区图鉴</n-radio-button>
                 <n-radio-button value="vendor">按商人采购清单</n-radio-button>
               </n-radio-group>
+              <n-button size="small" :type="showExtraMeta ? 'primary' : 'default'" secondary @click="showExtraMeta = !showExtraMeta">
+                <template #icon><l-icon :name="showExtraMeta ? 'Eye' : 'EyeOff'" :size="14" /></template>
+                {{ showExtraMeta ? '隐藏背景与ID' : '显示背景与ID' }}
+              </n-button>
               <n-button v-if="hasActiveFilter" size="small" type="warning" secondary @click="resetCatalogFilters">
                 <template #icon><l-icon name="RotateCcw" :size="14" /></template>
                 重置筛选
@@ -587,13 +868,13 @@
                 <template #icon><l-icon name="FolderOpen" :size="14" /></template>
                 {{ allExpanded ? '全部折叠' : '全部展开' }}
               </n-button>
-              <n-button size="small" secondary @click="exportUserTags">
+              <n-button size="small" quaternary @click="exportUserTags">
                 <template #icon><l-icon name="Download" :size="14" /></template>
-                导出标注
+                导出
               </n-button>
-              <n-button size="small" secondary @click="triggerImportTags">
+              <n-button size="small" quaternary @click="triggerImportTags">
                 <template #icon><l-icon name="Upload" :size="14" /></template>
-                导入标注
+                导入
               </n-button>
               <input ref="importFileRef" type="file" accept=".json" style="display:none;" @change="onImportTagsFile" />
             </n-space>
@@ -609,12 +890,12 @@
           </n-tabs>
 
           <n-grid :x-gap="8" :y-gap="8" cols="1 s:2 m:6" responsive="screen">
-            <n-gi><n-select v-model:value="filterRegion" :options="regionFilterOptions" size="small" filterable :consistent-menu-width="false" /></n-gi>
-            <n-gi><n-select v-model:value="filterTag" :options="tagFilterOptions" size="small" filterable :consistent-menu-width="false" /></n-gi>
-            <n-gi><n-select v-model:value="filterTier" :options="tierFilterOptions" size="small" :consistent-menu-width="false" /></n-gi>
-            <n-gi><n-select v-model:value="filterSlot" :options="slotFilterOptions" size="small" :consistent-menu-width="false" /></n-gi>
-            <n-gi><n-select v-model:value="filterOwn" :options="ownFilterOptions" size="small" :consistent-menu-width="false" /></n-gi>
-            <n-gi>
+            <n-gi :class="{ 'filter-engaged': filterRegion !== 'ALL' }"><n-select v-model:value="filterRegion" :options="regionFilterOptions" size="small" filterable :consistent-menu-width="false" /></n-gi>
+            <n-gi :class="{ 'filter-engaged': filterTag !== 'ALL' }"><n-select v-model:value="filterTag" :options="tagFilterOptions" size="small" filterable :consistent-menu-width="false" /></n-gi>
+            <n-gi :class="{ 'filter-engaged': filterTier !== 'ALL' }"><n-select v-model:value="filterTier" :options="tierFilterOptions" size="small" :consistent-menu-width="false" /></n-gi>
+            <n-gi :class="{ 'filter-engaged': filterSlot !== 'ALL' }"><n-select v-model:value="filterSlot" :options="slotFilterOptions" size="small" :consistent-menu-width="false" /></n-gi>
+            <n-gi :class="{ 'filter-engaged': filterOwn !== 'ALL' }"><n-select v-model:value="filterOwn" :options="ownFilterOptions" size="small" :consistent-menu-width="false" /></n-gi>
+            <n-gi :class="{ 'filter-engaged': !!(filterKeyword && filterKeyword.trim()) }">
               <n-input v-model:value="filterKeyword" size="small" clearable placeholder="搜索装备名/拼音/缩写(如 xjyj)/出处/ID...">
                 <template #prefix><l-icon name="Search" :size="13" /></template>
               </n-input>
@@ -629,8 +910,10 @@
         <div v-else-if="catalogViewMode === 'region'">
           <div v-for="grp in groupedCatalog" :key="grp.region" class="region-panel">
             <div class="region-panel-hd" @click="toggleSingleRegion(grp.region)">
-              <div style="display:flex;align-items:center;gap:10px;">
-                <span style="color:#8a94a6;font-size:12px;width:12px;">{{ isRegionExpanded(grp.region) ? '▾' : '▸' }}</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="region-chevron" :class="{ open: isRegionExpanded(grp.region) }">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </span>
                 <strong style="color:#f6e7c8;font-size:14px;">{{ grp.region }}</strong>
                 <span style="color:#8a94a6;font-size:12px;" class="tabular">共 {{ grp.items.length }} 件</span>
               </div>
@@ -640,75 +923,70 @@
               </div>
             </div>
             <div v-if="isRegionExpanded(grp.region)" class="region-panel-bd">
-              <table class="fast-tbl">
-                <thead>
-                  <tr>
-                    <th style="width:48px;text-align:center;">核心</th>
-                    <th style="width:96px;">部位</th>
-                    <th style="width:240px;">装备名称 / Wiki</th>
-                    <th style="width:170px;">流派 / 标签</th>
-                    <th>出处、坐标与词条说明</th>
-                    <th style="width:170px;">获取状态</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr v-for="it in grp.items" :key="grp.region + '::' + it.id">
-                    <td style="text-align:center;">
+              <div class="item-card-list">
+                <div
+                  v-for="it in grp.items"
+                  :key="grp.region + '::' + it.id"
+                  class="item-card"
+                  :class="{
+                    'is-owned': it._own.owned || it._manualDone,
+                    'is-core-miss': !it._own.owned && !it._manualDone && it.isCore,
+                    'is-world': !it._own.owned && !it._manualDone && !it.isCore && it._own.world.length > 0
+                  }"
+                >
+                  <div class="item-card-top">
+                    <div class="item-card-title-group">
                       <button class="ui-star" :class="{ on: it.isCore }" title="切换是否为核心必拿" @click="toggleCoreStar(it)">
                         <svg width="15" height="15" viewBox="0 0 24 24" :fill="it.isCore ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                       </button>
-                    </td>
-                    <td class="slot-cell"><span class="ui-pill ui-pill-slot">{{ it.slot }}</span></td>
-                    <td>
-                      <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
-                        <span :class="'rarity-' + (it.rarity || 'Common')" style="font-weight:700;font-size:13px;">{{ it.zh }}</span>
-                        <span v-if="it.isCore" class="ui-pill ui-pill-core">核心</span>
-                        <span v-if="it._routeTag" class="ui-pill" :class="'ui-pill-' + (it._routeType || 'warning')">{{ it._routeTag }}</span>
-                      </div>
-                      <div v-if="it.en" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;">
-                        <span style="font-size:11.5px;color:#93a0b6;">{{ it.en }}</span>
-                        <a class="wiki-lnk" :href="getWikiUrl(it.en)" target="_blank" rel="noopener">bg3.wiki ↗</a>
-                      </div>
-                      <div class="mono" style="color:#6d7688;margin-top:2px;">{{ it.id }}</div>
-                      <div v-if="it.note" style="font-size:11.5px;color:#f0bc52;margin-top:3px;">备注：{{ it.note }}</div>
-                    </td>
-                    <td>
-                      <div style="margin-bottom:4px;">
-                        <span v-for="t in it.tags" :key="t" class="ui-tag" :class="{ hl: filterTag === t || t === '通用强力' }">{{ t }}</span>
-                      </div>
-                      <button class="ui-edit-btn" @click="openTagModal(it)">
+                      <span class="ui-pill ui-pill-slot">{{ it.slot }}</span>
+                      <span :class="'rarity-' + (it.rarity || 'Common')" style="font-weight:700;font-size:14px;">{{ it.zh }}</span>
+                      <span v-if="it.isCore" class="ui-pill ui-pill-core">核心</span>
+                      <span v-if="it._routeTag" class="ui-pill" :class="'ui-pill-' + (it._routeType || 'warning')">{{ it._routeTag }}</span>
+                      <span v-if="it.en" style="font-size:11.5px;color:#828fa4;">{{ it.en }}</span>
+                      <a v-if="it.en" class="wiki-lnk" :href="getWikiUrl(it.en)" target="_blank" rel="noopener">Wiki ↗</a>
+                    </div>
+                    <div class="item-card-right">
+                      <span v-if="it.gp" class="ui-pill ui-pill-gp tabular">{{ it.gp }} gp</span>
+                      <span v-if="it._own.owned" class="ui-pill ui-pill-done">✓ 已持有 ({{ it._own.owners.join(', ') }})</span>
+                      <span v-else-if="it._manualDone" class="ui-pill ui-pill-done">✓ 手动已拿</span>
+                      <span v-else-if="it._own.world.length > 0" class="ui-pill ui-pill-world" style="cursor:help;" title="已在当前存档世界生成实体（可能在 NPC 身上、宝箱、地上或剧情奖励容器中），尚未进入小队或旅人箱">● 世界已刷出</span>
+                      <span v-else class="ui-pill ui-pill-miss">未获取</span>
+                    </div>
+                  </div>
+
+                  <div class="item-card-body">
+                    <div class="meta-row" style="margin-bottom:0;">
+                      <span class="meta-k meta-k-src">出处</span>
+                      <span style="color:#e6d5ad;font-size:12.5px;">{{ it.source || '暂未标明具体点位（点击下方编辑补充）' }}</span>
+                      <span v-if="it.coords" class="ui-pill ui-pill-coord" title="点击复制坐标" @click="copyCoord(it.coords)">{{ it.coords }}</span>
+                    </div>
+                    <div v-if="it.effect" class="meta-row" style="margin-bottom:0;">
+                      <span class="meta-k meta-k-fx">词条</span>
+                      <span style="color:#dce2ed;font-size:12.5px;">{{ it.effect }}</span>
+                    </div>
+                    <div v-if="it.note" style="font-size:12px;color:#f0bc52;">备注：{{ it.note }}</div>
+                    <template v-if="showExtraMeta">
+                      <div v-if="it.desc" class="lore-txt">{{ it.desc }}</div>
+                      <div class="mono" style="color:#646e82;font-size:11px;">Stats ID: {{ it.id }}</div>
+                    </template>
+                  </div>
+
+                  <div class="item-card-ft">
+                    <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
+                      <span v-for="t in it.tags" :key="t" class="ui-tag" :class="{ hl: filterTag === t || t === '通用强力' }" style="margin:0;" title="点击按该流派筛选" @click="toggleTagQuickFilter(t)">{{ t }}</span>
+                      <button class="ui-edit-btn" style="margin-left:4px;" @click="openTagModal(it)">
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
                         编辑标注
                       </button>
-                    </td>
-                    <td>
-                      <div class="meta-row">
-                        <span class="meta-k meta-k-src">出处</span>
-                        <span style="color:#e6d5ad;font-size:12.5px;">{{ it.source || '暂未标明具体点位（点击左侧编辑标注补充）' }}</span>
-                        <span v-if="it.coords" class="ui-pill ui-pill-coord" style="margin-left:6px;">{{ it.coords }}</span>
-                        <span v-if="it.gp" class="ui-pill ui-pill-gp" style="margin-left:4px;">{{ it.gp }} gp</span>
-                      </div>
-                      <div v-if="it.effect" class="meta-row">
-                        <span class="meta-k meta-k-fx">词条</span>
-                        <span style="color:#dce2ed;font-size:12.5px;">{{ it.effect }}</span>
-                      </div>
-                      <div v-if="it.desc" class="lore-txt">{{ it.desc }}</div>
-                    </td>
-                    <td>
-                      <div style="display:flex;flex-direction:column;align-items:flex-start;gap:5px;">
-                        <span v-if="it._own.owned" class="ui-pill ui-pill-done">✓ 已持有 ({{ it._own.owners.join(', ') }})</span>
-                        <span v-else-if="it._manualDone" class="ui-pill ui-pill-manual">✓ 手动已拿</span>
-                        <span v-else-if="it._own.world.length > 0" class="ui-pill ui-pill-world">● 地图待拾 ({{ it._own.world.join(',') }})</span>
-                        <span v-else class="ui-pill ui-pill-miss">未获取</span>
-                        <label v-if="!it._own.owned" class="ui-chk">
-                          <input type="checkbox" :checked="it._manualDone" @change="setManualCheck('cat:' + it.id, $event.target.checked)" />
-                          手动标记已拿
-                        </label>
-                      </div>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+                    </div>
+                    <label v-if="!it._own.owned" class="ui-chk">
+                      <input type="checkbox" :checked="it._manualDone" @change="setManualCheck('cat:' + it.id, $event.target.checked)" />
+                      手动标记已拿
+                    </label>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -722,8 +1000,10 @@
             </n-alert>
             <div v-for="vg in vendorGroups" :key="vg.vendor" class="region-panel">
               <div class="region-panel-hd" @click="toggleSingleVendor(vg.vendor)">
-                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                  <span style="color:#8a94a6;font-size:12px;width:12px;">{{ isVendorExpanded(vg.vendor) ? '▾' : '▸' }}</span>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="region-chevron" :class="{ open: isVendorExpanded(vg.vendor) }">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </span>
                   <span class="ui-pill ui-pill-slot">{{ vg.act }}</span>
                   <strong style="color:#f6e7c8;font-size:14px;">{{ vg.vendor }}</strong>
                   <span style="color:#8a94a6;font-size:12px;" class="tabular">共 {{ vg.items.length }} 件 · 待购总底价 {{ vg.remainingGp }} gp</span>
@@ -734,48 +1014,57 @@
                 </div>
               </div>
               <div v-if="isVendorExpanded(vg.vendor)" class="region-panel-bd">
-                <table class="fast-tbl">
-                  <thead>
-                    <tr>
-                      <th style="width:90px;">部位</th>
-                      <th style="width:240px;">装备名称 / Wiki</th>
-                      <th style="width:90px;">基础底价</th>
-                      <th>出处与词条说明</th>
-                      <th style="width:170px;">获取状态</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr v-for="it in vg.items" :key="vg.vendor + '::' + it.id">
-                      <td><span class="ui-pill ui-pill-slot">{{ it.slot }}</span></td>
-                      <td>
-                        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
-                          <span :class="'rarity-' + (it.rarity || 'Common')" style="font-weight:700;font-size:13px;">{{ it.zh }}</span>
-                          <span v-if="it.isCore" class="ui-pill ui-pill-core">核心</span>
-                        </div>
-                        <div v-if="it.en" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;">
-                          <span style="font-size:11.5px;color:#93a0b6;">{{ it.en }}</span>
-                          <a class="wiki-lnk" :href="getWikiUrl(it.en)" target="_blank" rel="noopener">bg3.wiki ↗</a>
-                        </div>
-                      </td>
-                      <td class="tabular"><span v-if="it.gp" class="ui-pill ui-pill-gp">{{ it.gp }} gp</span><span v-else style="color:#6d7688;">—</span></td>
-                      <td>
-                        <div style="color:#e6d5ad;font-size:12px;">{{ it.source }} <span v-if="it.coords" class="ui-pill ui-pill-coord" style="margin-left:4px;">{{ it.coords }}</span></div>
-                        <div v-if="it.effect" style="color:#dce2ed;font-size:12px;margin-top:2px;">{{ it.effect }}</div>
-                      </td>
-                      <td>
-                        <div style="display:flex;flex-direction:column;align-items:flex-start;gap:5px;">
-                          <span v-if="it._own.owned" class="ui-pill ui-pill-done">✓ 已持有 ({{ it._own.owners.join(', ') }})</span>
-                          <span v-else-if="it._manualDone" class="ui-pill ui-pill-manual">✓ 手动已拿</span>
-                          <span v-else class="ui-pill ui-pill-miss">未购/未拿</span>
-                          <label v-if="!it._own.owned" class="ui-chk">
-                            <input type="checkbox" :checked="it._manualDone" @change="setManualCheck('cat:' + it.id, $event.target.checked)" />
-                            手动标记已拿
-                          </label>
-                        </div>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
+                <div class="item-card-list">
+                  <div
+                    v-for="it in vg.items"
+                    :key="vg.vendor + '::' + it.id"
+                    class="item-card"
+                    :class="{
+                      'is-owned': it._own.owned || it._manualDone,
+                      'is-core-miss': !it._own.owned && !it._manualDone && it.isCore
+                    }"
+                  >
+                    <div class="item-card-top">
+                      <div class="item-card-title-group">
+                        <span class="ui-pill ui-pill-slot">{{ it.slot }}</span>
+                        <span :class="'rarity-' + (it.rarity || 'Common')" style="font-weight:700;font-size:14px;">{{ it.zh }}</span>
+                        <span v-if="it.isCore" class="ui-pill ui-pill-core">核心</span>
+                        <span v-if="it.en" style="font-size:11.5px;color:#828fa4;">{{ it.en }}</span>
+                        <a v-if="it.en" class="wiki-lnk" :href="getWikiUrl(it.en)" target="_blank" rel="noopener">Wiki ↗</a>
+                      </div>
+                      <div class="item-card-right">
+                        <span v-if="it.gp" class="ui-pill ui-pill-gp tabular">{{ it.gp }} gp</span>
+                        <span v-if="it._own.owned" class="ui-pill ui-pill-done">✓ 已持有 ({{ it._own.owners.join(', ') }})</span>
+                        <span v-else-if="it._manualDone" class="ui-pill ui-pill-done">✓ 手动已拿</span>
+                        <span v-else class="ui-pill ui-pill-miss">未购/未拿</span>
+                      </div>
+                    </div>
+                    <div class="item-card-body">
+                      <div class="meta-row" style="margin-bottom:0;">
+                        <span class="meta-k meta-k-src">出处</span>
+                        <span style="color:#e6d5ad;font-size:12.5px;">{{ it.source }}</span>
+                        <span v-if="it.coords" class="ui-pill ui-pill-coord" title="点击复制坐标" @click="copyCoord(it.coords)">{{ it.coords }}</span>
+                      </div>
+                      <div v-if="it.effect" class="meta-row" style="margin-bottom:0;">
+                        <span class="meta-k meta-k-fx">词条</span>
+                        <span style="color:#dce2ed;font-size:12.5px;">{{ it.effect }}</span>
+                      </div>
+                      <template v-if="showExtraMeta">
+                        <div v-if="it.desc" class="lore-txt">{{ it.desc }}</div>
+                        <div class="mono" style="color:#646e82;font-size:11px;">Stats ID: {{ it.id }}</div>
+                      </template>
+                    </div>
+                    <div class="item-card-ft" v-if="!it._own.owned || it.tags.length > 0">
+                      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
+                        <span v-for="t in it.tags" :key="t" class="ui-tag" :class="{ hl: filterTag === t || t === '通用强力' }" style="margin:0;" title="点击按该流派筛选" @click="toggleTagQuickFilter(t)">{{ t }}</span>
+                      </div>
+                      <label v-if="!it._own.owned" class="ui-chk">
+                        <input type="checkbox" :checked="it._manualDone" @change="setManualCheck('cat:' + it.id, $event.target.checked)" />
+                        手动标记已拿
+                      </label>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1155,6 +1444,7 @@
         </n-space>
       </template>
     </n-modal>
+    <n-back-top :right="24" :bottom="28" />
   </div>
 </script>
 
@@ -1310,6 +1600,8 @@
 
       const activeTab = ref("overview");
       const catalogViewMode = ref("region");
+      const showExtraMeta = ref(false);
+      const gateToggles = reactive({});
       const activeAct = ref("第一幕");
       const filterRegion = ref("ALL");
       const filterTag = ref("ALL");
@@ -1498,7 +1790,7 @@
         { label: "全部获取状态", value: "ALL" },
         { label: "尚未入手 (查漏)", value: "MISSING" },
         { label: "存档已持有", value: "OWNED" },
-        { label: "地图/商人待拾", value: "WORLD" }
+        { label: "世界已刷出 (NPC/箱/地上)", value: "WORLD" }
       ];
 
       const regionEditOptions = REGIONS_LIST.map(r => ({ label: r.region, value: r.region }));
@@ -1572,6 +1864,30 @@
       function getWikiUrl(enName) {
         if (!enName) return "https://bg3.wiki";
         return "https://bg3.wiki/wiki/" + encodeURIComponent(String(enName).trim().replace(/ /g, "_"));
+      }
+
+      function copyCoord(coordTxt) {
+        if (!coordTxt) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(coordTxt).then(() => message.success("已复制坐标：" + coordTxt)).catch(() => message.info("坐标：" + coordTxt));
+        } else {
+          message.info("坐标：" + coordTxt);
+        }
+      }
+
+      function toggleTagQuickFilter(tagName) {
+        filterTag.value = filterTag.value === tagName ? "ALL" : tagName;
+      }
+
+      function isGateExpanded(g) {
+        if (Object.prototype.hasOwnProperty.call(gateToggles, g.id)) return !!gateToggles[g.id];
+        return g.state === "active_gate";
+      }
+
+      function toggleGate(gateId) {
+        const g = evaluatedGates.value.find(x => x.id === gateId);
+        const cur = g ? isGateExpanded(g) : false;
+        gateToggles[gateId] = !cur;
       }
 
       function jumpToItem(keyword) {
@@ -2295,7 +2611,7 @@
 
       return {
         isMobile, isDemoMode, hasStaticDemo, toggleStaticSaveMode,
-        LOADOUT_SLOTS, catalogViewMode, isLive, loadingSave, forceLoading, saves, selectedSavePath, currentSave, thumbUrl,
+        LOADOUT_SLOTS, catalogViewMode, showExtraMeta, isLive, loadingSave, forceLoading, saves, selectedSavePath, currentSave, thumbUrl,
         manualChecks, activeTab, activeAct, filterRegion, filterTag, filterTier, filterSlot,
         filterOwn, filterKeyword, expandedRegions, expandedVendors, allExpanded, importFileRef,
         loadoutParty, loadoutSlotOptions, loadoutSelectFilter, loadoutConflicts, loadoutSummary,
@@ -2309,7 +2625,7 @@
         filteredCatalog, filteredStats, groupedCatalog, evaluatedGates, vendorGroups, filteredQuests, hasActiveFilter, resetCatalogFilters,
         milestoneData, filteredMilestones, activeBuild, activeBuildRows,
         invOwnerOptions, filteredInvItems,
-        getWikiUrl, jumpToItem, isVendorExpanded, toggleSingleVendor,
+        getWikiUrl, copyCoord, toggleTagQuickFilter, isGateExpanded, toggleGate, jumpToItem, isVendorExpanded, toggleSingleVendor,
         getPartyNotableItems, jumpToAct, onActChange, isRegionExpanded, toggleSingleRegion, toggleAllRegions, toggleCoreStar,
         setManualCheck, openTagModal, addCustomTag, saveModal, resetModalOverride,
         exportUserTags, triggerImportTags, onImportTagsFile,
@@ -2349,7 +2665,19 @@
           tabTextColorLine: "#9aa3b2",
           tabTextColorActiveLine: "#f6e7c8",
           tabTextColorHoverLine: "#f6e7c8",
-          barColor: "#d4a754"
+          barColor: "#d4a754",
+          colorSegment: "#0a0d14",
+          tabColorSegment: "rgba(212, 167, 84, 0.22)",
+          tabTextColorSegment: "#8f98a8",
+          tabTextColorHoverSegment: "#f6e7c8",
+          tabTextColorActiveSegment: "#fde4a8",
+          tabFontWeightActive: "700"
+        },
+        BackTop: {
+          color: "#181e2c",
+          iconColor: "#d4a754",
+          iconColorHover: "#fde4a8",
+          boxShadow: "0 4px 16px rgba(0,0,0,0.45)"
         }
       };
       return () => h(naive.NConfigProvider, { theme: darkTheme, themeOverrides }, {
