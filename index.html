@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" translate="no" class="notranslate">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
   <title>博德之门3 · 通用可视化存档工作台</title>
   <script src="vendor/vue.global.prod.js"></script>
   <script src="vendor/naive-ui.prod.js"></script>
@@ -720,16 +721,15 @@
     [v-cloak] { display: none; }
   </style>
 </head>
-<body>
-<div id="app" v-cloak></div>
+<body translate="no" class="notranslate">
+<div id="app" v-cloak translate="no" class="notranslate"></div>
 
 <script type="text/x-template" id="workbench-tpl">
-  <div class="app-shell">
+  <div class="app-shell notranslate" translate="no">
     <!-- Top Header -->
     <n-card class="header-card" size="small" :bordered="true" style="margin-bottom: 14px;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
         <div>
-          <div class="brand-eyebrow">BALDUR'S GATE 3 · UNIVERSAL SAVEGAME WORKBENCH</div>
           <h1 class="brand-title">《博德之门3》通用可视化存档工作台</h1>
           <n-text depth="3" style="font-size:12.5px;">{{ subHeaderText }}</n-text>
         </div>
@@ -1098,24 +1098,24 @@
                           <span v-if="it._routeTag" class="ui-pill" :class="'ui-pill-' + (it._routeType || 'warning')">{{ it._routeTag }}</span>
                         </div>
                         <div class="item-card-right">
-                          <span v-if="it.gp" class="ui-pill ui-pill-gp tabular">{{ it.gp }} gp</span>
+                          <span v-if="it.gp" class="ui-pill ui-pill-gp tabular notranslate" translate="no">{{ it.gp }} gp</span>
                           <span v-if="it._own.owned" class="ui-pill ui-pill-done">✓ {{ it._own.owners.join(', ') }}</span>
                           <span v-else-if="it._manualDone" class="ui-pill ui-pill-done">✓ 手动</span>
                           <span v-else-if="it._own.world.length > 0" class="ui-pill ui-pill-world" style="cursor:help;" title="已在当前存档世界生成实体（可能在 NPC 身上、宝箱、地上或剧情奖励容器中），尚未进入小队或旅人箱">● 世界已刷出</span>
                           <span v-else class="ui-pill ui-pill-miss">未获取</span>
                         </div>
                       </div>
-                      <div class="item-card-sub">
+                      <div class="item-card-sub notranslate" translate="no">
                         <span class="ui-pill ui-pill-slot" style="padding:1px 6px;font-size:10.5px;">{{ it.slot }}</span>
-                        <span v-if="it.en">{{ it.en }}</span>
-                        <a v-if="it.en" class="wiki-lnk" :href="getWikiUrl(it.en)" target="_blank" rel="noopener">Wiki ↗</a>
+                        <span v-if="it.en" class="notranslate" translate="no">{{ it.en }}</span>
+                        <a v-if="it.en" class="wiki-lnk notranslate" translate="no" :href="getWikiUrl(it.en)" target="_blank" rel="noopener">Wiki ↗</a>
                       </div>
 
                       <div class="item-card-body">
                         <div class="meta-row" style="margin-bottom:0;">
                           <span class="meta-k meta-k-src">出处</span>
                           <span style="color:#e6d5ad;font-size:12.5px;">{{ it.source || '暂未标明具体点位（点击下方编辑补充）' }}</span>
-                          <span v-if="it.coords" class="ui-pill ui-pill-coord" title="点击复制坐标" @click="copyCoord(it.coords)">{{ it.coords }}</span>
+                          <span v-if="it.coords" class="ui-pill ui-pill-coord notranslate" translate="no" title="点击复制坐标" @click="copyCoord(it.coords)">{{ it.coords }}</span>
                         </div>
                         <div v-if="it.effect" class="meta-row" style="margin-bottom:0;">
                           <span class="meta-k meta-k-fx">词条</span>
@@ -1209,22 +1209,22 @@
                             <span v-if="it.isCore" class="ui-pill ui-pill-core">核心</span>
                           </div>
                           <div class="item-card-right">
-                            <span v-if="it.gp" class="ui-pill ui-pill-gp tabular">{{ it.gp }} gp</span>
+                            <span v-if="it.gp" class="ui-pill ui-pill-gp tabular notranslate" translate="no">{{ it.gp }} gp</span>
                             <span v-if="it._own.owned" class="ui-pill ui-pill-done">✓ {{ it._own.owners.join(', ') }}</span>
                             <span v-else-if="it._manualDone" class="ui-pill ui-pill-done">✓ 手动</span>
                             <span v-else class="ui-pill ui-pill-miss">未购/未拿</span>
                           </div>
                         </div>
-                        <div class="item-card-sub">
+                        <div class="item-card-sub notranslate" translate="no">
                           <span class="ui-pill ui-pill-slot" style="padding:1px 6px;font-size:10.5px;">{{ it.slot }}</span>
-                          <span v-if="it.en">{{ it.en }}</span>
-                          <a v-if="it.en" class="wiki-lnk" :href="getWikiUrl(it.en)" target="_blank" rel="noopener">Wiki ↗</a>
+                          <span v-if="it.en" class="notranslate" translate="no">{{ it.en }}</span>
+                          <a v-if="it.en" class="wiki-lnk notranslate" translate="no" :href="getWikiUrl(it.en)" target="_blank" rel="noopener">Wiki ↗</a>
                         </div>
                         <div class="item-card-body">
                           <div class="meta-row" style="margin-bottom:0;">
                             <span class="meta-k meta-k-src">出处</span>
                             <span style="color:#e6d5ad;font-size:12.5px;">{{ it.source }}</span>
-                            <span v-if="it.coords" class="ui-pill ui-pill-coord" title="点击复制坐标" @click="copyCoord(it.coords)">{{ it.coords }}</span>
+                            <span v-if="it.coords" class="ui-pill ui-pill-coord notranslate" translate="no" title="点击复制坐标" @click="copyCoord(it.coords)">{{ it.coords }}</span>
                           </div>
                           <div v-if="it.effect" class="meta-row" style="margin-bottom:0;">
                             <span class="meta-k meta-k-fx">词条</span>
