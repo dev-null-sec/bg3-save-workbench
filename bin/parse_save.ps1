@@ -166,6 +166,49 @@ $SubregionZhMap = @{
     "HAG_Main_A" = "阳谷湿地"
 }
 
+$WaypointZhMap = @{
+    "WAYP_CHA_Top" = "螺壳舰坠毁海滩"
+    "WAYP_CHA_Chapel" = "蔓生废墟"
+    "WAYP_DEN_Camp" = "翠绿林地周边"
+    "WAYP_FOR_Ruins" = "染疫村落"
+    "WAYP_FOR_Bottomless" = "低语深处"
+    "WAYP_GOB_Temple" = "地精营地"
+    "WAYP_HAG_Swamp" = "阳谷湿地"
+    "WAYP_PLA_Toll" = "晋升之路"
+    "WAYP_PLA_Tavern" = "渥金的休眠地"
+    "WAYP_PLA_ZhentDungeon" = "散塔林会地下室"
+    "WAYP_UND_Fort" = "幽暗地域 · 塞伦涅哨站"
+    "WAYP_UND_Beach" = "幽暗地域 · 幽暗海滩"
+    "WAYP_UND_Myconid" = "幽暗地域 · 蕈人栖息地"
+    "WAYP_UND_Sussur" = "幽暗地域 · 轻语树"
+    "WAYP_UND_Duergar" = "幽暗地域 · 复仇之炉"
+    "WAYP_UND_AdamantineForge" = "幽暗地域 · 古代熔炉"
+    "WAYP_CRE_Exterior" = "山隘 · 索姆峡谷"
+    "WAYP_CRE_Monastery" = "罗斯晨修道院小径"
+    "WAYP_CRE_Creche" = "养育间 · 伊雷珂"
+    "WAYP_SCL_Highroad" = "幽影战场"
+    "WAYP_SCL_OliverHouse" = "幽影诅咒之地 · 破败广场"
+    "WAYP_HAV_Outside" = "终焉光芒旅店"
+    "WAYP_TWN_Center" = "雷斯文小镇"
+    "WAYP_TWN_Mausoleum" = "大陵寝"
+    "WAYP_MOO_TowerExterior" = "月出之塔"
+    "WAYP_SHA_Temple" = "莎尔的试炼场"
+    "WAYP_SHA_NightsongPrison_Entrance" = "暗影界入口"
+    "WAYP_WYR_Rivington" = "利文顿"
+    "WAYP_WYR_SharessCaress" = "南翼飞龙关"
+    "WAYP_WYR_WyrmRock" = "飞龙岩要塞"
+    "WAYP_LOW_StartingArea" = "石化蜥蜴之门"
+    "WAYP_LOW_CentralWall" = "下城区中央城墙"
+    "WAYP_LOW_CityBeach" = "下城区海滩"
+    "WAYP_LOW_BaldursGateArea" = "博德之门广场"
+    "WAYP_LOW_DocksArea" = "灰港码头"
+    "WAYP_LOW_Cesspool" = "下城区下水道"
+    "WAYP_LOW_UndercityRuins" = "底城废墟"
+    "WAYP_LOW_BhaalTemple" = "巴尔神殿"
+    "WAYP_LOW_CazadorsPalace" = "卡扎多尔宫殿"
+    "WAYP_LOW_MorphicPoolDock" = "变形池码头"
+}
+
 function Parse-SingleSave {
     param([string]$LsvFile, [switch]$ForceParse)
     if (-not (Test-Path $LsvFile)) { throw "Save file not found: $LsvFile" }
@@ -177,7 +220,7 @@ function Parse-SingleSave {
     if ((-not $ForceParse) -and (Test-Path $parsedJsonPath)) {
         try {
             $cachedObj = [System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json
-            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 5) {
+            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 6) {
                 return $cachedObj
             }
         } catch {}
@@ -269,11 +312,15 @@ function Parse-SingleSave {
     $rawChars = New-Object System.Collections.ArrayList
     $rawItems = New-Object System.Collections.ArrayList
     $waypoints = New-Object System.Collections.ArrayList
+    $wpByGuid = @{}
+    $wpTreeInit = @{}
     $jLines = New-Object System.Collections.Generic.List[string]
 
     # State variables for fast single-pass parsing
     $inCharNode = $false; $charDepth = 0; $cPos = ""; $cTpl = ""; $cLvl = ""; $cFlags = ""; $cStatuses = New-Object System.Collections.ArrayList; $statusMetaDepth = 0
     $inItemNode = $false; $itemDepth = 0; $iPos = ""; $iStats = ""; $iTpl = ""; $iType = ""; $iLvl = ""
+    $inRegWp = $false; $rwName = ""; $rwGuid = ""
+    $anubisTreeIdx = -1; $inWpState = $false; $inAnubisComp = $false; $acHandle = ""; $acTree = -1; $acCfg = ""
     $capJournal = $false
 
     while ($null -ne ($line = $sr.ReadLine())) {
@@ -360,8 +407,32 @@ function Parse-SingleSave {
             }
         }
         elseif ($region -eq "RegisteredWaypoints") {
-            if ($t -match 'id="WaypointName"[^>]*value="([^"]+)"') {
-                [void]$waypoints.Add($Matches[1])
+            if ($t -eq '<node id="RegisteredWaypoint">') { $inRegWp = $true; $rwName = ""; $rwGuid = "" }
+            elseif ($inRegWp) {
+                if ($t -eq "</node>") {
+                    $inRegWp = $false
+                    if ($rwGuid -and $rwName) { $wpByGuid[$rwGuid] = $rwName }
+                } elseif ($t -match 'id="WaypointName"[^>]*value="([^"]+)"') { $rwName = $Matches[1] }
+                elseif ($t -match 'id="WaypointObject"[^>]*value="([^"]+)"') { $rwGuid = $Matches[1] }
+            }
+        }
+        elseif ($region -eq "AnubisFramework") {
+            if ($t -eq '<node id="Tree">') { $anubisTreeIdx++; $inWpState = $false }
+            elseif ($t -match 'id="Path"[^>]*value="DefaultItem\.nodes\.Idle\.WaypointShrine"') { $inWpState = $true }
+            elseif ($inWpState -and $t -match 'id="Initialized"[^>]*value="([^"]+)"') {
+                if ($Matches[1] -eq "True") { $wpTreeInit[$anubisTreeIdx] = $true }
+                $inWpState = $false
+            }
+            elseif ($t -eq '<node id="Component">') { $inAnubisComp = $true; $acHandle = ""; $acTree = -1; $acCfg = "" }
+            elseif ($inAnubisComp) {
+                if ($t -eq "</node>") {
+                    $inAnubisComp = $false
+                    if ($acCfg -eq "WaypointShrine" -and $wpTreeInit.ContainsKey($acTree) -and $wpByGuid.ContainsKey($acHandle)) {
+                        [void]$waypoints.Add($wpByGuid[$acHandle])
+                    }
+                } elseif ($t -match 'id="Handle"[^>]*value="([^"]+)"') { $acHandle = $Matches[1] }
+                elseif ($t -match 'id="TreeIndex"[^>]*value="([^"]+)"') { $acTree = [int]$Matches[1] }
+                elseif ($t -match 'id="ConfigName"[^>]*value="([^"]+)"') { $acCfg = $Matches[1] }
             }
         }
     }
@@ -800,8 +871,11 @@ function Parse-SingleSave {
         }
     }
 
+    $uniqueWaypoints = @($waypoints | Select-Object -Unique)
+    $waypointsZh = @($uniqueWaypoints | ForEach-Object { if ($WaypointZhMap.ContainsKey($_)) { $WaypointZhMap[$_] } else { $_ } })
+
     $result = [ordered]@{
-        schemaVersion = 5
+        schemaVersion = 6
         cacheKey = $key
         saveName = $saveInfo."Save Name"
         folderName = $fi.Directory.Name
@@ -830,7 +904,9 @@ function Parse-SingleSave {
             tadpoleWorldRemaining = $tadpoleWorldCount
             tadpoleAwakenedStep = if ($tadpoleQuest) { $tadpoleQuest.currentStep } else { "" }
         }
-        waypoints = @($waypoints)
+        waypoints = $uniqueWaypoints
+        waypointsZh = $waypointsZh
+        waypointsTotal = [Math]::Max($wpByGuid.Count, 40)
         quests = $questsList
         questStats = [ordered]@{
             total = $questsList.Count

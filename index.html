@@ -937,7 +937,11 @@
                   <n-descriptions-item label="存档时间">{{ currentSave.saveTime }}</n-descriptions-item>
                   <n-descriptions-item label="累计计时">{{ currentSave.playTime }}</n-descriptions-item>
                   <n-descriptions-item label="任务进度">完成 {{ currentSave.questStats.completed }} / 进行中 {{ currentSave.questStats.active }}</n-descriptions-item>
-                  <n-descriptions-item label="已解锁传送点">{{ (currentSave.waypoints || []).length }} 个</n-descriptions-item>
+                  <n-descriptions-item label="已解锁传送点">
+                    <span :title="(currentSave.waypointsZh || currentSave.waypoints || []).join(' · ')" style="cursor:help;border-bottom:1px dashed rgba(212,167,84,0.35);">
+                      {{ (currentSave.waypoints || []).length }} / {{ currentSave.waypointsTotal || 40 }} 个
+                    </span>
+                  </n-descriptions-item>
                   <n-descriptions-item label="核心必拿收集">{{ overviewStats.coreOwned }} / {{ overviewStats.coreTotal }}</n-descriptions-item>
                   <n-descriptions-item label="全图鉴已收录">{{ overviewStats.ownedTotal }} / {{ overviewStats.total }}</n-descriptions-item>
                 </n-descriptions>
@@ -2720,7 +2724,8 @@
       }
 
       function isGateExpanded(g) {
-        if (Object.prototype.hasOwnProperty.call(gateToggles, g.id)) return !!gateToggles[g.id];
+        const override = gateToggles[g.id];
+        if (override !== undefined) return !!override;
         return g.state === "active_gate";
       }
 
