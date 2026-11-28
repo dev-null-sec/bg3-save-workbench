@@ -1516,7 +1516,7 @@
                   <span v-if="ri.owned" style="color:#34d399;font-size:10.5px;">✓</span>
                 </span>
               </div>
-              <div v-if="mq.tip" class="quest-tip-box"><b>避坑提醒：</b>{{ mq.tip }}</div>
+              <div v-if="mq.tip" class="quest-tip-box"><b>避坑提醒：</b><span v-html="formatTipHtml(mq.tip)"></span></div>
             </div>
           </div>
         </n-card>
@@ -1586,7 +1586,7 @@
               </div>
 
               <div v-if="q.guide && q.guide.tip" class="quest-tip-box">
-                <b>荣誉避坑：</b>{{ q.guide.tip }}
+                <b>荣誉避坑：</b><span v-html="formatTipHtml(q.guide.tip)"></span>
               </div>
 
               <div v-if="q.stepDetails && q.stepDetails.length > 0" style="margin-top:7px;">
@@ -1851,7 +1851,7 @@
                 class="bd-swap-btn"
                 @click="applyConflictSuggestion(c.suggestion)"
               >
-                保留给 {{ c.suggestion.keepName }}，{{ c.suggestion.swapName }} 改用：{{ c.suggestion.altZh }}{{ c.suggestion.altOwned ? ' (已有)' : '' }}
+                保留给【{{ c.suggestion.keepName }}】｜【{{ c.suggestion.swapName }}】改用：{{ c.suggestion.altZh }}{{ c.suggestion.altOwned ? ' (已有)' : '' }}
               </button>
             </div>
           </n-alert>
@@ -2630,6 +2630,16 @@
           if (num) return `<span class="fx-num">${num}</span>`;
           return m;
         });
+      }
+
+      function formatTipHtml(raw) {
+        if (!raw) return "";
+        const esc = String(raw)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+        return esc.replace(/\*\*([^*]+)\*\*/g, '<strong style="color:#fff2cc;font-weight:700;">$1</strong>');
       }
 
       function positionSpellTip(ev, sp) {
@@ -3937,7 +3947,7 @@
         filteredCatalog, filteredStats, groupedCatalog, evaluatedGates, vendorGroups, filteredQuests, hasActiveFilter, resetCatalogFilters,
         milestoneData, filteredMilestones, activeBuild, activeBuildRows,
         invOwnerOptions, filteredInvItems,
-        getWikiUrl, copyCoord, toggleTagQuickFilter, getIconStyle, formatEffectHtml, showSpellTip, hideSpellTip, toggleSpellTip, isGateExpanded, toggleGate, jumpToItem, isVendorExpanded, toggleSingleVendor,
+        getWikiUrl, copyCoord, toggleTagQuickFilter, getIconStyle, formatEffectHtml, formatTipHtml, showSpellTip, hideSpellTip, toggleSpellTip, isGateExpanded, toggleGate, jumpToItem, isVendorExpanded, toggleSingleVendor,
         getPartyNotableItems, jumpToAct, onActChange, isRegionExpanded, toggleSingleRegion, toggleAllRegions, toggleCoreStar,
         setManualCheck, openTagModal, addCustomTag, saveModal, resetModalOverride,
         exportUserTags, triggerImportTags, onImportTagsFile,
