@@ -162,6 +162,22 @@ try {
                     Send-Response -Ctx $ctx -StatusCode 404 -ContentType "application/json; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes("{}"))
                 }
             }
+            elseif ($path -eq "/data/items_sprite.jpg") {
+                $imgPath = Join-Path $RootDir "data\items_sprite.jpg"
+                if (Test-Path $imgPath) {
+                    $bytes = [System.IO.File]::ReadAllBytes($imgPath)
+                    $resp = $ctx.Response
+                    $resp.StatusCode = 200
+                    $resp.ContentType = "image/jpeg"
+                    $resp.Headers.Add("Cache-Control", "public, max-age=86400")
+                    $resp.Headers.Add("Access-Control-Allow-Origin", "*")
+                    $resp.ContentLength64 = $bytes.Length
+                    $resp.OutputStream.Write($bytes, 0, $bytes.Length)
+                    $resp.OutputStream.Close()
+                } else {
+                    Send-Response -Ctx $ctx -StatusCode 404 -ContentType "text/plain" -Bytes ($Utf8NoBom.GetBytes("Not Found"))
+                }
+            }
             elseif ($path -match '^/vendor/([A-Za-z0-9._-]+)$') {
                 $vFile = Join-Path (Join-Path $RootDir "vendor") $Matches[1]
                 if (Test-Path $vFile) {

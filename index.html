@@ -286,19 +286,24 @@
       background: #0c1018;
       animation: panelFadeIn 0.16s ease-out;
     }
-    /* Breathable Equipment Cards (Region & Vendor Views) */
+    /* Breathable Equipment Cards (2-Column Desktop Grid + BG3 Icon Frames) */
     .item-card-list {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
+    }
+    @media (max-width: 1079px) {
+      .item-card-list { grid-template-columns: 1fr; }
     }
     .item-card {
       position: relative;
+      display: flex;
+      flex-direction: column;
       background: #131823;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-left: 3px solid rgba(255, 255, 255, 0.14);
       border-radius: 8px;
-      padding: 11px 14px;
+      padding: 11px 13px;
       transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
     }
     .item-card:hover {
@@ -325,33 +330,138 @@
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.19), rgba(16, 185, 129, 0.06) 60%, #14201e);
       box-shadow: 0 6px 18px rgba(16, 185, 129, 0.12);
     }
+    .item-card-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      flex: 1;
+      min-width: 0;
+      margin-bottom: 9px;
+    }
+    .item-card-main:last-child {
+      margin-bottom: 0;
+    }
+    .item-icon-box {
+      position: relative;
+      width: 49px;
+      height: 49px;
+      flex-shrink: 0;
+      border-radius: 7px;
+      background: #101622;
+      border: 1.5px solid rgba(148, 163, 184, 0.38);
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .item-card:hover .item-icon-box {
+      transform: scale(1.03);
+    }
+    .item-icon-box.rarity-box-Legendary {
+      border-color: rgba(251, 191, 36, 0.85);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.28), inset 0 0 8px rgba(251, 191, 36, 0.14);
+    }
+    .item-icon-box.rarity-box-VeryRare {
+      border-color: rgba(232, 121, 169, 0.82);
+      box-shadow: 0 0 10px rgba(217, 70, 143, 0.24), inset 0 0 6px rgba(232, 121, 169, 0.12);
+    }
+    .item-icon-box.rarity-box-Rare {
+      border-color: rgba(96, 165, 250, 0.78);
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.22), inset 0 0 6px rgba(96, 165, 250, 0.12);
+    }
+    .item-icon-box.rarity-box-Uncommon {
+      border-color: rgba(74, 222, 128, 0.72);
+      box-shadow: 0 0 9px rgba(34, 197, 94, 0.18), inset 0 0 5px rgba(74, 222, 128, 0.10);
+    }
+    .item-icon-box.rarity-box-Common {
+      border-color: rgba(148, 163, 184, 0.42);
+    }
+    .item-icon-img {
+      width: 46px;
+      height: 46px;
+      border-radius: 5.5px;
+      background-repeat: no-repeat;
+      display: block;
+    }
+    .item-icon-fallback {
+      font-size: 11px;
+      color: #6b768c;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.1;
+      padding: 2px;
+    }
+    .item-icon-chk {
+      position: absolute;
+      right: -5px;
+      bottom: -5px;
+      width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      background: #10b981;
+      color: #062118;
+      border: 2px solid #0f1b18;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 900;
+      line-height: 1;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+    .item-card-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
     .item-card-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      gap: 8px 12px;
-      margin-bottom: 7px;
+      align-items: flex-start;
+      gap: 4px 10px;
+      margin-bottom: 6px;
     }
     .item-card-title-group {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px 6px;
       min-width: 0;
+    }
+    .item-card-sub {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: 11.5px;
+      color: #7c899e;
+      line-height: 1.3;
     }
     .item-card-right {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
       margin-left: auto;
+      flex-shrink: 0;
     }
     .item-card-body {
       display: flex;
       flex-direction: column;
       gap: 5px;
-      padding-left: 2px;
+    }
+    .fx-passive {
+      color: #f3c96b;
+      font-weight: 600;
+    }
+    .fx-num {
+      color: #fef3c7;
+      font-weight: 700;
     }
     .item-card-ft {
       display: flex;
@@ -359,7 +469,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-top: 9px;
+      margin-top: auto;
       padding-top: 8px;
       border-top: 1px solid rgba(255, 255, 255, 0.055);
     }
@@ -378,6 +488,7 @@
     @media (max-width: 768px) {
       .region-panel-bd { padding: 8px; }
       .item-card { padding: 10px 11px; }
+      .item-card-main { gap: 9px; }
       .item-card-right { margin-left: 0; width: 100%; justify-content: flex-start; }
     }
     .fast-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
@@ -970,56 +1081,67 @@
                     'is-world': !it._own.owned && !it._manualDone && !it.isCore && it._own.world.length > 0
                   }"
                 >
-                  <div class="item-card-top">
-                    <div class="item-card-title-group">
-                      <button class="ui-star" :class="{ on: it.isCore }" title="切换是否为核心必拿" @click="toggleCoreStar(it)">
-                        <svg width="15" height="15" viewBox="0 0 24 24" :fill="it.isCore ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                      </button>
-                      <span class="ui-pill ui-pill-slot">{{ it.slot }}</span>
-                      <span :class="'rarity-' + (it.rarity || 'Common')" style="font-weight:700;font-size:14px;">{{ it.zh }}</span>
-                      <span v-if="it.isCore" class="ui-pill ui-pill-core">核心</span>
-                      <span v-if="it._routeTag" class="ui-pill" :class="'ui-pill-' + (it._routeType || 'warning')">{{ it._routeTag }}</span>
-                      <span v-if="it.en" style="font-size:11.5px;color:#828fa4;">{{ it.en }}</span>
-                      <a v-if="it.en" class="wiki-lnk" :href="getWikiUrl(it.en)" target="_blank" rel="noopener">Wiki ↗</a>
+                  <div class="item-card-main">
+                    <div class="item-icon-box" :class="'rarity-box-' + (it.rarity || 'Common')">
+                      <span v-if="it.spr" class="item-icon-img" :style="getIconStyle(it)"></span>
+                      <span v-else class="item-icon-fallback">{{ (it.slot || '装备').slice(0, 2) }}</span>
+                      <span v-if="it._own.owned || it._manualDone" class="item-icon-chk" title="已获取">✓</span>
                     </div>
-                    <div class="item-card-right">
-                      <span v-if="it.gp" class="ui-pill ui-pill-gp tabular">{{ it.gp }} gp</span>
-                      <span v-if="it._own.owned" class="ui-pill ui-pill-done">✓ 已持有 ({{ it._own.owners.join(', ') }})</span>
-                      <span v-else-if="it._manualDone" class="ui-pill ui-pill-done">✓ 手动已拿</span>
-                      <span v-else-if="it._own.world.length > 0" class="ui-pill ui-pill-world" style="cursor:help;" title="已在当前存档世界生成实体（可能在 NPC 身上、宝箱、地上或剧情奖励容器中），尚未进入小队或旅人箱">● 世界已刷出</span>
-                      <span v-else class="ui-pill ui-pill-miss">未获取</span>
-                    </div>
-                  </div>
+                    <div class="item-card-content">
+                      <div class="item-card-top">
+                        <div class="item-card-title-group">
+                          <button class="ui-star" :class="{ on: it.isCore }" title="切换是否为核心必拿" @click="toggleCoreStar(it)">
+                            <svg width="15" height="15" viewBox="0 0 24 24" :fill="it.isCore ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                          </button>
+                          <span :class="'rarity-' + (it.rarity || 'Common')" style="font-weight:700;font-size:14.5px;line-height:1.25;">{{ it.zh }}</span>
+                          <span v-if="it.isCore" class="ui-pill ui-pill-core">核心</span>
+                          <span v-if="it._routeTag" class="ui-pill" :class="'ui-pill-' + (it._routeType || 'warning')">{{ it._routeTag }}</span>
+                        </div>
+                        <div class="item-card-right">
+                          <span v-if="it.gp" class="ui-pill ui-pill-gp tabular">{{ it.gp }} gp</span>
+                          <span v-if="it._own.owned" class="ui-pill ui-pill-done">✓ {{ it._own.owners.join(', ') }}</span>
+                          <span v-else-if="it._manualDone" class="ui-pill ui-pill-done">✓ 手动</span>
+                          <span v-else-if="it._own.world.length > 0" class="ui-pill ui-pill-world" style="cursor:help;" title="已在当前存档世界生成实体（可能在 NPC 身上、宝箱、地上或剧情奖励容器中），尚未进入小队或旅人箱">● 世界已刷出</span>
+                          <span v-else class="ui-pill ui-pill-miss">未获取</span>
+                        </div>
+                      </div>
+                      <div class="item-card-sub">
+                        <span class="ui-pill ui-pill-slot" style="padding:1px 6px;font-size:10.5px;">{{ it.slot }}</span>
+                        <span v-if="it.en">{{ it.en }}</span>
+                        <a v-if="it.en" class="wiki-lnk" :href="getWikiUrl(it.en)" target="_blank" rel="noopener">Wiki ↗</a>
+                      </div>
 
-                  <div class="item-card-body">
-                    <div class="meta-row" style="margin-bottom:0;">
-                      <span class="meta-k meta-k-src">出处</span>
-                      <span style="color:#e6d5ad;font-size:12.5px;">{{ it.source || '暂未标明具体点位（点击下方编辑补充）' }}</span>
-                      <span v-if="it.coords" class="ui-pill ui-pill-coord" title="点击复制坐标" @click="copyCoord(it.coords)">{{ it.coords }}</span>
-                    </div>
-                    <div v-if="it.effect" class="meta-row" style="margin-bottom:0;">
-                      <span class="meta-k meta-k-fx">词条</span>
-                      <span style="color:#dce2ed;font-size:12.5px;">{{ it.effect }}</span>
-                    </div>
-                    <div v-if="it.spells && it.spells.length > 0" class="meta-row" style="margin-bottom:0;align-items:center;">
-                      <span class="meta-k" style="background:rgba(139,92,246,0.16);color:#d8c4ff;border:1px solid rgba(167,139,250,0.36);margin-top:0;">法术</span>
-                      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-                        <span
-                          v-for="sp in it.spells"
-                          :key="sp.name"
-                          class="spell-chip"
-                          @mouseenter="showSpellTip($event, sp)"
-                          @mouseleave="hideSpellTip"
-                          @click.stop="toggleSpellTip($event, sp)"
-                        >✦ {{ sp.name }}</span>
-                        <span style="font-size:11px;color:#6f7a90;">(悬停查看法术详情)</span>
+                      <div class="item-card-body">
+                        <div class="meta-row" style="margin-bottom:0;">
+                          <span class="meta-k meta-k-src">出处</span>
+                          <span style="color:#e6d5ad;font-size:12.5px;">{{ it.source || '暂未标明具体点位（点击下方编辑补充）' }}</span>
+                          <span v-if="it.coords" class="ui-pill ui-pill-coord" title="点击复制坐标" @click="copyCoord(it.coords)">{{ it.coords }}</span>
+                        </div>
+                        <div v-if="it.effect" class="meta-row" style="margin-bottom:0;">
+                          <span class="meta-k meta-k-fx">词条</span>
+                          <span style="color:#dce2ed;font-size:12.5px;" v-html="formatEffectHtml(it.effect)"></span>
+                        </div>
+                        <div v-if="it.spells && it.spells.length > 0" class="meta-row" style="margin-bottom:0;align-items:center;">
+                          <span class="meta-k" style="background:rgba(139,92,246,0.16);color:#d8c4ff;border:1px solid rgba(167,139,250,0.36);margin-top:0;">法术</span>
+                          <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
+                            <span
+                              v-for="sp in it.spells"
+                              :key="sp.name"
+                              class="spell-chip"
+                              @mouseenter="showSpellTip($event, sp)"
+                              @mouseleave="hideSpellTip"
+                              @click.stop="toggleSpellTip($event, sp)"
+                            >✦ {{ sp.name }}</span>
+                            <span style="font-size:10.5px;color:#6f7a90;">(悬停看详情)</span>
+                          </div>
+                        </div>
+                        <div v-if="it.note" style="font-size:12px;color:#f0bc52;">备注：{{ it.note }}</div>
+                        <template v-if="showExtraMeta">
+                          <div v-if="it.desc" class="lore-txt">{{ it.desc }}</div>
+                          <div class="mono" style="color:#646e82;font-size:11px;">Stats ID: {{ it.id }}</div>
+                        </template>
                       </div>
                     </div>
-                    <div v-if="it.note" style="font-size:12px;color:#f0bc52;">备注：{{ it.note }}</div>
-                    <template v-if="showExtraMeta">
-                      <div v-if="it.desc" class="lore-txt">{{ it.desc }}</div>
-                      <div class="mono" style="color:#646e82;font-size:11px;">Stats ID: {{ it.id }}</div>
-                    </template>
                   </div>
 
                   <div class="item-card-ft">
@@ -1074,49 +1196,60 @@
                       'is-core-miss': !it._own.owned && !it._manualDone && it.isCore
                     }"
                   >
-                    <div class="item-card-top">
-                      <div class="item-card-title-group">
-                        <span class="ui-pill ui-pill-slot">{{ it.slot }}</span>
-                        <span :class="'rarity-' + (it.rarity || 'Common')" style="font-weight:700;font-size:14px;">{{ it.zh }}</span>
-                        <span v-if="it.isCore" class="ui-pill ui-pill-core">核心</span>
-                        <span v-if="it.en" style="font-size:11.5px;color:#828fa4;">{{ it.en }}</span>
-                        <a v-if="it.en" class="wiki-lnk" :href="getWikiUrl(it.en)" target="_blank" rel="noopener">Wiki ↗</a>
+                    <div class="item-card-main">
+                      <div class="item-icon-box" :class="'rarity-box-' + (it.rarity || 'Common')">
+                        <span v-if="it.spr" class="item-icon-img" :style="getIconStyle(it)"></span>
+                        <span v-else class="item-icon-fallback">{{ (it.slot || '装备').slice(0, 2) }}</span>
+                        <span v-if="it._own.owned || it._manualDone" class="item-icon-chk" title="已获取">✓</span>
                       </div>
-                      <div class="item-card-right">
-                        <span v-if="it.gp" class="ui-pill ui-pill-gp tabular">{{ it.gp }} gp</span>
-                        <span v-if="it._own.owned" class="ui-pill ui-pill-done">✓ 已持有 ({{ it._own.owners.join(', ') }})</span>
-                        <span v-else-if="it._manualDone" class="ui-pill ui-pill-done">✓ 手动已拿</span>
-                        <span v-else class="ui-pill ui-pill-miss">未购/未拿</span>
-                      </div>
-                    </div>
-                    <div class="item-card-body">
-                      <div class="meta-row" style="margin-bottom:0;">
-                        <span class="meta-k meta-k-src">出处</span>
-                        <span style="color:#e6d5ad;font-size:12.5px;">{{ it.source }}</span>
-                        <span v-if="it.coords" class="ui-pill ui-pill-coord" title="点击复制坐标" @click="copyCoord(it.coords)">{{ it.coords }}</span>
-                      </div>
-                      <div v-if="it.effect" class="meta-row" style="margin-bottom:0;">
-                        <span class="meta-k meta-k-fx">词条</span>
-                        <span style="color:#dce2ed;font-size:12.5px;">{{ it.effect }}</span>
-                      </div>
-                      <div v-if="it.spells && it.spells.length > 0" class="meta-row" style="margin-bottom:0;align-items:center;">
-                        <span class="meta-k" style="background:rgba(139,92,246,0.16);color:#d8c4ff;border:1px solid rgba(167,139,250,0.36);margin-top:0;">法术</span>
-                        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-                          <span
-                            v-for="sp in it.spells"
-                            :key="sp.name"
-                            class="spell-chip"
-                            @mouseenter="showSpellTip($event, sp)"
-                            @mouseleave="hideSpellTip"
-                            @click.stop="toggleSpellTip($event, sp)"
-                          >✦ {{ sp.name }}</span>
-                          <span style="font-size:11px;color:#6f7a90;">(悬停查看法术详情)</span>
+                      <div class="item-card-content">
+                        <div class="item-card-top">
+                          <div class="item-card-title-group">
+                            <span :class="'rarity-' + (it.rarity || 'Common')" style="font-weight:700;font-size:14.5px;line-height:1.25;">{{ it.zh }}</span>
+                            <span v-if="it.isCore" class="ui-pill ui-pill-core">核心</span>
+                          </div>
+                          <div class="item-card-right">
+                            <span v-if="it.gp" class="ui-pill ui-pill-gp tabular">{{ it.gp }} gp</span>
+                            <span v-if="it._own.owned" class="ui-pill ui-pill-done">✓ {{ it._own.owners.join(', ') }}</span>
+                            <span v-else-if="it._manualDone" class="ui-pill ui-pill-done">✓ 手动</span>
+                            <span v-else class="ui-pill ui-pill-miss">未购/未拿</span>
+                          </div>
+                        </div>
+                        <div class="item-card-sub">
+                          <span class="ui-pill ui-pill-slot" style="padding:1px 6px;font-size:10.5px;">{{ it.slot }}</span>
+                          <span v-if="it.en">{{ it.en }}</span>
+                          <a v-if="it.en" class="wiki-lnk" :href="getWikiUrl(it.en)" target="_blank" rel="noopener">Wiki ↗</a>
+                        </div>
+                        <div class="item-card-body">
+                          <div class="meta-row" style="margin-bottom:0;">
+                            <span class="meta-k meta-k-src">出处</span>
+                            <span style="color:#e6d5ad;font-size:12.5px;">{{ it.source }}</span>
+                            <span v-if="it.coords" class="ui-pill ui-pill-coord" title="点击复制坐标" @click="copyCoord(it.coords)">{{ it.coords }}</span>
+                          </div>
+                          <div v-if="it.effect" class="meta-row" style="margin-bottom:0;">
+                            <span class="meta-k meta-k-fx">词条</span>
+                            <span style="color:#dce2ed;font-size:12.5px;" v-html="formatEffectHtml(it.effect)"></span>
+                          </div>
+                          <div v-if="it.spells && it.spells.length > 0" class="meta-row" style="margin-bottom:0;align-items:center;">
+                            <span class="meta-k" style="background:rgba(139,92,246,0.16);color:#d8c4ff;border:1px solid rgba(167,139,250,0.36);margin-top:0;">法术</span>
+                            <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
+                              <span
+                                v-for="sp in it.spells"
+                                :key="sp.name"
+                                class="spell-chip"
+                                @mouseenter="showSpellTip($event, sp)"
+                                @mouseleave="hideSpellTip"
+                                @click.stop="toggleSpellTip($event, sp)"
+                              >✦ {{ sp.name }}</span>
+                              <span style="font-size:10.5px;color:#6f7a90;">(悬停看详情)</span>
+                            </div>
+                          </div>
+                          <template v-if="showExtraMeta">
+                            <div v-if="it.desc" class="lore-txt">{{ it.desc }}</div>
+                            <div class="mono" style="color:#646e82;font-size:11px;">Stats ID: {{ it.id }}</div>
+                          </template>
                         </div>
                       </div>
-                      <template v-if="showExtraMeta">
-                        <div v-if="it.desc" class="lore-txt">{{ it.desc }}</div>
-                        <div class="mono" style="color:#646e82;font-size:11px;">Stats ID: {{ it.id }}</div>
-                      </template>
                     </div>
                     <div class="item-card-ft" v-if="!it._own.owned || it.tags.length > 0">
                       <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
@@ -1952,6 +2085,35 @@
         filterTag.value = filterTag.value === tagName ? "ALL" : tagName;
       }
 
+      const ICON_PX = 46;
+      const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg" };
+      function getIconStyle(it) {
+        if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
+        const cols = SPRITE_META.cols || 24;
+        const rows = SPRITE_META.rows || 18;
+        const c = it.spr[0] || 0;
+        const r = it.spr[1] || 0;
+        return {
+          backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg'}")`,
+          backgroundSize: `${cols * ICON_PX}px ${rows * ICON_PX}px`,
+          backgroundPosition: `${-c * ICON_PX}px ${-r * ICON_PX}px`
+        };
+      }
+
+      function formatEffectHtml(raw) {
+        if (!raw) return "";
+        const esc = String(raw)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+        return esc.replace(/(【[^】]+】)|((?:AC|DC)\s*\d+|[+-]?\d+d\d+|[+-]\d+%?|\b\d+%)/g, (m, passive, num) => {
+          if (passive) return `<span class="fx-passive">${passive}</span>`;
+          if (num) return `<span class="fx-num">${num}</span>`;
+          return m;
+        });
+      }
+
       function positionSpellTip(ev, sp) {
         const rect = ev.currentTarget.getBoundingClientRect();
         const popW = Math.min(310, window.innerWidth - 24);
@@ -2733,7 +2895,7 @@
         filteredCatalog, filteredStats, groupedCatalog, evaluatedGates, vendorGroups, filteredQuests, hasActiveFilter, resetCatalogFilters,
         milestoneData, filteredMilestones, activeBuild, activeBuildRows,
         invOwnerOptions, filteredInvItems,
-        getWikiUrl, copyCoord, toggleTagQuickFilter, showSpellTip, hideSpellTip, toggleSpellTip, isGateExpanded, toggleGate, jumpToItem, isVendorExpanded, toggleSingleVendor,
+        getWikiUrl, copyCoord, toggleTagQuickFilter, getIconStyle, formatEffectHtml, showSpellTip, hideSpellTip, toggleSpellTip, isGateExpanded, toggleGate, jumpToItem, isVendorExpanded, toggleSingleVendor,
         getPartyNotableItems, jumpToAct, onActChange, isRegionExpanded, toggleSingleRegion, toggleAllRegions, toggleCoreStar,
         setManualCheck, openTagModal, addCustomTag, saveModal, resetModalOverride,
         exportUserTags, triggerImportTags, onImportTagsFile,
