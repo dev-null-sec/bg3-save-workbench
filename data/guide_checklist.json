@@ -133,7 +133,7 @@
       "where": "地精营地外墙 & 碎石圣所",
       "reward": "回旋长矛、箭术手套、警觉弓、粉碎机之戒、洛维塔之爱、迷踪步护符",
       "warn": "屠杀地精营地或救哈尔辛翻脸后，葛拉与罗阿会敌对/撤离，务必先购物+拿戒指+鞭笞！",
-      "itemStats": ["MAG_Throwable_Pike", "UNI_ARM_OfArchery_Gloves", "ARM_DrunkGoblinRing"]
+      "itemStats": ["MAG_Throwable_Pike", "UNI_ARM_OfArchery_Gloves", "DEN_HellridersPride"]
     },
     {
       "id": "ms_underdark_baelen",
@@ -213,7 +213,7 @@
           { "slot": "手套", "name": "咆哮恶犬手套", "stats": ["MAG_ZOC_AdvantageOnMeleeAttackWhileSurounded_Gloves"], "where": "地精营地碎石圣所大地精王座后方上锁宝库" },
           { "slot": "鞋子", "name": "跨步之靴", "stats": ["MAG_Paladin_MomentumOnConcentration_Boots"], "where": "地精营地击杀/击倒明萨拉拾取" },
           { "slot": "项链", "name": "巢穴之母的复仇 / 迷踪步护符", "stats": ["MAG_Healer_HealSelfPoisonWeapon_Amulet", "GOB_DrowCommander_Amulet"], "where": "林地卡哈 / 地精营地女祭司房间箱子" },
-          { "slot": "戒指1", "name": "粉碎机之戒", "stats": ["ARM_DrunkGoblinRing"], "where": "地精营地外墙对粉碎机偷窃/击杀" },
+          { "slot": "戒指1", "name": "粉碎机之戒", "stats": ["DEN_HellridersPride"], "where": "地精营地外墙对粉碎机偷窃/击杀" },
           { "slot": "戒指2", "name": "守护戒指 (保护戒指)", "stats": ["MAG_PHB_Ring_Of_Protection"], "where": "林地完成摩尔偷神像任务奖励", "core": true },
           { "slot": "主手", "name": "正义神剑 -> 歌唱之剑(生死离别) / 星界银剑", "stats": ["MAG_Harpers_SingingSword", "MAG_GreaterSilver_Greatsword", "PLA_WPN_SwordOfJustice"], "where": "晋升之路安德斯 / 幽暗地域石中剑 / 沃斯", "core": true },
           { "slot": "副手", "name": "守护之盾 / 发光盾牌", "stats": ["MAG_Safeguard_Shield", "MAG_LowHP_TemporaryHP_Shield"], "where": "林地戴摩 / 地精营地（秘银矿不浪费做盾）" },
@@ -386,7 +386,7 @@
         "MAG_OfAwareness_Bow",
         "MAG_ZOC_AdvantageOnMeleeAttackWhileSurounded_Gloves",
         "MAG_Paladin_MomentumOnConcentration_Boots",
-        "ARM_DrunkGoblinRing",
+        "DEN_HellridersPride",
         "MAG_PHB_Ring_Of_Protection",
         "UNI_MassHealRing",
         "MAG_Harpers_RingOfProjection",

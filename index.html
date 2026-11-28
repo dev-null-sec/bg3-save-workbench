@@ -1145,7 +1145,7 @@
                 size="small"
                 :type="filterBdOnly ? 'primary' : 'warning'"
                 :secondary="!filterBdOnly"
-                @click="filterBdOnly = !filterBdOnly"
+                @click="toggleFilterBdOnly"
               >
                 <template #icon><l-icon name="Crosshair" :size="14" /></template>
                 {{ filterBdOnly ? '仅看本队BD需求 (' + loadoutDemandIds.size + ')' : '按本队BD筛选 (' + loadoutDemandIds.size + ')' }}
@@ -1472,7 +1472,7 @@
             </n-space>
           </div>
           <div style="font-size:12px;color:#8e97a8;">
-            已内置 50 条核心主支线攻略与 129 处装备奖励关联；点击装备芯片可直接跳转图鉴查看出处与坐标。
+            已内置 62 条核心主支线攻略与 145 处装备奖励关联；仅当前幕临近截止的任务会标红提醒，点击装备芯片可直接跳转图鉴。
           </div>
         </n-card>
 
@@ -1547,7 +1547,8 @@
                   <span class="ui-pill ui-pill-slot">{{ q.actZh }}{{ q.regionZh ? ' · ' + q.regionZh : '' }}</span>
                   <strong style="color:#f6e7c8;font-size:14px;">{{ q.title }}</strong>
                   <span v-if="q.guide && q.guide.priority === 'core'" class="ui-pill ui-pill-core">核心</span>
-                  <span v-if="q.guide && q.guide.cutoff && q.status !== 'completed'" class="ui-pill" style="background:rgba(248,113,113,0.16);color:#fca5a5;">⚠️ {{ q.guide.cutoff }}</span>
+                  <span v-if="q.isUrgent && q.guide && q.guide.cutoff" class="ui-pill" style="background:rgba(248,113,113,0.16);color:#fca5a5;">⚠️ {{ q.guide.cutoff }}</span>
+                  <span v-else-if="q.guide && q.guide.cutoff && q.status !== 'completed'" class="ui-pill ui-pill-warning">节点：{{ q.guide.cutoff }}</span>
                   <span v-if="showQuestTech" class="mono" style="color:#7d8699;font-size:11px;">{{ q.id }}</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:6px;">
@@ -1809,6 +1810,9 @@
               <n-button v-if="currentSave" size="small" type="primary" @click="autoMatchPartyBuilds">
                 <template #icon><l-icon name="Sparkles" :size="14" /></template>
                 按当前存档职业自动匹配
+              </n-button>
+              <n-button v-if="currentSave" size="small" secondary title="只同步小队角色名，不改动你已配好的装备" @click="syncPartyNamesToLoadout">
+                仅同步角色名
               </n-button>
               <n-button v-if="loadoutConflicts.length > 0" size="small" type="warning" @click="autoResolveAllConflicts">
                 <template #icon><l-icon name="Wand2" :size="14" /></template>
@@ -2161,6 +2165,7 @@
   const LS_MANUAL_KEY = "bg3_workbench_manual_v1";
   const LS_USERTAGS_KEY = "bg3_workbench_usertags_v1";
   const LS_LOADOUT_KEY = "bg3_workbench_loadout_v1";
+  const LS_LOADOUT_STAGE_KEY = "bg3_workbench_loadout_stage_v1";
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
     { key: "cloak", label: "披风", catSlot: "披风" },
@@ -2327,7 +2332,8 @@
       const importFileRef = ref(null);
       const savedLoadout = loadJsonLS(LS_LOADOUT_KEY, null);
       const loadoutParty = reactive(Array.isArray(savedLoadout) && savedLoadout.length === 4 ? savedLoadout : DEFAULT_LOADOUT_PARTY());
-      const loadoutStage = ref("Act 1");
+      const savedStage = localStorage.getItem(LS_LOADOUT_STAGE_KEY);
+      const loadoutStage = ref(["Act 1", "Act 2", "Act 3"].includes(savedStage) ? savedStage : "Act 1");
       const bdSheetOpen = reactive({ 0: false, 1: false, 2: false, 3: false });
 
       const questFilter = ref("active");
@@ -2431,8 +2437,9 @@
       const overviewStats = computed(() => {
         let ownedTotal = 0, coreTotal = 0, coreOwned = 0;
         effectiveCatalog.value.forEach(it => {
-          if (it._own.owned) ownedTotal++;
-          if (it.isCore) { coreTotal++; if (it._own.owned) coreOwned++; }
+          const done = it._own.owned || it._manualDone;
+          if (done) ownedTotal++;
+          if (it.isCore) { coreTotal++; if (done) coreOwned++; }
         });
         return { total: effectiveCatalog.value.length, ownedTotal, coreTotal, coreOwned };
       });
@@ -2445,9 +2452,10 @@
         effectiveCatalog.value.forEach(it => {
           const b = map[it.act];
           if (!b) return;
+          const done = it._own.owned || it._manualDone;
           b.total++;
-          if (it._own.owned) b.owned++;
-          if (it.isCore) { b.coreTotal++; if (it._own.owned) b.coreOwned++; }
+          if (done) b.owned++;
+          if (it.isCore) { b.coreTotal++; if (done) b.coreOwned++; }
         });
         return Object.values(map);
       });
@@ -2560,6 +2568,14 @@
         filterSlot.value = "ALL";
         filterOwn.value = "ALL";
         filterKeyword.value = "";
+      }
+
+      function toggleFilterBdOnly() {
+        filterBdOnly.value = !filterBdOnly.value;
+        if (filterBdOnly.value) {
+          activeAct.value = "ALL";
+          filterRegion.value = "ALL";
+        }
       }
 
       const filteredCatalog = computed(() => {
@@ -2963,7 +2979,8 @@
           const actZh = (g && g.act) || (cl && cl.act) || "其他";
           const regionZh = (g && g.region) || (cl && cl.region) || "";
           const isHidden = (q.id || "").startsWith("HIDDEN_");
-          const isUrgent = !isHidden && q.status === "active" && !!(g && g.cutoff);
+          const urgentActs = (g && Array.isArray(g.urgentActs)) ? g.urgentActs : [];
+          const isUrgent = !isHidden && q.status === "active" && urgentActs.includes(currentSaveActLabel.value);
           const rewardItems = g ? resolveQuestRewards(g.rewards) : [];
           return { ...q, guide: g, actZh, regionZh, isHidden, isUrgent, rewardItems };
         });
@@ -3088,23 +3105,45 @@
         });
       });
 
+      const RARITY_ZH_MAP = { Legendary: "传奇", VeryRare: "珍奇", Rare: "稀有", Uncommon: "精良", Common: "普通" };
       const invColumns = [
-        { title: "持有者", key: "owner", width: 150, render: row => h("strong", row.owner) },
+        { title: "持有者", key: "owner", width: 140, render: row => h("strong", row.owner) },
         {
           title: "物品名称 (官中)",
           key: "zh",
-          render: row => h("span", { class: "rarity-" + (row.rarity || "Common"), style: "font-weight:700;" }, row.zh)
+          render: row => {
+            const catIt = catalogById.value.get(row.stats);
+            const rCls = "rarity-" + ((catIt && catIt.rarity) || row.rarity || "Common");
+            const boxCls = "mini-icon-box rarity-box-" + ((catIt && catIt.rarity) || row.rarity || "Common");
+            const children = [];
+            if (catIt && catIt.spr) {
+              children.push(h("span", { class: boxCls, style: "width:22px;height:22px;border-radius:4px;" }, [
+                h("span", { class: "mini-icon-img", style: { ...(getIconStyle(catIt, 20) || {}), width: "20px", height: "20px" } })
+              ]));
+            }
+            children.push(h("span", {
+              class: rCls,
+              style: catIt ? "font-weight:700;cursor:pointer;text-decoration:underline dotted rgba(212,167,84,0.45);text-underline-offset:3px;" : "font-weight:700;",
+              title: catIt ? "点击跳转图鉴查看详情" : "",
+              onClick: catIt ? () => jumpToItem(catIt.zh) : undefined
+            }, (catIt && catIt.zh) || row.zh));
+            return h("div", { style: "display:inline-flex;align-items:center;gap:7px;" }, children);
+          }
         },
         {
-          title: "稀有度",
+          title: "品阶",
           key: "rarity",
-          width: 120,
-          render: row => h(naive.NTag, { size: "small", bordered: false }, () => row.rarity || "普通/剧情")
+          width: 100,
+          render: row => {
+            const catIt = catalogById.value.get(row.stats);
+            const r = (catIt && catIt.rarity) || row.rarity || "";
+            return h("span", { class: "rarity-" + (r || "Common"), style: "font-size:12px;font-weight:600;" }, RARITY_ZH_MAP[r] || "普通/剧情");
+          }
         },
         {
           title: "Stats ID",
           key: "stats",
-          render: row => h("span", { class: "mono", style: "color:#8a94a6;" }, row.stats)
+          render: row => h("span", { class: "mono notranslate", translate: "no", style: "color:#8a94a6;" }, row.stats)
         }
       ];
 
@@ -3242,8 +3281,9 @@
 
       // === Smart 4-Player BD Planner & Conflict Resolver ===
       const catalogById = computed(() => new Map(effectiveCatalog.value.map(x => [x.id, x])));
-      const buildsDb = window.__BG3_BUILDS_DB__ || { version: "2.0", permaMeta: [], teamPresets: [], builds: [] };
+      const buildsDb = window.__BG3_BUILDS_DB__ || { version: "2.1", twoHandedIds: [], permaMeta: [], teamPresets: [], builds: [] };
       const buildsById = new Map((buildsDb.builds || []).map(b => [b.id, b]));
+      const twoHandedSet = new Set(buildsDb.twoHandedIds || []);
       const BUILD_SLOT_MAP = {
         head: "head", cloak: "cloak", armor: "chest", gloves: "gloves", boots: "boots",
         amulet: "amulet", ring1: "ring1", ring2: "ring2", main: "mainhand", off: "offhand", ranged: "ranged"
@@ -3519,8 +3559,17 @@
         const m = loadoutParty[slotPicker.mIdx];
         if (!m) return;
         if (!m.slots) m.slots = {};
-        if (!itemId) delete m.slots[slotPicker.slotKey];
-        else m.slots[slotPicker.slotKey] = itemId;
+        if (!itemId) {
+          delete m.slots[slotPicker.slotKey];
+        } else {
+          m.slots[slotPicker.slotKey] = itemId;
+          if (slotPicker.slotKey === "main" && twoHandedSet.has(itemId) && m.slots.off) {
+            delete m.slots.off;
+            message.info("已装备双手武器，副手槽已自动腾空");
+          } else if (slotPicker.slotKey === "off" && m.slots.main && twoHandedSet.has(m.slots.main)) {
+            message.warning("提示：主手当前为双手武器，游戏内无法同时装备副手/盾牌");
+          }
+        }
         persistLoadout();
         slotPicker.open = false;
       }
@@ -3572,9 +3621,10 @@
             if (slotPicker.onlyOwned && !row.owned) return false;
             if (slotPicker.hideUsed && row.usedBy.length > 0 && !row.isCurrent) return false;
             if (slotPicker.onlyRec && !row.recRank) return false;
-            if (slotPicker.actFilter === "ACT1" && !["序章", "第一幕", "第1.5幕"].includes(row.act)) return false;
-            if (slotPicker.actFilter === "ACT2" && !["序章", "第一幕", "第1.5幕", "第二幕"].includes(row.act)) return false;
-            if (slotPicker.actFilter === "ACT3" && row.act !== "第三幕") return false;
+            const rowActs = [row.act].concat(toArr(row.alsoIn).map(a => a && a.act).filter(Boolean));
+            if (slotPicker.actFilter === "ACT1" && !rowActs.some(a => ["序章", "第一幕", "第1.5幕"].includes(a))) return false;
+            if (slotPicker.actFilter === "ACT2" && !rowActs.some(a => ["序章", "第一幕", "第1.5幕", "第二幕"].includes(a))) return false;
+            if (slotPicker.actFilter === "ACT3" && !rowActs.includes("第三幕")) return false;
             if (kw) {
               const raw = `${row.zh} ${row.en || ""} ${row.id} ${row.effect || ""} ${row.source || ""} ${row.act} ${(row.tags || []).join(" ")}`;
               if (!matchesKeyword(kw, raw, [row.zh, row.en || "", row.effect || "", row.source || ""])) return false;
@@ -3619,18 +3669,16 @@
         const b = getBuildById(buildId);
         if (!b || !loadoutParty[mIdx]) return;
         const stg = (b.stages && (b.stages[stage] || b.stages["Act 3"])) || {};
-        const coreList = Array.isArray(b.coreSlots) ? b.coreSlots : [];
         const nextSlots = {};
         LOADOUT_SLOTS.forEach(sl => {
+          if (sl.key === "off" && nextSlots.main && twoHandedSet.has(nextSlots.main)) return;
           const bKey = BUILD_SLOT_MAP[sl.key];
           const cands = toArr(stg[bKey]);
           if (cands.length === 0) return;
           let picked = null;
           if (avoidSet) {
             picked = cands.find(id => catalogById.value.has(id) && !avoidSet.has(id)) || null;
-          }
-          // Only fall back to an already-used item if this slot is mechanism-critical; otherwise leave empty to avoid fake conflicts (e.g., Act 1 single cloak)
-          if (!picked && (!avoidSet || coreList.includes(bKey))) {
+          } else {
             picked = cands.find(id => catalogById.value.has(id)) || null;
           }
           if (picked) {
@@ -3661,6 +3709,7 @@
       }
 
       function onLoadoutStageChange(stage) {
+        localStorage.setItem(LS_LOADOUT_STAGE_KEY, stage);
         const used = new Set();
         let filled = 0;
         loadoutParty.forEach((m, idx) => {
@@ -3671,10 +3720,12 @@
         });
         persistLoadout();
         if (filled > 0) message.success(`已将 ${filled} 位角色切换至 ${stage} 阶段配装`);
+        else message.info("请先为角色选择流派 BD 或点击「整队组合 / 自动匹配」后再切换阶段");
       }
 
       function applyTeamPreset(tp) {
         if (!tp || !Array.isArray(tp.members)) return;
+        localStorage.setItem(LS_LOADOUT_STAGE_KEY, loadoutStage.value);
         const used = new Set();
         tp.members.forEach((bid, idx) => {
           if (!loadoutParty[idx]) return;
@@ -3697,6 +3748,7 @@
         }
         const lvl = currentSave.value.level || "";
         loadoutStage.value = lvl === "SCL_Main_A" ? "Act 2" : (["BGO_Main_A", "CTY_Main_A", "IRN_Main_A", "END_Main"].includes(lvl) ? "Act 3" : "Act 1");
+        localStorage.setItem(LS_LOADOUT_STAGE_KEY, loadoutStage.value);
         const pickedBuilds = new Set();
         const usedItems = new Set();
         const allBuilds = buildsDb.builds || [];
@@ -3819,16 +3871,18 @@
           `<li><strong>[${esc(g.act)}] ${esc(g.title)}</strong> — 待收 ${g.missingCount} 项 (${esc(g.items.filter(x => !x.owned).map(x => x.zh).join("、") || "已齐")})</li>`
         ).join("");
         const loadoutRows = loadoutParty.map(m => {
+          const b = getBuildById(m.buildId);
           const items = LOADOUT_SLOTS.map(sl => {
             const id = m.slots && m.slots[sl.key];
             if (!id) return "";
             const it = catalogById.value.get(id);
             return `<span class="tag">${esc(sl.label)}: ${esc(it ? it.zh : id)}</span>`;
           }).filter(Boolean).join(" ");
-          return `<div class="card"><h3>${esc(m.name)} <small>${esc(m.role)}</small></h3><div>${items || "<em>未配置槽位</em>"}</div></div>`;
+          const bdBadge = b ? `<span class="bd">[${esc(b.name)} · ${esc(loadoutStage.value)}]</span> ` : "";
+          return `<div class="card"><h3>${esc(m.name)} ${bdBadge}<small>${esc(m.role)}</small></h3><div>${items || "<em>未配置槽位</em>"}</div></div>`;
         }).join("");
 
-        const html = `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>BG3 荣誉查漏与配装战报</title><style>body{background:#0b0e14;color:#e6e2d8;font-family:system-ui,-apple-system,sans-serif;max-width:960px;margin:24px auto;padding:0 16px;line-height:1.6}h1,h2{color:#d4a754}table{width:100%;border-collapse:collapse;margin:12px 0;background:#12161f}th,td{border:1px solid #262d3d;padding:8px 10px;text-align:left;font-size:13px}th{background:#181e2c;color:#f6e7c8}.card{background:#12161f;border:1px solid #262d3d;border-radius:6px;padding:10px 14px;margin-bottom:10px}.tag{display:inline-block;background:#1b2232;border:1px solid #2e3952;border-radius:4px;padding:2px 7px;margin:2px;font-size:12px}.meta{color:#9aa3b2;font-size:13px}</style></head><body><h1>《博德之门3》攻略查漏与配装战报</h1><p class="meta">存档：${esc(d ? (d.saveName || d.folderName) : "离线图鉴")} · 区域：${esc(d ? d.levelZh : "-")} · 耗时：${esc(d ? d.playTime : "-")} · 图鉴收集：${overviewStats.value.ownedTotal}/${overviewStats.value.total}（核心 ${overviewStats.value.coreOwned}/${overviewStats.value.coreTotal}）<br>注：本战报已自动脱敏，不含任何本机磁盘路径。</p><h2>一、分幕装备收集进度</h2><table><thead><tr><th>章节</th><th>核心必拿</th><th>全图鉴收录</th></tr></thead><tbody>${actRows}</tbody></table><h2>二、出战小队与每日状态</h2><table><thead><tr><th>角色</th><th>职业</th><th>每日灵药</th><th>营地/永久Buff</th></tr></thead><tbody>${partyRows}</tbody></table><h2>三、绝版关口查漏摘要</h2><ul>${gateRows}</ul><h2>四、4人配装沙盘方案</h2>${loadoutRows}</body></html>`;
+        const html = `<!DOCTYPE html><html lang="zh-CN" translate="no" class="notranslate"><head><meta charset="utf-8"><meta name="google" content="notranslate"><title>BG3 荣誉查漏与智能 BD 战报</title><style>body{background:#0b0e14;color:#e6e2d8;font-family:system-ui,-apple-system,sans-serif;max-width:960px;margin:24px auto;padding:0 16px;line-height:1.6}h1,h2{color:#d4a754}table{width:100%;border-collapse:collapse;margin:12px 0;background:#12161f}th,td{border:1px solid #262d3d;padding:8px 10px;text-align:left;font-size:13px}th{background:#181e2c;color:#f6e7c8}.card{background:#12161f;border:1px solid #262d3d;border-radius:6px;padding:10px 14px;margin-bottom:10px}.tag{display:inline-block;background:#1b2232;border:1px solid #2e3952;border-radius:4px;padding:2px 7px;margin:2px;font-size:12px}.bd{display:inline-block;background:rgba(212,167,84,0.18);color:#fde4a8;border-radius:4px;padding:1px 6px;font-size:12px;font-weight:600}.meta{color:#9aa3b2;font-size:13px}</style></head><body translate="no" class="notranslate"><h1>《博德之门3》攻略查漏与智能 BD 战报</h1><p class="meta">存档：${esc(d ? (d.saveName || d.folderName) : "离线图鉴")} · 区域：${esc(d ? d.levelZh : "-")} · 耗时：${esc(d ? d.playTime : "-")} · 图鉴收集：${overviewStats.value.ownedTotal}/${overviewStats.value.total}（核心 ${overviewStats.value.coreOwned}/${overviewStats.value.coreTotal}）<br>注：本战报已自动脱敏，不含任何本机磁盘路径。</p><h2>一、分幕装备收集进度</h2><table><thead><tr><th>章节</th><th>核心必拿</th><th>全图鉴收录</th></tr></thead><tbody>${actRows}</tbody></table><h2>二、出战小队与每日状态</h2><table><thead><tr><th>角色</th><th>职业</th><th>每日灵药</th><th>营地/永久Buff</th></tr></thead><tbody>${partyRows}</tbody></table><h2>三、绝版关口查漏摘要</h2><ul>${gateRows}</ul><h2>四、4人智能 BD 配装方案 (${esc(loadoutStage.value)} · ${loadoutConflicts.value.length === 0 ? "0 冲突" : loadoutConflicts.value.length + " 冲突"})</h2>${loadoutRows}</body></html>`;
         const blob = new Blob([html], { type: "text/html;charset=utf-8" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
@@ -3836,6 +3890,14 @@
         a.click();
         message.success("已导出脱敏纯净战报 HTML（不含本机路径）");
       }
+
+      watch(currentSave, (val) => {
+        if (!val && ["active", "urgent", "completed", "all", "hidden"].includes(questFilter.value)) {
+          questFilter.value = "missed";
+        } else if (val && questFilter.value === "missed" && activeTab.value !== "quests") {
+          questFilter.value = "active";
+        }
+      }, { immediate: true });
 
       watch([activeAct, filterBdOnly, filterKeyword, filterRegion, filterTag, filterTier, filterSlot, filterOwn, catalogViewMode], () => {
         if (catalogViewMode.value === "vendor") {
@@ -3944,7 +4006,7 @@
         modal, subHeaderText, connTagType, connPillText, saveOptions, partySubregion,
         overviewStats, actSummaryList, regionFilterOptions, tagFilterOptions, tierFilterOptions,
         slotFilterOptions, ownFilterOptions, regionEditOptions, allAvailableTags,
-        filteredCatalog, filteredStats, groupedCatalog, evaluatedGates, vendorGroups, filteredQuests, hasActiveFilter, resetCatalogFilters,
+        filteredCatalog, filteredStats, groupedCatalog, evaluatedGates, vendorGroups, filteredQuests, hasActiveFilter, resetCatalogFilters, toggleFilterBdOnly,
         milestoneData, filteredMilestones, activeBuild, activeBuildRows,
         invOwnerOptions, filteredInvItems,
         getWikiUrl, copyCoord, toggleTagQuickFilter, getIconStyle, formatEffectHtml, formatTipHtml, showSpellTip, hideSpellTip, toggleSpellTip, isGateExpanded, toggleGate, jumpToItem, isVendorExpanded, toggleSingleVendor,
