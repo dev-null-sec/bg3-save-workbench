@@ -30,18 +30,25 @@ if ($SelfTest) {
     exit 0
 }
 
-$prefix = "http://127.0.0.1:$Port/"
-$listener = New-Object System.Net.HttpListener
-$listener.Prefixes.Add($prefix)
-try {
-    $listener.Start()
-} catch {
-    Write-Host "端口 $Port 被占用，尝试使用端口 18334..." -ForegroundColor Yellow
-    $Port = 18334
-    $prefix = "http://127.0.0.1:$Port/"
-    $listener = New-Object System.Net.HttpListener
-    $listener.Prefixes.Add($prefix)
-    $listener.Start()
+$listener = $null
+$prefix = ""
+for ($tryPort = $Port; $tryPort -le ($Port + 12); $tryPort++) {
+    $candPrefix = "http://127.0.0.1:$tryPort/"
+    $candListener = New-Object System.Net.HttpListener
+    $candListener.Prefixes.Add($candPrefix)
+    try {
+        $candListener.Start()
+        $Port = $tryPort
+        $prefix = $candPrefix
+        $listener = $candListener
+        break
+    } catch {
+        try { $candListener.Close() } catch {}
+        Write-Host "端口 $tryPort 被占用，尝试下一端口..." -ForegroundColor Yellow
+    }
+}
+if ($null -eq $listener) {
+    throw "端口 $Port..$($Port + 12) 均被占用，无法启动本地工作台服务。"
 }
 
 Write-Host "============================================================" -ForegroundColor Yellow
@@ -260,6 +267,7 @@ try {
                     if ($saves.Count -eq 0) { throw "未找到任何存档" }
                     $lsv = $saves[0].path
                 }
+                if ($lsv -notmatch '\.lsv$') { throw "仅允许解析 .lsv 存档文件" }
                 $parsed = Parse-SingleSave -LsvFile $lsv -ForceParse:$forceFlag
                 Send-Json -Ctx $ctx -Obj ([ordered]@{ ok = $true; data = $parsed })
             }
@@ -279,6 +287,7 @@ try {
                 $pathA = $qp["a"]
                 $pathB = $qp["b"]
                 if (-not $pathA -or -not $pathB) { throw "Missing a or b save path" }
+                if ($pathA -notmatch '\.lsv$' -or $pathB -notmatch '\.lsv$') { throw "仅允许对比 .lsv 存档文件" }
                 $a = Parse-SingleSave -LsvFile $pathA
                 $b = Parse-SingleSave -LsvFile $pathB
 
@@ -329,7 +338,11 @@ try {
             }
         } catch {
             Write-Host "Request error: $_" -ForegroundColor Red
-            Send-Json -Ctx $ctx -Obj ([ordered]@{ ok = $false; error = $_.ToString() }) -Code 500
+            try {
+                Send-Json -Ctx $ctx -Obj ([ordered]@{ ok = $false; error = $_.ToString() }) -Code 500
+            } catch {
+                try { $ctx.Response.Abort() } catch {}
+            }
         }
     }
 } finally {

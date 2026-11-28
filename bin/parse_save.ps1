@@ -130,15 +130,15 @@ $OriginZhMap = @{
 }
 
 $ClassZhMap = @{
-    "Bard" = "吟游诗人"; "SwordsCollege" = "剑咏学院"; "LoreCollege" = "逸闻学院"; "ValorCollege" = "勇气学院"; "GlamourCollege" = "魅惑学院"
+    "Bard" = "吟游诗人"; "SwordsCollege" = "剑舞学院"; "LoreCollege" = "逸闻学院"; "ValorCollege" = "勇气学院"; "GlamourCollege" = "魅惑学院"
     "Paladin" = "圣武士"; "Vengeance" = "复仇之誓"; "Devotion" = "奉献之誓"; "Ancients" = "古贤之誓"; "Crown" = "王冠之誓"; "Oathbreaker" = "破誓者"
     "Warlock" = "邪术师"; "Hexblade" = "咒剑"; "Fiend" = "邪魔"; "GreatOldOne" = "旧日支配者"; "Archfey" = "至高妖精"
     "Sorcerer" = "术士"; "DraconicBloodline" = "龙族血脉"; "WildMagic" = "狂野魔法"; "StormSorcery" = "风暴术士"; "ShadowMagic" = "暗影魔法"
     "Barbarian" = "野蛮人"; "Berserker" = "狂战士"; "Wildheart" = "野兽之心"; "WildMagicBarbarian" = "狂野魔法"; "Giant" = "巨人道途"
     "Rogue" = "游荡者"; "Thief" = "盗贼"; "Assassin" = "刺客"; "ArcaneTrickster" = "诡术师"; "Swashbuckler" = "浪客"
     "Ranger" = "游侠"; "GloomStalker" = "幽域追踪者"; "Hunter" = "猎人"; "BeastMaster" = "驯兽师"; "Swarmkeeper" = "虫群守护者"
-    "Fighter" = "战士"; "EldritchKnight" = "奥法骑士"; "BattleMaster" = "战斗大师"; "Champion" = "冠军勇士"; "ArcaneArcher" = "魔射手"
-    "Wizard" = "法师"; "EvocationSchool" = "塑能学派"; "AbjurationSchool" = "防护学派"; "DivinationSchool" = "预言学派"; "Bladesinging" = "剑咏"
+    "Fighter" = "战士"; "EldritchKnight" = "奥法骑士"; "BattleMaster" = "战斗大师"; "Champion" = "冠军勇士"; "ArcaneArcher" = "奥术射手"
+    "Wizard" = "法师"; "EvocationSchool" = "塑能学派"; "AbjurationSchool" = "防护学派"; "DivinationSchool" = "预言学派"; "Bladesinging" = "剑咏学派"
     "Monk" = "武僧"; "OpenHand" = "散打宗"; "Shadow" = "暗影宗"; "FourElements" = "四象宗"; "DrunkenMaster" = "醉拳"
     "Cleric" = "牧师"; "LifeDomain" = "生命领域"; "LightDomain" = "光明领域"; "TempestDomain" = "风暴领域"; "WarDomain" = "战争领域"; "TrickeryDomain" = "诡术领域"; "DeathDomain" = "死亡领域"
     "Druid" = "德鲁伊"; "MoonCircle" = "月亮结社"; "LandCircle" = "大地结社"; "SporesCircle" = "孢子结社"; "StarsCircle" = "星辰结社"
@@ -177,7 +177,7 @@ function Parse-SingleSave {
     if ((-not $ForceParse) -and (Test-Path $parsedJsonPath)) {
         try {
             $cachedObj = [System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json
-            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 4) {
+            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 5) {
                 return $cachedObj
             }
         } catch {}
@@ -269,37 +269,51 @@ function Parse-SingleSave {
     $rawChars = New-Object System.Collections.ArrayList
     $rawItems = New-Object System.Collections.ArrayList
     $waypoints = New-Object System.Collections.ArrayList
-    $questCategories = @{}
-    $questsProgress = @{}
+    $jLines = New-Object System.Collections.Generic.List[string]
 
-    # State variables for fast parsing
-    $inCharNode = $false; $charDepth = 0; $cPos = ""; $cTpl = ""; $cLvl = ""; $cFlags = ""; $cStatuses = New-Object System.Collections.ArrayList; $inStatusMeta = $false
+    # State variables for fast single-pass parsing
+    $inCharNode = $false; $charDepth = 0; $cPos = ""; $cTpl = ""; $cLvl = ""; $cFlags = ""; $cStatuses = New-Object System.Collections.ArrayList; $statusMetaDepth = 0
     $inItemNode = $false; $itemDepth = 0; $iPos = ""; $iStats = ""; $iTpl = ""; $iType = ""; $iLvl = ""
-    $inQCat = $false; $qCatId = ""; $qCatName = ""
-    $inQP = $false; $qpKey = ""; $qpObj = ""; $qpStep = ""; $qpUnlocked = $false; $qpDisabled = $false; $qpPrio = 0; $qpSteps = $null
+    $capJournal = $false
 
-    $depth = 0
     while ($null -ne ($line = $sr.ReadLine())) {
         $t = $line.Trim()
         if ($t.StartsWith('<region id="')) {
-            if ($t -match '<region id="([^"]+)"') { $region = $Matches[1] }
+            if ($t -match '<region id="([^"]+)"') {
+                $region = $Matches[1]
+                if ($region -eq "Journal") {
+                    $capJournal = $true
+                    $jLines.Add('<?xml version="1.0" encoding="utf-8"?>')
+                    $jLines.Add($line)
+                }
+            }
             continue
         }
-        if ($t -eq "</region>") { $region = ""; continue }
+        if ($t -eq "</region>") {
+            if ($capJournal) { $jLines.Add($line); $capJournal = $false }
+            $region = ""
+            continue
+        }
+
+        if ($capJournal) {
+            $jLines.Add($line)
+            continue
+        }
 
         if ($region -eq "Characters") {
             # Match <node id="Character">
             if (-not $inCharNode) {
                 if ($t -eq '<node id="Character">') {
-                    $inCharNode = $true; $charDepth = 1; $cPos = ""; $cTpl = ""; $cLvl = ""; $cFlags = ""; $cStatuses.Clear(); $inStatusMeta = $false
+                    $inCharNode = $true; $charDepth = 1; $cPos = ""; $cTpl = ""; $cLvl = ""; $cFlags = ""; $cStatuses.Clear(); $statusMetaDepth = 0
                 }
             } else {
                 if ($t.StartsWith("<node ") -and -not $t.EndsWith("/>")) {
                     $charDepth++
-                    if ($t -eq '<node id="StatusMeta">') { $inStatusMeta = $true }
+                    if ($statusMetaDepth -gt 0) { $statusMetaDepth++ }
+                    elseif ($t -eq '<node id="StatusMeta">') { $statusMetaDepth = 1 }
                 }
                 elseif ($t -eq "</node>") {
-                    if ($inStatusMeta) { $inStatusMeta = $false }
+                    if ($statusMetaDepth -gt 0) { $statusMetaDepth-- }
                     $charDepth--
                     if ($charDepth -eq 0) {
                         $inCharNode = $false
@@ -315,7 +329,7 @@ function Parse-SingleSave {
                     elseif ($t -match 'id="CurrentTemplate"[^>]*value="([^"]+)"') { $cTpl = $Matches[1] }
                     elseif ($t -match 'id="Level"[^>]*value="([^"]*)"') { $cLvl = $Matches[1] }
                     elseif ($t -match 'id="Flags"[^>]*value="([^"]*)"') { $cFlags = $Matches[1] }
-                } elseif ($inStatusMeta -and $t -match 'id="ID"[^>]*value="([^"]+)"') {
+                } elseif ($statusMetaDepth -eq 1 -and $t -match 'id="ID"[^>]*value="([^"]+)"') {
                     [void]$cStatuses.Add($Matches[1])
                 }
             }
@@ -350,49 +364,10 @@ function Parse-SingleSave {
                 [void]$waypoints.Add($Matches[1])
             }
         }
-        elseif ($region -eq "Journal") {
-            if ($t -eq '<node id="QuestCategory">') {
-                $inQCat = $true; $qCatId = ""; $qCatName = ""
-            } elseif ($inQCat) {
-                if ($t -eq "</node>") {
-                    $inQCat = $false
-                    if ($qCatId) { $questCategories[$qCatId] = $qCatName }
-                } elseif ($t -match 'id="QuestID"[^>]*value="([^"]+)"') { $qCatId = $Matches[1] }
-                elseif ($t -match 'id="CategoryID"[^>]*value="([^"]+)"') { $qCatName = $Matches[1] }
-            }
-            elseif ($t -eq '<node id="QuestsProgress">') {
-                $inQP = $true; $qpKey = ""; $qpObj = ""; $qpStep = ""; $qpUnlocked = $false; $qpDisabled = $false; $qpPrio = 0
-                $qpSteps = New-Object System.Collections.ArrayList
-            } elseif ($inQP) {
-                if ($t -match 'id="MapKey"[^>]*value="([^"]+)"') { $qpKey = $Matches[1] }
-                elseif ($t -match 'id="QuestUnlocked"[^>]*value="([^"]+)"') { $qpUnlocked = ($Matches[1] -eq "True") }
-                elseif ($t -match 'id="QuestDisabled"[^>]*value="([^"]+)"') { $qpDisabled = ($Matches[1] -eq "True") }
-                elseif ($t -match 'id="Priority"[^>]*value="([^"]+)"') { $qpPrio = [int]$Matches[1] }
-                elseif ($t -match 'id="ObjectiveID"[^>]*value="([^"]*)"') { $qpObj = $Matches[1] }
-                elseif ($t -match 'id="UnlockedByStepID"[^>]*value="([^"]*)"') { $qpStep = $Matches[1] }
-                elseif ($t -match 'id="QuestUnlockedSteps"[^>]*value="([^"]+)"') { [void]$qpSteps.Add($Matches[1]) }
-                elseif ($t -eq '<node id="QuestsProgress">' -or $t -eq '</children>') {
-                    # wait for closing </node> of QuestsProgress handled by checking if next block starts, wait: QuestsProgress closes cleanly by tab depth!
-                }
-            }
-        }
     }
     $sr.Dispose()
 
-    # Re-parse Journal cleanly with XmlReader or targeted XML snippet for 100% accurate nesting!
-    # Extracting <region id="Journal"> lines is super fast (~20k lines)
-    $srJ = New-Object System.IO.StreamReader($globalsPath, $Utf8NoBom)
-    $jLines = New-Object System.Collections.Generic.List[string]
-    $cap = $false
-    while ($null -ne ($line = $srJ.ReadLine())) {
-        if (-not $cap) {
-            if ($line -match '<region id="Journal">') { $cap = $true; $jLines.Add('<?xml version="1.0" encoding="utf-8"?>'); $jLines.Add($line) }
-        } else {
-            $jLines.Add($line)
-            if ($line -match '^\t</region>') { break }
-        }
-    }
-    $srJ.Dispose()
+    # Parse captured Journal XML snippet cleanly in single pass (no second file read!)
     $questCategories = @{}
     $questsList = @()
     if ($jLines.Count -gt 2) {
@@ -463,6 +438,10 @@ function Parse-SingleSave {
         "3a0351bd-0b2f-4fbf-84a6-30ad80bb3100" = "莱埃泽尔 (营地)"
         "159cdf9e-6665-4450-9375-8494e233b0e4" = "威尔 (营地)"
         "7ea87604-e604-4a6d-a7ac-b7b2f293c000" = "威尔 (营地)"
+        "7628bc0e-52b8-42a7-856a-13a6fd413323" = "哈尔辛 (营地)"
+        "25721313-0c15-4935-8176-9f134385451b" = "明萨拉 (营地)"
+        "91b6b200-7d00-4d62-8dc9-99e8339dfa1a" = "贾希拉 (营地)"
+        "0de603c5-42e2-4811-9dad-f652de080eba" = "明斯克 (营地)"
     }
 
     $anchors = New-Object System.Collections.ArrayList
@@ -679,12 +658,22 @@ function Parse-SingleSave {
     $ElixirMap = [ordered]@{
         "POTION_OF_STRENGTH_HILL_GIANT" = "山丘巨人药水 (21力)"
         "POTION_OF_STRENGTH_CLOUD_GIANT" = "云巨人药水 (27力)"
+        "ALCH_ELIXIR_BLOODLUST" = "嗜血灵药"
         "ELIXIR_BLOODLUST" = "嗜血灵药"
+        "ALCH_ELIXIR_CRITICALS" = "凶蛮灵药 (降暴击门槛)"
         "ELIXIR_VICIOUSNESS" = "凶蛮灵药 (降暴击门槛)"
+        "ALCH_ELIXIR_CONCENTRATION" = "无双专注灵药"
         "ELIXIR_PEERLESS_FOCUS" = "无双专注灵药"
+        "ALCH_ELIXIR_ALERTNESS" = "警觉灵药 (+5先攻)"
         "ELIXIR_ALERTNESS" = "警觉灵药 (+5先攻)"
+        "ALCH_ELIXIR_ARCANE_ACUITY" = "战斗法师力量灵药 (+3奥术敏锐)"
+        "ALCH_ELIXIR_UNIVERSAL_RESISTANCE" = "全抗灵药"
         "ELIXIR_BATTLEMENT_RESISTANCE" = "壁垒灵药"
+        "ALCH_ELIXIR_ENLARGE" = "巨像灵药"
         "ELIXIR_COLOSSUS" = "巨像灵药"
+        "ALCH_ELIXIR_BARKSKIN" = "树肤灵药"
+        "ALCH_ELIXIR_DARKVISION" = "黑暗视觉灵药"
+        "ALCH_ELIXIR_SEE_INVISIBILITY" = "识破隐形灵药"
     }
     $PermaStatusMap = [ordered]@{
         "VOLO_ERSATZ_EYE" = "瓦罗魔眼 (永久反隐)"
@@ -711,14 +700,18 @@ function Parse-SingleSave {
             if ($stList -contains $ek) { $elixirName = $ElixirMap[$ek]; break }
         }
         if (-not $elixirName) {
-            $elMatch = $stList | Where-Object { $_ -match '^(ELIXIR_|POTION_OF_)' -and $_ -notmatch 'SYR_CAMPCASTING' } | Select-Object -First 1
+            $elMatch = $stList | Where-Object { $_ -match '^(ALCH_ELIXIR_|ELIXIR_|POTION_OF_)' -and $_ -notmatch 'SYR_CAMPCASTING' } | Select-Object -First 1
             if ($elMatch) { $elixirName = $elMatch }
         }
         $hasLongstrider = ($stList -contains "LONGSTRIDER")
-        $hasAid = ($stList -contains "AID")
-        $hasSeeInvis = ($stList -contains "SEE_INVISIBILITY")
-        $hasHexBind = ($stList -contains "HEXBLADE_BIND_TECHNICAL")
+        $hasAid = [bool]($stList | Where-Object { $_ -match '^AID(_\d+)?$' } | Select-Object -First 1)
+        $hasSeeInvis = ($stList -contains "SEE_INVISIBILITY") -or ($stList -contains "ALCH_ELIXIR_SEE_INVISIBILITY")
+        $hasHexBind = ($stList -contains "HEXBLADE_BIND_TECHNICAL") -or ($stList -contains "HEXBLADE_BIND")
         $hasSpeakAnimals = ($stList -contains "PETPAL") -or ($stList -contains "SPEAK_WITH_ANIMALS")
+        $hasHeroesFeast = ($stList -contains "HEROES_FEAST")
+        $hasDeathWard = ($stList -contains "DEATH_WARD")
+        $hasFreedom = ($stList -contains "FREEDOM_OF_MOVEMENT")
+        $hasWardingBond = ($stList -contains "WARDING_BOND")
         $permaHit = @()
         foreach ($pk in $PermaStatusMap.Keys) {
             if ($stList -contains $pk) { $permaHit += $PermaStatusMap[$pk] }
@@ -730,6 +723,10 @@ function Parse-SingleSave {
             seeInvis = $hasSeeInvis
             hexBind = $hasHexBind
             speakAnimals = $hasSpeakAnimals
+            heroesFeast = $hasHeroesFeast
+            deathWard = $hasDeathWard
+            freedom = $hasFreedom
+            wardingBond = $hasWardingBond
         }
         $pm["permaStatuses"] = @($permaHit | Select-Object -Unique)
         $pm["rawStatuses"] = @($stList | Where-Object { $_ -notmatch '^OUT_OF_COMBAT' })
@@ -804,7 +801,7 @@ function Parse-SingleSave {
     }
 
     $result = [ordered]@{
-        schemaVersion = 4
+        schemaVersion = 5
         cacheKey = $key
         saveName = $saveInfo."Save Name"
         folderName = $fi.Directory.Name
