@@ -11,6 +11,8 @@
   <script src="vendor/pinyin-pro.js"></script>
   <script src="data/catalog.js"></script>
   <script src="data/guide_checklist.js"></script>
+  <script src="data/builds_db.js"></script>
+  <script src="data/quest_guides.js"></script>
   <script src="data/demo_snapshot.js"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
@@ -609,20 +611,155 @@
     }
     .gate-miss-btn:active { transform: translateY(0) scale(0.97); }
     .sandbox-slot-row {
-      display: grid; grid-template-columns: 78px 1fr; gap: 8px; align-items: center;
-      padding: 5px 6px; border-radius: 5px; margin-bottom: 4px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      display: grid; grid-template-columns: 62px 28px 1fr; gap: 7px; align-items: center;
+      padding: 5px 7px; border-radius: 6px; margin-bottom: 5px;
+      background: rgba(255, 255, 255, 0.022);
+      border: 1px solid rgba(255, 255, 255, 0.055);
       transition: background 0.15s ease, border-color 0.15s ease;
     }
     .sandbox-slot-row:hover {
-      background: rgba(255, 255, 255, 0.045);
-      border-color: rgba(212, 167, 84, 0.28);
+      background: rgba(255, 255, 255, 0.048);
+      border-color: rgba(212, 167, 84, 0.30);
     }
     .sandbox-slot-row.conflict {
       border-color: rgba(248, 113, 113, 0.72);
       background: rgba(248, 113, 113, 0.09);
       box-shadow: inset 2px 0 0 #f87171;
+    }
+    .mini-icon-box {
+      width: 26px; height: 26px; flex-shrink: 0; border-radius: 5px;
+      background: #101622; border: 1px solid rgba(148, 163, 184, 0.32);
+      display: inline-flex; align-items: center; justify-content: center;
+      overflow: hidden; cursor: pointer;
+    }
+    .mini-icon-box.empty { opacity: 0.38; cursor: default; }
+    .mini-icon-box.rarity-box-Legendary { border-color: rgba(251, 191, 36, 0.85); }
+    .mini-icon-box.rarity-box-VeryRare { border-color: rgba(232, 121, 169, 0.82); }
+    .mini-icon-box.rarity-box-Rare { border-color: rgba(96, 165, 250, 0.78); }
+    .mini-icon-box.rarity-box-Uncommon { border-color: rgba(74, 222, 128, 0.72); }
+    .mini-icon-img { width: 24px; height: 24px; display: block; background-repeat: no-repeat; }
+    .bd-preset-chip {
+      display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      padding: 7px 11px; border-radius: 7px; cursor: pointer; text-align: left;
+      background: #141925; border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #e2e8f0; transition: all 0.16s ease; min-width: 175px; flex: 1;
+    }
+    .bd-preset-chip:hover {
+      border-color: rgba(212, 167, 84, 0.65);
+      background: rgba(212, 167, 84, 0.10);
+      transform: translateY(-1px);
+    }
+    .bd-sheet {
+      margin-bottom: 10px; padding: 9px 11px; border-radius: 6px;
+      background: #0d111a; border: 1px solid rgba(212, 167, 84, 0.22);
+      font-size: 12px; line-height: 1.55; color: #c9d2e2;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .bd-sheet b { color: #f3c96b; font-weight: 600; }
+    .bd-swap-btn {
+      background: rgba(212, 167, 84, 0.16); color: #fde4a8;
+      border: 1px solid rgba(212, 167, 84, 0.45); border-radius: 4px;
+      padding: 1px 6px; font-size: 10.5px; font-weight: 600; cursor: pointer;
+      white-space: nowrap; transition: all 0.14s ease;
+    }
+    .bd-swap-btn:hover { background: rgba(212, 167, 84, 0.30); border-color: rgba(212, 167, 84, 0.85); }
+    .bd-slot-pick {
+      flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 4px 8px; border-radius: 5px; cursor: pointer;
+      background: #0d111a; border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.14s ease, background 0.14s ease;
+      text-align: left;
+    }
+    .bd-slot-pick:hover {
+      border-color: rgba(212, 167, 84, 0.55);
+      background: #141a28;
+    }
+    .bd-slot-name {
+      font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .bd-slot-clear {
+      background: transparent; border: none; color: #6e788c; cursor: pointer;
+      padding: 0 3px; font-size: 13px; line-height: 1; border-radius: 3px;
+    }
+    .bd-slot-clear:hover { color: #f87171; background: rgba(248, 113, 113, 0.12); }
+    .picker-list {
+      max-height: 58vh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
+      padding-right: 4px;
+    }
+    .picker-item-row {
+      display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px;
+      border-radius: 7px; cursor: pointer; background: #121723;
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+    }
+    .picker-item-row:hover {
+      border-color: rgba(212, 167, 84, 0.6);
+      background: #171f2f;
+      transform: translateY(-1px);
+    }
+    .picker-item-row.is-current {
+      border-color: #d4a754;
+      background: rgba(212, 167, 84, 0.12);
+    }
+    .picker-item-row.is-owned {
+      border-left: 3px solid #34d399;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.11), #121723 55%);
+    }
+    .picker-item-row.is-teammate {
+      opacity: 0.72;
+      border-left: 3px solid #f87171;
+    }
+    .picker-icon-box {
+      position: relative; width: 38px; height: 38px; flex-shrink: 0; border-radius: 6px;
+      background: #101622; border: 1.5px solid rgba(148, 163, 184, 0.36);
+      display: inline-flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+    .picker-icon-box.rarity-box-Legendary { border-color: rgba(251, 191, 36, 0.85); box-shadow: 0 0 8px rgba(245, 158, 11, 0.22); }
+    .picker-icon-box.rarity-box-VeryRare { border-color: rgba(232, 121, 169, 0.82); box-shadow: 0 0 7px rgba(217, 70, 143, 0.20); }
+    .picker-icon-box.rarity-box-Rare { border-color: rgba(96, 165, 250, 0.78); box-shadow: 0 0 7px rgba(59, 130, 246, 0.18); }
+    .picker-icon-box.rarity-box-Uncommon { border-color: rgba(74, 222, 128, 0.72); }
+    .picker-icon-img { width: 35px; height: 35px; border-radius: 4.5px; display: block; background-repeat: no-repeat; }
+    .reward-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 7px 2px 3px; border-radius: 5px; font-size: 11.5px; font-weight: 600;
+      background: #151b28; border: 1px solid rgba(255, 255, 255, 0.10);
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .reward-chip:hover { border-color: rgba(212, 167, 84, 0.65); transform: translateY(-1px); }
+    .reward-chip.owned {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(52, 211, 153, 0.42);
+    }
+    .quest-kpi-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px;
+    }
+    @media (max-width: 768px) {
+      .quest-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .quest-kpi-box {
+      background: #121722; border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 7px; padding: 9px 12px; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .quest-kpi-box:hover { border-color: rgba(212, 167, 84, 0.48); background: #161c2a; }
+    .quest-kpi-box.active { border-color: #d4a754; background: rgba(212, 167, 84, 0.10); }
+    .quest-card {
+      background: #12161f; border: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: 3px solid rgba(148, 163, 184, 0.35);
+      border-radius: 8px; padding: 11px 14px; margin-bottom: 9px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .quest-card:hover { background: #151b27; border-color: rgba(212, 167, 84, 0.28); }
+    .quest-card.is-urgent { border-left-color: #f87171; background: linear-gradient(135deg, rgba(248, 113, 113, 0.07), #12161f 45%); }
+    .quest-card.is-core { border-left-color: #d4a754; }
+    .quest-card.is-done { border-left-color: #34d399; opacity: 0.88; }
+    .quest-tip-box {
+      margin-top: 7px; padding: 7px 10px; border-radius: 6px; font-size: 12px; line-height: 1.5;
+      background: rgba(245, 158, 11, 0.09); border: 1px solid rgba(245, 158, 11, 0.25); color: #f6d58e;
+    }
+    .quest-next-box {
+      margin-top: 6px; padding: 6px 10px; border-radius: 6px; font-size: 12px; line-height: 1.5;
+      background: rgba(59, 130, 246, 0.10); border: 1px solid rgba(96, 165, 250, 0.28); color: #bfdbfe;
     }
     .ui-tag {
       display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px;
@@ -716,7 +853,7 @@
         padding: 0 0 4px 0;
       }
       .meta-row { flex-wrap: wrap; }
-      .sandbox-slot-row { grid-template-columns: 66px 1fr; gap: 6px; padding: 5px; }
+      .sandbox-slot-row { grid-template-columns: 50px 26px 1fr; gap: 5px; padding: 5px; }
     }
     [v-cloak] { display: none; }
   </style>
@@ -1003,6 +1140,16 @@
                 <n-radio-button value="region">按地区图鉴</n-radio-button>
                 <n-radio-button value="vendor">按商人采购清单</n-radio-button>
               </n-radio-group>
+              <n-button
+                v-if="loadoutDemandIds.size > 0"
+                size="small"
+                :type="filterBdOnly ? 'primary' : 'warning'"
+                :secondary="!filterBdOnly"
+                @click="filterBdOnly = !filterBdOnly"
+              >
+                <template #icon><l-icon name="Crosshair" :size="14" /></template>
+                {{ filterBdOnly ? '仅看本队BD需求 (' + loadoutDemandIds.size + ')' : '按本队BD筛选 (' + loadoutDemandIds.size + ')' }}
+              </n-button>
               <n-button size="small" :type="showExtraMeta ? 'primary' : 'default'" secondary @click="showExtraMeta = !showExtraMeta">
                 <template #icon><l-icon :name="showExtraMeta ? 'Eye' : 'EyeOff'" :size="14" /></template>
                 {{ showExtraMeta ? '隐藏背景与ID' : '显示背景与ID' }}
@@ -1268,66 +1415,203 @@
         </div>
       </n-tab-pane>
 
-      <!-- Tab 3: Quests -->
+      <!-- Tab 3: Smart Quest Assistant -->
       <n-tab-pane name="quests" tab="任务进度">
         <template #tab>
-          <n-space align="center" :size="6"><l-icon name="ScrollText" :size="15" /><span>任务进度</span></n-space>
+          <n-space align="center" :size="6">
+            <l-icon name="ScrollText" :size="15" />
+            <span>任务进度</span>
+            <n-tag v-if="questStats.urgent > 0" type="error" size="tiny" :bordered="false">{{ questStats.urgent }} 绝版紧迫</n-tag>
+          </n-space>
         </template>
 
-        <template v-if="currentSave">
-          <n-card size="small" style="margin-bottom: 12px;">
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-              <n-tabs v-model:value="questFilter" type="segment" size="small" class="quest-seg">
-                <n-tab name="active" tab="进行中" />
-                <n-tab name="completed" tab="已完成" />
-                <n-tab name="all" tab="全部任务" />
-                <n-tab name="hidden" tab="隐藏/底层触发器" />
-              </n-tabs>
-              <n-input v-model:value="questSearch" size="small" clearable placeholder="搜索任务名、QuestID 或步骤描述..." class="quest-search">
+        <!-- Smart KPI Summary Strip -->
+        <div class="quest-kpi-grid">
+          <div class="quest-kpi-box" :class="{ active: questFilter === 'urgent' }" @click="questFilter = 'urgent'">
+            <div style="font-size:11.5px;color:#fca5a5;">⚠️ 绝版紧迫 / 关口必清</div>
+            <div style="font-size:20px;font-weight:800;color:#f87171;margin-top:2px;" class="tabular">{{ questStats.urgent }}</div>
+          </div>
+          <div class="quest-kpi-box" :class="{ active: questFilter === 'active' }" @click="questFilter = 'active'">
+            <div style="font-size:11.5px;color:#93c5fd;">进行中任务</div>
+            <div style="font-size:20px;font-weight:800;color:#60a5fa;margin-top:2px;" class="tabular">{{ questStats.active }}</div>
+          </div>
+          <div class="quest-kpi-box" :class="{ active: questFilter === 'missed' }" @click="questFilter = 'missed'">
+            <div style="font-size:11.5px;color:#fcd34d;">本幕待触发高价值支线</div>
+            <div style="font-size:20px;font-weight:800;color:#fbbf24;margin-top:2px;" class="tabular">{{ missedSideQuests.length }}</div>
+          </div>
+          <div class="quest-kpi-box" :class="{ active: questFilter === 'completed' }" @click="questFilter = 'completed'">
+            <div style="font-size:11.5px;color:#6ee7b7;">已完成任务</div>
+            <div style="font-size:20px;font-weight:800;color:#34d399;margin-top:2px;" class="tabular">{{ questStats.completed }}</div>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <n-card size="small" style="margin-bottom: 12px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+            <n-tabs v-model:value="questFilter" type="segment" size="small" class="quest-seg">
+              <n-tab name="active" tab="进行中" />
+              <n-tab name="urgent" tab="绝版紧迫" />
+              <n-tab name="missed" tab="未触发支线" />
+              <n-tab name="completed" tab="已完成" />
+              <n-tab name="all" tab="全部任务" />
+              <n-tab v-if="showQuestTech" name="hidden" tab="底层触发器" />
+            </n-tabs>
+            <n-space :size="8" align="center" wrap>
+              <n-select
+                v-model:value="questActFilter"
+                size="small"
+                style="width:136px;"
+                :options="questActOptions"
+              />
+              <n-input v-model:value="questSearch" size="small" clearable placeholder="搜索任务、奖励装备或避坑词..." class="quest-search">
                 <template #prefix><l-icon name="Search" :size="13" /></template>
               </n-input>
-            </div>
-          </n-card>
+              <n-button size="small" :type="showQuestTech ? 'primary' : 'default'" secondary @click="showQuestTech = !showQuestTech">
+                {{ showQuestTech ? '隐藏底层ID' : '技术ID/触发器' }}
+              </n-button>
+            </n-space>
+          </div>
+          <div style="font-size:12px;color:#8e97a8;">
+            已内置 50 条核心主支线攻略与 129 处装备奖励关联；点击装备芯片可直接跳转图鉴查看出处与坐标。
+          </div>
+        </n-card>
 
-          <n-card v-if="filteredQuests.length === 0" size="large"><n-empty description="未匹配到任务" /></n-card>
-          <n-collapse v-else>
-            <n-collapse-item
+        <!-- Unstarted High-Value Quests Radar -->
+        <n-card v-if="questFilter === 'missed'" size="small" style="margin-bottom:12px;">
+          <template #header>
+            <span>未触发高价值支线防漏雷达（当前范围：{{ questActFilter === 'ALL' ? currentSaveActLabel : questActFilter }} · 共 {{ filteredMissedQuests.length }} 条）</span>
+          </template>
+          <n-empty v-if="filteredMissedQuests.length === 0" description="当前阶段高价值支线均已触发或完成！" />
+          <div v-else>
+            <div v-for="mq in filteredMissedQuests" :key="mq.id" class="quest-card" :class="{ 'is-urgent': !!mq.cutoff, 'is-core': mq.priority === 'core' }">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span class="ui-pill ui-pill-slot">{{ mq.act }} · {{ mq.region }}</span>
+                  <strong style="color:#f6e7c8;font-size:14px;">{{ mq.title }}</strong>
+                  <span v-if="mq.priority === 'core'" class="ui-pill ui-pill-core">核心必做</span>
+                  <span v-if="mq.cutoff" class="ui-pill" style="background:rgba(248,113,113,0.16);color:#fca5a5;">⚠️ {{ mq.cutoff }}</span>
+                  <span v-if="showQuestTech" class="mono" style="color:#7d8699;font-size:11px;">{{ mq.id }}</span>
+                </div>
+                <span class="ui-pill ui-pill-warning">尚未触发</span>
+              </div>
+              <div style="font-size:12.5px;color:#e6d5ad;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span><b>触发位置：</b>{{ mq.trigger }}</span>
+                <span v-if="mq.coords" class="ui-pill ui-pill-coord notranslate" translate="no" title="点击复制坐标" @click="copyCoord(mq.coords)">{{ mq.coords }}</span>
+              </div>
+              <div v-if="mq.rewardItems.length > 0 || mq.perma" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px;">
+                <span style="font-size:11.5px;color:#9aa3b2;font-weight:600;">关键奖励：</span>
+                <span v-if="mq.perma" class="ui-pill ui-pill-core">★ {{ mq.perma }}</span>
+                <span
+                  v-for="ri in mq.rewardItems"
+                  :key="ri.id"
+                  class="reward-chip"
+                  :class="{ owned: ri.owned }"
+                  :title="'点击跳转图鉴：' + ri.zh"
+                  @click="jumpToItem(ri.zh)"
+                >
+                  <span class="mini-icon-box" style="width:20px;height:20px;border-radius:4px;" :class="'rarity-box-' + (ri.rarity || 'Common')">
+                    <span v-if="ri.spr" class="mini-icon-img" style="width:18px;height:18px;" :style="getIconStyle(ri, 18)"></span>
+                  </span>
+                  <span :class="'rarity-' + (ri.rarity || 'Common')">{{ ri.zh }}</span>
+                  <span v-if="ri.owned" style="color:#34d399;font-size:10.5px;">✓</span>
+                </span>
+              </div>
+              <div v-if="mq.tip" class="quest-tip-box"><b>避坑提醒：</b>{{ mq.tip }}</div>
+            </div>
+          </div>
+        </n-card>
+
+        <!-- Active / Completed / Urgent / All Smart Quest Cards -->
+        <template v-else-if="currentSave">
+          <n-alert v-if="questFilter === 'active' && missedSideQuests.length > 0" type="warning" size="small" style="margin-bottom:10px;" :show-icon="false">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+              <span>🔍 检测到你在「{{ currentSaveActLabel }}」还有 <strong>{{ missedSideQuests.length }}</strong> 条高价值支线尚未触发（含关键装备或永久增益）。</span>
+              <n-button size="tiny" type="warning" secondary @click="questFilter = 'missed'">查看待触发支线清单 →</n-button>
+            </div>
+          </n-alert>
+
+          <n-card v-if="filteredQuests.length === 0" size="large"><n-empty description="当前筛选条件下未匹配到任务" /></n-card>
+          <div v-else>
+            <div
               v-for="q in filteredQuests"
               :key="q.id"
-              :name="q.id"
-              style="background:#12161f;border:1px solid rgba(255,255,255,0.08);border-radius:6px;margin-bottom:8px;padding:2px 12px;"
+              class="quest-card"
+              :class="{
+                'is-urgent': q.isUrgent,
+                'is-core': !q.isUrgent && q.guide && q.guide.priority === 'core' && q.status !== 'completed',
+                'is-done': q.status === 'completed'
+              }"
             >
-              <template #header>
-                <n-space align="center" :size="8" wrap>
-                  <strong style="color:#f6e7c8;">{{ q.title }}</strong>
-                  <span class="mono" style="color:#7d8699;">{{ q.id }}</span>
-                  <n-tag v-if="q.protoCat" size="tiny" :bordered="false">{{ q.protoCat }}</n-tag>
-                </n-space>
-              </template>
-              <template #header-extra>
-                <n-space align="center" :size="8">
-                  <n-tag :type="q.status === 'completed' ? 'success' : (q.status === 'active' ? 'info' : 'default')" size="small" :bordered="false">
-                    {{ q.status === 'completed' ? '已完成' : (q.status === 'active' ? '进行中' : q.status) }}
-                  </n-tag>
-                  <n-text depth="3" style="font-size:12px;">{{ (q.steps || []).length }} 步</n-text>
-                </n-space>
-              </template>
-              <div v-if="q.currentDesc" style="font-size:12.5px;color:#b4bdcd;margin-bottom:8px;">当前进展：{{ q.currentDesc }}</div>
-              <div v-for="sd in (q.stepDetails || [])" :key="sd.id" style="font-size:12px;padding:3px 0;color:#cfd6e3;border-top:1px dashed rgba(255,255,255,0.06);">
-                <span class="mono" style="color:#d4a754;">{{ sd.id }}</span>
-                <span v-if="sd.desc"> — {{ sd.desc }}</span>
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span class="ui-pill ui-pill-slot">{{ q.actZh }}{{ q.regionZh ? ' · ' + q.regionZh : '' }}</span>
+                  <strong style="color:#f6e7c8;font-size:14px;">{{ q.title }}</strong>
+                  <span v-if="q.guide && q.guide.priority === 'core'" class="ui-pill ui-pill-core">核心</span>
+                  <span v-if="q.guide && q.guide.cutoff && q.status !== 'completed'" class="ui-pill" style="background:rgba(248,113,113,0.16);color:#fca5a5;">⚠️ {{ q.guide.cutoff }}</span>
+                  <span v-if="showQuestTech" class="mono" style="color:#7d8699;font-size:11px;">{{ q.id }}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span v-if="q.guide && q.guide.coords && q.status !== 'completed'" class="ui-pill ui-pill-coord notranslate" translate="no" title="点击复制坐标" @click="copyCoord(q.guide.coords)">{{ q.guide.coords }}</span>
+                  <span class="ui-pill" :class="q.status === 'completed' ? 'ui-pill-done' : (q.status === 'active' ? 'ui-pill-info' : 'ui-pill-miss')">
+                    {{ q.status === 'completed' ? '✓ 已完成' : (q.status === 'active' ? '进行中' : q.status) }}
+                  </span>
+                </div>
               </div>
-              <n-text v-if="!q.stepDetails || q.stepDetails.length === 0" depth="3" style="font-size:12px;">无步骤详情</n-text>
-            </n-collapse-item>
-          </n-collapse>
+
+              <div v-if="q.currentDesc" style="font-size:12.5px;color:#cfd6e3;line-height:1.5;">
+                <span style="color:#8e97a8;">当前进度：</span>{{ q.currentDesc }}
+              </div>
+
+              <div v-if="q.guide && q.guide.nextHint && q.status === 'active'" class="quest-next-box">
+                <b>下一步指引：</b>{{ q.guide.nextHint }}
+              </div>
+
+              <div v-if="(q.rewardItems && q.rewardItems.length > 0) || (q.guide && q.guide.perma)" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px;">
+                <span style="font-size:11.5px;color:#9aa3b2;font-weight:600;">关联奖励：</span>
+                <span v-if="q.guide && q.guide.perma" class="ui-pill ui-pill-core">★ {{ q.guide.perma }}</span>
+                <span
+                  v-for="ri in q.rewardItems"
+                  :key="ri.id"
+                  class="reward-chip"
+                  :class="{ owned: ri.owned }"
+                  :title="'点击跳转图鉴：' + ri.zh"
+                  @click="jumpToItem(ri.zh)"
+                >
+                  <span class="mini-icon-box" style="width:20px;height:20px;border-radius:4px;" :class="'rarity-box-' + (ri.rarity || 'Common')">
+                    <span v-if="ri.spr" class="mini-icon-img" style="width:18px;height:18px;" :style="getIconStyle(ri, 18)"></span>
+                  </span>
+                  <span :class="'rarity-' + (ri.rarity || 'Common')">{{ ri.zh }}</span>
+                  <span v-if="ri.owned" style="color:#34d399;font-size:10.5px;">✓</span>
+                </span>
+              </div>
+
+              <div v-if="q.guide && q.guide.tip" class="quest-tip-box">
+                <b>荣誉避坑：</b>{{ q.guide.tip }}
+              </div>
+
+              <div v-if="q.stepDetails && q.stepDetails.length > 0" style="margin-top:7px;">
+                <button class="ui-edit-btn" @click="toggleQuestSteps(q.id)">
+                  {{ expandedQuestSteps[q.id] ? '收起历史日志' : '展开历史日志 (' + q.stepDetails.length + ' 步)' }}
+                </button>
+                <div v-if="expandedQuestSteps[q.id]" style="margin-top:6px;padding-top:4px;border-top:1px dashed rgba(255,255,255,0.08);">
+                  <div v-for="sd in q.stepDetails" :key="sd.id" style="font-size:12px;padding:3px 0;color:#b4bdcd;">
+                    <span v-if="showQuestTech" class="mono" style="color:#d4a754;margin-right:6px;">{{ sd.id }}</span>
+                    <span>• {{ sd.desc || sd.id }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </template>
-        <n-card v-else size="large"><n-empty description="加载存档后可查看完整任务日志与底层状态触发器" /></n-card>
+        <n-card v-else size="large">
+          <n-empty description="纯空白模式下可点上方「未触发支线」直接按幕浏览 50 条高价值任务与避坑攻略" />
+        </n-card>
       </n-tab-pane>
 
-      <!-- Tab 4: Permanent Bonuses & Builds -->
-      <n-tab-pane name="milestones" tab="永久增益 & 流派">
+      <!-- Tab 4: Permanent Bonuses & Honour Boss Tips -->
+      <n-tab-pane name="milestones" tab="永久增益 & 避坑">
         <template #tab>
-          <n-space align="center" :size="6"><l-icon name="Sparkles" :size="15" /><span>永久增益 & 流派</span></n-space>
+          <n-space align="center" :size="6"><l-icon name="Sparkles" :size="15" /><span>永久增益 & 避坑</span></n-space>
         </template>
 
         <template v-if="milestoneData">
@@ -1409,43 +1693,15 @@
             </n-grid>
           </n-card>
 
-          <!-- Build Presets -->
-          <n-card size="small">
-            <template #header>参考流派配装预设（可选对照视图）</template>
-            <template #header-extra><n-text depth="3" style="font-size:12px;">可对照常见 4 人荣誉流派，也可直接在图鉴里自定义标签</n-text></template>
-            <n-tabs v-model:value="activeBuildIdx" type="card" size="small" style="margin-bottom: 10px;">
-              <n-tab
-                v-for="(b, idx) in (milestoneData.builds || [])"
-                :key="b.id || b.name"
-                :name="idx"
-                :tab="b.name + (b.summary ? ' (' + b.summary.owned + '/' + b.summary.total + ')' : '')"
-              />
-            </n-tabs>
-            <template v-if="activeBuild">
-              <n-descriptions bordered :column="1" size="small" label-placement="left" style="margin-bottom: 10px;">
-                <n-descriptions-item label="成长路线">{{ activeBuild.progression }}</n-descriptions-item>
-                <n-descriptions-item label="属性加点">{{ activeBuild.statsPre }} → {{ activeBuild.statsPost }}</n-descriptions-item>
-              </n-descriptions>
-              <div class="mobile-scroll-x">
-                <n-table size="small" :bordered="false" :single-line="true" style="min-width:600px;">
-                  <thead>
-                    <tr><th style="width:90px;">阶段</th><th style="width:95px;">部位</th><th style="width:220px;">装备</th><th style="width:150px;">状态</th><th>出处</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr v-for="(row, ridx) in activeBuildRows" :key="ridx">
-                      <td><n-tag size="tiny">{{ row.actName }}</n-tag></td>
-                      <td><strong>{{ row.slot }}</strong></td>
-                      <td :style="row.core ? 'color:#f0bc52;font-weight:700;' : ''">{{ row.name }}</td>
-                      <td>
-                        <n-tag v-if="row.owned" type="success" size="tiny" :bordered="false">已持有 ({{ (row.owners || []).join(',') }})</n-tag>
-                        <n-tag v-else type="default" size="tiny" :bordered="false">未拿 / 待查</n-tag>
-                      </td>
-                      <td style="color:#9aa3b2;font-size:12px;">{{ row.where }}</td>
-                    </tr>
-                  </tbody>
-                </n-table>
+          <!-- Shortcut to Smart BD Planner -->
+          <n-card size="small" style="background:linear-gradient(135deg, rgba(212,167,84,0.08), #12161f 60%);border-color:rgba(212,167,84,0.30);">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+              <div>
+                <strong style="color:#f6e7c8;font-size:14px;">想查流派配装与 4 人阵容规划？</strong>
+                <div style="font-size:12.5px;color:#9aa3b2;margin-top:2px;">已整合升级为 18 套荣誉主流 BD 预设、按存档职业自动匹配、三幕过渡一键切换与冲突自动换替补。</div>
               </div>
-            </template>
+              <n-button type="primary" size="small" @click="activeTab = 'loadout'">前往「智能 BD 规划」→</n-button>
+            </div>
           </n-card>
         </template>
       </n-tab-pane>
@@ -1525,69 +1781,171 @@
         </n-card>
       </n-tab-pane>
 
-      <!-- Tab 6: 4-Player Loadout Sandbox & Conflict Detector -->
-      <n-tab-pane name="loadout" tab="4人配装沙盘">
+      <!-- Tab 6: Smart 4-Player BD Planner & Conflict Resolver -->
+      <n-tab-pane name="loadout" tab="智能 BD 规划">
         <template #tab>
           <n-space align="center" :size="6">
             <l-icon name="Users" :size="15" />
-            <span>4人配装沙盘</span>
+            <span>智能 BD 规划</span>
             <n-tag v-if="loadoutConflicts.length > 0" type="error" size="tiny" :bordered="false">{{ loadoutConflicts.length }} 冲突</n-tag>
           </n-space>
         </template>
 
+        <!-- Control Center -->
         <n-card size="small" style="margin-bottom: 12px;">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;">
             <div>
-              <strong style="font-size:15px;color:#f6e7c8;">4人 11槽位配装沙盘 · 唯一装备撞车检测</strong>
+              <strong style="font-size:15px;color:#f6e7c8;">4人智能 BD 规划 · 18 套荣誉主流流派 & 自动冲突消解</strong>
               <div style="font-size:12.5px;color:#8e97a8;margin-top:2px;">
-                支持拼音/中英文实时选装；自动检测多角色重复分配同一件唯一装备，并实时对照当前存档持有状态（保存于浏览器本地）。
+                支持按存档职业自动推荐 BD、4 人自由混搭、一键切换三幕过渡配装，以及唯一装备撞车一键换替补。
               </div>
             </div>
-            <n-space :size="8" wrap>
-              <n-button size="small" type="primary" secondary @click="applyBuildPresetToLoadout('Act 1')">一键填 Act 1 推荐</n-button>
-              <n-button size="small" type="primary" secondary @click="applyBuildPresetToLoadout('Act 2')">一键填 Act 2 推荐</n-button>
-              <n-button size="small" type="primary" secondary @click="applyBuildPresetToLoadout('Act 3')">一键填毕业 Act 3</n-button>
-              <n-button v-if="currentSave" size="small" secondary @click="syncPartyNamesToLoadout">同步当前小队角色名</n-button>
+            <n-space :size="8" wrap align="center">
+              <n-radio-group v-model:value="loadoutStage" size="small" @update:value="onLoadoutStageChange">
+                <n-radio-button value="Act 1">Act 1 过渡</n-radio-button>
+                <n-radio-button value="Act 2">Act 2 成型</n-radio-button>
+                <n-radio-button value="Act 3">Act 3 毕业</n-radio-button>
+              </n-radio-group>
+              <n-button v-if="currentSave" size="small" type="primary" @click="autoMatchPartyBuilds">
+                <template #icon><l-icon name="Sparkles" :size="14" /></template>
+                按当前存档职业自动匹配
+              </n-button>
+              <n-button v-if="loadoutConflicts.length > 0" size="small" type="warning" @click="autoResolveAllConflicts">
+                <template #icon><l-icon name="Wand2" :size="14" /></template>
+                一键智能消解冲突 ({{ loadoutConflicts.length }})
+              </n-button>
+              <n-button v-if="loadoutDemandIds.size > 0" size="small" type="info" secondary @click="jumpToCatalogBdMissing">
+                <template #icon><l-icon name="Crosshair" :size="14" /></template>
+                图鉴只看本队缺口
+              </n-button>
               <n-button size="small" secondary @click="exportLoadoutJson">导出配装</n-button>
-              <n-button size="small" type="error" secondary @click="clearLoadout">清空沙盘</n-button>
+              <n-button size="small" type="error" secondary @click="clearLoadout">清空</n-button>
             </n-space>
           </div>
 
+          <!-- 4 Curated Team Presets -->
+          <div style="margin-bottom:10px;">
+            <div style="font-size:11.5px;color:#8e97a8;margin-bottom:6px;">整队快捷推荐组合（点击一键套用至 4 人 · 也可下方单人自由混搭）：</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button
+                v-for="tp in teamPresetsList"
+                :key="tp.id"
+                class="bd-preset-chip"
+                @click="applyTeamPreset(tp)"
+              >
+                <span style="font-size:12.5px;font-weight:700;color:#f6e7c8;">{{ tp.name }}</span>
+                <span style="font-size:11px;color:#8e97a8;line-height:1.35;">{{ tp.desc }}</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Conflict / Healthy Status Banner -->
           <n-alert v-if="loadoutConflicts.length > 0" type="error" size="small" style="margin-top:4px;">
-            <template #header>检测到 {{ loadoutConflicts.length }} 处唯一装备分配冲突（全游戏仅 1 件或同名撞车）！</template>
-            <div v-for="c in loadoutConflicts" :key="c.id" style="font-size:12px;">
-              • <b :class="'rarity-' + (c.rarity || 'Common')">{{ c.zh }}</b> 被同时分配给：<strong>{{ c.holders.join(' / ') }}</strong>
+            <template #header>检测到 {{ loadoutConflicts.length }} 处唯一装备分配冲突（点击右侧可一键替换为该 BD 顺位替补装）</template>
+            <div v-for="c in loadoutConflicts" :key="c.id" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12px;padding:3px 0;border-top:1px dashed rgba(255,255,255,0.08);">
+              <div>
+                • <b :class="'rarity-' + (c.rarity || 'Common')">{{ c.zh }}</b> 被同时分配给：<strong>{{ c.holders.join(' / ') }}</strong>
+              </div>
+              <button
+                v-if="c.suggestion"
+                class="bd-swap-btn"
+                @click="applyConflictSuggestion(c.suggestion)"
+              >
+                保留给 {{ c.suggestion.keepName }}，{{ c.suggestion.swapName }} 改用：{{ c.suggestion.altZh }}{{ c.suggestion.altOwned ? ' (已有)' : '' }}
+              </button>
             </div>
           </n-alert>
           <n-alert v-else type="success" size="small" :show-icon="false" style="margin-top:4px;">
-            ✓ 当前 4 人配装方案无唯一装备撞车冲突（已分配 {{ loadoutSummary.assigned }} / 44 槽位 · 存档/手动已拥有 {{ loadoutSummary.owned }} 件）。
+            ✓ 当前 4 人配装方案无唯一装备撞车冲突（已分配 {{ loadoutSummary.assigned }} / 44 槽位 · 存档/手动已拥有 {{ loadoutSummary.owned }} 件 · 待收集 {{ loadoutSummary.missingUnique }} 件）。
           </n-alert>
         </n-card>
 
-        <n-grid :x-gap="12" :y-gap="12" cols="1 l:2" responsive="screen">
+        <!-- 4 Independent Character Cards -->
+        <n-grid :x-gap="12" :y-gap="12" cols="1 l:2" responsive="screen" style="margin-bottom:14px;">
           <n-gi v-for="(member, mIdx) in loadoutParty" :key="mIdx">
             <n-card size="small" style="height:100%;background:#12161f;">
               <template #header>
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <n-input v-model:value="member.name" size="small" style="width:128px;font-weight:700;" @update:value="persistLoadout" />
-                  <n-input v-model:value="member.role" size="small" style="flex:1;min-width:140px;max-width:240px;" placeholder="定位 / 流派备注..." @update:value="persistLoadout" />
-                </div>
-              </template>
-              <div v-for="sl in LOADOUT_SLOTS" :key="sl.key" class="sandbox-slot-row" :class="{ conflict: isLoadoutSlotConflicted(member.slots[sl.key]) }">
-                <div style="font-size:12px;font-weight:600;color:#b4bdcd;">{{ sl.label }}</div>
-                <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <n-input v-model:value="member.name" size="small" style="width:112px;font-weight:700;" @update:value="persistLoadout" />
                   <n-select
-                    v-model:value="member.slots[sl.key]"
-                    :options="loadoutSlotOptions[sl.catSlot] || []"
-                    :filter="loadoutSelectFilter"
+                    :value="member.buildId || null"
+                    :options="buildSelectOptions"
                     filterable
                     clearable
                     size="small"
-                    placeholder="搜索中/英/拼音选择..."
-                    style="flex:1;min-width:0;"
-                    @update:value="persistLoadout"
+                    placeholder="选择流派 BD (18套预设)..."
+                    style="flex:1;min-width:165px;"
+                    @update:value="val => selectMemberBuild(mIdx, val)"
                   />
-                  <span v-if="member.slots[sl.key] && loadoutItemStatus(member.slots[sl.key]).conflict" class="ui-pill" style="background:rgba(248,113,113,0.18);color:#fca5a5;">冲突</span>
+                  <n-button
+                    v-if="getBuildById(member.buildId)"
+                    size="tiny"
+                    :type="bdSheetOpen[mIdx] ? 'primary' : 'default'"
+                    secondary
+                    @click="bdSheetOpen[mIdx] = !bdSheetOpen[mIdx]"
+                  >
+                    {{ bdSheetOpen[mIdx] ? '收起攻略' : '加点攻略' }}
+                  </n-button>
+                </div>
+              </template>
+
+              <!-- Collapsible Build Sheet -->
+              <div v-if="bdSheetOpen[mIdx] && getBuildById(member.buildId)" class="bd-sheet">
+                <div><b>定位：</b>{{ getBuildById(member.buildId).role }}</div>
+                <div><b>1-12升级：</b>{{ getBuildById(member.buildId).progression }}</div>
+                <div><b>属性加点：</b>{{ getBuildById(member.buildId).abilityStats }}</div>
+                <div><b>必选专长：</b>{{ getBuildById(member.buildId).feats }} · <b>推荐灵药：</b>{{ getBuildById(member.buildId).elixir }}</div>
+              </div>
+              <div v-else-if="getBuildById(member.buildId)" style="font-size:11.5px;color:#8e97a8;margin-bottom:8px;">
+                {{ getBuildById(member.buildId).role }}
+              </div>
+
+              <!-- 11 Equipment Slots with Real BG3 Icons + Visual Picker Trigger -->
+              <div v-for="sl in LOADOUT_SLOTS" :key="sl.key" class="sandbox-slot-row" :class="{ conflict: isLoadoutSlotConflicted(member.slots[sl.key]) }">
+                <div style="font-size:11.5px;font-weight:600;color:#b4bdcd;">{{ sl.label }}</div>
+                <div
+                  class="mini-icon-box"
+                  :class="member.slots[sl.key] ? ('rarity-box-' + (getCatalogItem(member.slots[sl.key])?.rarity || 'Common')) : 'empty'"
+                  :title="member.slots[sl.key] ? ('点击在图鉴查看：' + (getCatalogItem(member.slots[sl.key])?.zh || member.slots[sl.key])) : '点击右侧挑选装备'"
+                  @click="member.slots[sl.key] ? jumpToItem(getCatalogItem(member.slots[sl.key])?.zh || member.slots[sl.key]) : openSlotPicker(mIdx, sl)"
+                >
+                  <span
+                    v-if="member.slots[sl.key] && getCatalogItem(member.slots[sl.key])?.spr"
+                    class="mini-icon-img"
+                    :style="getIconStyle(getCatalogItem(member.slots[sl.key]), 24)"
+                  ></span>
+                  <span v-else style="font-size:10px;color:#647084;">·</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:5px;min-width:0;">
+                  <button
+                    type="button"
+                    class="bd-slot-pick"
+                    :title="member.slots[sl.key] ? ((getCatalogItem(member.slots[sl.key])?.effect || '') + '（点击更换装备）') : '点击搜索并挑选装备'"
+                    @click="openSlotPicker(mIdx, sl)"
+                  >
+                    <span v-if="member.slots[sl.key]" class="bd-slot-name" :class="'rarity-' + (getCatalogItem(member.slots[sl.key])?.rarity || 'Common')">
+                      {{ getCatalogItem(member.slots[sl.key])?.zh || member.slots[sl.key] }}
+                      <span style="font-size:10.5px;font-weight:400;color:#7d879b;margin-left:3px;">· {{ getCatalogItem(member.slots[sl.key])?.act || '' }}</span>
+                    </span>
+                    <span v-else class="bd-slot-name" style="color:#5d6678;font-weight:400;">点击挑选{{ sl.label }}...</span>
+                    <span style="font-size:10.5px;color:#6f7a90;flex-shrink:0;">换装 ▾</span>
+                  </button>
+                  <button
+                    v-if="member.slots[sl.key]"
+                    type="button"
+                    class="bd-slot-clear"
+                    title="清空此槽位"
+                    @click="clearMemberSlot(mIdx, sl.key)"
+                  >×</button>
+                  <button
+                    v-if="member.slots[sl.key] && isLoadoutSlotConflicted(member.slots[sl.key]) && getSlotFallbackOption(mIdx, sl.key)"
+                    class="bd-swap-btn"
+                    :title="'一键替换为替补：' + getSlotFallbackOption(mIdx, sl.key).zh"
+                    @click="swapMemberSlot(mIdx, sl.key, getSlotFallbackOption(mIdx, sl.key).id)"
+                  >
+                    换替补
+                  </button>
+                  <span v-else-if="member.slots[sl.key] && loadoutItemStatus(member.slots[sl.key]).conflict" class="ui-pill" style="background:rgba(248,113,113,0.18);color:#fca5a5;">冲突</span>
                   <span v-else-if="member.slots[sl.key] && loadoutItemStatus(member.slots[sl.key]).owned" class="ui-pill ui-pill-done">已有</span>
                   <span v-else-if="member.slots[sl.key]" class="ui-pill ui-pill-miss">未拿</span>
                 </div>
@@ -1595,8 +1953,150 @@
             </n-card>
           </n-gi>
         </n-grid>
+
+        <!-- Permanent Bonus Allocation Advisor -->
+        <n-card v-if="permaAllocationList.length > 0" size="small" style="margin-bottom:14px;">
+          <template #header>全队永久增益智能分配建议（避免抢鬼婆头皮 / 力量药）</template>
+          <n-grid :x-gap="10" :y-gap="10" cols="1 m:2" responsive="screen">
+            <n-gi v-for="pa in permaAllocationList" :key="pa.id">
+              <div style="background:#0e121a;border:1px solid rgba(255,255,255,0.07);border-radius:7px;padding:9px 12px;height:100%;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap;">
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <span class="ui-pill ui-pill-slot">{{ pa.act }}</span>
+                    <strong style="color:#f6e7c8;font-size:13px;">{{ pa.name }}</strong>
+                  </div>
+                  <span v-if="pa.acquired" class="ui-pill ui-pill-done">✓ 存档已获</span>
+                  <span v-else class="ui-pill ui-pill-warning">待获取</span>
+                </div>
+                <div style="font-size:12px;color:#fde4a8;margin-bottom:4px;">
+                  推荐分配：<strong>{{ pa.winnerText }}</strong>
+                </div>
+                <div style="font-size:11.5px;color:#8e97a8;">{{ pa.desc }}</div>
+              </div>
+            </n-gi>
+          </n-grid>
+        </n-card>
+
+        <!-- Aggregated Missing Checklist for This 4-Player Team -->
+        <n-card size="small">
+          <template #header>本阵容待收集装备清单（共 {{ bdMissingChecklist.length }} 件未持有）</template>
+          <template #header-extra>
+            <n-button v-if="bdMissingChecklist.length > 0" size="tiny" type="primary" secondary @click="jumpToCatalogBdMissing">在图鉴中集中查看</n-button>
+          </template>
+          <n-empty v-if="bdMissingChecklist.length === 0" description="当前 4 人配装所需装备已全部集齐（或尚未配置槽位）" />
+          <div v-else style="display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:8px;">
+            <div
+              v-for="row in bdMissingChecklist"
+              :key="row.id"
+              style="display:flex;align-items:center;gap:9px;background:#0e121a;border:1px solid rgba(255,255,255,0.07);border-radius:7px;padding:8px 10px;cursor:pointer;"
+              @click="jumpToItem(row.zh)"
+            >
+              <div class="mini-icon-box" :class="'rarity-box-' + (row.rarity || 'Common')">
+                <span v-if="row.spr" class="mini-icon-img" :style="getIconStyle(row, 24)"></span>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                  <span :class="'rarity-' + (row.rarity || 'Common')" style="font-weight:700;font-size:12.5px;">{{ row.zh }}</span>
+                  <span class="ui-pill ui-pill-slot" style="font-size:10px;padding:0 5px;">{{ row.act }}</span>
+                  <span class="ui-pill ui-pill-info" style="font-size:10px;padding:0 5px;">{{ row.neededBy.join(' / ') }}</span>
+                </div>
+                <div style="font-size:11.5px;color:#9aa3b2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">{{ row.source }}</div>
+              </div>
+            </div>
+          </div>
+        </n-card>
       </n-tab-pane>
     </n-tabs>
+
+    <!-- Visual Equipment Picker Modal (for Smart BD Planner) -->
+    <n-modal
+      v-model:show="slotPicker.open"
+      preset="card"
+      :title="'为「' + slotPicker.memberName + '」挑选 ' + slotPicker.slotLabel"
+      style="width: 680px; max-width: 96vw;"
+    >
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
+        <n-input
+          ref="pickerSearchRef"
+          v-model:value="slotPicker.keyword"
+          size="small"
+          clearable
+          placeholder="搜索装备名、英文、拼音首字母或词条效果（如：敏锐 / 暴击 / xjyj）..."
+          style="flex:1;min-width:200px;"
+        >
+          <template #prefix><l-icon name="Search" :size="14" /></template>
+        </n-input>
+        <n-select
+          v-model:value="slotPicker.actFilter"
+          size="small"
+          style="width:120px;"
+          :options="[
+            { label: '全部阶段', value: 'ALL' },
+            { label: '第一幕可拿', value: 'ACT1' },
+            { label: 'Act 1~2', value: 'ACT2' },
+            { label: '第三幕', value: 'ACT3' }
+          ]"
+        />
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+        <n-space :size="6" wrap>
+          <n-button size="tiny" :type="slotPicker.onlyOwned ? 'primary' : 'default'" secondary @click="slotPicker.onlyOwned = !slotPicker.onlyOwned">
+            ✓ 仅看已持有
+          </n-button>
+          <n-button size="tiny" :type="slotPicker.hideUsed ? 'primary' : 'default'" secondary @click="slotPicker.hideUsed = !slotPicker.hideUsed">
+            排除队友已占用
+          </n-button>
+          <n-button v-if="slotPicker.hasBdRec" size="tiny" :type="slotPicker.onlyRec ? 'primary' : 'default'" secondary @click="slotPicker.onlyRec = !slotPicker.onlyRec">
+            ★ 仅看本BD推荐/替补
+          </n-button>
+        </n-space>
+        <n-space :size="6" align="center">
+          <span style="font-size:11.5px;color:#8e97a8;">共 {{ pickerFilteredItems.length }} 件可选</span>
+          <n-button v-if="slotPicker.currentId" size="tiny" type="error" secondary @click="pickSlotItem('')">清空此槽位</n-button>
+        </n-space>
+      </div>
+
+      <n-empty v-if="pickerFilteredItems.length === 0" description="没有匹配的装备，试试清空搜索词或放宽筛选" style="padding:24px 0;" />
+      <div v-else class="picker-list">
+        <div
+          v-for="row in pickerFilteredItems"
+          :key="row.id"
+          class="picker-item-row"
+          :class="{
+            'is-current': row.isCurrent,
+            'is-owned': !row.isCurrent && row.owned,
+            'is-teammate': !row.isCurrent && row.usedBy.length > 0
+          }"
+          @click="pickSlotItem(row.id)"
+        >
+          <div class="picker-icon-box" :class="'rarity-box-' + (row.rarity || 'Common')">
+            <span v-if="row.spr" class="picker-icon-img" :style="getIconStyle(row, 35)"></span>
+            <span v-else style="font-size:10px;color:#6b768c;">{{ (row.slot || '装').slice(0,2) }}</span>
+            <span v-if="row.owned" class="item-icon-chk" style="width:14px;height:14px;font-size:9px;right:-4px;bottom:-4px;">✓</span>
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;">
+              <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                <span :class="'rarity-' + (row.rarity || 'Common')" style="font-weight:700;font-size:13.5px;">{{ row.zh }}</span>
+                <span v-if="row.recRank === 1" class="ui-pill ui-pill-core">★ 本BD首选</span>
+                <span v-else-if="row.recRank > 1" class="ui-pill ui-pill-info">BD替补 #{{ row.recRank - 1 }}</span>
+                <span v-if="row.isCore && !row.recRank" class="ui-pill ui-pill-warning">核心</span>
+                <span class="ui-pill ui-pill-slot" style="padding:0 5px;font-size:10.5px;">{{ row.act }}</span>
+                <span v-if="row.en" class="notranslate" translate="no" style="font-size:11px;color:#7c899e;">{{ row.en }}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+                <span v-if="row.isCurrent" class="ui-pill ui-pill-core">当前装备</span>
+                <span v-else-if="row.usedBy.length > 0" class="ui-pill" style="background:rgba(248,113,113,0.16);color:#fca5a5;">⚠️ {{ row.usedBy.join('/') }} 已用</span>
+                <span v-if="row.owned" class="ui-pill ui-pill-done">✓ 已有</span>
+                <span v-else-if="!row.isCurrent" class="ui-pill ui-pill-miss">未拿</span>
+              </div>
+            </div>
+            <div v-if="row.effect" style="font-size:12px;color:#d6deec;line-height:1.45;" v-html="formatEffectHtml(row.effect)"></div>
+            <div v-if="row.source" style="font-size:11px;color:#9aa3b2;margin-top:2px;">出处：{{ row.source }}</div>
+          </div>
+        </div>
+      </div>
+    </n-modal>
 
     <!-- Tag / Source / Effect Editor Modal -->
     <n-modal v-model:show="modal.open" preset="card" :title="'编辑装备标注：' + modal.zh" style="width: 580px; max-width: 95vw;">
@@ -1655,7 +2155,7 @@
 
 <script>
 (function() {
-  const { createApp, ref, reactive, computed, watch, onMounted, onUnmounted, h } = Vue;
+  const { createApp, ref, reactive, computed, watch, onMounted, onUnmounted, nextTick, h } = Vue;
   const { darkTheme, useMessage } = naive;
 
   const LS_MANUAL_KEY = "bg3_workbench_manual_v1";
@@ -1675,10 +2175,10 @@
     { key: "ranged", label: "远程武器", catSlot: "远程武器" }
   ];
   const DEFAULT_LOADOUT_PARTY = () => ([
-    { name: "圣武士 (主角)", role: "咒剑圣术 / 穿刺光环", slots: {} },
-    { name: "野蛮人 (投掷蛮)", role: "狂战投掷重炮", slots: {} },
-    { name: "游侠 (阿斯代伦)", role: "幽域追踪刺客", slots: {} },
-    { name: "法师 (盖尔)", role: "法术激光枪 / 飞弹", slots: {} }
+    { name: "圣武士 (主角)", role: "咒剑圣武士", buildId: "hex_paladin", slots: {} },
+    { name: "野蛮人 (投掷蛮)", role: "狂战投掷野蛮人", buildId: "berserker_throw", slots: {} },
+    { name: "游侠 (阿斯代伦)", role: "幽追刺客射手", buildId: "gloom_assassin", slots: {} },
+    { name: "法师 (盖尔)", role: "法术激光枪 (飞弹塑能法)", buildId: "missile_wizard", slots: {} }
   ]);
   const DEFAULT_TAGS = [
     "通用强力", "近战/暴击/圣武", "远程/潜行/刺客", "投掷流",
@@ -1806,6 +2306,7 @@
       const activeTab = ref("overview");
       const catalogViewMode = ref("region");
       const showExtraMeta = ref(false);
+      const filterBdOnly = ref(false);
       const gateToggles = reactive({});
       const spellTip = reactive({ visible: false, name: "", desc: "", meta: "", x: 0, y: 0 });
       const activeAct = ref("第一幕");
@@ -1826,9 +2327,14 @@
       const importFileRef = ref(null);
       const savedLoadout = loadJsonLS(LS_LOADOUT_KEY, null);
       const loadoutParty = reactive(Array.isArray(savedLoadout) && savedLoadout.length === 4 ? savedLoadout : DEFAULT_LOADOUT_PARTY());
+      const loadoutStage = ref("Act 1");
+      const bdSheetOpen = reactive({ 0: false, 1: false, 2: false, 3: false });
 
       const questFilter = ref("active");
+      const questActFilter = ref("ALL");
       const questSearch = ref("");
+      const showQuestTech = ref(false);
+      const expandedQuestSteps = reactive({});
       const msFilter = ref("ALL");
       const activeBuildIdx = ref(0);
 
@@ -2028,8 +2534,17 @@
         return out;
       });
 
+      const loadoutDemandIds = computed(() => {
+        const s = new Set();
+        loadoutParty.forEach(m => {
+          Object.values(m.slots || {}).forEach(id => { if (id) s.add(id); });
+        });
+        return s;
+      });
+
       const hasActiveFilter = computed(() =>
         !!(filterKeyword.value || "").trim() ||
+        filterBdOnly.value ||
         filterRegion.value !== "ALL" ||
         filterTag.value !== "ALL" ||
         filterTier.value !== "ALL" ||
@@ -2038,6 +2553,7 @@
       );
 
       function resetCatalogFilters() {
+        filterBdOnly.value = false;
         filterRegion.value = "ALL";
         filterTag.value = "ALL";
         filterTier.value = "ALL";
@@ -2049,6 +2565,7 @@
       const filteredCatalog = computed(() => {
         const kw = (filterKeyword.value || "").trim().toLowerCase();
         return catalogDisplayEntries.value.filter(it => {
+          if (filterBdOnly.value && !loadoutDemandIds.value.has(it.id)) return false;
           if (activeAct.value !== "ALL" && it.act !== activeAct.value) return false;
           if (filterRegion.value !== "ALL" && it.region !== filterRegion.value) return false;
           if (filterTag.value !== "ALL" && !it.tags.includes(filterTag.value)) return false;
@@ -2087,16 +2604,17 @@
 
       const ICON_PX = 46;
       const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg" };
-      function getIconStyle(it) {
+      function getIconStyle(it, sizePx = ICON_PX) {
         if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
         const cols = SPRITE_META.cols || 24;
         const rows = SPRITE_META.rows || 18;
         const c = it.spr[0] || 0;
         const r = it.spr[1] || 0;
+        const px = sizePx || ICON_PX;
         return {
           backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg'}")`,
-          backgroundSize: `${cols * ICON_PX}px ${rows * ICON_PX}px`,
-          backgroundPosition: `${-c * ICON_PX}px ${-r * ICON_PX}px`
+          backgroundSize: `${cols * px}px ${rows * px}px`,
+          backgroundPosition: `${-c * px}px ${-r * px}px`
         };
       }
 
@@ -2149,6 +2667,7 @@
       }
 
       function jumpToItem(keyword) {
+        filterBdOnly.value = false;
         activeAct.value = "ALL";
         filterRegion.value = "ALL";
         filterTag.value = "ALL";
@@ -2202,6 +2721,7 @@
         const map = new Map();
         const kw = (filterKeyword.value || "").trim().toLowerCase();
         effectiveCatalog.value.forEach(it => {
+          if (filterBdOnly.value && !loadoutDemandIds.value.has(it.id)) return;
           const itemVendors = toArr(it.vendors);
           if (itemVendors.length === 0) return;
           if (filterTag.value !== "ALL" && !it.tags.includes(filterTag.value)) return;
@@ -2389,22 +2909,129 @@
         e.target.value = "";
       }
 
-      const filteredQuests = computed(() => {
+      const questGuidesDb = window.__BG3_QUEST_GUIDES__ || { catLabels: {}, guides: [] };
+      const questGuideMap = new Map((questGuidesDb.guides || []).map(g => [g.id, g]));
+      const questActOptions = [
+        { label: "全部幕数", value: "ALL" },
+        { label: "第一幕", value: "第一幕" },
+        { label: "第1.5幕", value: "第1.5幕" },
+        { label: "第二幕", value: "第二幕" },
+        { label: "第三幕", value: "第三幕" },
+        { label: "同伴线", value: "同伴线" },
+        { label: "主线", value: "主线" }
+      ];
+
+      const currentSaveActLabel = computed(() => {
+        const lvl = (currentSave.value && currentSave.value.level) || "";
+        if (lvl === "CRE_Main_A") return "第1.5幕";
+        if (lvl === "SCL_Main_A") return "第二幕";
+        if (["BGO_Main_A", "CTY_Main_A", "IRN_Main_A", "END_Main"].includes(lvl)) return "第三幕";
+        return "第一幕";
+      });
+
+      function resolveQuestRewards(rewardIds) {
+        return toArr(rewardIds).map(id => {
+          const c = catalogById.value.get(id);
+          if (!c) return { id, zh: id, rarity: "Common", spr: null, owned: false };
+          return {
+            id: c.id,
+            zh: c.zh,
+            rarity: c.rarity || "Common",
+            spr: c.spr || null,
+            owned: !!(c._own.owned || c._manualDone)
+          };
+        });
+      }
+
+      const enrichedQuests = computed(() => {
         const d = currentSave.value;
         if (!d || !d.quests) return [];
-        const kw = (questSearch.value || "").trim().toLowerCase();
-        return d.quests.filter(q => {
+        const catMap = questGuidesDb.catLabels || {};
+        return d.quests.map(q => {
+          const g = questGuideMap.get(q.id) || null;
+          const cl = catMap[q.protoCat] || null;
+          const actZh = (g && g.act) || (cl && cl.act) || "其他";
+          const regionZh = (g && g.region) || (cl && cl.region) || "";
           const isHidden = (q.id || "").startsWith("HIDDEN_");
-          if (questFilter.value === "active" && (q.status !== "active" || isHidden)) return false;
-          if (questFilter.value === "completed" && (q.status !== "completed" || isHidden)) return false;
-          if (questFilter.value === "hidden" && !isHidden) return false;
-          if (kw) {
-            const raw = `${q.title} ${q.id} ${q.currentDesc} ${(q.steps || []).join(" ")}`;
-            if (!matchesKeyword(kw, raw, [q.title])) return false;
-          }
-          return true;
+          const isUrgent = !isHidden && q.status === "active" && !!(g && g.cutoff);
+          const rewardItems = g ? resolveQuestRewards(g.rewards) : [];
+          return { ...q, guide: g, actZh, regionZh, isHidden, isUrgent, rewardItems };
         });
       });
+
+      const questStats = computed(() => {
+        let urgent = 0, active = 0, completed = 0;
+        enrichedQuests.value.forEach(q => {
+          if (q.isHidden) return;
+          if (q.status === "active") {
+            active++;
+            if (q.isUrgent) urgent++;
+          } else if (q.status === "completed") {
+            completed++;
+          }
+        });
+        return { urgent, active, completed };
+      });
+
+      const saveQuestIdSet = computed(() => new Set(((currentSave.value && currentSave.value.quests) || []).map(q => q.id)));
+
+      function buildMissedQuestList(targetAct) {
+        const seen = saveQuestIdSet.value;
+        const gdQuests = (window.__BG3_CHECKLIST__ && window.__BG3_CHECKLIST__.questTitles) || {};
+        return (questGuidesDb.guides || [])
+          .filter(g => !seen.has(g.id) && (targetAct === "ALL_ACTS" || g.act === targetAct))
+          .map(g => {
+            const rewardItems = resolveQuestRewards(g.rewards);
+            const fallbackTitle = (g.trigger || "").split("→")[0].slice(0, 26);
+            return {
+              ...g,
+              title: g.title || gdQuests[g.id] || fallbackTitle || g.id,
+              rewardItems
+            };
+          });
+      }
+
+      const missedSideQuests = computed(() => buildMissedQuestList(currentSaveActLabel.value));
+
+      const filteredMissedQuests = computed(() => {
+        const targetAct = questActFilter.value === "ALL" ? currentSaveActLabel.value : questActFilter.value;
+        const kw = (questSearch.value || "").trim().toLowerCase();
+        return buildMissedQuestList(targetAct).filter(mq => {
+          if (!kw) return true;
+          const rStr = mq.rewardItems.map(x => x.zh).join(" ");
+          const raw = `${mq.title} ${mq.id} ${mq.act} ${mq.region} ${mq.trigger} ${mq.tip} ${mq.perma || ""} ${rStr}`;
+          return matchesKeyword(kw, raw, [mq.title, mq.region, rStr]);
+        });
+      });
+
+      const filteredQuests = computed(() => {
+        const kw = (questSearch.value || "").trim().toLowerCase();
+        return enrichedQuests.value
+          .filter(q => {
+            if (questFilter.value === "hidden") return q.isHidden;
+            if (q.isHidden) return false;
+            if (questFilter.value === "urgent" && !q.isUrgent) return false;
+            if (questFilter.value === "active" && q.status !== "active") return false;
+            if (questFilter.value === "completed" && q.status !== "completed") return false;
+            if (questActFilter.value !== "ALL" && q.actZh !== questActFilter.value) return false;
+            if (kw) {
+              const rStr = q.rewardItems.map(x => x.zh).join(" ");
+              const tipStr = (q.guide && (q.guide.tip + " " + q.guide.nextHint + " " + (q.guide.perma || ""))) || "";
+              const raw = `${q.title} ${q.id} ${q.actZh} ${q.regionZh} ${q.currentDesc} ${rStr} ${tipStr} ${(q.steps || []).join(" ")}`;
+              if (!matchesKeyword(kw, raw, [q.title, rStr, q.regionZh])) return false;
+            }
+            return true;
+          })
+          .sort((a, b) => {
+            const sA = (a.status === "completed" ? 0 : 100) + (a.isUrgent ? 40 : 0) + (a.guide && a.guide.priority === "core" ? 20 : (a.guide ? 10 : 0));
+            const sB = (b.status === "completed" ? 0 : 100) + (b.isUrgent ? 40 : 0) + (b.guide && b.guide.priority === "core" ? 20 : (b.guide ? 10 : 0));
+            return sB - sA;
+          });
+      });
+
+      function toggleQuestSteps(qid) {
+        expandedQuestSteps[qid] = !expandedQuestSteps[qid];
+      }
 
       const milestoneData = computed(() => currentSave.value || checklistFallback.value);
 
@@ -2603,8 +3230,41 @@
         }
       }
 
-      // === 4-Player Loadout Sandbox ===
+      // === Smart 4-Player BD Planner & Conflict Resolver ===
       const catalogById = computed(() => new Map(effectiveCatalog.value.map(x => [x.id, x])));
+      const buildsDb = window.__BG3_BUILDS_DB__ || { version: "2.0", permaMeta: [], teamPresets: [], builds: [] };
+      const buildsById = new Map((buildsDb.builds || []).map(b => [b.id, b]));
+      const BUILD_SLOT_MAP = {
+        head: "head", cloak: "cloak", armor: "chest", gloves: "gloves", boots: "boots",
+        amulet: "amulet", ring1: "ring1", ring2: "ring2", main: "mainhand", off: "offhand", ranged: "ranged"
+      };
+
+      const teamPresetsList = computed(() => buildsDb.teamPresets || []);
+      const buildSelectOptions = computed(() => {
+        const groups = {};
+        (buildsDb.builds || []).forEach(b => {
+          const cat = b.category || "其他";
+          if (!groups[cat]) groups[cat] = [];
+          groups[cat].push({
+            label: `[${b.tier || "T1"}] ${b.name}`,
+            value: b.id
+          });
+        });
+        return Object.entries(groups).map(([cat, children]) => ({
+          type: "group",
+          label: cat,
+          key: cat,
+          children
+        }));
+      });
+
+      function getBuildById(id) {
+        return id ? (buildsById.get(id) || null) : null;
+      }
+
+      function getCatalogItem(id) {
+        return id ? (catalogById.value.get(id) || null) : null;
+      }
 
       const loadoutSlotOptions = computed(() => {
         const res = {};
@@ -2645,22 +3305,102 @@
 
       const loadoutUsageMap = computed(() => {
         const usage = new Map();
-        loadoutParty.forEach(m => {
+        loadoutParty.forEach((m, mIdx) => {
           Object.entries(m.slots || {}).forEach(([sKey, itemId]) => {
             if (!itemId) return;
             if (!usage.has(itemId)) usage.set(itemId, []);
-            usage.get(itemId).push(`${m.name}(${(LOADOUT_SLOTS.find(x => x.key === sKey) || {}).label || sKey})`);
+            const b = getBuildById(m.buildId);
+            const bSlot = BUILD_SLOT_MAP[sKey] || sKey;
+            const isCoreSlot = !!(b && Array.isArray(b.coreSlots) && b.coreSlots.includes(bSlot));
+            usage.get(itemId).push({
+              mIdx,
+              name: m.name,
+              sKey,
+              slotLabel: (LOADOUT_SLOTS.find(x => x.key === sKey) || {}).label || sKey,
+              isCoreSlot
+            });
           });
         });
         return usage;
       });
 
+      function findBestAltForMemberSlot(mIdx, sKey, excludeItemId) {
+        const m = loadoutParty[mIdx];
+        if (!m || !m.buildId) return null;
+        const b = getBuildById(m.buildId);
+        if (!b || !b.stages) return null;
+        const stg = b.stages[loadoutStage.value] || b.stages["Act 3"] || {};
+        const bSlot = BUILD_SLOT_MAP[sKey] || sKey;
+        const candidates = toArr(stg[bSlot]);
+        const usedIds = new Set();
+        loadoutParty.forEach((om, oIdx) => {
+          Object.entries(om.slots || {}).forEach(([osk, oid]) => {
+            if (!oid) return;
+            if (oIdx === mIdx && osk === sKey) return;
+            usedIds.add(oid);
+          });
+        });
+        // Prefer an unused alternative that is already owned, then first unused alternative
+        let firstUnused = null;
+        for (const cid of candidates) {
+          if (!cid || cid === excludeItemId || usedIds.has(cid)) continue;
+          const it = catalogById.value.get(cid);
+          if (!it) continue;
+          const owned = !!(it._own.owned || it._manualDone);
+          if (owned) return { id: cid, zh: it.zh, owned: true };
+          if (!firstUnused) firstUnused = { id: cid, zh: it.zh, owned: false };
+        }
+        return firstUnused;
+      }
+
       const loadoutConflicts = computed(() => {
         const out = [];
-        loadoutUsageMap.value.forEach((holders, id) => {
-          if (holders.length > 1) {
+        loadoutUsageMap.value.forEach((entries, id) => {
+          if (entries.length > 1) {
             const item = catalogById.value.get(id) || {};
-            out.push({ id, zh: item.zh || id, rarity: item.rarity || "Common", holders });
+            // Determine best keeper (core slot priority, then earlier party index) & best swap candidate with fallback
+            const sorted = entries.slice().sort((a, b) => (b.isCoreSlot ? 1 : 0) - (a.isCoreSlot ? 1 : 0) || a.mIdx - b.mIdx);
+            let suggestion = null;
+            for (let i = sorted.length - 1; i >= 0; i--) {
+              const cand = sorted[i];
+              const alt = findBestAltForMemberSlot(cand.mIdx, cand.sKey, id);
+              if (alt) {
+                const keeper = sorted[i === 0 ? 1 : 0];
+                suggestion = {
+                  keepIdx: keeper.mIdx,
+                  keepName: keeper.name,
+                  swapIdx: cand.mIdx,
+                  swapName: cand.name,
+                  slotKey: cand.sKey,
+                  altId: alt.id,
+                  altZh: alt.zh,
+                  altOwned: alt.owned
+                };
+                break;
+              }
+            }
+            // If no catalog fallback exists in current Act (e.g., Act 1 only has 1 cloak), offer leaving non-core holder empty
+            if (!suggestion && sorted.length > 1) {
+              const cand = sorted[sorted.length - 1];
+              const keeper = sorted[0];
+              suggestion = {
+                keepIdx: keeper.mIdx,
+                keepName: keeper.name,
+                swapIdx: cand.mIdx,
+                swapName: cand.name,
+                slotKey: cand.sKey,
+                altId: "",
+                altZh: "暂空 (下幕再补)",
+                altOwned: false
+              };
+            }
+            out.push({
+              id,
+              zh: item.zh || id,
+              rarity: item.rarity || "Common",
+              holders: entries.map(e => `${e.name}(${e.slotLabel}${e.isCoreSlot ? "·核心" : ""})`),
+              suggestion
+            });
           }
         });
         return out;
@@ -2670,15 +3410,17 @@
 
       const loadoutSummary = computed(() => {
         let assigned = 0, owned = 0;
+        const missingSet = new Set();
         loadoutParty.forEach(m => {
           Object.values(m.slots || {}).forEach(itemId => {
             if (!itemId) return;
             assigned++;
             const c = catalogById.value.get(itemId);
             if (c && (c._own.owned || c._manualDone)) owned++;
+            else missingSet.add(itemId);
           });
         });
-        return { assigned, owned };
+        return { assigned, owned, missingUnique: missingSet.size };
       });
 
       function isLoadoutSlotConflicted(itemId) {
@@ -2692,6 +3434,330 @@
           conflict: loadoutConflictIds.value.has(itemId),
           owned: !!(c && (c._own.owned || c._manualDone))
         };
+      }
+
+      function getSlotFallbackOption(mIdx, sKey) {
+        const curId = loadoutParty[mIdx] && loadoutParty[mIdx].slots ? loadoutParty[mIdx].slots[sKey] : null;
+        return findBestAltForMemberSlot(mIdx, sKey, curId);
+      }
+
+      function swapMemberSlot(mIdx, sKey, newItemId) {
+        if (!loadoutParty[mIdx]) return;
+        if (!newItemId) {
+          delete loadoutParty[mIdx].slots[sKey];
+          persistLoadout();
+          message.success(`已为 ${loadoutParty[mIdx].name} 腾空该槽位以避免冲突`);
+          return;
+        }
+        loadoutParty[mIdx].slots[sKey] = newItemId;
+        persistLoadout();
+        const it = catalogById.value.get(newItemId);
+        message.success(`已为 ${loadoutParty[mIdx].name} 替换为：${it ? it.zh : newItemId}`);
+      }
+
+      function clearMemberSlot(mIdx, sKey) {
+        if (!loadoutParty[mIdx] || !loadoutParty[mIdx].slots) return;
+        delete loadoutParty[mIdx].slots[sKey];
+        persistLoadout();
+      }
+
+      // === Visual Equipment Picker Modal ===
+      const pickerSearchRef = ref(null);
+      const slotPicker = reactive({
+        open: false,
+        mIdx: 0,
+        memberName: "",
+        slotKey: "head",
+        slotLabel: "头盔",
+        catSlot: "头盔/饰环",
+        currentId: "",
+        keyword: "",
+        actFilter: "ALL",
+        onlyOwned: false,
+        hideUsed: false,
+        onlyRec: false,
+        hasBdRec: false
+      });
+
+      function openSlotPicker(mIdx, sl) {
+        const m = loadoutParty[mIdx];
+        if (!m || !sl) return;
+        slotPicker.mIdx = mIdx;
+        slotPicker.memberName = m.name || `成员 ${mIdx + 1}`;
+        slotPicker.slotKey = sl.key;
+        slotPicker.slotLabel = sl.label;
+        slotPicker.catSlot = sl.catSlot;
+        slotPicker.currentId = (m.slots && m.slots[sl.key]) || "";
+        slotPicker.keyword = "";
+        slotPicker.actFilter = "ALL";
+        slotPicker.onlyOwned = false;
+        slotPicker.hideUsed = false;
+        slotPicker.onlyRec = false;
+        const b = getBuildById(m.buildId);
+        const bKey = BUILD_SLOT_MAP[sl.key];
+        const recs = b && b.stages ? toArr((b.stages[loadoutStage.value] || b.stages["Act 3"] || {})[bKey]) : [];
+        slotPicker.hasBdRec = recs.length > 0;
+        slotPicker.open = true;
+        nextTick(() => {
+          if (pickerSearchRef.value && typeof pickerSearchRef.value.focus === "function") {
+            pickerSearchRef.value.focus();
+          }
+        });
+      }
+
+      function pickSlotItem(itemId) {
+        const m = loadoutParty[slotPicker.mIdx];
+        if (!m) return;
+        if (!m.slots) m.slots = {};
+        if (!itemId) delete m.slots[slotPicker.slotKey];
+        else m.slots[slotPicker.slotKey] = itemId;
+        persistLoadout();
+        slotPicker.open = false;
+      }
+
+      const pickerFilteredItems = computed(() => {
+        if (!slotPicker.open) return [];
+        const m = loadoutParty[slotPicker.mIdx];
+        const b = m ? getBuildById(m.buildId) : null;
+        const bKey = BUILD_SLOT_MAP[slotPicker.slotKey];
+        const recMap = new Map();
+        if (b && b.stages) {
+          const curRecs = toArr((b.stages[loadoutStage.value] || {})[bKey]);
+          curRecs.forEach((id, idx) => { if (!recMap.has(id)) recMap.set(id, idx + 1); });
+          ["Act 1", "Act 2", "Act 3"].forEach(st => {
+            toArr((b.stages[st] || {})[bKey]).forEach(id => {
+              if (!recMap.has(id)) recMap.set(id, 5);
+            });
+          });
+        }
+        // Map items already equipped by OTHER party members (or other slot of same member)
+        const teammateUsage = new Map();
+        loadoutParty.forEach((om, oIdx) => {
+          Object.entries(om.slots || {}).forEach(([osk, oid]) => {
+            if (!oid) return;
+            if (oIdx === slotPicker.mIdx && osk === slotPicker.slotKey) return;
+            if (!teammateUsage.has(oid)) teammateUsage.set(oid, []);
+            const lbl = oIdx === slotPicker.mIdx ? "自己另一槽" : om.name;
+            if (!teammateUsage.get(oid).includes(lbl)) teammateUsage.get(oid).push(lbl);
+          });
+        });
+
+        const slotMatchFn = (it) => {
+          if (slotPicker.catSlot === "副手综合") return it.slot === "盾牌" || it.slot === "近战武器";
+          return it.slot === slotPicker.catSlot;
+        };
+        const rarityRank = { Legendary: 5, VeryRare: 4, Rare: 3, Uncommon: 2, Common: 1 };
+        const kw = (slotPicker.keyword || "").trim().toLowerCase();
+
+        return effectiveCatalog.value
+          .filter(slotMatchFn)
+          .map(it => {
+            const owned = !!(it._own.owned || it._manualDone);
+            const usedBy = teammateUsage.get(it.id) || [];
+            const isCurrent = it.id === slotPicker.currentId;
+            const recRank = recMap.get(it.id) || 0;
+            return { ...it, owned, usedBy, isCurrent, recRank };
+          })
+          .filter(row => {
+            if (slotPicker.onlyOwned && !row.owned) return false;
+            if (slotPicker.hideUsed && row.usedBy.length > 0 && !row.isCurrent) return false;
+            if (slotPicker.onlyRec && !row.recRank) return false;
+            if (slotPicker.actFilter === "ACT1" && !["序章", "第一幕", "第1.5幕"].includes(row.act)) return false;
+            if (slotPicker.actFilter === "ACT2" && !["序章", "第一幕", "第1.5幕", "第二幕"].includes(row.act)) return false;
+            if (slotPicker.actFilter === "ACT3" && row.act !== "第三幕") return false;
+            if (kw) {
+              const raw = `${row.zh} ${row.en || ""} ${row.id} ${row.effect || ""} ${row.source || ""} ${row.act} ${(row.tags || []).join(" ")}`;
+              if (!matchesKeyword(kw, raw, [row.zh, row.en || "", row.effect || "", row.source || ""])) return false;
+            }
+            return true;
+          })
+          .sort((a, b) => {
+            if (a.isCurrent !== b.isCurrent) return a.isCurrent ? -1 : 1;
+            const aRec = a.recRank ? (10 - a.recRank) : 0;
+            const bRec = b.recRank ? (10 - b.recRank) : 0;
+            if (aRec !== bRec) return bRec - aRec;
+            if (a.owned !== b.owned) return a.owned ? -1 : 1;
+            if ((a.usedBy.length > 0) !== (b.usedBy.length > 0)) return a.usedBy.length > 0 ? 1 : -1;
+            if (a.isCore !== b.isCore) return a.isCore ? -1 : 1;
+            const rDiff = (rarityRank[b.rarity] || 0) - (rarityRank[a.rarity] || 0);
+            if (rDiff !== 0) return rDiff;
+            return (a.regionOrder || 99) - (b.regionOrder || 99);
+          });
+      });
+
+      function applyConflictSuggestion(sug) {
+        if (!sug) return;
+        swapMemberSlot(sug.swapIdx, sug.slotKey, sug.altId);
+      }
+
+      function autoResolveAllConflicts() {
+        let resolved = 0;
+        for (let guard = 0; guard < 30; guard++) {
+          const next = loadoutConflicts.value.find(c => c.suggestion);
+          if (!next) break;
+          const s = next.suggestion;
+          if (!s.altId) delete loadoutParty[s.swapIdx].slots[s.slotKey];
+          else loadoutParty[s.swapIdx].slots[s.slotKey] = s.altId;
+          resolved++;
+        }
+        persistLoadout();
+        if (resolved > 0) message.success(`已自动消解 ${resolved} 处唯一装备冲突！`);
+        else message.info("当前已无装备冲突");
+      }
+
+      function fillMemberSlotsFromBuild(mIdx, buildId, stage, avoidSet) {
+        const b = getBuildById(buildId);
+        if (!b || !loadoutParty[mIdx]) return;
+        const stg = (b.stages && (b.stages[stage] || b.stages["Act 3"])) || {};
+        const coreList = Array.isArray(b.coreSlots) ? b.coreSlots : [];
+        const nextSlots = {};
+        LOADOUT_SLOTS.forEach(sl => {
+          const bKey = BUILD_SLOT_MAP[sl.key];
+          const cands = toArr(stg[bKey]);
+          if (cands.length === 0) return;
+          let picked = null;
+          if (avoidSet) {
+            picked = cands.find(id => catalogById.value.has(id) && !avoidSet.has(id)) || null;
+          }
+          // Only fall back to an already-used item if this slot is mechanism-critical; otherwise leave empty to avoid fake conflicts (e.g., Act 1 single cloak)
+          if (!picked && (!avoidSet || coreList.includes(bKey))) {
+            picked = cands.find(id => catalogById.value.has(id)) || null;
+          }
+          if (picked) {
+            nextSlots[sl.key] = picked;
+            if (avoidSet) avoidSet.add(picked);
+          }
+        });
+        loadoutParty[mIdx].slots = nextSlots;
+      }
+
+      function selectMemberBuild(mIdx, buildId) {
+        if (!loadoutParty[mIdx]) return;
+        loadoutParty[mIdx].buildId = buildId || "";
+        const b = getBuildById(buildId);
+        if (!b) {
+          persistLoadout();
+          return;
+        }
+        loadoutParty[mIdx].role = b.role;
+        const usedByOthers = new Set();
+        loadoutParty.forEach((om, idx) => {
+          if (idx === mIdx) return;
+          Object.values(om.slots || {}).forEach(id => { if (id) usedByOthers.add(id); });
+        });
+        fillMemberSlotsFromBuild(mIdx, buildId, loadoutStage.value, usedByOthers);
+        persistLoadout();
+        message.success(`已为 ${loadoutParty[mIdx].name} 载入「${b.name}」(${loadoutStage.value})`);
+      }
+
+      function onLoadoutStageChange(stage) {
+        const used = new Set();
+        let filled = 0;
+        loadoutParty.forEach((m, idx) => {
+          if (m.buildId && buildsById.has(m.buildId)) {
+            fillMemberSlotsFromBuild(idx, m.buildId, stage, used);
+            filled++;
+          }
+        });
+        persistLoadout();
+        if (filled > 0) message.success(`已将 ${filled} 位角色切换至 ${stage} 阶段配装`);
+      }
+
+      function applyTeamPreset(tp) {
+        if (!tp || !Array.isArray(tp.members)) return;
+        const used = new Set();
+        tp.members.forEach((bid, idx) => {
+          if (!loadoutParty[idx]) return;
+          const b = getBuildById(bid);
+          if (!b) return;
+          loadoutParty[idx].buildId = bid;
+          if (!currentSave.value) loadoutParty[idx].name = b.name.split(" ")[0];
+          loadoutParty[idx].role = b.role;
+          fillMemberSlotsFromBuild(idx, bid, loadoutStage.value, used);
+        });
+        persistLoadout();
+        message.success(`已一键套用「${tp.name}」(${loadoutStage.value} · 已自动避开冲突)`);
+      }
+
+      function autoMatchPartyBuilds() {
+        const p = (currentSave.value && currentSave.value.party) || [];
+        if (p.length === 0) {
+          message.warning("请先加载存档后再按职业自动匹配");
+          return;
+        }
+        const lvl = currentSave.value.level || "";
+        loadoutStage.value = lvl === "SCL_Main_A" ? "Act 2" : (["BGO_Main_A", "CTY_Main_A", "IRN_Main_A", "END_Main"].includes(lvl) ? "Act 3" : "Act 1");
+        const pickedBuilds = new Set();
+        const usedItems = new Set();
+        const allBuilds = buildsDb.builds || [];
+        for (let i = 0; i < Math.min(4, p.length); i++) {
+          const pm = p[i];
+          const clsTxt = String(pm.classes || "");
+          loadoutParty[i].name = pm.name;
+          let best = null, bestScore = -1;
+          allBuilds.forEach(b => {
+            let sc = 0;
+            (b.classHints || []).forEach((h, hIdx) => {
+              if (clsTxt.includes(h)) sc += (hIdx === 0 ? 10 : 6);
+            });
+            if (b.tier === "T0") sc += 2;
+            if (pickedBuilds.has(b.id)) sc -= 8;
+            if (sc > bestScore) { bestScore = sc; best = b; }
+          });
+          if (best) {
+            pickedBuilds.add(best.id);
+            loadoutParty[i].buildId = best.id;
+            loadoutParty[i].role = best.role;
+            fillMemberSlotsFromBuild(i, best.id, loadoutStage.value, usedItems);
+          }
+        }
+        persistLoadout();
+        message.success(`已按当前小队职业自动匹配 4 套 BD (${loadoutStage.value} · 已自动规避撞车)`);
+      }
+
+      const permaAllocationList = computed(() => {
+        const metas = buildsDb.permaMeta || [];
+        const savePermaMap = new Map((((currentSave.value && currentSave.value.permaBonuses) || [])).map(p => [p.id, p]));
+        return metas.map(pm => {
+          const candidates = [];
+          loadoutParty.forEach(m => {
+            const b = getBuildById(m.buildId);
+            if (!b || !Array.isArray(b.permaNeeds)) return;
+            const need = b.permaNeeds.find(n => n.id === pm.id);
+            if (need) candidates.push({ name: m.name, priority: need.priority || 1, stat: need.stat || "" });
+          });
+          candidates.sort((a, b) => b.priority - a.priority);
+          const winnerText = pm.id === "mirror_of_loss"
+            ? (candidates.length > 0 ? candidates.map(c => `${c.name}(${c.stat})`).join(" · ") : "全队每人皆可单独获取 +2 主属性")
+            : (candidates.length > 0 ? `${candidates[0].name}（${candidates[0].stat}）` + (candidates.length > 1 ? `，次选：${candidates[1].name}` : "") : "按当前阵容主力输出自由分配");
+          const sp = savePermaMap.get(pm.id);
+          const acquired = !!((sp && sp.acquired) || manualChecks["perma:" + pm.id]);
+          return { ...pm, winnerText, acquired };
+        });
+      });
+
+      const bdMissingChecklist = computed(() => {
+        const map = new Map();
+        loadoutParty.forEach(m => {
+          Object.values(m.slots || {}).forEach(id => {
+            if (!id) return;
+            const it = catalogById.value.get(id);
+            if (!it || it._own.owned || it._manualDone) return;
+            if (!map.has(id)) map.set(id, { ...it, neededBy: [] });
+            const entry = map.get(id);
+            if (!entry.neededBy.includes(m.name)) entry.neededBy.push(m.name);
+          });
+        });
+        return Array.from(map.values()).sort((a, b) => (a.regionOrder || 99) - (b.regionOrder || 99));
+      });
+
+      function jumpToCatalogBdMissing() {
+        activeAct.value = "ALL";
+        resetCatalogFilters();
+        filterBdOnly.value = true;
+        filterOwn.value = "MISSING";
+        catalogViewMode.value = "region";
+        activeTab.value = "catalog";
       }
 
       function persistLoadout() {
@@ -2709,49 +3775,12 @@
       }
 
       function applyBuildPresetToLoadout(stageAct) {
-        const md = milestoneData.value;
-        if (!md || !Array.isArray(md.builds)) return;
-        const mapBuildToMemberIdx = { paladin: 0, barbarian: 1, ranger: 2, wizard: 3 };
-        const actStages = stageAct === "Act 1" ? ["Act 1"] : (stageAct === "Act 2" ? ["Act 1", "Act 2"] : ["Act 1", "Act 2", "Act 3"]);
-        const slotMap = (slotTxt) => {
-          const s = String(slotTxt || "");
-          if (s.includes("头")) return "head";
-          if (s.includes("披风")) return "cloak";
-          if (s.includes("护甲")) return "armor";
-          if (s.includes("手套")) return "gloves";
-          if (s.includes("鞋")) return "boots";
-          if (s.includes("项链")) return "amulet";
-          if (s.includes("戒指1")) return "ring1";
-          if (s.includes("戒指2")) return "ring2";
-          if (s.includes("主手")) return "main";
-          if (s.includes("副手")) return "off";
-          if (s.includes("远程")) return "ranged";
-          return null;
-        };
-        md.builds.forEach((b, bIdx) => {
-          const mIdx = mapBuildToMemberIdx[b.id] !== undefined ? mapBuildToMemberIdx[b.id] : bIdx;
-          if (!loadoutParty[mIdx]) return;
-          if (!currentSave.value) {
-            loadoutParty[mIdx].name = b.name.split("·")[0].trim();
-            loadoutParty[mIdx].role = b.role;
-          }
-          const slotsObj = {};
-          actStages.forEach(aKey => {
-            ((b.acts && b.acts[aKey]) || []).forEach(entry => {
-              const sk = slotMap(entry.slot);
-              if (sk && Array.isArray(entry.stats) && entry.stats[0] && catalogById.value.has(entry.stats[0])) {
-                slotsObj[sk] = entry.stats[0];
-              }
-            });
-          });
-          loadoutParty[mIdx].slots = slotsObj;
-        });
-        persistLoadout();
-        message.success(`已填充 4 人荣誉流派预设 (${stageAct})`);
+        loadoutStage.value = stageAct;
+        onLoadoutStageChange(stageAct);
       }
 
       function clearLoadout() {
-        loadoutParty.forEach(m => { m.slots = {}; });
+        loadoutParty.forEach(m => { m.buildId = ""; m.slots = {}; });
         persistLoadout();
         message.info("已清空配装沙盘槽位");
       }
@@ -2798,7 +3827,7 @@
         message.success("已导出脱敏纯净战报 HTML（不含本机路径）");
       }
 
-      watch([activeAct, filterKeyword, filterRegion, filterTag, filterTier, filterSlot, filterOwn, catalogViewMode], () => {
+      watch([activeAct, filterBdOnly, filterKeyword, filterRegion, filterTag, filterTier, filterSlot, filterOwn, catalogViewMode], () => {
         if (catalogViewMode.value === "vendor") {
           if (hasActiveFilter.value || activeAct.value !== "ALL") {
             expandedVendors.value = vendorGroups.value.map(v => v.vendor);
@@ -2822,6 +3851,14 @@
         window.addEventListener("resize", onViewportResize);
         window.addEventListener("scroll", hideSpellTip, true);
         window.addEventListener("click", hideSpellTip);
+        if (loadoutParty.every(m => !m.slots || Object.keys(m.slots).length === 0)) {
+          const usedInit = new Set();
+          loadoutParty.forEach((m, idx) => {
+            if (m.buildId && buildsById.has(m.buildId)) {
+              fillMemberSlotsFromBuild(idx, m.buildId, loadoutStage.value, usedInit);
+            }
+          });
+        }
         if (location.protocol.startsWith("http") && (location.hostname === "127.0.0.1" || location.hostname === "localhost")) {
           try {
             const [resSaves, resCat] = await Promise.all([
@@ -2881,13 +3918,18 @@
 
       return {
         isMobile, isDemoMode, hasStaticDemo, toggleStaticSaveMode,
-        LOADOUT_SLOTS, catalogViewMode, showExtraMeta, spellTip, isLive, loadingSave, forceLoading, saves, selectedSavePath, currentSave, thumbUrl,
+        LOADOUT_SLOTS, catalogViewMode, showExtraMeta, filterBdOnly, loadoutDemandIds, spellTip, isLive, loadingSave, forceLoading, saves, selectedSavePath, currentSave, thumbUrl,
         manualChecks, activeTab, activeAct, filterRegion, filterTag, filterTier, filterSlot,
         filterOwn, filterKeyword, expandedRegions, expandedVendors, allExpanded, importFileRef,
-        loadoutParty, loadoutSlotOptions, loadoutSelectFilter, loadoutConflicts, loadoutSummary,
-        isLoadoutSlotConflicted, loadoutItemStatus, persistLoadout, syncPartyNamesToLoadout,
-        applyBuildPresetToLoadout, clearLoadout, exportLoadoutJson, exportCleanHtmlReport,
-        questFilter, questSearch, msFilter, activeBuildIdx,
+        loadoutParty, loadoutStage, bdSheetOpen, teamPresetsList, buildSelectOptions, getBuildById, getCatalogItem,
+        selectMemberBuild, onLoadoutStageChange, applyTeamPreset, autoMatchPartyBuilds,
+        loadoutSlotOptions, loadoutSelectFilter, loadoutConflicts, loadoutSummary,
+        isLoadoutSlotConflicted, loadoutItemStatus, getSlotFallbackOption, swapMemberSlot, clearMemberSlot, applyConflictSuggestion, autoResolveAllConflicts,
+        pickerSearchRef, slotPicker, openSlotPicker, pickSlotItem, pickerFilteredItems,
+        permaAllocationList, bdMissingChecklist, jumpToCatalogBdMissing,
+        persistLoadout, syncPartyNamesToLoadout, applyBuildPresetToLoadout, clearLoadout, exportLoadoutJson, exportCleanHtmlReport,
+        questFilter, questActFilter, questActOptions, questSearch, showQuestTech, expandedQuestSteps, toggleQuestSteps,
+        currentSaveActLabel, questStats, missedSideQuests, filteredMissedQuests, msFilter, activeBuildIdx,
         diffPathA, diffPathB, diffLoading, diffResult, invOwner, invSearch, invColumns,
         modal, subHeaderText, connTagType, connPillText, saveOptions, partySubregion,
         overviewStats, actSummaryList, regionFilterOptions, tagFilterOptions, tierFilterOptions,
