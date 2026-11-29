@@ -462,13 +462,15 @@ try {
                             }
                         }
                     }
+                    $minOnlineVer = if ($remoteMeta.minOnlineUpdateVersion) { [string]$remoteMeta.minOnlineUpdateVersion } else { "" }
+                    $mustFullZip = [bool]$remoteMeta.requiresFullZip -or ($minOnlineVer -and (Compare-SemVer -A $localVer -B $minOnlineVer) -lt 0)
                     Send-Json -Ctx $ctx -Obj ([ordered]@{
                         ok = $true
                         offline = $false
                         localVersion = $localVer
                         remoteVersion = $remoteVer
                         hasUpdate = ($cmp -gt 0)
-                        requiresFullZip = [bool]$remoteMeta.requiresFullZip
+                        requiresFullZip = $mustFullZip
                         changedCount = $changedFiles.Count
                         changedBytes = $changedBytes
                         changedFiles = $changedFiles
@@ -486,6 +488,9 @@ try {
                 }
             }
             elseif ($path -eq "/api/update/apply" -and $req.HttpMethod -eq "POST") {
+                $localPath = Join-Path $RootDir "version.json"
+                $localMeta = if (Test-Path $localPath) { [System.IO.File]::ReadAllText($localPath, $Utf8NoBom) | ConvertFrom-Json } else { $null }
+                $localVer = if ($localMeta -and $localMeta.version) { [string]$localMeta.version } else { "2.1.2" }
                 $ticks = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
                 $rawBytes = Invoke-HttpDownloadBytes -Url "$UpdateBaseUrl/version.json?t=$ticks" -TimeoutMs 8000
                 $remoteText = $Utf8NoBom.GetString($rawBytes)
@@ -493,8 +498,10 @@ try {
                 if (-not $remoteMeta -or -not $remoteMeta.version -or -not $remoteMeta.files) {
                     throw "远程版本清单格式无效"
                 }
-                if ([bool]$remoteMeta.requiresFullZip) {
-                    throw "该版本包含底层解包器二进制更新，请前往 GitHub Releases 下载完整整合包。"
+                $minOnlineVer = if ($remoteMeta.minOnlineUpdateVersion) { [string]$remoteMeta.minOnlineUpdateVersion } else { "" }
+                $mustFullZip = [bool]$remoteMeta.requiresFullZip -or ($minOnlineVer -and (Compare-SemVer -A $localVer -B $minOnlineVer) -lt 0)
+                if ($mustFullZip) {
+                    throw "该版本需要重新下载完整整合包，请前往 GitHub Releases 获取。"
                 }
                 $stageDir = Join-Path $CacheDir "_update_stage"
                 if (Test-Path $stageDir) { Remove-Item $stageDir -Recurse -Force }
@@ -507,8 +514,13 @@ try {
                         $expectedHash = ([string]$f.sha256).ToLowerInvariant()
                         $dstFile = Join-Path $RootDir ($rel -replace '/', '\')
                         if ((Get-FileSha256Hex $dstFile) -eq $expectedHash) { continue }
-                        $dlUrl = "$UpdateBaseUrl/$rel?v=$([Uri]::EscapeDataString([string]$remoteMeta.version))&t=$ticks"
-                        $dlBytes = Invoke-HttpDownloadBytes -Url $dlUrl -TimeoutMs 25000
+                        $verParam = [Uri]::EscapeDataString([string]$remoteMeta.version)
+                        $dlUrl = "$UpdateBaseUrl/${rel}?v=$verParam&t=$ticks"
+                        try {
+                            $dlBytes = Invoke-HttpDownloadBytes -Url $dlUrl -TimeoutMs 25000
+                        } catch {
+                            throw "下载 $rel 失败：$($_.Exception.Message)"
+                        }
                         $stageFile = Join-Path $stageDir ($rel -replace '/', '\')
                         $stageParent = Split-Path -Parent $stageFile
                         if (-not (Test-Path $stageParent)) { New-Item -ItemType Directory -Force -Path $stageParent | Out-Null }

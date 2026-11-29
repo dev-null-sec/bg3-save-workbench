@@ -1,18 +1,25 @@
 {
-    "version":  "2.1.1",
-    "tag":  "v2.1.1",
+    "version":  "2.1.2",
+    "tag":  "v2.1.2",
     "releasedAt":  "2026-11-29",
-    "requiresFullZip":  false,
-    "title":  "「永久增益 \u0026 避坑」视图调整",
+    "requiresFullZip":  true,
+    "minOnlineUpdateVersion":  "2.1.2",
+    "title":  "修复在线增量更新下载 404 与换行符校验问题",
     "highlights":  [
-                       "调整「永久增益 \u0026 避坑」标签页结构：拆分为顶部 4 个分区切换卡（永久属性增益、高价值易漏节点、地狱铁与秘银坐标、荣誉高危 Boss）。",
-                       "永久属性增益与高价值节点改为单行折叠列表，默认收起详情，支持按幕筛选、仅显示未获取及一键展开/收起。",
-                       "地狱铁（8 处）与秘银矿脉（2 处）拆分为独立视图，支持按幕筛选、点击复制坐标、逐项勾选已拾取，并显示背包与营地箱持有数量。",
-                       "已安装 v2.1.0 本地版的用户可在页面顶部直接执行在线增量更新，无需重新下载压缩包。"
+                       "修复 bin/server.ps1 在线更新拼接下载地址时的 PowerShell 变量插值错误（$rel?v 被误解析为空变量导致下载返回 HTTP 404）。",
+                       "统一 data/guide_checklist.json 为 LF 换行并新增 .gitattributes，避免 Windows CRLF 与 GitHub Pages LF 导致的 SHA-256 校验不一致。",
+                       "更新下载报错补充具体文件名提示，并支持按 minOnlineUpdateVersion 控制最低可在线更新版本。",
+                       "因旧版 v2.1.0 / v2.1.1 的更新脚本自身包含上述 404 缺陷，请下载本次 v2.1.2 压缩包覆盖一次，自 v2.1.2 起后续版本可正常使用页面内在线增量更新。"
                    ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.1.1",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.1.1/bg3-save-workbench-v2.1.1-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.1.2",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.1.2/bg3-save-workbench-v2.1.2-win.zip",
     "history":  [
+                    {
+                        "version":  "2.1.2",
+                        "date":  "2026-11-29",
+                        "title":  "修复在线增量更新 404 与校验问题",
+                        "summary":  "修复更新脚本 URL 变量插值导致的 HTTP 404，统一 LF 换行符保证 SHA-256 校验与线上一致。"
+                    },
                     {
                         "version":  "2.1.1",
                         "date":  "2026-11-29",
@@ -41,13 +48,13 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  292861,
-                      "sha256":  "b591f7e8a8818aeae4ce21a22a15e8199ee3061cf69eca3e74e724bba085b9f6"
+                      "size":  292846,
+                      "sha256":  "8f2378e56140ab1c26ebc9cf2887f3216dfafe6aea4d04c54b9b59a8e48dc377"
                   },
                   {
                       "path":  "README.md",
-                      "size":  6302,
-                      "sha256":  "458b9ecc9495e2208b12f8cb0f497014a87b880072fa3d20e30142ba81df5e8f"
+                      "size":  6296,
+                      "sha256":  "a95e509c7c1966b913f39e6607c3fdfb26695fff981f7a1c7600813717c16d09"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
@@ -56,8 +63,8 @@
                   },
                   {
                       "path":  "bin/server.ps1",
-                      "size":  30092,
-                      "sha256":  "686920aabd3fd855490b0f4ac86cfc2dabe49994a940f2e1c945fb94085558c7"
+                      "size":  31134,
+                      "sha256":  "93c6123cfbb928ed41d3245dad9a10b3db9510bfef74c63ccb0d651576e8cd3e"
                   },
                   {
                       "path":  "data/achievements.js",
@@ -101,8 +108,8 @@
                   },
                   {
                       "path":  "data/guide_checklist.json",
-                      "size":  98960,
-                      "sha256":  "f8ac411cf757a99d20d8e06c46132072e6750b25cccf9be54ef2deb13fe9b643"
+                      "size":  97651,
+                      "sha256":  "827a5e74203f09275d9546130cbb7faa3851c9d181bb7d461396a2c70ba7741a"
                   },
                   {
                       "path":  "data/item_catalog.json",

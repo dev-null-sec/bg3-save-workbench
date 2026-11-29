@@ -9,13 +9,13 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.1.1"></script>
-  <script src="data/guide_checklist.js?v=2.1.1"></script>
-  <script src="data/builds_db.js?v=2.1.1"></script>
-  <script src="data/quest_guides.js?v=2.1.1"></script>
-  <script src="data/achievements.js?v=2.1.1"></script>
-  <script src="data/version.js?v=2.1.1"></script>
-  <script src="data/demo_snapshot.js?v=2.1.1"></script>
+  <script src="data/catalog.js?v=2.1.2"></script>
+  <script src="data/guide_checklist.js?v=2.1.2"></script>
+  <script src="data/builds_db.js?v=2.1.2"></script>
+  <script src="data/quest_guides.js?v=2.1.2"></script>
+  <script src="data/achievements.js?v=2.1.2"></script>
+  <script src="data/version.js?v=2.1.2"></script>
+  <script src="data/demo_snapshot.js?v=2.1.2"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -2814,7 +2814,7 @@
       <div v-if="updateState.hasUpdate && !updateState.appliedOk" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;padding:10px 12px;border-radius:7px;background:rgba(52,211,153,0.07);border:1px solid rgba(52,211,153,0.3);">
         <div style="font-size:12px;color:#a7f3d0;">
           <template v-if="updateState.requiresFullZip">
-            该版本包含底层 .NET 解包器变更，请前往 GitHub Release 下载完整整合包。
+            该版本需要重新下载完整整合包，请前往 GitHub Release 获取。
           </template>
           <template v-else-if="isLive">
             待同步：<b>{{ updateState.changedCount }}</b> 个变更文件（约 {{ Math.max(1, Math.round(updateState.changedBytes / 1024)) }} KB）
@@ -3013,7 +3013,7 @@
   const LS_ACH_KEY = "bg3_workbench_achievements_v1";
   const LS_ACH_PINS_KEY = "bg3_workbench_ach_pins_v1";
   const LS_SEEN_VER_KEY = "bg3_workbench_seen_ver_v1";
-  const APP_FALLBACK_VERSION = "2.1.1";
+  const APP_FALLBACK_VERSION = "2.1.2";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
