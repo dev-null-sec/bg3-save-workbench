@@ -9,13 +9,13 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.1.0"></script>
-  <script src="data/guide_checklist.js?v=2.1.0"></script>
-  <script src="data/builds_db.js?v=2.1.0"></script>
-  <script src="data/quest_guides.js?v=2.1.0"></script>
-  <script src="data/achievements.js?v=2.1.0"></script>
-  <script src="data/version.js?v=2.1.0"></script>
-  <script src="data/demo_snapshot.js?v=2.1.0"></script>
+  <script src="data/catalog.js?v=2.1.1"></script>
+  <script src="data/guide_checklist.js?v=2.1.1"></script>
+  <script src="data/builds_db.js?v=2.1.1"></script>
+  <script src="data/quest_guides.js?v=2.1.1"></script>
+  <script src="data/achievements.js?v=2.1.1"></script>
+  <script src="data/version.js?v=2.1.1"></script>
+  <script src="data/demo_snapshot.js?v=2.1.1"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -811,6 +811,7 @@
     .inv-search-in { width: 220px; max-width: 100%; }
     .mobile-scroll-x { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .ach-kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; margin-bottom: 14px; }
+    .ms-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-bottom: 14px; }
     .ach-kpi-box { background: #101520; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 10px 12px; cursor: pointer; transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease; position: relative; }
     .ach-kpi-box:hover { border-color: rgba(212,167,84,0.45); background: #141a28; transform: translateY(-1px); }
     .ach-kpi-box.is-active { border-color: #d4a754 !important; background: rgba(212,167,84,0.11) !important; box-shadow: 0 0 0 1px rgba(212,167,84,0.35), 0 6px 18px rgba(0,0,0,0.35); }
@@ -849,7 +850,7 @@
     .update-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; padding: 9px 14px; border-radius: 8px; background: linear-gradient(90deg, rgba(212,167,84,0.12), rgba(16,21,32,0.92)); border: 1px solid rgba(212,167,84,0.38); font-size: 12.5px; color: #f5e6c4; }
     .update-banner.is-available { background: linear-gradient(90deg, rgba(52,211,153,0.14), rgba(16,21,32,0.94)); border-color: rgba(52,211,153,0.48); color: #d1fae5; }
     @media (max-width: 768px) {
-      .ach-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ach-kpi-grid, .ms-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ach-card-grid, .mat-grid { grid-template-columns: 1fr; }
       .app-shell { padding: 10px 10px 30px; }
       .brand-title { font-size: 16.5px; }
@@ -1710,150 +1711,306 @@
       <!-- Tab 4: Permanent Bonuses & Honour Boss Tips -->
       <n-tab-pane name="milestones" tab="永久增益 & 避坑">
         <template #tab>
-          <n-space align="center" :size="6"><l-icon name="Sparkles" :size="15" /><span>永久增益 & 避坑</span></n-space>
+          <n-space align="center" :size="6"><l-icon name="Sparkles" :size="15" /><span>永久增益 &amp; 避坑</span></n-space>
         </template>
 
         <template v-if="milestoneData">
-          <!-- Permanent Bonuses -->
-          <n-card size="small" style="margin-bottom: 14px;">
-            <template #header>永久属性事件与全周目关键节点防漏</template>
-            <n-grid :x-gap="12" :y-gap="12" cols="1 m:2" responsive="screen">
-              <n-gi v-for="p in (milestoneData.permaBonuses || [])" :key="p.id">
-                <n-card size="small" style="height:100%;background:#0e121a;">
-                  <n-space justify="space-between" align="center" style="margin-bottom:6px;">
-                    <n-space align="center" :size="8">
-                      <n-tag size="small" type="default">{{ p.act }}</n-tag>
-                      <strong style="color:#f6e7c8;">{{ p.name }}</strong>
-                    </n-space>
-                    <n-tag v-if="p.acquired" type="success" size="small" :bordered="false">已获取 ({{ (p.evidence || []).join(', ') }})</n-tag>
-                    <n-tag v-else-if="manualChecks['perma:' + p.id]" type="info" size="small" :bordered="false">手动已标记</n-tag>
-                    <n-tag v-else type="warning" size="small" :bordered="false">尚未获取</n-tag>
-                  </n-space>
-                  <div style="font-size:12px;color:#d4a754;margin-bottom:4px;">参考分配：<strong>{{ p.target }}</strong></div>
-                  <div style="font-size:12.5px;color:#9aa3b2;margin-bottom:8px;">{{ p.detail }}</div>
-                  <n-alert type="warning" size="small" :show-icon="false" style="margin-bottom:8px;">{{ p.warning }}</n-alert>
-                  <n-checkbox :checked="!!manualChecks['perma:' + p.id]" size="small" @update:checked="val => setManualCheck('perma:' + p.id, val)">
-                    <span style="font-size:12px;color:#9aa3b2;">手动标记已完成</span>
-                  </n-checkbox>
-                </n-card>
-              </n-gi>
-            </n-grid>
+          <!-- Interactive 4-Card Sub-View Switcher -->
+          <div class="ms-kpi-grid">
+            <div
+              class="ach-kpi-box"
+              :class="{ 'is-active': msSubView === 'perma', 'is-ok': msPermaStats.total > 0 && msPermaStats.done === msPermaStats.total }"
+              @click="msSubView = 'perma'"
+            >
+              <div class="ach-kpi-label">
+                <span>✨ 永久属性增益</span>
+                <n-tag size="tiny" :type="msPermaStats.done === msPermaStats.total ? 'success' : 'warning'" :bordered="false">全周目核心</n-tag>
+              </div>
+              <div class="ach-kpi-val">{{ msPermaStats.done }} / {{ msPermaStats.total }}</div>
+              <div class="ach-kpi-sub">头皮 / 瓦罗眼 / 死灵书 / 活力药 / 失落之镜</div>
+            </div>
+
+            <div
+              class="ach-kpi-box"
+              :class="{ 'is-active': msSubView === 'milestones', 'is-ok': msNodeStats.total > 0 && msNodeStats.done === msNodeStats.total }"
+              @click="msSubView = 'milestones'"
+            >
+              <div class="ach-kpi-label">
+                <span>🧭 高价值易漏节点</span>
+              </div>
+              <div class="ach-kpi-val">{{ msNodeStats.done }} / {{ msNodeStats.total }}</div>
+              <div class="ach-kpi-sub">自动关联存档任务与核心物品核验</div>
+            </div>
+
+            <div
+              class="ach-kpi-box"
+              :class="{ 'is-active': msSubView === 'materials' }"
+              @click="msSubView = 'materials'"
+            >
+              <div class="ach-kpi-label">
+                <span>🔥 地狱铁 &amp; 秘银坐标</span>
+                <n-tag v-if="currentSave && currentSave.keyMaterials" size="tiny" type="warning" :bordered="false">
+                  现持 {{ currentSave.keyMaterials.infernalIronOwned || 0 }} / {{ currentSave.keyMaterials.mithralOreOwned || 0 }}
+                </n-tag>
+              </div>
+              <div class="ach-kpi-val">{{ msMatStats.checked }} / {{ msMatStats.total }}</div>
+              <div class="ach-kpi-sub">地狱铁 8 处 · 秘银矿脉 2 处（点击复制）</div>
+            </div>
+
+            <div
+              class="ach-kpi-box"
+              :class="{ 'is-active': msSubView === 'boss' }"
+              @click="msSubView = 'boss'"
+            >
+              <div class="ach-kpi-label">
+                <span>☠️ 荣誉高危 Boss</span>
+                <n-tag size="tiny" type="error" :bordered="false">防翻车</n-tag>
+              </div>
+              <div class="ach-kpi-val">{{ msAllBossTips.length }} 场</div>
+              <div class="ach-kpi-sub">按幕查阅传奇动作与反制要点</div>
+            </div>
+          </div>
+
+          <!-- Sub-view 1: Permanent Bonuses (Compact Collapsible Rows) -->
+          <n-card v-if="msSubView === 'perma'" size="small" style="border-top:2px solid #d4a754;">
+            <template #header>
+              <n-space align="center" :size="8" wrap>
+                <l-icon name="Sparkles" :size="15" style="color:#f5c76e;" />
+                <span>永久属性事件与全周目关键增益（{{ msPermaStats.done }} / {{ msPermaStats.total }}）</span>
+              </n-space>
+            </template>
+            <template #header-extra>
+              <n-space :size="6">
+                <n-button size="tiny" secondary @click="setAllAchExpanded(msPermaList.map(p => 'perma_' + p.id), true)">全部展开</n-button>
+                <n-button size="tiny" secondary @click="setAllAchExpanded(msPermaList.map(p => 'perma_' + p.id), false)">全部收起</n-button>
+              </n-space>
+            </template>
+
+            <n-progress
+              type="line"
+              :percentage="msPermaStats.total ? Math.round((msPermaStats.done / msPermaStats.total) * 100) : 0"
+              color="#d4a754"
+              rail-color="#1b2130"
+              :height="7"
+              style="margin-bottom:10px;"
+            />
+
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <n-space :size="6" wrap>
+                <n-button v-for="a in ['ALL','Act 1','Act 2','Act 3']" :key="a" size="tiny" :type="msPermaAct === a ? 'primary' : 'default'" secondary @click="msPermaAct = a">
+                  {{ a === 'ALL' ? '全部 (' + msPermaStats.total + ')' : a }}
+                </n-button>
+              </n-space>
+              <label class="ui-chk">
+                <input type="checkbox" v-model="msPermaOnlyTodo" />
+                <span>仅看尚未获取</span>
+              </label>
+            </div>
+
+            <n-empty v-if="filteredPermaBonuses.length === 0" description="当前筛选下的永久增益已全部到手！" style="padding:18px 0;" />
+            <div v-else style="display:flex;flex-direction:column;gap:7px;">
+              <div
+                v-for="p in filteredPermaBonuses"
+                :key="p.id"
+                class="ach-step-row"
+                :class="{ 'is-done': p.acquired || !!manualChecks['perma:' + p.id] }"
+              >
+                <input
+                  type="checkbox"
+                  class="ach-step-chk"
+                  :checked="p.acquired || !!manualChecks['perma:' + p.id]"
+                  @change="setManualCheck('perma:' + p.id, !manualChecks['perma:' + p.id])"
+                />
+                <div style="flex:1;min-width:0;">
+                  <div class="ach-step-hd" @click="toggleAchRow('perma_' + p.id, false)">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <n-tag size="tiny" type="info" :bordered="false">{{ p.act }}</n-tag>
+                      <strong style="color:#f5ebd6;font-size:13.5px;">{{ p.name }}</strong>
+                      <span class="ui-pill ui-pill-core" style="font-size:10.5px;">推荐：{{ p.target }}</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                      <n-tag v-if="p.acquired" type="success" size="tiny" :bordered="false">✓ 存档已获 ({{ (p.evidence || []).join(', ') }})</n-tag>
+                      <n-tag v-else-if="manualChecks['perma:' + p.id]" type="success" size="tiny" :bordered="false">✓ 手动已标</n-tag>
+                      <n-tag v-else type="warning" size="tiny" :bordered="false">尚未获取</n-tag>
+                      <span style="font-size:11px;color:#7c899e;">{{ isAchRowExpanded('perma_' + p.id, false) ? '收起 ▴' : '详情 ▾' }}</span>
+                    </div>
+                  </div>
+                  <div v-if="isAchRowExpanded('perma_' + p.id, false)" class="ach-step-body">
+                    <div style="font-size:12.5px;color:#e2e8f0;line-height:1.55;">{{ p.detail }}</div>
+                    <div v-if="p.warning" class="ach-danger-line">🚨 避坑红线：{{ p.warning }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </n-card>
 
-          <!-- Key Crafting Materials Coordinates: Infernal Iron & Mithral Ore -->
-          <n-card v-if="achDb && achDb.keyMaterials" size="small" style="margin-bottom: 14px;">
+          <!-- Sub-view 2: High-Value Milestones (Compact Collapsible Rows) -->
+          <n-card v-else-if="msSubView === 'milestones'" size="small" style="border-top:2px solid #d4a754;">
             <template #header>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;cursor:pointer;" @click="showMaterialsPanel = !showMaterialsPanel">
+              <n-space align="center" :size="8" wrap>
+                <l-icon name="Compass" :size="15" style="color:#f5c76e;" />
+                <span>主线/支线高价值易漏节点（{{ msNodeStats.done }} / {{ msNodeStats.total }}）</span>
+              </n-space>
+            </template>
+            <template #header-extra>
+              <n-space :size="6">
+                <n-button size="tiny" secondary @click="setAllAchExpanded(filteredMilestonesByAct.map(m => 'msnode_' + m.id), true)">全部展开</n-button>
+                <n-button size="tiny" secondary @click="setAllAchExpanded(filteredMilestonesByAct.map(m => 'msnode_' + m.id), false)">全部收起</n-button>
+              </n-space>
+            </template>
+
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <n-space :size="6" wrap>
+                <n-button v-for="a in ['ALL','Act 1','Act 1.5','Act 2','Act 3']" :key="a" size="tiny" :type="msNodeAct === a ? 'primary' : 'default'" secondary @click="msNodeAct = a">
+                  {{ a === 'ALL' ? '全部幕次' : a }}
+                </n-button>
+              </n-space>
+              <n-select
+                v-model:value="msFilter"
+                size="tiny"
+                style="width:160px;"
+                :options="[{label:'全部状态',value:'ALL'},{label:'尚未完成 / 待查漏',value:'PENDING'},{label:'已完成 / 已入手',value:'DONE'}]"
+              />
+            </div>
+
+            <n-empty v-if="filteredMilestonesByAct.length === 0" description="当前筛选条件下暂无节点" style="padding:18px 0;" />
+            <div v-else style="display:flex;flex-direction:column;gap:7px;">
+              <div
+                v-for="m in filteredMilestonesByAct"
+                :key="m.id"
+                class="ach-step-row"
+                :class="{ 'is-done': m.state === 'completed' || !!manualChecks['ms:' + m.id] }"
+              >
+                <input
+                  type="checkbox"
+                  class="ach-step-chk"
+                  :checked="m.state === 'completed' || !!manualChecks['ms:' + m.id]"
+                  @change="setManualCheck('ms:' + m.id, !manualChecks['ms:' + m.id])"
+                />
+                <div style="flex:1;min-width:0;">
+                  <div class="ach-step-hd" @click="toggleAchRow('msnode_' + m.id, false)">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <n-tag size="tiny" type="info" :bordered="false">{{ m.act }}</n-tag>
+                      <strong style="color:#f5ebd6;font-size:13px;">{{ m.name }}</strong>
+                      <span style="font-size:11.5px;color:#8e97a8;">{{ m.where }}</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                      <n-tag v-if="m.state === 'completed'" type="success" size="tiny" :bordered="false">✓ 存档已完成</n-tag>
+                      <n-tag v-else-if="manualChecks['ms:' + m.id]" type="success" size="tiny" :bordered="false">✓ 手动已清</n-tag>
+                      <n-tag v-else-if="m.state === 'active'" type="info" size="tiny" :bordered="false">进行中</n-tag>
+                      <n-tag v-else type="warning" size="tiny" :bordered="false">待查漏</n-tag>
+                      <span style="font-size:11px;color:#7c899e;">{{ isAchRowExpanded('msnode_' + m.id, false) ? '收起 ▴' : '详情 ▾' }}</span>
+                    </div>
+                  </div>
+                  <div v-if="isAchRowExpanded('msnode_' + m.id, false)" class="ach-step-body">
+                    <div style="font-size:12px;color:#d6deec;line-height:1.5;">
+                      <b>关键奖励：</b>{{ m.reward }}
+                      <span v-if="m.evidence && m.evidence.length" style="color:#6ee7b7;"> · [检测依据: {{ m.evidence.join(', ') }}]</span>
+                    </div>
+                    <div v-if="m.warn" class="ach-danger-line">🚨 避坑提醒：{{ m.warn }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </n-card>
+
+          <!-- Sub-view 3: Forging Materials Coordinates (Infernal Iron & Mithral Ore) -->
+          <n-card v-else-if="msSubView === 'materials' && achDb && achDb.keyMaterials" size="small" style="border-top:2px solid #f59e0b;">
+            <template #header>
+              <n-space align="center" :size="8" wrap>
                 <l-icon name="Flame" :size="15" style="color:#f59e0b;" />
                 <span>关键锻造材料坐标 · 地狱铁（8 处）&amp; 秘银矿脉（2 处）</span>
                 <n-tag v-if="currentSave && currentSave.keyMaterials" size="tiny" type="warning" :bordered="false">
                   包/箱现有：地狱铁 {{ currentSave.keyMaterials.infernalIronOwned || 0 }} 块 · 秘银矿 {{ currentSave.keyMaterials.mithralOreOwned || 0 }} 块
                 </n-tag>
-              </div>
+              </n-space>
             </template>
             <template #header-extra>
-              <n-button size="tiny" secondary @click="showMaterialsPanel = !showMaterialsPanel">
-                {{ showMaterialsPanel ? '收起坐标 ▴' : '展开全部坐标 ▾' }}
-              </n-button>
+              <n-space :size="6">
+                <n-button v-for="a in ['ALL','第一幕','第二幕','第三幕']" :key="a" size="tiny" :type="msMatAct === a ? 'primary' : 'default'" secondary @click="msMatAct = a">
+                  {{ a === 'ALL' ? '全部幕次' : a }}
+                </n-button>
+              </n-space>
             </template>
-            <div v-if="!showMaterialsPanel" style="font-size:12px;color:#9aa3b2;">
-              用于卡菈克引擎升级（需 2 块）、Act 2 戴摩锻造幽狱套（需 3 块）及复仇之炉打造双精金甲（全游戏仅 2 块秘银矿）。点击右上角展开一键复制全部坐标。
+
+            <div style="font-size:12px;color:#aeb8c9;margin-bottom:10px;padding:7px 10px;border-radius:6px;background:#0c1018;border:1px solid rgba(255,255,255,0.06);">
+              💡 用途速览：卡菈克引擎升级共需 <b>2 块地狱铁</b>（Act 1 &amp; Act 2 各 1 块）；Act 2 戴摩锻造幽狱三件套共需 <b>3 块地狱铁</b>；复仇之炉古代熔炉全游戏仅 <b>2 块秘银矿</b>（推荐全做精金甲/盾）。点击坐标可一键复制，勾选框可标记已拾取点位。
             </div>
-            <div v-else>
-              <div style="font-size:12.5px;font-weight:700;color:#fde4a8;margin-bottom:6px;">🔥 地狱铁 / 地狱合金（点击坐标一键复制）</div>
-              <div class="mat-grid" style="margin-bottom:12px;">
-                <div v-for="m in achDb.keyMaterials.infernalIron" :key="m.id" class="mat-item">
+
+            <div style="font-size:12.5px;font-weight:700;color:#fde4a8;margin-bottom:7px;">🔥 地狱铁 / 地狱合金（点击坐标一键复制）</div>
+            <div class="mat-grid" style="margin-bottom:14px;">
+              <div
+                v-for="m in filteredMaterialsIron"
+                :key="m.id"
+                class="mat-item"
+                :style="manualChecks['mat:' + m.id] ? 'border-color:rgba(110,231,183,0.35);background:rgba(110,231,183,0.04);' : ''"
+              >
+                <div style="display:flex;align-items:flex-start;gap:8px;min-width:0;">
+                  <input type="checkbox" class="ach-step-chk" :checked="!!manualChecks['mat:' + m.id]" @change="setManualCheck('mat:' + m.id, !manualChecks['mat:' + m.id])" />
                   <div style="min-width:0;">
                     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px;">
                       <n-tag size="tiny" type="info" :bordered="false">{{ m.act }}</n-tag>
                       <strong style="font-size:12.5px;color:#f5ebd6;">{{ m.where }}</strong>
                     </div>
-                    <div style="font-size:11.5px;color:#9aa3b2;">{{ m.note }}</div>
+                    <div style="font-size:11.5px;color:#9aa3b2;line-height:1.45;">{{ m.note }}</div>
                   </div>
-                  <span class="coord-pill" style="flex-shrink:0;" title="点击复制坐标" @click="copyCoord(m.coords)">📍 {{ m.coords }}</span>
                 </div>
+                <span class="coord-pill" style="flex-shrink:0;" title="点击复制坐标" @click="copyCoord(m.coords)">📍 {{ m.coords }}</span>
               </div>
-              <div style="font-size:12.5px;font-weight:700;color:#93c5fd;margin-bottom:6px;">⚒️ 秘银矿脉（复仇之炉古代熔炉，全游戏仅 2 块）</div>
-              <div class="mat-grid">
-                <div v-for="m in achDb.keyMaterials.mithralOre" :key="m.id" class="mat-item">
+            </div>
+
+            <div style="font-size:12.5px;font-weight:700;color:#93c5fd;margin-bottom:7px;">⚒️ 秘银矿脉（复仇之炉古代熔炉，全游戏仅 2 块）</div>
+            <div class="mat-grid">
+              <div
+                v-for="m in achDb.keyMaterials.mithralOre"
+                :key="m.id"
+                class="mat-item"
+                :style="manualChecks['mat:' + m.id] ? 'border-color:rgba(110,231,183,0.35);background:rgba(110,231,183,0.04);' : ''"
+              >
+                <div style="display:flex;align-items:flex-start;gap:8px;min-width:0;">
+                  <input type="checkbox" class="ach-step-chk" :checked="!!manualChecks['mat:' + m.id]" @change="setManualCheck('mat:' + m.id, !manualChecks['mat:' + m.id])" />
                   <div style="min-width:0;">
                     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px;">
                       <n-tag size="tiny" type="info" :bordered="false">{{ m.act }}</n-tag>
                       <strong style="font-size:12.5px;color:#f5ebd6;">{{ m.where }}</strong>
                     </div>
-                    <div style="font-size:11.5px;color:#9aa3b2;">{{ m.note }}</div>
+                    <div style="font-size:11.5px;color:#9aa3b2;line-height:1.45;">{{ m.note }}</div>
                   </div>
-                  <span class="coord-pill" style="flex-shrink:0;" title="点击复制坐标" @click="copyCoord(m.coords)">📍 {{ m.coords }}</span>
                 </div>
+                <span class="coord-pill" style="flex-shrink:0;" title="点击复制坐标" @click="copyCoord(m.coords)">📍 {{ m.coords }}</span>
               </div>
             </div>
           </n-card>
 
-          <!-- High-Value Milestones -->
-          <n-card size="small" style="margin-bottom: 14px;">
-            <template #header>主线/支线高价值易漏节点（自动关联存档任务与物品检测）</template>
-            <template #header-extra>
-              <n-select
-                v-model:value="msFilter"
-                size="small"
-                style="width:180px;"
-                :options="[{label:'全部节点',value:'ALL'},{label:'尚未完成 / 待查漏',value:'PENDING'},{label:'已完成 / 已入手',value:'DONE'}]"
-              />
+          <!-- Sub-view 4: Honour Mode High-Risk Boss Mechanics -->
+          <n-card v-else-if="msSubView === 'boss'" size="small" style="border-top:2px solid #f87171;">
+            <template #header>
+              <n-space align="center" :size="8" wrap>
+                <l-icon name="Skull" :size="15" style="color:#fca5a5;" />
+                <span>荣誉模式高危 Boss 机制与反制提醒（{{ filteredBossTips.length }} 场）</span>
+              </n-space>
             </template>
-            <n-space vertical :size="8">
-              <n-card v-for="m in filteredMilestones" :key="m.id" size="small" style="background:#0e121a;">
-                <n-space justify="space-between" align="center" wrap>
-                  <n-space align="center" :size="8" wrap>
-                    <n-tag size="small">{{ m.act }}</n-tag>
-                    <strong style="color:#f0dfb8;">{{ m.name }}</strong>
-                    <n-text depth="3" style="font-size:12px;">{{ m.where }}</n-text>
-                  </n-space>
-                  <n-space align="center" :size="10">
-                    <n-tag v-if="m.state === 'completed'" type="success" size="small" :bordered="false">已完成</n-tag>
-                    <n-tag v-else-if="manualChecks['ms:' + m.id]" type="info" size="small" :bordered="false">手动已完成</n-tag>
-                    <n-tag v-else-if="m.state === 'active'" type="info" size="small" :bordered="false">进行中</n-tag>
-                    <n-tag v-else type="warning" size="small" :bordered="false">待查漏</n-tag>
-                    <n-checkbox :checked="!!manualChecks['ms:' + m.id]" size="small" @update:checked="val => setManualCheck('ms:' + m.id, val)">已清</n-checkbox>
-                  </n-space>
-                </n-space>
-                <div style="font-size:12px;color:#9aa3b2;margin-top:6px;">
-                  <b>关键奖励：</b>{{ m.reward }}
-                  <span v-if="m.evidence && m.evidence.length" style="color:#4ade80;"> · [检测依据: {{ m.evidence.join(', ') }}]</span>
+            <template #header-extra>
+              <n-space :size="6" wrap>
+                <n-button v-for="a in ['ALL','Act 1','Act 1.5','Act 2','Act 3']" :key="a" size="tiny" :type="msBossAct === a ? 'primary' : 'default'" secondary @click="msBossAct = a">
+                  {{ a === 'ALL' ? '全部幕次' : a }}
+                </n-button>
+              </n-space>
+            </template>
+
+            <n-empty v-if="filteredBossTips.length === 0" description="当前幕次暂无高危 Boss 记录" style="padding:18px 0;" />
+            <div v-else class="ach-card-grid">
+              <div v-for="bt in filteredBossTips" :key="bt.boss" class="ach-audit-card">
+                <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                  <n-tag type="error" size="tiny" :bordered="false">{{ bt.act }}</n-tag>
+                  <strong style="color:#f6e7c8;font-size:13.5px;">{{ bt.boss }}</strong>
                 </div>
-                <div style="font-size:12px;color:#e4c078;margin-top:3px;"><b>避坑提醒：</b>{{ m.warn }}</div>
-              </n-card>
-            </n-space>
-          </n-card>
-
-          <!-- Boss Tips -->
-          <n-card size="small" style="margin-bottom: 14px;">
-            <template #header>荣誉模式高危 Boss 机制提醒</template>
-            <n-grid :x-gap="10" :y-gap="10" cols="1 m:3" responsive="screen">
-              <n-gi v-for="bt in (milestoneData.bossTips || [])" :key="bt.boss">
-                <n-card size="small" style="height:100%;background:#0e121a;">
-                  <n-space align="center" :size="8" style="margin-bottom:4px;">
-                    <n-tag type="error" size="small" :bordered="false">{{ bt.act }}</n-tag>
-                    <strong style="color:#f6e7c8;">{{ bt.boss }}</strong>
-                  </n-space>
-                  <n-text depth="3" style="font-size:12px;">{{ bt.tip }}</n-text>
-                </n-card>
-              </n-gi>
-            </n-grid>
-          </n-card>
-
-          <!-- Shortcut to Smart BD Planner -->
-          <n-card size="small" style="background:linear-gradient(135deg, rgba(212,167,84,0.08), #12161f 60%);border-color:rgba(212,167,84,0.30);">
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-              <div>
-                <strong style="color:#f6e7c8;font-size:14px;">想查流派配装与 4 人阵容规划？</strong>
-                <div style="font-size:12.5px;color:#9aa3b2;margin-top:2px;">已整合升级为 18 套荣誉主流 BD 预设、按存档职业自动匹配、三幕过渡一键切换与冲突自动换替补。</div>
+                <div class="ach-danger-line" style="margin-top:2px;color:#e2e8f0;background:rgba(248,113,113,0.06);">{{ bt.tip }}</div>
               </div>
-              <n-button type="primary" size="small" @click="activeTab = 'loadout'">前往「智能 BD 规划」→</n-button>
             </div>
           </n-card>
         </template>
       </n-tab-pane>
-
       <!-- Tab 5: Inventory & Diff -->
       <n-tab-pane name="inventory" tab="背包 & 对比">
         <template #tab>
@@ -2856,7 +3013,7 @@
   const LS_ACH_KEY = "bg3_workbench_achievements_v1";
   const LS_ACH_PINS_KEY = "bg3_workbench_ach_pins_v1";
   const LS_SEEN_VER_KEY = "bg3_workbench_seen_ver_v1";
-  const APP_FALLBACK_VERSION = "2.1.0";
+  const APP_FALLBACK_VERSION = "2.1.1";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -3109,6 +3266,12 @@
       const achChecks = reactive(loadJsonLS(LS_ACH_KEY, {}));
       const achPins = reactive(loadJsonLS(LS_ACH_PINS_KEY, {}));
       const achSubView = ref("tiefling"); // 'tiefling' | 'sazza' | 'audit' | 'challenges' | 'pinned'
+      const msSubView = ref("perma"); // 'perma' | 'milestones' | 'materials' | 'boss'
+      const msPermaAct = ref("ALL");
+      const msPermaOnlyTodo = ref(false);
+      const msNodeAct = ref("ALL");
+      const msBossAct = ref("ALL");
+      const msMatAct = ref("ALL");
       const achExpanded = reactive({});
       const showMaterialsPanel = ref(false);
       const showKarlachIron = ref(false);
@@ -5073,6 +5236,54 @@
         };
       });
 
+      // ===== Milestones (永久增益 & 避坑) Sub-view Computeds =====
+      const msPermaList = computed(() => (milestoneData.value && Array.isArray(milestoneData.value.permaBonuses)) ? milestoneData.value.permaBonuses : []);
+      const msPermaStats = computed(() => {
+        const list = msPermaList.value;
+        const done = list.filter(p => p.acquired || !!manualChecks["perma:" + p.id]).length;
+        return { total: list.length, done };
+      });
+      const filteredPermaBonuses = computed(() => {
+        return msPermaList.value.filter(p => {
+          if (msPermaAct.value !== "ALL" && !String(p.act || "").includes(msPermaAct.value)) return false;
+          if (msPermaOnlyTodo.value && (p.acquired || !!manualChecks["perma:" + p.id])) return false;
+          return true;
+        });
+      });
+
+      const msAllNodes = computed(() => (milestoneData.value && Array.isArray(milestoneData.value.milestones)) ? milestoneData.value.milestones : []);
+      const msNodeStats = computed(() => {
+        const list = msAllNodes.value;
+        const done = list.filter(m => m.state === "completed" || !!manualChecks["ms:" + m.id]).length;
+        return { total: list.length, done };
+      });
+      const filteredMilestonesByAct = computed(() => {
+        return filteredMilestones.value.filter(m => {
+          if (msNodeAct.value !== "ALL" && m.act !== msNodeAct.value) return false;
+          return true;
+        });
+      });
+
+      const filteredMaterialsIron = computed(() => {
+        const list = (achDb.value && achDb.value.keyMaterials && Array.isArray(achDb.value.keyMaterials.infernalIron))
+          ? achDb.value.keyMaterials.infernalIron : [];
+        return list.filter(m => msMatAct.value === "ALL" || m.act === msMatAct.value);
+      });
+      const msMatStats = computed(() => {
+        const iron = (achDb.value && achDb.value.keyMaterials && Array.isArray(achDb.value.keyMaterials.infernalIron)) ? achDb.value.keyMaterials.infernalIron : [];
+        const ore = (achDb.value && achDb.value.keyMaterials && Array.isArray(achDb.value.keyMaterials.mithralOre)) ? achDb.value.keyMaterials.mithralOre : [];
+        const checked = [...iron, ...ore].filter(x => !!manualChecks["mat:" + x.id]).length;
+        return { ironTotal: iron.length, oreTotal: ore.length, total: iron.length + ore.length, checked };
+      });
+
+      const msAllBossTips = computed(() => (milestoneData.value && Array.isArray(milestoneData.value.bossTips)) ? milestoneData.value.bossTips : []);
+      const filteredBossTips = computed(() => {
+        return msAllBossTips.value.filter(bt => {
+          if (msBossAct.value === "ALL") return true;
+          return String(bt.act || "").includes(msBossAct.value);
+        });
+      });
+
       const pinnedAchievementsList = computed(() => {
         const out = [];
         if (achDb.value && achDb.value.tieflingTrack && achPins[achDb.value.tieflingTrack.id]) {
@@ -5221,6 +5432,9 @@
         setManualCheck, openTagModal, addCustomTag, saveModal, resetModalOverride,
         exportUserTags, triggerImportTags, onImportTagsFile,
         achDb, achChecks, achPins, achSubView, showMaterialsPanel, showKarlachIron,
+        msSubView, msPermaAct, msPermaOnlyTodo, msNodeAct, msBossAct, msMatAct,
+        msPermaStats, filteredPermaBonuses, msNodeStats, filteredMilestonesByAct,
+        filteredMaterialsIron, msMatStats, msAllBossTips, filteredBossTips,
         localVersion, localVersionMeta, updateState, showWhatsNewBanner, activeAnnouncement,
         openUpdateModal, closeUpdateModal, dismissUpdateBanner, markCurrentVersionSeen,
         checkForUpdates, applyOnlineUpdate, reloadAfterUpdate,

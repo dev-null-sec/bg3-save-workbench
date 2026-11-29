@@ -1,18 +1,24 @@
 {
-    "version":  "2.1.0",
-    "tag":  "v2.1.0",
+    "version":  "2.1.1",
+    "tag":  "v2.1.1",
     "releasedAt":  "2026-11-29",
     "requiresFullZip":  false,
-    "title":  "成就防漏独立 Tab、地狱铁全坐标与一键在线更新上线",
+    "title":  "「永久增益 \u0026 避坑」4 卡交互重构与地狱铁坐标打卡",
     "highlights":  [
-                       "新增「🏆 成就防漏」独立 Tab：顶部 5 卡专题切换，支持「无人掉队（三幕 14 项）」「放了她！（萨扎三救 + 共存解法）」「荣誉金骰子 / 万金油 12 职业体检」「7 大 Boss 一次性挑战真实击杀检测」与「⭐ 本档重点追踪」自定义星标。",
-                       "新增「一键在线增量更新 \u0026 更新公告提醒」：本地读档版启动自动静默检查新版本，支持 SHA-256 校验秒级增量更新且绝不覆盖用户标注与缓存，后续无需手动去 GitHub 下包。",
-                       "新增「地狱铁（8 处）\u0026 秘银矿脉（2 处）」精确解包坐标（置于「永久增益 \u0026 避坑」与「热辣约会」卡片内），读档实时统计包/箱现有块数。",
-                       "全库再净化：剔除暗影步之靴、执法者三件套、沙洛佛克的邪恶护甲、回旋盾牌等 12 件删减废案（570 件 100% 原版可获取），补全暗夜法官之靴中甲与敏捷豁免词条。"
+                       "重构「永久增益 \u0026 避坑」标签页：升级为顶部 4 张可点击专题切换卡（永久属性增益 / 高价值易漏节点 / 地狱铁 \u0026 秘银坐标 / 荣誉高危 Boss），一屏聚焦不再长页堆叠。",
+                       "永久属性增益与高价值节点升级为单行紧凑折叠条 + 金色推荐分配胶囊，支持按幕筛选、仅看未获取与一键展开/收起详情。",
+                       "地狱铁（8 处）与秘银矿脉（2 处）升级为独立打卡视图，支持按幕筛选、点击一键复制坐标及逐点手动勾选已拾取。",
+                       "已安装 v2.1.0 本地读档版的用户可直接点击顶部「🔔 新版 v2.1.1 → ⚡ 一键在线更新」秒级增量升级，无需重新下载整包！"
                    ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.1.0",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.1.0/bg3-save-workbench-v2.1.0-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.1.1",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.1.1/bg3-save-workbench-v2.1.1-win.zip",
     "history":  [
+                    {
+                        "version":  "2.1.1",
+                        "date":  "2026-11-29",
+                        "title":  "「永久增益 \u0026 避坑」交互与视觉重构",
+                        "summary":  "顶部 4 卡专题切换、永久增益与节点紧凑折叠行、地狱铁/秘银矿独立坐标打卡视图与 Boss 按幕筛选。"
+                    },
                     {
                         "version":  "2.1.0",
                         "date":  "2026-11-29",
@@ -35,13 +41,13 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  281056,
-                      "sha256":  "b7e4a8f8a8742733cb9ffa6df8399dc3ba650eda5f67a6e89d0c9ccd10fe1ce8"
+                      "size":  292861,
+                      "sha256":  "b591f7e8a8818aeae4ce21a22a15e8199ee3061cf69eca3e74e724bba085b9f6"
                   },
                   {
                       "path":  "README.md",
                       "size":  6302,
-                      "sha256":  "8eef0229deb1ec5c6809063143eabdec3a52bb3e3bd4ef6ccbdd1c12d6e90b7d"
+                      "sha256":  "458b9ecc9495e2208b12f8cb0f497014a87b880072fa3d20e30142ba81df5e8f"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
