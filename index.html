@@ -9,19 +9,62 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.1.2"></script>
-  <script src="data/guide_checklist.js?v=2.1.2"></script>
-  <script src="data/builds_db.js?v=2.1.2"></script>
-  <script src="data/quest_guides.js?v=2.1.2"></script>
-  <script src="data/achievements.js?v=2.1.2"></script>
-  <script src="data/version.js?v=2.1.2"></script>
-  <script src="data/demo_snapshot.js?v=2.1.2"></script>
+  <script src="data/catalog.js?v=2.1.3"></script>
+  <script src="data/guide_checklist.js?v=2.1.3"></script>
+  <script src="data/builds_db.js?v=2.1.3"></script>
+  <script src="data/quest_guides.js?v=2.1.3"></script>
+  <script src="data/achievements.js?v=2.1.3"></script>
+  <script src="data/version.js?v=2.1.3"></script>
+  <script src="data/demo_snapshot.js?v=2.1.3"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
     }
   </script>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("bg3_workbench_theme_v1") === "light") {
+          document.documentElement.classList.add("theme-light");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
+    :root {
+      --tx-title: #f5ebd6;
+      --tx-body: #d6deec;
+      --tx-sub: #aeb8c9;
+      --tx-muted: #8a94a6;
+      --tx-dim: #6b768c;
+      --tx-gold: #d4a754;
+      --tx-gold-hi: #f5c76e;
+      --tx-green: #6ee7b7;
+      --tx-red: #fca5a5;
+      --tx-blue: #7dd3fc;
+      --tx-purple: #d8c4ff;
+      --bg-card: #12161f;
+      --bg-inset: #0e121a;
+      --bg-deep: #0b0f17;
+      --bd-soft: rgba(255, 255, 255, 0.08);
+    }
+    html.theme-light {
+      --tx-title: #18202c;
+      --tx-body: #2c3545;
+      --tx-sub: #4f5b6e;
+      --tx-muted: #697588;
+      --tx-dim: #838fa1;
+      --tx-gold: #9a6714;
+      --tx-gold-hi: #80530a;
+      --tx-green: #0f7652;
+      --tx-red: #b91c1c;
+      --tx-blue: #1d58a8;
+      --tx-purple: #6d28d9;
+      --bg-card: #f4f6f9;
+      --bg-inset: #eceff4;
+      --bg-deep: #e4e8ef;
+      --bd-soft: rgba(15, 23, 42, 0.10);
+    }
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
@@ -898,6 +941,452 @@
       .meta-row { flex-wrap: wrap; }
       .sandbox-slot-row { grid-template-columns: 50px 26px 1fr; gap: 5px; padding: 5px; }
     }
+    /* ================= Clean Modern Soft-Daylight Theme (Eye-Friendly Neutral) ================= */
+    html.theme-light,
+    html.theme-light body {
+      background: #e7ebf1;
+      background-image: radial-gradient(ellipse 80% 40% at 50% 0%, rgba(180, 130, 46, 0.07), transparent 70%);
+      color: #2c3545;
+    }
+    html.theme-light ::-webkit-scrollbar-track { background: #e3e7ee; }
+    html.theme-light ::-webkit-scrollbar-thumb { background: #bcc5d3; border: 2px solid #e3e7ee; }
+    html.theme-light ::-webkit-scrollbar-thumb:hover { background: #8f9bb0; }
+
+    html.theme-light .header-card {
+      border-top: 2px solid #b58024 !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    html.theme-light .brand-eyebrow { color: #9a6714; }
+    html.theme-light .brand-title { color: #18202c; }
+    html.theme-light .thumb-wrap {
+      background: #dde2eb;
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+
+    /* BG3 Rarity colors tuned for soft light slate */
+    html.theme-light .rarity-Legendary { color: #b4690e !important; }
+    html.theme-light .rarity-VeryRare  { color: #a21caf !important; }
+    html.theme-light .rarity-Rare      { color: #2563eb !important; }
+    html.theme-light .rarity-Uncommon  { color: #15803d !important; }
+    html.theme-light .rarity-Common    { color: #334155 !important; }
+    html.theme-light .chip-Legendary { border-color: rgba(180, 105, 14, 0.42) !important; }
+    html.theme-light .chip-VeryRare  { border-color: rgba(162, 28, 175, 0.38) !important; }
+    html.theme-light .chip-Rare      { border-color: rgba(37, 99, 235, 0.38) !important; }
+    html.theme-light .chip-Uncommon  { border-color: rgba(21, 128, 61, 0.38) !important; }
+
+    html.theme-light .meta-k-src {
+      background: rgba(180, 126, 32, 0.12);
+      color: #8a580a;
+      border-color: rgba(180, 126, 32, 0.30);
+    }
+    html.theme-light .meta-k-fx {
+      background: rgba(37, 99, 235, 0.09);
+      color: #1d4ed8;
+      border-color: rgba(37, 99, 235, 0.25);
+    }
+    html.theme-light .lore-txt { color: #647185; }
+
+    /* Segment tabs & primary nav */
+    html.theme-light .act-segment .n-tabs-rail,
+    html.theme-light .quest-seg .n-tabs-rail {
+      background: #e1e6ee !important;
+      border-color: rgba(15, 23, 42, 0.10);
+    }
+    html.theme-light .act-segment .n-tabs-capsule,
+    html.theme-light .quest-seg .n-tabs-capsule {
+      background: #f7f9fc !important;
+      border: 1px solid rgba(180, 128, 36, 0.55) !important;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08) !important;
+    }
+    html.theme-light .act-segment .n-tabs-tab,
+    html.theme-light .quest-seg .n-tabs-tab { color: #556275 !important; }
+    html.theme-light .act-segment .n-tabs-tab:hover:not(.n-tabs-tab--active),
+    html.theme-light .quest-seg .n-tabs-tab:hover:not(.n-tabs-tab--active) {
+      background: rgba(15, 23, 42, 0.05) !important;
+      color: #18202c !important;
+    }
+    html.theme-light .act-segment .n-tabs-tab--active,
+    html.theme-light .quest-seg .n-tabs-tab--active { color: #85550a !important; }
+    @media (max-width: 768px) {
+      html.theme-light .act-segment .n-tabs-tab--active {
+        background: #f7f9fc !important;
+        border: 1px solid rgba(180, 128, 36, 0.55) !important;
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+      }
+    }
+    html.theme-light .n-tabs-bar { box-shadow: 0 0 8px rgba(180, 128, 36, 0.30); }
+
+    /* Overview Act Cards & Party Cards */
+    html.theme-light .act-summary-card {
+      background: #eceff4 !important;
+      border: 1px solid rgba(15, 23, 42, 0.10) !important;
+    }
+    html.theme-light .act-summary-card:hover {
+      background: #f8f9fc !important;
+      border-color: rgba(180, 128, 36, 0.55) !important;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(180, 128, 36, 0.16) !important;
+    }
+    html.theme-light .act-jump-hint { color: #9a6714; }
+    html.theme-light .party-card {
+      background: #eceff4 !important;
+      border: 1px solid rgba(15, 23, 42, 0.09) !important;
+    }
+    html.theme-light .party-card:hover {
+      border-color: rgba(180, 128, 36, 0.42) !important;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+    }
+
+    /* Region panels & Equipment cards */
+    html.theme-light .region-panel {
+      background: #f4f6f9;
+      border-color: rgba(15, 23, 42, 0.11);
+    }
+    html.theme-light .region-panel:hover { border-color: rgba(180, 128, 36, 0.35); }
+    html.theme-light .region-panel-hd {
+      background: #ebeff5;
+      border-bottom-color: rgba(15, 23, 42, 0.08);
+    }
+    html.theme-light .region-panel-hd:hover {
+      background: #e4e9f1;
+      box-shadow: inset 3px 0 0 #b58024;
+    }
+    html.theme-light .region-chevron { color: #647185; }
+    html.theme-light .region-chevron.open { color: #9a6714; }
+    html.theme-light .region-panel-bd { background: #edf0f5; }
+
+    html.theme-light .item-card {
+      background: #f7f9fc;
+      border-color: rgba(15, 23, 42, 0.10);
+      border-left-color: rgba(15, 23, 42, 0.18);
+    }
+    html.theme-light .item-card:hover {
+      background: #fbfcfd;
+      border-color: rgba(180, 128, 36, 0.45);
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.08);
+    }
+    html.theme-light .item-card.is-core-miss {
+      border-left-color: #c28722;
+      background: linear-gradient(135deg, rgba(194, 135, 34, 0.08), #f7f9fc 52%);
+    }
+    html.theme-light .item-card.is-world {
+      border-left-color: #2563eb;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.07), #f7f9fc 55%);
+    }
+    html.theme-light .item-card.is-owned {
+      border-color: rgba(16, 150, 100, 0.34);
+      border-left: 3px solid #109664;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.10), rgba(16, 185, 129, 0.02) 62%, #f3f9f6);
+    }
+    html.theme-light .item-card.is-owned:hover {
+      border-color: rgba(16, 150, 100, 0.58);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(16, 185, 129, 0.04) 62%, #eef7f3);
+      box-shadow: 0 5px 14px rgba(16, 150, 100, 0.10);
+    }
+    html.theme-light .item-icon-box,
+    html.theme-light .mini-icon-box,
+    html.theme-light .picker-icon-box {
+      background: #1a202c;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
+    }
+    html.theme-light .item-icon-chk {
+      background: #0d9464;
+      color: #ffffff;
+      border-color: #f7f9fc;
+    }
+    html.theme-light .item-card-sub { color: #647185; }
+    html.theme-light .fx-passive { color: #8c590c; }
+    html.theme-light .fx-num { color: #7c3f06; }
+    html.theme-light .item-card-ft { border-top-color: rgba(15, 23, 42, 0.08); }
+    html.theme-light .item-card.is-owned .item-card-ft { border-top-color: rgba(16, 150, 100, 0.18); }
+
+    /* Tables */
+    html.theme-light .fast-tbl th {
+      color: #4b5565;
+      border-bottom-color: rgba(15, 23, 42, 0.12);
+      background: #e9edf3;
+    }
+    html.theme-light .fast-tbl td { border-bottom-color: rgba(15, 23, 42, 0.08); }
+    html.theme-light .fast-tbl tbody tr:hover td { background: #edf1f7; }
+
+    /* Soft balanced pills, Spell chips & Popover */
+    html.theme-light .ui-pill-slot { background: #e2e7f0; color: #3c4657; }
+    html.theme-light .ui-pill-core { background: rgba(180, 118, 20, 0.13); color: #8a560a; }
+    html.theme-light .ui-pill-warning { background: rgba(180, 118, 20, 0.13); color: #8a560a; }
+    html.theme-light .ui-pill-info { background: rgba(37, 99, 235, 0.10); color: #1d4ed8; }
+    html.theme-light .ui-pill-done { background: rgba(16, 150, 100, 0.12); color: #0b6e4b; }
+    html.theme-light .ui-pill-manual { background: rgba(37, 99, 235, 0.10); color: #1d4ed8; }
+    html.theme-light .ui-pill-world { background: rgba(37, 99, 235, 0.07); color: #1d4ed8; border-color: rgba(37, 99, 235, 0.30); }
+    html.theme-light .ui-pill-miss { background: rgba(15, 23, 42, 0.06); color: #5b677a; }
+    html.theme-light .ui-pill-coord {
+      background: rgba(13, 148, 100, 0.10);
+      color: #0b6e4b;
+      border-color: rgba(13, 148, 100, 0.30);
+    }
+    html.theme-light .ui-pill-coord:hover {
+      background: rgba(13, 148, 100, 0.18);
+      border-color: rgba(13, 148, 100, 0.60);
+    }
+    html.theme-light .ui-pill-gp { background: rgba(180, 118, 20, 0.12); color: #8a560a; }
+
+    html.theme-light .spell-chip {
+      background: rgba(109, 40, 217, 0.08);
+      border-color: rgba(109, 40, 217, 0.30);
+      color: #5b21b6;
+    }
+    html.theme-light .spell-chip:hover {
+      background: rgba(109, 40, 217, 0.15);
+      border-color: rgba(109, 40, 217, 0.60);
+      color: #4c1d95;
+      box-shadow: 0 3px 10px rgba(109, 40, 217, 0.14);
+    }
+    html.theme-light .spell-floating-pop {
+      background: #f8f9fc;
+      border-color: rgba(109, 40, 217, 0.36);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(109, 40, 217, 0.10);
+    }
+    html.theme-light .spell-pop-hd { border-bottom-color: rgba(109, 40, 217, 0.14); }
+    html.theme-light .spell-pop-name { color: #4c1d95; }
+    html.theme-light .spell-pop-meta { color: #8a560a; background: rgba(180, 118, 20, 0.13); }
+    html.theme-light .spell-pop-desc { color: #2c3545; }
+    html.theme-light .wiki-lnk { color: #1d58a8; }
+    html.theme-light .wiki-lnk:hover { color: #1e3a8a; }
+
+    /* Gate cards & BD Planner */
+    html.theme-light .gate-card {
+      background: #eceff4;
+      border-color: rgba(15, 23, 42, 0.10);
+    }
+    html.theme-light .gate-card:hover { background: #f4f6fa; }
+    html.theme-light .gate-card.urgent { border-left-color: #dc2626; background: rgba(220, 38, 38, 0.05); }
+    html.theme-light .gate-card.urgent:hover { background: rgba(220, 38, 38, 0.08); }
+    html.theme-light .gate-card.upcoming { border-left-color: #b58024; }
+    html.theme-light .gate-miss-btn {
+      background: #f7f9fc;
+      border-color: rgba(15, 23, 42, 0.15);
+      color: #2c3545;
+    }
+    html.theme-light .gate-miss-btn:hover {
+      border-color: rgba(180, 128, 36, 0.70);
+      background: rgba(180, 128, 36, 0.11);
+      color: #6e4406;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+    }
+    html.theme-light .sandbox-slot-row {
+      background: #eceff4;
+      border-color: rgba(15, 23, 42, 0.09);
+    }
+    html.theme-light .sandbox-slot-row:hover {
+      background: #f6f8fb;
+      border-color: rgba(180, 128, 36, 0.36);
+    }
+    html.theme-light .sandbox-slot-row.conflict {
+      border-color: rgba(220, 38, 38, 0.60);
+      background: rgba(220, 38, 38, 0.06);
+    }
+    html.theme-light .bd-preset-chip {
+      background: #eceff4;
+      border-color: rgba(15, 23, 42, 0.12);
+      color: #2c3545;
+    }
+    html.theme-light .bd-preset-chip:hover {
+      border-color: rgba(180, 128, 36, 0.62);
+      background: rgba(180, 128, 36, 0.10);
+    }
+    html.theme-light .bd-sheet {
+      background: #e9edf3;
+      border-color: rgba(180, 128, 36, 0.28);
+      color: #384354;
+    }
+    html.theme-light .bd-sheet b { color: #80530a; }
+    html.theme-light .bd-swap-btn {
+      background: rgba(180, 128, 36, 0.13);
+      color: #7c4d08;
+      border-color: rgba(180, 128, 36, 0.42);
+    }
+    html.theme-light .bd-swap-btn:hover { background: rgba(180, 128, 36, 0.24); }
+    html.theme-light .bd-slot-pick {
+      background: #f7f9fc;
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+    html.theme-light .bd-slot-pick:hover {
+      border-color: rgba(180, 128, 36, 0.55);
+      background: #ffffff;
+    }
+    html.theme-light .picker-item-row {
+      background: #eceff4;
+      border-color: rgba(15, 23, 42, 0.10);
+    }
+    html.theme-light .picker-item-row:hover {
+      border-color: rgba(180, 128, 36, 0.55);
+      background: #f7f9fc;
+    }
+    html.theme-light .picker-item-row.is-current {
+      border-color: #b58024;
+      background: rgba(180, 128, 36, 0.12);
+    }
+    html.theme-light .picker-item-row.is-owned {
+      border-left-color: #109664;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.10), #eceff4 55%);
+    }
+    html.theme-light .reward-chip {
+      background: #e9edf3;
+      border-color: rgba(15, 23, 42, 0.13);
+    }
+    html.theme-light .reward-chip.owned {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 150, 100, 0.42);
+    }
+
+    /* Quests, Tags, Buttons, Checkboxes */
+    html.theme-light .quest-kpi-box {
+      background: #eceff4;
+      border-color: rgba(15, 23, 42, 0.10);
+    }
+    html.theme-light .quest-kpi-box:hover { border-color: rgba(180, 128, 36, 0.48); background: #f6f8fb; }
+    html.theme-light .quest-kpi-box.active { border-color: #b58024; background: rgba(180, 128, 36, 0.11); }
+    html.theme-light .quest-card {
+      background: #f7f9fc;
+      border-color: rgba(15, 23, 42, 0.10);
+      border-left-color: rgba(100, 116, 139, 0.36);
+    }
+    html.theme-light .quest-card:hover { background: #fbfcfd; border-color: rgba(180, 128, 36, 0.35); }
+    html.theme-light .quest-card.is-urgent { border-left-color: #dc2626; background: linear-gradient(135deg, rgba(220, 38, 38, 0.05), #f7f9fc 48%); }
+    html.theme-light .quest-card.is-core { border-left-color: #b58024; }
+    html.theme-light .quest-card.is-done { border-left-color: #109664; }
+    html.theme-light .quest-tip-box {
+      background: rgba(196, 130, 20, 0.09);
+      border-color: rgba(196, 130, 20, 0.28);
+      color: #7c4d08;
+    }
+    html.theme-light .quest-next-box {
+      background: rgba(37, 99, 235, 0.07);
+      border-color: rgba(37, 99, 235, 0.25);
+      color: #1e40af;
+    }
+    html.theme-light .ui-tag {
+      background: #e9edf3;
+      border-color: rgba(15, 23, 42, 0.14);
+      color: #3c4657;
+    }
+    html.theme-light .ui-tag:hover {
+      border-color: rgba(180, 128, 36, 0.60);
+      background: rgba(180, 128, 36, 0.12);
+      color: #7a4b06;
+    }
+    html.theme-light .ui-tag.hl {
+      border-color: rgba(180, 128, 36, 0.70);
+      color: #7a4b06;
+      background: rgba(180, 128, 36, 0.16);
+    }
+    html.theme-light .ui-star { color: #9aa5b5; }
+    html.theme-light .ui-star:hover { background: rgba(180, 128, 36, 0.14); color: #b57410; }
+    html.theme-light .ui-star.on { color: #c47d10; filter: drop-shadow(0 0 2px rgba(196, 125, 16, 0.22)); }
+    html.theme-light .ui-edit-btn {
+      background: rgba(180, 128, 36, 0.08);
+      border-color: rgba(180, 128, 36, 0.30);
+      color: #8a560a;
+    }
+    html.theme-light .ui-edit-btn:hover {
+      background: rgba(180, 128, 36, 0.17);
+      border-color: rgba(180, 128, 36, 0.60);
+      color: #6b3f04;
+    }
+    html.theme-light .ui-chk { color: #4f5b6e; }
+    html.theme-light .ui-chk:hover { color: #18202c; background: rgba(15, 23, 42, 0.05); }
+    html.theme-light .ui-chk input,
+    html.theme-light .ach-step-chk { accent-color: #b58024; }
+
+    /* Achievements & Milestones 4/5-card views */
+    html.theme-light .ach-kpi-box {
+      background: #eceff4;
+      border-color: rgba(15, 23, 42, 0.10);
+    }
+    html.theme-light .ach-kpi-box:hover { border-color: rgba(180, 128, 36, 0.48); background: #f6f8fb; }
+    html.theme-light .ach-kpi-box.is-active {
+      border-color: #b58024 !important;
+      background: rgba(180, 128, 36, 0.11) !important;
+      box-shadow: 0 0 0 1px rgba(180, 128, 36, 0.26), 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+    html.theme-light .ach-kpi-box.is-active::after { background: #b58024; }
+    html.theme-light .ach-kpi-box.is-warn { border-color: rgba(220, 38, 38, 0.42); background: rgba(220, 38, 38, 0.05); }
+    html.theme-light .ach-kpi-box.is-ok { border-color: rgba(16, 150, 100, 0.36); background: rgba(16, 185, 129, 0.05); }
+    html.theme-light .ach-kpi-label { color: #556275; }
+    html.theme-light .ach-kpi-val { color: #18202c; }
+    html.theme-light .ach-kpi-sub { color: #697588; }
+
+    html.theme-light .ach-step-row {
+      background: #eceff4;
+      border-color: rgba(15, 23, 42, 0.10);
+    }
+    html.theme-light .ach-step-row:hover { border-color: rgba(180, 128, 36, 0.40); background: #f7f9fc; }
+    html.theme-light .ach-step-row.is-done { background: rgba(16, 185, 129, 0.06); border-color: rgba(16, 150, 100, 0.28); }
+    html.theme-light .ach-step-row.is-fail { background: rgba(220, 38, 38, 0.06); border-color: rgba(220, 38, 38, 0.45); }
+    html.theme-light .ach-step-body { border-top-color: rgba(15, 23, 42, 0.11); }
+    html.theme-light .ach-pin-btn { border-color: rgba(15, 23, 42, 0.15); color: #5b677a; }
+    html.theme-light .ach-pin-btn:hover { color: #80530a; border-color: rgba(180, 128, 36, 0.52); }
+    html.theme-light .ach-pin-btn.is-pinned {
+      color: #7a4b06;
+      background: rgba(180, 128, 36, 0.15);
+      border-color: rgba(180, 128, 36, 0.62);
+    }
+    html.theme-light .ach-danger-line {
+      color: #991b1b;
+      background: rgba(220, 38, 38, 0.07);
+      border-left-color: #dc2626;
+    }
+    html.theme-light .ach-coexist-box {
+      background: rgba(180, 128, 36, 0.09);
+      border-color: rgba(180, 128, 36, 0.30);
+      color: #5c3c09;
+    }
+    html.theme-light .ach-audit-card {
+      background: #eceff4;
+      border-color: rgba(15, 23, 42, 0.10);
+    }
+    html.theme-light .ach-audit-card:hover { border-color: rgba(180, 128, 36, 0.40); }
+    html.theme-light .ach-audit-card.is-ok { border-color: rgba(16, 150, 100, 0.38); background: rgba(16, 185, 129, 0.06); }
+    html.theme-light .ach-audit-card.is-fail { border-color: rgba(220, 38, 38, 0.45); background: rgba(220, 38, 38, 0.06); }
+    html.theme-light .ach-class-chip {
+      border-color: rgba(15, 23, 42, 0.13);
+      color: #5b677a;
+      background: rgba(15, 23, 42, 0.03);
+    }
+    html.theme-light .ach-class-chip.is-hit {
+      color: #0b6e4b;
+      border-color: rgba(16, 150, 100, 0.42);
+      background: rgba(16, 185, 129, 0.13);
+    }
+    html.theme-light .mat-item {
+      background: #f7f9fc;
+      border-color: rgba(15, 23, 42, 0.10);
+    }
+
+    /* Version pills & Update banner */
+    html.theme-light .ver-pill-btn {
+      background: rgba(180, 128, 36, 0.13);
+      color: #7c4d08;
+      border-color: rgba(180, 128, 36, 0.38);
+    }
+    html.theme-light .ver-pill-btn:hover { background: rgba(180, 128, 36, 0.22); border-color: #9a6714; }
+    html.theme-light .ver-new-btn {
+      background: rgba(16, 150, 100, 0.13);
+      color: #0b6e4b;
+      border-color: rgba(16, 150, 100, 0.45);
+    }
+    html.theme-light .ver-new-btn:hover { background: rgba(16, 150, 100, 0.22); }
+    html.theme-light .update-banner {
+      background: linear-gradient(90deg, rgba(180, 128, 36, 0.11), #f4f6f9);
+      border-color: rgba(180, 128, 36, 0.35);
+      color: #4a330a;
+    }
+    html.theme-light .update-banner.is-available {
+      background: linear-gradient(90deg, rgba(16, 150, 100, 0.12), #f2f8f5);
+      border-color: rgba(16, 150, 100, 0.40);
+      color: #0b5239;
+    }
+    @media (max-width: 768px) {
+      html.theme-light .fast-tbl tbody tr { border-bottom-color: rgba(15, 23, 42, 0.10); }
+    }
     [v-cloak] { display: none; }
   </style>
 </head>
@@ -950,6 +1439,15 @@
             <template #icon><l-icon name="FileDown" :size="14" /></template>
             导出纯净战报
           </n-button>
+          <n-button
+            secondary
+            size="small"
+            @click="toggleTheme"
+            :aria-label="isLightTheme ? '切换到暗夜模式' : '切换到白天模式'"
+            :title="isLightTheme ? '切换到暗夜模式' : '切换到白天模式'"
+          >
+            <template #icon><l-icon :name="isLightTheme ? 'Sun' : 'Moon'" :size="14" /></template>
+          </n-button>
         </n-space>
       </div>
     </n-card>
@@ -958,7 +1456,7 @@
     <div v-if="updateState.hasUpdate && !updateState.bannerDismissed" class="update-banner is-available">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
         <strong>🔔 发现新版本 v{{ updateState.remoteVersion }}</strong>
-        <span v-if="updateState.remote && updateState.remote.title" style="color:#a7f3d0;">— {{ updateState.remote.title }}</span>
+        <span v-if="updateState.remote && updateState.remote.title" style="color:var(--tx-green);">— {{ updateState.remote.title }}</span>
         <n-tag v-if="updateState.changedCount > 0" size="tiny" type="success" :bordered="false">
           仅需增量同步 {{ updateState.changedCount }} 个文件 ({{ Math.max(1, Math.round(updateState.changedBytes / 1024)) }} KB)
         </n-tag>
@@ -974,7 +1472,7 @@
     <div v-else-if="showWhatsNewBanner" class="update-banner">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
         <strong>📢 v{{ localVersion }} 更新公告</strong>
-        <span style="color:#e6d7b3;">{{ localVersionMeta && localVersionMeta.title ? localVersionMeta.title : '成就防漏独立 Tab、地狱铁全坐标与在线更新已上线' }}</span>
+        <span style="color:var(--tx-gold);">{{ localVersionMeta && localVersionMeta.title ? localVersionMeta.title : '成就防漏独立 Tab、地狱铁全坐标与在线更新已上线' }}</span>
       </div>
       <n-space :size="6" align="center">
         <n-button size="tiny" type="warning" secondary @click="openUpdateModal">查看完整公告</n-button>
@@ -999,7 +1497,7 @@
               </div>
               <div style="flex:1;min-width:0;">
                 <n-space align="center" :size="8" style="margin-bottom: 4px;" wrap>
-                  <span style="font-size:17px;font-weight:700;color:#f7eed9;">{{ currentSave.saveName || currentSave.folderName }}</span>
+                  <span style="font-size:17px;font-weight:700;color:var(--tx-title);">{{ currentSave.saveName || currentSave.folderName }}</span>
                   <n-tag :type="currentSave.isHonour ? 'success' : 'info'" size="small" :bordered="true">
                     {{ currentSave.isHonour ? '荣誉模式 (Honour)' : (currentSave.difficulty || []).join(', ') }}
                   </n-tag>
@@ -1007,7 +1505,7 @@
                     {{ !currentSave.modded ? 'Modded=False (成就安全)' : 'Modded=True' }}
                   </n-tag>
                 </n-space>
-                <div style="font-size:12.5px;color:#9aa3b2;margin-bottom:10px;">
+                <div style="font-size:12.5px;color:var(--tx-sub);margin-bottom:10px;">
                   {{ currentSave.levelZh }}{{ partySubregion ? ' · ' + partySubregion : '' }} · 游戏版本 {{ currentSave.gameVersion }}
                 </div>
                 <n-descriptions bordered :column="isMobile ? 1 : 3" size="small" label-placement="left" class="tabular">
@@ -1042,7 +1540,7 @@
               <n-gi v-for="act in actSummaryList" :key="act.name">
                 <n-card size="small" class="act-summary-card" @click="jumpToAct(act.name)">
                   <n-space justify="space-between" align="center" style="margin-bottom:6px;">
-                    <strong style="color:#f0dfb8;">{{ act.name }}</strong>
+                    <strong style="color:var(--tx-title);">{{ act.name }}</strong>
                     <n-tag type="warning" size="tiny" :bordered="false" class="tabular">核心 {{ act.coreOwned }}/{{ act.coreTotal }}</n-tag>
                   </n-space>
                   <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -1054,8 +1552,8 @@
                     :percentage="act.coreTotal ? Math.round((act.coreOwned / act.coreTotal) * 100) : 0"
                     :show-indicator="false"
                     :height="6"
-                    color="#d4a754"
-                    rail-color="#1b2130"
+                    :color="isLightTheme ? '#b58024' : '#d4a754'"
+                    :rail-color="isLightTheme ? '#dde2eb' : '#1b2130'"
                     style="margin-top:8px;"
                   />
                 </n-card>
@@ -1068,7 +1566,7 @@
             <template #header>当前出战小队体检 · Buff / 灵药 / 蝌蚪与营地同行</template>
             <template #header-extra><n-text depth="3" style="font-size:12px;">只读解析 SaveInfo + Globals 角色状态 (StatusMeta)</n-text></template>
 
-            <n-space v-if="currentSave.partyInspection || (currentSave.campCompanions && currentSave.campCompanions.length)" :size="[8,6]" wrap style="margin-bottom:12px;padding:8px 10px;background:#0e121a;border-radius:6px;border:1px solid rgba(255,255,255,0.06);">
+            <n-space v-if="currentSave.partyInspection || (currentSave.campCompanions && currentSave.campCompanions.length)" :size="[8,6]" wrap style="margin-bottom:12px;padding:8px 10px;background:var(--bg-inset);border-radius:6px;border:1px solid var(--bd-soft);">
               <n-tag size="small" type="info" :bordered="false">
                 营地备选同伴：{{ (currentSave.campCompanions || []).length ? currentSave.campCompanions.join(' · ') : '暂无其他已招募同伴' }}
               </n-tag>
@@ -1091,18 +1589,18 @@
               <n-gi v-for="p in (currentSave.party || [])" :key="p.name">
                 <n-card size="small" class="party-card">
                   <n-space justify="space-between" align="center" style="margin-bottom:4px;">
-                    <strong style="font-size:14.5px;color:#f6e7c8;">{{ p.name }}</strong>
+                    <strong style="font-size:14.5px;color:var(--tx-title);">{{ p.name }}</strong>
                     <n-tag type="info" size="small" :bordered="false" class="tabular">Lv.{{ p.level }}</n-tag>
                   </n-space>
-                  <div style="font-size:12px;color:#d4a754;font-weight:600;margin-bottom:4px;">{{ p.classes }}</div>
-                  <div style="font-size:11.5px;color:#8a94a6;margin-bottom:6px;" class="tabular">{{ getXpLabel(p) }}</div>
+                  <div style="font-size:12px;color:var(--tx-gold);font-weight:600;margin-bottom:4px;">{{ p.classes }}</div>
+                  <div style="font-size:11.5px;color:var(--tx-muted);margin-bottom:6px;" class="tabular">{{ getXpLabel(p) }}</div>
                   <n-progress
                     type="line"
                     :percentage="getXpPercent(p)"
                     :show-indicator="false"
                     :height="5"
-                    color="#d4a754"
-                    rail-color="#1b2130"
+                    :color="isLightTheme ? '#b58024' : '#d4a754'"
+                    :rail-color="isLightTheme ? '#dde2eb' : '#1b2130'"
                     style="margin-bottom:8px;"
                   />
                   <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;">
@@ -1125,7 +1623,7 @@
                       :key="it.stats + it.zh"
                       size="small"
                       :class="'chip-' + (it.rarity || 'Common')"
-                      style="background:#141923;"
+                      style="background:var(--bg-card);"
                     >
                       <span :class="'rarity-' + (it.rarity || 'Common')">{{ it.zh }}</span>
                     </n-tag>
@@ -1140,7 +1638,7 @@
           <n-card size="small" style="margin-bottom: 14px;" v-if="evaluatedGates.length > 0">
             <template #header>
               <n-space align="center" :size="8">
-                <l-icon name="ShieldAlert" :size="16" style="color:#f87171;" />
+                <l-icon name="ShieldAlert" :size="16" style="color:var(--tx-red);" />
                 <span>不可逆剧情关口 · 绝版预警雷达</span>
               </n-space>
             </template>
@@ -1154,20 +1652,20 @@
                   <n-tag v-if="g.state === 'active_gate'" type="error" size="small" :bordered="false">当前阶段 · 防绝版</n-tag>
                   <n-tag v-else-if="g.state === 'upcoming'" type="warning" size="small" :bordered="false">后续 · {{ g.act }}</n-tag>
                   <n-tag v-else type="default" size="small" :bordered="false">前置 ({{ g.act }})</n-tag>
-                  <strong style="color:#f6e7c8;font-size:13.5px;">{{ g.title }}</strong>
+                  <strong style="color:var(--tx-title);font-size:13.5px;">{{ g.title }}</strong>
                 </n-space>
                 <n-tag :type="g.missingCount === 0 ? 'success' : 'warning'" size="small" :bordered="false" class="tabular">
                   {{ g.missingCount === 0 ? '本关口已全部收齐' : '待查漏 ' + g.missingCount + ' 项' }}
                 </n-tag>
               </div>
-              <div v-if="isGateExpanded(g)" style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.06);animation:panelFadeIn 0.16s ease-out;">
-                <div style="font-size:12px;color:#e9b97a;margin-bottom:8px;line-height:1.55;">{{ g.warning }}</div>
+              <div v-if="isGateExpanded(g)" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--bd-soft);animation:panelFadeIn 0.16s ease-out;">
+                <div style="font-size:12px;color:var(--tx-gold);margin-bottom:8px;line-height:1.55;">{{ g.warning }}</div>
                 <div style="display:flex;flex-wrap:wrap;gap:6px;">
                   <button
                     v-for="pm in g.perma.filter(x => !x.acquired)"
                     :key="pm.id"
                     class="gate-miss-btn"
-                    style="border-color:rgba(248,113,113,0.45);color:#fca5a5;"
+                    style="border-color:rgba(248,113,113,0.45);color:var(--tx-red);"
                     @click="activeTab = 'milestones'"
                   >
                     ★ 永久增益: {{ pm.name }} ↗
@@ -1180,7 +1678,7 @@
                   >
                     ○ {{ it.zh }} ↗
                   </button>
-                  <span v-if="g.missingCount === 0" style="font-size:12px;color:#52e0aa;">✓ 本阶段关口全关键项均已在存档持有/完成。</span>
+                  <span v-if="g.missingCount === 0" style="font-size:12px;color:var(--tx-green);">✓ 本阶段关口全关键项均已在存档持有/完成。</span>
                 </div>
               </div>
             </div>
@@ -1218,11 +1716,11 @@
         <n-card size="small" style="margin-bottom: 12px;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
             <div>
-              <strong style="font-size:15px;color:#f6e7c8;">全游戏装备图鉴 · 阶段地区查漏与自定义标注</strong>
-              <div v-if="catalogViewMode === 'vendor'" style="font-size:12.5px;color:#8e97a8;margin-top:2px;" class="tabular">
+              <strong style="font-size:15px;color:var(--tx-title);">全游戏装备图鉴 · 阶段地区查漏与自定义标注</strong>
+              <div v-if="catalogViewMode === 'vendor'" style="font-size:12.5px;color:var(--tx-muted);margin-top:2px;" class="tabular">
                 当前筛选 {{ vendorGroups.length }} 位商人共 {{ vendorStats.total }} 件商品（含 {{ vendorStats.coreTotal }} 件核心必拿 · 已持有/手动标记 {{ vendorStats.ownedTotal }} 件）
               </div>
-              <div v-else style="font-size:12.5px;color:#8e97a8;margin-top:2px;" class="tabular">
+              <div v-else style="font-size:12.5px;color:var(--tx-muted);margin-top:2px;" class="tabular">
                 当前筛选 {{ filteredCatalog.length }} 件装备（含 {{ filteredStats.coreTotal }} 件核心必拿 · 已持有/手动标记 {{ filteredStats.ownedTotal }} 件）
               </div>
             </div>
@@ -1299,8 +1797,8 @@
                 <span class="region-chevron" :class="{ open: isRegionExpanded(grp.region) }">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </span>
-                <strong style="color:#f6e7c8;font-size:14px;">{{ grp.region }}</strong>
-                <span style="color:#8a94a6;font-size:12px;" class="tabular">共 {{ grp.items.length }} 件</span>
+                <strong style="color:var(--tx-title);font-size:14px;">{{ grp.region }}</strong>
+                <span style="color:var(--tx-muted);font-size:12px;" class="tabular">共 {{ grp.items.length }} 件</span>
               </div>
               <div style="display:flex;align-items:center;gap:6px;" class="tabular" @click.stop>
                 <span class="ui-pill ui-pill-core" style="padding:2px 8px;font-size:11.5px;">核心 {{ grp.coreOwned }}/{{ grp.coreTotal }}</span>
@@ -1352,15 +1850,15 @@
                       <div class="item-card-body">
                         <div class="meta-row" style="margin-bottom:0;">
                           <span class="meta-k meta-k-src">出处</span>
-                          <span style="color:#e6d5ad;font-size:12.5px;">{{ it.source || '暂未标明具体点位（点击下方编辑补充）' }}</span>
+                          <span style="color:var(--tx-gold);font-size:12.5px;">{{ it.source || '暂未标明具体点位（点击下方编辑补充）' }}</span>
                           <span v-if="it.coords" class="ui-pill ui-pill-coord notranslate" translate="no" title="点击复制坐标" @click="copyCoord(it.coords)">{{ it.coords }}</span>
                         </div>
                         <div v-if="it.effect" class="meta-row" style="margin-bottom:0;">
                           <span class="meta-k meta-k-fx">词条</span>
-                          <span style="color:#dce2ed;font-size:12.5px;" v-html="formatEffectHtml(it.effect)"></span>
+                          <span style="color:var(--tx-body);font-size:12.5px;" v-html="formatEffectHtml(it.effect)"></span>
                         </div>
                         <div v-if="it.spells && it.spells.length > 0" class="meta-row" style="margin-bottom:0;align-items:center;">
-                          <span class="meta-k" style="background:rgba(139,92,246,0.16);color:#d8c4ff;border:1px solid rgba(167,139,250,0.36);margin-top:0;">法术</span>
+                          <span class="meta-k" style="background:rgba(139,92,246,0.16);color:var(--tx-purple);border:1px solid rgba(167,139,250,0.36);margin-top:0;">法术</span>
                           <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
                             <span
                               v-for="sp in it.spells"
@@ -1370,13 +1868,13 @@
                               @mouseleave="hideSpellTip"
                               @click.stop="toggleSpellTip($event, sp)"
                             >✦ {{ sp.name }}</span>
-                            <span style="font-size:10.5px;color:#6f7a90;">(悬停看详情)</span>
+                            <span style="font-size:10.5px;color:var(--tx-dim);">(悬停看详情)</span>
                           </div>
                         </div>
-                        <div v-if="it.note" style="font-size:12px;color:#f0bc52;">备注：{{ it.note }}</div>
+                        <div v-if="it.note" style="font-size:12px;color:var(--tx-gold-hi);">备注：{{ it.note }}</div>
                         <template v-if="showExtraMeta">
                           <div v-if="it.desc" class="lore-txt">{{ it.desc }}</div>
-                          <div class="mono" style="color:#646e82;font-size:11px;">Stats ID: {{ it.id }}</div>
+                          <div class="mono" style="color:var(--tx-dim);font-size:11px;">Stats ID: {{ it.id }}</div>
                         </template>
                       </div>
                     </div>
@@ -1415,8 +1913,8 @@
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                   </span>
                   <span class="ui-pill ui-pill-slot">{{ vg.act }}</span>
-                  <strong style="color:#f6e7c8;font-size:14px;">{{ vg.vendor }}</strong>
-                  <span style="color:#8a94a6;font-size:12px;" class="tabular">共 {{ vg.items.length }} 件 · 待购总底价 {{ vg.remainingGp }} gp</span>
+                  <strong style="color:var(--tx-title);font-size:14px;">{{ vg.vendor }}</strong>
+                  <span style="color:var(--tx-muted);font-size:12px;" class="tabular">共 {{ vg.items.length }} 件 · 待购总底价 {{ vg.remainingGp }} gp</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:6px;" class="tabular" @click.stop>
                   <span class="ui-pill ui-pill-core" style="padding:2px 8px;font-size:11.5px;">核心 {{ vg.coreOwned }}/{{ vg.coreTotal }}</span>
@@ -1465,15 +1963,15 @@
                         <div class="item-card-body">
                           <div class="meta-row" style="margin-bottom:0;">
                             <span class="meta-k meta-k-src">出处</span>
-                            <span style="color:#e6d5ad;font-size:12.5px;">{{ it.source }}</span>
+                            <span style="color:var(--tx-gold);font-size:12.5px;">{{ it.source }}</span>
                             <span v-if="it.coords" class="ui-pill ui-pill-coord notranslate" translate="no" title="点击复制坐标" @click="copyCoord(it.coords)">{{ it.coords }}</span>
                           </div>
                           <div v-if="it.effect" class="meta-row" style="margin-bottom:0;">
                             <span class="meta-k meta-k-fx">词条</span>
-                            <span style="color:#dce2ed;font-size:12.5px;" v-html="formatEffectHtml(it.effect)"></span>
+                            <span style="color:var(--tx-body);font-size:12.5px;" v-html="formatEffectHtml(it.effect)"></span>
                           </div>
                           <div v-if="it.spells && it.spells.length > 0" class="meta-row" style="margin-bottom:0;align-items:center;">
-                            <span class="meta-k" style="background:rgba(139,92,246,0.16);color:#d8c4ff;border:1px solid rgba(167,139,250,0.36);margin-top:0;">法术</span>
+                            <span class="meta-k" style="background:rgba(139,92,246,0.16);color:var(--tx-purple);border:1px solid rgba(167,139,250,0.36);margin-top:0;">法术</span>
                             <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
                               <span
                                 v-for="sp in it.spells"
@@ -1483,12 +1981,12 @@
                                 @mouseleave="hideSpellTip"
                                 @click.stop="toggleSpellTip($event, sp)"
                               >✦ {{ sp.name }}</span>
-                              <span style="font-size:10.5px;color:#6f7a90;">(悬停看详情)</span>
+                              <span style="font-size:10.5px;color:var(--tx-dim);">(悬停看详情)</span>
                             </div>
                           </div>
                           <template v-if="showExtraMeta">
                             <div v-if="it.desc" class="lore-txt">{{ it.desc }}</div>
-                            <div class="mono" style="color:#646e82;font-size:11px;">Stats ID: {{ it.id }}</div>
+                            <div class="mono" style="color:var(--tx-dim);font-size:11px;">Stats ID: {{ it.id }}</div>
                           </template>
                         </div>
                       </div>
@@ -1527,20 +2025,20 @@
         <!-- Smart KPI Summary Strip -->
         <div class="quest-kpi-grid">
           <div class="quest-kpi-box" :class="{ active: questFilter === 'urgent' }" @click="questFilter = 'urgent'">
-            <div style="font-size:11.5px;color:#fca5a5;">⚠️ 绝版紧迫 / 关口必清</div>
-            <div style="font-size:20px;font-weight:800;color:#f87171;margin-top:2px;" class="tabular">{{ questStats.urgent }}</div>
+            <div style="font-size:11.5px;color:var(--tx-red);">⚠️ 绝版紧迫 / 关口必清</div>
+            <div style="font-size:20px;font-weight:800;color:var(--tx-red);margin-top:2px;" class="tabular">{{ questStats.urgent }}</div>
           </div>
           <div class="quest-kpi-box" :class="{ active: questFilter === 'active' }" @click="questFilter = 'active'">
-            <div style="font-size:11.5px;color:#93c5fd;">进行中任务</div>
-            <div style="font-size:20px;font-weight:800;color:#60a5fa;margin-top:2px;" class="tabular">{{ questStats.active }}</div>
+            <div style="font-size:11.5px;color:var(--tx-blue);">进行中任务</div>
+            <div style="font-size:20px;font-weight:800;color:var(--tx-blue);margin-top:2px;" class="tabular">{{ questStats.active }}</div>
           </div>
           <div class="quest-kpi-box" :class="{ active: questFilter === 'missed' }" @click="questFilter = 'missed'">
-            <div style="font-size:11.5px;color:#fcd34d;">{{ currentSave ? '本幕待触发高价值支线' : '全周目高价值攻略库' }}</div>
-            <div style="font-size:20px;font-weight:800;color:#fbbf24;margin-top:2px;" class="tabular">{{ currentSave ? missedSideQuests.length : (questGuidesDb.guides || []).length }}</div>
+            <div style="font-size:11.5px;color:var(--tx-gold-hi);">{{ currentSave ? '本幕待触发高价值支线' : '全周目高价值攻略库' }}</div>
+            <div style="font-size:20px;font-weight:800;color:var(--tx-gold-hi);margin-top:2px;" class="tabular">{{ currentSave ? missedSideQuests.length : (questGuidesDb.guides || []).length }}</div>
           </div>
           <div class="quest-kpi-box" :class="{ active: questFilter === 'completed' }" @click="questFilter = 'completed'">
-            <div style="font-size:11.5px;color:#6ee7b7;">已完成任务</div>
-            <div style="font-size:20px;font-weight:800;color:#34d399;margin-top:2px;" class="tabular">{{ questStats.completed }}</div>
+            <div style="font-size:11.5px;color:var(--tx-green);">已完成任务</div>
+            <div style="font-size:20px;font-weight:800;color:var(--tx-green);margin-top:2px;" class="tabular">{{ questStats.completed }}</div>
           </div>
         </div>
 
@@ -1570,7 +2068,7 @@
               </n-button>
             </n-space>
           </div>
-          <div style="font-size:12px;color:#8e97a8;">
+          <div style="font-size:12px;color:var(--tx-muted);">
             已内置 62 条核心主支线攻略与 145 处装备奖励关联；仅当前幕临近截止的任务会标红提醒，点击装备芯片可直接跳转图鉴。
           </div>
         </n-card>
@@ -1586,19 +2084,19 @@
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                   <span class="ui-pill ui-pill-slot">{{ mq.act }} · {{ mq.region }}</span>
-                  <strong style="color:#f6e7c8;font-size:14px;">{{ mq.title }}</strong>
+                  <strong style="color:var(--tx-title);font-size:14px;">{{ mq.title }}</strong>
                   <span v-if="mq.priority === 'core'" class="ui-pill ui-pill-core">核心必做</span>
-                  <span v-if="mq.cutoff" class="ui-pill" style="background:rgba(248,113,113,0.16);color:#fca5a5;">⚠️ {{ mq.cutoff }}</span>
-                  <span v-if="showQuestTech" class="mono" style="color:#7d8699;font-size:11px;">{{ mq.id }}</span>
+                  <span v-if="mq.cutoff" class="ui-pill" style="background:rgba(248,113,113,0.16);color:var(--tx-red);">⚠️ {{ mq.cutoff }}</span>
+                  <span v-if="showQuestTech" class="mono" style="color:var(--tx-muted);font-size:11px;">{{ mq.id }}</span>
                 </div>
                 <span class="ui-pill ui-pill-warning">尚未触发</span>
               </div>
-              <div style="font-size:12.5px;color:#e6d5ad;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <div style="font-size:12.5px;color:var(--tx-gold);display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                 <span><b>触发位置：</b>{{ mq.trigger }}</span>
                 <span v-if="mq.coords" class="ui-pill ui-pill-coord notranslate" translate="no" title="点击复制坐标" @click="copyCoord(mq.coords)">{{ mq.coords }}</span>
               </div>
               <div v-if="mq.rewardItems.length > 0 || mq.perma" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px;">
-                <span style="font-size:11.5px;color:#9aa3b2;font-weight:600;">关键奖励：</span>
+                <span style="font-size:11.5px;color:var(--tx-sub);font-weight:600;">关键奖励：</span>
                 <span v-if="mq.perma" class="ui-pill ui-pill-core">★ {{ mq.perma }}</span>
                 <span
                   v-for="ri in mq.rewardItems"
@@ -1612,7 +2110,7 @@
                     <span v-if="ri.spr" class="mini-icon-img" style="width:18px;height:18px;" :style="getIconStyle(ri, 18)"></span>
                   </span>
                   <span :class="'rarity-' + (ri.rarity || 'Common')">{{ ri.zh }}</span>
-                  <span v-if="ri.owned" style="color:#34d399;font-size:10.5px;">✓</span>
+                  <span v-if="ri.owned" style="color:var(--tx-green);font-size:10.5px;">✓</span>
                 </span>
               </div>
               <div v-if="mq.tip" class="quest-tip-box"><b>避坑提醒：</b><span v-html="formatTipHtml(mq.tip)"></span></div>
@@ -1644,11 +2142,11 @@
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                   <span class="ui-pill ui-pill-slot">{{ q.actZh }}{{ q.regionZh ? ' · ' + q.regionZh : '' }}</span>
-                  <strong style="color:#f6e7c8;font-size:14px;">{{ q.title }}</strong>
+                  <strong style="color:var(--tx-title);font-size:14px;">{{ q.title }}</strong>
                   <span v-if="q.guide && q.guide.priority === 'core'" class="ui-pill ui-pill-core">核心</span>
-                  <span v-if="q.isUrgent && q.guide && q.guide.cutoff" class="ui-pill" style="background:rgba(248,113,113,0.16);color:#fca5a5;">⚠️ {{ q.guide.cutoff }}</span>
+                  <span v-if="q.isUrgent && q.guide && q.guide.cutoff" class="ui-pill" style="background:rgba(248,113,113,0.16);color:var(--tx-red);">⚠️ {{ q.guide.cutoff }}</span>
                   <span v-else-if="q.guide && q.guide.cutoff && q.status !== 'completed'" class="ui-pill ui-pill-warning">节点：{{ q.guide.cutoff }}</span>
-                  <span v-if="showQuestTech" class="mono" style="color:#7d8699;font-size:11px;">{{ q.id }}</span>
+                  <span v-if="showQuestTech" class="mono" style="color:var(--tx-muted);font-size:11px;">{{ q.id }}</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:6px;">
                   <span v-if="q.guide && q.guide.coords && q.status !== 'completed'" class="ui-pill ui-pill-coord notranslate" translate="no" title="点击复制坐标" @click="copyCoord(q.guide.coords)">{{ q.guide.coords }}</span>
@@ -1658,8 +2156,8 @@
                 </div>
               </div>
 
-              <div v-if="q.currentDesc" style="font-size:12.5px;color:#cfd6e3;line-height:1.5;">
-                <span style="color:#8e97a8;">当前进度：</span>{{ q.currentDesc }}
+              <div v-if="q.currentDesc" style="font-size:12.5px;color:var(--tx-body);line-height:1.5;">
+                <span style="color:var(--tx-muted);">当前进度：</span>{{ q.currentDesc }}
               </div>
 
               <div v-if="q.guide && q.guide.nextHint && q.status === 'active'" class="quest-next-box">
@@ -1667,7 +2165,7 @@
               </div>
 
               <div v-if="(q.rewardItems && q.rewardItems.length > 0) || (q.guide && q.guide.perma)" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px;">
-                <span style="font-size:11.5px;color:#9aa3b2;font-weight:600;">关联奖励：</span>
+                <span style="font-size:11.5px;color:var(--tx-sub);font-weight:600;">关联奖励：</span>
                 <span v-if="q.guide && q.guide.perma" class="ui-pill ui-pill-core">★ {{ q.guide.perma }}</span>
                 <span
                   v-for="ri in q.rewardItems"
@@ -1681,7 +2179,7 @@
                     <span v-if="ri.spr" class="mini-icon-img" style="width:18px;height:18px;" :style="getIconStyle(ri, 18)"></span>
                   </span>
                   <span :class="'rarity-' + (ri.rarity || 'Common')">{{ ri.zh }}</span>
-                  <span v-if="ri.owned" style="color:#34d399;font-size:10.5px;">✓</span>
+                  <span v-if="ri.owned" style="color:var(--tx-green);font-size:10.5px;">✓</span>
                 </span>
               </div>
 
@@ -1693,9 +2191,9 @@
                 <button class="ui-edit-btn" @click="toggleQuestSteps(q.id)">
                   {{ expandedQuestSteps[q.id] ? '收起历史日志' : '展开历史日志 (' + q.stepDetails.length + ' 步)' }}
                 </button>
-                <div v-if="expandedQuestSteps[q.id]" style="margin-top:6px;padding-top:4px;border-top:1px dashed rgba(255,255,255,0.08);">
-                  <div v-for="sd in q.stepDetails" :key="sd.id" style="font-size:12px;padding:3px 0;color:#b4bdcd;">
-                    <span v-if="showQuestTech" class="mono" style="color:#d4a754;margin-right:6px;">{{ sd.id }}</span>
+                <div v-if="expandedQuestSteps[q.id]" style="margin-top:6px;padding-top:4px;border-top:1px dashed var(--bd-soft);">
+                  <div v-for="sd in q.stepDetails" :key="sd.id" style="font-size:12px;padding:3px 0;color:var(--tx-sub);">
+                    <span v-if="showQuestTech" class="mono" style="color:var(--tx-gold);margin-right:6px;">{{ sd.id }}</span>
                     <span>• {{ sd.desc || sd.id }}</span>
                   </div>
                 </div>
@@ -1775,7 +2273,7 @@
           <n-card v-if="msSubView === 'perma'" size="small" style="border-top:2px solid #d4a754;">
             <template #header>
               <n-space align="center" :size="8" wrap>
-                <l-icon name="Sparkles" :size="15" style="color:#f5c76e;" />
+                <l-icon name="Sparkles" :size="15" style="color:var(--tx-gold-hi);" />
                 <span>永久属性事件与全周目关键增益（{{ msPermaStats.done }} / {{ msPermaStats.total }}）</span>
               </n-space>
             </template>
@@ -1789,8 +2287,8 @@
             <n-progress
               type="line"
               :percentage="msPermaStats.total ? Math.round((msPermaStats.done / msPermaStats.total) * 100) : 0"
-              color="#d4a754"
-              rail-color="#1b2130"
+              :color="isLightTheme ? '#b58024' : '#d4a754'"
+              :rail-color="isLightTheme ? '#dde2eb' : '#1b2130'"
               :height="7"
               style="margin-bottom:10px;"
             />
@@ -1825,18 +2323,18 @@
                   <div class="ach-step-hd" @click="toggleAchRow('perma_' + p.id, false)">
                     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                       <n-tag size="tiny" type="info" :bordered="false">{{ p.act }}</n-tag>
-                      <strong style="color:#f5ebd6;font-size:13.5px;">{{ p.name }}</strong>
+                      <strong style="color:var(--tx-title);font-size:13.5px;">{{ p.name }}</strong>
                       <span class="ui-pill ui-pill-core" style="font-size:10.5px;">推荐：{{ p.target }}</span>
                     </div>
                     <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
                       <n-tag v-if="p.acquired" type="success" size="tiny" :bordered="false">✓ 存档已获 ({{ (p.evidence || []).join(', ') }})</n-tag>
                       <n-tag v-else-if="manualChecks['perma:' + p.id]" type="success" size="tiny" :bordered="false">✓ 手动已标</n-tag>
                       <n-tag v-else type="warning" size="tiny" :bordered="false">尚未获取</n-tag>
-                      <span style="font-size:11px;color:#7c899e;">{{ isAchRowExpanded('perma_' + p.id, false) ? '收起 ▴' : '详情 ▾' }}</span>
+                      <span style="font-size:11px;color:var(--tx-muted);">{{ isAchRowExpanded('perma_' + p.id, false) ? '收起 ▴' : '详情 ▾' }}</span>
                     </div>
                   </div>
                   <div v-if="isAchRowExpanded('perma_' + p.id, false)" class="ach-step-body">
-                    <div style="font-size:12.5px;color:#e2e8f0;line-height:1.55;">{{ p.detail }}</div>
+                    <div style="font-size:12.5px;color:var(--tx-body);line-height:1.55;">{{ p.detail }}</div>
                     <div v-if="p.warning" class="ach-danger-line">🚨 避坑红线：{{ p.warning }}</div>
                   </div>
                 </div>
@@ -1848,7 +2346,7 @@
           <n-card v-else-if="msSubView === 'milestones'" size="small" style="border-top:2px solid #d4a754;">
             <template #header>
               <n-space align="center" :size="8" wrap>
-                <l-icon name="Compass" :size="15" style="color:#f5c76e;" />
+                <l-icon name="Compass" :size="15" style="color:var(--tx-gold-hi);" />
                 <span>主线/支线高价值易漏节点（{{ msNodeStats.done }} / {{ msNodeStats.total }}）</span>
               </n-space>
             </template>
@@ -1891,21 +2389,21 @@
                   <div class="ach-step-hd" @click="toggleAchRow('msnode_' + m.id, false)">
                     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                       <n-tag size="tiny" type="info" :bordered="false">{{ m.act }}</n-tag>
-                      <strong style="color:#f5ebd6;font-size:13px;">{{ m.name }}</strong>
-                      <span style="font-size:11.5px;color:#8e97a8;">{{ m.where }}</span>
+                      <strong style="color:var(--tx-title);font-size:13px;">{{ m.name }}</strong>
+                      <span style="font-size:11.5px;color:var(--tx-muted);">{{ m.where }}</span>
                     </div>
                     <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
                       <n-tag v-if="m.state === 'completed'" type="success" size="tiny" :bordered="false">✓ 存档已完成</n-tag>
                       <n-tag v-else-if="manualChecks['ms:' + m.id]" type="success" size="tiny" :bordered="false">✓ 手动已清</n-tag>
                       <n-tag v-else-if="m.state === 'active'" type="info" size="tiny" :bordered="false">进行中</n-tag>
                       <n-tag v-else type="warning" size="tiny" :bordered="false">待查漏</n-tag>
-                      <span style="font-size:11px;color:#7c899e;">{{ isAchRowExpanded('msnode_' + m.id, false) ? '收起 ▴' : '详情 ▾' }}</span>
+                      <span style="font-size:11px;color:var(--tx-muted);">{{ isAchRowExpanded('msnode_' + m.id, false) ? '收起 ▴' : '详情 ▾' }}</span>
                     </div>
                   </div>
                   <div v-if="isAchRowExpanded('msnode_' + m.id, false)" class="ach-step-body">
-                    <div style="font-size:12px;color:#d6deec;line-height:1.5;">
+                    <div style="font-size:12px;color:var(--tx-body);line-height:1.5;">
                       <b>关键奖励：</b>{{ m.reward }}
-                      <span v-if="m.evidence && m.evidence.length" style="color:#6ee7b7;"> · [检测依据: {{ m.evidence.join(', ') }}]</span>
+                      <span v-if="m.evidence && m.evidence.length" style="color:var(--tx-green);"> · [检测依据: {{ m.evidence.join(', ') }}]</span>
                     </div>
                     <div v-if="m.warn" class="ach-danger-line">🚨 避坑提醒：{{ m.warn }}</div>
                   </div>
@@ -1918,7 +2416,7 @@
           <n-card v-else-if="msSubView === 'materials' && achDb && achDb.keyMaterials" size="small" style="border-top:2px solid #f59e0b;">
             <template #header>
               <n-space align="center" :size="8" wrap>
-                <l-icon name="Flame" :size="15" style="color:#f59e0b;" />
+                <l-icon name="Flame" :size="15" style="color:var(--tx-gold-hi);" />
                 <span>关键锻造材料坐标 · 地狱铁（8 处）&amp; 秘银矿脉（2 处）</span>
                 <n-tag v-if="currentSave && currentSave.keyMaterials" size="tiny" type="warning" :bordered="false">
                   包/箱现有：地狱铁 {{ currentSave.keyMaterials.infernalIronOwned || 0 }} 块 · 秘银矿 {{ currentSave.keyMaterials.mithralOreOwned || 0 }} 块
@@ -1933,11 +2431,11 @@
               </n-space>
             </template>
 
-            <div style="font-size:12px;color:#aeb8c9;margin-bottom:10px;padding:7px 10px;border-radius:6px;background:#0c1018;border:1px solid rgba(255,255,255,0.06);">
+            <div style="font-size:12px;color:var(--tx-sub);margin-bottom:10px;padding:7px 10px;border-radius:6px;background:var(--bg-deep);border:1px solid var(--bd-soft);">
               💡 用途速览：卡菈克引擎升级共需 <b>2 块地狱铁</b>（Act 1 &amp; Act 2 各 1 块）；Act 2 戴摩锻造幽狱三件套共需 <b>3 块地狱铁</b>；复仇之炉古代熔炉全游戏仅 <b>2 块秘银矿</b>（推荐全做精金甲/盾）。点击坐标可一键复制，勾选框可标记已拾取点位。
             </div>
 
-            <div style="font-size:12.5px;font-weight:700;color:#fde4a8;margin-bottom:7px;">🔥 地狱铁 / 地狱合金（点击坐标一键复制）</div>
+            <div style="font-size:12.5px;font-weight:700;color:var(--tx-gold-hi);margin-bottom:7px;">🔥 地狱铁 / 地狱合金（点击坐标一键复制）</div>
             <div class="mat-grid" style="margin-bottom:14px;">
               <div
                 v-for="m in filteredMaterialsIron"
@@ -1950,16 +2448,16 @@
                   <div style="min-width:0;">
                     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px;">
                       <n-tag size="tiny" type="info" :bordered="false">{{ m.act }}</n-tag>
-                      <strong style="font-size:12.5px;color:#f5ebd6;">{{ m.where }}</strong>
+                      <strong style="font-size:12.5px;color:var(--tx-title);">{{ m.where }}</strong>
                     </div>
-                    <div style="font-size:11.5px;color:#9aa3b2;line-height:1.45;">{{ m.note }}</div>
+                    <div style="font-size:11.5px;color:var(--tx-sub);line-height:1.45;">{{ m.note }}</div>
                   </div>
                 </div>
                 <span class="coord-pill" style="flex-shrink:0;" title="点击复制坐标" @click="copyCoord(m.coords)">📍 {{ m.coords }}</span>
               </div>
             </div>
 
-            <div style="font-size:12.5px;font-weight:700;color:#93c5fd;margin-bottom:7px;">⚒️ 秘银矿脉（复仇之炉古代熔炉，全游戏仅 2 块）</div>
+            <div style="font-size:12.5px;font-weight:700;color:var(--tx-blue);margin-bottom:7px;">⚒️ 秘银矿脉（复仇之炉古代熔炉，全游戏仅 2 块）</div>
             <div class="mat-grid">
               <div
                 v-for="m in achDb.keyMaterials.mithralOre"
@@ -1972,9 +2470,9 @@
                   <div style="min-width:0;">
                     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px;">
                       <n-tag size="tiny" type="info" :bordered="false">{{ m.act }}</n-tag>
-                      <strong style="font-size:12.5px;color:#f5ebd6;">{{ m.where }}</strong>
+                      <strong style="font-size:12.5px;color:var(--tx-title);">{{ m.where }}</strong>
                     </div>
-                    <div style="font-size:11.5px;color:#9aa3b2;line-height:1.45;">{{ m.note }}</div>
+                    <div style="font-size:11.5px;color:var(--tx-sub);line-height:1.45;">{{ m.note }}</div>
                   </div>
                 </div>
                 <span class="coord-pill" style="flex-shrink:0;" title="点击复制坐标" @click="copyCoord(m.coords)">📍 {{ m.coords }}</span>
@@ -1986,7 +2484,7 @@
           <n-card v-else-if="msSubView === 'boss'" size="small" style="border-top:2px solid #f87171;">
             <template #header>
               <n-space align="center" :size="8" wrap>
-                <l-icon name="Skull" :size="15" style="color:#fca5a5;" />
+                <l-icon name="Skull" :size="15" style="color:var(--tx-red);" />
                 <span>荣誉模式高危 Boss 机制与反制提醒（{{ filteredBossTips.length }} 场）</span>
               </n-space>
             </template>
@@ -2003,9 +2501,9 @@
               <div v-for="bt in filteredBossTips" :key="bt.boss" class="ach-audit-card">
                 <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
                   <n-tag type="error" size="tiny" :bordered="false">{{ bt.act }}</n-tag>
-                  <strong style="color:#f6e7c8;font-size:13.5px;">{{ bt.boss }}</strong>
+                  <strong style="color:var(--tx-title);font-size:13.5px;">{{ bt.boss }}</strong>
                 </div>
-                <div class="ach-danger-line" style="margin-top:2px;color:#e2e8f0;background:rgba(248,113,113,0.06);">{{ bt.tip }}</div>
+                <div class="ach-danger-line" style="margin-top:2px;color:var(--tx-body);background:rgba(248,113,113,0.06);">{{ bt.tip }}</div>
               </div>
             </div>
           </n-card>
@@ -2037,15 +2535,15 @@
             </div>
             <n-grid :x-gap="12" :y-gap="12" cols="1 m:3" responsive="screen">
               <n-gi>
-                <n-card size="small" :title="'新完成任务 (' + diffResult.newCompletedQuests.length + ')'" style="background:#0e121a;">
+                <n-card size="small" :title="'新完成任务 (' + diffResult.newCompletedQuests.length + ')'" style="background:var(--bg-inset);">
                   <div v-for="q in diffResult.newCompletedQuests" :key="q.id" style="font-size:12px;padding:2px 0;">
-                    • {{ q.title }} <span class="mono" style="color:#6d7688;">{{ q.id }}</span>
+                    • {{ q.title }} <span class="mono" style="color:var(--tx-dim);">{{ q.id }}</span>
                   </div>
                   <n-text v-if="diffResult.newCompletedQuests.length === 0" depth="3" style="font-size:12px;">无</n-text>
                 </n-card>
               </n-gi>
               <n-gi>
-                <n-card size="small" :title="'推进/新增任务 (' + diffResult.progressedQuests.length + ')'" style="background:#0e121a;">
+                <n-card size="small" :title="'推进/新增任务 (' + diffResult.progressedQuests.length + ')'" style="background:var(--bg-inset);">
                   <div v-for="q in diffResult.progressedQuests" :key="q.id" style="font-size:12px;padding:2px 0;">
                     • <b>{{ q.title }}</b> → {{ q.step }}
                   </div>
@@ -2053,7 +2551,7 @@
                 </n-card>
               </n-gi>
               <n-gi>
-                <n-card size="small" :title="'新获得关键物品 (' + diffResult.newItems.length + ')'" style="background:#0e121a;">
+                <n-card size="small" :title="'新获得关键物品 (' + diffResult.newItems.length + ')'" style="background:var(--bg-inset);">
                   <div v-for="(it, idx) in diffResult.newItems" :key="idx" style="font-size:12px;padding:2px 0;">
                     • [{{ it.owner }}] <b :class="'rarity-' + (it.rarity || 'Common')">{{ it.zh }}</b>
                   </div>
@@ -2100,8 +2598,8 @@
         <n-card size="small" style="margin-bottom: 12px;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;">
             <div>
-              <strong style="font-size:15px;color:#f6e7c8;">4人智能 BD 规划 · 18 套荣誉主流流派 & 自动冲突消解</strong>
-              <div style="font-size:12.5px;color:#8e97a8;margin-top:2px;">
+              <strong style="font-size:15px;color:var(--tx-title);">4人智能 BD 规划 · 18 套荣誉主流流派 & 自动冲突消解</strong>
+              <div style="font-size:12.5px;color:var(--tx-muted);margin-top:2px;">
                 支持按存档职业自动推荐 BD、4 人自由混搭、一键切换三幕过渡配装，以及唯一装备撞车一键换替补。
               </div>
             </div>
@@ -2135,7 +2633,7 @@
 
           <!-- 4 Curated Team Presets -->
           <div style="margin-bottom:10px;">
-            <div style="font-size:11.5px;color:#8e97a8;margin-bottom:6px;">整队快捷推荐组合（点击一键套用至 4 人 · 也可下方单人自由混搭）：</div>
+            <div style="font-size:11.5px;color:var(--tx-muted);margin-bottom:6px;">整队快捷推荐组合（点击一键套用至 4 人 · 也可下方单人自由混搭）：</div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;">
               <button
                 v-for="tp in teamPresetsList"
@@ -2143,8 +2641,8 @@
                 class="bd-preset-chip"
                 @click="applyTeamPreset(tp)"
               >
-                <span style="font-size:12.5px;font-weight:700;color:#f6e7c8;">{{ tp.name }}</span>
-                <span style="font-size:11px;color:#8e97a8;line-height:1.35;">{{ tp.desc }}</span>
+                <span style="font-size:12.5px;font-weight:700;color:var(--tx-title);">{{ tp.name }}</span>
+                <span style="font-size:11px;color:var(--tx-muted);line-height:1.35;">{{ tp.desc }}</span>
               </button>
             </div>
           </div>
@@ -2152,7 +2650,7 @@
           <!-- Conflict / Healthy Status Banner -->
           <n-alert v-if="loadoutConflicts.length > 0" type="error" size="small" style="margin-top:4px;">
             <template #header>检测到 {{ loadoutConflicts.length }} 处唯一装备分配冲突（点击右侧可一键替换为该 BD 顺位替补装）</template>
-            <div v-for="c in loadoutConflicts" :key="c.id" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12px;padding:3px 0;border-top:1px dashed rgba(255,255,255,0.08);">
+            <div v-for="c in loadoutConflicts" :key="c.id" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12px;padding:3px 0;border-top:1px dashed var(--bd-soft);">
               <div>
                 • <b :class="'rarity-' + (c.rarity || 'Common')">{{ c.zh }}</b> 被同时分配给：<strong>{{ c.holders.join(' / ') }}</strong>
               </div>
@@ -2173,7 +2671,7 @@
         <!-- 4 Independent Character Cards -->
         <n-grid :x-gap="12" :y-gap="12" cols="1 l:2" responsive="screen" style="margin-bottom:14px;">
           <n-gi v-for="(member, mIdx) in loadoutParty" :key="mIdx">
-            <n-card size="small" style="height:100%;background:#12161f;">
+            <n-card size="small" style="height:100%;background:var(--bg-card);">
               <template #header>
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                   <n-input v-model:value="member.name" size="small" style="width:112px;font-weight:700;" @update:value="persistLoadout" />
@@ -2206,13 +2704,13 @@
                 <div><b>属性加点：</b>{{ getBuildById(member.buildId).abilityStats }}</div>
                 <div><b>必选专长：</b>{{ getBuildById(member.buildId).feats }} · <b>推荐灵药：</b>{{ getBuildById(member.buildId).elixir }}</div>
               </div>
-              <div v-else-if="getBuildById(member.buildId)" style="font-size:11.5px;color:#8e97a8;margin-bottom:8px;">
+              <div v-else-if="getBuildById(member.buildId)" style="font-size:11.5px;color:var(--tx-muted);margin-bottom:8px;">
                 {{ getBuildById(member.buildId).role }}
               </div>
 
               <!-- 11 Equipment Slots with Real BG3 Icons + Visual Picker Trigger -->
               <div v-for="sl in LOADOUT_SLOTS" :key="sl.key" class="sandbox-slot-row" :class="{ conflict: isLoadoutSlotConflicted(member.slots[sl.key]) }">
-                <div style="font-size:11.5px;font-weight:600;color:#b4bdcd;">{{ sl.label }}</div>
+                <div style="font-size:11.5px;font-weight:600;color:var(--tx-sub);">{{ sl.label }}</div>
                 <div
                   class="mini-icon-box"
                   :class="member.slots[sl.key] ? ('rarity-box-' + (getCatalogItem(member.slots[sl.key])?.rarity || 'Common')) : 'empty'"
@@ -2224,7 +2722,7 @@
                     class="mini-icon-img"
                     :style="getIconStyle(getCatalogItem(member.slots[sl.key]), 24)"
                   ></span>
-                  <span v-else style="font-size:10px;color:#647084;">·</span>
+                  <span v-else style="font-size:10px;color:var(--tx-dim);">·</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:5px;min-width:0;">
                   <button
@@ -2235,10 +2733,10 @@
                   >
                     <span v-if="member.slots[sl.key]" class="bd-slot-name" :class="'rarity-' + (getCatalogItem(member.slots[sl.key])?.rarity || 'Common')">
                       {{ getCatalogItem(member.slots[sl.key])?.zh || member.slots[sl.key] }}
-                      <span style="font-size:10.5px;font-weight:400;color:#7d879b;margin-left:3px;">· {{ getCatalogItem(member.slots[sl.key])?.act || '' }}</span>
+                      <span style="font-size:10.5px;font-weight:400;color:var(--tx-muted);margin-left:3px;">· {{ getCatalogItem(member.slots[sl.key])?.act || '' }}</span>
                     </span>
-                    <span v-else class="bd-slot-name" style="color:#5d6678;font-weight:400;">点击挑选{{ sl.label }}...</span>
-                    <span style="font-size:10.5px;color:#6f7a90;flex-shrink:0;">换装 ▾</span>
+                    <span v-else class="bd-slot-name" style="color:var(--tx-dim);font-weight:400;">点击挑选{{ sl.label }}...</span>
+                    <span style="font-size:10.5px;color:var(--tx-dim);flex-shrink:0;">换装 ▾</span>
                   </button>
                   <button
                     v-if="member.slots[sl.key]"
@@ -2255,7 +2753,7 @@
                   >
                     换替补
                   </button>
-                  <span v-else-if="member.slots[sl.key] && loadoutItemStatus(member.slots[sl.key]).conflict" class="ui-pill" style="background:rgba(248,113,113,0.18);color:#fca5a5;">冲突</span>
+                  <span v-else-if="member.slots[sl.key] && loadoutItemStatus(member.slots[sl.key]).conflict" class="ui-pill" style="background:rgba(248,113,113,0.18);color:var(--tx-red);">冲突</span>
                   <span v-else-if="member.slots[sl.key] && loadoutItemStatus(member.slots[sl.key]).owned" class="ui-pill ui-pill-done">已有</span>
                   <span v-else-if="member.slots[sl.key]" class="ui-pill ui-pill-miss">未拿</span>
                 </div>
@@ -2269,19 +2767,19 @@
           <template #header>全队永久增益智能分配建议（避免抢鬼婆头皮 / 力量药）</template>
           <n-grid :x-gap="10" :y-gap="10" cols="1 m:2" responsive="screen">
             <n-gi v-for="pa in permaAllocationList" :key="pa.id">
-              <div style="background:#0e121a;border:1px solid rgba(255,255,255,0.07);border-radius:7px;padding:9px 12px;height:100%;">
+              <div style="background:var(--bg-inset);border:1px solid var(--bd-soft);border-radius:7px;padding:9px 12px;height:100%;">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap;">
                   <div style="display:flex;align-items:center;gap:6px;">
                     <span class="ui-pill ui-pill-slot">{{ pa.act }}</span>
-                    <strong style="color:#f6e7c8;font-size:13px;">{{ pa.name }}</strong>
+                    <strong style="color:var(--tx-title);font-size:13px;">{{ pa.name }}</strong>
                   </div>
                   <span v-if="pa.acquired" class="ui-pill ui-pill-done">✓ 存档已获</span>
                   <span v-else class="ui-pill ui-pill-warning">待获取</span>
                 </div>
-                <div style="font-size:12px;color:#fde4a8;margin-bottom:4px;">
+                <div style="font-size:12px;color:var(--tx-gold-hi);margin-bottom:4px;">
                   推荐分配：<strong>{{ pa.winnerText }}</strong>
                 </div>
-                <div style="font-size:11.5px;color:#8e97a8;">{{ pa.desc }}</div>
+                <div style="font-size:11.5px;color:var(--tx-muted);">{{ pa.desc }}</div>
               </div>
             </n-gi>
           </n-grid>
@@ -2298,7 +2796,7 @@
             <div
               v-for="row in bdMissingChecklist"
               :key="row.id"
-              style="display:flex;align-items:center;gap:9px;background:#0e121a;border:1px solid rgba(255,255,255,0.07);border-radius:7px;padding:8px 10px;cursor:pointer;"
+              style="display:flex;align-items:center;gap:9px;background:var(--bg-inset);border:1px solid var(--bd-soft);border-radius:7px;padding:8px 10px;cursor:pointer;"
               @click="jumpToItem(row.zh)"
             >
               <div class="mini-icon-box" :class="'rarity-box-' + (row.rarity || 'Common')">
@@ -2310,7 +2808,7 @@
                   <span class="ui-pill ui-pill-slot" style="font-size:10px;padding:0 5px;">{{ row.act }}</span>
                   <span class="ui-pill ui-pill-info" style="font-size:10px;padding:0 5px;">{{ row.neededBy.join(' / ') }}</span>
                 </div>
-                <div style="font-size:11.5px;color:#9aa3b2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">{{ row.source }}</div>
+                <div style="font-size:11.5px;color:var(--tx-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">{{ row.source }}</div>
               </div>
             </div>
           </div>
@@ -2399,9 +2897,9 @@
           <n-card v-if="achSubView === 'tiefling'" size="small" style="border-top:2px solid #d4a754;">
             <template #header>
               <n-space align="center" :size="8" wrap>
-                <l-icon name="ShieldAlert" :size="16" style="color:#f5c76e;" />
+                <l-icon name="ShieldAlert" :size="16" style="color:var(--tx-gold-hi);" />
                 <span>「{{ achDb.tieflingTrack.zh }}」三幕提夫林防漏清单</span>
-                <span class="notranslate" translate="no" style="font-size:12px;color:#8e97a8;font-weight:400;">{{ achDb.tieflingTrack.en }}</span>
+                <span class="notranslate" translate="no" style="font-size:12px;color:var(--tx-muted);font-weight:400;">{{ achDb.tieflingTrack.en }}</span>
                 <n-tag size="tiny" :type="tieflingStats.failCount > 0 ? 'error' : (tieflingStats.done === tieflingStats.total ? 'success' : 'warning')" :bordered="false">
                   {{ tieflingStats.done }} / {{ tieflingStats.total }}
                 </n-tag>
@@ -2421,15 +2919,15 @@
               </n-space>
             </template>
 
-            <div style="font-size:12px;color:#aeb8c9;line-height:1.55;margin-bottom:10px;padding:7px 10px;border-radius:6px;background:#0c1018;border:1px solid rgba(255,255,255,0.06);">
+            <div style="font-size:12px;color:var(--tx-sub);line-height:1.55;margin-bottom:10px;padding:7px 10px;border-radius:6px;background:var(--bg-deep);border:1px solid var(--bd-soft);">
               {{ achDb.tieflingTrack.summary }}（点击任意条目可展开/收起详细攻略与翻车红线；已完成项默认收起保持清爽）
             </div>
 
             <n-progress
               type="line"
               :percentage="tieflingStats.total ? Math.round((tieflingStats.done / tieflingStats.total) * 100) : 0"
-              :color="tieflingStats.failCount > 0 ? '#f87171' : '#d4a754'"
-              rail-color="#1b2130"
+              :color="tieflingStats.failCount > 0 ? (isLightTheme ? '#dc2626' : '#f87171') : (isLightTheme ? '#b58024' : '#d4a754')"
+              :rail-color="isLightTheme ? '#dde2eb' : '#1b2130'"
               :height="7"
               style="margin-bottom:10px;"
             />
@@ -2464,7 +2962,7 @@
                   <div class="ach-step-hd" @click="toggleAchRow(st.id, st.auto.state === 'fail')">
                     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                       <n-tag size="tiny" :bordered="false" type="info">{{ st.act }}</n-tag>
-                      <strong style="color:#f5ebd6;font-size:13px;">{{ st.name }}</strong>
+                      <strong style="color:var(--tx-title);font-size:13px;">{{ st.name }}</strong>
                       <span class="ui-pill ui-pill-slot">{{ st.npc }}</span>
                       <n-tag v-if="st.darkUrgeOnly" size="tiny" :type="isDarkUrgeSave ? 'error' : 'default'" :bordered="false">
                         {{ isDarkUrgeSave ? '⚠ 邪念必做' : '仅邪念' }}
@@ -2477,15 +2975,15 @@
                       <n-tag v-else-if="st.skippedNonDurge" size="tiny" type="default" :bordered="false">非邪念跳过</n-tag>
                       <n-tag v-else-if="achChecks[st.id]" size="tiny" type="success" :bordered="false">✓ 手动已勾</n-tag>
                       <n-tag v-else size="tiny" type="warning" :bordered="false">待确认</n-tag>
-                      <span style="font-size:11px;color:#7c899e;">{{ isAchRowExpanded(st.id, st.auto.state === 'fail') ? '收起 ▴' : '详情 ▾' }}</span>
+                      <span style="font-size:11px;color:var(--tx-muted);">{{ isAchRowExpanded(st.id, st.auto.state === 'fail') ? '收起 ▴' : '详情 ▾' }}</span>
                     </div>
                   </div>
                   <div v-if="isAchRowExpanded(st.id, st.auto.state === 'fail')" class="ach-step-body">
-                    <div style="font-size:12px;color:#9aa3b2;margin-bottom:4px;">
-                      位置：<span style="color:#d6deec;">{{ st.where }}</span>
-                      <span v-if="st.auto.detail" style="margin-left:10px;color:#7dd3fc;">（存档日志：{{ st.auto.detail }}）</span>
+                    <div style="font-size:12px;color:var(--tx-sub);margin-bottom:4px;">
+                      位置：<span style="color:var(--tx-body);">{{ st.where }}</span>
+                      <span v-if="st.auto.detail" style="margin-left:10px;color:var(--tx-blue);">（存档日志：{{ st.auto.detail }}）</span>
                     </div>
-                    <div style="font-size:12.5px;color:#e2e8f0;line-height:1.55;">{{ st.tip }}</div>
+                    <div style="font-size:12.5px;color:var(--tx-body);line-height:1.55;">{{ st.tip }}</div>
                     <div v-if="st.danger" class="ach-danger-line">🚨 翻车红线：{{ st.danger }}</div>
                   </div>
                 </div>
@@ -2497,9 +2995,9 @@
           <n-card v-else-if="achSubView === 'sazza'" size="small" style="border-top:2px solid #d4a754;">
             <template #header>
               <n-space align="center" :size="8" wrap>
-                <l-icon name="Lock" :size="16" style="color:#e4bc6f;" />
+                <l-icon name="Lock" :size="16" style="color:var(--tx-gold);" />
                 <span>「{{ achDb.sazzaTrack.zh }}」地精萨扎三次营救</span>
-                <span class="notranslate" translate="no" style="font-size:12px;color:#8e97a8;font-weight:400;">{{ achDb.sazzaTrack.en }}</span>
+                <span class="notranslate" translate="no" style="font-size:12px;color:var(--tx-muted);font-weight:400;">{{ achDb.sazzaTrack.en }}</span>
                 <n-tag size="tiny" :type="sazzaStats.failCount > 0 ? 'error' : (sazzaStats.done === sazzaStats.total ? 'success' : 'info')" :bordered="false">
                   {{ sazzaStats.done }} / {{ sazzaStats.total }}
                 </n-tag>
@@ -2534,7 +3032,7 @@
                   <div class="ach-step-hd" @click="toggleAchRow(st.id, true)">
                     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                       <n-tag size="tiny" :bordered="false" type="info">{{ st.act }}</n-tag>
-                      <strong style="color:#f5ebd6;font-size:13.5px;">{{ st.name }}</strong>
+                      <strong style="color:var(--tx-title);font-size:13.5px;">{{ st.name }}</strong>
                     </div>
                     <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
                       <span v-if="st.coords" class="coord-pill" title="点击复制坐标" @click.stop="copyCoord(st.coords)">📍 {{ st.coords }}</span>
@@ -2545,11 +3043,11 @@
                     </div>
                   </div>
                   <div v-if="isAchRowExpanded(st.id, true)" class="ach-step-body">
-                    <div style="font-size:12px;color:#9aa3b2;margin-bottom:4px;">
-                      位置：<span style="color:#d6deec;">{{ st.where }}</span>
-                      <span v-if="st.auto.detail" style="margin-left:10px;color:#7dd3fc;">（存档日志：{{ st.auto.detail }}）</span>
+                    <div style="font-size:12px;color:var(--tx-sub);margin-bottom:4px;">
+                      位置：<span style="color:var(--tx-body);">{{ st.where }}</span>
+                      <span v-if="st.auto.detail" style="margin-left:10px;color:var(--tx-blue);">（存档日志：{{ st.auto.detail }}）</span>
                     </div>
-                    <div style="font-size:12.5px;color:#e2e8f0;line-height:1.55;">{{ st.tip }}</div>
+                    <div style="font-size:12.5px;color:var(--tx-body);line-height:1.55;">{{ st.tip }}</div>
                     <div v-if="st.danger" class="ach-danger-line">🚨 翻车红线：{{ st.danger }}</div>
                   </div>
                 </div>
@@ -2561,7 +3059,7 @@
           <n-card v-else-if="achSubView === 'audit'" size="small" style="border-top:2px solid #6ee7b7;">
             <template #header>
               <n-space align="center" :size="8">
-                <l-icon name="ShieldCheck" :size="16" style="color:#6ee7b7;" />
+                <l-icon name="ShieldCheck" :size="16" style="color:var(--tx-green);" />
                 <span>存档实时体检成就（荣誉金骰子 / 万金油 / 铲子 / 卡菈克与宠物）</span>
               </n-space>
             </template>
@@ -2585,8 +3083,8 @@
                       :checked="!!achChecks[au.id] || au.state === 'ok'"
                       @change="toggleAchCheck(au.id)"
                     />
-                    <strong style="color:#f5ebd6;font-size:13.5px;">{{ au.zh }}</strong>
-                    <span class="notranslate" translate="no" style="font-size:11px;color:#7c899e;">{{ au.en }}</span>
+                    <strong style="color:var(--tx-title);font-size:13.5px;">{{ au.zh }}</strong>
+                    <span class="notranslate" translate="no" style="font-size:11px;color:var(--tx-muted);">{{ au.en }}</span>
                   </div>
                   <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
                     <n-tag size="tiny" :type="au.tagType" :bordered="false">{{ au.statusText }}</n-tag>
@@ -2596,15 +3094,15 @@
                   </div>
                 </div>
 
-                <div style="font-size:12px;color:#cbd5e1;line-height:1.5;">{{ au.desc }}</div>
+                <div style="font-size:12px;color:var(--tx-body);line-height:1.5;">{{ au.desc }}</div>
 
-                <div v-if="au.detailLines && au.detailLines.length" style="padding:7px 9px;border-radius:6px;background:#0a0e16;border:1px solid rgba(255,255,255,0.06);font-size:11.5px;color:#d6deec;display:flex;flex-direction:column;gap:3px;">
+                <div v-if="au.detailLines && au.detailLines.length" style="padding:7px 9px;border-radius:6px;background:var(--bg-deep);border:1px solid var(--bd-soft);font-size:11.5px;color:var(--tx-body);display:flex;flex-direction:column;gap:3px;">
                   <div v-for="(dl, di) in au.detailLines" :key="di">{{ dl }}</div>
                 </div>
 
                 <!-- Jack-of-all-Trades 12-class chips -->
-                <div v-if="au.jackData" style="padding:7px 9px;border-radius:6px;background:#0a0e16;border:1px solid rgba(255,255,255,0.06);">
-                  <div style="font-size:11.5px;color:#fde4a8;margin-bottom:5px;">
+                <div v-if="au.jackData" style="padding:7px 9px;border-radius:6px;background:var(--bg-deep);border:1px solid var(--bd-soft);">
+                  <div style="font-size:11.5px;color:var(--tx-gold-hi);margin-bottom:5px;">
                     队内最高进度：<strong>{{ au.jackData.bestName }}</strong>（已兼职 {{ au.jackData.count }} / 12 职业{{ au.jackData.pure ? ' · 每职业1级达标中' : ' · 已有职业超1级，建议12级招新雇佣兵做' }}）
                   </div>
                   <div>
@@ -2617,19 +3115,19 @@
                   </div>
                 </div>
 
-                <div style="font-size:11.5px;color:#9aa3b2;line-height:1.55;">💡 {{ au.tip }}</div>
+                <div style="font-size:11.5px;color:var(--tx-sub);line-height:1.55;">💡 {{ au.tip }}</div>
 
                 <!-- Embedded Infernal Iron coordinates drawer inside Karlach Hot Date card -->
                 <div v-if="au.kind === 'karlach' && achDb.keyMaterials && achDb.keyMaterials.infernalIron" style="margin-top:2px;">
                   <n-button size="tiny" type="warning" secondary @click="showKarlachIron = !showKarlachIron">
                     🔥 {{ showKarlachIron ? '收起全 8 处地狱铁坐标 ▴' : '展开查看全 8 处地狱铁坐标 ▾' }}
                   </n-button>
-                  <div v-if="showKarlachIron" style="margin-top:8px;display:flex;flex-direction:column;gap:5px;padding:8px;border-radius:6px;background:#0a0e16;border:1px solid rgba(245,158,11,0.28);">
+                  <div v-if="showKarlachIron" style="margin-top:8px;display:flex;flex-direction:column;gap:5px;padding:8px;border-radius:6px;background:var(--bg-deep);border:1px solid rgba(245,158,11,0.28);">
                     <div v-for="m in achDb.keyMaterials.infernalIron" :key="m.id" style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11.5px;">
                       <div style="min-width:0;">
                         <n-tag size="tiny" type="info" :bordered="false" style="margin-right:4px;">{{ m.act }}</n-tag>
-                        <span style="color:#f5ebd6;">{{ m.where }}</span>
-                        <span style="color:#8e97a8;"> · {{ m.note }}</span>
+                        <span style="color:var(--tx-title);">{{ m.where }}</span>
+                        <span style="color:var(--tx-muted);"> · {{ m.note }}</span>
                       </div>
                       <span class="coord-pill" style="flex-shrink:0;" title="点击复制坐标" @click="copyCoord(m.coords)">📍 {{ m.coords }}</span>
                     </div>
@@ -2643,7 +3141,7 @@
           <n-card v-else-if="achSubView === 'challenges'" size="small" style="border-top:2px solid #fca5a5;">
             <template #header>
               <n-space align="center" :size="8" wrap>
-                <l-icon name="Swords" :size="16" style="color:#fca5a5;" />
+                <l-icon name="Swords" :size="16" style="color:var(--tx-red);" />
                 <span>一次性 Boss 挑战 &amp; 全周目累计 / 邪念专属</span>
                 <n-tag size="tiny" type="info" :bordered="false">{{ challengeStats.done }} / {{ challengeStats.total }}</n-tag>
               </n-space>
@@ -2659,7 +3157,7 @@
               </n-space>
             </template>
 
-            <div style="font-size:12px;color:#aeb8c9;margin-bottom:10px;padding:7px 10px;border-radius:6px;background:#0c1018;border:1px solid rgba(255,255,255,0.06);">
+            <div style="font-size:12px;color:var(--tx-sub);margin-bottom:10px;padding:7px 10px;border-radius:6px;background:var(--bg-deep);border:1px solid var(--bd-soft);">
               💡 Boss 击杀状态由存档内专属掉落或任务节点自动核验（如《复仇侍卫头骨盔》→格里姆、《博德安的巨人杀手》→安苏等）；因战斗内特殊条件无法从存档直接读取，击杀后请对照提示确认是否跳杯并手动打勾。点击任意卡片标题可展开/收起攻略。
             </div>
 
@@ -2688,8 +3186,8 @@
                   <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                     <input type="checkbox" class="ach-step-chk" style="margin-top:0;" :checked="!!achChecks[ch.id]" @click.stop @change="toggleAchCheck(ch.id)" />
                     <n-tag size="tiny" :type="ch.category === 'boss' ? 'error' : (ch.category === 'origin' ? 'warning' : 'info')" :bordered="false">{{ ch.act }}</n-tag>
-                    <strong style="color:#f5ebd6;font-size:13px;">{{ ch.zh }}</strong>
-                    <span class="notranslate" translate="no" style="font-size:11px;color:#7c899e;">{{ ch.en }}</span>
+                    <strong style="color:var(--tx-title);font-size:13px;">{{ ch.zh }}</strong>
+                    <span class="notranslate" translate="no" style="font-size:11px;color:var(--tx-muted);">{{ ch.en }}</span>
                   </div>
                   <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
                     <span v-if="ch.coords" class="coord-pill" title="点击复制坐标" @click.stop="copyCoord(ch.coords)">📍 {{ ch.coords }}</span>
@@ -2700,17 +3198,17 @@
                     <button class="ach-pin-btn" :class="{ 'is-pinned': achPins[ch.id] }" @click.stop="toggleAchPin(ch.id)" title="加入/移出本档重点追踪">
                       {{ achPins[ch.id] ? '★' : '☆' }}
                     </button>
-                    <span style="font-size:11px;color:#7c899e;">{{ isAchRowExpanded(ch.id, false) ? '▴' : '▾' }}</span>
+                    <span style="font-size:11px;color:var(--tx-muted);">{{ isAchRowExpanded(ch.id, false) ? '▴' : '▾' }}</span>
                   </div>
                 </div>
 
-                <div style="font-size:11.5px;color:#9aa3b2;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;">
-                  <span>地点：<span style="color:#d6deec;">{{ ch.where }}</span></span>
-                  <span v-if="ch.detectText" style="color:#7dd3fc;">🔍 {{ ch.detectText }}</span>
+                <div style="font-size:11.5px;color:var(--tx-sub);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;">
+                  <span>地点：<span style="color:var(--tx-body);">{{ ch.where }}</span></span>
+                  <span v-if="ch.detectText" style="color:var(--tx-blue);">🔍 {{ ch.detectText }}</span>
                 </div>
 
                 <div v-if="isAchRowExpanded(ch.id, false)" class="ach-step-body">
-                  <div style="font-size:12px;color:#e2e8f0;line-height:1.55;">{{ ch.howTo }}</div>
+                  <div style="font-size:12px;color:var(--tx-body);line-height:1.55;">{{ ch.howTo }}</div>
                   <div v-if="ch.pitfall" class="ach-danger-line">⚠ 避坑：{{ ch.pitfall }}</div>
                 </div>
               </div>
@@ -2721,7 +3219,7 @@
           <n-card v-else-if="achSubView === 'pinned'" size="small" style="border-top:2px solid #d4a754;">
             <template #header>
               <n-space align="center" :size="8">
-                <l-icon name="Sparkles" :size="16" style="color:#f5c76e;" />
+                <l-icon name="Sparkles" :size="16" style="color:var(--tx-gold-hi);" />
                 <span>⭐ 本档重点追踪（仅显示你点了 ★ 的目标成就）</span>
               </n-space>
             </template>
@@ -2739,8 +3237,8 @@
                   <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                     <input v-if="pa.kind !== 'track'" type="checkbox" class="ach-step-chk" style="margin-top:0;" :checked="!!achChecks[pa.id]" @change="toggleAchCheck(pa.id)" />
                     <n-tag size="tiny" type="info" :bordered="false">{{ pa.act }}</n-tag>
-                    <strong style="color:#f5ebd6;font-size:13.5px;">{{ pa.zh }}</strong>
-                    <span class="notranslate" translate="no" style="font-size:11px;color:#7c899e;">{{ pa.en }}</span>
+                    <strong style="color:var(--tx-title);font-size:13.5px;">{{ pa.zh }}</strong>
+                    <span class="notranslate" translate="no" style="font-size:11px;color:var(--tx-muted);">{{ pa.en }}</span>
                   </div>
                   <div style="display:flex;align-items:center;gap:5px;">
                     <n-tag size="tiny" :type="pa.statusType" :bordered="false">{{ pa.statusText }}</n-tag>
@@ -2748,9 +3246,9 @@
                     <button class="ach-pin-btn is-pinned" @click="toggleAchPin(pa.id)" title="取消追踪">★</button>
                   </div>
                 </div>
-                <div v-if="pa.detectText" style="font-size:11.5px;color:#7dd3fc;">🔍 {{ pa.detectText }}</div>
-                <div style="font-size:12px;color:#d6deec;line-height:1.5;">{{ pa.summary }}</div>
-                <div v-if="pa.tip" style="font-size:11.5px;color:#9aa3b2;">💡 {{ pa.tip }}</div>
+                <div v-if="pa.detectText" style="font-size:11.5px;color:var(--tx-blue);">🔍 {{ pa.detectText }}</div>
+                <div style="font-size:12px;color:var(--tx-body);line-height:1.5;">{{ pa.summary }}</div>
+                <div v-if="pa.tip" style="font-size:11.5px;color:var(--tx-sub);">💡 {{ pa.tip }}</div>
               </div>
             </div>
           </n-card>
@@ -2761,15 +3259,15 @@
     <!-- Update Announcement & One-Click Online Updater Modal -->
     <n-modal v-model:show="updateState.modalOpen" preset="card" :title="updateState.hasUpdate ? ('发现新版本 v' + updateState.remoteVersion + ' · 在线更新') : ('版本公告与在线更新 · v' + localVersion)" style="width: 620px; max-width: 96vw;">
       <!-- Status Header -->
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:7px;background:#0c1018;border:1px solid rgba(255,255,255,0.08);margin-bottom:12px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:7px;background:var(--bg-deep);border:1px solid var(--bd-soft);margin-bottom:12px;">
         <div>
-          <div style="font-size:13px;font-weight:700;color:#f5ebd6;">
+          <div style="font-size:13px;font-weight:700;color:var(--tx-title);">
             当前版本：v{{ localVersion }}
             <n-tag v-if="updateState.hasUpdate" size="tiny" type="success" :bordered="false" style="margin-left:6px;">最新 v{{ updateState.remoteVersion }}</n-tag>
             <n-tag v-else-if="updateState.checked && !updateState.offline" size="tiny" type="info" :bordered="false" style="margin-left:6px;">已是最新 ✓</n-tag>
             <n-tag v-else-if="updateState.offline" size="tiny" type="default" :bordered="false" style="margin-left:6px;">离线模式</n-tag>
           </div>
-          <div style="font-size:11.5px;color:#8e97a8;margin-top:3px;">
+          <div style="font-size:11.5px;color:var(--tx-muted);margin-top:3px;">
             <template v-if="updateState.hasUpdate">
               增量更新仅下载 SHA-256 变更文件，绝不覆盖你的本地标注（user_tags.json）与存档缓存。
             </template>
@@ -2802,17 +3300,17 @@
       <div v-if="activeAnnouncement" style="margin-bottom:12px;">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
           <n-tag size="small" type="warning" :bordered="false">v{{ activeAnnouncement.version }}</n-tag>
-          <strong style="color:#f5ebd6;font-size:14px;">{{ activeAnnouncement.title }}</strong>
-          <span v-if="activeAnnouncement.releasedAt" style="font-size:11.5px;color:#7c899e;">{{ activeAnnouncement.releasedAt }}</span>
+          <strong style="color:var(--tx-title);font-size:14px;">{{ activeAnnouncement.title }}</strong>
+          <span v-if="activeAnnouncement.releasedAt" style="font-size:11.5px;color:var(--tx-muted);">{{ activeAnnouncement.releasedAt }}</span>
         </div>
-        <div style="display:flex;flex-direction:column;gap:5px;padding:10px 12px;border-radius:7px;background:#0e131d;border:1px solid rgba(255,255,255,0.07);font-size:12.5px;color:#e2e8f0;line-height:1.6;">
+        <div style="display:flex;flex-direction:column;gap:5px;padding:10px 12px;border-radius:7px;background:var(--bg-inset);border:1px solid var(--bd-soft);font-size:12.5px;color:var(--tx-body);line-height:1.6;">
           <div v-for="(h, hi) in (activeAnnouncement.highlights || [])" :key="hi">• {{ h }}</div>
         </div>
       </div>
 
       <!-- Action Buttons when Update Available -->
       <div v-if="updateState.hasUpdate && !updateState.appliedOk" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;padding:10px 12px;border-radius:7px;background:rgba(52,211,153,0.07);border:1px solid rgba(52,211,153,0.3);">
-        <div style="font-size:12px;color:#a7f3d0;">
+        <div style="font-size:12px;color:var(--tx-green);">
           <template v-if="updateState.requiresFullZip">
             该版本需要重新下载完整整合包，请前往 GitHub Release 获取。
           </template>
@@ -2835,15 +3333,15 @@
 
       <!-- Historical Changelog -->
       <div v-if="activeAnnouncement && activeAnnouncement.history && activeAnnouncement.history.length" style="margin-top:8px;">
-        <div style="font-size:12px;font-weight:700;color:#8e97a8;margin-bottom:6px;">历史版本更新记录</div>
+        <div style="font-size:12px;font-weight:700;color:var(--tx-muted);margin-bottom:6px;">历史版本更新记录</div>
         <div style="max-height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding-right:4px;">
-          <div v-for="hv in activeAnnouncement.history" :key="hv.version" style="padding:8px 10px;border-radius:6px;background:#0b0f17;border:1px solid rgba(255,255,255,0.06);">
+          <div v-for="hv in activeAnnouncement.history" :key="hv.version" style="padding:8px 10px;border-radius:6px;background:var(--bg-deep);border:1px solid var(--bd-soft);">
             <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
               <n-tag size="tiny" :bordered="false" type="default">v{{ hv.version }}</n-tag>
-              <strong style="font-size:12px;color:#d6deec;">{{ hv.title }}</strong>
-              <span style="font-size:11px;color:#6b768c;">{{ hv.date }}</span>
+              <strong style="font-size:12px;color:var(--tx-body);">{{ hv.title }}</strong>
+              <span style="font-size:11px;color:var(--tx-dim);">{{ hv.date }}</span>
             </div>
-            <div style="font-size:11.5px;color:#9aa3b2;line-height:1.5;">{{ hv.summary }}</div>
+            <div style="font-size:11.5px;color:var(--tx-sub);line-height:1.5;">{{ hv.summary }}</div>
           </div>
         </div>
       </div>
@@ -2898,7 +3396,7 @@
           </n-button>
         </n-space>
         <n-space :size="6" align="center">
-          <span style="font-size:11.5px;color:#8e97a8;">共 {{ pickerFilteredItems.length }} 件可选</span>
+          <span style="font-size:11.5px;color:var(--tx-muted);">共 {{ pickerFilteredItems.length }} 件可选</span>
           <n-button v-if="slotPicker.currentId" size="tiny" type="error" secondary @click="pickSlotItem('')">清空此槽位</n-button>
         </n-space>
       </div>
@@ -2918,7 +3416,7 @@
         >
           <div class="picker-icon-box" :class="'rarity-box-' + (row.rarity || 'Common')">
             <span v-if="row.spr" class="picker-icon-img" :style="getIconStyle(row, 35)"></span>
-            <span v-else style="font-size:10px;color:#6b768c;">{{ (row.slot || '装').slice(0,2) }}</span>
+            <span v-else style="font-size:10px;color:var(--tx-dim);">{{ (row.slot || '装').slice(0,2) }}</span>
             <span v-if="row.owned" class="item-icon-chk" style="width:14px;height:14px;font-size:9px;right:-4px;bottom:-4px;">✓</span>
           </div>
           <div style="flex:1;min-width:0;">
@@ -2930,17 +3428,17 @@
                 <span v-if="row.isCore && !row.recRank" class="ui-pill ui-pill-warning">核心</span>
                 <span v-if="row.isTwoHanded" class="ui-pill ui-pill-warning" style="padding:0 5px;font-size:10.5px;">双手</span>
                 <span class="ui-pill ui-pill-slot" style="padding:0 5px;font-size:10.5px;">{{ row.act }}</span>
-                <span v-if="row.en" class="notranslate" translate="no" style="font-size:11px;color:#7c899e;">{{ row.en }}</span>
+                <span v-if="row.en" class="notranslate" translate="no" style="font-size:11px;color:var(--tx-muted);">{{ row.en }}</span>
               </div>
               <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
                 <span v-if="row.isCurrent" class="ui-pill ui-pill-core">当前装备</span>
-                <span v-else-if="row.usedBy.length > 0" class="ui-pill" style="background:rgba(248,113,113,0.16);color:#fca5a5;">⚠️ {{ row.usedBy.join('/') }} 已用</span>
+                <span v-else-if="row.usedBy.length > 0" class="ui-pill" style="background:rgba(248,113,113,0.16);color:var(--tx-red);">⚠️ {{ row.usedBy.join('/') }} 已用</span>
                 <span v-if="row.owned" class="ui-pill ui-pill-done">✓ 已有</span>
                 <span v-else-if="!row.isCurrent" class="ui-pill ui-pill-miss">未拿</span>
               </div>
             </div>
-            <div v-if="row.effect" style="font-size:12px;color:#d6deec;line-height:1.45;" v-html="formatEffectHtml(row.effect)"></div>
-            <div v-if="row.source" style="font-size:11px;color:#9aa3b2;margin-top:2px;">出处：{{ row.source }}</div>
+            <div v-if="row.effect" style="font-size:12px;color:var(--tx-body);line-height:1.45;" v-html="formatEffectHtml(row.effect)"></div>
+            <div v-if="row.source" style="font-size:11px;color:var(--tx-sub);margin-top:2px;">出处：{{ row.source }}</div>
           </div>
         </div>
       </div>
@@ -2948,11 +3446,11 @@
 
     <!-- Tag / Source / Effect Editor Modal -->
     <n-modal v-model:show="modal.open" preset="card" :title="'编辑装备标注：' + modal.zh" style="width: 580px; max-width: 95vw;">
-      <div class="mono" style="color:#7d8699;margin-bottom:12px;">{{ modal.id }}</div>
+      <div class="mono" style="color:var(--tx-muted);margin-bottom:12px;">{{ modal.id }}</div>
       <n-form label-placement="top" size="small">
         <n-form-item label="核心评级">
           <n-checkbox v-model:checked="modal.core">
-            <span style="color:#d4a754;font-weight:600;">标记为核心必拿 (T0 / 关键质变)</span>
+            <span style="color:var(--tx-gold);font-weight:600;">标记为核心必拿 (T0 / 关键质变)</span>
           </n-checkbox>
         </n-form-item>
         <n-form-item label="所属阶段 / 地区">
@@ -3013,7 +3511,20 @@
   const LS_ACH_KEY = "bg3_workbench_achievements_v1";
   const LS_ACH_PINS_KEY = "bg3_workbench_ach_pins_v1";
   const LS_SEEN_VER_KEY = "bg3_workbench_seen_ver_v1";
-  const APP_FALLBACK_VERSION = "2.1.2";
+  const LS_THEME_KEY = "bg3_workbench_theme_v1";
+  const isLightTheme = ref((() => {
+    try { return localStorage.getItem(LS_THEME_KEY) === "light"; } catch { return false; }
+  })());
+  function syncThemeDom(light) {
+    document.documentElement.classList.toggle("theme-light", !!light);
+    try { localStorage.setItem(LS_THEME_KEY, light ? "light" : "dark"); } catch {}
+  }
+  syncThemeDom(isLightTheme.value);
+  function toggleTheme() {
+    isLightTheme.value = !isLightTheme.value;
+    syncThemeDom(isLightTheme.value);
+  }
+  const APP_FALLBACK_VERSION = "2.1.3";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -3676,7 +4187,7 @@
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;");
-        return esc.replace(/\*\*([^*]+)\*\*/g, '<strong style="color:#fff2cc;font-weight:700;">$1</strong>');
+        return esc.replace(/\*\*([^*]+)\*\*/g, '<strong style="color:var(--tx-gold-hi);font-weight:700;">$1</strong>');
       }
 
       function positionSpellTip(ev, sp) {
@@ -4178,7 +4689,7 @@
         {
           title: "Stats ID",
           key: "stats",
-          render: row => h("span", { class: "mono notranslate", translate: "no", style: "color:#8a94a6;" }, row.stats)
+          render: row => h("span", { class: "mono notranslate", translate: "no", style: "color:var(--tx-muted);" }, row.stats)
         }
       ];
 
@@ -5406,6 +5917,7 @@
       });
 
       return {
+        isLightTheme, toggleTheme,
         isMobile, isDemoMode, hasStaticDemo, toggleStaticSaveMode,
         LOADOUT_SLOTS, catalog, catalogViewMode, showExtraMeta, filterBdOnly, loadoutDemandIds, spellTip, isLive, loadingSave, forceLoading, saves, selectedSavePath, currentSave, thumbUrl,
         manualChecks, activeTab, activeAct, filterRegion, filterTag, filterTier, filterSlot,
@@ -5450,7 +5962,7 @@
 
   const RootApp = {
     setup() {
-      const themeOverrides = {
+      const darkThemeOverrides = {
         common: {
           primaryColor: "#d4a754",
           primaryColorHover: "#e4bc6f",
@@ -5494,7 +6006,66 @@
           boxShadow: "0 4px 16px rgba(0,0,0,0.45)"
         }
       };
-      return () => h(naive.NConfigProvider, { theme: darkTheme, themeOverrides }, {
+      const lightThemeOverrides = {
+        common: {
+          primaryColor: "#a8741a",
+          primaryColorHover: "#bc8522",
+          primaryColorPressed: "#8c5e12",
+          primaryColorSuppl: "#a8741a",
+          textColorBase: "#18202c",
+          textColor1: "#18202c",
+          textColor2: "#2c3545",
+          textColor3: "#647185",
+          bodyColor: "#e7ebf1",
+          cardColor: "#f4f6f9",
+          modalColor: "#f7f9fc",
+          popoverColor: "#f7f9fc",
+          tableColor: "#f4f6f9",
+          inputColor: "#f8f9fc",
+          borderRadius: "6px",
+          borderColor: "rgba(15, 23, 42, 0.12)"
+        },
+        Card: {
+          borderColor: "rgba(15, 23, 42, 0.10)",
+          color: "#f4f6f9",
+          titleTextColor: "#18202c"
+        },
+        Descriptions: {
+          thColor: "#eaedf3",
+          tdColor: "#f5f7fa",
+          thTextColor: "#4f5b6e",
+          tdTextColor: "#18202c",
+          borderColor: "rgba(15, 23, 42, 0.09)"
+        },
+        Table: {
+          tdColor: "#f4f6f9",
+          thColor: "#e9edf3",
+          tdColorHover: "#edf1f7",
+          borderColor: "rgba(15, 23, 42, 0.09)"
+        },
+        Tabs: {
+          tabTextColorLine: "#556275",
+          tabTextColorActiveLine: "#85550a",
+          tabTextColorHoverLine: "#18202c",
+          barColor: "#b58024",
+          colorSegment: "#e1e6ee",
+          tabColorSegment: "#f7f9fc",
+          tabTextColorSegment: "#556275",
+          tabTextColorHoverSegment: "#18202c",
+          tabTextColorActiveSegment: "#85550a",
+          tabFontWeightActive: "700"
+        },
+        BackTop: {
+          color: "#f7f9fc",
+          iconColor: "#9a6714",
+          iconColorHover: "#7a4e08",
+          boxShadow: "0 4px 14px rgba(15, 23, 42, 0.14)"
+        }
+      };
+      return () => h(naive.NConfigProvider, {
+        theme: isLightTheme.value ? null : darkTheme,
+        themeOverrides: isLightTheme.value ? lightThemeOverrides : darkThemeOverrides
+      }, {
         default: () => h(naive.NMessageProvider, null, {
           default: () => h(WorkbenchInner)
         })

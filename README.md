@@ -28,7 +28,7 @@
 
 ### 2. Windows 本地读档版（解析本机 `.lsv` 存档）
 1. 确保已安装 [.NET 8 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)（或终端执行 `winget install Microsoft.DotNet.Runtime.8`）。
-2. 在 [Releases](../../releases) 下载最新 `bg3-save-workbench-v2.1.2-win.zip` 解压，双击 **`启动存档工作台.bat`** 即可自动扫描存档并打开工作台（**v2.1.2 起支持页面内自动检测新版本与在线增量更新**，后续升级无需手动重新下载压缩包）。
+2. 在 [Releases](../../releases) 下载最新 `bg3-save-workbench-v2.1.3-win.zip` 解压，双击 **`启动存档工作台.bat`** 即可自动扫描存档并打开工作台（**v2.1.2 起支持页面内自动检测新版本与在线增量更新**，后续升级无需手动重新下载压缩包）。
 3. 游戏内新存档后点击网页顶部 **`⚡ 重解析`** 增量刷新；若存档不在默认目录，可先设置环境变量 `BG3_SAVE_DIR` 再启动。
 
 ---
