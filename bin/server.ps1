@@ -10,6 +10,58 @@ $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 $BinDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $RootDir = Split-Path -Parent $BinDir
 $CacheDir = Join-Path $RootDir "cache"
+$UpdateBaseUrl = "https://dev-null-sec.github.io/bg3-save-workbench"
+try { [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072 } catch {}
+
+function Get-FileSha256Hex {
+    param([string]$FilePath)
+    if (-not (Test-Path $FilePath)) { return "" }
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    try {
+        $fs = [System.IO.File]::OpenRead($FilePath)
+        try {
+            $hash = $sha.ComputeHash($fs)
+            return ([BitConverter]::ToString($hash) -replace '-', '').ToLowerInvariant()
+        } finally { $fs.Dispose() }
+    } finally { $sha.Dispose() }
+}
+
+function Compare-SemVer {
+    param([string]$A, [string]$B)
+    $pa = (($A -replace '^v','') -split '\.') | ForEach-Object { $n = 0; [void][int]::TryParse($_, [ref]$n); $n }
+    $pb = (($B -replace '^v','') -split '\.') | ForEach-Object { $n = 0; [void][int]::TryParse($_, [ref]$n); $n }
+    for ($i = 0; $i -lt 3; $i++) {
+        $va = if ($i -lt $pa.Count) { $pa[$i] } else { 0 }
+        $vb = if ($i -lt $pb.Count) { $pb[$i] } else { 0 }
+        if ($va -gt $vb) { return 1 }
+        if ($va -lt $vb) { return -1 }
+    }
+    return 0
+}
+
+function Test-AllowedUpdateRelPath {
+    param([string]$Rel)
+    if (-not $Rel -or $Rel.Contains('..') -or $Rel.StartsWith('/') -or $Rel.StartsWith('\') -or $Rel.Contains(':')) { return $false }
+    return ($Rel -match '^(index\.html|README\.md|version\.json|bin/(parse_save|server)\.ps1|data/(achievements|builds_db|catalog|demo_snapshot|game_dict|guide_checklist|item_catalog|items_sprite|quest_guides|version)\.(js|json|jpg))$')
+}
+
+function Invoke-HttpDownloadBytes {
+    param([string]$Url, [int]$TimeoutMs = 15000)
+    $req = [System.Net.HttpWebRequest]::Create($Url)
+    $req.Method = "GET"
+    $req.Timeout = $TimeoutMs
+    $req.ReadWriteTimeout = $TimeoutMs
+    $req.UserAgent = "BG3-Save-Workbench-Updater/2.1"
+    $resp = $req.GetResponse()
+    try {
+        $st = $resp.GetResponseStream()
+        $ms = New-Object System.IO.MemoryStream
+        try {
+            $st.CopyTo($ms)
+            return $ms.ToArray()
+        } finally { $ms.Dispose(); $st.Dispose() }
+    } finally { $resp.Close() }
+}
 
 # Dot-source parse_save functions by wrapping or importing? Wait: parse_save.ps1 has param() + script body, so let's import its functions cleanly via scriptblock or invoke helper.
 # Better: source functions cleanly if $NoRun isn't needed - let's load parse_save functions in-memory or call via helper!
@@ -223,6 +275,24 @@ try {
                     Send-Response -Ctx $ctx -StatusCode 404 -ContentType "application/json; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes("{}"))
                 }
             }
+            elseif ($path -eq "/version.json") {
+                $vPath = Join-Path $RootDir "version.json"
+                if (Test-Path $vPath) {
+                    $bytes = [System.IO.File]::ReadAllBytes($vPath)
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/json; charset=utf-8" -Bytes $bytes
+                } else {
+                    Send-Response -Ctx $ctx -StatusCode 404 -ContentType "application/json; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes("{}"))
+                }
+            }
+            elseif ($path -eq "/data/version.js") {
+                $vJsPath = Join-Path $RootDir "data\version.js"
+                if (Test-Path $vJsPath) {
+                    $bytes = [System.IO.File]::ReadAllBytes($vJsPath)
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/javascript; charset=utf-8" -Bytes $bytes
+                } else {
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/javascript; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes("window.__BG3_VERSION__ = null;"))
+                }
+            }
             elseif ($path -eq "/data/items_sprite.jpg") {
                 $imgPath = Join-Path $RootDir "data\items_sprite.jpg"
                 if (Test-Path $imgPath) {
@@ -350,6 +420,110 @@ try {
                     newItems = $newItems
                     newWaypoints = $newWaypoints
                 })
+            }
+            elseif ($path -eq "/api/update/check") {
+                $localPath = Join-Path $RootDir "version.json"
+                $localMeta = if (Test-Path $localPath) { [System.IO.File]::ReadAllText($localPath, $Utf8NoBom) | ConvertFrom-Json } else { $null }
+                $localVer = if ($localMeta -and $localMeta.version) { [string]$localMeta.version } else { "2.1.0" }
+                try {
+                    $ticks = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+                    $rawBytes = Invoke-HttpDownloadBytes -Url "$UpdateBaseUrl/version.json?t=$ticks" -TimeoutMs 6000
+                    $remoteMeta = ($Utf8NoBom.GetString($rawBytes)) | ConvertFrom-Json
+                    $remoteVer = if ($remoteMeta -and $remoteMeta.version) { [string]$remoteMeta.version } else { $localVer }
+                    $cmp = Compare-SemVer -A $remoteVer -B $localVer
+                    $changedFiles = @()
+                    $changedBytes = 0
+                    if ($remoteMeta.files) {
+                        foreach ($f in $remoteMeta.files) {
+                            if (-not (Test-AllowedUpdateRelPath $f.path)) { continue }
+                            $localFile = Join-Path $RootDir ($f.path -replace '/', '\')
+                            $localHash = Get-FileSha256Hex $localFile
+                            if ($localHash -ne ([string]$f.sha256).ToLowerInvariant()) {
+                                $changedFiles += $f.path
+                                if ($f.size) { $changedBytes += [int64]$f.size }
+                            }
+                        }
+                    }
+                    Send-Json -Ctx $ctx -Obj ([ordered]@{
+                        ok = $true
+                        offline = $false
+                        localVersion = $localVer
+                        remoteVersion = $remoteVer
+                        hasUpdate = ($cmp -gt 0)
+                        requiresFullZip = [bool]$remoteMeta.requiresFullZip
+                        changedCount = $changedFiles.Count
+                        changedBytes = $changedBytes
+                        changedFiles = $changedFiles
+                        remote = $remoteMeta
+                        local = $localMeta
+                    })
+                } catch {
+                    Send-Json -Ctx $ctx -Obj ([ordered]@{
+                        ok = $false
+                        offline = $true
+                        localVersion = $localVer
+                        local = $localMeta
+                        error = "无法连接更新源（离线模式下可正常使用全部本地功能）：$($_.Exception.Message)"
+                    })
+                }
+            }
+            elseif ($path -eq "/api/update/apply" -and $req.HttpMethod -eq "POST") {
+                $ticks = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+                $rawBytes = Invoke-HttpDownloadBytes -Url "$UpdateBaseUrl/version.json?t=$ticks" -TimeoutMs 8000
+                $remoteText = $Utf8NoBom.GetString($rawBytes)
+                $remoteMeta = $remoteText | ConvertFrom-Json
+                if (-not $remoteMeta -or -not $remoteMeta.version -or -not $remoteMeta.files) {
+                    throw "远程版本清单格式无效"
+                }
+                if ([bool]$remoteMeta.requiresFullZip) {
+                    throw "该版本包含底层解包器二进制更新，请前往 GitHub Releases 下载完整整合包。"
+                }
+                $stageDir = Join-Path $CacheDir "_update_stage"
+                if (Test-Path $stageDir) { Remove-Item $stageDir -Recurse -Force }
+                New-Item -ItemType Directory -Force -Path $stageDir | Out-Null
+                $staged = @()
+                try {
+                    foreach ($f in $remoteMeta.files) {
+                        $rel = [string]$f.path
+                        if (-not (Test-AllowedUpdateRelPath $rel)) { continue }
+                        $expectedHash = ([string]$f.sha256).ToLowerInvariant()
+                        $dstFile = Join-Path $RootDir ($rel -replace '/', '\')
+                        if ((Get-FileSha256Hex $dstFile) -eq $expectedHash) { continue }
+                        $dlUrl = "$UpdateBaseUrl/$rel?v=$([Uri]::EscapeDataString([string]$remoteMeta.version))&t=$ticks"
+                        $dlBytes = Invoke-HttpDownloadBytes -Url $dlUrl -TimeoutMs 25000
+                        $stageFile = Join-Path $stageDir ($rel -replace '/', '\')
+                        $stageParent = Split-Path -Parent $stageFile
+                        if (-not (Test-Path $stageParent)) { New-Item -ItemType Directory -Force -Path $stageParent | Out-Null }
+                        [System.IO.File]::WriteAllBytes($stageFile, $dlBytes)
+                        $actualHash = Get-FileSha256Hex $stageFile
+                        if ($actualHash -ne $expectedHash) {
+                            throw "文件校验失败（SHA-256 不匹配）：$rel"
+                        }
+                        $staged += @{ rel = $rel; src = $stageFile; dst = $dstFile }
+                    }
+                    # All downloads passed SHA-256 verification -> commit atomically
+                    $updatedRels = @()
+                    foreach ($st in $staged) {
+                        $dstParent = Split-Path -Parent $st.dst
+                        if (-not (Test-Path $dstParent)) { New-Item -ItemType Directory -Force -Path $dstParent | Out-Null }
+                        Copy-Item -Path $st.src -Destination $st.dst -Force
+                        $updatedRels += $st.rel
+                    }
+                    # Write updated version.json and data/version.js last
+                    [System.IO.File]::WriteAllText((Join-Path $RootDir "version.json"), $remoteText, $Utf8NoBom)
+                    $vJs = "window.__BG3_VERSION__ = " + ($remoteMeta | ConvertTo-Json -Depth 10 -Compress) + ";"
+                    [System.IO.File]::WriteAllText((Join-Path $RootDir "data\version.js"), $vJs, $Utf8NoBom)
+                    $needsRestart = ($updatedRels -contains "bin/server.ps1") -or ($updatedRels -contains "bin/parse_save.ps1")
+                    Send-Json -Ctx $ctx -Obj ([ordered]@{
+                        ok = $true
+                        updatedVersion = [string]$remoteMeta.version
+                        updatedCount = $updatedRels.Count
+                        updatedFiles = $updatedRels
+                        needsRestart = $needsRestart
+                    })
+                } finally {
+                    if (Test-Path $stageDir) { Remove-Item $stageDir -Recurse -Force -ErrorAction SilentlyContinue }
+                }
             }
             else {
                 Send-Response -Ctx $ctx -StatusCode 404 -ContentType "text/plain" -Bytes ($Utf8NoBom.GetBytes("404 Not Found"))

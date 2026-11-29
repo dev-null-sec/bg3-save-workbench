@@ -14,6 +14,7 @@
   <script src="data/builds_db.js?v=2.1.0"></script>
   <script src="data/quest_guides.js?v=2.1.0"></script>
   <script src="data/achievements.js?v=2.1.0"></script>
+  <script src="data/version.js?v=2.1.0"></script>
   <script src="data/demo_snapshot.js?v=2.1.0"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
@@ -841,6 +842,12 @@
     .ach-class-chip.is-hit { color: #86efac; border-color: rgba(110,231,183,0.4); background: rgba(110,231,183,0.12); font-weight: 600; }
     .mat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .mat-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: 6px; background: #0b0f17; border: 1px solid rgba(255,255,255,0.07); }
+    .ver-pill-btn { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; margin-left: 7px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; background: rgba(212,167,84,0.16); color: #fde4a8; border: 1px solid rgba(212,167,84,0.45); transition: all 0.15s ease; }
+    .ver-pill-btn:hover { background: rgba(212,167,84,0.28); border-color: #d4a754; }
+    .ver-new-btn { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; background: rgba(52,211,153,0.18); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.55); transition: all 0.15s ease; }
+    .ver-new-btn:hover { background: rgba(52,211,153,0.3); }
+    .update-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; padding: 9px 14px; border-radius: 8px; background: linear-gradient(90deg, rgba(212,167,84,0.12), rgba(16,21,32,0.92)); border: 1px solid rgba(212,167,84,0.38); font-size: 12.5px; color: #f5e6c4; }
+    .update-banner.is-available { background: linear-gradient(90deg, rgba(52,211,153,0.14), rgba(16,21,32,0.94)); border-color: rgba(52,211,153,0.48); color: #d1fae5; }
     @media (max-width: 768px) {
       .ach-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ach-card-grid, .mat-grid { grid-template-columns: 1fr; }
@@ -902,7 +909,13 @@
     <n-card class="header-card" size="small" :bordered="true" style="margin-bottom: 14px;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
         <div>
-          <h1 class="brand-title">《博德之门3》通用可视化存档工作台 <n-tag size="tiny" type="warning" :bordered="false" style="vertical-align:middle;margin-left:6px;font-weight:600;">v2.1.0</n-tag></h1>
+          <h1 class="brand-title">
+            《博德之门3》通用可视化存档工作台
+            <button class="ver-pill-btn" @click="openUpdateModal" title="查看更新公告 / 检查在线更新">v{{ localVersion }}</button>
+            <button v-if="updateState.hasUpdate" class="ver-new-btn" @click="openUpdateModal" title="点击一键在线更新">
+              🔔 新版 v{{ updateState.remoteVersion }}
+            </button>
+          </h1>
           <n-text depth="3" style="font-size:12.5px;">{{ subHeaderText }}</n-text>
         </div>
         <n-space align="center" :size="8" wrap>
@@ -939,6 +952,34 @@
         </n-space>
       </div>
     </n-card>
+
+    <!-- Slim Dismissible Update / Announcement Banner -->
+    <div v-if="updateState.hasUpdate && !updateState.bannerDismissed" class="update-banner is-available">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
+        <strong>🔔 发现新版本 v{{ updateState.remoteVersion }}</strong>
+        <span v-if="updateState.remote && updateState.remote.title" style="color:#a7f3d0;">— {{ updateState.remote.title }}</span>
+        <n-tag v-if="updateState.changedCount > 0" size="tiny" type="success" :bordered="false">
+          仅需增量同步 {{ updateState.changedCount }} 个文件 ({{ Math.max(1, Math.round(updateState.changedBytes / 1024)) }} KB)
+        </n-tag>
+      </div>
+      <n-space :size="6" align="center">
+        <n-button v-if="isLive && !updateState.requiresFullZip" size="tiny" type="primary" :loading="updateState.applying" @click="applyOnlineUpdate">
+          ⚡ 一键在线更新
+        </n-button>
+        <n-button size="tiny" secondary @click="openUpdateModal">查看更新内容</n-button>
+        <n-button size="tiny" quaternary @click="dismissUpdateBanner">稍后</n-button>
+      </n-space>
+    </div>
+    <div v-else-if="showWhatsNewBanner" class="update-banner">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
+        <strong>📢 v{{ localVersion }} 更新公告</strong>
+        <span style="color:#e6d7b3;">{{ localVersionMeta && localVersionMeta.title ? localVersionMeta.title : '成就防漏独立 Tab、地狱铁全坐标与在线更新已上线' }}</span>
+      </div>
+      <n-space :size="6" align="center">
+        <n-button size="tiny" type="warning" secondary @click="openUpdateModal">查看完整公告</n-button>
+        <n-button size="tiny" quaternary @click="markCurrentVersionSeen">知道了</n-button>
+      </n-space>
+    </div>
 
     <!-- Primary Navigation Tabs -->
     <n-tabs v-model:value="activeTab" type="line" size="large" style="margin-bottom: 14px;">
@@ -2560,6 +2601,103 @@
         <n-empty v-else description="成就防漏数据未加载，请确认 data/achievements.js 存在" />
       </n-tab-pane>
     </n-tabs>
+    <!-- Update Announcement & One-Click Online Updater Modal -->
+    <n-modal v-model:show="updateState.modalOpen" preset="card" :title="updateState.hasUpdate ? ('发现新版本 v' + updateState.remoteVersion + ' · 在线更新') : ('版本公告与在线更新 · v' + localVersion)" style="width: 620px; max-width: 96vw;">
+      <!-- Status Header -->
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:7px;background:#0c1018;border:1px solid rgba(255,255,255,0.08);margin-bottom:12px;">
+        <div>
+          <div style="font-size:13px;font-weight:700;color:#f5ebd6;">
+            当前版本：v{{ localVersion }}
+            <n-tag v-if="updateState.hasUpdate" size="tiny" type="success" :bordered="false" style="margin-left:6px;">最新 v{{ updateState.remoteVersion }}</n-tag>
+            <n-tag v-else-if="updateState.checked && !updateState.offline" size="tiny" type="info" :bordered="false" style="margin-left:6px;">已是最新 ✓</n-tag>
+            <n-tag v-else-if="updateState.offline" size="tiny" type="default" :bordered="false" style="margin-left:6px;">离线模式</n-tag>
+          </div>
+          <div style="font-size:11.5px;color:#8e97a8;margin-top:3px;">
+            <template v-if="updateState.hasUpdate">
+              增量更新仅下载 SHA-256 变更文件，绝不覆盖你的本地标注（user_tags.json）与存档缓存。
+            </template>
+            <template v-else-if="updateState.offline">
+              当前无法连接更新源，不影响全部本地只读解析功能。
+            </template>
+            <template v-else>
+              {{ isLive ? '本地读档版支持在页面内直接一键在线增量更新，无需每次手动下载压缩包。' : '当前为在线网页版，刷新页面即可始终保持最新版本。' }}
+            </template>
+          </div>
+        </div>
+        <n-button v-if="isLive" size="small" secondary :loading="updateState.checking" @click="checkForUpdates(true)">
+          <template #icon><l-icon name="RefreshCw" :size="13" /></template>
+          检查更新
+        </n-button>
+      </div>
+
+      <!-- Update Apply Success Banner -->
+      <n-alert v-if="updateState.appliedOk" type="success" size="small" style="margin-bottom:12px;" :title="'已成功更新至 v' + updateState.appliedVersion + '（同步 ' + updateState.appliedFiles.length + ' 个文件）'">
+        <div v-if="updateState.needsRestart" style="font-size:12px;">本次包含本地服务脚本更新，请关闭终端窗口后重新双击 <b>启动存档工作台.bat</b> 生效。</div>
+        <div v-else style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;">
+          <span style="font-size:12px;">全部页面与图鉴数据已热更新完成，点击右侧立即刷新生效！</span>
+          <n-button size="tiny" type="primary" @click="reloadAfterUpdate">立即刷新页面</n-button>
+        </div>
+      </n-alert>
+
+      <n-alert v-if="updateState.errorMsg" type="error" size="small" style="margin-bottom:12px;">{{ updateState.errorMsg }}</n-alert>
+
+      <!-- Active Release Notes (Remote if update available, otherwise Local) -->
+      <div v-if="activeAnnouncement" style="margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+          <n-tag size="small" type="warning" :bordered="false">v{{ activeAnnouncement.version }}</n-tag>
+          <strong style="color:#f5ebd6;font-size:14px;">{{ activeAnnouncement.title }}</strong>
+          <span v-if="activeAnnouncement.releasedAt" style="font-size:11.5px;color:#7c899e;">{{ activeAnnouncement.releasedAt }}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;padding:10px 12px;border-radius:7px;background:#0e131d;border:1px solid rgba(255,255,255,0.07);font-size:12.5px;color:#e2e8f0;line-height:1.6;">
+          <div v-for="(h, hi) in (activeAnnouncement.highlights || [])" :key="hi">• {{ h }}</div>
+        </div>
+      </div>
+
+      <!-- Action Buttons when Update Available -->
+      <div v-if="updateState.hasUpdate && !updateState.appliedOk" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;padding:10px 12px;border-radius:7px;background:rgba(52,211,153,0.07);border:1px solid rgba(52,211,153,0.3);">
+        <div style="font-size:12px;color:#a7f3d0;">
+          <template v-if="updateState.requiresFullZip">
+            该版本包含底层 .NET 解包器变更，请前往 GitHub Release 下载完整整合包。
+          </template>
+          <template v-else-if="isLive">
+            待同步：<b>{{ updateState.changedCount }}</b> 个变更文件（约 {{ Math.max(1, Math.round(updateState.changedBytes / 1024)) }} KB）
+          </template>
+          <template v-else>
+            请强制刷新网页（Ctrl+F5）加载最新版本。
+          </template>
+        </div>
+        <n-space :size="8">
+          <n-button v-if="isLive && !updateState.requiresFullZip" type="primary" size="small" :loading="updateState.applying" @click="applyOnlineUpdate">
+            ⚡ 一键在线更新
+          </n-button>
+          <a v-if="updateState.remote && updateState.remote.releaseUrl" :href="updateState.remote.releaseUrl" target="_blank" rel="noopener" style="text-decoration:none;">
+            <n-button size="small" secondary>前往 GitHub Release</n-button>
+          </a>
+        </n-space>
+      </div>
+
+      <!-- Historical Changelog -->
+      <div v-if="activeAnnouncement && activeAnnouncement.history && activeAnnouncement.history.length" style="margin-top:8px;">
+        <div style="font-size:12px;font-weight:700;color:#8e97a8;margin-bottom:6px;">历史版本更新记录</div>
+        <div style="max-height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding-right:4px;">
+          <div v-for="hv in activeAnnouncement.history" :key="hv.version" style="padding:8px 10px;border-radius:6px;background:#0b0f17;border:1px solid rgba(255,255,255,0.06);">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
+              <n-tag size="tiny" :bordered="false" type="default">v{{ hv.version }}</n-tag>
+              <strong style="font-size:12px;color:#d6deec;">{{ hv.title }}</strong>
+              <span style="font-size:11px;color:#6b768c;">{{ hv.date }}</span>
+            </div>
+            <div style="font-size:11.5px;color:#9aa3b2;line-height:1.5;">{{ hv.summary }}</div>
+          </div>
+        </div>
+      </div>
+
+      <template #footer>
+        <n-space justify="end">
+          <n-button size="small" secondary @click="closeUpdateModal">知道了</n-button>
+        </n-space>
+      </template>
+    </n-modal>
+
     <!-- Visual Equipment Picker Modal (for Smart BD Planner) -->
     <n-modal
       v-model:show="slotPicker.open"
@@ -2717,6 +2855,8 @@
   const LS_LOADOUT_STAGE_KEY = "bg3_workbench_loadout_stage_v1";
   const LS_ACH_KEY = "bg3_workbench_achievements_v1";
   const LS_ACH_PINS_KEY = "bg3_workbench_ach_pins_v1";
+  const LS_SEEN_VER_KEY = "bg3_workbench_seen_ver_v1";
+  const APP_FALLBACK_VERSION = "2.1.0";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -2852,6 +2992,112 @@
       const thumbUrl = ref("");
       const checklistFallback = ref(window.__BG3_CHECKLIST__ || null);
       const achDb = ref(window.__BG3_ACHIEVEMENTS__ || null);
+      const localVersionMeta = ref(window.__BG3_VERSION__ || null);
+      const localVersion = computed(() => (localVersionMeta.value && localVersionMeta.value.version) ? localVersionMeta.value.version : APP_FALLBACK_VERSION);
+      const seenVersion = ref((() => { try { return localStorage.getItem(LS_SEEN_VER_KEY) || ""; } catch { return ""; } })());
+      const updateState = reactive({
+        modalOpen: false,
+        checking: false,
+        checked: false,
+        offline: false,
+        hasUpdate: false,
+        requiresFullZip: false,
+        remoteVersion: "",
+        changedCount: 0,
+        changedBytes: 0,
+        remote: null,
+        bannerDismissed: false,
+        applying: false,
+        appliedOk: false,
+        appliedVersion: "",
+        appliedFiles: [],
+        needsRestart: false,
+        errorMsg: ""
+      });
+      const showWhatsNewBanner = computed(() => {
+        if (updateState.hasUpdate) return false;
+        return !!(localVersionMeta.value && localVersion.value && seenVersion.value !== localVersion.value);
+      });
+      const activeAnnouncement = computed(() => {
+        if (updateState.hasUpdate && updateState.remote) return updateState.remote;
+        return localVersionMeta.value || updateState.remote || null;
+      });
+      function markCurrentVersionSeen() {
+        seenVersion.value = localVersion.value;
+        try { localStorage.setItem(LS_SEEN_VER_KEY, localVersion.value); } catch {}
+      }
+      function dismissUpdateBanner() {
+        updateState.bannerDismissed = true;
+      }
+      function openUpdateModal() {
+        updateState.modalOpen = true;
+        updateState.errorMsg = "";
+      }
+      function closeUpdateModal() {
+        updateState.modalOpen = false;
+        if (!updateState.hasUpdate) markCurrentVersionSeen();
+      }
+      async function checkForUpdates(manual = false) {
+        if (!isLive.value) {
+          if (manual) message.info("在线网页版刷新页面即自动保持最新");
+          return;
+        }
+        updateState.checking = true;
+        updateState.errorMsg = "";
+        try {
+          const r = await fetch("/api/update/check?t=" + Date.now());
+          const j = await r.json();
+          updateState.checked = true;
+          if (j.local) localVersionMeta.value = j.local;
+          if (!j.ok) {
+            updateState.offline = !!j.offline;
+            if (manual) message.warning(j.error || "暂时无法连接更新源，离线功能不受影响");
+            return;
+          }
+          updateState.offline = false;
+          updateState.hasUpdate = !!j.hasUpdate;
+          updateState.requiresFullZip = !!j.requiresFullZip;
+          updateState.remoteVersion = j.remoteVersion || "";
+          updateState.changedCount = Number(j.changedCount) || 0;
+          updateState.changedBytes = Number(j.changedBytes) || 0;
+          updateState.remote = j.remote || null;
+          if (manual) {
+            if (j.hasUpdate) message.success(`发现新版本 v${j.remoteVersion}！`);
+            else message.success(`当前已是最新版本 v${localVersion.value}`);
+          }
+        } catch (e) {
+          updateState.offline = true;
+          if (manual) message.warning("检查更新失败，请稍后重试");
+        } finally {
+          updateState.checking = false;
+        }
+      }
+      async function applyOnlineUpdate() {
+        if (!isLive.value || updateState.applying) return;
+        updateState.applying = true;
+        updateState.errorMsg = "";
+        updateState.appliedOk = false;
+        try {
+          const r = await fetch("/api/update/apply", { method: "POST" });
+          const j = await r.json();
+          if (!j.ok) throw new Error(j.error || "更新失败");
+          updateState.appliedOk = true;
+          updateState.appliedVersion = j.updatedVersion || updateState.remoteVersion;
+          updateState.appliedFiles = Array.isArray(j.updatedFiles) ? j.updatedFiles : [];
+          updateState.needsRestart = !!j.needsRestart;
+          updateState.hasUpdate = false;
+          updateState.modalOpen = true;
+          message.success(`成功更新至 v${updateState.appliedVersion}！`);
+        } catch (e) {
+          updateState.errorMsg = "在线更新失败：" + (e.message || e);
+          updateState.modalOpen = true;
+        } finally {
+          updateState.applying = false;
+        }
+      }
+      function reloadAfterUpdate() {
+        location.href = location.pathname + "?v=" + Date.now();
+      }
       const catalog = ref(Array.isArray(window.__BG3_CATALOG__) ? window.__BG3_CATALOG__ : []);
 
       const savedUT = loadJsonLS(LS_USERTAGS_KEY, { items: {}, customTags: [] });
@@ -4913,8 +5159,10 @@
                   diffPathB.value = sj.saves[0].path;
                   diffPathA.value = sj.saves.length > 1 ? sj.saves[1].path : sj.saves[0].path;
                   await loadSave(sj.saves[0].path, false);
+                  checkForUpdates(false);
                   return;
                 }
+                checkForUpdates(false);
               }
             }
           } catch (e) {
@@ -4973,6 +5221,9 @@
         setManualCheck, openTagModal, addCustomTag, saveModal, resetModalOverride,
         exportUserTags, triggerImportTags, onImportTagsFile,
         achDb, achChecks, achPins, achSubView, showMaterialsPanel, showKarlachIron,
+        localVersion, localVersionMeta, updateState, showWhatsNewBanner, activeAnnouncement,
+        openUpdateModal, closeUpdateModal, dismissUpdateBanner, markCurrentVersionSeen,
+        checkForUpdates, applyOnlineUpdate, reloadAfterUpdate,
         toggleAchCheck, toggleAchPin, isAchRowExpanded, toggleAchRow, setAllAchExpanded, resetAchGroup,
         achTieflingAct, achTieflingOnlyTodo, achChallengeCat, achChallengeOnlyTodo,
         isDarkUrgeSave, tieflingStepsEvaluated, filteredTieflingSteps, tieflingStats,
