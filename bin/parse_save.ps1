@@ -220,7 +220,7 @@ function Parse-SingleSave {
     if ((-not $ForceParse) -and (Test-Path $parsedJsonPath)) {
         try {
             $cachedObj = [System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json
-            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 6) {
+            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 7) {
                 return $cachedObj
             }
         } catch {}
@@ -573,6 +573,11 @@ function Parse-SingleSave {
         if ($ownerKind -ne "world") {
             if (-not $ownedByStats.ContainsKey($it.stats)) { $ownedByStats[$it.stats] = New-Object System.Collections.ArrayList }
             [void]$ownedByStats[$it.stats].Add($ownerLabel)
+            # Upgraded / quest-evolved item aliases so upgraded items still count as owned
+            if ($it.stats -in @("WYR_MonkAmulet_Amulet_AfterCombat","WYR_MonkAmulet_Amulet_NoGhost")) {
+                if (-not $ownedByStats.ContainsKey("UND_MonkAmulet_Amulet")) { $ownedByStats["UND_MonkAmulet_Amulet"] = New-Object System.Collections.ArrayList }
+                [void]$ownedByStats["UND_MonkAmulet_Amulet"].Add($ownerLabel)
+            }
             # Filter out clutter like generic keys/junk unless magic/unique/notable
             $isNotable = ($it.type -eq "Unique") -or ($rarity -in @("Uncommon","Rare","VeryRare","Legendary")) -or ($it.stats -match "^(MAG_|UNI_|ORI_|DEN_|GOB_|PLA_|FOR_|UND_|CRE_|SHA_|WYR_|LOW_|SCL_|TWN_|HAV_|MOO_|ACT1_|QUEST_|HAG_)")
             if ($isNotable -and $it.stats -notmatch "^(OBJ_|CONS_|FOOD_|ALCH_|LOOT_|ARM_Camp_|ARM_Underwear_)") {
@@ -875,7 +880,7 @@ function Parse-SingleSave {
     $waypointsZh = @($uniqueWaypoints | ForEach-Object { if ($WaypointZhMap.ContainsKey($_)) { $WaypointZhMap[$_] } else { $_ } })
 
     $result = [ordered]@{
-        schemaVersion = 6
+        schemaVersion = 7
         cacheKey = $key
         saveName = $saveInfo."Save Name"
         folderName = $fi.Directory.Name

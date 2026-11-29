@@ -9,11 +9,11 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js"></script>
-  <script src="data/guide_checklist.js"></script>
-  <script src="data/builds_db.js"></script>
-  <script src="data/quest_guides.js"></script>
-  <script src="data/demo_snapshot.js"></script>
+  <script src="data/catalog.js?v=2.0.1"></script>
+  <script src="data/guide_checklist.js?v=2.0.1"></script>
+  <script src="data/builds_db.js?v=2.0.1"></script>
+  <script src="data/quest_guides.js?v=2.0.1"></script>
+  <script src="data/demo_snapshot.js?v=2.0.1"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -867,7 +867,7 @@
     <n-card class="header-card" size="small" :bordered="true" style="margin-bottom: 14px;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
         <div>
-          <h1 class="brand-title">《博德之门3》通用可视化存档工作台</h1>
+          <h1 class="brand-title">《博德之门3》通用可视化存档工作台 <n-tag size="tiny" type="warning" :bordered="false" style="vertical-align:middle;margin-left:6px;font-weight:600;">v2.0.1</n-tag></h1>
           <n-text depth="3" style="font-size:12.5px;">{{ subHeaderText }}</n-text>
         </div>
         <n-space align="center" :size="8" wrap>
@@ -1123,7 +1123,7 @@
           <n-empty description="当前处于纯图鉴空白规划模式（零持有记录，适合对照自身游戏手动勾选）">
             <template #extra>
               <n-space justify="center" wrap>
-                <n-button type="primary" @click="activeTab = 'catalog'">浏览 572 件全装备与商人图鉴</n-button>
+                <n-button type="primary" @click="activeTab = 'catalog'">浏览 {{ catalog.length }} 件全装备与商人图鉴</n-button>
                 <n-button secondary @click="activeTab = 'loadout'">打开 4 人配装沙盘</n-button>
                 <n-button v-if="hasStaticDemo" type="warning" secondary @click="toggleStaticSaveMode">载入示例荣誉存档预览</n-button>
               </n-space>
@@ -2392,7 +2392,7 @@
 
       const subHeaderText = computed(() => {
         if (currentSave.value) return "全量装备地区图鉴 · 核心必拿 & 多流派标签体系 · 任务进度 & 存档查漏对比";
-        return "纯图鉴与手动规划模式（未检测到本地存档或处于静态预览）；572 件全装备图鉴、流派标签与手动勾选均可直接使用。";
+        return `纯图鉴与手动规划模式（未检测到本地存档或处于静态预览）；${catalog.value.length} 件全装备图鉴、流派标签与手动勾选均可直接使用。`;
       });
       const connTagType = computed(() => isLive.value ? "success" : (isDemoMode.value ? "info" : "warning"));
       const connPillText = computed(() => {
@@ -2661,7 +2661,7 @@
       }
 
       const ICON_PX = 46;
-      const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg" };
+      const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=2.0.1" };
       function getIconStyle(it, sizePx = ICON_PX) {
         if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
         const cols = SPRITE_META.cols || 24;
@@ -2670,7 +2670,7 @@
         const r = it.spr[1] || 0;
         const px = sizePx || ICON_PX;
         return {
-          backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg'}")`,
+          backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=2.0.1'}")`,
           backgroundSize: `${cols * px}px ${rows * px}px`,
           backgroundPosition: `${-c * px}px ${-r * px}px`
         };
