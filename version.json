@@ -22,7 +22,7 @@
                     {
                         "version":  "2.0.1",
                         "date":  "2026-11-29",
-                        "title":  "盒友捉虫：图鉴全量核验与补全",
+                        "title":  "图鉴全量核验与补全",
                         "summary":  "清理歌唱之剑/坚韧之靴/穿刺者 3 件废案，补齐粉碎机之戒、速度之靴、矮人板条甲、俄耳甫斯之锤等 14 件真实装备及官方原版图标。"
                     },
                     {
@@ -50,8 +50,8 @@
                   },
                   {
                       "path":  "bin/server.ps1",
-                      "size":  29173,
-                      "sha256":  "8603df8b8173eddbd7edfea996f6655fe49f52647f768a9bd7e48acd68cc7dc1"
+                      "size":  30092,
+                      "sha256":  "686920aabd3fd855490b0f4ac86cfc2dabe49994a940f2e1c945fb94085558c7"
                   },
                   {
                       "path":  "data/achievements.js",

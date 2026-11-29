@@ -52,7 +52,25 @@ function Invoke-HttpDownloadBytes {
     $req.Timeout = $TimeoutMs
     $req.ReadWriteTimeout = $TimeoutMs
     $req.UserAgent = "BG3-Save-Workbench-Updater/2.1"
-    $resp = $req.GetResponse()
+    # Respect HTTPS_PROXY / HTTP_PROXY env vars first, otherwise auto-use Windows system proxy (Clash/v2rayN/etc.)
+    $envProxy = if ($env:HTTPS_PROXY) { $env:HTTPS_PROXY } elseif ($env:https_proxy) { $env:https_proxy } elseif ($env:HTTP_PROXY) { $env:HTTP_PROXY } elseif ($env:http_proxy) { $env:http_proxy } else { "" }
+    if ($envProxy -and $envProxy -match '^https?://') {
+        $req.Proxy = New-Object System.Net.WebProxy($envProxy, $true)
+    } else {
+        $sysProxy = [System.Net.WebRequest]::GetSystemWebProxy()
+        $sysProxy.Credentials = [System.Net.CredentialCache]::DefaultNetworkCredentials
+        $req.Proxy = $sysProxy
+    }
+    try {
+        $resp = $req.GetResponse()
+    } catch [System.Net.WebException] {
+        $we = $_.Exception
+        if ($we.Response) {
+            $code = [int]$we.Response.StatusCode
+            throw "HTTP $code ($($we.Response.StatusDescription))"
+        }
+        throw $we.Message
+    }
     try {
         $st = $resp.GetResponseStream()
         $ms = New-Object System.IO.MemoryStream
