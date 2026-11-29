@@ -9,11 +9,12 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.0.1"></script>
-  <script src="data/guide_checklist.js?v=2.0.1"></script>
-  <script src="data/builds_db.js?v=2.0.1"></script>
-  <script src="data/quest_guides.js?v=2.0.1"></script>
-  <script src="data/demo_snapshot.js?v=2.0.1"></script>
+  <script src="data/catalog.js?v=2.1.0"></script>
+  <script src="data/guide_checklist.js?v=2.1.0"></script>
+  <script src="data/builds_db.js?v=2.1.0"></script>
+  <script src="data/quest_guides.js?v=2.1.0"></script>
+  <script src="data/achievements.js?v=2.1.0"></script>
+  <script src="data/demo_snapshot.js?v=2.1.0"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -808,7 +809,41 @@
     .inv-owner-sel { width: 170px; max-width: 100%; }
     .inv-search-in { width: 220px; max-width: 100%; }
     .mobile-scroll-x { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .ach-kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; margin-bottom: 14px; }
+    .ach-kpi-box { background: #101520; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 10px 12px; cursor: pointer; transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease; position: relative; }
+    .ach-kpi-box:hover { border-color: rgba(212,167,84,0.45); background: #141a28; transform: translateY(-1px); }
+    .ach-kpi-box.is-active { border-color: #d4a754 !important; background: rgba(212,167,84,0.11) !important; box-shadow: 0 0 0 1px rgba(212,167,84,0.35), 0 6px 18px rgba(0,0,0,0.35); }
+    .ach-kpi-box.is-active::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px; background: #d4a754; border-radius: 2px; }
+    .ach-kpi-box.is-warn { border-color: rgba(248,113,113,0.45); background: rgba(248,113,113,0.06); }
+    .ach-kpi-box.is-ok { border-color: rgba(110,231,183,0.35); background: rgba(110,231,183,0.05); }
+    .ach-kpi-label { font-size: 11.5px; color: #9aa3b2; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .ach-kpi-val { font-size: 18px; font-weight: 800; color: #f7eed9; font-variant-numeric: tabular-nums; }
+    .ach-kpi-sub { font-size: 11px; color: #8e97a8; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ach-step-row { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border-radius: 8px; background: #0e131d; border: 1px solid rgba(255,255,255,0.07); transition: border-color 0.15s ease, background 0.15s ease; }
+    .ach-step-row:hover { border-color: rgba(212,167,84,0.32); }
+    .ach-step-row.is-done { background: rgba(110,231,183,0.04); border-color: rgba(110,231,183,0.24); }
+    .ach-step-row.is-fail { background: rgba(248,113,113,0.08); border-color: rgba(248,113,113,0.52); }
+    .ach-step-row.is-skip { opacity: 0.62; }
+    .ach-step-hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+    .ach-step-body { margin-top: 7px; padding-top: 7px; border-top: 1px dashed rgba(255,255,255,0.08); }
+    .ach-step-chk { margin-top: 2px; accent-color: #d4a754; width: 15px; height: 15px; cursor: pointer; flex-shrink: 0; }
+    .ach-pin-btn { background: transparent; border: 1px solid rgba(255,255,255,0.12); color: #7c899e; border-radius: 4px; padding: 1px 6px; font-size: 11px; cursor: pointer; transition: all 0.15s ease; }
+    .ach-pin-btn:hover { color: #fde4a8; border-color: rgba(212,167,84,0.5); }
+    .ach-pin-btn.is-pinned { color: #fde4a8; background: rgba(212,167,84,0.18); border-color: rgba(212,167,84,0.65); font-weight: 600; }
+    .ach-danger-line { margin-top: 5px; font-size: 11.5px; color: #fca5a5; background: rgba(248,113,113,0.09); border-left: 2px solid #f87171; padding: 4px 8px; border-radius: 0 4px 4px 0; line-height: 1.5; }
+    .ach-coexist-box { margin-bottom: 10px; padding: 9px 12px; border-radius: 7px; background: rgba(212,167,84,0.08); border: 1px solid rgba(212,167,84,0.32); font-size: 12px; color: #f5e6c4; line-height: 1.55; }
+    .ach-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .ach-audit-card { background: #0e131d; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 11px 13px; display: flex; flex-direction: column; gap: 6px; transition: border-color 0.15s ease; }
+    .ach-audit-card:hover { border-color: rgba(212,167,84,0.32); }
+    .ach-audit-card.is-ok { border-color: rgba(110,231,183,0.35); background: rgba(110,231,183,0.04); }
+    .ach-audit-card.is-fail { border-color: rgba(248,113,113,0.45); background: rgba(248,113,113,0.06); }
+    .ach-class-chip { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 11px; margin: 2px 3px 2px 0; border: 1px solid rgba(255,255,255,0.1); color: #8e97a8; background: rgba(255,255,255,0.03); }
+    .ach-class-chip.is-hit { color: #86efac; border-color: rgba(110,231,183,0.4); background: rgba(110,231,183,0.12); font-weight: 600; }
+    .mat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .mat-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: 6px; background: #0b0f17; border: 1px solid rgba(255,255,255,0.07); }
     @media (max-width: 768px) {
+      .ach-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ach-card-grid, .mat-grid { grid-template-columns: 1fr; }
       .app-shell { padding: 10px 10px 30px; }
       .brand-title { font-size: 16.5px; }
       .header-save-select, .diff-sel, .quest-seg, .quest-search, .inv-owner-sel, .inv-search-in {
@@ -867,7 +902,7 @@
     <n-card class="header-card" size="small" :bordered="true" style="margin-bottom: 14px;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
         <div>
-          <h1 class="brand-title">《博德之门3》通用可视化存档工作台 <n-tag size="tiny" type="warning" :bordered="false" style="vertical-align:middle;margin-left:6px;font-weight:600;">v2.0.1</n-tag></h1>
+          <h1 class="brand-title">《博德之门3》通用可视化存档工作台 <n-tag size="tiny" type="warning" :bordered="false" style="vertical-align:middle;margin-left:6px;font-weight:600;">v2.1.0</n-tag></h1>
           <n-text depth="3" style="font-size:12.5px;">{{ subHeaderText }}</n-text>
         </div>
         <n-space align="center" :size="8" wrap>
@@ -1123,7 +1158,7 @@
           <n-empty description="当前处于纯图鉴空白规划模式（零持有记录，适合对照自身游戏手动勾选）">
             <template #extra>
               <n-space justify="center" wrap>
-                <n-button type="primary" @click="activeTab = 'catalog'">浏览 {{ catalog.length }} 件全装备与商人图鉴</n-button>
+                <n-button type="primary" @click="activeTab = 'catalog'">浏览 {{ overviewStats.total }} 件全装备与商人图鉴</n-button>
                 <n-button secondary @click="activeTab = 'loadout'">打开 4 人配装沙盘</n-button>
                 <n-button v-if="hasStaticDemo" type="warning" secondary @click="toggleStaticSaveMode">载入示例荣誉存档预览</n-button>
               </n-space>
@@ -1664,6 +1699,55 @@
             </n-grid>
           </n-card>
 
+          <!-- Key Crafting Materials Coordinates: Infernal Iron & Mithral Ore -->
+          <n-card v-if="achDb && achDb.keyMaterials" size="small" style="margin-bottom: 14px;">
+            <template #header>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;cursor:pointer;" @click="showMaterialsPanel = !showMaterialsPanel">
+                <l-icon name="Flame" :size="15" style="color:#f59e0b;" />
+                <span>关键锻造材料坐标 · 地狱铁（8 处）&amp; 秘银矿脉（2 处）</span>
+                <n-tag v-if="currentSave && currentSave.keyMaterials" size="tiny" type="warning" :bordered="false">
+                  包/箱现有：地狱铁 {{ currentSave.keyMaterials.infernalIronOwned || 0 }} 块 · 秘银矿 {{ currentSave.keyMaterials.mithralOreOwned || 0 }} 块
+                </n-tag>
+              </div>
+            </template>
+            <template #header-extra>
+              <n-button size="tiny" secondary @click="showMaterialsPanel = !showMaterialsPanel">
+                {{ showMaterialsPanel ? '收起坐标 ▴' : '展开全部坐标 ▾' }}
+              </n-button>
+            </template>
+            <div v-if="!showMaterialsPanel" style="font-size:12px;color:#9aa3b2;">
+              用于卡菈克引擎升级（需 2 块）、Act 2 戴摩锻造幽狱套（需 3 块）及复仇之炉打造双精金甲（全游戏仅 2 块秘银矿）。点击右上角展开一键复制全部坐标。
+            </div>
+            <div v-else>
+              <div style="font-size:12.5px;font-weight:700;color:#fde4a8;margin-bottom:6px;">🔥 地狱铁 / 地狱合金（点击坐标一键复制）</div>
+              <div class="mat-grid" style="margin-bottom:12px;">
+                <div v-for="m in achDb.keyMaterials.infernalIron" :key="m.id" class="mat-item">
+                  <div style="min-width:0;">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px;">
+                      <n-tag size="tiny" type="info" :bordered="false">{{ m.act }}</n-tag>
+                      <strong style="font-size:12.5px;color:#f5ebd6;">{{ m.where }}</strong>
+                    </div>
+                    <div style="font-size:11.5px;color:#9aa3b2;">{{ m.note }}</div>
+                  </div>
+                  <span class="coord-pill" style="flex-shrink:0;" title="点击复制坐标" @click="copyCoord(m.coords)">📍 {{ m.coords }}</span>
+                </div>
+              </div>
+              <div style="font-size:12.5px;font-weight:700;color:#93c5fd;margin-bottom:6px;">⚒️ 秘银矿脉（复仇之炉古代熔炉，全游戏仅 2 块）</div>
+              <div class="mat-grid">
+                <div v-for="m in achDb.keyMaterials.mithralOre" :key="m.id" class="mat-item">
+                  <div style="min-width:0;">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px;">
+                      <n-tag size="tiny" type="info" :bordered="false">{{ m.act }}</n-tag>
+                      <strong style="font-size:12.5px;color:#f5ebd6;">{{ m.where }}</strong>
+                    </div>
+                    <div style="font-size:11.5px;color:#9aa3b2;">{{ m.note }}</div>
+                  </div>
+                  <span class="coord-pill" style="flex-shrink:0;" title="点击复制坐标" @click="copyCoord(m.coords)">📍 {{ m.coords }}</span>
+                </div>
+              </div>
+            </div>
+          </n-card>
+
           <!-- High-Value Milestones -->
           <n-card size="small" style="margin-bottom: 14px;">
             <template #header>主线/支线高价值易漏节点（自动关联存档任务与物品检测）</template>
@@ -2034,8 +2118,448 @@
           </div>
         </n-card>
       </n-tab-pane>
-    </n-tabs>
 
+      <!-- Tab: Achievements Missable Tracker -->
+      <n-tab-pane name="achievements" tab="成就防漏">
+        <template #tab>
+          <n-space align="center" :size="6">
+            <l-icon name="Trophy" :size="15" />
+            <span>成就防漏</span>
+          </n-space>
+        </template>
+
+        <template v-if="achDb">
+          <!-- Interactive 5-Card Sub-View Switcher (click any card to focus on that topic) -->
+          <div class="ach-kpi-grid">
+            <div
+              class="ach-kpi-box"
+              :class="{ 'is-active': achSubView === 'tiefling', 'is-warn': tieflingStats.failCount > 0, 'is-ok': tieflingStats.failCount === 0 && tieflingStats.done === tieflingStats.total }"
+              @click="achSubView = 'tiefling'"
+            >
+              <div class="ach-kpi-label">
+                <span>🏆 无人掉队</span>
+                <n-tag v-if="tieflingStats.failCount > 0" size="tiny" type="error" :bordered="false">翻车⚠</n-tag>
+                <n-tag v-else-if="isDarkUrgeSave" size="tiny" type="warning" :bordered="false">邪念</n-tag>
+              </div>
+              <div class="ach-kpi-val">{{ tieflingStats.done }} / {{ tieflingStats.total }}</div>
+              <div class="ach-kpi-sub">{{ currentSave ? ('存档自动确认 ' + tieflingStats.autoOkCount + ' 项') : '点击查看三幕提夫林防漏' }}</div>
+            </div>
+
+            <div
+              class="ach-kpi-box"
+              :class="{ 'is-active': achSubView === 'sazza', 'is-warn': sazzaStats.failCount > 0, 'is-ok': sazzaStats.failCount === 0 && sazzaStats.done === sazzaStats.total }"
+              @click="achSubView = 'sazza'"
+            >
+              <div class="ach-kpi-label">
+                <span>⛓️ 放了她！</span>
+                <n-tag v-if="sazzaStats.failCount > 0" size="tiny" type="error" :bordered="false">已断</n-tag>
+              </div>
+              <div class="ach-kpi-val">{{ sazzaStats.done }} / {{ sazzaStats.total }}</div>
+              <div class="ach-kpi-sub">萨扎三救 · 含共存路线</div>
+            </div>
+
+            <div
+              class="ach-kpi-box"
+              :class="{ 'is-active': achSubView === 'audit', 'is-warn': honourAuditSummary.fail, 'is-ok': honourAuditSummary.ok }"
+              @click="achSubView = 'audit'"
+            >
+              <div class="ach-kpi-label">
+                <span>🔍 存档体检</span>
+                <n-tag size="tiny" :type="honourAuditSummary.tagType" :bordered="false">{{ honourAuditSummary.badge }}</n-tag>
+              </div>
+              <div class="ach-kpi-val" style="font-size:15px;margin-top:2px;">{{ honourAuditSummary.label }}</div>
+              <div class="ach-kpi-sub">金骰子 / 万金油 / 铲子 / 卡菈克</div>
+            </div>
+
+            <div
+              class="ach-kpi-box"
+              :class="{ 'is-active': achSubView === 'challenges', 'is-ok': challengeStats.done === challengeStats.total }"
+              @click="achSubView = 'challenges'"
+            >
+              <div class="ach-kpi-label">
+                <span>⚔️ Boss &amp; 累计</span>
+                <n-tag v-if="challengeStats.defeatedCount > 0" size="tiny" type="info" :bordered="false">已破 {{ challengeStats.defeatedCount }}</n-tag>
+              </div>
+              <div class="ach-kpi-val">{{ challengeStats.done }} / {{ challengeStats.total }}</div>
+              <div class="ach-kpi-sub">7 Boss 挑战 + 书呆子/卖艺/全酒</div>
+            </div>
+
+            <div
+              class="ach-kpi-box"
+              :class="{ 'is-active': achSubView === 'pinned' }"
+              @click="achSubView = 'pinned'"
+            >
+              <div class="ach-kpi-label">
+                <span>⭐ 本档重点追踪</span>
+              </div>
+              <div class="ach-kpi-val">{{ pinnedAchievementsList.length }} 项</div>
+              <div class="ach-kpi-sub">给想做的成就点 ★ 即可集中盯梢</div>
+            </div>
+          </div>
+
+          <!-- Sub-view 1: Leave No One Behind (无人掉队) -->
+          <n-card v-if="achSubView === 'tiefling'" size="small" style="border-top:2px solid #d4a754;">
+            <template #header>
+              <n-space align="center" :size="8" wrap>
+                <l-icon name="ShieldAlert" :size="16" style="color:#f5c76e;" />
+                <span>「{{ achDb.tieflingTrack.zh }}」三幕提夫林防漏清单</span>
+                <span class="notranslate" translate="no" style="font-size:12px;color:#8e97a8;font-weight:400;">{{ achDb.tieflingTrack.en }}</span>
+                <n-tag size="tiny" :type="tieflingStats.failCount > 0 ? 'error' : (tieflingStats.done === tieflingStats.total ? 'success' : 'warning')" :bordered="false">
+                  {{ tieflingStats.done }} / {{ tieflingStats.total }}
+                </n-tag>
+                <button class="ach-pin-btn" :class="{ 'is-pinned': achPins[achDb.tieflingTrack.id] }" @click.stop="toggleAchPin(achDb.tieflingTrack.id)">
+                  {{ achPins[achDb.tieflingTrack.id] ? '★ 已重点追踪' : '☆ 加入本档目标' }}
+                </button>
+              </n-space>
+            </template>
+            <template #header-extra>
+              <n-space :size="6">
+                <n-button size="tiny" secondary @click="setAllAchExpanded(achDb.tieflingTrack.steps.map(s => s.id), true)">全部展开</n-button>
+                <n-button size="tiny" secondary @click="setAllAchExpanded(achDb.tieflingTrack.steps.map(s => s.id), false)">全部收起</n-button>
+                <n-button size="tiny" secondary @click="resetAchGroup(achDb.tieflingTrack.steps.map(s => s.id))">
+                  <template #icon><l-icon name="RotateCcw" :size="12" /></template>
+                  清空勾选
+                </n-button>
+              </n-space>
+            </template>
+
+            <div style="font-size:12px;color:#aeb8c9;line-height:1.55;margin-bottom:10px;padding:7px 10px;border-radius:6px;background:#0c1018;border:1px solid rgba(255,255,255,0.06);">
+              {{ achDb.tieflingTrack.summary }}（点击任意条目可展开/收起详细攻略与翻车红线；已完成项默认收起保持清爽）
+            </div>
+
+            <n-progress
+              type="line"
+              :percentage="tieflingStats.total ? Math.round((tieflingStats.done / tieflingStats.total) * 100) : 0"
+              :color="tieflingStats.failCount > 0 ? '#f87171' : '#d4a754'"
+              rail-color="#1b2130"
+              :height="7"
+              style="margin-bottom:10px;"
+            />
+
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <n-space :size="6" wrap>
+                <n-button v-for="a in ['ALL','第一幕','第二幕','第三幕']" :key="a" size="tiny" :type="achTieflingAct === a ? 'primary' : 'default'" secondary @click="achTieflingAct = a">
+                  {{ a === 'ALL' ? '全部三幕 (' + tieflingStats.total + ')' : a }}
+                </n-button>
+              </n-space>
+              <label class="ui-chk">
+                <input type="checkbox" v-model="achTieflingOnlyTodo" />
+                <span>仅看未完成 / 翻车项</span>
+              </label>
+            </div>
+
+            <n-empty v-if="filteredTieflingSteps.length === 0" description="当前筛选条件下全部节点均已完成！" style="padding:18px 0;" />
+            <div v-else style="display:flex;flex-direction:column;gap:7px;">
+              <div
+                v-for="st in filteredTieflingSteps"
+                :key="st.id"
+                class="ach-step-row"
+                :class="{ 'is-fail': st.auto.state === 'fail', 'is-done': st.auto.state !== 'fail' && st.effectiveDone, 'is-skip': st.skippedNonDurge }"
+              >
+                <input
+                  type="checkbox"
+                  class="ach-step-chk"
+                  :checked="!!achChecks[st.id] || st.auto.state === 'ok' || st.skippedNonDurge"
+                  @change="toggleAchCheck(st.id)"
+                />
+                <div style="flex:1;min-width:0;">
+                  <div class="ach-step-hd" @click="toggleAchRow(st.id, st.auto.state === 'fail')">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <n-tag size="tiny" :bordered="false" type="info">{{ st.act }}</n-tag>
+                      <strong style="color:#f5ebd6;font-size:13px;">{{ st.name }}</strong>
+                      <span class="ui-pill ui-pill-slot">{{ st.npc }}</span>
+                      <n-tag v-if="st.darkUrgeOnly" size="tiny" :type="isDarkUrgeSave ? 'error' : 'default'" :bordered="false">
+                        {{ isDarkUrgeSave ? '⚠ 邪念必做' : '仅邪念' }}
+                      </n-tag>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                      <span v-if="st.coords" class="coord-pill" title="点击复制坐标" @click.stop="copyCoord(st.coords)">📍 {{ st.coords }}</span>
+                      <n-tag v-if="st.auto.state === 'fail'" size="tiny" type="error" :bordered="false">⚠ 检测到翻车</n-tag>
+                      <n-tag v-else-if="st.auto.state === 'ok'" size="tiny" type="success" :bordered="false">✓ 存档已确认</n-tag>
+                      <n-tag v-else-if="st.skippedNonDurge" size="tiny" type="default" :bordered="false">非邪念跳过</n-tag>
+                      <n-tag v-else-if="achChecks[st.id]" size="tiny" type="success" :bordered="false">✓ 手动已勾</n-tag>
+                      <n-tag v-else size="tiny" type="warning" :bordered="false">待确认</n-tag>
+                      <span style="font-size:11px;color:#7c899e;">{{ isAchRowExpanded(st.id, st.auto.state === 'fail') ? '收起 ▴' : '详情 ▾' }}</span>
+                    </div>
+                  </div>
+                  <div v-if="isAchRowExpanded(st.id, st.auto.state === 'fail')" class="ach-step-body">
+                    <div style="font-size:12px;color:#9aa3b2;margin-bottom:4px;">
+                      位置：<span style="color:#d6deec;">{{ st.where }}</span>
+                      <span v-if="st.auto.detail" style="margin-left:10px;color:#7dd3fc;">（存档日志：{{ st.auto.detail }}）</span>
+                    </div>
+                    <div style="font-size:12.5px;color:#e2e8f0;line-height:1.55;">{{ st.tip }}</div>
+                    <div v-if="st.danger" class="ach-danger-line">🚨 翻车红线：{{ st.danger }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </n-card>
+
+          <!-- Sub-view 2: She Cannot be Caged! (放了她！萨扎三救) -->
+          <n-card v-else-if="achSubView === 'sazza'" size="small" style="border-top:2px solid #d4a754;">
+            <template #header>
+              <n-space align="center" :size="8" wrap>
+                <l-icon name="Lock" :size="16" style="color:#e4bc6f;" />
+                <span>「{{ achDb.sazzaTrack.zh }}」地精萨扎三次营救</span>
+                <span class="notranslate" translate="no" style="font-size:12px;color:#8e97a8;font-weight:400;">{{ achDb.sazzaTrack.en }}</span>
+                <n-tag size="tiny" :type="sazzaStats.failCount > 0 ? 'error' : (sazzaStats.done === sazzaStats.total ? 'success' : 'info')" :bordered="false">
+                  {{ sazzaStats.done }} / {{ sazzaStats.total }}
+                </n-tag>
+                <button class="ach-pin-btn" :class="{ 'is-pinned': achPins[achDb.sazzaTrack.id] }" @click.stop="toggleAchPin(achDb.sazzaTrack.id)">
+                  {{ achPins[achDb.sazzaTrack.id] ? '★ 已重点追踪' : '☆ 加入本档目标' }}
+                </button>
+              </n-space>
+            </template>
+            <template #header-extra>
+              <n-button size="tiny" secondary @click="resetAchGroup(achDb.sazzaTrack.steps.map(s => s.id))">
+                <template #icon><l-icon name="RotateCcw" :size="12" /></template>
+                清空勾选
+              </n-button>
+            </template>
+
+            <div class="ach-coexist-box">{{ achDb.sazzaTrack.coexistenceTip }}</div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div
+                v-for="st in sazzaStepsEvaluated"
+                :key="st.id"
+                class="ach-step-row"
+                :class="{ 'is-fail': st.auto.state === 'fail', 'is-done': st.auto.state !== 'fail' && st.effectiveDone }"
+              >
+                <input
+                  type="checkbox"
+                  class="ach-step-chk"
+                  :checked="!!achChecks[st.id] || st.auto.state === 'ok'"
+                  @change="toggleAchCheck(st.id)"
+                />
+                <div style="flex:1;min-width:0;">
+                  <div class="ach-step-hd" @click="toggleAchRow(st.id, true)">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <n-tag size="tiny" :bordered="false" type="info">{{ st.act }}</n-tag>
+                      <strong style="color:#f5ebd6;font-size:13.5px;">{{ st.name }}</strong>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                      <span v-if="st.coords" class="coord-pill" title="点击复制坐标" @click.stop="copyCoord(st.coords)">📍 {{ st.coords }}</span>
+                      <n-tag v-if="st.auto.state === 'fail'" size="tiny" type="error" :bordered="false">⚠ 萨扎死亡/失败</n-tag>
+                      <n-tag v-else-if="st.auto.state === 'ok'" size="tiny" type="success" :bordered="false">✓ 存档已确认</n-tag>
+                      <n-tag v-else-if="achChecks[st.id]" size="tiny" type="success" :bordered="false">✓ 手动已勾</n-tag>
+                      <n-tag v-else size="tiny" type="warning" :bordered="false">待完成</n-tag>
+                    </div>
+                  </div>
+                  <div v-if="isAchRowExpanded(st.id, true)" class="ach-step-body">
+                    <div style="font-size:12px;color:#9aa3b2;margin-bottom:4px;">
+                      位置：<span style="color:#d6deec;">{{ st.where }}</span>
+                      <span v-if="st.auto.detail" style="margin-left:10px;color:#7dd3fc;">（存档日志：{{ st.auto.detail }}）</span>
+                    </div>
+                    <div style="font-size:12.5px;color:#e2e8f0;line-height:1.55;">{{ st.tip }}</div>
+                    <div v-if="st.danger" class="ach-danger-line">🚨 翻车红线：{{ st.danger }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </n-card>
+
+          <!-- Sub-view 3: Live Save-File Audit Achievements -->
+          <n-card v-else-if="achSubView === 'audit'" size="small" style="border-top:2px solid #6ee7b7;">
+            <template #header>
+              <n-space align="center" :size="8">
+                <l-icon name="ShieldCheck" :size="16" style="color:#6ee7b7;" />
+                <span>存档实时体检成就（荣誉金骰子 / 万金油 / 铲子 / 卡菈克与宠物）</span>
+              </n-space>
+            </template>
+            <template #header-extra>
+              <n-text depth="3" style="font-size:12px;">可点右上角 ☆ 加入「本档重点追踪」</n-text>
+            </template>
+
+            <div class="ach-card-grid">
+              <div
+                v-for="au in saveAuditEvaluated"
+                :key="au.id"
+                class="ach-audit-card"
+                :class="{ 'is-ok': au.state === 'ok' || achChecks[au.id], 'is-fail': au.state === 'fail' }"
+              >
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <input
+                      type="checkbox"
+                      class="ach-step-chk"
+                      style="margin-top:0;"
+                      :checked="!!achChecks[au.id] || au.state === 'ok'"
+                      @change="toggleAchCheck(au.id)"
+                    />
+                    <strong style="color:#f5ebd6;font-size:13.5px;">{{ au.zh }}</strong>
+                    <span class="notranslate" translate="no" style="font-size:11px;color:#7c899e;">{{ au.en }}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+                    <n-tag size="tiny" :type="au.tagType" :bordered="false">{{ au.statusText }}</n-tag>
+                    <button class="ach-pin-btn" :class="{ 'is-pinned': achPins[au.id] }" @click="toggleAchPin(au.id)" title="加入/移出本档重点追踪">
+                      {{ achPins[au.id] ? '★' : '☆' }}
+                    </button>
+                  </div>
+                </div>
+
+                <div style="font-size:12px;color:#cbd5e1;line-height:1.5;">{{ au.desc }}</div>
+
+                <div v-if="au.detailLines && au.detailLines.length" style="padding:7px 9px;border-radius:6px;background:#0a0e16;border:1px solid rgba(255,255,255,0.06);font-size:11.5px;color:#d6deec;display:flex;flex-direction:column;gap:3px;">
+                  <div v-for="(dl, di) in au.detailLines" :key="di">{{ dl }}</div>
+                </div>
+
+                <!-- Jack-of-all-Trades 12-class chips -->
+                <div v-if="au.jackData" style="padding:7px 9px;border-radius:6px;background:#0a0e16;border:1px solid rgba(255,255,255,0.06);">
+                  <div style="font-size:11.5px;color:#fde4a8;margin-bottom:5px;">
+                    队内最高进度：<strong>{{ au.jackData.bestName }}</strong>（已兼职 {{ au.jackData.count }} / 12 职业{{ au.jackData.pure ? ' · 每职业1级达标中' : ' · 已有职业超1级，建议12级招新雇佣兵做' }}）
+                  </div>
+                  <div>
+                    <span
+                      v-for="cn in au.jackData.allClasses"
+                      :key="cn"
+                      class="ach-class-chip"
+                      :class="{ 'is-hit': au.jackData.picked.includes(cn) }"
+                    >{{ au.jackData.picked.includes(cn) ? '✓ ' : '' }}{{ cn }}</span>
+                  </div>
+                </div>
+
+                <div style="font-size:11.5px;color:#9aa3b2;line-height:1.55;">💡 {{ au.tip }}</div>
+
+                <!-- Embedded Infernal Iron coordinates drawer inside Karlach Hot Date card -->
+                <div v-if="au.kind === 'karlach' && achDb.keyMaterials && achDb.keyMaterials.infernalIron" style="margin-top:2px;">
+                  <n-button size="tiny" type="warning" secondary @click="showKarlachIron = !showKarlachIron">
+                    🔥 {{ showKarlachIron ? '收起全 8 处地狱铁坐标 ▴' : '展开查看全 8 处地狱铁坐标 ▾' }}
+                  </n-button>
+                  <div v-if="showKarlachIron" style="margin-top:8px;display:flex;flex-direction:column;gap:5px;padding:8px;border-radius:6px;background:#0a0e16;border:1px solid rgba(245,158,11,0.28);">
+                    <div v-for="m in achDb.keyMaterials.infernalIron" :key="m.id" style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11.5px;">
+                      <div style="min-width:0;">
+                        <n-tag size="tiny" type="info" :bordered="false" style="margin-right:4px;">{{ m.act }}</n-tag>
+                        <span style="color:#f5ebd6;">{{ m.where }}</span>
+                        <span style="color:#8e97a8;"> · {{ m.note }}</span>
+                      </div>
+                      <span class="coord-pill" style="flex-shrink:0;" title="点击复制坐标" @click="copyCoord(m.coords)">📍 {{ m.coords }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </n-card>
+
+          <!-- Sub-view 4: One-Shot Boss Challenges & Cumulative / Origin Achievements -->
+          <n-card v-else-if="achSubView === 'challenges'" size="small" style="border-top:2px solid #fca5a5;">
+            <template #header>
+              <n-space align="center" :size="8" wrap>
+                <l-icon name="Swords" :size="16" style="color:#fca5a5;" />
+                <span>一次性 Boss 挑战 &amp; 全周目累计 / 邪念专属</span>
+                <n-tag size="tiny" type="info" :bordered="false">{{ challengeStats.done }} / {{ challengeStats.total }}</n-tag>
+              </n-space>
+            </template>
+            <template #header-extra>
+              <n-space :size="6">
+                <n-button size="tiny" secondary @click="setAllAchExpanded(achDb.missableChallenges.map(c => c.id), true)">全部展开</n-button>
+                <n-button size="tiny" secondary @click="setAllAchExpanded(achDb.missableChallenges.map(c => c.id), false)">全部收起</n-button>
+                <n-button size="tiny" secondary @click="resetAchGroup(achDb.missableChallenges.map(c => c.id))">
+                  <template #icon><l-icon name="RotateCcw" :size="12" /></template>
+                  清空勾选
+                </n-button>
+              </n-space>
+            </template>
+
+            <div style="font-size:12px;color:#aeb8c9;margin-bottom:10px;padding:7px 10px;border-radius:6px;background:#0c1018;border:1px solid rgba(255,255,255,0.06);">
+              💡 Boss 击杀状态由存档内专属掉落或任务节点自动核验（如《复仇侍卫头骨盔》→格里姆、《博德安的巨人杀手》→安苏等）；因战斗内特殊条件无法从存档直接读取，击杀后请对照提示确认是否跳杯并手动打勾。点击任意卡片标题可展开/收起攻略。
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <n-space :size="6" wrap>
+                <n-button size="tiny" :type="achChallengeCat === 'ALL' ? 'primary' : 'default'" secondary @click="achChallengeCat = 'ALL'">全部 ({{ achDb.missableChallenges.length }})</n-button>
+                <n-button size="tiny" :type="achChallengeCat === 'boss' ? 'primary' : 'default'" secondary @click="achChallengeCat = 'boss'">⚔️ Boss 一次性挑战 (7)</n-button>
+                <n-button size="tiny" :type="achChallengeCat === 'cumulative' ? 'primary' : 'default'" secondary @click="achChallengeCat = 'cumulative'">📚 全周目累计 (3)</n-button>
+                <n-button size="tiny" :type="achChallengeCat === 'origin' ? 'primary' : 'default'" secondary @click="achChallengeCat = 'origin'">🩸 邪念专属 (2)</n-button>
+              </n-space>
+              <label class="ui-chk">
+                <input type="checkbox" v-model="achChallengeOnlyTodo" />
+                <span>仅看未勾选</span>
+              </label>
+            </div>
+
+            <n-empty v-if="filteredChallenges.length === 0" description="当前分类已全部打卡完成！" style="padding:18px 0;" />
+            <div v-else class="ach-card-grid">
+              <div
+                v-for="ch in filteredChallenges"
+                :key="ch.id"
+                class="ach-audit-card"
+                :class="{ 'is-ok': !!achChecks[ch.id] }"
+              >
+                <div class="ach-step-hd" @click="toggleAchRow(ch.id, false)">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <input type="checkbox" class="ach-step-chk" style="margin-top:0;" :checked="!!achChecks[ch.id]" @click.stop @change="toggleAchCheck(ch.id)" />
+                    <n-tag size="tiny" :type="ch.category === 'boss' ? 'error' : (ch.category === 'origin' ? 'warning' : 'info')" :bordered="false">{{ ch.act }}</n-tag>
+                    <strong style="color:#f5ebd6;font-size:13px;">{{ ch.zh }}</strong>
+                    <span class="notranslate" translate="no" style="font-size:11px;color:#7c899e;">{{ ch.en }}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+                    <span v-if="ch.coords" class="coord-pill" title="点击复制坐标" @click.stop="copyCoord(ch.coords)">📍 {{ ch.coords }}</span>
+                    <n-tag v-if="achChecks[ch.id]" size="tiny" type="success" :bordered="false">✓ 已跳杯</n-tag>
+                    <n-tag v-else-if="ch.detectState === 'defeated'" size="tiny" type="info" :bordered="false">✓ Boss已击败</n-tag>
+                    <n-tag v-else-if="ch.detectState === 'soft'" size="tiny" type="warning" :bordered="false">已持永燃之刃</n-tag>
+                    <n-tag v-else-if="ch.detectState === 'passed'" size="tiny" type="default" :bordered="false">序章已过</n-tag>
+                    <button class="ach-pin-btn" :class="{ 'is-pinned': achPins[ch.id] }" @click.stop="toggleAchPin(ch.id)" title="加入/移出本档重点追踪">
+                      {{ achPins[ch.id] ? '★' : '☆' }}
+                    </button>
+                    <span style="font-size:11px;color:#7c899e;">{{ isAchRowExpanded(ch.id, false) ? '▴' : '▾' }}</span>
+                  </div>
+                </div>
+
+                <div style="font-size:11.5px;color:#9aa3b2;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;">
+                  <span>地点：<span style="color:#d6deec;">{{ ch.where }}</span></span>
+                  <span v-if="ch.detectText" style="color:#7dd3fc;">🔍 {{ ch.detectText }}</span>
+                </div>
+
+                <div v-if="isAchRowExpanded(ch.id, false)" class="ach-step-body">
+                  <div style="font-size:12px;color:#e2e8f0;line-height:1.55;">{{ ch.howTo }}</div>
+                  <div v-if="ch.pitfall" class="ach-danger-line">⚠ 避坑：{{ ch.pitfall }}</div>
+                </div>
+              </div>
+            </div>
+          </n-card>
+
+          <!-- Sub-view 5: My Pinned Focus Achievements -->
+          <n-card v-else-if="achSubView === 'pinned'" size="small" style="border-top:2px solid #d4a754;">
+            <template #header>
+              <n-space align="center" :size="8">
+                <l-icon name="Sparkles" :size="16" style="color:#f5c76e;" />
+                <span>⭐ 本档重点追踪（仅显示你点了 ★ 的目标成就）</span>
+              </n-space>
+            </template>
+            <n-empty v-if="pinnedAchievementsList.length === 0" description="你还没有点星标追踪任何成就——切到其他专题，给本档打算做的成就点一下 ☆ 即可汇总到这里！" style="padding:28px 0;">
+              <template #extra>
+                <n-space justify="center">
+                  <n-button size="small" type="primary" secondary @click="achSubView = 'tiefling'">去看「无人掉队」</n-button>
+                  <n-button size="small" secondary @click="achSubView = 'challenges'">去挑 Boss 挑战</n-button>
+                </n-space>
+              </template>
+            </n-empty>
+            <div v-else class="ach-card-grid">
+              <div v-for="pa in pinnedAchievementsList" :key="pa.id" class="ach-audit-card" :class="{ 'is-ok': pa.done }">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <input v-if="pa.kind !== 'track'" type="checkbox" class="ach-step-chk" style="margin-top:0;" :checked="!!achChecks[pa.id]" @change="toggleAchCheck(pa.id)" />
+                    <n-tag size="tiny" type="info" :bordered="false">{{ pa.act }}</n-tag>
+                    <strong style="color:#f5ebd6;font-size:13.5px;">{{ pa.zh }}</strong>
+                    <span class="notranslate" translate="no" style="font-size:11px;color:#7c899e;">{{ pa.en }}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:5px;">
+                    <n-tag size="tiny" :type="pa.statusType" :bordered="false">{{ pa.statusText }}</n-tag>
+                    <n-button v-if="pa.kind === 'track'" size="tiny" type="primary" secondary @click="achSubView = pa.targetView">展开清单 →</n-button>
+                    <button class="ach-pin-btn is-pinned" @click="toggleAchPin(pa.id)" title="取消追踪">★</button>
+                  </div>
+                </div>
+                <div v-if="pa.detectText" style="font-size:11.5px;color:#7dd3fc;">🔍 {{ pa.detectText }}</div>
+                <div style="font-size:12px;color:#d6deec;line-height:1.5;">{{ pa.summary }}</div>
+                <div v-if="pa.tip" style="font-size:11.5px;color:#9aa3b2;">💡 {{ pa.tip }}</div>
+              </div>
+            </div>
+          </n-card>
+        </template>
+        <n-empty v-else description="成就防漏数据未加载，请确认 data/achievements.js 存在" />
+      </n-tab-pane>
+    </n-tabs>
     <!-- Visual Equipment Picker Modal (for Smart BD Planner) -->
     <n-modal
       v-model:show="slotPicker.open"
@@ -2191,6 +2715,9 @@
   const LS_USERTAGS_KEY = "bg3_workbench_usertags_v1";
   const LS_LOADOUT_KEY = "bg3_workbench_loadout_v1";
   const LS_LOADOUT_STAGE_KEY = "bg3_workbench_loadout_stage_v1";
+  const LS_ACH_KEY = "bg3_workbench_achievements_v1";
+  const LS_ACH_PINS_KEY = "bg3_workbench_ach_pins_v1";
+  const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
     { key: "cloak", label: "披风", catSlot: "披风" },
@@ -2324,6 +2851,7 @@
       const currentSave = ref(null);
       const thumbUrl = ref("");
       const checklistFallback = ref(window.__BG3_CHECKLIST__ || null);
+      const achDb = ref(window.__BG3_ACHIEVEMENTS__ || null);
       const catalog = ref(Array.isArray(window.__BG3_CATALOG__) ? window.__BG3_CATALOG__ : []);
 
       const savedUT = loadJsonLS(LS_USERTAGS_KEY, { items: {}, customTags: [] });
@@ -2332,6 +2860,48 @@
         customTags: Array.isArray(savedUT.customTags) ? savedUT.customTags : []
       });
       const manualChecks = reactive(loadJsonLS(LS_MANUAL_KEY, {}));
+      const achChecks = reactive(loadJsonLS(LS_ACH_KEY, {}));
+      const achPins = reactive(loadJsonLS(LS_ACH_PINS_KEY, {}));
+      const achSubView = ref("tiefling"); // 'tiefling' | 'sazza' | 'audit' | 'challenges' | 'pinned'
+      const achExpanded = reactive({});
+      const showMaterialsPanel = ref(false);
+      const showKarlachIron = ref(false);
+      const achTieflingAct = ref("ALL");
+      const achTieflingOnlyTodo = ref(false);
+      const achChallengeCat = ref("ALL");
+      const achChallengeOnlyTodo = ref(false);
+
+      function persistAchChecks() {
+        try { localStorage.setItem(LS_ACH_KEY, JSON.stringify(achChecks)); } catch {}
+      }
+      function toggleAchCheck(id) {
+        if (!id) return;
+        if (achChecks[id]) delete achChecks[id];
+        else achChecks[id] = true;
+        persistAchChecks();
+      }
+      function toggleAchPin(id) {
+        if (!id) return;
+        if (achPins[id]) delete achPins[id];
+        else achPins[id] = true;
+        try { localStorage.setItem(LS_ACH_PINS_KEY, JSON.stringify(achPins)); } catch {}
+      }
+      function isAchRowExpanded(id, defaultOpen = false) {
+        const v = achExpanded[id];
+        if (v !== undefined) return !!v;
+        return !!defaultOpen;
+      }
+      function toggleAchRow(id, defaultOpen = false) {
+        achExpanded[id] = !isAchRowExpanded(id, defaultOpen);
+      }
+      function setAllAchExpanded(ids, open) {
+        for (const id of (ids || [])) achExpanded[id] = !!open;
+      }
+      function resetAchGroup(ids) {
+        for (const id of (ids || [])) delete achChecks[id];
+        persistAchChecks();
+        message.info("已清空该专题的手动勾选记录");
+      }
 
       const activeTab = ref("overview");
       const catalogViewMode = ref("region");
@@ -2661,7 +3231,7 @@
       }
 
       const ICON_PX = 46;
-      const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=2.0.1" };
+      const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=2.1.0" };
       function getIconStyle(it, sizePx = ICON_PX) {
         if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
         const cols = SPRITE_META.cols || 24;
@@ -2670,7 +3240,7 @@
         const r = it.spr[1] || 0;
         const px = sizePx || ICON_PX;
         return {
-          backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=2.0.1'}")`,
+          backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=2.1.0'}")`,
           backgroundSize: `${cols * px}px ${rows * px}px`,
           backgroundPosition: `${-c * px}px ${-r * px}px`
         };
@@ -4006,7 +4576,308 @@
         isMobile.value = window.innerWidth <= 768;
       }
 
+      // ===== Achievements Auto-Evaluation Engine =====
+      const saveQuestMap = computed(() => {
+        const m = new Map();
+        const qs = (currentSave.value && Array.isArray(currentSave.value.quests)) ? currentSave.value.quests : [];
+        for (const q of qs) {
+          if (q && q.id) m.set(q.id, q);
+        }
+        return m;
+      });
+
+      const isDarkUrgeSave = computed(() => {
+        const party = (currentSave.value && Array.isArray(currentSave.value.party)) ? currentSave.value.party : [];
+        return party.some(p => p && p.origin === "DarkUrge");
+      });
+
+      function evalQuestAutoCheck(autoCheck) {
+        if (!autoCheck || !currentSave.value) return { state: "none", detail: "" };
+        const qids = toArr(autoCheck.questIds);
+        const okSet = new Set(toArr(autoCheck.okSteps));
+        const failSet = new Set(toArr(autoCheck.failSteps));
+        let okHit = "";
+        let failHit = "";
+        for (const qid of qids) {
+          const q = saveQuestMap.value.get(qid);
+          if (!q) continue;
+          const steps = new Set(toArr(q.stepIds));
+          if (q.currentStep) steps.add(q.currentStep);
+          for (const fs of failSet) {
+            if (steps.has(fs)) { failHit = `${qid}:${fs}`; break; }
+          }
+          if (failHit) break;
+          for (const os of okSet) {
+            if (steps.has(os)) { okHit = `${qid}:${os}`; break; }
+          }
+        }
+        if (failHit) return { state: "fail", detail: failHit };
+        if (okHit) return { state: "ok", detail: okHit };
+        return { state: "none", detail: "" };
+      }
+
+      const tieflingStepsEvaluated = computed(() => {
+        const steps = (achDb.value && achDb.value.tieflingTrack && Array.isArray(achDb.value.tieflingTrack.steps))
+          ? achDb.value.tieflingTrack.steps : [];
+        return steps.map(st => {
+          const auto = evalQuestAutoCheck(st.autoCheck);
+          const skippedNonDurge = !!(st.darkUrgeOnly && currentSave.value && !isDarkUrgeSave.value);
+          const effectiveDone = auto.state !== "fail" && (auto.state === "ok" || skippedNonDurge || !!achChecks[st.id]);
+          return { ...st, auto, skippedNonDurge, effectiveDone };
+        });
+      });
+
+      const filteredTieflingSteps = computed(() => {
+        return tieflingStepsEvaluated.value.filter(st => {
+          if (achTieflingAct.value !== "ALL" && st.act !== achTieflingAct.value) return false;
+          if (achTieflingOnlyTodo.value && st.effectiveDone && st.auto.state !== "fail") return false;
+          return true;
+        });
+      });
+
+      const tieflingStats = computed(() => {
+        const list = tieflingStepsEvaluated.value;
+        return {
+          total: list.length,
+          done: list.filter(x => x.effectiveDone).length,
+          autoOkCount: list.filter(x => x.auto.state === "ok").length,
+          failCount: list.filter(x => x.auto.state === "fail").length
+        };
+      });
+
+      const sazzaStepsEvaluated = computed(() => {
+        const steps = (achDb.value && achDb.value.sazzaTrack && Array.isArray(achDb.value.sazzaTrack.steps))
+          ? achDb.value.sazzaTrack.steps : [];
+        return steps.map(st => {
+          const auto = evalQuestAutoCheck(st.autoCheck);
+          const effectiveDone = auto.state !== "fail" && (auto.state === "ok" || !!achChecks[st.id]);
+          return { ...st, auto, effectiveDone };
+        });
+      });
+
+      const sazzaStats = computed(() => {
+        const list = sazzaStepsEvaluated.value;
+        return {
+          total: list.length,
+          done: list.filter(x => x.effectiveDone).length,
+          failCount: list.filter(x => x.auto.state === "fail").length
+        };
+      });
+
+      const honourAuditSummary = computed(() => {
+        const s = currentSave.value;
+        if (!s) {
+          return { ok: false, fail: false, tagType: "default", badge: "无存档", label: "手动规划模式", sub: "载入本地 .lsv 存档可自动核验金骰子资格" };
+        }
+        const diffs = toArr(s.difficulty);
+        const isHonour = !!s.isHonour || diffs.includes("RulesetHonour");
+        const disabledSingle = !!s.disabledSingleSave;
+        const hasDishonor = !!(s.dishonorDifficulty && s.dishonorDifficulty !== "00000000-0000-0000-0000-000000000000");
+        const intact = (typeof s.honourIntact === "boolean") ? s.honourIntact : (isHonour && !disabledSingle && !hasDishonor);
+        if (!isHonour) {
+          return { ok: false, fail: false, tagType: "info", badge: "非荣誉", label: diffs.includes("DifficultyHard") ? "策略家难度" : "普通 / 自定义", sub: "当前存档未开启荣誉模式规则" };
+        }
+        if (!intact) {
+          return { ok: false, fail: true, tagType: "error", badge: "已失格", label: "已掉出荣誉模式", sub: "检测到单存档已解除或灭团后选择继续游戏" };
+        }
+        const modWarn = (s.modded || s.hasUnofficialMods) ? " · 检测到 Mod，请确认已装成就解锁补丁" : " · 原版纯净单存档完整";
+        return { ok: true, fail: false, tagType: "success", badge: "资格有效", label: "金骰子资格完好 ✓", sub: "RulesetHonour 有效" + modWarn };
+      });
+
+      const saveAuditEvaluated = computed(() => {
+        const list = (achDb.value && Array.isArray(achDb.value.saveAuditList)) ? achDb.value.saveAuditList : [];
+        const s = currentSave.value;
+        return list.map(au => {
+          let state = "none";
+          let tagType = "default";
+          let statusText = achChecks[au.id] ? "✓ 手动已勾" : "待核验";
+          const detailLines = [];
+          let jackData = null;
+
+          if (s) {
+            const diffs = toArr(s.difficulty);
+            const party = Array.isArray(s.party) ? s.party : [];
+            const camp = Array.isArray(s.campCompanions) ? s.campCompanions : [];
+
+            if (au.kind === "honour") {
+              const hs = honourAuditSummary.value;
+              if (hs.ok) { state = "ok"; tagType = "success"; statusText = "✓ 金骰子资格完好"; }
+              else if (hs.fail) { state = "fail"; tagType = "error"; statusText = "⚠ 已掉出荣誉模式"; }
+              else { state = "none"; tagType = "info"; statusText = "非荣誉存档"; }
+              detailLines.push(`规则集：${s.isHonour ? "RulesetHonour (荣誉模式)" : (diffs.join(", ") || "普通")}`);
+              detailLines.push(`单存档铁人保护：${s.disabledSingleSave ? "❌ 已失效 (DisabledSingleSave=True)" : "✓ 完好"}`);
+              detailLines.push(`第三方 Mod 状态：${(s.modded || s.hasUnofficialMods) ? "⚠ 检测到已加载 Mod（需确认成就解锁补丁生效）" : "✓ 原版纯净"}`);
+            } else if (au.kind === "tactician") {
+              const hard = diffs.includes("DifficultyHard") || !!s.isHonour;
+              if (hard) { state = "ok"; tagType = "success"; statusText = "✓ 当前难度达标"; detailLines.push("检测到策略家 / 荣誉难度，中途不降难度通关即跳杯。"); }
+              else { tagType = "warning"; statusText = "当前低于策略家"; detailLines.push(`当前难度标签：${diffs.join(", ") || "未知"}`); }
+            } else if (au.kind === "jack") {
+              let best = null;
+              for (const p of party) {
+                const picked = Array.isArray(p.baseClasses) && p.baseClasses.length
+                  ? p.baseClasses
+                  : String(p.classes || "").split(/\s*\/\s*/).map(x => x.replace(/\(.*\)$/, "").trim()).filter(Boolean);
+                const uniq = [...new Set(picked)].filter(c => ALL_12_CLASSES.includes(c));
+                const pure = (Number(p.level) || 0) <= uniq.length;
+                if (!best || uniq.length > best.count || (uniq.length === best.count && pure && !best.pure)) {
+                  best = { bestName: p.name, count: uniq.length, pure, picked: uniq, allClasses: ALL_12_CLASSES };
+                }
+              }
+              if (best) {
+                jackData = best;
+                if (best.count >= 12) { state = "ok"; tagType = "success"; statusText = "✓ 已兼职 12/12"; }
+                else { tagType = best.pure ? "info" : "warning"; statusText = `${best.bestName} ${best.count}/12`; }
+              }
+            } else if (au.kind === "shovel") {
+              const qCnt = (s.keyMaterials && Number(s.keyMaterials.quasitScrollOwned)) || 0;
+              if (qCnt > 0) {
+                tagType = "info"; statusText = `📜 持有卷轴 ×${qCnt}`;
+                detailLines.push("检测到背包/旅人箱持有「夸塞魔召唤术卷轴」：记得让法师/术士/邪术师召唤后不改名并对话永久学会！");
+              } else {
+                tagType = achChecks[au.id] ? "success" : "default";
+                statusText = achChecks[au.id] ? "✓ 手动已勾" : "待手动确认";
+                detailLines.push("说明：游戏将永久学会的铲子技能存于二进制组件中（HAS_SHOVEL 仅为携带挖土铁铲），请对照游戏技能栏手动勾选。");
+              }
+            } else if (au.kind === "karlach") {
+              const inParty = party.some(p => p.origin === "Karlach" || p.name === "卡菈克");
+              const inCamp = camp.includes("卡菈克");
+              const ironCnt = (s.keyMaterials && Number(s.keyMaterials.infernalIronOwned)) || 0;
+              const q1 = saveQuestMap.value.get("ORI_COM_Karlach_SUB_ForgingOfTheHeart") || saveQuestMap.value.get("ORI_Avatar_Karlach_SUB_ForgingOfTheHeart");
+              const steps = new Set(q1 ? [...toArr(q1.stepIds), q1.currentStep] : []);
+              if (steps.has("DammonPermadefeated") || steps.has("ForgingOfTheHeart_KarlachPermanentlyDies")) {
+                state = "fail"; tagType = "error"; statusText = "⚠ 戴摩或卡菈克已亡";
+                detailLines.push("任务日志检测到戴摩或卡菈克永久死亡，恋爱线已断！");
+              } else if (steps.has("GetSecondUpgrade_Act2") || steps.has("KarlachFullyUpgraded_Act2") || steps.has("GetSecondUpgrade_Act3") || steps.has("KarlachFullyUpgraded_Act3")) {
+                state = "ok"; tagType = "success"; statusText = "✓ 引擎已二修";
+                detailLines.push(`已检测到卡菈克第 2 次引擎升级，进 Act 3 下城区长休即可触发约会！（当前包/箱剩余地狱铁：${ironCnt} 块）`);
+              } else if (inParty || inCamp) {
+                tagType = "info"; statusText = inParty ? "卡菈克在队中" : "卡菈克在营地";
+                detailLines.push(`当前位置：${inParty ? "出战小队" : "营地待命"} · 包/箱现有地狱铁 ${ironCnt} 块（Act 1 & Act 2 各需 1 块找戴摩）。`);
+              } else {
+                tagType = "warning"; statusText = "尚未招募卡菈克";
+                detailLines.push(`包/箱现有地狱铁 ${ironCnt} 块 · 记得在晋升之路河边招募卡菈克。`);
+              }
+            } else if (au.kind === "pets") {
+              tagType = achChecks[au.id] ? "success" : "info";
+              statusText = achChecks[au.id] ? "✓ 手动已勾" : "建议手动追踪";
+            }
+          }
+          if (achChecks[au.id] && state !== "fail") { tagType = "success"; statusText = state === "ok" ? statusText : "✓ 手动已勾"; }
+          return { ...au, state, tagType, statusText, detailLines, jackData };
+        });
+      });
+
+      const challengesEvaluated = computed(() => {
+        const list = (achDb.value && Array.isArray(achDb.value.missableChallenges)) ? achDb.value.missableChallenges : [];
+        const s = currentSave.value;
+        const ownedMap = (s && s.ownedOwnersMap) ? s.ownedOwnersMap : {};
+        return list.map(ch => {
+          let detectState = "none"; // 'defeated' | 'soft' | 'passed' | 'none'
+          let detectText = "";
+          const bd = ch.bossDetect;
+          if (bd && s) {
+            let defeated = false;
+            if (Array.isArray(bd.itemIds)) {
+              for (const iid of bd.itemIds) {
+                if (ownedMap[iid] && ownedMap[iid].length > 0) { defeated = true; break; }
+              }
+            }
+            if (!defeated && bd.quest) {
+              const q = saveQuestMap.value.get(bd.quest.questId);
+              if (q) {
+                const stSet = new Set([...toArr(q.stepIds), q.currentStep]);
+                if (toArr(bd.quest.steps).some(x => stSet.has(x))) defeated = true;
+              }
+            }
+            if (defeated) {
+              detectState = "defeated";
+              detectText = bd.defeatLabel || "存档已击败该 Boss（请确认是否达成特殊条件）";
+            } else if (Array.isArray(bd.softItemIds) && bd.softItemIds.some(iid => ownedMap[iid] && ownedMap[iid].length > 0)) {
+              detectState = "soft";
+              detectText = bd.softLabel || "检测到相关战利品";
+            } else if (bd.passedQuest) {
+              const q = saveQuestMap.value.get(bd.passedQuest.questId);
+              if (q) {
+                const stSet = new Set([...toArr(q.stepIds), q.currentStep]);
+                if (toArr(bd.passedQuest.steps).some(x => stSet.has(x))) {
+                  detectState = "passed";
+                  detectText = bd.passedLabel || "该阶段已过";
+                }
+              }
+            }
+          }
+          return { ...ch, detectState, detectText };
+        });
+      });
+
+      const filteredChallenges = computed(() => {
+        return challengesEvaluated.value.filter(ch => {
+          if (achChallengeCat.value !== "ALL" && ch.category !== achChallengeCat.value) return false;
+          if (achChallengeOnlyTodo.value && achChecks[ch.id]) return false;
+          return true;
+        });
+      });
+
+      const challengeStats = computed(() => {
+        const list = challengesEvaluated.value;
+        return {
+          total: list.length,
+          done: list.filter(x => !!achChecks[x.id]).length,
+          defeatedCount: list.filter(x => x.detectState === "defeated").length
+        };
+      });
+
+      const pinnedAchievementsList = computed(() => {
+        const out = [];
+        if (achDb.value && achDb.value.tieflingTrack && achPins[achDb.value.tieflingTrack.id]) {
+          out.push({
+            id: achDb.value.tieflingTrack.id, kind: "track", targetView: "tiefling",
+            act: "跨三幕", zh: achDb.value.tieflingTrack.zh, en: achDb.value.tieflingTrack.en,
+            statusType: tieflingStats.value.failCount > 0 ? "error" : (tieflingStats.value.done === tieflingStats.value.total ? "success" : "warning"),
+            statusText: `${tieflingStats.value.done} / ${tieflingStats.value.total}`,
+            summary: achDb.value.tieflingTrack.summary
+          });
+        }
+        if (achDb.value && achDb.value.sazzaTrack && achPins[achDb.value.sazzaTrack.id]) {
+          out.push({
+            id: achDb.value.sazzaTrack.id, kind: "track", targetView: "sazza",
+            act: "Act 1~2", zh: achDb.value.sazzaTrack.zh, en: achDb.value.sazzaTrack.en,
+            statusType: sazzaStats.value.failCount > 0 ? "error" : (sazzaStats.value.done === sazzaStats.value.total ? "success" : "info"),
+            statusText: `${sazzaStats.value.done} / ${sazzaStats.value.total}`,
+            summary: achDb.value.sazzaTrack.summary
+          });
+        }
+        for (const au of saveAuditEvaluated.value) {
+          if (achPins[au.id]) {
+            out.push({
+              id: au.id, kind: "audit", targetView: "audit",
+              act: au.act, zh: au.zh, en: au.en,
+              statusType: au.tagType, statusText: au.statusText,
+              summary: au.desc, tip: au.tip, done: !!achChecks[au.id] || au.state === "ok"
+            });
+          }
+        }
+        for (const ch of challengesEvaluated.value) {
+          if (achPins[ch.id]) {
+            out.push({
+              id: ch.id, kind: "challenge", targetView: "challenges",
+              act: ch.act, zh: ch.zh, en: ch.en,
+              statusType: achChecks[ch.id] ? "success" : (ch.detectState === "defeated" ? "info" : "warning"),
+              statusText: achChecks[ch.id] ? "✓ 已跳杯" : (ch.detectText ? "Boss已击败" : "进行中"),
+              summary: ch.howTo, tip: ch.pitfall, coords: ch.coords, done: !!achChecks[ch.id], detectText: ch.detectText
+            });
+          }
+        }
+        return out;
+      });
+
       onMounted(async () => {
+        if (!achDb.value && location.protocol.startsWith("http")) {
+          try {
+            const ar = await fetch("data/achievements.json");
+            if (ar.ok) achDb.value = await ar.json();
+          } catch {}
+        }
         window.addEventListener("resize", onViewportResize);
         window.addEventListener("scroll", hideSpellTip, true);
         window.addEventListener("click", hideSpellTip);
@@ -4077,7 +4948,7 @@
 
       return {
         isMobile, isDemoMode, hasStaticDemo, toggleStaticSaveMode,
-        LOADOUT_SLOTS, catalogViewMode, showExtraMeta, filterBdOnly, loadoutDemandIds, spellTip, isLive, loadingSave, forceLoading, saves, selectedSavePath, currentSave, thumbUrl,
+        LOADOUT_SLOTS, catalog, catalogViewMode, showExtraMeta, filterBdOnly, loadoutDemandIds, spellTip, isLive, loadingSave, forceLoading, saves, selectedSavePath, currentSave, thumbUrl,
         manualChecks, activeTab, activeAct, filterRegion, filterTag, filterTier, filterSlot,
         filterOwn, filterKeyword, expandedRegions, expandedVendors, allExpanded, importFileRef, importLoadoutFileRef,
         loadoutParty, loadoutStage, bdSheetOpen, teamPresetsList, buildSelectOptions, getBuildById, getCatalogItem,
@@ -4101,6 +4972,12 @@
         getPartyNotableItems, jumpToAct, onActChange, isRegionExpanded, toggleSingleRegion, toggleAllRegions, toggleCoreStar,
         setManualCheck, openTagModal, addCustomTag, saveModal, resetModalOverride,
         exportUserTags, triggerImportTags, onImportTagsFile,
+        achDb, achChecks, achPins, achSubView, showMaterialsPanel, showKarlachIron,
+        toggleAchCheck, toggleAchPin, isAchRowExpanded, toggleAchRow, setAllAchExpanded, resetAchGroup,
+        achTieflingAct, achTieflingOnlyTodo, achChallengeCat, achChallengeOnlyTodo,
+        isDarkUrgeSave, tieflingStepsEvaluated, filteredTieflingSteps, tieflingStats,
+        sazzaStepsEvaluated, sazzaStats, honourAuditSummary, saveAuditEvaluated,
+        challengesEvaluated, filteredChallenges, challengeStats, pinnedAchievementsList,
         onSelectSave, refreshSaves, forceReparse, runDiff
       };
     }

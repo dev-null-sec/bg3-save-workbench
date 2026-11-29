@@ -205,6 +205,24 @@ try {
                     Send-Response -Ctx $ctx -StatusCode 404 -ContentType "application/json; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes("{}"))
                 }
             }
+            elseif ($path -eq "/data/achievements.js") {
+                $jsPath = Join-Path $RootDir "data\achievements.js"
+                if (Test-Path $jsPath) {
+                    $bytes = [System.IO.File]::ReadAllBytes($jsPath)
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/javascript; charset=utf-8" -Bytes $bytes
+                } else {
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/javascript; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes("window.__BG3_ACHIEVEMENTS__ = null;"))
+                }
+            }
+            elseif ($path -eq "/data/achievements.json") {
+                $jPath = Join-Path $RootDir "data\achievements.json"
+                if (Test-Path $jPath) {
+                    $bytes = [System.IO.File]::ReadAllBytes($jPath)
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/json; charset=utf-8" -Bytes $bytes
+                } else {
+                    Send-Response -Ctx $ctx -StatusCode 404 -ContentType "application/json; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes("{}"))
+                }
+            }
             elseif ($path -eq "/data/items_sprite.jpg") {
                 $imgPath = Join-Path $RootDir "data\items_sprite.jpg"
                 if (Test-Path $imgPath) {

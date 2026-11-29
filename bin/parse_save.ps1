@@ -220,7 +220,7 @@ function Parse-SingleSave {
     if ((-not $ForceParse) -and (Test-Path $parsedJsonPath)) {
         try {
             $cachedObj = [System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json
-            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 7) {
+            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 9) {
                 return $cachedObj
             }
         } catch {}
@@ -281,10 +281,12 @@ function Parse-SingleSave {
         $orig = $ch.Origin
         $zhName = if ($idx -eq 0 -and $metaAttrs["LeaderName"]) { $metaAttrs["LeaderName"] } elseif ($OriginZhMap.ContainsKey($orig)) { $OriginZhMap[$orig] } else { $orig }
         $clsList = @()
+        $baseClsList = @()
         foreach ($cl in $ch.Classes) {
             $mZh = if ($ClassZhMap.ContainsKey($cl.Main)) { $ClassZhMap[$cl.Main] } else { $cl.Main }
             $sZh = if ($cl.Sub -and $ClassZhMap.ContainsKey($cl.Sub)) { $ClassZhMap[$cl.Sub] } elseif ($cl.Sub) { $cl.Sub } else { "" }
             if ($sZh) { $clsList += "$mZh($sZh)" } else { $clsList += $mZh }
+            if ($mZh -and ($baseClsList -notcontains $mZh)) { $baseClsList += $mZh }
         }
         $pos = @([double]$ch.Position[0], [double]$ch.Position[1], [double]$ch.Position[2])
         $party += [ordered]@{
@@ -298,6 +300,7 @@ function Parse-SingleSave {
             subregion = $ch.Subregion
             subregionZh = if ($SubregionZhMap.ContainsKey($ch.Subregion)) { $SubregionZhMap[$ch.Subregion] } else { $ch.Subregion }
             classes = ($clsList -join " / ")
+            baseClasses = @($baseClsList)
             pos = $pos
         }
         $partyAnchors += @{ label = $zhName; kind = "party"; pos = $pos }
@@ -548,6 +551,9 @@ function Parse-SingleSave {
     $ownedItems = New-Object System.Collections.ArrayList
     $ownedByStats = @{}   # stats -> list of owners
     $worldByStats = @{}   # stats -> list of world locations
+    $infernalIronOwned = 0
+    $mithralOreOwned = 0
+    $quasitScrollOwned = 0
 
     foreach ($it in $rawItems) {
         if (-not $it.stats) { continue }
@@ -578,6 +584,9 @@ function Parse-SingleSave {
                 if (-not $ownedByStats.ContainsKey("UND_MonkAmulet_Amulet")) { $ownedByStats["UND_MonkAmulet_Amulet"] = New-Object System.Collections.ArrayList }
                 [void]$ownedByStats["UND_MonkAmulet_Amulet"].Add($ownerLabel)
             }
+            if ($it.stats -in @("OBJ_InfernalPlate","OBJ_InfernalPlate_B","OBJ_InfernalPlate_C")) { $infernalIronOwned++ }
+            elseif ($it.stats -eq "UNI_PUZ_MithralOre") { $mithralOreOwned++ }
+            elseif ($it.stats -eq "OBJ_Scroll_SummonQuasit") { $quasitScrollOwned++ }
             # Filter out clutter like generic keys/junk unless magic/unique/notable
             $isNotable = ($it.type -eq "Unique") -or ($rarity -in @("Uncommon","Rare","VeryRare","Legendary")) -or ($it.stats -match "^(MAG_|UNI_|ORI_|DEN_|GOB_|PLA_|FOR_|UND_|CRE_|SHA_|WYR_|LOW_|SCL_|TWN_|HAV_|MOO_|ACT1_|QUEST_|HAG_)")
             if ($isNotable -and $it.stats -notmatch "^(OBJ_|CONS_|FOOD_|ALCH_|LOOT_|ARM_Camp_|ARM_Underwear_)") {
@@ -879,8 +888,14 @@ function Parse-SingleSave {
     $uniqueWaypoints = @($waypoints | Select-Object -Unique)
     $waypointsZh = @($uniqueWaypoints | ForEach-Object { if ($WaypointZhMap.ContainsKey($_)) { $WaypointZhMap[$_] } else { $_ } })
 
+    $disabledSingleSave = ($metaAttrs["DisabledSingleSave"] -eq "True")
+    $dishonorDiff = if ($metaAttrs.ContainsKey("DishonorDifficultySelection")) { [string]$metaAttrs["DishonorDifficultySelection"] } else { "" }
+    $hasDishonor = ($dishonorDiff -and $dishonorDiff -ne "00000000-0000-0000-0000-000000000000")
+    $isHonourRule = ($saveInfo.Difficulty -contains "RulesetHonour")
+    $honourIntact = $isHonourRule -and (-not $disabledSingleSave) -and (-not $hasDishonor)
+
     $result = [ordered]@{
-        schemaVersion = 7
+        schemaVersion = 9
         cacheKey = $key
         saveName = $saveInfo."Save Name"
         folderName = $fi.Directory.Name
@@ -892,7 +907,10 @@ function Parse-SingleSave {
         level = $lvlId
         levelZh = $lvlZh
         difficulty = $saveInfo.Difficulty
-        isHonour = ($saveInfo.Difficulty -contains "RulesetHonour")
+        isHonour = $isHonourRule
+        disabledSingleSave = $disabledSingleSave
+        dishonorDifficulty = $dishonorDiff
+        honourIntact = $honourIntact
         modded = ($metaAttrs["Modded"] -eq "True")
         hasUnofficialMods = ($metaAttrs["HasUnofficialMods"] -eq "True")
         leaderName = $metaAttrs["LeaderName"]
@@ -921,6 +939,11 @@ function Parse-SingleSave {
         ownedItems = @($ownedItems)
         ownedOwnersMap = $ownedOwnersMap
         worldMap = $worldMap
+        keyMaterials = [ordered]@{
+            infernalIronOwned = $infernalIronOwned
+            mithralOreOwned = $mithralOreOwned
+            quasitScrollOwned = $quasitScrollOwned
+        }
         permaBonuses = $evalPerma
         milestones = $evalMilestones
         missableGates = $evalGates
