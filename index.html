@@ -9,13 +9,13 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.1.4"></script>
-  <script src="data/guide_checklist.js?v=2.1.4"></script>
-  <script src="data/builds_db.js?v=2.1.4"></script>
-  <script src="data/quest_guides.js?v=2.1.4"></script>
-  <script src="data/achievements.js?v=2.1.4"></script>
-  <script src="data/version.js?v=2.1.4"></script>
-  <script src="data/demo_snapshot.js?v=2.1.4"></script>
+  <script src="data/catalog.js?v=2.1.5"></script>
+  <script src="data/guide_checklist.js?v=2.1.5"></script>
+  <script src="data/builds_db.js?v=2.1.5"></script>
+  <script src="data/quest_guides.js?v=2.1.5"></script>
+  <script src="data/achievements.js?v=2.1.5"></script>
+  <script src="data/version.js?v=2.1.5"></script>
+  <script src="data/demo_snapshot.js?v=2.1.5"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -2969,7 +2969,10 @@
             </template>
 
             <div style="font-size:12px;color:var(--tx-sub);line-height:1.55;margin-bottom:10px;padding:7px 10px;border-radius:6px;background:var(--bg-deep);border:1px solid var(--bd-soft);">
-              {{ achDb.tieflingTrack.summary }}（点击任意条目可展开/收起详细攻略与翻车红线；已完成项默认收起保持清爽）
+              <div>{{ achDb.tieflingTrack.summary }}（点击任意条目可展开/收起详细攻略与翻车红线；已完成项默认收起保持清爽）</div>
+              <ul v-if="achDb.tieflingTrack.globalRules && achDb.tieflingTrack.globalRules.length" style="margin:6px 0 0 16px;padding:0;display:flex;flex-direction:column;gap:2px;color:var(--tx-muted);">
+                <li v-for="(gr, gi) in achDb.tieflingTrack.globalRules" :key="gi">{{ gr }}</li>
+              </ul>
             </div>
 
             <n-progress
@@ -3015,6 +3018,9 @@
                       <span class="ui-pill ui-pill-slot">{{ st.npc }}</span>
                       <n-tag v-if="st.darkUrgeOnly" size="tiny" :type="isDarkUrgeSave ? 'error' : 'default'" :bordered="false">
                         {{ isDarkUrgeSave ? '⚠ 邪念必做' : '仅邪念' }}
+                      </n-tag>
+                      <n-tag v-if="st.optionalForAch" size="tiny" type="default" :bordered="false" title="不在 BG3_Quest24 的 15 人代码监听名单内，推荐剧情向顺手完成">
+                        非15人名单
                       </n-tag>
                     </div>
                     <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
@@ -3573,7 +3579,7 @@
     isLightTheme.value = !isLightTheme.value;
     syncThemeDom(isLightTheme.value);
   }
-  const APP_FALLBACK_VERSION = "2.1.4";
+  const APP_FALLBACK_VERSION = "2.1.5";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },

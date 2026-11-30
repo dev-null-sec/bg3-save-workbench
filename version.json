@@ -1,20 +1,25 @@
 {
-    "version":  "2.1.4",
-    "tag":  "v2.1.4",
+    "version":  "2.1.5",
+    "tag":  "v2.1.5",
     "releasedAt":  "2026-11-30",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "全量任务攻略补齐、夺心魔标本坐标与图鉴文案校对",
+    "title":  "基于游戏原版解包脚本核验并修正「无人掉队」及全部成就判定条件",
     "highlights":  [
-                       "移除图鉴中实际不可获取的删减/占位条目「破头盔」与「丹农的靴子」，实装图鉴条目校对为 568 件，并修正精金装备与攻略中的秘银矿出处及护甲基础 AC。",
-                       "修复词条中 104 处「。；」冗余标点、3 处「+-1」符号拼接、缺失伤害类型与盾牌/服装 AC 标签。",
-                       "新增全三幕 26 处（34 个）夺心魔寄生虫标本收集坐标与存档实时检测（支持背包/营地未吃计数及当前地图未捡位置高亮）；补齐全部 158 个实装任务（含幽暗地域眼线、丢失靴子、萨扎、风车巴克斯、威尔高公爵个人线等）攻略与避坑指引。",
-                       "修正夸塞魔「小趴铲」成就指引（区分召唤对话即跳杯与不改名交由法系队友永久学习技能）并支持检测当前召唤/卷轴持有状态。",
-                       "修复手机端卡片标题与分段筛选栏窄屏挤压错位、坐标网格溢出及永久增益单条证据兼容问题。"
+                       "解包核实「无人掉队 (BG3_Quest24)」实际仅监听 15 名指定提夫林（阿尔菲拉、阿拉贝尔、贝克斯、卡尔、塞尔里斯、戴摩、丹尼斯、伊德、拉克里萨、莉娅、摩尔、罗兰、乌米、赛夫洛、苏洛）的 DB_Dead 状态，并在清单中标注米尔克、娜迪拉、阿卡为「非15人名单」。",
+                       "核实第二幕殖民地若未释放也未净化赛夫洛，第三幕奥林营地仅生成独立尸体道具，赛夫洛本体不触发死亡状态；同时提示第二幕盖尔自爆不算「无人掉队」「荣誉」「策略家」通关。",
+                       "修正「第一滴血 (奥林)」误区：邪念 1v1 决斗不会开启巴尔仪式无法跳杯；普通团战须在至少 1 名邪教徒仍在吟唱时击杀奥林。",
+                       "修正「街头艺人 (Busker)」无需弯腰捡地上金币（NPC 投币施法完成即 +1），以及「细节战恶魔 (扎尔克)」「紧急迫降 (安苏)」「精致的步法 (戈塔什)」「借酒消愁」的精确代码判定。"
                    ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.1.4",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.1.4/bg3-save-workbench-v2.1.4-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.1.5",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.1.5/bg3-save-workbench-v2.1.5-win.zip",
     "history":  [
+                    {
+                        "version":  "2.1.5",
+                        "date":  "2026-11-30",
+                        "title":  "基于游戏原版解包脚本核验并修正「无人掉队」及全部成就判定条件",
+                        "summary":  "按游戏原版解包脚本核验「无人掉队」15人名单与赛夫洛机制，修正奥林「第一滴血」、卖艺「街头艺人」、扎尔克、安苏、戈塔什及全酒长休等成就判定与攻略。"
+                    },
                     {
                         "version":  "2.1.4",
                         "date":  "2026-11-30",
@@ -61,13 +66,13 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  324412,
-                      "sha256":  "abf87377bca9c7b7d9015a61f28aa40730bbcbc031a0875f871a3f36dce9bca9"
+                      "size":  325002,
+                      "sha256":  "a103bda543a1fdb9ef7a7635d7d6206659ef81a44471a79f47a7ff2ee73f245b"
                   },
                   {
                       "path":  "README.md",
                       "size":  6306,
-                      "sha256":  "24367cabe2bf83b2603903e926b39c059f8295ad6f171d359cb554d9af5387c9"
+                      "sha256":  "aac489aac20557bf6148280a57cdaefdc21fdc52a513f076b91012ba03a60ffb"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
@@ -81,13 +86,13 @@
                   },
                   {
                       "path":  "data/achievements.js",
-                      "size":  31727,
-                      "sha256":  "01d7520a7b91311c98475fb2244779d0b04cba0a50817691a0efb9ded4229e3f"
+                      "size":  35199,
+                      "sha256":  "ae53c8313730013aa05e7a5ccb0af8c58f3061b39f7efd73d25c6f1c525854ee"
                   },
                   {
                       "path":  "data/achievements.json",
-                      "size":  36602,
-                      "sha256":  "b9c2b19b203728b0fae05c5a973deaa519aed4abd65c26851bd6c29906e3a391"
+                      "size":  40111,
+                      "sha256":  "ecab2a51186b7cde0d72d8434a4a9f7a783153dbabdf050bb19ee7304b8bf4a9"
                   },
                   {
                       "path":  "data/builds_db.js",
