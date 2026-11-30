@@ -5,12 +5,29 @@
     "zh": "无人掉队",
     "en": "Leave No One Behind",
     "badge": "全作最易翻车",
-    "summary": "已按游戏解包脚本（BG3_Quest24）核实：代码仅持续监听 15 名指定提夫林（阿尔菲拉、阿拉贝尔、贝克斯、卡尔、塞尔里斯/赛瑞斯、戴摩、丹尼斯、伊德、拉克里萨、莉娅、摩尔、罗兰、乌米、赛夫洛、苏洛）是否触发 DB_Dead 死亡状态，直到第三幕主脑结局播片结算。下表中米尔克、娜迪拉、阿卡已标注为「非15人名单·剧情向」。",
+    "summary": "已按游戏解包脚本（BG3_Quest24）核实：代码仅持续监听 15 名指定提夫林（阿尔菲拉、阿拉贝尔、贝克斯、卡尔、塞尔里斯/赛瑞斯、戴摩、丹尼斯、伊德、拉克里萨、莉娅、摩尔、罗兰、乌米、赛夫洛、苏洛）是否触发 DB_Dead 死亡状态，直到第三幕主脑结局播片结算。已移除非 15 人名单人物，并在下方提供 15 人存活状态实时监测。",
     "globalRules": [
       "必须走救林地路线：绝不可屠杀翠绿林地、触发德鲁伊荆棘仪式或跳过第一章导致提夫林在路上全灭。",
-      "代码实际仅监听 15 名指定提夫林：阿尔菲拉、阿拉贝尔、贝克斯、卡尔、塞尔里斯（赛瑞斯）、戴摩、丹尼斯、伊德、拉克里萨、莉娅、摩尔、罗兰、乌米、赛夫洛、苏洛。",
-      "未在 15 人名单内的 NPC（如米尔克、娜迪拉、阿卡、马蒂斯、艾拉沙克、卡农、阿拉贝尔父母等）死亡不会导致成就失效，但仍建议顺手救下拿装备/剧情奖励。",
+      "代码实际仅监听 15 名指定提夫林：阿尔菲拉、阿拉贝尔、贝克斯、卡尔、塞尔里斯（赛瑞斯）、戴摩、丹尼斯、伊德、拉克里萨、莉娅、摩尔、罗兰、乌米、赛夫洛、苏洛（见页面下方「15人存活监测」面板）。",
+      "米尔克、娜迪拉、阿卡、马蒂斯、艾拉沙克、卡农、阿拉贝尔父母等均不在 15 人监听名单内，其生死不影响本成就判定（相关奖励流程请在「全局防漏 / 任务攻略」查看）。",
       "注意：第二幕让盖尔在夺心魔殖民地自爆只算提前结局，不会触发本成就与荣誉/策略家通关成就，必须打到第三幕主脑结局。"
+    ],
+    "monitored15": [
+      { "key": "alfira", "zh": "阿尔菲拉", "en": "Alfira", "tpl": "4a405fba-3000-4c63-97e5-a8001ebb883c", "note": "Act 1 林地高台；邪念长休前需非致命敲晕" },
+      { "key": "arabella", "zh": "阿拉贝尔", "en": "Arabella", "tpl": "02257c1c-bbec-4ae3-9bcb-31c75a0a982f", "note": "Act 1 卡哈毒蛇；Act 2 墓园门外对话" },
+      { "key": "bex", "zh": "贝克斯", "en": "Bex", "tpl": "dcf597c0-36c5-4c81-957a-6fe9fca50a68", "note": "Act 1 林地；Act 2 旅店（丹尼斯恋人）" },
+      { "key": "cal", "zh": "卡尔", "en": "Cal", "tpl": "d0187724-c0e2-4019-a01d-a03ee8153f1b", "note": "Act 1 劝留；Act 2 进水池前月出地牢救出" },
+      { "key": "cerys", "zh": "塞尔里斯", "en": "Cerys", "tpl": "b304e07d-019c-4ec6-b5ea-c4ccb29ed892", "note": "备用首领；Act 2 旅店保卫战极易阵亡" },
+      { "key": "dammon", "zh": "戴摩", "en": "Dammon", "tpl": "e2ad06ec-8034-479a-9f69-b86faea6dc79", "note": "铁匠；Act 1/2/3 三幕均有剧情与商人位置" },
+      { "key": "danis", "zh": "丹尼斯", "en": "Danis", "tpl": "dd9178e7-1e3f-43bc-8a38-666dfcac7d0c", "note": "Act 2 进水池前月出地牢救出（贝克斯恋人）" },
+      { "key": "ide", "zh": "伊德", "en": "Ide", "tpl": "bd7f31a6-98e8-46cd-97be-4347fa45d387", "note": "提夫林小孩；依赖 Act 1 劝罗兰留下" },
+      { "key": "lakrissa", "zh": "拉克里萨", "en": "Lakrissa", "tpl": "23129d6c-8d39-4a4c-a4f6-cfc6637b597c", "note": "Act 1 山顶；Act 2 进水池前月出地牢救出" },
+      { "key": "lia", "zh": "莉娅", "en": "Lia", "tpl": "44d09b0b-0568-456c-b18d-559a0a3f981d", "note": "罗兰姐姐；Act 2 进水池前月出地牢救出" },
+      { "key": "mol", "zh": "摩尔", "en": "Mol", "tpl": "c8ab1ca6-96bb-467e-91c9-af87bc4d3925", "note": "小孩首领；Act 2 旅店；Act 3 公会大厅" },
+      { "key": "rolan", "zh": "罗兰", "en": "Rolan", "tpl": "b6a3a9e9-b6eb-4c19-ab3f-4c431178fe1b", "note": "Act 1 劝留；Act 2 河边救；Act 3 巫师塔" },
+      { "key": "umi", "zh": "乌米", "en": "Umi", "tpl": "1f839ad2-2bcb-47d2-8de9-db7a1fb5d67f", "note": "提夫林小孩；依赖 Act 1 劝罗兰留下" },
+      { "key": "zevlor", "zh": "赛夫洛", "en": "Zevlor", "tpl": "475200ee-cc3c-4dbe-84b1-1820c02ea26a", "note": "首领；Act 2 殖民地勿点净化/决战勿送死" },
+      { "key": "zorru", "zh": "苏洛", "en": "Zorru", "tpl": "77439e86-3f60-4456-bd55-931e2f45654f", "note": "Act 1 养鸡妹审问；Act 3 利文顿难民营" }
     ],
     "steps": [
       {
@@ -56,49 +73,6 @@
           "questIds": ["DEN_SnakeCourt"],
           "okSteps": ["KidFreed", "KidFreedFirst", "ParentThankful", "ParentAutoReunited"],
           "failSteps": ["KidDied", "ParentDevastated"]
-        }
-      },
-      {
-        "id": "lnob_4_mirkon",
-        "act": "第一幕",
-        "npc": "米尔克（剧情加分）",
-        "optionalForAch": true,
-        "name": "【非15人判定】海滩击败女妖救下小孩米尔克",
-        "where": "翠绿林地东侧隐蔽海湾（沙滩）",
-        "coords": "X: 288, Y: 550",
-        "tip": "从圣池旁小路下海滩，给米尔克上「庇护术」或用沉默术覆盖女妖，速杀女妖后和米尔克对话拿暗号（莫尔后续会送《守护之戒》任务）。经解包核实：米尔克不在 BG3_Quest24 的 15 人监听名单内，漏救不影响跳杯，但强烈建议顺手救下。",
-        "danger": "剧情向提醒：靠近海滩听到歌声后直接长休会导致米尔克被女妖吃掉，从而错过莫尔的好感线与奖励。",
-        "autoCheck": {
-          "questIds": ["DEN_HarpyMeal"],
-          "okSteps": ["FoughtHarpies", "ToldDragonLair_MetMol", "MetMol", "DoniShownWay"],
-          "failSteps": ["DoneKidDied"]
-        }
-      },
-      {
-        "id": "lnob_5_nadira",
-        "act": "第一幕",
-        "npc": "娜迪拉（剧情加分）",
-        "optionalForAch": true,
-        "name": "【非15人判定】山坡高台击杀熊地精刺客救下娜迪拉",
-        "where": "翠绿林地东北部高地望远镜旁",
-        "coords": "X: 256, Y: 526",
-        "tip": "从萨扎牢房旁上坡先手击杀正在偷袭的熊地精刺客，可从娜迪拉处拿到一枚灵魂钱币。经解包核实：娜迪拉不在 BG3_Quest24 的 15 人监听名单内，即使漏掉也不会判定成就失败。",
-        "danger": "剧情向提醒：靠近触发熊地精潜行后走开或长休，娜迪拉会被暗杀。"
-      },
-      {
-        "id": "lnob_6_arka",
-        "act": "第一幕",
-        "npc": "阿卡（剧情/萨扎关联）",
-        "optionalForAch": true,
-        "name": "【非15人判定】劝阻阿卡不要射杀牢房里的萨扎",
-        "where": "翠绿林地临时监狱牢房",
-        "coords": "X: 215, Y: 560",
-        "tip": "进牢房看到阿卡拿弩瞄准萨扎，务必挡在前面或检定劝阻她放弃复仇，既保阿卡也是「放了她！（萨扎三救）」成就的前置。经解包核实：阿卡本身不在 BG3_Quest24 的 15 人监听名单内。",
-        "danger": "若放任阿卡射死萨扎，会直接断掉「放了她！」萨扎三救成就，且阿卡随后会独自死在地精营地外。",
-        "autoCheck": {
-          "questIds": ["DEN_CapturedGoblin"],
-          "okSteps": ["MetGoblin", "Released", "Escaped", "FoundNearDrow"],
-          "failSteps": ["GoblinDead"]
         }
       },
       {

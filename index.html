@@ -3019,9 +3019,6 @@
                       <n-tag v-if="st.darkUrgeOnly" size="tiny" :type="isDarkUrgeSave ? 'error' : 'default'" :bordered="false">
                         {{ isDarkUrgeSave ? '⚠ 邪念必做' : '仅邪念' }}
                       </n-tag>
-                      <n-tag v-if="st.optionalForAch" size="tiny" type="default" :bordered="false" title="不在 BG3_Quest24 的 15 人代码监听名单内，推荐剧情向顺手完成">
-                        非15人名单
-                      </n-tag>
                     </div>
                     <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
                       <span v-if="st.coords" class="coord-pill" title="点击复制坐标" @click.stop="copyCoord(st.coords)">📍 {{ st.coords }}</span>
@@ -3041,6 +3038,61 @@
                     <div style="font-size:12.5px;color:var(--tx-body);line-height:1.55;">{{ st.tip }}</div>
                     <div v-if="st.danger" class="ach-danger-line">🚨 翻车红线：{{ st.danger }}</div>
                   </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 15 Monitored Tieflings Live Survival Monitor -->
+            <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--bd-soft);">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <l-icon name="HeartPulse" :size="15" style="color:var(--tx-gold);" />
+                  <strong style="font-size:13.5px;color:var(--tx-title);">15 名监听提夫林存活状态监测</strong>
+                  <span style="font-size:11.5px;color:var(--tx-muted);">（对照 BG3_Quest24 代码监听名单）</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <template v-if="tieflingMonitorEval.hasLive">
+                    <n-tag size="tiny" type="success" :bordered="false">✓ 存活 {{ tieflingMonitorEval.aliveCount }}/15</n-tag>
+                    <n-tag v-if="tieflingMonitorEval.knockedOutCount > 0" size="tiny" type="info" :bordered="false">💫 击晕未死 {{ tieflingMonitorEval.knockedOutCount }}</n-tag>
+                    <n-tag v-if="tieflingMonitorEval.unspawnedCount > 0" size="tiny" type="default" :bordered="false">⏳ 未入场 {{ tieflingMonitorEval.unspawnedCount }}</n-tag>
+                    <n-tag v-if="tieflingMonitorEval.deadCount > 0" size="tiny" type="error" :bordered="false">✕ 已阵亡 {{ tieflingMonitorEval.deadCount }}</n-tag>
+                  </template>
+                  <n-tag v-else size="tiny" type="info" :bordered="false">读入本机 .lsv 存档可实时检测存活</n-tag>
+                </div>
+              </div>
+
+              <div v-if="tieflingMonitorEval.hasLive && tieflingMonitorEval.deadCount > 0" class="ach-danger-line" style="margin:0 0 10px 0;">
+                🚨 检测到 {{ tieflingMonitorEval.deadCount }} 名监听名单内的提夫林已阵亡！本存档的「无人掉队（BG3_Quest24）」成就判定已失效，请回档至阵亡前。
+              </div>
+              <div v-else-if="tieflingMonitorEval.hasLive && tieflingMonitorEval.unspawnedCount === 0" style="margin:0 0 10px 0;padding:6px 10px;border-radius:6px;background:rgba(110,231,183,0.08);border:1px solid rgba(110,231,183,0.3);font-size:12px;color:var(--tx-green);">
+                ✓ 当前存档内 15 名监听提夫林全员存活（未检测到 DB_Dead / 死亡标记位，成就追踪正常）。
+              </div>
+              <div v-else-if="currentSave && !tieflingMonitorEval.hasLive" style="margin:0 0 10px 0;padding:6px 10px;border-radius:6px;background:var(--bg-deep);border:1px solid var(--bd-soft);font-size:12px;color:var(--tx-muted);">
+                当前为静态示例快照或旧缓存格式；使用 Windows 本地读档版点击顶部「⚡ 重解析」即可读取 15 人存活状态。
+              </div>
+
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;">
+                <div
+                  v-for="tf in tieflingMonitorEval.rows"
+                  :key="tf.key"
+                  class="ach-audit-card"
+                  :class="{ 'is-ok': tf.status === 'alive' || tf.status === 'knocked_out', 'is-fail': tf.status === 'dead' }"
+                  style="padding:9px 11px;gap:5px;"
+                >
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                    <div style="display:flex;align-items:baseline;gap:5px;min-width:0;">
+                      <strong style="color:var(--tx-title);font-size:13px;">{{ tf.zh }}</strong>
+                      <span class="notranslate" translate="no" style="font-size:11px;color:var(--tx-muted);">{{ tf.en }}</span>
+                    </div>
+                    <n-tag v-if="tf.status === 'dead'" size="tiny" type="error" :bordered="false">✕ 已阵亡</n-tag>
+                    <n-tag v-else-if="tf.status === 'knocked_out'" size="tiny" type="info" :bordered="false">💫 已击晕</n-tag>
+                    <n-tag v-else-if="tf.status === 'alive'" size="tiny" type="success" :bordered="false">✓ 存活</n-tag>
+                    <n-tag v-else-if="tf.status === 'unspawned'" size="tiny" type="default" :bordered="false">⏳ 未入场</n-tag>
+                    <n-tag v-else size="tiny" type="default" :bordered="false">待读档</n-tag>
+                  </div>
+                  <div v-if="tf.levelZh" style="font-size:11px;color:var(--tx-blue);">位置：{{ tf.levelZh }}</div>
+                  <div style="font-size:11.5px;color:var(--tx-sub);line-height:1.45;">{{ tf.note }}</div>
+                  <div v-if="tf.status === 'dead' && tf.evidence" style="font-size:11px;color:#f87171;">判定依据：{{ tf.evidence }}</div>
                 </div>
               </div>
             </div>
@@ -5623,6 +5675,33 @@
         };
       });
 
+      const tieflingMonitorEval = computed(() => {
+        const s = currentSave.value;
+        const mon = s && s.tieflingMonitor;
+        if (mon && Array.isArray(mon.rows) && mon.rows.length > 0) {
+          return {
+            hasLive: true,
+            total: mon.total || mon.rows.length,
+            aliveCount: Number(mon.aliveCount) || 0,
+            knockedOutCount: Number(mon.knockedOutCount) || 0,
+            deadCount: Number(mon.deadCount) || 0,
+            unspawnedCount: Number(mon.unspawnedCount) || 0,
+            rows: mon.rows
+          };
+        }
+        const roster = (achDb.value && achDb.value.tieflingTrack && Array.isArray(achDb.value.tieflingTrack.monitored15))
+          ? achDb.value.tieflingTrack.monitored15 : [];
+        return {
+          hasLive: false,
+          total: roster.length || 15,
+          aliveCount: 0,
+          knockedOutCount: 0,
+          deadCount: 0,
+          unspawnedCount: 0,
+          rows: roster.map(r => ({ ...r, status: "pending", statusLabel: "待读档", levelZh: "", evidence: "" }))
+        };
+      });
+
       const sazzaStepsEvaluated = computed(() => {
         const steps = (achDb.value && achDb.value.sazzaTrack && Array.isArray(achDb.value.sazzaTrack.steps))
           ? achDb.value.sazzaTrack.steps : [];
@@ -6039,7 +6118,7 @@
         checkForUpdates, applyOnlineUpdate, reloadAfterUpdate,
         toggleAchCheck, toggleAchPin, isAchRowExpanded, toggleAchRow, setAllAchExpanded, resetAchGroup,
         achTieflingAct, achTieflingOnlyTodo, achChallengeCat, achChallengeOnlyTodo,
-        isDarkUrgeSave, tieflingStepsEvaluated, filteredTieflingSteps, tieflingStats,
+        isDarkUrgeSave, tieflingStepsEvaluated, filteredTieflingSteps, tieflingStats, tieflingMonitorEval,
         sazzaStepsEvaluated, sazzaStats, honourAuditSummary, saveAuditEvaluated,
         challengesEvaluated, filteredChallenges, challengeStats, pinnedAchievementsList,
         onSelectSave, refreshSaves, forceReparse, runDiff

@@ -221,7 +221,7 @@ function Parse-SingleSave {
     if ((-not $ForceParse) -and (Test-Path $parsedJsonPath)) {
         try {
             $cachedObj = [System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json
-            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 10) {
+            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 11) {
                 return $cachedObj
             }
         } catch {}
@@ -862,6 +862,126 @@ function Parse-SingleSave {
     $tadpoleQuest = $qMap["GLO_UnleashPowers"]
     $quasitSummoned = @($party | Where-Object { $_.origin -eq "QUEST_FOR_QuasitSummon" }).Count -gt 0
 
+    # Monitor the exact 15 Tieflings tracked by BG3_Quest24 ("Leave No One Behind")
+    $charByTpl = @{}
+    $deadBitMask = [uint64]0x0800000000000000
+    foreach ($rc in $rawChars) {
+        if (-not $rc.tpl) { continue }
+        $tKey = ([string]$rc.tpl).ToLowerInvariant()
+        $isDeadEntry = $false
+        if ($rc.flags) {
+            try { if (([uint64]$rc.flags -band $deadBitMask) -ne 0) { $isDeadEntry = $true } } catch {}
+        }
+        if (-not $isDeadEntry -and $rc.statuses) {
+            foreach ($stId in $rc.statuses) {
+                if ($stId -in @("DYING", "DEAD", "DEAD_TECHNICAL")) { $isDeadEntry = $true; break }
+            }
+        }
+        if (-not $charByTpl.ContainsKey($tKey) -or $isDeadEntry) {
+            $charByTpl[$tKey] = $rc
+        }
+    }
+
+    $hasQuestStep = {
+        param([string[]]$Qids, [string[]]$Steps)
+        foreach ($qid in $Qids) {
+            $qObj = $qMap[$qid]
+            if (-not $qObj) { continue }
+            $stAll = @($qObj.stepIds) + @($qObj.currentStep)
+            foreach ($s in $Steps) {
+                if ($stAll -contains $s) { return "$($qid):$s" }
+            }
+        }
+        return $null
+    }
+
+    $quest24Tieflings = @(
+        @{ key = "alfira";   zh = "阿尔菲拉"; en = "Alfira";   tpl = "4a405fba-3000-4c63-97e5-a8001ebb883c"; note = "Act 1 林地高台；邪念长休前需非致命敲晕"; qFail = @(@(), @()) }
+        @{ key = "arabella"; zh = "阿拉贝尔"; en = "Arabella"; tpl = "02257c1c-bbec-4ae3-9bcb-31c75a0a982f"; note = "Act 1 卡哈毒蛇；Act 2 墓园门外对话"; qFail = @(@("DEN_SnakeCourt"), @("KidDied")) }
+        @{ key = "bex";      zh = "贝克斯";   en = "Bex";      tpl = "dcf597c0-36c5-4c81-957a-6fe9fca50a68"; note = "Act 1 林地；Act 2 旅店（丹尼斯恋人）"; qFail = @(@(), @()) }
+        @{ key = "cal";      zh = "卡尔";     en = "Cal";      tpl = "d0187724-c0e2-4019-a01d-a03ee8153f1b"; note = "Act 1 劝留；Act 2 进水池前月出地牢救出"; qFail = @(@("HAV_SaveTieflingPrisoners"), @("CalPermaDefeated")) }
+        @{ key = "cerys";    zh = "塞尔里斯"; en = "Cerys";    tpl = "b304e07d-019c-4ec6-b5ea-c4ccb29ed892"; note = "备用首领；Act 2 旅店保卫战极易阵亡"; qFail = @(@(), @()) }
+        @{ key = "dammon";   zh = "戴摩";     en = "Dammon";   tpl = "e2ad06ec-8034-479a-9f69-b86faea6dc79"; note = "铁匠；Act 1/2/3 三幕均有剧情与商人位置"; qFail = @(@("ORI_COM_Karlach_SUB_ForgingOfTheHeart","ORI_Avatar_Karlach_SUB_ForgingOfTheHeart"), @("DammonPermadefeated")) }
+        @{ key = "danis";    zh = "丹尼斯";   en = "Danis";    tpl = "dd9178e7-1e3f-43bc-8a38-666dfcac7d0c"; note = "Act 2 进水池前月出地牢救出（贝克斯恋人）"; qFail = @(@(), @()) }
+        @{ key = "ide";      zh = "伊德";     en = "Ide";      tpl = "bd7f31a6-98e8-46cd-97be-4347fa45d387"; note = "提夫林小孩；依赖 Act 1 劝罗兰留下"; qFail = @(@(), @()) }
+        @{ key = "lakrissa"; zh = "拉克里萨"; en = "Lakrissa"; tpl = "23129d6c-8d39-4a4c-a4f6-cfc6637b597c"; note = "Act 1 山顶；Act 2 进水池前月出地牢救出"; qFail = @(@(), @()) }
+        @{ key = "lia";      zh = "莉娅";     en = "Lia";      tpl = "44d09b0b-0568-456c-b18d-559a0a3f981d"; note = "罗兰姐姐；Act 2 进水池前月出地牢救出"; qFail = @(@("HAV_SaveTieflingPrisoners"), @("LiaPermaDefeated")) }
+        @{ key = "mol";      zh = "摩尔";     en = "Mol";      tpl = "c8ab1ca6-96bb-467e-91c9-af87bc4d3925"; note = "小孩首领；Act 2 旅店；Act 3 公会大厅"; qFail = @(@(), @()) }
+        @{ key = "rolan";    zh = "罗兰";     en = "Rolan";    tpl = "b6a3a9e9-b6eb-4c19-ab3f-4c431178fe1b"; note = "Act 1 劝留；Act 2 河边救；Act 3 巫师塔"; qFail = @(@("HAV_FindRolan"), @("RolanPermaDefeated")) }
+        @{ key = "umi";      zh = "乌米";     en = "Umi";      tpl = "1f839ad2-2bcb-47d2-8de9-db7a1fb5d67f"; note = "提夫林小孩；依赖 Act 1 劝罗兰留下"; qFail = @(@(), @()) }
+        @{ key = "zevlor";   zh = "赛夫洛";   en = "Zevlor";   tpl = "475200ee-cc3c-4dbe-84b1-1820c02ea26a"; note = "首领；Act 2 殖民地勿点净化/决战勿送死"; qFail = @(@("COL_FindZevlor","DEN_Conflict_SUB_AoD"), @("ZevlorPurged","ZevlorPermaDefeated","ZevlorDied")) }
+        @{ key = "zorru";    zh = "苏洛";     en = "Zorru";    tpl = "77439e86-3f60-4456-bd55-931e2f45654f"; note = "Act 1 养鸡妹审问；Act 3 利文顿难民营"; qFail = @(@(), @()) }
+    )
+
+    $tfRows = @()
+    $tfAlive = 0; $tfKnocked = 0; $tfDead = 0; $tfUnspawned = 0
+    foreach ($tf in $quest24Tieflings) {
+        $rc = $charByTpl[$tf.tpl]
+        $deadFlag = $false
+        $deadStatus = $false
+        $knockedOut = $false
+        $questHit = $null
+        if ($tf.qFail[0].Count -gt 0) {
+            $questHit = & $hasQuestStep $tf.qFail[0] $tf.qFail[1]
+        }
+        $npcLvl = ""
+        $npcLvlZh = ""
+        if ($null -ne $rc) {
+            $npcLvl = [string]$rc.lvl
+            $npcLvlZh = if ($npcLvl -and $LevelZhMap.ContainsKey($npcLvl)) { $LevelZhMap[$npcLvl] } else { $npcLvl }
+            if ($rc.flags) {
+                try { if (([uint64]$rc.flags -band $deadBitMask) -ne 0) { $deadFlag = $true } } catch {}
+            }
+            if ($rc.statuses) {
+                foreach ($stId in $rc.statuses) {
+                    if ($stId -in @("DYING", "DEAD", "DEAD_TECHNICAL")) { $deadStatus = $true }
+                    if ($stId -in @("FORCE_KNOCKED_OUT_TEMPORARILY", "FORCE_KNOCKED_OUT_PERMANENTLY", "KNOCKED_OUT")) { $knockedOut = $true }
+                }
+            }
+        }
+        $st = "alive"; $stLabel = "存活"; $evidence = ""
+        if ($deadFlag -or $deadStatus -or $questHit) {
+            $st = "dead"; $stLabel = "已阵亡"
+            $evParts = @()
+            if ($deadFlag) { $evParts += "死亡标记位(Flags&0x800..)" }
+            if ($deadStatus) { $evParts += "濒死/死亡状态(DYING/DEAD)" }
+            if ($questHit) { $evParts += "日志($questHit)" }
+            $evidence = $evParts -join " + "
+            $tfDead++
+        } elseif ($null -eq $rc) {
+            $st = "unspawned"; $stLabel = "未入场"
+            $evidence = "尚未进入对应地图（默认未阵亡）"
+            $tfUnspawned++
+        } elseif ($knockedOut) {
+            $st = "knocked_out"; $stLabel = "已击晕(未死)"
+            $evidence = "非致命昏迷状态，不触发 DB_Dead"
+            $tfKnocked++
+        } else {
+            $tfAlive++
+            $evidence = "Globals.lsx 角色存活"
+        }
+        $tfRows += [ordered]@{
+            key = $tf.key
+            zh = $tf.zh
+            en = $tf.en
+            tpl = $tf.tpl
+            status = $st
+            statusLabel = $stLabel
+            level = $npcLvl
+            levelZh = $npcLvlZh
+            note = $tf.note
+            evidence = $evidence
+        }
+    }
+    $tieflingMonitor = [ordered]@{
+        total = 15
+        aliveCount = $tfAlive
+        knockedOutCount = $tfKnocked
+        deadCount = $tfDead
+        unspawnedCount = $tfUnspawned
+        rows = $tfRows
+    }
+
     # Evaluate Missable Point-of-No-Return Gates
     $stageByLevel = @{
         "TUT_Avernus_C" = 0; "WLD_Main_A" = 1; "CRE_Main_A" = 2; "SCL_Main_A" = 3
@@ -915,7 +1035,7 @@ function Parse-SingleSave {
     $honourIntact = $isHonourRule -and (-not $disabledSingleSave) -and (-not $hasDishonor)
 
     $result = [ordered]@{
-        schemaVersion = 10
+        schemaVersion = 11
         cacheKey = $key
         saveName = $saveInfo."Save Name"
         folderName = $fi.Directory.Name
@@ -973,6 +1093,7 @@ function Parse-SingleSave {
         permaBonuses = $evalPerma
         milestones = $evalMilestones
         missableGates = $evalGates
+        tieflingMonitor = $tieflingMonitor
         builds = $evalBuilds
         bossTips = $guide.bossTips
     }
