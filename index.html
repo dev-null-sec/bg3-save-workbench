@@ -235,7 +235,8 @@
     }
     /* Mobile grid fallback where capsule is hidden: style active tab directly */
     @media (max-width: 768px) {
-      .act-segment .n-tabs-tab--active {
+      .act-segment .n-tabs-tab--active,
+      .quest-seg .n-tabs-tab--active {
         background: linear-gradient(180deg, rgba(212, 167, 84, 0.28), rgba(212, 167, 84, 0.14)) !important;
         border: 1px solid rgba(212, 167, 84, 0.72) !important;
         box-shadow: 0 2px 8px rgba(212, 167, 84, 0.18);
@@ -861,7 +862,7 @@
     .ach-kpi-box.is-active::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px; background: #d4a754; border-radius: 2px; }
     .ach-kpi-box.is-warn { border-color: rgba(248,113,113,0.45); background: rgba(248,113,113,0.06); }
     .ach-kpi-box.is-ok { border-color: rgba(110,231,183,0.35); background: rgba(110,231,183,0.05); }
-    .ach-kpi-label { font-size: 11.5px; color: #9aa3b2; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .ach-kpi-label { font-size: 11.5px; color: #9aa3b2; margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; }
     .ach-kpi-val { font-size: 18px; font-weight: 800; color: #f7eed9; font-variant-numeric: tabular-nums; }
     .ach-kpi-sub { font-size: 11px; color: #8e97a8; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ach-step-row { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border-radius: 8px; background: #0e131d; border: 1px solid rgba(255,255,255,0.07); transition: border-color 0.15s ease, background 0.15s ease; }
@@ -885,7 +886,11 @@
     .ach-class-chip { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 11px; margin: 2px 3px 2px 0; border: 1px solid rgba(255,255,255,0.1); color: #8e97a8; background: rgba(255,255,255,0.03); }
     .ach-class-chip.is-hit { color: #86efac; border-color: rgba(110,231,183,0.4); background: rgba(110,231,183,0.12); font-weight: 600; }
     .mat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .mat-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: 6px; background: #0b0f17; border: 1px solid rgba(255,255,255,0.07); }
+    .mat-item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 6px 8px; padding: 8px 10px; border-radius: 6px; background: #0b0f17; border: 1px solid rgba(255,255,255,0.07); }
+    .mat-item > div:first-child { flex: 1 1 200px; min-width: 0; }
+    .n-card > .n-card-header { flex-wrap: wrap; gap: 6px 12px; }
+    .n-card > .n-card-header .n-card-header__main { flex: 1 1 220px; min-width: 0; }
+    .n-card > .n-card-header .n-card-header__extra { flex: 0 1 auto; max-width: 100%; flex-wrap: wrap; }
     .ver-pill-btn { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; margin-left: 7px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; background: rgba(212,167,84,0.16); color: #fde4a8; border: 1px solid rgba(212,167,84,0.45); transition: all 0.15s ease; }
     .ver-pill-btn:hover { background: rgba(212,167,84,0.28); border-color: #d4a754; }
     .ver-new-btn { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; background: rgba(52,211,153,0.18); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.55); transition: all 0.15s ease; }
@@ -893,23 +898,32 @@
     .update-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; padding: 9px 14px; border-radius: 8px; background: linear-gradient(90deg, rgba(212,167,84,0.12), rgba(16,21,32,0.92)); border: 1px solid rgba(212,167,84,0.38); font-size: 12.5px; color: #f5e6c4; }
     .update-banner.is-available { background: linear-gradient(90deg, rgba(52,211,153,0.14), rgba(16,21,32,0.94)); border-color: rgba(52,211,153,0.48); color: #d1fae5; }
     @media (max-width: 768px) {
+      .n-card > .n-card-header { align-items: flex-start !important; gap: 6px 10px !important; }
+      .n-card > .n-card-header .n-card-header__main { flex: 1 1 100% !important; min-width: 0 !important; word-break: break-word; }
+      .n-card > .n-card-header .n-card-header__extra { flex: 1 1 100% !important; justify-content: flex-start !important; gap: 6px !important; }
       .ach-kpi-grid, .ms-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ach-kpi-val { font-size: 16px; }
       .ach-card-grid, .mat-grid { grid-template-columns: 1fr; }
       .app-shell { padding: 10px 10px 30px; }
       .brand-title { font-size: 16.5px; }
       .header-save-select, .diff-sel, .quest-seg, .quest-search, .inv-owner-sel, .inv-search-in {
         width: 100% !important;
       }
-      .act-segment .n-tabs-rail {
+      .act-segment .n-tabs-rail,
+      .quest-seg .n-tabs-rail {
         display: grid !important;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 4px;
         height: auto !important;
         padding: 4px !important;
       }
-      .act-segment .n-tabs-tab-wrapper { width: 100% !important; flex: none !important; }
-      .act-segment .n-tabs-tab { padding: 5px 4px !important; font-size: 11.5px !important; }
-      .act-segment .n-tabs-capsule { display: none !important; }
+      .act-segment .n-tabs-tab-wrapper,
+      .quest-seg .n-tabs-tab-wrapper { width: 100% !important; flex: none !important; }
+      .act-segment .n-tabs-tab,
+      .quest-seg .n-tabs-tab { padding: 5px 4px !important; font-size: 11.5px !important; }
+      .act-segment .n-tabs-capsule,
+      .quest-seg .n-tabs-capsule { display: none !important; }
+      .n-back-top { width: 34px !important; height: 34px !important; opacity: 0.86; }
       .region-panel-hd { padding: 9px 10px; gap: 6px; }
       .region-panel-bd { padding: 4px 6px 8px; }
       .fast-tbl thead { display: none; }
@@ -1008,7 +1022,8 @@
     html.theme-light .act-segment .n-tabs-tab--active,
     html.theme-light .quest-seg .n-tabs-tab--active { color: #85550a !important; }
     @media (max-width: 768px) {
-      html.theme-light .act-segment .n-tabs-tab--active {
+      html.theme-light .act-segment .n-tabs-tab--active,
+      html.theme-light .quest-seg .n-tabs-tab--active {
         background: #f7f9fc !important;
         border: 1px solid rgba(180, 128, 36, 0.55) !important;
         box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
@@ -2327,7 +2342,7 @@
                       <span class="ui-pill ui-pill-core" style="font-size:10.5px;">推荐：{{ p.target }}</span>
                     </div>
                     <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-                      <n-tag v-if="p.acquired" type="success" size="tiny" :bordered="false">✓ 存档已获 ({{ (p.evidence || []).join(', ') }})</n-tag>
+                      <n-tag v-if="p.acquired" type="success" size="tiny" :bordered="false">✓ 存档已获 ({{ Array.isArray(p.evidence) ? p.evidence.join(', ') : (p.evidence || '') }})</n-tag>
                       <n-tag v-else-if="manualChecks['perma:' + p.id]" type="success" size="tiny" :bordered="false">✓ 手动已标</n-tag>
                       <n-tag v-else type="warning" size="tiny" :bordered="false">尚未获取</n-tag>
                       <span style="font-size:11px;color:var(--tx-muted);">{{ isAchRowExpanded('perma_' + p.id, false) ? '收起 ▴' : '详情 ▾' }}</span>
@@ -2403,7 +2418,7 @@
                   <div v-if="isAchRowExpanded('msnode_' + m.id, false)" class="ach-step-body">
                     <div style="font-size:12px;color:var(--tx-body);line-height:1.5;">
                       <b>关键奖励：</b>{{ m.reward }}
-                      <span v-if="m.evidence && m.evidence.length" style="color:var(--tx-green);"> · [检测依据: {{ m.evidence.join(', ') }}]</span>
+                      <span v-if="m.evidence && m.evidence.length" style="color:var(--tx-green);"> · [检测依据: {{ Array.isArray(m.evidence) ? m.evidence.join(', ') : m.evidence }}]</span>
                     </div>
                     <div v-if="m.warn" class="ach-danger-line">🚨 避坑提醒：{{ m.warn }}</div>
                   </div>
@@ -2826,7 +2841,7 @@
             <n-button v-if="bdMissingChecklist.length > 0" size="tiny" type="primary" secondary @click="jumpToCatalogBdMissing">在图鉴中集中查看</n-button>
           </template>
           <n-empty v-if="bdMissingChecklist.length === 0" description="当前 4 人配装所需装备已全部集齐（或尚未配置槽位）" />
-          <div v-else style="display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:8px;">
+          <div v-else style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;">
             <div
               v-for="row in bdMissingChecklist"
               :key="row.id"
@@ -3157,7 +3172,7 @@
                     🔥 {{ showKarlachIron ? '收起全 8 处地狱铁坐标 ▴' : '展开查看全 8 处地狱铁坐标 ▾' }}
                   </n-button>
                   <div v-if="showKarlachIron" style="margin-top:8px;display:flex;flex-direction:column;gap:5px;padding:8px;border-radius:6px;background:var(--bg-deep);border:1px solid rgba(245,158,11,0.28);">
-                    <div v-for="m in achDb.keyMaterials.infernalIron" :key="m.id" style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11.5px;">
+                    <div v-for="m in achDb.keyMaterials.infernalIron" :key="m.id" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;font-size:11.5px;">
                       <div style="min-width:0;">
                         <n-tag size="tiny" type="info" :bordered="false" style="margin-right:4px;">{{ m.act }}</n-tag>
                         <span style="color:var(--tx-title);">{{ m.where }}</span>
@@ -3521,7 +3536,7 @@
         </n-space>
       </template>
     </n-modal>
-    <n-back-top :right="24" :bottom="28" />
+    <n-back-top :right="isMobile ? 12 : 24" :bottom="isMobile ? 16 : 28" />
     <!-- Shared Floating Spell Detail Popover (0 per-row component overhead) -->
     <div v-if="spellTip.visible" class="spell-floating-pop" :style="{ left: spellTip.x + 'px', top: spellTip.y + 'px' }">
       <div class="spell-pop-hd">

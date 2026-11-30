@@ -641,7 +641,7 @@ function Parse-SingleSave {
         $evalPerma += [ordered]@{
             id = $pb.id; act = $pb.act; name = $pb.name; target = $pb.target
             detail = $pb.detail; warning = $pb.warning
-            acquired = $acquired; evidence = ($evidence | Select-Object -Unique)
+            acquired = $acquired; evidence = @($evidence | Select-Object -Unique)
         }
     }
 
