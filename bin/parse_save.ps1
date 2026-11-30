@@ -127,6 +127,7 @@ $OriginZhMap = @{
     "Jaheira" = "贾希拉"
     "Minsc" = "明斯克"
     "Custom" = "自定义主角"
+    "QUEST_FOR_QuasitSummon" = "夸塞魔「小趴铲」"
 }
 
 $ClassZhMap = @{
@@ -220,7 +221,7 @@ function Parse-SingleSave {
     if ((-not $ForceParse) -and (Test-Path $parsedJsonPath)) {
         try {
             $cachedObj = [System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json
-            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 9) {
+            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 10) {
                 return $cachedObj
             }
         } catch {}
@@ -321,7 +322,7 @@ function Parse-SingleSave {
 
     # State variables for fast single-pass parsing
     $inCharNode = $false; $charDepth = 0; $cPos = ""; $cTpl = ""; $cLvl = ""; $cFlags = ""; $cStatuses = New-Object System.Collections.ArrayList; $statusMetaDepth = 0
-    $inItemNode = $false; $itemDepth = 0; $iPos = ""; $iStats = ""; $iTpl = ""; $iType = ""; $iLvl = ""
+    $inItemNode = $false; $itemDepth = 0; $iPos = ""; $iStats = ""; $iTpl = ""; $iType = ""; $iLvl = ""; $iAmt = 1
     $inRegWp = $false; $rwName = ""; $rwGuid = ""
     $anubisTreeIdx = -1; $inWpState = $false; $inAnubisComp = $false; $acHandle = ""; $acTree = -1; $acCfg = ""
     $capJournal = $false
@@ -387,7 +388,7 @@ function Parse-SingleSave {
         elseif ($region -eq "Items") {
             if (-not $inItemNode) {
                 if ($t -eq '<node id="Item">') {
-                    $inItemNode = $true; $itemDepth = 1; $iPos = ""; $iStats = ""; $iTpl = ""; $iType = ""; $iLvl = ""
+                    $inItemNode = $true; $itemDepth = 1; $iPos = ""; $iStats = ""; $iTpl = ""; $iType = ""; $iLvl = ""; $iAmt = 1
                 }
             } else {
                 if ($t.StartsWith("<node ") -and -not $t.EndsWith("/>")) { $itemDepth++ }
@@ -397,7 +398,7 @@ function Parse-SingleSave {
                         $inItemNode = $false
                         if ($iStats -or $iTpl) {
                             $v = Parse-Vec3 $iPos
-                            [void]$rawItems.Add([pscustomobject]@{ stats = $iStats; tpl = $iTpl; type = $iType; lvl = $iLvl; pos = $v })
+                            [void]$rawItems.Add([pscustomobject]@{ stats = $iStats; tpl = $iTpl; type = $iType; lvl = $iLvl; pos = $v; amount = $iAmt })
                         }
                     }
                 } elseif ($itemDepth -eq 1 -and $t.StartsWith("<attribute ")) {
@@ -406,6 +407,7 @@ function Parse-SingleSave {
                     elseif ($t -match 'id="CurrentTemplate"[^>]*value="([^"]*)"') { $iTpl = $Matches[1] }
                     elseif ($t -match 'id="ItemType"[^>]*value="([^"]*)"') { $iType = $Matches[1] }
                     elseif ($t -match 'id="Level"[^>]*value="([^"]*)"') { $iLvl = $Matches[1] }
+                    elseif ($t -match 'id="Amount"[^>]*value="(\d+)"') { $iAmt = [Math]::Max(1, [int]$Matches[1]) }
                 }
             }
         }
@@ -584,9 +586,10 @@ function Parse-SingleSave {
                 if (-not $ownedByStats.ContainsKey("UND_MonkAmulet_Amulet")) { $ownedByStats["UND_MonkAmulet_Amulet"] = New-Object System.Collections.ArrayList }
                 [void]$ownedByStats["UND_MonkAmulet_Amulet"].Add($ownerLabel)
             }
-            if ($it.stats -in @("OBJ_InfernalPlate","OBJ_InfernalPlate_B","OBJ_InfernalPlate_C")) { $infernalIronOwned++ }
-            elseif ($it.stats -eq "UNI_PUZ_MithralOre") { $mithralOreOwned++ }
-            elseif ($it.stats -eq "OBJ_Scroll_SummonQuasit") { $quasitScrollOwned++ }
+            $amt = if ($it.amount -gt 0) { [int]$it.amount } else { 1 }
+            if ($it.stats -in @("OBJ_InfernalPlate","OBJ_InfernalPlate_B","OBJ_InfernalPlate_C")) { $infernalIronOwned += $amt }
+            elseif ($it.stats -eq "UNI_PUZ_MithralOre") { $mithralOreOwned += $amt }
+            elseif ($it.stats -eq "OBJ_Scroll_SummonQuasit") { $quasitScrollOwned += $amt }
             # Filter out clutter like generic keys/junk unless magic/unique/notable
             $isNotable = ($it.type -eq "Unique") -or ($rarity -in @("Uncommon","Rare","VeryRare","Legendary")) -or ($it.stats -match "^(MAG_|UNI_|ORI_|DEN_|GOB_|PLA_|FOR_|UND_|CRE_|SHA_|WYR_|LOW_|SCL_|TWN_|HAV_|MOO_|ACT1_|QUEST_|HAG_)")
             if ($isNotable -and $it.stats -notmatch "^(OBJ_|CONS_|FOOD_|ALCH_|LOOT_|ARM_Camp_|ARM_Underwear_)") {
@@ -824,10 +827,13 @@ function Parse-SingleSave {
 
     # Tadpole jars unconsumed in party / camp chest / world
     $tadpolePartyOwners = @()
+    $tadpolePartyTotal = 0
     $tadpoleCampCount = 0
     $tadpoleWorldCount = 0
+    $tadpoleWorldPositions = @()
     foreach ($it in $rawItems) {
         if ($it.stats -ne "OBJ_TadpolePowerJar") { continue }
+        $amt = if ($it.amount -gt 0) { [int]$it.amount } else { 1 }
         $ownerLbl = $null; $ownerK = "world"
         if ($null -ne $it.pos) {
             $bd = 0.25
@@ -836,11 +842,25 @@ function Parse-SingleSave {
                 if ($d -lt $bd) { $bd = $d; $ownerLbl = $anc.label; $ownerK = $anc.kind }
             }
         }
-        if ($ownerK -eq "party" -or $ownerK -eq "camp_companion") { $tadpolePartyOwners += $ownerLbl }
-        elseif ($ownerK -eq "camp_chest") { $tadpoleCampCount++ }
-        else { $tadpoleWorldCount++ }
+        if ($ownerK -eq "party" -or $ownerK -eq "camp_companion") {
+            $tadpolePartyOwners += $ownerLbl
+            $tadpolePartyTotal += $amt
+        }
+        elseif ($ownerK -eq "camp_chest") { $tadpoleCampCount += $amt }
+        else {
+            $tadpoleWorldCount += $amt
+            if ($null -ne $it.pos) {
+                $tadpoleWorldPositions += [ordered]@{
+                    x = [Math]::Round($it.pos[0], 1)
+                    y = [Math]::Round($it.pos[2], 1)
+                    lvl = $it.lvl
+                    amount = $amt
+                }
+            }
+        }
     }
     $tadpoleQuest = $qMap["GLO_UnleashPowers"]
+    $quasitSummoned = @($party | Where-Object { $_.origin -eq "QUEST_FOR_QuasitSummon" }).Count -gt 0
 
     # Evaluate Missable Point-of-No-Return Gates
     $stageByLevel = @{
@@ -895,7 +915,7 @@ function Parse-SingleSave {
     $honourIntact = $isHonourRule -and (-not $disabledSingleSave) -and (-not $hasDishonor)
 
     $result = [ordered]@{
-        schemaVersion = 9
+        schemaVersion = 10
         cacheKey = $key
         saveName = $saveInfo."Save Name"
         folderName = $fi.Directory.Name
@@ -921,10 +941,11 @@ function Parse-SingleSave {
             missingLongstrider = $missingLongstrider
             missingAid = $missingAid
             missingElixir = $missingElixir
-            tadpoleUnconsumedParty = $tadpolePartyOwners.Count
+            tadpoleUnconsumedParty = $tadpolePartyTotal
             tadpolePartyOwners = @($tadpolePartyOwners | Select-Object -Unique)
             tadpoleUnconsumedCamp = $tadpoleCampCount
             tadpoleWorldRemaining = $tadpoleWorldCount
+            tadpoleWorldPositions = @($tadpoleWorldPositions)
             tadpoleAwakenedStep = if ($tadpoleQuest) { $tadpoleQuest.currentStep } else { "" }
         }
         waypoints = $uniqueWaypoints
@@ -943,6 +964,11 @@ function Parse-SingleSave {
             infernalIronOwned = $infernalIronOwned
             mithralOreOwned = $mithralOreOwned
             quasitScrollOwned = $quasitScrollOwned
+            quasitSummoned = $quasitSummoned
+            tadpolePartyOwned = $tadpolePartyTotal
+            tadpoleCampOwned = $tadpoleCampCount
+            tadpoleWorldRemaining = $tadpoleWorldCount
+            tadpoleWorldPositions = @($tadpoleWorldPositions)
         }
         permaBonuses = $evalPerma
         milestones = $evalMilestones

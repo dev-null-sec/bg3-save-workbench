@@ -226,7 +226,7 @@
                            "act":  "Act 1",
                            "name":  "复仇之炉：两块秘银矿打造双精金甲 + 格里姆头盔",
                            "where":  "幽暗地域复仇之炉 -\u003e 古代熔炉",
-                           "reward":  "精金板条甲（圣武）+ 精金鳞甲（投掷蛮）+ 精金头盔（防暴击）+ 守护火花壁垒",
+                           "reward":  "精金板条甲（圣武）+ 精金鳞甲（投掷蛮）+ 复仇侍卫头骨盔（防暴击）+ 守护火花壁垒",
                            "warn":  "全游戏仅2块秘银矿！全做盔甲不要做盾牌/武器。注意救真魂者纳雷拿《分崩离析的伏形夜影》及救巴克斯等侏儒。",
                            "questId":  "UND_AdamantineForge",
                            "doneSteps":  [
@@ -313,7 +313,7 @@
                                                       "stats":  [
                                                                     "MAG_MeleeDebuff_AttackDebuff2_OnDamage_SplintMail"
                                                                 ],
-                                                      "where":  "幽暗地域古代熔炉打造（第1块秘银矿）",
+                                                      "where":  "幽暗地域精金熔炉打造（消耗1块秘银矿 + 板条甲模具）",
                                                       "core":  true
                                                   },
                                                   {
@@ -567,7 +567,7 @@
                                                       "stats":  [
                                                                     "MAG_MeleeDebuff_AttackDebuff1_OnDamage_ScaleMail"
                                                                 ],
-                                                      "where":  "幽暗地域古代熔炉打造（第2块秘银矿，不影响狂暴！）",
+                                                      "where":  "幽暗地域精金熔炉打造（消耗1块秘银矿 + 鳞甲模具，不影响狂暴！）",
                                                       "core":  true
                                                   },
                                                   {
