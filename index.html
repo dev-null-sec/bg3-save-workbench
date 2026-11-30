@@ -9,13 +9,13 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.1.6"></script>
-  <script src="data/guide_checklist.js?v=2.1.6"></script>
-  <script src="data/builds_db.js?v=2.1.6"></script>
-  <script src="data/quest_guides.js?v=2.1.6"></script>
-  <script src="data/achievements.js?v=2.1.6"></script>
-  <script src="data/version.js?v=2.1.6"></script>
-  <script src="data/demo_snapshot.js?v=2.1.6"></script>
+  <script src="data/catalog.js?v=2.1.7"></script>
+  <script src="data/guide_checklist.js?v=2.1.7"></script>
+  <script src="data/builds_db.js?v=2.1.7"></script>
+  <script src="data/quest_guides.js?v=2.1.7"></script>
+  <script src="data/achievements.js?v=2.1.7"></script>
+  <script src="data/version.js?v=2.1.7"></script>
+  <script src="data/demo_snapshot.js?v=2.1.7"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -1601,7 +1601,7 @@
             </n-space>
 
             <n-grid :x-gap="12" :y-gap="12" cols="1 s:2 m:4" responsive="screen">
-              <n-gi v-for="p in (currentSave.party || [])" :key="p.name">
+              <n-gi v-for="p in playableParty" :key="p.name">
                 <n-card size="small" class="party-card">
                   <n-space justify="space-between" align="center" style="margin-bottom:4px;">
                     <strong style="font-size:14.5px;color:var(--tx-title);">{{ p.name }}</strong>
@@ -1674,7 +1674,7 @@
                 </n-tag>
               </div>
               <div v-if="isGateExpanded(g)" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--bd-soft);animation:panelFadeIn 0.16s ease-out;">
-                <div style="font-size:12px;color:var(--tx-gold);margin-bottom:8px;line-height:1.55;">{{ g.warning }}</div>
+                <div style="font-size:12px;color:var(--tx-gold);margin-bottom:8px;line-height:1.6;" v-html="formatTipHtml(g.warning)"></div>
                 <div style="display:flex;flex-wrap:wrap;gap:6px;">
                   <button
                     v-for="pm in g.perma.filter(x => !x.acquired)"
@@ -2238,7 +2238,7 @@
                 <n-tag size="tiny" :type="msPermaStats.done === msPermaStats.total ? 'success' : 'warning'" :bordered="false">全周目核心</n-tag>
               </div>
               <div class="ach-kpi-val">{{ msPermaStats.done }} / {{ msPermaStats.total }}</div>
-              <div class="ach-kpi-sub">头皮 / 瓦罗眼 / 鱼人祝福 / 死灵书 / 活力药 / 失落之镜</div>
+              <div class="ach-kpi-sub">头皮 / 瓦罗 / 鱼人 / 觉醒 / 死灵书 / 活力 / 精神屏障 / 雕塑 / 圣所 / 镜子</div>
             </div>
 
             <div
@@ -2347,8 +2347,8 @@
                     </div>
                   </div>
                   <div v-if="isAchRowExpanded('perma_' + p.id, false)" class="ach-step-body">
-                    <div style="font-size:12.5px;color:var(--tx-body);line-height:1.55;" v-html="formatTipHtml(p.detail)"></div>
-                    <div v-if="p.warning" class="ach-danger-line">🚨 避坑红线：<span v-html="formatTipHtml(p.warning)"></span></div>
+                    <div style="font-size:12.5px;color:var(--tx-body);line-height:1.6;" v-html="formatTipHtml(p.detail)"></div>
+                    <div v-if="p.warning" class="ach-danger-line" v-html="formatTipHtml('🚨 避坑红线：' + p.warning)"></div>
                   </div>
                 </div>
               </div>
@@ -2645,9 +2645,9 @@
         <n-card size="small" style="margin-bottom: 12px;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;">
             <div>
-              <strong style="font-size:15px;color:var(--tx-title);">4人智能 BD 规划 · 18 套荣誉主流流派 & 自动冲突消解</strong>
+              <strong style="font-size:15px;color:var(--tx-title);">4人智能 BD 规划 · {{ (buildsDb.builds || []).length }} 套 Patch 8 荣誉流派 &amp; 永久增益动态加点</strong>
               <div style="font-size:12.5px;color:var(--tx-muted);margin-top:2px;">
-                支持按存档职业自动推荐 BD、4 人自由混搭、一键切换三幕过渡配装，以及唯一装备撞车一键换替补。
+                自动过滤夸塞魔/魔宠等召唤物 · 围绕「鬼婆头皮 / 活力药 / 失落之镜 / 鱼人祝福」有无与归属实时计算属性加点与专长路线。
               </div>
             </div>
             <n-space :size="8" wrap align="center">
@@ -2694,6 +2694,30 @@
             </div>
           </div>
 
+          <!-- Permanent Bonus Calculation Mode + Patch 8 Tier Guide Trigger -->
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:var(--bg-inset);border:1px solid var(--bd-soft);border-radius:7px;margin-bottom:8px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:12px;font-weight:700;color:var(--tx-gold);">⚖️ 永久增益算力模式：</span>
+              <n-radio-group v-model:value="permaCalcMode" size="tiny" @update:value="persistPermaPlan">
+                <n-radio-button value="linked">按全队分配联动</n-radio-button>
+                <n-radio-button value="none">纯裸无增益</n-radio-button>
+                <n-radio-button value="full">全员满配毕业</n-radio-button>
+              </n-radio-group>
+              <span style="font-size:11px;color:var(--tx-muted);">没分到头皮/活力药时会自动转为 16 偶数起手避免属性浪费</span>
+            </div>
+            <n-button size="tiny" :type="tierGuideOpen ? 'primary' : 'info'" secondary @click="tierGuideOpen = !tierGuideOpen">
+              🏆 Patch 8 荣誉强度榜 &amp; 开荒洗点/硬核差异 {{ tierGuideOpen ? '▴' : '▾' }}
+            </n-button>
+          </div>
+
+          <div v-if="tierGuideOpen" style="background:var(--bg-inset);border:1px solid var(--bd-soft);border-radius:7px;padding:10px 12px;margin-bottom:8px;font-size:12px;line-height:1.6;color:var(--tx-body);">
+            <div style="margin-bottom:4px;"><b>🌟 T0 版本答案（荣誉 12 级满配）：</b>剑咏法拉丁(6剑咏4术2帕·暗影刃+轰雷剑+共鸣石)、10/1/1 剑舞控场射手、11/1 巴尔甲特种箭弓战、11奥法骑/1咒剑(轰雷暗影刃战)、2风暴牧/10术 水电工、11火龙术/1邪魔锁、8/9散打盗僧。</div>
+            <div style="margin-bottom:4px;"><b>🔥 T1 一线主力：</b>幽追刺客(5/4/3)、碰瓷白龙防护法(1术1牧10防护)、星辰光辉法球牧(2星辰10光明·巨龙专注保底10)、传统光环术帕(6/6全队豁免光环)、纯咒剑/混伤咒剑、狂战/巨人投掷蛮(受室内天花板限制)、魔能爆机枪。</div>
+            <div style="margin-bottom:4px;"><b>⚔️ T2 &amp; 下调说明：</b>飞弹塑能法、纯战师/风流剑、12奥术射手(后期被真特殊箭弓战反超)、11猎人(前10级坐牢)、12白龙冰术、12月亮德鲁伊/死亡牧。</div>
+            <div style="margin-bottom:4px;"><b>🌿 第 1 幕(1~4 级)开荒霸主与洗点建议：</b>前期最强为 <b>狂战投掷蛮(4级酒馆)、咒剑士(3级2d8暗影刃)、风流剑客(4级甩腕)、散打僧/奥术射手</b>；而<b>剑咏法拉丁、诗帕、水电工、火龙术</b> 1~5 级偏坐牢，建议先用前期霸主过渡到 <b>6~8 级</b>再找守墓人洗点成型！</div>
+            <div style="color:var(--tx-muted);"><b>⚖️ 规则/模式差异：</b>① <b>硬核及以下</b> 5级刃之魔契可与多打叠加三打，<b>6咒剑/6帕</b>、6咒/6冠军 与多重附伤投掷/魔爆为绝对神王；② <b>独狼单通</b> T0 为幽追刺客与碰瓷白龙防护法；③ <b>懒人轮椅</b> 推荐散打僧(配山丘力棒)、魔能爆术锁、星辰光辉牧、奥术射手/纯战师。</div>
+          </div>
+
           <!-- Conflict / Healthy Status Banner -->
           <n-alert v-if="loadoutConflicts.length > 0" type="error" size="small" style="margin-top:4px;">
             <template #header>检测到 {{ loadoutConflicts.length }} 处唯一装备分配冲突（点击右侧可一键替换为该 BD 顺位替补装）</template>
@@ -2728,7 +2752,7 @@
                     filterable
                     clearable
                     size="small"
-                    placeholder="选择流派 BD (18套预设)..."
+                    placeholder="选择流派 BD (23套Patch 8)..."
                     style="flex:1;min-width:165px;"
                     @update:value="val => selectMemberBuild(mIdx, val)"
                   />
@@ -2744,16 +2768,36 @@
                 </div>
               </template>
 
-              <!-- Collapsible Build Sheet -->
-              <div v-if="bdSheetOpen[mIdx] && getBuildById(member.buildId)" class="bd-sheet">
-                <div><b>定位：</b>{{ getBuildById(member.buildId).role }}</div>
-                <div><b>1-12升级：</b>{{ getBuildById(member.buildId).progression }}</div>
-                <div><b>属性加点：</b>{{ getBuildById(member.buildId).abilityStats }}</div>
-                <div><b>必选专长：</b>{{ getBuildById(member.buildId).feats }} · <b>推荐灵药：</b>{{ getBuildById(member.buildId).elixir }}</div>
-              </div>
-              <div v-else-if="getBuildById(member.buildId)" style="font-size:11.5px;color:var(--tx-muted);margin-bottom:8px;">
-                {{ getBuildById(member.buildId).role }}
-              </div>
+              <!-- Dynamic Perma-Aware Summary & Collapsible Build Sheet -->
+              <template v-if="getBuildById(member.buildId)">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+                  <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
+                    <span class="ui-pill" :class="getBuildById(member.buildId).tier === 'T0' ? 'ui-pill-warning' : (getBuildById(member.buildId).tier === 'T1' ? 'ui-pill-info' : 'ui-pill-miss')">
+                      {{ getBuildById(member.buildId).tier }}
+                    </span>
+                    <span v-for="pt in getMemberPermSpec(mIdx).tags" :key="pt" class="ui-pill ui-pill-done" style="font-size:10.5px;">
+                      {{ pt }}
+                    </span>
+                    <span v-if="getMemberPermSpec(mIdx).tags.length === 0" class="ui-pill ui-pill-miss" style="font-size:10.5px;">
+                      无永久增益(16偶起手)
+                    </span>
+                  </div>
+                  <span style="font-size:11px;color:var(--tx-gold);font-weight:600;">{{ getMemberPermSpec(mIdx).startStats }}</span>
+                </div>
+                <div v-if="bdSheetOpen[mIdx]" class="bd-sheet">
+                  <div><b>定位：</b>{{ getBuildById(member.buildId).role }}</div>
+                  <div><b>1-12升级：</b>{{ getBuildById(member.buildId).progression }}</div>
+                  <div><b>当前开局属性：</b>{{ getMemberPermSpec(mIdx).startStats }} <span style="color:var(--tx-gold);">（上限：{{ getMemberPermSpec(mIdx).capTarget }}）</span></div>
+                  <div><b>动态专长路线：</b>{{ getMemberPermSpec(mIdx).feats }} · <b>推荐灵药：</b>{{ getBuildById(member.buildId).elixir }}</div>
+                  <div><b>永久增益方案解析：</b>{{ getMemberPermSpec(mIdx).route }}</div>
+                  <div v-if="getBuildById(member.buildId).scenarios" style="color:var(--tx-muted);margin-top:2px;">
+                    <b>分情景：</b>Act1开荒 {{ getBuildById(member.buildId).scenarios.act1Tier }} ｜ 独狼 {{ getBuildById(member.buildId).scenarios.soloTier }} ｜ 省心度 {{ getBuildById(member.buildId).scenarios.lazyTier }}
+                  </div>
+                </div>
+                <div v-else style="font-size:11.5px;color:var(--tx-muted);margin-bottom:8px;">
+                  {{ getBuildById(member.buildId).role }}
+                </div>
+              </template>
 
               <!-- 11 Equipment Slots with Real BG3 Icons + Visual Picker Trigger -->
               <div v-for="sl in LOADOUT_SLOTS" :key="sl.key" class="sandbox-slot-row" :class="{ conflict: isLoadoutSlotConflicted(member.slots[sl.key]) }">
@@ -2809,9 +2853,9 @@
           </n-gi>
         </n-grid>
 
-        <!-- Permanent Bonus Allocation Advisor -->
+        <!-- Permanent Bonus Allocation Advisor (Interactive & Linked to Stat Calculation) -->
         <n-card v-if="permaAllocationList.length > 0" size="small" style="margin-bottom:14px;">
-          <template #header>全队永久增益智能分配建议（避免抢鬼婆头皮 / 力量药）</template>
+          <template #header>全队永久增益智能分配与加点联动（点击切换归属，上方 4 卡属性/专长实时重算）</template>
           <n-grid :x-gap="10" :y-gap="10" cols="1 m:2" responsive="screen">
             <n-gi v-for="pa in permaAllocationList" :key="pa.id">
               <div style="background:var(--bg-inset);border:1px solid var(--bd-soft);border-radius:7px;padding:9px 12px;height:100%;">
@@ -2823,8 +2867,34 @@
                   <span v-if="pa.acquired" class="ui-pill ui-pill-done">✓ 存档已获</span>
                   <span v-else class="ui-pill ui-pill-warning">待获取</span>
                 </div>
-                <div style="font-size:12px;color:var(--tx-gold-hi);margin-bottom:4px;">
-                  推荐分配：<strong>{{ pa.winnerText }}</strong>
+                <div style="font-size:12px;color:var(--tx-gold-hi);margin-bottom:6px;">
+                  当前计算方案：<strong>{{ pa.winnerText }}</strong>
+                </div>
+                <div v-if="pa.id === 'hag_hair' || pa.id === 'astarion_str' || pa.id === 'necromancy_thay'" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">
+                  <button type="button" class="bd-swap-btn" :style="permaPlan.owners[pa.id] === null ? 'background:rgba(212,167,84,0.28);border-color:rgba(212,167,84,0.7);' : ''" @click="setPermaSingleOwner(pa.id, null)">自动推荐</button>
+                  <button
+                    v-for="(m, idx) in loadoutParty"
+                    :key="idx"
+                    type="button"
+                    class="bd-swap-btn"
+                    :style="permaPlan.owners[pa.id] === idx ? 'background:rgba(74,222,128,0.22);border-color:rgba(74,222,128,0.65);color:var(--tx-green);' : ''"
+                    @click="setPermaSingleOwner(pa.id, idx)"
+                  >{{ m.name }}</button>
+                  <button type="button" class="bd-swap-btn" :style="permaPlan.owners[pa.id] === -1 ? 'background:rgba(248,113,113,0.18);border-color:rgba(248,113,113,0.5);' : ''" @click="setPermaSingleOwner(pa.id, -1)">均不拿</button>
+                </div>
+                <div v-else-if="pa.id === 'mirror_of_loss'" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">
+                  <button
+                    v-for="(m, idx) in loadoutParty"
+                    :key="idx"
+                    type="button"
+                    class="bd-swap-btn"
+                    :style="permaPlan.mirrors[idx] ? 'background:rgba(74,222,128,0.22);border-color:rgba(74,222,128,0.65);color:var(--tx-green);' : 'opacity:0.6;'"
+                    @click="togglePermaMirror(idx)"
+                  >{{ m.name }} {{ permaPlan.mirrors[idx] ? '✓+2' : '×无' }}</button>
+                </div>
+                <div v-else-if="pa.id === 'boooal_benediction'" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">
+                  <button type="button" class="bd-swap-btn" :style="permaPlan.boooal ? 'background:rgba(74,222,128,0.22);border-color:rgba(74,222,128,0.65);color:var(--tx-green);' : ''" @click="togglePermaBoooal(true)">出战4人已拿</button>
+                  <button type="button" class="bd-swap-btn" :style="!permaPlan.boooal ? 'background:rgba(248,113,113,0.18);border-color:rgba(248,113,113,0.5);' : ''" @click="togglePermaBoooal(false)">未拿</button>
                 </div>
                 <div style="font-size:11.5px;color:var(--tx-muted);">{{ pa.desc }}</div>
               </div>
@@ -3033,8 +3103,8 @@
                       位置：<span style="color:var(--tx-body);">{{ st.where }}</span>
                       <span v-if="st.auto.detail" style="margin-left:10px;color:var(--tx-blue);">（存档日志：{{ st.auto.detail }}）</span>
                     </div>
-                    <div style="font-size:12.5px;color:var(--tx-body);line-height:1.55;" v-html="formatTipHtml(st.tip)"></div>
-                    <div v-if="st.danger" class="ach-danger-line">🚨 翻车红线：<span v-html="formatTipHtml(st.danger)"></span></div>
+                    <div style="font-size:12.5px;color:var(--tx-body);line-height:1.6;" v-html="formatTipHtml(st.tip)"></div>
+                    <div v-if="st.danger" class="ach-danger-line" v-html="formatTipHtml('🚨 翻车红线：' + st.danger)"></div>
                   </div>
                 </div>
               </div>
@@ -3152,8 +3222,8 @@
                       位置：<span style="color:var(--tx-body);">{{ st.where }}</span>
                       <span v-if="st.auto.detail" style="margin-left:10px;color:var(--tx-blue);">（存档日志：{{ st.auto.detail }}）</span>
                     </div>
-                    <div style="font-size:12.5px;color:var(--tx-body);line-height:1.55;" v-html="formatTipHtml(st.tip)"></div>
-                    <div v-if="st.danger" class="ach-danger-line">🚨 翻车红线：<span v-html="formatTipHtml(st.danger)"></span></div>
+                    <div style="font-size:12.5px;color:var(--tx-body);line-height:1.6;" v-html="formatTipHtml(st.tip)"></div>
+                    <div v-if="st.danger" class="ach-danger-line" v-html="formatTipHtml('🚨 翻车红线：' + st.danger)"></div>
                   </div>
                 </div>
               </div>
@@ -3313,8 +3383,8 @@
                 </div>
 
                 <div v-if="isAchRowExpanded(ch.id, false)" class="ach-step-body">
-                  <div style="font-size:12px;color:var(--tx-body);line-height:1.55;" v-html="formatTipHtml(ch.howTo)"></div>
-                  <div v-if="ch.pitfall" class="ach-danger-line">⚠ 避坑：<span v-html="formatTipHtml(ch.pitfall)"></span></div>
+                  <div style="font-size:12px;color:var(--tx-body);line-height:1.6;" v-html="formatTipHtml(ch.howTo)"></div>
+                  <div v-if="ch.pitfall" class="ach-danger-line" v-html="formatTipHtml('⚠ 避坑：' + ch.pitfall)"></div>
                 </div>
               </div>
             </div>
@@ -3613,6 +3683,7 @@
   const LS_USERTAGS_KEY = "bg3_workbench_usertags_v1";
   const LS_LOADOUT_KEY = "bg3_workbench_loadout_v1";
   const LS_LOADOUT_STAGE_KEY = "bg3_workbench_loadout_stage_v1";
+  const LS_PERMA_PLAN_KEY = "bg3_workbench_perma_plan_v1";
   const LS_ACH_KEY = "bg3_workbench_achievements_v1";
   const LS_ACH_PINS_KEY = "bg3_workbench_ach_pins_v1";
   const LS_SEEN_VER_KEY = "bg3_workbench_seen_ver_v1";
@@ -3629,7 +3700,7 @@
     isLightTheme.value = !isLightTheme.value;
     syncThemeDom(isLightTheme.value);
   }
-  const APP_FALLBACK_VERSION = "2.1.6";
+  const APP_FALLBACK_VERSION = "2.1.7";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -3645,10 +3716,10 @@
     { key: "ranged", label: "远程武器", catSlot: "远程武器" }
   ];
   const DEFAULT_LOADOUT_PARTY = () => ([
-    { name: "圣武士 (主角)", role: "咒剑圣武士", buildId: "hex_paladin", slots: {} },
-    { name: "野蛮人 (投掷蛮)", role: "狂战投掷野蛮人", buildId: "berserker_throw", slots: {} },
-    { name: "游侠 (阿斯代伦)", role: "幽追刺客射手", buildId: "gloom_assassin", slots: {} },
-    { name: "法师 (盖尔)", role: "法术激光枪 (飞弹塑能法)", buildId: "missile_wizard", slots: {} }
+    { name: "剑咏法拉丁 (主角)", role: "剑咏法拉丁 / 诗帕 (暗影刃轰雷流)", buildId: "bladesinger_wiz", slots: {} },
+    { name: "剑舞诗弓 (控场)", role: "10/1/1 剑舞控场射手", buildId: "swords_bard_archer", slots: {} },
+    { name: "风暴水电 (核弹)", role: "水电工核弹 (2风暴牧/10术)", buildId: "storm_sorc_cleric", slots: {} },
+    { name: "散打武僧 (点杀)", role: "散打盗僧 (8/9散打 + 3/4贼)", buildId: "tb_oh_monk", slots: {} }
   ]);
   const DEFAULT_TAGS = [
     "通用强力", "近战/暴击/圣武", "远程/潜行/刺客", "投掷流",
@@ -3952,10 +4023,36 @@
       const importFileRef = ref(null);
       const importLoadoutFileRef = ref(null);
       const savedLoadout = loadJsonLS(LS_LOADOUT_KEY, null);
-      const loadoutParty = reactive(Array.isArray(savedLoadout) && savedLoadout.length === 4 ? savedLoadout : DEFAULT_LOADOUT_PARTY());
+      const initLoadout = Array.isArray(savedLoadout) && savedLoadout.length === 4 ? savedLoadout : DEFAULT_LOADOUT_PARTY();
+      initLoadout.forEach((m, idx) => {
+        if (/夸塞魔|小铲子|小趴铲/.test(String(m && m.name || ""))) {
+          m.name = DEFAULT_LOADOUT_PARTY()[idx].name;
+        }
+      });
+      const loadoutParty = reactive(initLoadout);
       const savedStage = localStorage.getItem(LS_LOADOUT_STAGE_KEY);
       const loadoutStage = ref(["Act 1", "Act 2", "Act 3"].includes(savedStage) ? savedStage : "Act 1");
       const bdSheetOpen = reactive({ 0: false, 1: false, 2: false, 3: false });
+      const tierGuideOpen = ref(false);
+      const savedPermaPlan = loadJsonLS(LS_PERMA_PLAN_KEY, null);
+      const permaCalcMode = ref((savedPermaPlan && ["linked", "none", "full"].includes(savedPermaPlan.mode)) ? savedPermaPlan.mode : "linked");
+      const permaPlan = reactive({
+        owners: {
+          hag_hair: (savedPermaPlan && savedPermaPlan.owners && savedPermaPlan.owners.hag_hair !== undefined) ? savedPermaPlan.owners.hag_hair : null,
+          astarion_str: (savedPermaPlan && savedPermaPlan.owners && savedPermaPlan.owners.astarion_str !== undefined) ? savedPermaPlan.owners.astarion_str : null,
+          necromancy_thay: (savedPermaPlan && savedPermaPlan.owners && savedPermaPlan.owners.necromancy_thay !== undefined) ? savedPermaPlan.owners.necromancy_thay : null
+        },
+        mirrors: (savedPermaPlan && Array.isArray(savedPermaPlan.mirrors) && savedPermaPlan.mirrors.length === 4) ? savedPermaPlan.mirrors : [true, true, true, true],
+        boooal: (savedPermaPlan && typeof savedPermaPlan.boooal === "boolean") ? savedPermaPlan.boooal : true
+      });
+      function persistPermaPlan() {
+        localStorage.setItem(LS_PERMA_PLAN_KEY, JSON.stringify({
+          mode: permaCalcMode.value,
+          owners: { ...permaPlan.owners },
+          mirrors: [...permaPlan.mirrors],
+          boooal: !!permaPlan.boooal
+        }));
+      }
 
       const questFilter = ref("active");
       const questActFilter = ref("ALL");
@@ -4292,7 +4389,10 @@
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;");
-        return esc.replace(/\*\*([^*]+)\*\*/g, '<strong style="color:var(--tx-gold-hi);font-weight:700;">$1</strong>');
+        const bolded = esc.replace(/\*\*([^*]+)\*\*/g, '<strong style="color:var(--tx-gold-hi);font-weight:700;">$1</strong>');
+        const lines = bolded.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        if (lines.length <= 1) return bolded;
+        return lines.map((l, idx) => `<div style="${idx === 0 ? "" : "margin-top:4px;"}">${l}</div>`).join("");
       }
 
       function positionSpellTip(ev, sp) {
@@ -4944,22 +5044,36 @@
       };
 
       const teamPresetsList = computed(() => buildsDb.teamPresets || []);
+      function isPlayableHero(pm) {
+        if (!pm) return false;
+        const orig = String(pm.origin || "");
+        const nm = String(pm.name || "");
+        if (pm.isSummon || orig === "QUEST_FOR_QuasitSummon" || /^(QUEST_|SUMMON_|CAMP_Scratch|TUT_Devourer)/.test(orig)) return false;
+        if (/夸塞魔|小铲子|小趴铲|魔宠|召唤物|挠挠|噬脑怪/.test(nm)) return false;
+        const hasCls = String(pm.classes || "").trim().length > 0 || (Array.isArray(pm.baseClasses) && pm.baseClasses.length > 0);
+        return hasCls;
+      }
+      const playableParty = computed(() => {
+        const raw = (currentSave.value && Array.isArray(currentSave.value.party)) ? currentSave.value.party : [];
+        return raw.filter(isPlayableHero);
+      });
       const buildSelectOptions = computed(() => {
-        const groups = {};
+        const tierOrder = [
+          { key: "T0", label: "🌟 T0 版本答案" },
+          { key: "T1", label: "🔥 T1 一线主力" },
+          { key: "T2", label: "⚔️ T2 合格强力" }
+        ];
+        const groups = new Map(tierOrder.map(t => [t.key, []]));
         (buildsDb.builds || []).forEach(b => {
-          const cat = b.category || "其他";
-          if (!groups[cat]) groups[cat] = [];
-          groups[cat].push({
-            label: `[${b.tier || "T1"}] ${b.name}`,
+          const tk = groups.has(b.tier) ? b.tier : "T2";
+          groups.get(tk).push({
+            label: `[${b.tier || "T2"}] ${b.name} (${b.category || "综合"})`,
             value: b.id
           });
         });
-        return Object.entries(groups).map(([cat, children]) => ({
-          type: "group",
-          label: cat,
-          key: cat,
-          children
-        }));
+        return tierOrder
+          .filter(t => groups.get(t.key).length > 0)
+          .map(t => ({ type: "group", label: t.label, key: t.key, children: groups.get(t.key) }));
       });
 
       function getBuildById(id) {
@@ -5368,7 +5482,7 @@
       }
 
       function autoMatchPartyBuilds() {
-        const p = (currentSave.value && currentSave.value.party) || [];
+        const p = playableParty.value;
         if (p.length === 0) {
           message.warning("请先加载存档后再按职业自动匹配");
           return;
@@ -5379,8 +5493,16 @@
         const pickedBuilds = new Set();
         const usedItems = new Set();
         const allBuilds = buildsDb.builds || [];
-        for (let i = 0; i < Math.min(4, p.length); i++) {
+        const defs = DEFAULT_LOADOUT_PARTY();
+        for (let i = 0; i < 4; i++) {
           const pm = p[i];
+          if (!pm) {
+            loadoutParty[i].name = defs[i].name;
+            loadoutParty[i].role = "";
+            loadoutParty[i].buildId = "";
+            loadoutParty[i].slots = {};
+            continue;
+          }
           const clsTxt = String(pm.classes || "");
           loadoutParty[i].name = pm.name;
           let best = null, bestScore = -1;
@@ -5389,8 +5511,12 @@
             (b.classHints || []).forEach((h, hIdx) => {
               if (clsTxt.includes(h)) sc += (hIdx === 0 ? 10 : 6);
             });
-            if (b.tier === "T0") sc += 2;
-            if (pickedBuilds.has(b.id)) sc -= 8;
+            (b.subHints || []).forEach(sh => {
+              if (clsTxt.includes(sh)) sc += 8;
+            });
+            if (b.tier === "T0") sc += 3;
+            else if (b.tier === "T1") sc += 1;
+            if (pickedBuilds.has(b.id)) sc -= 10;
             if (sc > bestScore) { bestScore = sc; best = b; }
           });
           if (best) {
@@ -5401,24 +5527,139 @@
           }
         }
         persistLoadout();
-        message.success(`已按当前小队职业自动匹配 4 套 BD (${loadoutStage.value} · 已自动规避撞车)`);
+        message.success(`已为 ${Math.min(4, p.length)} 名英雄自动匹配 BD (已自动跳过召唤物 · ${loadoutStage.value})`);
+      }
+
+      function computeBestOwnerIdx(pid) {
+        let bestIdx = -1, bestPrio = 0;
+        loadoutParty.forEach((m, idx) => {
+          const b = getBuildById(m.buildId);
+          if (!b || !Array.isArray(b.permaNeeds)) return;
+          const need = b.permaNeeds.find(n => n.id === pid);
+          if (need && (need.priority || 1) > bestPrio) {
+            bestPrio = need.priority || 1;
+            bestIdx = idx;
+          }
+        });
+        return bestIdx;
+      }
+
+      const resolvedPermaState = computed(() => {
+        const mode = permaCalcMode.value;
+        if (mode === "none") {
+          return {
+            owners: { hag_hair: -1, astarion_str: -1, necromancy_thay: -1 },
+            mirrors: [false, false, false, false],
+            boooal: false
+          };
+        }
+        if (mode === "full") {
+          return {
+            owners: { hag_hair: "all", astarion_str: "all", necromancy_thay: "all" },
+            mirrors: [true, true, true, true],
+            boooal: true
+          };
+        }
+        const owners = {};
+        ["hag_hair", "astarion_str", "necromancy_thay"].forEach(pid => {
+          const ov = permaPlan.owners[pid];
+          owners[pid] = (ov === null || ov === undefined) ? computeBestOwnerIdx(pid) : ov;
+        });
+        return {
+          owners,
+          mirrors: [...permaPlan.mirrors],
+          boooal: !!permaPlan.boooal
+        };
+      });
+
+      function setPermaSingleOwner(pid, val) {
+        permaPlan.owners[pid] = val;
+        if (permaCalcMode.value !== "linked") permaCalcMode.value = "linked";
+        persistPermaPlan();
+      }
+
+      function togglePermaMirror(mIdx) {
+        permaPlan.mirrors[mIdx] = !permaPlan.mirrors[mIdx];
+        if (permaCalcMode.value !== "linked") permaCalcMode.value = "linked";
+        persistPermaPlan();
+      }
+
+      function togglePermaBoooal(flag) {
+        permaPlan.boooal = !!flag;
+        if (permaCalcMode.value !== "linked") permaCalcMode.value = "linked";
+        persistPermaPlan();
+      }
+
+      function getMemberPermSpec(mIdx) {
+        const m = loadoutParty[mIdx];
+        const b = m ? getBuildById(m.buildId) : null;
+        if (!b || !b.permCalc) {
+          return { tags: [], startStats: b ? b.abilityStats : "", capTarget: "-", feats: b ? b.feats : "", route: "" };
+        }
+        const pc = b.permCalc;
+        const st = resolvedPermaState.value;
+        const wants = pc.wants || {};
+        const hasHag = !!wants.hagHair && (st.owners.hag_hair === "all" || st.owners.hag_hair === mIdx);
+        const hasAraj = !!wants.astarionStr && (st.owners.astarion_str === "all" || st.owners.astarion_str === mIdx);
+        const hasMirror = !!wants.mirror && !!st.mirrors[mIdx];
+        const hasThay = (st.owners.necromancy_thay === "all" || st.owners.necromancy_thay === mIdx) && (b.permaNeeds || []).some(n => n.id === "necromancy_thay");
+
+        const tags = [];
+        if (hasHag) tags.push(`鬼婆头皮 +1${pc.primaryStat}`);
+        if (hasAraj) tags.push("活力药水 +2力");
+        if (hasMirror) tags.push(`失落之镜 +2${pc.primaryStat}`);
+        if (st.boooal) tags.push("布阿尔祝福(对流血优势)");
+        if (hasThay) tags.push("塞尔死灵书");
+
+        let plan = pc.withoutPerma;
+        if (hasHag || hasAraj) plan = pc.withPerma;
+        else if (hasMirror && pc.mirrorOnly) plan = pc.mirrorOnly;
+
+        return {
+          tags,
+          startStats: plan.startStats || b.abilityStats,
+          capTarget: plan.capTarget || "-",
+          feats: plan.feats || b.feats,
+          route: plan.route || ""
+        };
       }
 
       const permaAllocationList = computed(() => {
         const metas = buildsDb.permaMeta || [];
         const savePermaMap = new Map((((currentSave.value && currentSave.value.permaBonuses) || [])).map(p => [p.id, p]));
+        const st = resolvedPermaState.value;
         return metas.map(pm => {
           const candidates = [];
-          loadoutParty.forEach(m => {
+          loadoutParty.forEach((m, idx) => {
             const b = getBuildById(m.buildId);
             if (!b || !Array.isArray(b.permaNeeds)) return;
             const need = b.permaNeeds.find(n => n.id === pm.id);
-            if (need) candidates.push({ name: m.name, priority: need.priority || 1, stat: need.stat || "" });
+            if (need) candidates.push({ idx, name: m.name, priority: need.priority || 1, stat: need.stat || "" });
           });
           candidates.sort((a, b) => b.priority - a.priority);
-          const winnerText = pm.id === "mirror_of_loss"
-            ? (candidates.length > 0 ? candidates.map(c => `${c.name}(${c.stat})`).join(" · ") : "全队每人皆可单独获取 +2 主属性")
-            : (candidates.length > 0 ? `${candidates[0].name}（${candidates[0].stat}）` + (candidates.length > 1 ? `，次选：${candidates[1].name}` : "") : "按当前阵容主力输出自由分配");
+          let winnerText = "";
+          if (permaCalcMode.value === "none") {
+            winnerText = "当前为「纯裸无增益」模式（全员按 16 偶属性无加成起手）";
+          } else if (pm.id === "mirror_of_loss") {
+            const active = loadoutParty.filter((m, idx) => st.mirrors[idx]).map((m, idx) => {
+              const c = candidates.find(x => x.idx === idx);
+              return c ? `${m.name}(${c.stat})` : `${m.name}(+2主属性)`;
+            });
+            winnerText = active.length > 0 ? active.join(" · ") : "已设全员不拿失落之镜";
+          } else if (pm.id === "boooal_benediction") {
+            winnerText = st.boooal ? "当前在场 4 人全员生效（对流血目标攻击优势）" : "未获取（可于第1幕溃烂海湾偷镰刀白嫖）";
+          } else if (permaCalcMode.value === "full") {
+            winnerText = "满配模拟中（需此增益的流派均按已吃满计算）";
+          } else {
+            const oIdx = st.owners[pm.id];
+            if (oIdx === -1 || oIdx === undefined || !loadoutParty[oIdx]) {
+              winnerText = "已设为「暂不拿 / 不分配」（相关角色自动降级为无此增益加点）";
+            } else {
+              const cand = candidates.find(x => x.idx === oIdx);
+              const extra = candidates.filter(x => x.idx !== oIdx).map(x => x.name);
+              winnerText = `分配给【${loadoutParty[oIdx].name}】` + (cand && cand.stat ? `（${cand.stat}）` : "") + (extra.length > 0 ? `｜其余队友(${extra.join('、')})自动切无此增益加点` : "");
+            }
+          }
           const sp = savePermaMap.get(pm.id);
           const acquired = !!((sp && sp.acquired) || manualChecks["perma:" + pm.id]);
           return { ...pm, winnerText, acquired };
@@ -5454,13 +5695,13 @@
       }
 
       function syncPartyNamesToLoadout() {
-        const p = (currentSave.value && currentSave.value.party) || [];
+        const p = playableParty.value;
         for (let i = 0; i < Math.min(4, p.length); i++) {
           loadoutParty[i].name = p[i].name;
           loadoutParty[i].role = p[i].classes || loadoutParty[i].role;
         }
         persistLoadout();
-        message.success("已将当前小队名称与职业同步至配装沙盘");
+        message.success("已将当前小队名称与职业同步至配装沙盘（已过滤召唤物）");
       }
 
       function applyBuildPresetToLoadout(stageAct) {
@@ -6095,7 +6336,9 @@
         LOADOUT_SLOTS, catalog, catalogViewMode, showExtraMeta, filterBdOnly, loadoutDemandIds, spellTip, isLive, loadingSave, forceLoading, saves, selectedSavePath, currentSave, thumbUrl,
         manualChecks, activeTab, activeAct, filterRegion, filterTag, filterTier, filterSlot,
         filterOwn, filterKeyword, expandedRegions, expandedVendors, allExpanded, importFileRef, importLoadoutFileRef,
-        loadoutParty, loadoutStage, bdSheetOpen, teamPresetsList, buildSelectOptions, getBuildById, getCatalogItem,
+        loadoutParty, loadoutStage, bdSheetOpen, tierGuideOpen, permaCalcMode, permaPlan,
+        buildsDb, teamPresetsList, buildSelectOptions, playableParty, getBuildById, getCatalogItem, getMemberPermSpec,
+        setPermaSingleOwner, togglePermaMirror, togglePermaBoooal, persistPermaPlan,
         selectMemberBuild, onLoadoutStageChange, applyTeamPreset, autoMatchPartyBuilds,
         loadoutConflicts, loadoutSummary,
         isLoadoutSlotConflicted, loadoutItemStatus, getSlotFallbackOption, swapMemberSlot, clearMemberSlot, applyConflictSuggestion, autoResolveAllConflicts,

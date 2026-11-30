@@ -221,7 +221,7 @@ function Parse-SingleSave {
     if ((-not $ForceParse) -and (Test-Path $parsedJsonPath)) {
         try {
             $cachedObj = [System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json
-            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 13) {
+            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 16) {
                 return $cachedObj
             }
         } catch {}
@@ -274,22 +274,33 @@ function Parse-SingleSave {
         }
     }
 
-    # Build active party list from SaveInfo.json
+    # Build active party list from SaveInfo.json (exclude summoned familiars/companions like Shovel so they never crowd out 4 heroes)
     $party = @()
+    $partySummons = @()
     $partyAnchors = @()
+    $quasitSummoned = $false
     $idx = 0
     foreach ($ch in $saveInfo."Active Party".Characters) {
         $orig = $ch.Origin
+        if ($orig -eq "QUEST_FOR_QuasitSummon") { $quasitSummoned = $true }
+        $clsRaw = @($ch.Classes | Where-Object { $_ -and $_.Main })
+        $isSummon = ($orig -eq "QUEST_FOR_QuasitSummon") -or ($clsRaw.Count -eq 0) -or ($orig -match '^(QUEST_|SUMMON_|CAMP_Scratch|TUT_Devourer)')
+        $pos = @([double]$ch.Position[0], [double]$ch.Position[1], [double]$ch.Position[2])
+        if ($isSummon) {
+            $sName = if ($OriginZhMap.ContainsKey($orig)) { $OriginZhMap[$orig] } else { $orig }
+            $partySummons += [ordered]@{ origin = $orig; name = $sName; level = [int]$ch.Level; pos = $pos }
+            $partyAnchors += @{ label = $sName; kind = "party_summon"; pos = $pos }
+            continue
+        }
         $zhName = if ($idx -eq 0 -and $metaAttrs["LeaderName"]) { $metaAttrs["LeaderName"] } elseif ($OriginZhMap.ContainsKey($orig)) { $OriginZhMap[$orig] } else { $orig }
         $clsList = @()
         $baseClsList = @()
-        foreach ($cl in $ch.Classes) {
+        foreach ($cl in $clsRaw) {
             $mZh = if ($ClassZhMap.ContainsKey($cl.Main)) { $ClassZhMap[$cl.Main] } else { $cl.Main }
             $sZh = if ($cl.Sub -and $ClassZhMap.ContainsKey($cl.Sub)) { $ClassZhMap[$cl.Sub] } elseif ($cl.Sub) { $cl.Sub } else { "" }
             if ($sZh) { $clsList += "$mZh($sZh)" } else { $clsList += $mZh }
             if ($mZh -and ($baseClsList -notcontains $mZh)) { $baseClsList += $mZh }
         }
-        $pos = @([double]$ch.Position[0], [double]$ch.Position[1], [double]$ch.Position[2])
         $party += [ordered]@{
             index = $idx
             origin = $orig
@@ -771,6 +782,9 @@ function Parse-SingleSave {
         "HAG_HAIR" = "鬼婆头皮 (+1)"
         "FOR_THAY_TOME_BUFF" = "塞尔死灵之语"
         "AWAKENED_BUFF" = "觉醒 (夺心魔技能转附赠)"
+        "COL_GITHZERAI_MIND_TECHNIQUE" = "吉斯泽莱精神屏障 (智豁优势)"
+        "WYR_CIRCUS_STATUEBLESS" = "马戏团雕塑常驻祝福 (+1d4)"
+        "LOW_STORMSHORETABERNACLE_GODBLESSED" = "风暴海岸荣誉受膏 (全豁免+2)"
     }
     $missingLongstrider = @()
     $missingAid = @()
@@ -876,7 +890,6 @@ function Parse-SingleSave {
         }
     }
     $tadpoleQuest = $qMap["GLO_UnleashPowers"]
-    $quasitSummoned = @($party | Where-Object { $_.origin -eq "QUEST_FOR_QuasitSummon" }).Count -gt 0
 
     # Monitor the exact 15 Tieflings tracked by BG3_Quest24 ("Leave No One Behind")
     $charByTpl = @{}
@@ -1051,7 +1064,7 @@ function Parse-SingleSave {
     $honourIntact = $isHonourRule -and (-not $disabledSingleSave) -and (-not $hasDishonor)
 
     $result = [ordered]@{
-        schemaVersion = 13
+        schemaVersion = 16
         cacheKey = $key
         saveName = $saveInfo."Save Name"
         folderName = $fi.Directory.Name
@@ -1072,6 +1085,7 @@ function Parse-SingleSave {
         leaderName = $metaAttrs["LeaderName"]
         mods = $mods
         party = $party
+        partySummons = $partySummons
         campCompanions = $campCompanions
         partyInspection = [ordered]@{
             missingLongstrider = $missingLongstrider

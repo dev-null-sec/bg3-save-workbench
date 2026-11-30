@@ -1,18 +1,24 @@
 {
-    "version":  "2.1.6",
-    "tag":  "v2.1.6",
+    "version":  "2.1.7",
+    "tag":  "v2.1.7",
     "releasedAt":  "2026-11-30",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "新增「布阿尔的祝福」鱼人免献祭攻略，成就文案去技术化与排版精简",
+    "title":  "重构 Patch 8 荣誉 T0~T2 BD 体系、修复召唤物挤队与动态永久增益加点计算",
     "highlights":  [
-                       "永久增益新增第 1 幕「布阿尔的祝福」：收录偷窃《布阿尔的镰刀》免献祭全队白嫖流程、击晕留活口避坑红线（至少留 1 只鱼人且注意 BOOOAL 不可击晕），并接入存档永久状态自动检测。",
-                       "成就防漏文案全面去技术化，去除内部脚本与字段术语，并修复 **...** 加粗标记原文显示的问题。",
-                       "装备与商人图鉴精简卡片展示，移除法术芯片旁冗余的「(悬停看详情)」字样（悬停/点击技能浮窗功能完整保留）。"
+                       "修复存档读取夸塞魔「小趴铲」等召唤物时占用小队配额并挤掉正常队友的问题（后端 schemaVersion 15 过滤 + 前端双重过滤）。",
+                       "依据 Patch 8 荣誉模式实战上限重构 23 套 BD（新增 11/1 巴尔甲弓战、11奥法骑/1咒剑轰雷战、碰瓷白龙防护法、2星辰10光明牧、11猎人等，飞弹法/纯战/投掷蛮调整至 T2/T1），并新增围绕鬼婆头皮/活力药/失落之镜/鱼人祝福的动态属性计算引擎。",
+                       "永久增益扩充至 12 项（新增觉醒、吉斯泽莱精神屏障、雕塑常驻祝福术、风暴海岸圣所荣誉受膏并接入存档状态自动识别）；细化失落之镜分步操作与白毛/法官影心机制，补充威能手套烙印/巢穴之母毒伤对投掷无效等实战避坑。"
                    ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.1.6",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.1.6/bg3-save-workbench-v2.1.6-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.1.7",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.1.7/bg3-save-workbench-v2.1.7-win.zip",
     "history":  [
+                    {
+                        "version":  "2.1.7",
+                        "date":  "2026-11-30",
+                        "title":  "重构 Patch 8 荣誉 T0~T2 BD 体系、修复召唤物挤队与动态永久增益加点计算",
+                        "summary":  "排除夸塞魔等召唤物防止挤队；重构23套Patch8荣誉BD与动态永久增益加点计算；永久增益增至12项并细化失落之镜分步操作与实战避坑。"
+                    },
                     {
                         "version":  "2.1.6",
                         "date":  "2026-11-30",
@@ -71,18 +77,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  331477,
-                      "sha256":  "41339ed31c0ee57aabbde3020fc0a65c0417e0ea89af4778e33de5f1ab4d4138"
+                      "size":  347516,
+                      "sha256":  "32e6796254aec59697b8a165c65949e001b2da40bfd42264546e2bdd68e2c179"
                   },
                   {
                       "path":  "README.md",
                       "size":  6353,
-                      "sha256":  "2594b30d6898e72bd6ee0d5e46fb26196a65482224edec37add65d9637a10f12"
+                      "sha256":  "90efa129331f494fd67073e856214831818df153579507e47096f21892635ef1"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
-                      "size":  55146,
-                      "sha256":  "a7ea1b95af4a283a5ddc96267dfaaf9d849b1cde1d4b0ea9f85651f10a21990e"
+                      "size":  56097,
+                      "sha256":  "b5d2d5edc1a5f37d0f0e9de0b9cf5eab59fa4d51300cdf42ca2ea185d9c9282b"
                   },
                   {
                       "path":  "bin/server.ps1",
@@ -91,28 +97,28 @@
                   },
                   {
                       "path":  "data/achievements.js",
-                      "size":  34943,
-                      "sha256":  "dc3b5051c847661beeca544f9eb38da0e973bda1d1e7118bbf1a18ac81cacc5a"
+                      "size":  35069,
+                      "sha256":  "25442e0765a0cbd8f7e4feb9807c94777aa1ed1929e9fb05f0153a524b419077"
                   },
                   {
                       "path":  "data/achievements.json",
-                      "size":  39707,
-                      "sha256":  "29bd2056790c178e5034052c5372169e60d655c093987eeba90f74d3bec90ca4"
+                      "size":  86608,
+                      "sha256":  "abaaf66c9414d8bd95f032f42bc591fd7e56874d618dc8a4ec5e5e264b8117bc"
                   },
                   {
                       "path":  "data/builds_db.js",
-                      "size":  78376,
-                      "sha256":  "a77a90ecad550ac4705aee863bef55391f7547240906f1ffc16218f45e68033c"
+                      "size":  131989,
+                      "sha256":  "1033b7a4790711a310a1dcc2bf3bf6985e0fc968047e7fd9e40dc381a46399b5"
                   },
                   {
                       "path":  "data/builds_db.json",
-                      "size":  78347,
-                      "sha256":  "7ded162d4ab0406c1a81b24ca9d008dd39aaf90840f566e820c2ac18b80a86e8"
+                      "size":  131961,
+                      "sha256":  "88e59fc368f6b4a0dc60f2ee79099acbbeeda4870230c913a7e56675dc7962b4"
                   },
                   {
                       "path":  "data/catalog.js",
-                      "size":  445029,
-                      "sha256":  "b6669661699d0af3cd8f3a43cecec1b865f01ced075ed2bec85571fa046baa07"
+                      "size":  445323,
+                      "sha256":  "2254d843923a0770ac4666a735ee947cb01364314717f11da52987f41e88fcf4"
                   },
                   {
                       "path":  "data/demo_snapshot.js",
@@ -126,18 +132,18 @@
                   },
                   {
                       "path":  "data/guide_checklist.js",
-                      "size":  35369,
-                      "sha256":  "fb42309953770182441e2d8fa96349c6c1a8763bf8375c75b35474a04e6d5404"
+                      "size":  40211,
+                      "sha256":  "1de945e4ef5f543fe8413a3afddd960730074f806a965a16ca6045af9a2a177a"
                   },
                   {
                       "path":  "data/guide_checklist.json",
-                      "size":  99630,
-                      "sha256":  "1e4ebab1cf7438450ad91bc76749d418fda9043d1815c8b91fbbbb6f40e457eb"
+                      "size":  106528,
+                      "sha256":  "25a5634bf7cdd65948fb00fa7d963c910dcadf977b463e8ad289fe28ed8ff84d"
                   },
                   {
                       "path":  "data/item_catalog.json",
-                      "size":  445003,
-                      "sha256":  "0b819331600795e11e60b3337694333e1c0bd0b06b481de38e35f532ac3bd4e0"
+                      "size":  445297,
+                      "sha256":  "a4b1e5dfc41202a0607c2fb3dd4fae74fd226e042995645da9e2670606afff48"
                   },
                   {
                       "path":  "data/items_sprite.jpg",
