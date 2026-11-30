@@ -1,19 +1,24 @@
 {
-    "version":  "2.1.5",
-    "tag":  "v2.1.5",
+    "version":  "2.1.6",
+    "tag":  "v2.1.6",
     "releasedAt":  "2026-11-30",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "基于游戏解包核验修正全部成就判定 \u0026 新增「无人掉队」15人存活监测",
+    "title":  "新增「布阿尔的祝福」鱼人免献祭攻略，成就文案去技术化与排版精简",
     "highlights":  [
-                       "按游戏原版解包脚本（BG3_Quest24）核实「无人掉队」仅持续监听 15 名指定提夫林：精简移除米尔克、娜迪拉、阿卡等非监听条目，并在清单下方新增「15 名监听提夫林存活状态实时监测」面板（读取 .lsv 存档精确识别存活 / 非致命击晕 / 阵亡）。",
-                       "核实第二幕殖民地若未释放也未净化赛夫洛，第三幕奥林营地仅生成独立尸体道具而不触发赛夫洛本体死亡；同时明确第二幕盖尔自爆不算「无人掉队」「荣誉」「策略家」通关。",
-                       "修正「第一滴血（奥林）」误区：邪念 1v1 决斗不会开启巴尔仪式无法跳杯；普通团战须在至少 1 名邪教徒仍在吟唱时击杀奥林。",
-                       "破除「街头艺人（Busker）」捡金币误传（NPC 投币施法完成即 +1），并修正「细节战恶魔」「紧急迫降」「精致的步法」「借酒消愁」精确触发条件。致谢小黑盒盒友 @祈求大人的吻 提供帖子参考与纠错提醒！"
+                       "永久增益新增第 1 幕「布阿尔的祝福」：收录偷窃《布阿尔的镰刀》免献祭全队白嫖流程、击晕留活口避坑红线（至少留 1 只鱼人且注意 BOOOAL 不可击晕），并接入存档永久状态自动检测。",
+                       "成就防漏文案全面去技术化，去除内部脚本与字段术语，并修复 **...** 加粗标记原文显示的问题。",
+                       "装备与商人图鉴精简卡片展示，移除法术芯片旁冗余的「(悬停看详情)」字样（悬停/点击技能浮窗功能完整保留）。"
                    ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.1.5",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.1.5/bg3-save-workbench-v2.1.5-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.1.6",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.1.6/bg3-save-workbench-v2.1.6-win.zip",
     "history":  [
+                    {
+                        "version":  "2.1.6",
+                        "date":  "2026-11-30",
+                        "title":  "新增「布阿尔的祝福」鱼人免献祭攻略，成就文案去技术化与排版精简",
+                        "summary":  "新增第1幕溃烂海湾「布阿尔的祝福」偷镰刀免献祭与击晕留活口提醒并接入存档检测；精简装备图鉴法术标签提示，成就防漏文案去技术化并修复加粗显示。"
+                    },
                     {
                         "version":  "2.1.5",
                         "date":  "2026-11-30",
@@ -66,18 +71,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  330779,
-                      "sha256":  "939672ab0a3cb29d0ad96bbcfcd27db0914e250b77c7e1842e83a513fd63e05e"
+                      "size":  331477,
+                      "sha256":  "41339ed31c0ee57aabbde3020fc0a65c0417e0ea89af4778e33de5f1ab4d4138"
                   },
                   {
                       "path":  "README.md",
                       "size":  6353,
-                      "sha256":  "2ec0af6976566acec8cc3391608c65b62ff40a4b81e69ba677d69d5ddc40d3c8"
+                      "sha256":  "2594b30d6898e72bd6ee0d5e46fb26196a65482224edec37add65d9637a10f12"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
-                      "size":  54493,
-                      "sha256":  "7273f2887099707add37bb7f80d86d7ab8a8f316ced1f3faea0305cc337186a7"
+                      "size":  55146,
+                      "sha256":  "a7ea1b95af4a283a5ddc96267dfaaf9d849b1cde1d4b0ea9f85651f10a21990e"
                   },
                   {
                       "path":  "bin/server.ps1",
@@ -86,23 +91,23 @@
                   },
                   {
                       "path":  "data/achievements.js",
-                      "size":  35301,
-                      "sha256":  "e2ead1feb6f2a034c4f8c54143f0ef218acce7d88fd96e7e6e29a2d10374b7a4"
+                      "size":  34943,
+                      "sha256":  "dc3b5051c847661beeca544f9eb38da0e973bda1d1e7118bbf1a18ac81cacc5a"
                   },
                   {
                       "path":  "data/achievements.json",
-                      "size":  40066,
-                      "sha256":  "89563e05c89d7701cb8edbeaab8aef2f218a7377942b7289c272ef63d8396ac8"
+                      "size":  39707,
+                      "sha256":  "29bd2056790c178e5034052c5372169e60d655c093987eeba90f74d3bec90ca4"
                   },
                   {
                       "path":  "data/builds_db.js",
-                      "size":  78057,
-                      "sha256":  "a8f057c5bcc2548971280eadca0bd14daa76413e42a67829e349c14ce0bea187"
+                      "size":  78376,
+                      "sha256":  "a77a90ecad550ac4705aee863bef55391f7547240906f1ffc16218f45e68033c"
                   },
                   {
                       "path":  "data/builds_db.json",
-                      "size":  78029,
-                      "sha256":  "7184e85b21d6e23dac920d5b409490cf611a69d843fb740df94528125189badc"
+                      "size":  78347,
+                      "sha256":  "7ded162d4ab0406c1a81b24ca9d008dd39aaf90840f566e820c2ac18b80a86e8"
                   },
                   {
                       "path":  "data/catalog.js",
@@ -121,13 +126,13 @@
                   },
                   {
                       "path":  "data/guide_checklist.js",
-                      "size":  33977,
-                      "sha256":  "e05a5df50f371e47fe58758546840d402a4d7752fb172ae92d4ff843f5f38c56"
+                      "size":  35369,
+                      "sha256":  "fb42309953770182441e2d8fa96349c6c1a8763bf8375c75b35474a04e6d5404"
                   },
                   {
                       "path":  "data/guide_checklist.json",
-                      "size":  97699,
-                      "sha256":  "82c6e5cef589f0fde6b36c9c930b1ade4379dd442dc175460ad4df7df6fce2af"
+                      "size":  99630,
+                      "sha256":  "1e4ebab1cf7438450ad91bc76749d418fda9043d1815c8b91fbbbb6f40e457eb"
                   },
                   {
                       "path":  "data/item_catalog.json",

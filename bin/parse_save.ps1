@@ -221,7 +221,7 @@ function Parse-SingleSave {
     if ((-not $ForceParse) -and (Test-Path $parsedJsonPath)) {
         try {
             $cachedObj = [System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json
-            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 11) {
+            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 13) {
                 return $cachedObj
             }
         } catch {}
@@ -823,6 +823,22 @@ function Parse-SingleSave {
         if (-not $elixirName) { $missingElixir += $pm.name }
     }
 
+    foreach ($ep in $evalPerma) {
+        $pb = $guide.permaBonuses | Where-Object { $_.id -eq $ep.id } | Select-Object -First 1
+        if ($pb -and $pb.detectStatuses) {
+            $hitNames = @()
+            foreach ($pm in $party) {
+                foreach ($ds in $pb.detectStatuses) {
+                    if ($pm.rawStatuses -contains $ds) { $hitNames += $pm.name }
+                }
+            }
+            if ($hitNames.Count -gt 0) {
+                $ep.acquired = $true
+                $ep.evidence = @($ep.evidence + ("全队增益:" + (($hitNames | Select-Object -Unique) -join ',')) | Select-Object -Unique)
+            }
+        }
+    }
+
     $campCompanions = @($anchors | Where-Object { $_.kind -eq "camp_companion" } | ForEach-Object { ($_.label -replace '\s*\(营地\)$', '') } | Select-Object -Unique)
 
     # Tadpole jars unconsumed in party / camp chest / world
@@ -943,9 +959,9 @@ function Parse-SingleSave {
         if ($deadFlag -or $deadStatus -or $questHit) {
             $st = "dead"; $stLabel = "已阵亡"
             $evParts = @()
-            if ($deadFlag) { $evParts += "死亡标记位(Flags&0x800..)" }
-            if ($deadStatus) { $evParts += "濒死/死亡状态(DYING/DEAD)" }
-            if ($questHit) { $evParts += "日志($questHit)" }
+            if ($deadFlag) { $evParts += "角色已标记死亡" }
+            if ($deadStatus) { $evParts += "角色处于濒死/死亡状态" }
+            if ($questHit) { $evParts += "任务状态已记录阵亡($questHit)" }
             $evidence = $evParts -join " + "
             $tfDead++
         } elseif ($null -eq $rc) {
@@ -954,11 +970,11 @@ function Parse-SingleSave {
             $tfUnspawned++
         } elseif ($knockedOut) {
             $st = "knocked_out"; $stLabel = "已击晕(未死)"
-            $evidence = "非致命昏迷状态，不触发 DB_Dead"
+            $evidence = "非致命击晕状态，未阵亡"
             $tfKnocked++
         } else {
             $tfAlive++
-            $evidence = "Globals.lsx 角色存活"
+            $evidence = "存档角色存活"
         }
         $tfRows += [ordered]@{
             key = $tf.key
@@ -1035,7 +1051,7 @@ function Parse-SingleSave {
     $honourIntact = $isHonourRule -and (-not $disabledSingleSave) -and (-not $hasDishonor)
 
     $result = [ordered]@{
-        schemaVersion = 11
+        schemaVersion = 13
         cacheKey = $key
         saveName = $saveInfo."Save Name"
         folderName = $fi.Directory.Name
