@@ -180,17 +180,35 @@
                                             "danger":  "若毒蛇咬死阿拉贝尔，成就直接断裂。（第二幕其父母死亡属固定剧情，不影响成就）",
                                             "autoCheck":  {
                                                               "questIds":  [
-                                                                               "DEN_SnakeCourt"
+                                                                               "DEN_SnakeCourt",
+                                                                               "TWN_FindArabellasParents"
                                                                            ],
                                                               "okSteps":  [
                                                                               "KidFreed",
                                                                               "KidFreedFirst",
                                                                               "ParentThankful",
-                                                                              "ParentAutoReunited"
+                                                                              "ParentAutoReunited",
+                                                                              "ArabellaStart",
+                                                                              "ArabellaStartNoCamp",
+                                                                              "ArabellaStartFakeStart",
+                                                                              "FoundBodies",
+                                                                              "CheckOnArabella",
+                                                                              "ArabellaTalkedJergal"
                                                                           ],
                                                               "failSteps":  [
                                                                                 "KidDied",
-                                                                                "ParentDevastated"
+                                                                                "KidDiedFirst",
+                                                                                "ParentDevastated",
+                                                                                "ParentMovedOn"
+                                                                            ],
+                                                              "tieflingKey":  "arabella",
+                                                              "primaryQuestId":  "DEN_SnakeCourt",
+                                                              "skipSteps":  [
+                                                                                "SkippedHelp",
+                                                                                "LeftRegion",
+                                                                                "GroveChanged",
+                                                                                "ParentGone",
+                                                                                "ParentLied"
                                                                             ]
                                                           }
                                         },

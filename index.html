@@ -1454,6 +1454,10 @@
             <template #icon><l-icon name="FileDown" :size="14" /></template>
             导出纯净战报
           </n-button>
+          <n-button secondary size="small" @click="exportDiagnosticBundle" title="一键导出脱敏诊断包（已剔除本机路径与用户名，可直接发送给作者排错）">
+            <template #icon><l-icon name="ShieldAlert" :size="14" /></template>
+            导出诊断包
+          </n-button>
           <n-button
             secondary
             size="small"
@@ -1466,6 +1470,33 @@
         </n-space>
       </div>
     </n-card>
+
+    <!-- Diagnostic Replay / Load Error Alert Banner -->
+    <div v-if="isDiagReplay" class="update-banner" style="border-color:rgba(96,165,250,0.45);background:rgba(96,165,250,0.08);">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
+        <strong>🐞 诊断包只读复现模式</strong>
+        <span style="color:var(--tx-sub);font-size:12px;">
+          来源版本 v{{ (diagReplayMeta && diagReplayMeta.version) || '?' }}
+          <template v-if="diagReplayMeta && diagReplayMeta.exportedAt"> · 导出时间 {{ String(diagReplayMeta.exportedAt).slice(0, 19).replace('T', ' ') }}</template>
+          <template v-if="diagReplayMeta && diagReplayMeta.lastDiagError"> · 原错误：{{ diagReplayMeta.lastDiagError }}</template>
+        </span>
+      </div>
+      <n-space :size="6" align="center">
+        <n-button size="tiny" secondary @click="triggerImportDiag">切换诊断包</n-button>
+        <n-button size="tiny" type="primary" @click="exitDiagReplay">退出复现</n-button>
+      </n-space>
+    </div>
+    <div v-if="lastDiagError && !isDiagReplay" class="update-banner" style="border-color:rgba(248,113,113,0.45);background:rgba(248,113,113,0.08);">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
+        <strong style="color:var(--tx-red);">⚠ 存档读取异常</strong>
+        <span style="color:var(--tx-body);font-size:12px;">{{ lastDiagError }}</span>
+      </div>
+      <n-space :size="6" align="center">
+        <n-button v-if="isLive" size="tiny" type="primary" :loading="loadingSave" @click="refreshSaves">重试加载</n-button>
+        <n-button size="tiny" type="warning" secondary @click="exportDiagnosticBundle">一键导出脱敏诊断包</n-button>
+        <n-button size="tiny" quaternary @click="lastDiagError = ''">忽略</n-button>
+      </n-space>
+    </div>
 
     <!-- Slim Dismissible Update / Announcement Banner -->
     <div v-if="updateState.hasUpdate && !updateState.bannerDismissed" class="update-banner is-available">
@@ -1524,9 +1555,9 @@
                   {{ currentSave.levelZh }}{{ partySubregion ? ' · ' + partySubregion : '' }} · 游戏版本 {{ currentSave.gameVersion }}
                 </div>
                 <n-descriptions bordered :column="isMobile ? 1 : 3" size="small" label-placement="left" class="tabular">
-                  <n-descriptions-item label="存档时间">{{ currentSave.saveTime }}</n-descriptions-item>
-                  <n-descriptions-item label="累计计时">{{ currentSave.playTime }}</n-descriptions-item>
-                  <n-descriptions-item label="任务进度">完成 {{ currentSave.questStats.completed }} / 进行中 {{ currentSave.questStats.active }}</n-descriptions-item>
+                  <n-descriptions-item label="存档时间">{{ currentSave.saveTime || '-' }}</n-descriptions-item>
+                  <n-descriptions-item label="累计计时">{{ currentSave.playTime || '-' }}</n-descriptions-item>
+                  <n-descriptions-item label="任务进度">完成 {{ (currentSave.questStats && currentSave.questStats.completed) ?? questStats.completed }} / 进行中 {{ (currentSave.questStats && currentSave.questStats.active) ?? questStats.active }}</n-descriptions-item>
                   <n-descriptions-item label="已解锁传送点">
                     <span :title="(currentSave.waypointsZh || currentSave.waypoints || []).join(' · ')" style="cursor:help;border-bottom:1px dashed rgba(212,167,84,0.35);">
                       {{ (currentSave.waypoints || []).length }} / {{ currentSave.waypointsTotal || 40 }} 个
@@ -3522,9 +3553,17 @@
       </div>
 
       <template #footer>
-        <n-space justify="end">
-          <n-button size="small" secondary @click="closeUpdateModal">知道了</n-button>
-        </n-space>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;width:100%;">
+          <n-space :size="8">
+            <n-button size="small" secondary @click="exportDiagnosticBundle">
+              <template #icon><l-icon name="ShieldAlert" :size="13" /></template>
+              导出脱敏诊断包
+            </n-button>
+            <n-button size="small" secondary @click="triggerImportDiag">载入诊断包 (排错复现)</n-button>
+            <input ref="importDiagFileRef" type="file" accept=".json" style="display:none;" @change="onImportDiagFile" />
+          </n-space>
+          <n-button size="small" type="primary" secondary @click="closeUpdateModal">知道了</n-button>
+        </div>
       </template>
     </n-modal>
 
@@ -3700,7 +3739,7 @@
     isLightTheme.value = !isLightTheme.value;
     syncThemeDom(isLightTheme.value);
   }
-  const APP_FALLBACK_VERSION = "2.1.7";
+  const APP_FALLBACK_VERSION = "2.1.8";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -3827,6 +3866,10 @@
       const isMobile = ref(typeof window !== "undefined" ? window.innerWidth <= 768 : false);
       const isLive = ref(false);
       const isDemoMode = ref(false);
+      const isDiagReplay = ref(false);
+      const diagReplayMeta = ref(null);
+      const lastDiagError = ref("");
+      const importDiagFileRef = ref(null);
       const hasStaticDemo = computed(() => !!(window.__BG3_SNAPSHOT__ || window.__BG3_DEMO_SNAPSHOT__));
       const loadingSave = ref(false);
       const forceLoading = ref(false);
@@ -4086,8 +4129,12 @@
         if (currentSave.value) return "全量装备地区图鉴 · 核心必拿 & 多流派标签体系 · 任务进度 & 存档查漏对比";
         return `纯图鉴与手动规划模式（未检测到本地存档或处于静态预览）；${catalog.value.length} 件全装备图鉴、流派标签与手动勾选均可直接使用。`;
       });
-      const connTagType = computed(() => isLive.value ? "success" : (isDemoMode.value ? "info" : "warning"));
+      const connTagType = computed(() => {
+        if (isDiagReplay.value) return "info";
+        return isLive.value ? "success" : (isDemoMode.value ? "info" : "warning");
+      });
       const connPillText = computed(() => {
+        if (isDiagReplay.value) return "诊断包复现模式";
         if (isLive.value) return "实时服务已连接";
         if (isDemoMode.value) return "示例存档预览";
         if (currentSave.value) return "离线快照模式";
@@ -4909,10 +4956,14 @@
           const res = await fetch(`/api/parse?path=${encodeURIComponent(lsvPath)}&force=${force ? "1" : "0"}`);
           const j = await res.json();
           if (!j.ok) throw new Error(j.error || "解析失败");
+          isDiagReplay.value = false;
+          diagReplayMeta.value = null;
+          lastDiagError.value = "";
           currentSave.value = j.data;
           thumbUrl.value = `/api/thumb?key=${encodeURIComponent(j.data.cacheKey)}&t=${Date.now()}`;
           if (force) message.success("已完成全量重解析");
         } catch (err) {
+          lastDiagError.value = "解析存档失败: " + (err && err.message ? err.message : String(err));
           message.error("解析存档失败: " + err.message);
         } finally {
           loadingSave.value = false;
@@ -4997,8 +5048,11 @@
             } else {
               message.info("当前存档目录下暂无 .lsv 存档");
             }
+          } else {
+            lastDiagError.value = (j && j.error) ? String(j.error) : "";
           }
         } catch (err) {
+          lastDiagError.value = "刷新失败: " + (err && err.message ? err.message : String(err));
           message.error("刷新失败: " + err.message);
         } finally {
           loadingSave.value = false;
@@ -5817,6 +5871,160 @@
         message.success("已导出脱敏纯净战报 HTML（不含本机路径）");
       }
 
+      // === Sanitized Diagnostic Bundle Exporter & Replay Loader ===
+      const DIAG_SENSITIVE_KEYS = new Set(["lsvPath", "saveRoot", "roots"]);
+      function sanitizeDiagString(str) {
+        return String(str)
+          .replace(/[A-Za-z]:\\Users\\[^\\/"'\r\n]+/gi, "C:\\Users\\<USER>")
+          .replace(/[A-Za-z]:\/Users\/[^/"'\r\n]+/gi, "C:/Users/<USER>")
+          .replace(/\/Users\/[^/"'\r\n]+/g, "/Users/<USER>")
+          .replace(/\/home\/[^/"'\r\n]+/g, "/home/<USER>");
+      }
+      function sanitizeDiagValue(val, depth = 0) {
+        if (depth > 8 || val === null || val === undefined) return val;
+        if (typeof val === "string") return sanitizeDiagString(val);
+        if (typeof val !== "object") return val;
+        if (Array.isArray(val)) return val.map(v => sanitizeDiagValue(v, depth + 1));
+        const out = {};
+        for (const [k, v] of Object.entries(val)) {
+          if (DIAG_SENSITIVE_KEYS.has(k)) continue;
+          out[k] = sanitizeDiagValue(v, depth + 1);
+        }
+        return out;
+      }
+
+      async function exportDiagnosticBundle() {
+        const d = currentSave.value;
+        const ts = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
+        let serverSavesCount = saves.value.length;
+        let serverSavesErr = "";
+        if (isLive.value && saves.value.length === 0) {
+          try {
+            const r = await fetch("/api/saves");
+            const j = await r.json();
+            if (j && j.ok && Array.isArray(j.saves)) serverSavesCount = j.saves.length;
+            else if (j && !j.ok) serverSavesErr = j.error || "api/saves failed";
+          } catch (e) {
+            serverSavesErr = (e && e.message) ? e.message : String(e);
+          }
+        }
+        const sanitizedSave = d ? sanitizeDiagValue({ ...d, builds: undefined }) : null;
+        if (sanitizedSave && sanitizedSave.builds === undefined) delete sanitizedSave.builds;
+
+        const payload = sanitizeDiagValue({
+          diagSchema: 1,
+          exportedAt: new Date().toISOString(),
+          app: {
+            version: localVersion.value,
+            isLive: isLive.value,
+            isDemoMode: isDemoMode.value,
+            isDiagReplay: isDiagReplay.value,
+            isMobile: isMobile.value,
+            activeTab: activeTab.value,
+            lastDiagError: lastDiagError.value || serverSavesErr || "",
+            savesCount: serverSavesCount,
+            protocol: location.protocol,
+            host: location.host
+          },
+          saveSummary: d ? {
+            cacheKey: d.cacheKey,
+            saveName: d.saveName,
+            folderName: d.folderName,
+            saveTime: d.saveTime,
+            playTime: d.playTime,
+            gameVersion: d.gameVersion,
+            level: d.level,
+            levelZh: d.levelZh,
+            isHonour: d.isHonour,
+            honourIntact: d.honourIntact,
+            modded: d.modded,
+            modsCount: Array.isArray(d.mods) ? d.mods.length : 0,
+            questStats: d.questStats
+          } : null,
+          diagSummary: {
+            tieflingSteps: tieflingStepsEvaluated.value.map(st => ({
+              id: st.id, name: st.name, state: st.auto.state, detail: st.auto.detail, effectiveDone: st.effectiveDone
+            })),
+            tieflingMonitor: tieflingMonitorEval.value,
+            sazzaSteps: sazzaStepsEvaluated.value.map(st => ({
+              id: st.id, name: st.name, state: st.auto.state, detail: st.auto.detail, effectiveDone: st.effectiveDone
+            })),
+            saveAudit: saveAuditEvaluated.value.map(a => ({
+              id: a.id, state: a.state, statusText: a.statusText
+            })),
+            msPermaStats: msPermaStats.value,
+            actSummary: actSummaryList.value
+          },
+          save: sanitizedSave
+        });
+
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `bg3_diag_${ts}.json`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        message.success("已导出脱敏诊断包 JSON（已自动剔除本机路径与用户名），可发给作者排错");
+      }
+
+      function triggerImportDiag() {
+        if (importDiagFileRef.value) importDiagFileRef.value.click();
+      }
+
+      async function onImportDiagFile(e) {
+        const file = e.target && e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          if (!parsed || !parsed.diagSchema || !("save" in parsed)) {
+            throw new Error("不是有效的 BG3 诊断包文件（缺少 diagSchema 或 save 字段）");
+          }
+          isDiagReplay.value = true;
+          isDemoMode.value = false;
+          diagReplayMeta.value = {
+            version: parsed.app && parsed.app.version,
+            exportedAt: parsed.exportedAt,
+            lastDiagError: parsed.app && parsed.app.lastDiagError
+          };
+          thumbUrl.value = "";
+          if (parsed.save && !parsed.save.questStats) {
+            const qs = Array.isArray(parsed.save.quests) ? parsed.save.quests : [];
+            parsed.save.questStats = {
+              total: qs.length,
+              completed: qs.filter(q => q && q.status === "completed").length,
+              active: qs.filter(q => q && q.status === "active").length
+            };
+          }
+          currentSave.value = parsed.save || null;
+          updateState.modalOpen = false;
+          message.success("已载入脱敏诊断包进入只读复现视图");
+        } catch (err) {
+          message.error("载入诊断包失败: " + (err && err.message ? err.message : String(err)));
+        } finally {
+          if (e && e.target) e.target.value = "";
+        }
+      }
+
+      async function exitDiagReplay() {
+        isDiagReplay.value = false;
+        diagReplayMeta.value = null;
+        if (isLive.value) {
+          if (selectedSavePath.value) await loadSave(selectedSavePath.value, false);
+          else await refreshSaves();
+          return;
+        }
+        const snap = window.__BG3_SNAPSHOT__ || window.__BG3_DEMO_SNAPSHOT__;
+        if (snap && snap.current) {
+          applyStaticSnapshot(snap, !window.__BG3_SNAPSHOT__);
+        } else {
+          currentSave.value = null;
+          thumbUrl.value = "";
+        }
+        message.info("已退出诊断包复现模式");
+      }
+
       watch(currentSave, (val) => {
         if (!val && ["active", "urgent", "completed", "all", "hidden"].includes(questFilter.value)) {
           questFilter.value = "missed";
@@ -5860,6 +6068,11 @@
         return party.some(p => p && p.origin === "DarkUrge");
       });
 
+      function getQuestStepSet(q) {
+        if (!q) return new Set();
+        return new Set([...toArr(q.steps), ...toArr(q.stepIds), q.currentStep].filter(Boolean));
+      }
+
       function evalQuestAutoCheck(autoCheck) {
         if (!autoCheck || !currentSave.value) return { state: "none", detail: "" };
         const qids = toArr(autoCheck.questIds);
@@ -5870,18 +6083,32 @@
         for (const qid of qids) {
           const q = saveQuestMap.value.get(qid);
           if (!q) continue;
-          const steps = new Set(toArr(q.stepIds));
-          if (q.currentStep) steps.add(q.currentStep);
+          const steps = getQuestStepSet(q);
           for (const fs of failSet) {
             if (steps.has(fs)) { failHit = `${qid}:${fs}`; break; }
           }
           if (failHit) break;
-          for (const os of okSet) {
-            if (steps.has(os)) { okHit = `${qid}:${os}`; break; }
+          if (!okHit) {
+            for (const os of okSet) {
+              if (steps.has(os)) { okHit = `${qid}:${os}`; break; }
+            }
           }
         }
         if (failHit) return { state: "fail", detail: failHit };
         if (okHit) return { state: "ok", detail: okHit };
+        if (autoCheck.primaryQuestId && autoCheck.tieflingKey) {
+          const pq = saveQuestMap.value.get(autoCheck.primaryQuestId);
+          if (pq && pq.status === "completed") {
+            const pSteps = getQuestStepSet(pq);
+            const skipped = toArr(autoCheck.skipSteps).some(sk => pSteps.has(sk));
+            const monRows = currentSave.value.tieflingMonitor && Array.isArray(currentSave.value.tieflingMonitor.rows)
+              ? currentSave.value.tieflingMonitor.rows : [];
+            const tfRow = monRows.find(r => r && r.key === autoCheck.tieflingKey);
+            if (!skipped && tfRow && tfRow.status === "alive") {
+              return { state: "ok", detail: `${pq.id}:completed(人物存活已确认)` };
+            }
+          }
+        }
         return { state: "none", detail: "" };
       }
 
@@ -6043,7 +6270,7 @@
               const inCamp = camp.includes("卡菈克");
               const ironCnt = (s.keyMaterials && Number(s.keyMaterials.infernalIronOwned)) || 0;
               const q1 = saveQuestMap.value.get("ORI_COM_Karlach_SUB_ForgingOfTheHeart") || saveQuestMap.value.get("ORI_Avatar_Karlach_SUB_ForgingOfTheHeart");
-              const steps = new Set(q1 ? [...toArr(q1.stepIds), q1.currentStep] : []);
+              const steps = getQuestStepSet(q1);
               if (steps.has("DammonPermadefeated") || steps.has("ForgingOfTheHeart_KarlachPermanentlyDies")) {
                 state = "fail"; tagType = "error"; statusText = "⚠ 戴摩或卡菈克已亡";
                 detailLines.push("任务日志检测到戴摩或卡菈克永久死亡，恋爱线已断！");
@@ -6085,7 +6312,7 @@
             if (!defeated && bd.quest) {
               const q = saveQuestMap.value.get(bd.quest.questId);
               if (q) {
-                const stSet = new Set([...toArr(q.stepIds), q.currentStep]);
+                const stSet = getQuestStepSet(q);
                 if (toArr(bd.quest.steps).some(x => stSet.has(x))) defeated = true;
               }
             }
@@ -6098,7 +6325,7 @@
             } else if (bd.passedQuest) {
               const q = saveQuestMap.value.get(bd.passedQuest.questId);
               if (q) {
-                const stSet = new Set([...toArr(q.stepIds), q.currentStep]);
+                const stSet = getQuestStepSet(q);
                 if (toArr(bd.passedQuest.steps).some(x => stSet.has(x))) {
                   detectState = "passed";
                   detectText = bd.passedLabel || "该阶段已过";
@@ -6299,9 +6526,15 @@
                   return;
                 }
                 checkForUpdates(false);
+                if (sj.saves.length === 0) return;
+              } else {
+                lastDiagError.value = "存档列表接口异常: " + ((sj && sj.error) || "unknown");
               }
+            } else {
+              lastDiagError.value = `存档列表 HTTP ${resSaves.status}`;
             }
           } catch (e) {
+            lastDiagError.value = "本地服务连接失败: " + (e && e.message ? e.message : String(e));
             console.warn("Live API unavailable, falling back to static mode", e);
           }
         }
@@ -6333,6 +6566,8 @@
       return {
         isLightTheme, toggleTheme,
         isMobile, isDemoMode, hasStaticDemo, toggleStaticSaveMode,
+        isDiagReplay, diagReplayMeta, lastDiagError, importDiagFileRef,
+        exportDiagnosticBundle, triggerImportDiag, onImportDiagFile, exitDiagReplay,
         LOADOUT_SLOTS, catalog, catalogViewMode, showExtraMeta, filterBdOnly, loadoutDemandIds, spellTip, isLive, loadingSave, forceLoading, saves, selectedSavePath, currentSave, thumbUrl,
         manualChecks, activeTab, activeAct, filterRegion, filterTag, filterTier, filterSlot,
         filterOwn, filterKeyword, expandedRegions, expandedVendors, allExpanded, importFileRef, importLoadoutFileRef,

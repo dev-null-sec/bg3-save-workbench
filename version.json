@@ -1,18 +1,24 @@
 {
-    "version":  "2.1.7",
-    "tag":  "v2.1.7",
-    "releasedAt":  "2026-11-30",
+    "version":  "2.1.8",
+    "tag":  "v2.1.8",
+    "releasedAt":  "2026-12-01",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "重构 Patch 8 荣誉 T0~T2 BD 体系、修复召唤物挤队与动态永久增益加点计算",
+    "title":  "任务步骤判定与阿拉贝尔确认修复、一键导出脱敏诊断包",
     "highlights":  [
-                       "修复存档读取夸塞魔「小趴铲」等召唤物时占用小队配额并挤掉正常队友的问题（后端 schemaVersion 15 过滤 + 前端双重过滤）。",
-                       "依据 Patch 8 荣誉模式实战上限重构 23 套 BD（新增 11/1 巴尔甲弓战、11奥法骑/1咒剑轰雷战、碰瓷白龙防护法、2星辰10光明牧、11猎人等，飞弹法/纯战/投掷蛮调整至 T2/T1），并新增围绕鬼婆头皮/活力药/失落之镜/鱼人祝福的动态属性计算引擎。",
-                       "永久增益扩充至 12 项（新增觉醒、吉斯泽莱精神屏障、雕塑常驻祝福术、风暴海岸圣所荣誉受膏并接入存档状态自动识别）；细化失落之镜分步操作与白毛/法官影心机制，补充威能手套烙印/巢穴之母毒伤对投掷无效等实战避坑。"
+                       "修复前端成就/挑战自动判定与后端 15 名提夫林检测中读取任务步骤字段名不一致的问题（统一兼容 steps 数组与 currentStep），解决「解救阿拉贝尔」等已完成但初始步骤停留在前置节点的任务误显示「待确认」的情况。",
+                       "补充「从卡哈毒蛇下救出阿拉贝尔」对第二幕《寻找阿拉贝尔的父母》节点及「任务完成 + 人物存活状态」的交叉核验，同步将后端解析缓存升级至 schemaVersion 17。",
+                       "顶部工具栏与存档报错提示条新增「导出诊断包」按钮，可一键导出剔除本机路径与 Windows 用户名的脱敏 JSON，并在版本弹窗内支持「载入诊断包（排错复现）」只读回放。"
                    ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.1.7",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.1.7/bg3-save-workbench-v2.1.7-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.1.8",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.1.8/bg3-save-workbench-v2.1.8-win.zip",
     "history":  [
+                    {
+                        "version":  "2.1.8",
+                        "date":  "2026-12-01",
+                        "title":  "任务步骤判定与阿拉贝尔确认修复、一键导出脱敏诊断包",
+                        "summary":  "修复任务步骤 steps 读取字段遗漏导致的「解救阿拉贝尔」等成就误判，并新增一键导出/载入脱敏诊断包功能。"
+                    },
                     {
                         "version":  "2.1.7",
                         "date":  "2026-11-30",
@@ -77,8 +83,8 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  347516,
-                      "sha256":  "32e6796254aec59697b8a165c65949e001b2da40bfd42264546e2bdd68e2c179"
+                      "size":  359061,
+                      "sha256":  "351ef0541b2c3f17b1252443118ea7364a7c5476a1b14c92f3b4d5c2739f8ce1"
                   },
                   {
                       "path":  "README.md",
@@ -87,8 +93,8 @@
                   },
                   {
                       "path":  "bin/parse_save.ps1",
-                      "size":  56097,
-                      "sha256":  "b5d2d5edc1a5f37d0f0e9de0b9cf5eab59fa4d51300cdf42ca2ea185d9c9282b"
+                      "size":  56167,
+                      "sha256":  "184875a197cd13833f54a60daabde1f068f559dad3ec61f4d22553e324cdc83b"
                   },
                   {
                       "path":  "bin/server.ps1",
@@ -97,18 +103,18 @@
                   },
                   {
                       "path":  "data/achievements.js",
-                      "size":  35069,
-                      "sha256":  "25442e0765a0cbd8f7e4feb9807c94777aa1ed1929e9fb05f0153a524b419077"
+                      "size":  35387,
+                      "sha256":  "e71917ead522af34545fd9e1ba449c8ae650ec8187f8d674ad9801022d7c4315"
                   },
                   {
                       "path":  "data/achievements.json",
-                      "size":  86608,
-                      "sha256":  "abaaf66c9414d8bd95f032f42bc591fd7e56874d618dc8a4ec5e5e264b8117bc"
+                      "size":  88318,
+                      "sha256":  "1257600cb0b66eaa486b4010a605ec44e14009649bcd74cdfc80b1cf7ba2ee28"
                   },
                   {
                       "path":  "data/builds_db.js",
-                      "size":  131989,
-                      "sha256":  "1033b7a4790711a310a1dcc2bf3bf6985e0fc968047e7fd9e40dc381a46399b5"
+                      "size":  131990,
+                      "sha256":  "19531d988a16d0dfbba4b3e4a2f7a882f1932f782c9294491db6c30e767d4605"
                   },
                   {
                       "path":  "data/builds_db.json",
@@ -117,8 +123,8 @@
                   },
                   {
                       "path":  "data/catalog.js",
-                      "size":  445323,
-                      "sha256":  "2254d843923a0770ac4666a735ee947cb01364314717f11da52987f41e88fcf4"
+                      "size":  445346,
+                      "sha256":  "8bb901615cc8348482918b542bbb5414e308d8a826c93a422c4f6327b460b446"
                   },
                   {
                       "path":  "data/demo_snapshot.js",
@@ -132,8 +138,8 @@
                   },
                   {
                       "path":  "data/guide_checklist.js",
-                      "size":  40211,
-                      "sha256":  "1de945e4ef5f543fe8413a3afddd960730074f806a965a16ca6045af9a2a177a"
+                      "size":  40212,
+                      "sha256":  "1eb7c8c4862977214054303941d556696b7458cc75a834a6eabbfd4ac7997161"
                   },
                   {
                       "path":  "data/guide_checklist.json",
@@ -152,8 +158,8 @@
                   },
                   {
                       "path":  "data/quest_guides.js",
-                      "size":  138499,
-                      "sha256":  "44a6b43db404d32739a5c91e4e1d3cfc485e9f3d08919ddcead56d013a4d248a"
+                      "size":  138500,
+                      "sha256":  "7cbd869e233597c2921131572cbd976072c246d96d3ea7ffd9991c6b3537d5e6"
                   },
                   {
                       "path":  "data/quest_guides.json",

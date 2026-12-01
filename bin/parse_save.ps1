@@ -221,7 +221,7 @@ function Parse-SingleSave {
     if ((-not $ForceParse) -and (Test-Path $parsedJsonPath)) {
         try {
             $cachedObj = [System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json
-            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 16) {
+            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 17) {
                 return $cachedObj
             }
         } catch {}
@@ -916,7 +916,7 @@ function Parse-SingleSave {
         foreach ($qid in $Qids) {
             $qObj = $qMap[$qid]
             if (-not $qObj) { continue }
-            $stAll = @($qObj.stepIds) + @($qObj.currentStep)
+            $stAll = @($qObj.steps) + @($qObj.stepIds) + @($qObj.currentStep)
             foreach ($s in $Steps) {
                 if ($stAll -contains $s) { return "$($qid):$s" }
             }
@@ -926,7 +926,7 @@ function Parse-SingleSave {
 
     $quest24Tieflings = @(
         @{ key = "alfira";   zh = "阿尔菲拉"; en = "Alfira";   tpl = "4a405fba-3000-4c63-97e5-a8001ebb883c"; note = "Act 1 林地高台；邪念长休前需非致命敲晕"; qFail = @(@(), @()) }
-        @{ key = "arabella"; zh = "阿拉贝尔"; en = "Arabella"; tpl = "02257c1c-bbec-4ae3-9bcb-31c75a0a982f"; note = "Act 1 卡哈毒蛇；Act 2 墓园门外对话"; qFail = @(@("DEN_SnakeCourt"), @("KidDied")) }
+        @{ key = "arabella"; zh = "阿拉贝尔"; en = "Arabella"; tpl = "02257c1c-bbec-4ae3-9bcb-31c75a0a982f"; note = "Act 1 卡哈毒蛇；Act 2 墓园门外对话"; qFail = @(@("DEN_SnakeCourt"), @("KidDied", "KidDiedFirst", "ParentMovedOn", "ParentDevastated")) }
         @{ key = "bex";      zh = "贝克斯";   en = "Bex";      tpl = "dcf597c0-36c5-4c81-957a-6fe9fca50a68"; note = "Act 1 林地；Act 2 旅店（丹尼斯恋人）"; qFail = @(@(), @()) }
         @{ key = "cal";      zh = "卡尔";     en = "Cal";      tpl = "d0187724-c0e2-4019-a01d-a03ee8153f1b"; note = "Act 1 劝留；Act 2 进水池前月出地牢救出"; qFail = @(@("HAV_SaveTieflingPrisoners"), @("CalPermaDefeated")) }
         @{ key = "cerys";    zh = "塞尔里斯"; en = "Cerys";    tpl = "b304e07d-019c-4ec6-b5ea-c4ccb29ed892"; note = "备用首领；Act 2 旅店保卫战极易阵亡"; qFail = @(@(), @()) }
@@ -1064,7 +1064,7 @@ function Parse-SingleSave {
     $honourIntact = $isHonourRule -and (-not $disabledSingleSave) -and (-not $hasDishonor)
 
     $result = [ordered]@{
-        schemaVersion = 16
+        schemaVersion = 17
         cacheKey = $key
         saveName = $saveInfo."Save Name"
         folderName = $fi.Directory.Name
