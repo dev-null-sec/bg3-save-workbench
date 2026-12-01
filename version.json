@@ -84,12 +84,12 @@
                   {
                       "path":  "index.html",
                       "size":  359061,
-                      "sha256":  "351ef0541b2c3f17b1252443118ea7364a7c5476a1b14c92f3b4d5c2739f8ce1"
+                      "sha256":  "2dc0d5d8f5683efdf1068b781cffe2c33a4559d8857c42d5bd1fd7e4264237fa"
                   },
                   {
                       "path":  "README.md",
-                      "size":  6353,
-                      "sha256":  "90efa129331f494fd67073e856214831818df153579507e47096f21892635ef1"
+                      "size":  6381,
+                      "sha256":  "f91dd5d2bc69c5bb4fe0d0cf52eb1a6776c38e33b3888731ba1f3bdcfd056afe"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
