@@ -1,17 +1,26 @@
 {
-    "version":  "2.1.10",
-    "tag":  "v2.1.10",
+    "version":  "2.2.0",
+    "tag":  "v2.2.0",
     "releasedAt":  "2026-12-01",
     "requiresFullZip":  false,
-    "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "补全营地雇佣兵与威尔模板装备识别（感谢麦麦寺反馈）",
+    "minOnlineUpdateVersion":  "2.2.0",
+    "title":  "全幕高清互动大地图、全站坐标直跳定位与坐标标点校对",
     "highlights":  [
-                       "补齐全部 12 名守墓人雇佣兵（21 个实体/Stats UUID）与威尔长角前模板 UUID（c774d764-...），解决雇佣兵或威尔留在营地时身上装备被漏检的问题（感谢小黑盒用户 麦麦寺 反馈）。",
-                       "跳过 SYS_Hirelings 未招募离线空模板，并将营地角色识别半径放宽至 90 以适配第 3 幕大型营地；解析缓存升级至 schemaVersion 18，旧缓存会自动重解析生效。"
+                       "解包第 1 / 1.5 / 2 / 3 幕共 47 张游戏原版小地图底图（约 8.64 MB），新增「互动地图」独立标签页，覆盖 307 处装备坐标与 36 处关键收集品（8 处地狱铁、2 处秘银矿、26 处灵吸怪标本），共 343 个可交互标点。",
+                       "支持地图滚轮缩放、拖拽平移、邻近标点聚合与独立高精覆盖层渲染（4 倍放大下图标与文字保持清晰），可按装备/收集品分类、关键词及核心标记筛选，存档已持有或手动标记已拿的条目在「未获取」视图自动隐藏，并实时显示当前存档小队所在坐标点。",
+                       "将全站 11 处坐标徽章统一抽出为 CoordBadge 矢量图标组件，点击图鉴、商人、任务引导、材料或成就页面中的任意坐标即可直接弹出互动大地图并聚焦至对应点位。",
+                       "逐一排查修正 8 处坐标录入偏差或 X/Y 对调问题（含发光护甲、斩击头盔、法师之友、血肉消熔披风、破空者、武士刀、地穴领主戒指、培罗的阳光之刃），并调整区域推断优先级使幕次字段优先于描述关键词，避免熊地精商人、武士刀、瑰晨学会会馆等条目跳错地图。",
+                       "由于本版新增 47 张地图图片与元数据且旧版更新白名单未包含 data/maps/ 目录，v2.1.10 及更早本地版本需下载完整压缩包升级；升级至 v2.2.0 后，后续版本继续支持一键在线增量更新。"
                    ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.1.10",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.1.10/bg3-save-workbench-v2.1.10-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.2.0",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.2.0/bg3-save-workbench-v2.2.0-win.zip",
     "history":  [
+                    {
+                        "version":  "2.2.0",
+                        "date":  "2026-12-01",
+                        "title":  "全幕高清互动大地图、全站坐标直跳定位与坐标标点校对",
+                        "summary":  "新增47张解包高清互动大地图与343个装备/收集品坐标标点，全站坐标点击直跳大地图弹窗，校准8处偏差坐标及区域归属判定。"
+                    },
                     {
                         "version":  "2.1.10",
                         "date":  "2026-12-01",
@@ -94,13 +103,13 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  359441,
-                      "sha256":  "d3343bdb7185917b34a0ae546b698d751933751e97bbfc4a2079dcb56f2f95b9"
+                      "size":  422413,
+                      "sha256":  "02f313837fab065b0853355bc47083865f1293d7469423782505751bb6cf37d7"
                   },
                   {
                       "path":  "README.md",
-                      "size":  6381,
-                      "sha256":  "f91dd5d2bc69c5bb4fe0d0cf52eb1a6776c38e33b3888731ba1f3bdcfd056afe"
+                      "size":  7008,
+                      "sha256":  "8fdcf15f7baf49631e3972671509f63dec2f9e2f94cf6e4d34794df01077173c"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
@@ -109,8 +118,8 @@
                   },
                   {
                       "path":  "bin/server.ps1",
-                      "size":  31134,
-                      "sha256":  "93c6123cfbb928ed41d3245dad9a10b3db9510bfef74c63ccb0d651576e8cd3e"
+                      "size":  33224,
+                      "sha256":  "44088716fa4767a746d36b9f523da7f3b79933f9ae5b52e1f72448f3fa0524d3"
                   },
                   {
                       "path":  "data/achievements.js",
@@ -134,8 +143,8 @@
                   },
                   {
                       "path":  "data/catalog.js",
-                      "size":  446130,
-                      "sha256":  "fbeead1709cb3555ca4219e8dcede3fe74fdaf521e0ac55aecd393d65e243b30"
+                      "size":  446138,
+                      "sha256":  "c4fce9d76c12782378cdb22b149a1915795dbc31483ece704f3c0d0d2b7dd2f6"
                   },
                   {
                       "path":  "data/demo_snapshot.js",
@@ -159,13 +168,23 @@
                   },
                   {
                       "path":  "data/item_catalog.json",
-                      "size":  446104,
-                      "sha256":  "ece3f9de55a336e1725f16af00983e743b2603ef1acb4ae4a838d37d5ab36fb3"
+                      "size":  446112,
+                      "sha256":  "f17f6d038463e2b91f5e39978f12e0da2a9cc140bf774c75e9d3585eff6b1639"
                   },
                   {
                       "path":  "data/items_sprite.jpg",
                       "size":  891845,
                       "sha256":  "11a9d1d6830b1e7599815724c5e3fefe02c7a0240b33c9fb954fca1ac3134450"
+                  },
+                  {
+                      "path":  "data/maps_meta.js",
+                      "size":  19881,
+                      "sha256":  "626657f468e7a3f39eb77addc445afdb79f9e8b9c9c22c2be6048b243cd99ea8"
+                  },
+                  {
+                      "path":  "data/maps_meta.json",
+                      "size":  19853,
+                      "sha256":  "8b6fbd033439f3c1189b02c8d20f4920fb43905aba0863cbfdd651bc22141ea1"
                   },
                   {
                       "path":  "data/quest_guides.js",
@@ -176,6 +195,241 @@
                       "path":  "data/quest_guides.json",
                       "size":  139183,
                       "sha256":  "58e31afa209211bb36cfd430ad93bbdc73ee1840d749bb2e8b4a66d56e6f2cca"
+                  },
+                  {
+                      "path":  "data/maps/bgo_ansur.jpg",
+                      "size":  184902,
+                      "sha256":  "52b74e8fafffe70b27eff00854db02866142dd3b2971ad44cafa86cc0000cd4b"
+                  },
+                  {
+                      "path":  "data/maps/bgo_smuggler.jpg",
+                      "size":  188153,
+                      "sha256":  "bdb04a9e43172deec0b5f34138dd626e7012b2a0edfca844aaf6ad2446a2f52b"
+                  },
+                  {
+                      "path":  "data/maps/bgo_windmill.jpg",
+                      "size":  33500,
+                      "sha256":  "898f61427da08a8d616ec075ff9b57ea82a2946a38cc167932bef51f0bf65220"
+                  },
+                  {
+                      "path":  "data/maps/bgo_wyrm.jpg",
+                      "size":  446279,
+                      "sha256":  "f8e958acccca09507e53d10945f40798a580d681e8f126811935e72481147f92"
+                  },
+                  {
+                      "path":  "data/maps/cre_creche.jpg",
+                      "size":  343065,
+                      "sha256":  "52387e75d8fc5a7298a8f759df26f6b880d4181def483e2de02e7dff669f97ab"
+                  },
+                  {
+                      "path":  "data/maps/cre_monastery.jpg",
+                      "size":  293125,
+                      "sha256":  "a9f002ff7dfe9580426647be8b9374063047c2f60cb66638cf7a59e831fd1644"
+                  },
+                  {
+                      "path":  "data/maps/cty_ancient_lair.jpg",
+                      "size":  55253,
+                      "sha256":  "a659dd104e5ae6f337ba546b4caf6e2062becbe8d1d4f3fa2f3ed28dd3d6dfe8"
+                  },
+                  {
+                      "path":  "data/maps/cty_bloodlab.jpg",
+                      "size":  39707,
+                      "sha256":  "cb9a6db20b68ab5878b032a184ac0a16af017aac402ceb9cb2dbf0f7ba8396de"
+                  },
+                  {
+                      "path":  "data/maps/cty_cazador.jpg",
+                      "size":  115385,
+                      "sha256":  "722b28eb268c41dae70ab168f5ceac9795a417bde0802468e2d3c09c846b6be4"
+                  },
+                  {
+                      "path":  "data/maps/cty_elfsong_cellar.jpg",
+                      "size":  56514,
+                      "sha256":  "6798125376599df8ae4f73defd785c12b5c655786a380a482263bdbfb4eed030"
+                  },
+                  {
+                      "path":  "data/maps/cty_emperor.jpg",
+                      "size":  65685,
+                      "sha256":  "9f81ecf5ca12facf4c791758ace741ebfb23db3297a9bea3f0219322124f4e72"
+                  },
+                  {
+                      "path":  "data/maps/cty_foundry_b.jpg",
+                      "size":  94994,
+                      "sha256":  "013c16a4e935968ab9c09d182051c70dd34e6c2dcec9535bc59a53403184fdb1"
+                  },
+                  {
+                      "path":  "data/maps/cty_foundry_lab.jpg",
+                      "size":  61887,
+                      "sha256":  "5138814c03a9344e2e196e5bfdce6e77179c64b451f2ca0577d812bad38556f3"
+                  },
+                  {
+                      "path":  "data/maps/cty_hoh.jpg",
+                      "size":  342685,
+                      "sha256":  "0a9ba0045fe1a545c0c8af06ffdc13fc5c27e717db9485159a66b7e69f8a7666"
+                  },
+                  {
+                      "path":  "data/maps/cty_jaheira.jpg",
+                      "size":  122461,
+                      "sha256":  "70fe0c37ec07c8a870146269ea0b9c1b45b1e73de820bfa8070c7e1270a8a431"
+                  },
+                  {
+                      "path":  "data/maps/cty_lodge_basement.jpg",
+                      "size":  69659,
+                      "sha256":  "23167d0cf50d766fe7d0e9207a645ff2ec2f4fce23ec92843570e288c04310a2"
+                  },
+                  {
+                      "path":  "data/maps/cty_lowercity.jpg",
+                      "size":  531081,
+                      "sha256":  "d5db473bfcba876d7f9b0c036d9bf0abd429f431d97620f63babec4eb2d5eaec"
+                  },
+                  {
+                      "path":  "data/maps/cty_mermaid.jpg",
+                      "size":  95544,
+                      "sha256":  "40ffcf66e0fd18e1e6d235fcee5c14e899f6469a389f8de8866eee867e447649"
+                  },
+                  {
+                      "path":  "data/maps/cty_ramazith.jpg",
+                      "size":  171897,
+                      "sha256":  "ae790ed757e1bba016bac679f62e3ded5794e05ab0c2109a89ff0a60db57662a"
+                  },
+                  {
+                      "path":  "data/maps/cty_sewers.jpg",
+                      "size":  272024,
+                      "sha256":  "712731a75ce796e4c1eaa8b61bd2c862bde4a1677e46a12361ebf5c2d6578958"
+                  },
+                  {
+                      "path":  "data/maps/cty_tabernacle.jpg",
+                      "size":  60394,
+                      "sha256":  "d381de2f37c544cb33e03f803fffefc46bd816e8b52c3a53d8b1cc4f6a8cf61d"
+                  },
+                  {
+                      "path":  "data/maps/cty_tribunal.jpg",
+                      "size":  177201,
+                      "sha256":  "38a30b1bf38ca053c25c79c20c6a5897eae851cb08960ca5ffae741ff7389b6b"
+                  },
+                  {
+                      "path":  "data/maps/cty_vault.jpg",
+                      "size":  71795,
+                      "sha256":  "2d3a61d483b741dee533587eaadc4ea58b6e628a6a289f005a13b5c807c93a2a"
+                  },
+                  {
+                      "path":  "data/maps/irn_throne.jpg",
+                      "size":  228908,
+                      "sha256":  "8a8c87652c8475d90d24140c0777c438453c2353b873a747734fa8e7b975129c"
+                  },
+                  {
+                      "path":  "data/maps/scl_colony.jpg",
+                      "size":  226472,
+                      "sha256":  "94adf4a7b48195ff938efb6c8331f2a98454b8ab5dd391ba690a325fdbc565b3"
+                  },
+                  {
+                      "path":  "data/maps/scl_haven_cellar.jpg",
+                      "size":  124223,
+                      "sha256":  "9fdf47a1b851bc258b286629a93911c22609bd2da174594c4e7cde9fb3e7a83c"
+                  },
+                  {
+                      "path":  "data/maps/scl_hospital.jpg",
+                      "size":  145778,
+                      "sha256":  "436e4ff80344e3a7322b814f427e7f3c9da283f985e48e646545b23a5a0b76e8"
+                  },
+                  {
+                      "path":  "data/maps/scl_main.jpg",
+                      "size":  653923,
+                      "sha256":  "362874206b7c776aad93a701c7e7f0fc0076229ab7bfca74a8d2797fd90a535a"
+                  },
+                  {
+                      "path":  "data/maps/scl_masons.jpg",
+                      "size":  104156,
+                      "sha256":  "13da3cf9380391a9b8af49940744ec475561be5ba437a9cb8002f8fb67e8d580"
+                  },
+                  {
+                      "path":  "data/maps/scl_mausoleum.jpg",
+                      "size":  105288,
+                      "sha256":  "a8b9383ff930e4d4747bb281241ca8c2a2c5822d854a4a92304654f98b8d9067"
+                  },
+                  {
+                      "path":  "data/maps/scl_moonrise_dungeon.jpg",
+                      "size":  251883,
+                      "sha256":  "bc6a23daf5bca9b37720ca08b3538bf2756464a28d587549c8b980364939fba3"
+                  },
+                  {
+                      "path":  "data/maps/scl_shar.jpg",
+                      "size":  257418,
+                      "sha256":  "ebed7fac720e9ff3c9b6bd7526d8f56807c31074eb3350d0094394ad9d9ac01f"
+                  },
+                  {
+                      "path":  "data/maps/scl_shar_sanctuary.jpg",
+                      "size":  65825,
+                      "sha256":  "900199aa7471918570a8ce18f3924316c88200a4f6f34dd5c3e2d0cdede5e46f"
+                  },
+                  {
+                      "path":  "data/maps/wld_chapel.jpg",
+                      "size":  146891,
+                      "sha256":  "eaa01a6e794daaa213d1b72d7f01d45eee5059666ae34e5a8e80e263adefd68c"
+                  },
+                  {
+                      "path":  "data/maps/wld_druid.jpg",
+                      "size":  119837,
+                      "sha256":  "d89a1d55127e1d68df2bf92ba53c7eebe8feac5d0ebe95e068ddb69f0ffeb91f"
+                  },
+                  {
+                      "path":  "data/maps/wld_druid_a.jpg",
+                      "size":  132462,
+                      "sha256":  "b8de07be11ea1615cae44d1f4510a35d1ce93f583aa3b0801ad932db350e0b91"
+                  },
+                  {
+                      "path":  "data/maps/wld_goblin_int.jpg",
+                      "size":  269245,
+                      "sha256":  "c12c6394f98b2d2e3f6ea1efca875f257235d3b5573a466103a6feaa257bba2d"
+                  },
+                  {
+                      "path":  "data/maps/wld_grymforge.jpg",
+                      "size":  266259,
+                      "sha256":  "53e5ce476930329aac58e326fa0367cb7fcfdfc60bb262c67c75729351a6e63e"
+                  },
+                  {
+                      "path":  "data/maps/wld_hag.jpg",
+                      "size":  161723,
+                      "sha256":  "acfdd9bca7a6691406c43f010384f3700872a4f0f2eb2530d4a84a7809348ef3"
+                  },
+                  {
+                      "path":  "data/maps/wld_main.jpg",
+                      "size":  759470,
+                      "sha256":  "4a20876cdb1bc8d98f5a135ef9a83928a4825ee33cdf53f38d907dca63e33a64"
+                  },
+                  {
+                      "path":  "data/maps/wld_owlbear.jpg",
+                      "size":  115129,
+                      "sha256":  "3c21f61ec6a8a325708eca8107e57aabeea0c8e383a50f384a52e3762489f3f4"
+                  },
+                  {
+                      "path":  "data/maps/wld_spider.jpg",
+                      "size":  209345,
+                      "sha256":  "0a83f9afb0658489c073fd4aab626dfaec4ffc1ab7c86170f617ad5224873b40"
+                  },
+                  {
+                      "path":  "data/maps/wld_thayan.jpg",
+                      "size":  103288,
+                      "sha256":  "b975537e892e4754bffaf28750f885b32f149d376cf9af2167c3e533aa5eaa2b"
+                  },
+                  {
+                      "path":  "data/maps/wld_tower.jpg",
+                      "size":  123504,
+                      "sha256":  "95c00aac95e11acdea964577c96300674ecbfec01163f8af47d833902fbc1b37"
+                  },
+                  {
+                      "path":  "data/maps/wld_underdark.jpg",
+                      "size":  379828,
+                      "sha256":  "22b0a077ef58a9a521ed01669a18246d0be4c50a4fce12480f8e7075207709a6"
+                  },
+                  {
+                      "path":  "data/maps/wld_windmill.jpg",
+                      "size":  26827,
+                      "sha256":  "c1c0bde978eaf74f1f4c0c080bf0372a29984da2432fd607340678c2ce348ef4"
+                  },
+                  {
+                      "path":  "data/maps/wld_zhent.jpg",
+                      "size":  193287,
+                      "sha256":  "9495288fb097d94c045bc206ca30073e55629e69c33b8334aaa95762a1113044"
                   }
               ]
 }

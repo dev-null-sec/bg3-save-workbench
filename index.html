@@ -9,13 +9,14 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.1.10"></script>
-  <script src="data/guide_checklist.js?v=2.1.10"></script>
-  <script src="data/builds_db.js?v=2.1.10"></script>
-  <script src="data/quest_guides.js?v=2.1.10"></script>
-  <script src="data/achievements.js?v=2.1.10"></script>
-  <script src="data/version.js?v=2.1.10"></script>
-  <script src="data/demo_snapshot.js?v=2.1.10"></script>
+  <script src="data/catalog.js?v=2.2.0"></script>
+  <script src="data/guide_checklist.js?v=2.2.0"></script>
+  <script src="data/builds_db.js?v=2.2.0"></script>
+  <script src="data/quest_guides.js?v=2.2.0"></script>
+  <script src="data/achievements.js?v=2.2.0"></script>
+  <script src="data/maps_meta.js?v=2.2.0"></script>
+  <script src="data/version.js?v=2.2.0"></script>
+  <script src="data/demo_snapshot.js?v=2.2.0"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -573,18 +574,25 @@
     .ui-pill-manual { background: rgba(96, 165, 250, 0.14); color: #7bb6ff; }
     .ui-pill-world { background: rgba(96, 165, 250, 0.08); color: #82b9ff; border: 1px solid rgba(96, 165, 250, 0.35); }
     .ui-pill-miss { background: rgba(255, 255, 255, 0.06); color: #8f98a8; }
-    .ui-pill-coord {
+    .coord-badge {
+      display: inline-flex; align-items: center; gap: 3.5px;
+      padding: 1px 7px; margin: 0; border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 10.5px; font-weight: 600; line-height: 1.45;
+      white-space: nowrap; flex-shrink: 0; vertical-align: middle;
       background: rgba(16, 185, 129, 0.12); color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.28);
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 10.5px;
-      cursor: pointer;
+      border: 1px solid rgba(16, 185, 129, 0.30);
+      cursor: pointer; user-select: none; appearance: none;
+      transition: background .15s, border-color .15s, transform .12s, box-shadow .15s;
     }
-    .ui-pill-coord:hover {
+    .coord-badge:hover {
       background: rgba(16, 185, 129, 0.24);
       border-color: rgba(16, 185, 129, 0.65);
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.16);
       transform: translateY(-1px);
     }
-    .ui-pill-coord:active { transform: scale(0.96); }
+    .coord-badge:active { transform: scale(0.96); }
+    .coord-badge svg { color: #34d399; }
     .ui-pill-gp { background: rgba(245, 158, 11, 0.11); color: #fcd34d; font-size: 10.5px; }
     .spell-chip {
       display: inline-flex; align-items: center; gap: 4px;
@@ -1132,15 +1140,17 @@
     html.theme-light .ui-pill-manual { background: rgba(37, 99, 235, 0.10); color: #1d4ed8; }
     html.theme-light .ui-pill-world { background: rgba(37, 99, 235, 0.07); color: #1d4ed8; border-color: rgba(37, 99, 235, 0.30); }
     html.theme-light .ui-pill-miss { background: rgba(15, 23, 42, 0.06); color: #5b677a; }
-    html.theme-light .ui-pill-coord {
+    html.theme-light .coord-badge {
       background: rgba(13, 148, 100, 0.10);
       color: #0b6e4b;
       border-color: rgba(13, 148, 100, 0.30);
     }
-    html.theme-light .ui-pill-coord:hover {
+    html.theme-light .coord-badge:hover {
       background: rgba(13, 148, 100, 0.18);
       border-color: rgba(13, 148, 100, 0.60);
+      box-shadow: 0 2px 8px rgba(13, 148, 100, 0.14);
     }
+    html.theme-light .coord-badge svg { color: #059669; }
     html.theme-light .ui-pill-gp { background: rgba(180, 118, 20, 0.12); color: #8a560a; }
 
     html.theme-light .spell-chip {
@@ -1401,6 +1411,452 @@
     }
     @media (max-width: 768px) {
       html.theme-light .fast-tbl tbody tr { border-bottom-color: rgba(15, 23, 42, 0.10); }
+    }
+
+    /* Interactive World Map Board (Gamersky KCD2 inspired) */
+    .bg3-map-shell {
+      position: relative;
+      display: flex;
+      width: 100%;
+      height: 100%;
+      min-height: 540px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: #090c12;
+      user-select: none;
+    }
+    .bg3-map-sidebar {
+      width: 294px;
+      flex-shrink: 0;
+      background: #141822;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      overflow-x: hidden;
+      z-index: 6;
+      transition: width 0.2s ease, opacity 0.2s ease;
+    }
+    .bg3-map-sidebar.is-collapsed {
+      width: 0;
+      border-right: none;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .bg3-map-side-sec {
+      padding: 11px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .bg3-map-side-hd {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--tx-title);
+      margin-bottom: 8px;
+    }
+    .bg3-map-act-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    .bg3-map-act-btn {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--tx-sub);
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .bg3-map-act-btn:hover { border-color: rgba(212, 167, 84, 0.45); color: var(--tx-title); }
+    .bg3-map-act-btn.is-active {
+      background: #f0d7a2;
+      color: #18130a;
+      border-color: #f0d7a2;
+      font-weight: 700;
+    }
+    .bg3-map-zone-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 158px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .bg3-map-zone-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      text-align: left;
+      padding: 5px 8px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--tx-body);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .bg3-map-zone-btn:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(212, 167, 84, 0.35); }
+    .bg3-map-zone-btn.is-active {
+      background: rgba(212, 167, 84, 0.18);
+      border-color: rgba(212, 167, 84, 0.72);
+      color: #fde4a8;
+      font-weight: 700;
+    }
+    .bg3-map-seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      padding: 3px;
+      border-radius: 6px;
+      background: #0d1017;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .bg3-map-seg-btn {
+      padding: 4px 2px;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--tx-muted);
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: all 0.12s;
+      white-space: nowrap;
+    }
+    .bg3-map-seg-btn:hover { color: var(--tx-title); }
+    .bg3-map-seg-btn.is-active {
+      background: #f3ede0;
+      color: #16181e;
+      font-weight: 700;
+    }
+    .bg3-map-cat-group {
+      margin-bottom: 9px;
+    }
+    .bg3-map-cat-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--tx-muted);
+      margin-bottom: 5px;
+      letter-spacing: 0.03em;
+    }
+    .bg3-map-cat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+    .bg3-map-cat-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 5px 7px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--tx-muted);
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: all 0.12s;
+      min-width: 0;
+    }
+    .bg3-map-cat-btn:hover { border-color: rgba(212, 167, 84, 0.35); color: var(--tx-title); }
+    .bg3-map-cat-btn.is-on {
+      background: rgba(212, 167, 84, 0.13);
+      border-color: rgba(212, 167, 84, 0.48);
+      color: var(--tx-title);
+      font-weight: 600;
+    }
+    .bg3-map-cat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .bg3-map-stage {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      background: #090c12;
+      cursor: grab;
+      touch-action: none;
+    }
+    .bg3-map-stage.is-dragging { cursor: grabbing; }
+    .bg3-map-layer {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform-origin: 0 0;
+      pointer-events: none;
+    }
+    .bg3-map-pins-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      overflow: hidden;
+    }
+    .bg3-map-img {
+      display: block;
+      pointer-events: none;
+      max-width: none;
+    }
+    .bg3-map-collapse-btn {
+      position: absolute;
+      top: 12px;
+      left: 10px;
+      z-index: 8;
+      padding: 4px 10px;
+      border-radius: 5px;
+      background: rgba(20, 24, 34, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e6e2d8;
+      font-size: 11.5px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+    .bg3-map-collapse-btn:hover { border-color: #d4a754; color: #fde4a8; }
+    .bg3-map-hud-top {
+      position: absolute;
+      top: 12px;
+      left: 74px;
+      right: 14px;
+      z-index: 7;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .bg3-map-hud-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(16, 20, 29, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e6e2d8;
+      font-size: 12px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+    }
+    .bg3-map-zoom-ctrl {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .bg3-map-zbtn {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(20, 24, 34, 0.90);
+      color: #e6e2d8;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+    .bg3-map-zbtn:hover { border-color: #d4a754; color: #fde4a8; }
+    .bg3-map-pin {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      z-index: 3;
+      cursor: pointer;
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: filter 0.12s;
+    }
+    .bg3-map-pin:hover, .bg3-map-pin.is-active { z-index: 12; }
+    .bg3-map-pin-badge {
+      position: relative;
+      width: 26px;
+      height: 26px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff8e7;
+      box-shadow: 0 3px 9px rgba(0, 0, 0, 0.72);
+      transition: transform 0.14s, box-shadow 0.14s;
+    }
+    .bg3-map-pin:hover .bg3-map-pin-badge,
+    .bg3-map-pin.is-active .bg3-map-pin-badge {
+      transform: rotate(-45deg) scale(1.22);
+      box-shadow: 0 0 0 3px rgba(245, 199, 110, 0.45), 0 4px 14px rgba(0, 0, 0, 0.85);
+    }
+    .bg3-map-pin.is-core .bg3-map-pin-badge {
+      border-color: #fde047;
+      box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.42), 0 3px 10px rgba(0, 0, 0, 0.8);
+    }
+    .bg3-map-pin.is-owned .bg3-map-pin-badge {
+      opacity: 0.62;
+      filter: grayscale(0.35);
+      border-color: #6ee7b7;
+    }
+    .bg3-map-pin-inner {
+      transform: rotate(45deg);
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+    }
+    .bg3-map-pin-cnt {
+      position: absolute;
+      top: -6px;
+      right: -8px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #dc2626;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 16px;
+      text-align: center;
+      border: 1.5px solid #141822;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.6);
+      z-index: 2;
+    }
+    .bg3-map-pin-lbl {
+      margin-top: 3px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(12, 15, 22, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f5ebd6;
+      font-size: 10.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      max-width: 140px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+      text-shadow: 0 1px 2px #000;
+    }
+    @keyframes mapPulseRing {
+      0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(2.1); opacity: 0; }
+    }
+    .bg3-map-pulse {
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2.5px solid #f5c76e;
+      animation: mapPulseRing 1.4s ease-out infinite;
+      pointer-events: none;
+    }
+    .bg3-map-party-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.92);
+      border: 2px solid #e0f2fe;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+      pointer-events: none;
+    }
+    .bg3-map-popover {
+      position: absolute;
+      right: 16px;
+      top: 54px;
+      width: min(400px, calc(100% - 32px));
+      max-height: calc(100% - 76px);
+      display: flex;
+      flex-direction: column;
+      z-index: 20;
+      border-radius: 9px;
+      background: rgba(24, 28, 38, 0.97);
+      border: 1px solid rgba(212, 167, 84, 0.45);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.68);
+      color: #e6e2d8;
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+    }
+    .bg3-map-pop-hd {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 11px 13px 9px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(212, 167, 84, 0.06);
+    }
+    .bg3-map-pop-body {
+      padding: 10px 13px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bg3-map-pop-ft {
+      padding: 8px 13px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.16);
+    }
+    .bg3-map-pop-row {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      padding: 8px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    html.theme-light .bg3-map-shell { border-color: rgba(15, 23, 42, 0.16); }
+    html.theme-light .bg3-map-sidebar { background: #f3f5f8; border-right-color: rgba(15, 23, 42, 0.10); }
+    html.theme-light .bg3-map-side-sec { border-bottom-color: rgba(15, 23, 42, 0.08); }
+    html.theme-light .bg3-map-act-btn { background: #e6eaf1; border-color: rgba(15, 23, 42, 0.12); color: #3c4657; }
+    html.theme-light .bg3-map-act-btn.is-active { background: #b58024; color: #fff; border-color: #b58024; }
+    html.theme-light .bg3-map-zone-btn { background: #fff; border-color: rgba(15, 23, 42, 0.10); color: #1f2937; }
+    html.theme-light .bg3-map-zone-btn.is-active { background: rgba(180, 128, 36, 0.14); border-color: #b58024; color: #7c4d08; }
+    html.theme-light .bg3-map-seg { background: #e3e7ee; border-color: rgba(15, 23, 42, 0.10); }
+    html.theme-light .bg3-map-seg-btn.is-active { background: #ffffff; color: #18202c; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    html.theme-light .bg3-map-cat-btn { background: #fff; border-color: rgba(15, 23, 42, 0.10); color: #4b5563; }
+    html.theme-light .bg3-map-cat-btn.is-on { background: rgba(180, 128, 36, 0.12); border-color: #b58024; color: #18202c; }
+    html.theme-light .bg3-map-popover { background: rgba(255, 255, 255, 0.98); color: #1f2937; border-color: rgba(180, 128, 36, 0.50); box-shadow: 0 10px 30px rgba(15, 23, 42, 0.22); }
+    html.theme-light .bg3-map-pop-hd { border-bottom-color: rgba(15, 23, 42, 0.08); background: rgba(180, 128, 36, 0.08); }
+    html.theme-light .bg3-map-pop-ft { border-top-color: rgba(15, 23, 42, 0.08); background: #f3f5f8; }
+    html.theme-light .bg3-map-pop-row { background: #f7f9fc; border-color: rgba(15, 23, 42, 0.09); }
+    @media (max-width: 768px) {
+      .bg3-map-sidebar { position: absolute; left: 0; top: 0; bottom: 0; width: 268px; box-shadow: 6px 0 24px rgba(0, 0, 0, 0.55); }
+      .bg3-map-hud-top { left: 66px; }
+      .bg3-map-popover { left: 10px; right: 10px; top: auto; bottom: 10px; width: auto; max-height: 55%; }
     }
     [v-cloak] { display: none; }
   </style>
@@ -1898,7 +2354,7 @@
                         <div class="meta-row" style="margin-bottom:0;">
                           <span class="meta-k meta-k-src">出处</span>
                           <span style="color:var(--tx-gold);font-size:12.5px;">{{ it.source || '暂未标明具体点位（点击下方编辑补充）' }}</span>
-                          <span v-if="it.coords" class="ui-pill ui-pill-coord notranslate" translate="no" title="点击复制坐标" @click="copyCoord(it.coords)">{{ it.coords }}</span>
+                          <coord-badge kind="item" :item-id="it.id" :coords="it.coords" :title="it.zh" :act="it.act" :source="it.source" />
                         </div>
                         <div v-if="it.effect" class="meta-row" style="margin-bottom:0;">
                           <span class="meta-k meta-k-fx">词条</span>
@@ -2010,7 +2466,7 @@
                           <div class="meta-row" style="margin-bottom:0;">
                             <span class="meta-k meta-k-src">出处</span>
                             <span style="color:var(--tx-gold);font-size:12.5px;">{{ it.source }}</span>
-                            <span v-if="it.coords" class="ui-pill ui-pill-coord notranslate" translate="no" title="点击复制坐标" @click="copyCoord(it.coords)">{{ it.coords }}</span>
+                            <coord-badge kind="item" :item-id="it.id" :coords="it.coords" :title="it.zh" :act="it.act" :source="it.source" />
                           </div>
                           <div v-if="it.effect" class="meta-row" style="margin-bottom:0;">
                             <span class="meta-k meta-k-fx">词条</span>
@@ -2054,6 +2510,30 @@
               </div>
             </div>
           </div>
+        </div>
+      </n-tab-pane>
+
+      <!-- Tab: Interactive BG3 World Map -->
+      <n-tab-pane name="worldmap" tab="互动地图">
+        <template #tab>
+          <n-space align="center" :size="6">
+            <l-icon name="Map" :size="15" />
+            <span>互动地图</span>
+            <n-tag size="tiny" type="warning" :bordered="false" round class="tabular">{{ mapRemainingCount }}</n-tag>
+          </n-space>
+        </template>
+        <div style="height: min(76vh, 780px); min-height: 540px;">
+          <bg3-map-board
+            :maps="mapsMeta"
+            :pins="mapAllPins"
+            :party-pos="mapPartyInfo"
+            :focus-request="tabMapFocus"
+            :is-mobile="isMobile"
+            @toggle-manual="(ev) => setManualCheck(ev.key, ev.val)"
+            @jump-item="(nm) => jumpToItem(nm)"
+            @jump-materials="() => { activeTab = 'milestones'; msSubView = 'materials'; }"
+            @copy-coord="copyCoord"
+          />
         </div>
       </n-tab-pane>
 
@@ -2138,7 +2618,7 @@
               </div>
               <div style="font-size:12.5px;color:var(--tx-gold);display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                 <span><b>触发位置：</b>{{ mq.trigger }}</span>
-                <span v-if="mq.coords" class="ui-pill ui-pill-coord notranslate" translate="no" title="点击复制坐标" @click="copyCoord(mq.coords)">{{ mq.coords }}</span>
+                <coord-badge :coords="mq.coords" :title="mq.title" :act="mq.act" :source="(mq.region ? mq.region + ' · ' : '') + (mq.trigger || '')" />
               </div>
               <div v-if="mq.rewardItems.length > 0 || mq.perma" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px;">
                 <span style="font-size:11.5px;color:var(--tx-sub);font-weight:600;">关键奖励：</span>
@@ -2194,7 +2674,7 @@
                   <span v-if="showQuestTech" class="mono" style="color:var(--tx-muted);font-size:11px;">{{ q.id }}</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:6px;">
-                  <span v-if="q.guide && q.guide.coords && q.status !== 'completed'" class="ui-pill ui-pill-coord notranslate" translate="no" title="点击复制坐标" @click="copyCoord(q.guide.coords)">{{ q.guide.coords }}</span>
+                  <coord-badge v-if="q.guide && q.status !== 'completed'" :coords="q.guide.coords" :title="q.title" :act="q.actZh" :source="(q.regionZh ? q.regionZh + ' · ' : '') + (q.guide.nextHint || q.guide.trigger || '')" />
                   <span class="ui-pill" :class="q.status === 'completed' ? 'ui-pill-done' : (q.status === 'active' ? 'ui-pill-info' : 'ui-pill-miss')">
                     {{ q.status === 'completed' ? '✓ 已完成' : (q.status === 'active' ? '进行中' : q.status) }}
                   </span>
@@ -2485,7 +2965,7 @@
             </div>
 
             <template v-if="filteredMaterialsIron.length > 0">
-              <div style="font-size:12.5px;font-weight:700;color:var(--tx-gold-hi);margin-bottom:7px;">🔥 地狱铁 / 地狱合金（点击坐标一键复制）</div>
+              <div style="font-size:12.5px;font-weight:700;color:var(--tx-gold-hi);margin-bottom:7px;">🔥 地狱铁 / 地狱合金（点击坐标打开大地图定位）</div>
               <div class="mat-grid" style="margin-bottom:14px;">
                 <div
                   v-for="m in filteredMaterialsIron"
@@ -2503,7 +2983,7 @@
                       <div style="font-size:11.5px;color:var(--tx-sub);line-height:1.45;" v-html="formatTipHtml(m.note)"></div>
                     </div>
                   </div>
-                  <span class="coord-pill" style="flex-shrink:0;" title="点击复制坐标" @click="copyCoord(m.coords)">📍 {{ m.coords }}</span>
+                  <coord-badge kind="mat" :mat-id="m.id" :coords="m.coords" :title="m.where" :act="m.act" :source="m.note" />
                 </div>
               </div>
             </template>
@@ -2527,13 +3007,13 @@
                       <div style="font-size:11.5px;color:var(--tx-sub);line-height:1.45;" v-html="formatTipHtml(m.note)"></div>
                     </div>
                   </div>
-                  <span class="coord-pill" style="flex-shrink:0;" title="点击复制坐标" @click="copyCoord(m.coords)">📍 {{ m.coords }}</span>
+                  <coord-badge kind="mat" :mat-id="m.id" :coords="m.coords" :title="m.where" :act="m.act" :source="m.note" />
                 </div>
               </div>
             </template>
 
             <template v-if="filteredMaterialsTadpole.length > 0">
-              <div style="font-size:12.5px;font-weight:700;color:var(--tx-purple);margin-bottom:7px;">🧠 夺心魔寄生虫标本全收集坐标（共 {{ msMatStats.tadpoleLocTotal }} 处 / 约 {{ msMatStats.tadpoleUnitTotal }} 个 · 点击坐标一键复制）</div>
+              <div style="font-size:12.5px;font-weight:700;color:var(--tx-purple);margin-bottom:7px;">🧠 夺心魔寄生虫标本全收集坐标（共 {{ msMatStats.tadpoleLocTotal }} 处 / 约 {{ msMatStats.tadpoleUnitTotal }} 个 · 点击坐标打开大地图定位）</div>
               <div class="mat-grid">
                 <div
                   v-for="m in filteredMaterialsTadpole"
@@ -2553,7 +3033,7 @@
                       <div style="font-size:11.5px;color:var(--tx-sub);line-height:1.45;" v-html="formatTipHtml(m.note)"></div>
                     </div>
                   </div>
-                  <span class="coord-pill" style="flex-shrink:0;" title="点击复制坐标" @click="copyCoord(m.coords)">📍 {{ m.coords }}</span>
+                  <coord-badge kind="mat" :mat-id="m.id" :coords="m.coords" :title="m.where" :act="m.act" :source="m.note" />
                 </div>
               </div>
             </template>
@@ -3121,7 +3601,7 @@
                       </n-tag>
                     </div>
                     <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-                      <span v-if="st.coords" class="coord-pill" title="点击复制坐标" @click.stop="copyCoord(st.coords)">📍 {{ st.coords }}</span>
+                      <coord-badge :coords="st.coords" :title="st.name" :act="st.act" :source="st.where || ''" />
                       <n-tag v-if="st.auto.state === 'fail'" size="tiny" type="error" :bordered="false">⚠ 检测到翻车</n-tag>
                       <n-tag v-else-if="st.auto.state === 'ok'" size="tiny" type="success" :bordered="false">✓ 存档已确认</n-tag>
                       <n-tag v-else-if="st.skippedNonDurge" size="tiny" type="default" :bordered="false">非邪念跳过</n-tag>
@@ -3242,7 +3722,7 @@
                       <strong style="color:var(--tx-title);font-size:13.5px;">{{ st.name }}</strong>
                     </div>
                     <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-                      <span v-if="st.coords" class="coord-pill" title="点击复制坐标" @click.stop="copyCoord(st.coords)">📍 {{ st.coords }}</span>
+                      <coord-badge :coords="st.coords" :title="st.name" :act="st.act" :source="st.where || ''" />
                       <n-tag v-if="st.auto.state === 'fail'" size="tiny" type="error" :bordered="false">⚠ 萨扎死亡/失败</n-tag>
                       <n-tag v-else-if="st.auto.state === 'ok'" size="tiny" type="success" :bordered="false">✓ 存档已确认</n-tag>
                       <n-tag v-else-if="achChecks[st.id]" size="tiny" type="success" :bordered="false">✓ 手动已勾</n-tag>
@@ -3336,7 +3816,7 @@
                         <span style="color:var(--tx-title);">{{ m.where }}</span>
                         <span style="color:var(--tx-muted);"> · {{ m.note }}</span>
                       </div>
-                      <span class="coord-pill" style="flex-shrink:0;" title="点击复制坐标" @click="copyCoord(m.coords)">📍 {{ m.coords }}</span>
+                      <coord-badge kind="mat" :mat-id="m.id" :coords="m.coords" :title="m.where" :act="m.act" :source="m.note" />
                     </div>
                   </div>
                 </div>
@@ -3397,7 +3877,7 @@
                     <span class="notranslate" translate="no" style="font-size:11px;color:var(--tx-muted);">{{ ch.en }}</span>
                   </div>
                   <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
-                    <span v-if="ch.coords" class="coord-pill" title="点击复制坐标" @click.stop="copyCoord(ch.coords)">📍 {{ ch.coords }}</span>
+                    <coord-badge :coords="ch.coords" :title="ch.zh" :act="ch.act" :source="ch.where || ''" />
                     <n-tag v-if="achChecks[ch.id]" size="tiny" type="success" :bordered="false">✓ 已跳杯</n-tag>
                     <n-tag v-else-if="ch.detectState === 'defeated'" size="tiny" type="info" :bordered="false">✓ Boss已击败</n-tag>
                     <n-tag v-else-if="ch.detectState === 'soft'" size="tiny" type="warning" :bordered="false">已持永燃之刃</n-tag>
@@ -3702,6 +4182,30 @@
         </n-space>
       </template>
     </n-modal>
+
+    <!-- Interactive Map Jump Modal (Triggered on clicking any coordinate pill) -->
+    <n-modal
+      v-model:show="mapModal.open"
+      preset="card"
+      :auto-focus="false"
+      :title="mapModal.title || '博德之门3 · 互动地图定位'"
+      style="width: min(96vw, 1340px);"
+      :content-style="{ padding: '10px', height: 'min(82vh, 780px)', display: 'flex', flexDirection: 'column' }"
+    >
+      <bg3-map-board
+        v-if="mapModal.open"
+        :maps="mapsMeta"
+        :pins="mapAllPins"
+        :party-pos="mapPartyInfo"
+        :focus-request="mapModal.focusReq"
+        :is-mobile="isMobile"
+        @toggle-manual="(ev) => setManualCheck(ev.key, ev.val)"
+        @jump-item="(nm) => { mapModal.open = false; jumpToItem(nm); }"
+        @jump-materials="() => { mapModal.open = false; activeTab = 'milestones'; msSubView = 'materials'; }"
+        @copy-coord="copyCoord"
+      />
+    </n-modal>
+
     <n-back-top :right="isMobile ? 12 : 24" :bottom="isMobile ? 16 : 28" />
     <!-- Shared Floating Spell Detail Popover (0 per-row component overhead) -->
     <div v-if="spellTip.visible" class="spell-floating-pop" :style="{ left: spellTip.x + 'px', top: spellTip.y + 'px' }">
@@ -3714,9 +4218,349 @@
   </div>
 </script>
 
+<script type="text/x-template" id="bg3-map-board-tpl">
+  <div class="bg3-map-shell notranslate" translate="no">
+    <!-- Collapsible Left Filter Sidebar (KCD2 Gamersky Layout) -->
+    <aside class="bg3-map-sidebar" :class="{ 'is-collapsed': sidebarCollapsed }">
+      <div class="bg3-map-side-sec">
+        <div class="bg3-map-side-hd">
+          <span>🗺️ 地图切换</span>
+          <label style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;color:var(--tx-sub);cursor:pointer;">
+            <span>显示标点名</span>
+            <input type="checkbox" v-model="showLabels" style="accent-color:#d4a754;cursor:pointer;" />
+          </label>
+        </div>
+        <div class="bg3-map-act-pills">
+          <button
+            v-for="act in actTabs"
+            :key="act"
+            type="button"
+            class="bg3-map-act-btn"
+            :class="{ 'is-active': selectedAct === act }"
+            @click="selectAct(act)"
+          >{{ act === 'ALL' ? '全部' : act }}</button>
+        </div>
+        <div class="bg3-map-zone-list">
+          <button
+            v-for="m in actFilteredMaps"
+            :key="m.id"
+            type="button"
+            class="bg3-map-zone-btn"
+            :class="{ 'is-active': activeMap && activeMap.id === m.id }"
+            @click="switchMap(m.id)"
+          >
+            <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+              <span v-if="m.primary" style="color:#f0bc52;margin-right:3px;">★</span>{{ m.name }}
+            </span>
+            <span class="tabular" style="font-size:11px;opacity:0.82;flex-shrink:0;">
+              {{ mapTodoCounts[m.id] || 0 }}
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg3-map-side-sec">
+        <div class="bg3-map-side-hd">
+          <span>📌 标点获取状态</span>
+          <span style="font-size:11px;font-weight:500;color:var(--tx-muted);">已拿自动隐藏</span>
+        </div>
+        <div class="bg3-map-seg" style="margin-bottom:8px;">
+          <button type="button" class="bg3-map-seg-btn" :class="{ 'is-active': statusMode === 'ALL' }" @click="statusMode = 'ALL'">全部 ({{ currentMapAllCount }})</button>
+          <button type="button" class="bg3-map-seg-btn" :class="{ 'is-active': statusMode === 'DONE' }" @click="statusMode = 'DONE'">已拿 ({{ currentMapDoneCount }})</button>
+          <button type="button" class="bg3-map-seg-btn" :class="{ 'is-active': statusMode === 'TODO' }" @click="statusMode = 'TODO'">未获取 ({{ currentMapTodoCount }})</button>
+        </div>
+        <n-input v-model:value="kwFilter" size="tiny" clearable placeholder="筛选当前/全部地图装备或收集品..." />
+      </div>
+
+      <div class="bg3-map-side-sec" style="border-bottom:none;flex:1;">
+        <div class="bg3-map-side-hd">
+          <span>🎯 标点分类</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="bg3-map-act-btn" style="padding:1px 6px;font-size:10.5px;" @click="setAllCats(true)">全选</button>
+            <button type="button" class="bg3-map-act-btn" style="padding:1px 6px;font-size:10.5px;" @click="onlyCore = !onlyCore" :class="{ 'is-active': onlyCore }">★ 仅核心</button>
+          </div>
+        </div>
+
+        <div class="bg3-map-cat-group">
+          <div class="bg3-map-cat-label">装备坐标（已拿自动移除）</div>
+          <div class="bg3-map-cat-grid">
+            <button
+              v-for="c in equipCats"
+              :key="c.key"
+              type="button"
+              class="bg3-map-cat-btn"
+              :class="{ 'is-on': catEnabled[c.key] }"
+              @click="catEnabled[c.key] = !catEnabled[c.key]"
+            >
+              <span style="display:inline-flex;align-items:center;gap:5px;min-width:0;overflow:hidden;">
+                <span class="bg3-map-cat-dot" :style="{ background: c.color }"></span>
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ c.label }}</span>
+              </span>
+              <span class="tabular" style="opacity:0.8;">{{ catCounts[c.key] || 0 }}</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg3-map-cat-group">
+          <div class="bg3-map-cat-label">关键收集品</div>
+          <div class="bg3-map-cat-grid">
+            <button
+              v-for="c in matCats"
+              :key="c.key"
+              type="button"
+              class="bg3-map-cat-btn"
+              :class="{ 'is-on': catEnabled[c.key] }"
+              @click="catEnabled[c.key] = !catEnabled[c.key]"
+            >
+              <span style="display:inline-flex;align-items:center;gap:5px;min-width:0;overflow:hidden;">
+                <span class="bg3-map-cat-dot" :style="{ background: c.color }"></span>
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ c.label }}</span>
+              </span>
+              <span class="tabular" style="opacity:0.8;">{{ catCounts[c.key] || 0 }}</span>
+            </button>
+          </div>
+        </div>
+
+        <div v-if="globalSearchHits.length > 0 && kwFilter.trim()" style="margin-top:8px;">
+          <div class="bg3-map-cat-label">跨图搜索命中（点击直飞）</div>
+          <div style="display:flex;flex-direction:column;gap:4px;max-height:150px;overflow-y:auto;">
+            <button
+              v-for="hit in globalSearchHits"
+              :key="hit.uid"
+              type="button"
+              class="bg3-map-zone-btn"
+              style="font-size:11px;padding:4px 7px;"
+              @click="focusPin(hit)"
+            >
+              <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ hit.name }}</span>
+              <span style="opacity:0.7;font-size:10px;flex-shrink:0;">{{ hit.mapName }}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Pan & Zoom Map Canvas -->
+    <div
+      ref="stageRef"
+      class="bg3-map-stage"
+      :class="{ 'is-dragging': isDragging }"
+      @pointerdown="onPointerDown"
+      @pointermove="onPointerMove"
+      @pointerup="onPointerUp"
+      @pointercancel="onPointerUp"
+      @wheel.prevent="onWheel"
+    >
+      <button type="button" class="bg3-map-collapse-btn" @pointerdown.stop @click.stop="sidebarCollapsed = !sidebarCollapsed">
+        {{ sidebarCollapsed ? '展开 »' : '« 收起' }}
+      </button>
+
+      <div class="bg3-map-hud-top" @pointerdown.stop>
+        <div class="bg3-map-hud-pill" v-if="activeMap">
+          <strong style="color:#f5ebd6;">{{ activeMap.act }} · {{ activeMap.name }}</strong>
+          <span style="color:#9ca3af;font-size:11px;" v-if="!isMobile">{{ activeMap.sub }}</span>
+          <span class="ui-pill ui-pill-warning" style="padding:0 6px;font-size:10.5px;">本图 {{ visibleClusters.length }} 个标点</span>
+        </div>
+        <div class="bg3-map-hud-pill mono" v-if="hoverWorld" style="font-size:11px;">
+          X: {{ hoverWorld.x }}, Y: {{ hoverWorld.y }}
+        </div>
+      </div>
+
+      <div
+        v-if="activeMap"
+        class="bg3-map-layer"
+        :style="{
+          width: activeMap.w + 'px',
+          height: activeMap.h + 'px',
+          transform: 'translate3d(' + view.x + 'px,' + view.y + 'px,0) scale(' + view.scale + ')'
+        }"
+      >
+        <img
+          :src="activeMap.img + '?w=' + activeMap.w"
+          :width="activeMap.w"
+          :height="activeMap.h"
+          class="bg3-map-img"
+          draggable="false"
+          @load="onImgLoad"
+        />
+      </div>
+
+      <!-- 1:1 Unscaled Screen-Space Marker Layer (Always Razor-Sharp Text & Borders) -->
+      <div v-if="activeMap" class="bg3-map-pins-overlay">
+        <!-- Party Live Location Marker (if inside active map) -->
+        <div
+          v-if="partyInActiveMap"
+          class="bg3-map-party-pin"
+          :style="{
+            left: Math.round(view.x + partyInActiveMap.px * view.scale) + 'px',
+            top: Math.round(view.y + partyInActiveMap.py * view.scale) + 'px'
+          }"
+        >
+          🧭 {{ partyInActiveMap.name }}
+        </div>
+
+        <!-- Ad-hoc coordinate marker (when jumped from Quest / Achievement coords) -->
+        <div
+          v-if="adHocPin && adHocPin.mapId === activeMap.id"
+          class="bg3-map-pin is-active"
+          :style="{
+            left: Math.round(view.x + adHocPin.px * view.scale) + 'px',
+            top: Math.round(view.y + adHocPin.py * view.scale) + 'px'
+          }"
+          @pointerdown.stop
+          @click.stop="selectedCluster = adHocPin"
+        >
+          <div class="bg3-map-pulse"></div>
+          <div class="bg3-map-pin-badge" style="background:#ef4444;border-color:#fef08a;">
+            <span class="bg3-map-pin-inner">✦</span>
+          </div>
+          <span class="bg3-map-pin-lbl">{{ adHocPin.title }}</span>
+        </div>
+
+        <!-- Clustered Equipment & Collectible Pins -->
+        <div
+          v-for="cl in visibleClusters"
+          :key="cl.key"
+          class="bg3-map-pin"
+          :class="{
+            'is-active': selectedCluster && selectedCluster.key === cl.key,
+            'is-core': cl.hasCore,
+            'is-owned': cl.allDone
+          }"
+          :style="{
+            left: Math.round(view.x + cl.px * view.scale) + 'px',
+            top: Math.round(view.y + cl.py * view.scale) + 'px'
+          }"
+          @pointerdown.stop
+          @click.stop="selectCluster(cl)"
+        >
+          <div v-if="selectedCluster && selectedCluster.key === cl.key" class="bg3-map-pulse"></div>
+          <div class="bg3-map-pin-badge" :style="{ background: cl.color }">
+            <span class="bg3-map-pin-inner">{{ cl.glyph }}</span>
+            <span v-if="cl.items.length > 1" class="bg3-map-pin-cnt">{{ cl.items.length }}</span>
+          </div>
+          <span v-if="showLabels || view.scale >= 1.5 || (selectedCluster && selectedCluster.key === cl.key)" class="bg3-map-pin-lbl">
+            {{ cl.label }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Zoom Controls -->
+      <div class="bg3-map-zoom-ctrl" @pointerdown.stop>
+        <button type="button" class="bg3-map-zbtn" title="放大" @click="zoomBy(1.3)">+</button>
+        <button type="button" class="bg3-map-zbtn" title="缩小" @click="zoomBy(1 / 1.3)">−</button>
+        <button type="button" class="bg3-map-zbtn" title="适应窗口" style="font-size:12px;" @click="fitMap">⛶</button>
+      </div>
+
+      <!-- Floating Detail Card (KCD2 Gamersky style) -->
+      <div v-if="selectedCluster" class="bg3-map-popover" @pointerdown.stop @wheel.stop>
+        <div class="bg3-map-pop-hd">
+          <div style="min-width:0;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <strong style="font-size:14.5px;color:var(--tx-title);">{{ selectedCluster.title }}</strong>
+              <span v-if="selectedCluster.items && selectedCluster.items.length > 1" class="ui-pill ui-pill-core" style="font-size:10.5px;">共 {{ selectedCluster.items.length }} 项</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap;">
+              <span class="mono" style="font-size:11px;color:#f0bc52;">📍 {{ selectedCluster.coords }}</span>
+              <button
+                type="button"
+                class="bg3-map-act-btn"
+                style="padding:1px 6px;font-size:10.5px;"
+                @click="$emit('copy-coord', selectedCluster.coords)"
+              >复制坐标</button>
+            </div>
+          </div>
+          <n-button size="tiny" quaternary @click="selectedCluster = null">✕</n-button>
+        </div>
+
+        <div class="bg3-map-pop-body">
+          <!-- Ad-hoc locator info -->
+          <div v-if="selectedCluster.isAdHoc" style="font-size:12.5px;line-height:1.55;">
+            <div style="color:var(--tx-gold);margin-bottom:4px;">{{ selectedCluster.act || activeMap.act }} · {{ activeMap.name }}</div>
+            <div>{{ selectedCluster.source }}</div>
+          </div>
+
+          <!-- Cluster list of Equipment & Collectibles -->
+          <template v-else>
+            <div v-for="entry in selectedCluster.items" :key="entry.uid" class="bg3-map-pop-row">
+              <!-- Sprite Icon or Collectible Glyph -->
+              <div
+                v-if="entry.kind === 'item'"
+                class="item-icon-box"
+                :class="'rarity-box-' + (entry.rarity || 'Common')"
+                style="width:42px;height:42px;flex-shrink:0;"
+              >
+                <div v-if="entry.spr" class="item-icon-img" style="width:40px;height:40px;" :style="entry._iconStyle"></div>
+              </div>
+              <div
+                v-else
+                style="width:36px;height:36px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;"
+                :style="{ background: entry.color + '26', border: '1px solid ' + entry.color }"
+              >{{ entry.glyph }}</div>
+
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                  <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0;">
+                    <span v-if="entry.isCore" style="color:#f5c76e;font-size:12px;">★</span>
+                    <strong style="font-size:13px;" :class="entry.kind === 'item' ? ('rarity-' + (entry.rarity || 'Common')) : ''">{{ entry.name }}</strong>
+                    <span class="ui-pill ui-pill-slot" style="padding:0 5px;font-size:10px;">{{ entry.catLabel }}</span>
+                  </div>
+                  <span v-if="entry.owned" class="ui-pill ui-pill-done" style="font-size:10px;padding:0 6px;">✓ 存档已拿</span>
+                  <span v-else-if="entry.manualDone" class="ui-pill ui-pill-done" style="font-size:10px;padding:0 6px;">✓ 手动已拿</span>
+                  <span v-else-if="entry.worldMatch" class="ui-pill ui-pill-world" style="font-size:10px;padding:0 6px;">● 地图未捡</span>
+                </div>
+
+                <div style="font-size:11.5px;color:var(--tx-gold);margin-top:3px;line-height:1.45;">{{ entry.source }}</div>
+                <div v-if="entry.note" style="font-size:11.5px;color:var(--tx-sub);margin-top:2px;line-height:1.45;" v-html="entry.noteHtml"></div>
+
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px;flex-wrap:wrap;">
+                  <label v-if="!entry.owned" class="ui-chk" style="font-size:11px;padding:1px 6px;">
+                    <input
+                      type="checkbox"
+                      :checked="entry.manualDone"
+                      @change="$emit('toggle-manual', { key: entry.manualKey, val: !entry.manualDone })"
+                    />
+                    <span>{{ entry.manualDone ? '取消已拿标记' : '标记已拿/收集' }}</span>
+                  </label>
+                  <span v-else style="font-size:11px;color:var(--tx-green);">已由 {{ (entry.owners || []).join('、') || '队伍' }} 持有</span>
+
+                  <n-button
+                    v-if="entry.kind === 'item'"
+                    size="tiny"
+                    type="primary"
+                    secondary
+                    @click="$emit('jump-item', entry.name)"
+                  >图鉴详情 →</n-button>
+                  <n-button
+                    v-else
+                    size="tiny"
+                    type="warning"
+                    secondary
+                    @click="$emit('jump-materials')"
+                  >收集清单 →</n-button>
+                </div>
+              </div>
+            </div>
+          </template>
+        </div>
+
+        <div class="bg3-map-pop-ft" v-if="selectedCluster.items && selectedCluster.items.length === 1 && !selectedCluster.isAdHoc">
+          <span style="font-size:11px;color:var(--tx-muted);">标记已拿后在「未获取」视图自动消失</span>
+          <n-button
+            v-if="!selectedCluster.items[0].owned"
+            size="tiny"
+            :type="selectedCluster.items[0].manualDone ? 'default' : 'primary'"
+            @click="$emit('toggle-manual', { key: selectedCluster.items[0].manualKey, val: !selectedCluster.items[0].manualDone })"
+          >{{ selectedCluster.items[0].manualDone ? '撤销已拿' : '✓ 完成该点位' }}</n-button>
+        </div>
+      </div>
+    </div>
+  </div>
+</script>
+
 <script>
 (function() {
-  const { createApp, ref, reactive, computed, watch, onMounted, onUnmounted, nextTick, h } = Vue;
+  const { createApp, ref, reactive, computed, watch, onMounted, onUnmounted, nextTick, h, provide, inject } = Vue;
   const { darkTheme, useMessage } = naive;
 
   const LS_MANUAL_KEY = "bg3_workbench_manual_v1";
@@ -3740,7 +4584,7 @@
     isLightTheme.value = !isLightTheme.value;
     syncThemeDom(isLightTheme.value);
   }
-  const APP_FALLBACK_VERSION = "2.1.10";
+  const APP_FALLBACK_VERSION = "2.2.0";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -3831,6 +4675,522 @@
     return h(tag, attrs, (children || []).map(renderLucideNode));
   }
 
+  const ICON_PX = 46;
+  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=2.1.0" };
+  function getIconStyleGlobal(it, sizePx = ICON_PX) {
+    if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
+    const cols = SPRITE_META.cols || 24;
+    const rows = SPRITE_META.rows || 18;
+    const c = it.spr[0] || 0;
+    const r = it.spr[1] || 0;
+    const px = sizePx || ICON_PX;
+    return {
+      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=2.1.0'}")`,
+      backgroundSize: `${cols * px}px ${rows * px}px`,
+      backgroundPosition: `${-c * px}px ${-r * px}px`
+    };
+  }
+  function formatTipHtmlGlobal(raw) {
+    if (!raw) return "";
+    const esc = String(raw)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+    return esc
+      .replace(/\*\*(.+?)\*\*/g, '<strong style="color:var(--tx-title);">$1</strong>')
+      .replace(/「([^」]+)」/g, '<span style="color:var(--tx-gold);font-weight:600;">「$1」</span>')
+      .replace(/《([^》]+)》/g, '<span style="color:var(--tx-blue);font-weight:600;">《$1》</span>');
+  }
+
+  const MAP_CAT_EQUIP = [
+    { key: "weapon",    label: "武器",      color: "#d97706", glyph: "⚔" },
+    { key: "armor",     label: "护甲防具",  color: "#2563eb", glyph: "🛡" },
+    { key: "accessory", label: "饰品戒指",  color: "#0891b2", glyph: "💍" }
+  ];
+  const MAP_CAT_MAT = [
+    { key: "iron",    label: "地狱铁",      color: "#ea580c", glyph: "🔥" },
+    { key: "mithral", label: "秘银矿",      color: "#0284c7", glyph: "⚒" },
+    { key: "tadpole", label: "灵吸怪标本",  color: "#9333ea", glyph: "🧠" }
+  ];
+  const MAP_CAT_META = Object.fromEntries([...MAP_CAT_EQUIP, ...MAP_CAT_MAT].map(c => [c.key, c]));
+
+  // Calibrated fallback placements for cross-pocket / local-cellar / story-reward coordinates
+  const PIN_MAP_OVERRIDES = {
+    DEN_HellridersPride: { mapId: "wld_main", x: 204, y: 542 },
+    UNI_DarkUrge_Bhaal_Cloak: { mapId: "wld_main", x: 224, y: 534 },
+    DEN_HalsinBlade: { mapId: "wld_druid", x: -440, y: -186 },
+    UNI_RobeOfSummer: { mapId: "wld_druid", x: -440, y: -186 },
+    MAG_Paladin_LayOnHandsSupport_Gloves: { mapId: "wld_main", x: 112, y: 556 },
+    GOB_Pens_Dagger: { mapId: "wld_goblin_int", x: 342, y: -12 },
+    GOB_Pens_BeastmasterAmulet: { mapId: "wld_goblin_int", x: 342, y: -12 },
+    GOB_DrowCommander_Amulet: { mapId: "wld_goblin_int", x: 342, y: -12 },
+    MAG_BG_OfTheBanshee_Bow: { mapId: "wld_underdark", x: -28, y: -210 },
+    MAG_Colossal_Greatsword: { mapId: "wld_underdark", x: -28, y: -210 },
+    MAG_Radiant_Radiating_Hammer: { mapId: "wld_underdark", x: -28, y: -210 },
+    UND_DuergarRaft_GruesomeHammer: { mapId: "wld_underdark", x: -28, y: -210 },
+    MAG_Fire_IncreasePiercingDamageToBurning_HandCrossbow: { mapId: "wld_grymforge", x: -650, y: 440 },
+    MAG_Gish_PsychicDamageBonusWhileConcentrating_Ring: { mapId: "cre_creche", x: 1355, y: -675 },
+    MAG_Frost_IceSurfaceProneImmunity_Boots: { mapId: "cre_creche", x: 1355, y: -675 },
+    MAG_Thunder_Reverberation_Gloves: { mapId: "cre_creche", x: 1355, y: -675 },
+    MAG_ElementalGish_CantripBooster_Amulet: { mapId: "cre_creche", x: 1355, y: -675 },
+    MAG_BlackTentacle_Amulet: { mapId: "scl_hospital", x: 50, y: -950 },
+    MAG_SHA_SeluneBlessing_Spear: { mapId: "scl_shar", x: -748, y: -915 },
+    UNI_DarkJusticiarArmor_HalfPlate: { mapId: "scl_shar", x: -748, y: -915 },
+    SHA_JusticiarArmor_Gloves: { mapId: "scl_shar", x: -748, y: -915 },
+    UNI_SHA_DarkJusticiar_Boots: { mapId: "scl_shar", x: -748, y: -915 },
+    MAG_SHA_SharBlessing_Spear: { mapId: "scl_shar", x: -748, y: -915 },
+    MAG_LC_Nymph_Cloak: { mapId: "bgo_wyrm", x: 40, y: -95 },
+    MAG_Gortash_Gloves: { mapId: "bgo_wyrm", x: -28, y: 196 },
+    UNI_Cazador_RitualDagger: { mapId: "cty_cazador", x: -1280, y: 990 },
+    QUEST_LOW_Bhaal_Amulet: { mapId: "cty_tribunal", x: -1263, y: 512 },
+    MAG_WATCHER_Human_Greataxe: { mapId: "cty_ramazith", x: 4975, y: 705 },
+    MAG_Fire_BonusActionOnFireSpell_Circlet: { mapId: "cty_ramazith", x: 4975, y: 705 },
+    MAG_TheDestroyer_Maul: { mapId: "cty_ramazith", x: 4975, y: 705 },
+    UNI_ARM_Debtor_Body: { mapId: "cty_hoh", x: -6482, y: 2890 }
+  };
+
+  function parseCoordXY(coordStr) {
+    const m = /X:\s*(-?\d+(?:\.\d+)?),\s*Y:\s*(-?\d+(?:\.\d+)?)/i.exec(String(coordStr || ""));
+    if (!m) return null;
+    return { x: Number(m[1]), y: Number(m[2]) };
+  }
+
+  function inferGameLevel(actStr, locStr) {
+    const a = String(actStr || "");
+    const s = String(locStr || "");
+    // Explicit Act string takes precedence over incidental keywords in descriptions (e.g. 熊地精 / 瑰晨学会 / 莎尔丝 / 鬼婆)
+    if (/1\.5|修道院|养育间|瑰晨/.test(a)) return "CRE_Main_A";
+    if (/一|Act\s*1(?!\.5)/i.test(a)) return "WLD_Main_A";
+    if (/二|Act\s*2/i.test(a)) return "SCL_Main_A";
+    if (/三|Act\s*3/i.test(a)) {
+      if (/铁王座/.test(s) && !/会计|金库|下城区|利文顿|飞龙/.test(s)) return "IRN_Main_A";
+      if (/下城区|谋杀裁判所|卡扎多尔|希望之邸|拉玛吉斯|会计事务所|钢铁卫士|脸红的美人鱼|瑰晨学会|巴尔神殿/.test(s)) return "CTY_Main_A";
+      if (/利文顿|飞龙关|飞龙岩|末日马戏团|夏芮丝|夏芮斯|慈爱神殿|丹瑟隆|卡姆|安苏|巨龙之路/.test(s)) return "BGO_Main_A";
+      return "CTY_Main_A";
+    }
+    if (/修道院|养育间|瑰晨/.test(s) && !/下城区|瑰晨学会/.test(s)) return "CRE_Main_A";
+    if (/荒野|林地|染疫|破碎圣所|幽暗|复仇之炉|散塔林|枭熊/.test(s)) return "WLD_Main_A";
+    if (/幽影|雷斯文|月出|终焉光芒|夺心魔殖民地|索姆/.test(s)) return "SCL_Main_A";
+    if (/铁王座/.test(s)) return "IRN_Main_A";
+    if (/下城区|谋杀裁判所|卡扎多尔|希望之邸|拉玛吉斯|会计事务所|钢铁卫士/.test(s)) return "CTY_Main_A";
+    if (/利文顿|飞龙关|飞龙岩|末日马戏团|夏芮丝|夏芮斯|慈爱神殿|丹瑟隆|卡姆|安苏|巨龙之路/.test(s)) return "BGO_Main_A";
+    return "CTY_Main_A";
+  }
+
+  function resolveMapForPoint(actStr, locStr, x, y, mapsList) {
+    const lv = inferGameLevel(actStr, locStr);
+    const cands = (mapsList || []).filter(m =>
+      m.level === lv && x >= m.minX && x <= m.maxX && y >= m.minZ && y <= m.maxZ
+    );
+    if (cands.length > 0) {
+      return cands.find(m => m.primary) || cands[0];
+    }
+    return null;
+  }
+
+  function projectWorldToPx(mapObj, x, y) {
+    const spanX = Math.max(1e-6, mapObj.maxX - mapObj.minX);
+    const spanZ = Math.max(1e-6, mapObj.maxZ - mapObj.minZ);
+    const px = ((x - mapObj.minX) / spanX) * mapObj.w;
+    const py = ((mapObj.maxZ - y) / spanZ) * mapObj.h;
+    return {
+      px: Math.max(8, Math.min(mapObj.w - 8, Math.round(px * 10) / 10)),
+      py: Math.max(8, Math.min(mapObj.h - 8, Math.round(py * 10) / 10))
+    };
+  }
+
+  function classifyEquipCat(slot) {
+    const s = String(slot || "");
+    if (/武器|近战|远程|法杖|弓|弩|斧|剑|锤|矛|戟|匕首|短剑|钉头锤|战锤/.test(s)) return "weapon";
+    if (/项链|戒指|饰品|乐器/.test(s)) return "accessory";
+    return "armor";
+  }
+
+  const Bg3MapBoard = {
+    name: "Bg3MapBoard",
+    template: "#bg3-map-board-tpl",
+    props: {
+      maps: { type: Array, default: () => [] },
+      pins: { type: Array, default: () => [] },
+      partyPos: { type: Object, default: null },
+      focusRequest: { type: Object, default: null },
+      isMobile: { type: Boolean, default: false }
+    },
+    emits: ["toggle-manual", "jump-item", "jump-materials", "copy-coord"],
+    setup(props, { emit }) {
+      const stageRef = ref(null);
+      const sidebarCollapsed = ref(!!props.isMobile);
+      const selectedAct = ref("第一幕");
+      const activeMapId = ref("wld_main");
+      const statusMode = ref("TODO"); // 'ALL' | 'DONE' | 'TODO'
+      const onlyCore = ref(false);
+      const showLabels = ref(false);
+      const kwFilter = ref("");
+      const selectedCluster = ref(null);
+      const adHocPin = ref(null);
+      const isDragging = ref(false);
+      const hoverWorld = ref(null);
+
+      const catEnabled = reactive({
+        weapon: true,
+        armor: true,
+        accessory: true,
+        iron: true,
+        mithral: true,
+        tadpole: true
+      });
+      const view = reactive({ x: 0, y: 0, scale: 1 });
+      let dragState = null;
+      let pendingCenter = null;
+      let imgLoadedForMap = "";
+
+      const actTabs = ["ALL", "第一幕", "第1.5幕", "第二幕", "第三幕"];
+      const activeMap = computed(() => {
+        const list = props.maps || [];
+        return list.find(m => m.id === activeMapId.value) || list[0] || null;
+      });
+      const actFilteredMaps = computed(() => {
+        const list = props.maps || [];
+        if (selectedAct.value === "ALL") return list;
+        return list.filter(m => m.act === selectedAct.value);
+      });
+
+      function pinPassesFilter(p, modeOverride) {
+        const mode = modeOverride || statusMode.value;
+        const done = !!(p.owned || p.manualDone);
+        if (mode === "TODO" && done) return false;
+        if (mode === "DONE" && !done) return false;
+        if (onlyCore.value && p.kind === "item" && !p.isCore) return false;
+        if (!catEnabled[p.catKey]) return false;
+        const kw = kwFilter.value.trim().toLowerCase();
+        if (kw && !String(p._search || "").toLowerCase().includes(kw)) return false;
+        return true;
+      }
+
+      const mapTodoCounts = computed(() => {
+        const out = {};
+        (props.pins || []).forEach(p => {
+          if (!p.owned && !p.manualDone) out[p.mapId] = (out[p.mapId] || 0) + 1;
+        });
+        return out;
+      });
+
+      const currentMapPinsRaw = computed(() => {
+        if (!activeMap.value) return [];
+        return (props.pins || []).filter(p => p.mapId === activeMap.value.id);
+      });
+      const currentMapAllCount = computed(() => currentMapPinsRaw.value.length);
+      const currentMapDoneCount = computed(() => currentMapPinsRaw.value.filter(p => p.owned || p.manualDone).length);
+      const currentMapTodoCount = computed(() => currentMapAllCount.value - currentMapDoneCount.value);
+
+      const catCounts = computed(() => {
+        const counts = { weapon: 0, armor: 0, accessory: 0, iron: 0, mithral: 0, tadpole: 0 };
+        currentMapPinsRaw.value.forEach(p => {
+          const done = !!(p.owned || p.manualDone);
+          if (statusMode.value === "TODO" && done) return;
+          if (statusMode.value === "DONE" && !done) return;
+          if (onlyCore.value && p.kind === "item" && !p.isCore) return;
+          counts[p.catKey] = (counts[p.catKey] || 0) + 1;
+        });
+        return counts;
+      });
+
+      const visibleClusters = computed(() => {
+        if (!activeMap.value) return [];
+        const matched = currentMapPinsRaw.value.filter(p => pinPassesFilter(p));
+        const clusters = [];
+        const screenThresh = 22 / Math.max(0.25, view.scale);
+        const threshSq = screenThresh * screenThresh;
+        for (const p of matched) {
+          let target = null;
+          for (const cl of clusters) {
+            const dx = p.px - cl.px;
+            const dy = p.py - cl.py;
+            if ((dx * dx + dy * dy) <= threshSq) {
+              target = cl;
+              break;
+            }
+          }
+          if (!target) {
+            const meta = MAP_CAT_META[p.catKey] || MAP_CAT_META.armor;
+            target = {
+              key: activeMap.value.id + "_" + clusters.length + "_" + p.uid,
+              mapId: activeMap.value.id,
+              px: p.px,
+              py: p.py,
+              coords: p.coords,
+              color: meta.color,
+              glyph: meta.glyph,
+              hasCore: !!p.isCore,
+              allDone: !!(p.owned || p.manualDone),
+              items: [p],
+              title: p.name,
+              label: p.name
+            };
+            clusters.push(target);
+          } else {
+            target.items.push(p);
+            if (p.isCore) target.hasCore = true;
+            if (!(p.owned || p.manualDone)) target.allDone = false;
+            // Prefer item styling over collectible if mixed, and core over normal
+            if (target.items.length === 2) {
+              const first = target.items[0];
+              target.title = `${first.name} 等 ${target.items.length} 项`;
+              target.label = `${first.name} (+1)`;
+            } else {
+              target.title = `${target.items[0].name} 等 ${target.items.length} 项`;
+              target.label = `${target.items[0].name} (+${target.items.length - 1})`;
+            }
+            const dom = target.items.find(x => x.isCore) || target.items[0];
+            const meta = MAP_CAT_META[dom.catKey] || MAP_CAT_META.armor;
+            target.color = meta.color;
+            target.glyph = meta.glyph;
+          }
+        }
+        return clusters;
+      });
+
+      // Keep open cluster popover live-synced when user ticks checkbox inside it!
+      watch(visibleClusters, (list) => {
+        if (!selectedCluster.value || selectedCluster.value.isAdHoc) return;
+        const oldUids = new Set((selectedCluster.value.items || []).map(x => x.uid));
+        const nextCl = list.find(cl => cl.items.some(x => oldUids.has(x.uid)));
+        selectedCluster.value = nextCl || null;
+      });
+
+      const globalSearchHits = computed(() => {
+        const kw = kwFilter.value.trim().toLowerCase();
+        if (!kw) return [];
+        const mapNameById = Object.fromEntries((props.maps || []).map(m => [m.id, m.name]));
+        return (props.pins || [])
+          .filter(p => String(p._search || "").toLowerCase().includes(kw))
+          .slice(0, 18)
+          .map(p => ({ ...p, mapName: mapNameById[p.mapId] || p.mapId }));
+      });
+
+      const partyInActiveMap = computed(() => {
+        if (!activeMap.value || !props.partyPos) return null;
+        return props.partyPos.mapId === activeMap.value.id ? props.partyPos : null;
+      });
+
+      function fitMap() {
+        const st = stageRef.value;
+        const mp = activeMap.value;
+        if (!st || !mp) return;
+        const rect = st.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const pad = 28;
+        const sc = Math.min((rect.width - pad * 2) / mp.w, (rect.height - pad * 2) / mp.h, 1.35);
+        view.scale = Math.max(0.25, sc);
+        view.x = (rect.width - mp.w * view.scale) / 2;
+        view.y = (rect.height - mp.h * view.scale) / 2;
+      }
+
+      function centerOnPx(px, py, targetScale) {
+        const st = stageRef.value;
+        const mp = activeMap.value;
+        if (!st || !mp) return;
+        const rect = st.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const autoSc = Math.max(mp.w, mp.h) >= 1800 ? 1.35 : 1.65;
+        const sc = Math.max(0.4, Math.min(4.0, targetScale || autoSc));
+        view.scale = sc;
+        const offsetRight = (!props.isMobile && selectedCluster.value) ? -140 : 0;
+        view.x = rect.width / 2 + offsetRight - px * sc;
+        view.y = rect.height / 2 - py * sc;
+      }
+
+      function onImgLoad() {
+        imgLoadedForMap = activeMap.value ? activeMap.value.id : "";
+        const run = () => {
+          if (pendingCenter) {
+            const c = pendingCenter;
+            pendingCenter = null;
+            centerOnPx(c.px, c.py, c.scale || 0);
+          } else {
+            fitMap();
+          }
+        };
+        const st = stageRef.value;
+        if (st && st.getBoundingClientRect().width > 0) run();
+        else requestAnimationFrame(run);
+      }
+
+      function zoomBy(factor) {
+        const st = stageRef.value;
+        if (!st) return;
+        const rect = st.getBoundingClientRect();
+        const cx = rect.width / 2;
+        const cy = rect.height / 2;
+        const newScale = Math.max(0.22, Math.min(4.0, view.scale * factor));
+        const ratio = newScale / view.scale;
+        view.x = cx - (cx - view.x) * ratio;
+        view.y = cy - (cy - view.y) * ratio;
+        view.scale = newScale;
+      }
+
+      function onWheel(e) {
+        const st = stageRef.value;
+        if (!st) return;
+        const rect = st.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const factor = e.deltaY < 0 ? 1.18 : (1 / 1.18);
+        const newScale = Math.max(0.22, Math.min(4.0, view.scale * factor));
+        const ratio = newScale / view.scale;
+        view.x = mx - (mx - view.x) * ratio;
+        view.y = my - (my - view.y) * ratio;
+        view.scale = newScale;
+      }
+
+      function onPointerDown(e) {
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        isDragging.value = true;
+        dragState = { sx: e.clientX, sy: e.clientY, vx: view.x, vy: view.y };
+        try { e.currentTarget.setPointerCapture(e.pointerId); } catch {}
+      }
+
+      function onPointerMove(e) {
+        const st = stageRef.value;
+        const mp = activeMap.value;
+        if (st && mp) {
+          const rect = st.getBoundingClientRect();
+          const ix = (e.clientX - rect.left - view.x) / view.scale;
+          const iy = (e.clientY - rect.top - view.y) / view.scale;
+          if (ix >= 0 && ix <= mp.w && iy >= 0 && iy <= mp.h) {
+            const wx = Math.round(mp.minX + (ix / mp.w) * (mp.maxX - mp.minX));
+            const wy = Math.round(mp.maxZ - (iy / mp.h) * (mp.maxZ - mp.minZ));
+            hoverWorld.value = { x: wx, y: wy };
+          } else {
+            hoverWorld.value = null;
+          }
+        }
+        if (!dragState) return;
+        view.x = dragState.vx + (e.clientX - dragState.sx);
+        view.y = dragState.vy + (e.clientY - dragState.sy);
+      }
+
+      function onPointerUp(e) {
+        dragState = null;
+        isDragging.value = false;
+        try { e.currentTarget.releasePointerCapture(e.pointerId); } catch {}
+      }
+
+      function selectAct(act) {
+        selectedAct.value = act;
+        const first = actFilteredMaps.value.find(m => m.primary) || actFilteredMaps.value[0];
+        if (first && (!activeMap.value || (act !== "ALL" && activeMap.value.act !== act))) {
+          switchMap(first.id);
+        }
+      }
+
+      function switchMap(mapId) {
+        if (activeMapId.value === mapId) { fitMap(); return; }
+        imgLoadedForMap = "";
+        activeMapId.value = mapId;
+        selectedCluster.value = null;
+        adHocPin.value = null;
+        pendingCenter = null;
+        const mp = (props.maps || []).find(m => m.id === mapId);
+        if (mp && selectedAct.value !== "ALL") selectedAct.value = mp.act;
+      }
+
+      function setAllCats(val) {
+        Object.keys(catEnabled).forEach(k => { catEnabled[k] = val; });
+        onlyCore.value = false;
+      }
+
+      function selectCluster(cl) {
+        selectedCluster.value = cl;
+      }
+
+      function focusPin(p) {
+        if (!p) return;
+        if (p.owned || p.manualDone) statusMode.value = "ALL";
+        catEnabled[p.catKey] = true;
+        onlyCore.value = false;
+        const isImgReady = (imgLoadedForMap === p.mapId && !!stageRef.value);
+        if (activeMapId.value !== p.mapId) {
+          imgLoadedForMap = "";
+          activeMapId.value = p.mapId;
+          const mp = (props.maps || []).find(m => m.id === p.mapId);
+          if (mp) selectedAct.value = mp.act;
+        }
+        pendingCenter = { px: p.px, py: p.py, scale: 0 };
+        nextTick(() => {
+          const cl = visibleClusters.value.find(c => c.items.some(x => x.uid === p.uid));
+          if (cl) selectedCluster.value = cl;
+          if (isImgReady) {
+            pendingCenter = null;
+            centerOnPx(p.px, p.py, Math.max(view.scale, 1.35));
+          }
+        });
+      }
+
+      function applyFocusRequest(req) {
+        if (!req) return;
+        adHocPin.value = null;
+        kwFilter.value = "";
+        if (req.pinUid) {
+          const p = (props.pins || []).find(x => x.uid === req.pinUid);
+          if (p) { focusPin(p); return; }
+        }
+        if (req.mapId) {
+          const mp = (props.maps || []).find(m => m.id === req.mapId);
+          if (mp) {
+            const isImgReady = (imgLoadedForMap === mp.id && !!stageRef.value);
+            const proj = projectWorldToPx(mp, req.x, req.y);
+            const tmp = {
+              key: "adhoc_" + Date.now(),
+              isAdHoc: true,
+              mapId: mp.id,
+              px: proj.px,
+              py: proj.py,
+              title: req.title || "坐标定位点",
+              act: req.act || mp.act,
+              source: req.source || "",
+              coords: req.coords || `X: ${Math.round(req.x)}, Y: ${Math.round(req.y)}`,
+              items: []
+            };
+            adHocPin.value = tmp;
+            selectedCluster.value = tmp;
+            pendingCenter = { px: proj.px, py: proj.py, scale: 0 };
+            if (activeMapId.value !== mp.id) {
+              imgLoadedForMap = "";
+              activeMapId.value = mp.id;
+              selectedAct.value = mp.act;
+            } else if (isImgReady) {
+              pendingCenter = null;
+              centerOnPx(proj.px, proj.py, Math.max(view.scale, 1.35));
+            }
+          }
+        }
+      }
+
+      watch(() => props.focusRequest, (req) => {
+        if (req) applyFocusRequest(req);
+      }, { immediate: true });
+
+      onMounted(() => {
+        nextTick(() => {
+          if (props.focusRequest) applyFocusRequest(props.focusRequest);
+          else fitMap();
+        });
+      });
+
+      return {
+        stageRef, sidebarCollapsed, selectedAct, activeMapId, activeMap, actTabs, actFilteredMaps,
+        statusMode, onlyCore, showLabels, kwFilter, catEnabled, view, isDragging, hoverWorld,
+        equipCats: MAP_CAT_EQUIP, matCats: MAP_CAT_MAT,
+        mapTodoCounts, currentMapAllCount, currentMapDoneCount, currentMapTodoCount, catCounts,
+        visibleClusters, selectedCluster, adHocPin, partyInActiveMap, globalSearchHits,
+        onImgLoad, zoomBy, fitMap, onWheel, onPointerDown, onPointerMove, onPointerUp,
+        selectAct, switchMap, setAllCats, selectCluster, focusPin
+      };
+    }
+  };
+
   const LIcon = {
     name: "LIcon",
     props: {
@@ -3852,6 +5212,53 @@
         "stroke-linejoin": "round",
         style: "display:inline-block;vertical-align:-0.125em;flex-shrink:0;"
       }, iconDef.map(renderLucideNode));
+    }
+  };
+
+  /** Unified interactive coordinate badge button across cards, guides, and trackers. */
+  const CoordBadge = {
+    name: "CoordBadge",
+    props: {
+      coords: { type: String, default: "" },
+      kind: { type: String, default: "coord" },
+      itemId: { type: String, default: "" },
+      matId: { type: String, default: "" },
+      title: { type: String, default: "" },
+      act: { type: String, default: "" },
+      source: { type: String, default: "" }
+    },
+    setup(props) {
+      const openCoordMap = inject("openCoordMap", null);
+      function onClick(ev) {
+        if (ev) {
+          ev.stopPropagation();
+          ev.preventDefault();
+        }
+        if (typeof openCoordMap === "function" && props.coords) {
+          openCoordMap({
+            kind: props.kind || "coord",
+            itemId: props.itemId || "",
+            matId: props.matId || "",
+            coords: props.coords,
+            title: props.title || "",
+            act: props.act || "",
+            source: props.source || ""
+          });
+        }
+      }
+      return () => {
+        if (!props.coords) return null;
+        return h("button", {
+          type: "button",
+          class: "coord-badge notranslate",
+          translate: "no",
+          title: "点击在互动大地图查看位置",
+          onClick
+        }, [
+          h(LIcon, { name: "MapPin", size: 11 }),
+          h("span", null, props.coords)
+        ]);
+      };
     }
   };
 
@@ -3880,6 +5287,9 @@
       const thumbUrl = ref("");
       const checklistFallback = ref(window.__BG3_CHECKLIST__ || null);
       const achDb = ref(window.__BG3_ACHIEVEMENTS__ || null);
+      const mapsMeta = ref(window.__BG3_MAPS_META__ || []);
+      const tabMapFocus = ref(null);
+      const mapModal = reactive({ open: false, title: "", focusReq: null });
       const localVersionMeta = ref(window.__BG3_VERSION__ || null);
       const localVersion = computed(() => (localVersionMeta.value && localVersionMeta.value.version) ? localVersionMeta.value.version : APP_FALLBACK_VERSION);
       const seenVersion = ref((() => { try { return localStorage.getItem(LS_SEEN_VER_KEY) || ""; } catch { return ""; } })());
@@ -4395,6 +5805,169 @@
           message.info("坐标：" + coordTxt);
         }
       }
+
+      const mapAllPins = computed(() => {
+        const maps = mapsMeta.value || [];
+        if (maps.length === 0) return [];
+        const byId = Object.fromEntries(maps.map(m => [m.id, m]));
+        const pins = [];
+
+        // 1. Equipment coordinates (307 catalog items)
+        effectiveCatalog.value.forEach(it => {
+          if (!it.coords) return;
+          const ov = PIN_MAP_OVERRIDES[it.id] || null;
+          let mp = ov ? byId[ov.mapId] : null;
+          let xy = ov ? { x: ov.x, y: ov.y } : parseCoordXY(it.coords);
+          if (!mp && xy) {
+            mp = resolveMapForPoint(it.act, it.source, xy.x, xy.y, maps);
+          }
+          if (!mp || !xy) return;
+          const proj = projectWorldToPx(mp, xy.x, xy.y);
+          const catKey = classifyEquipCat(it.slot);
+          const meta = MAP_CAT_META[catKey];
+          pins.push({
+            uid: "item:" + it.id,
+            kind: "item",
+            id: it.id,
+            manualKey: "cat:" + it.id,
+            catKey,
+            catLabel: it.slot || meta.label,
+            color: meta.color,
+            glyph: meta.glyph,
+            isCore: !!it.isCore,
+            name: it.zh,
+            en: it.en || "",
+            rarity: it.rarity || "Common",
+            spr: it.spr,
+            _iconStyle: getIconStyleGlobal(it, 40),
+            source: it.source || "",
+            note: it.effect || it.note || "",
+            noteHtml: it.effect ? formatEffectHtml(it.effect) : (it.note || ""),
+            coords: it.coords,
+            act: it.act,
+            mapId: mp.id,
+            px: proj.px,
+            py: proj.py,
+            owned: !!(it._own && it._own.owned),
+            owners: (it._own && it._own.owners) || [],
+            manualDone: !!it._manualDone,
+            worldMatch: !!(it._own && it._own.world && it._own.world.length > 0),
+            _search: `${it.zh} ${it.aka || ""} ${it.en || ""} ${it.source || ""} ${it.slot || ""} ${it.coords}`
+          });
+        });
+
+        // 2. Collectibles (Infernal Iron 8 + Mithral Ore 2 + Mind Flayer Parasite Specimens 26)
+        const km = achDb.value && achDb.value.keyMaterials ? achDb.value.keyMaterials : null;
+        if (km) {
+          const pushMats = (arr, catKey, label) => {
+            const meta = MAP_CAT_META[catKey];
+            toArr(arr).forEach(m => {
+              const xy = parseCoordXY(m.coords);
+              if (!xy) return;
+              const mp = resolveMapForPoint(m.act, m.where, xy.x, xy.y, maps);
+              if (!mp) return;
+              const proj = projectWorldToPx(mp, xy.x, xy.y);
+              pins.push({
+                uid: "mat:" + m.id,
+                kind: "collectible",
+                id: m.id,
+                manualKey: "mat:" + m.id,
+                catKey,
+                catLabel: m.count && m.count > 1 ? `${label} ×${m.count}` : label,
+                color: meta.color,
+                glyph: meta.glyph,
+                isCore: false,
+                name: m.where,
+                source: `${m.act} · ${m.where}`,
+                note: m.note || "",
+                noteHtml: formatTipHtmlGlobal(m.note || ""),
+                coords: m.coords,
+                act: m.act,
+                mapId: mp.id,
+                px: proj.px,
+                py: proj.py,
+                owned: false,
+                owners: [],
+                manualDone: !!manualChecks["mat:" + m.id],
+                worldMatch: catKey === "tadpole" ? isTadpoleWorldMatch(m) : false,
+                _search: `${label} ${m.where} ${m.note || ""} ${m.coords}`
+              });
+            });
+          };
+          pushMats(km.infernalIron, "iron", "地狱铁");
+          pushMats(km.mithralOre, "mithral", "秘银矿");
+          pushMats(km.tadpoleSpecimens, "tadpole", "灵吸怪标本");
+        }
+        return pins;
+      });
+
+      const mapRemainingCount = computed(() =>
+        mapAllPins.value.filter(p => !p.owned && !p.manualDone).length
+      );
+
+      const mapPartyInfo = computed(() => {
+        const d = currentSave.value;
+        const p0 = d && Array.isArray(d.party) && d.party[0] ? d.party[0] : null;
+        if (!p0 || !Array.isArray(p0.pos) || p0.pos.length < 3) return null;
+        const x = Number(p0.pos[0]);
+        const y = Number(p0.pos[2]);
+        const lv = String(d.level || "");
+        const mp = (mapsMeta.value || []).find(m =>
+          (!lv || m.level === lv) && x >= m.minX && x <= m.maxX && y >= m.minZ && y <= m.maxZ
+        );
+        if (!mp) return null;
+        const proj = projectWorldToPx(mp, x, y);
+        return { mapId: mp.id, px: proj.px, py: proj.py, name: p0.name || "当前小队" };
+      });
+
+      let focusSeq = 0;
+      function openCoordMap(opts) {
+        if (!opts || !opts.coords) return;
+        const maps = mapsMeta.value || [];
+        if (maps.length === 0) {
+          copyCoord(opts.coords);
+          return;
+        }
+        focusSeq++;
+        if (opts.kind === "item" && opts.itemId) {
+          const hit = mapAllPins.value.find(p => p.uid === "item:" + opts.itemId);
+          if (hit) {
+            mapModal.title = `${hit.name} · 互动大地图定位`;
+            mapModal.focusReq = { pinUid: hit.uid, seq: focusSeq };
+            mapModal.open = true;
+            return;
+          }
+        }
+        if (opts.kind === "mat" && opts.matId) {
+          const hit = mapAllPins.value.find(p => p.uid === "mat:" + opts.matId);
+          if (hit) {
+            mapModal.title = `${hit.name} · 互动大地图定位`;
+            mapModal.focusReq = { pinUid: hit.uid, seq: focusSeq };
+            mapModal.open = true;
+            return;
+          }
+        }
+        const xy = parseCoordXY(opts.coords);
+        if (!xy) return;
+        let mp = resolveMapForPoint(opts.act, (opts.source || "") + " " + (opts.title || ""), xy.x, xy.y, maps);
+        if (!mp) {
+          const lv = inferGameLevel(opts.act, (opts.source || "") + " " + (opts.title || ""));
+          mp = maps.find(m => m.level === lv && m.primary) || maps.find(m => m.level === lv) || maps[0];
+        }
+        mapModal.title = `${opts.title || "坐标定位"} · 互动大地图`;
+        mapModal.focusReq = {
+          mapId: mp.id,
+          x: xy.x,
+          y: xy.y,
+          coords: opts.coords,
+          title: opts.title || "坐标点位",
+          act: opts.act || mp.act,
+          source: opts.source || "",
+          seq: focusSeq
+        };
+        mapModal.open = true;
+      }
+      provide("openCoordMap", openCoordMap);
 
       function toggleTagQuickFilter(tagName) {
         filterTag.value = filterTag.value === tagName ? "ALL" : tagName;
@@ -6555,6 +8128,12 @@
             if (r.ok) checklistFallback.value = await r.json();
           } catch {}
         }
+        if ((!mapsMeta.value || mapsMeta.value.length === 0) && location.protocol.startsWith("http")) {
+          try {
+            const rm = await fetch("data/maps_meta.json");
+            if (rm.ok) mapsMeta.value = await rm.json();
+          } catch {}
+        }
         activeTab.value = "catalog";
       });
 
@@ -6591,7 +8170,7 @@
         milestoneData, filteredMilestones,
         invOwnerOptions, filteredInvItems,
         getXpPercent, getXpLabel,
-        getWikiUrl, copyCoord, toggleTagQuickFilter, getIconStyle, formatEffectHtml, formatTipHtml, showSpellTip, hideSpellTip, toggleSpellTip, isGateExpanded, toggleGate, jumpToItem, isVendorExpanded, toggleSingleVendor,
+        getWikiUrl, copyCoord, openCoordMap, mapsMeta, mapAllPins, mapRemainingCount, mapPartyInfo, tabMapFocus, mapModal, toggleTagQuickFilter, getIconStyle, formatEffectHtml, formatTipHtml, showSpellTip, hideSpellTip, toggleSpellTip, isGateExpanded, toggleGate, jumpToItem, isVendorExpanded, toggleSingleVendor,
         getPartyNotableItems, jumpToAct, onActChange, isRegionExpanded, toggleSingleRegion, toggleAllRegions, toggleCoreStar,
         setManualCheck, openTagModal, addCustomTag, saveModal, resetModalOverride,
         exportUserTags, triggerImportTags, onImportTagsFile,
@@ -6728,6 +8307,8 @@
   const app = createApp(RootApp);
   app.use(naive);
   app.component("LIcon", LIcon);
+  app.component("CoordBadge", CoordBadge);
+  app.component("Bg3MapBoard", Bg3MapBoard);
   app.mount("#app");
 })();
 </script>

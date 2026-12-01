@@ -42,7 +42,7 @@ function Compare-SemVer {
 function Test-AllowedUpdateRelPath {
     param([string]$Rel)
     if (-not $Rel -or $Rel.Contains('..') -or $Rel.StartsWith('/') -or $Rel.StartsWith('\') -or $Rel.Contains(':')) { return $false }
-    return ($Rel -match '^(index\.html|README\.md|version\.json|bin/(parse_save|server)\.ps1|data/(achievements|builds_db|catalog|demo_snapshot|game_dict|guide_checklist|item_catalog|items_sprite|quest_guides|version)\.(js|json|jpg))$')
+    return ($Rel -match '^(index\.html|README\.md|version\.json|bin/(parse_save|server)\.ps1|data/(achievements|builds_db|catalog|demo_snapshot|game_dict|guide_checklist|item_catalog|items_sprite|maps_meta|quest_guides|version)\.(js|json|jpg)|data/maps/[a-z0-9_-]+\.jpg)$')
 }
 
 function Invoke-HttpDownloadBytes {
@@ -309,6 +309,40 @@ try {
                     Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/javascript; charset=utf-8" -Bytes $bytes
                 } else {
                     Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/javascript; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes("window.__BG3_VERSION__ = null;"))
+                }
+            }
+            elseif ($path -eq "/data/maps_meta.js") {
+                $jsPath = Join-Path $RootDir "data\maps_meta.js"
+                if (Test-Path $jsPath) {
+                    $bytes = [System.IO.File]::ReadAllBytes($jsPath)
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/javascript; charset=utf-8" -Bytes $bytes
+                } else {
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/javascript; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes("window.__BG3_MAPS_META__ = [];"))
+                }
+            }
+            elseif ($path -eq "/data/maps_meta.json") {
+                $jPath = Join-Path $RootDir "data\maps_meta.json"
+                if (Test-Path $jPath) {
+                    $bytes = [System.IO.File]::ReadAllBytes($jPath)
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/json; charset=utf-8" -Bytes $bytes
+                } else {
+                    Send-Response -Ctx $ctx -StatusCode 404 -ContentType "application/json; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes("[]"))
+                }
+            }
+            elseif ($path -match '^/data/maps/([A-Za-z0-9_-]+\.jpg)$') {
+                $mPath = Join-Path (Join-Path $RootDir "data\maps") $Matches[1]
+                if (Test-Path $mPath) {
+                    $bytes = [System.IO.File]::ReadAllBytes($mPath)
+                    $resp = $ctx.Response
+                    $resp.StatusCode = 200
+                    $resp.ContentType = "image/jpeg"
+                    $resp.Headers.Add("Cache-Control", "public, max-age=86400")
+                    $resp.Headers.Add("Access-Control-Allow-Origin", "*")
+                    $resp.ContentLength64 = $bytes.Length
+                    $resp.OutputStream.Write($bytes, 0, $bytes.Length)
+                    $resp.OutputStream.Close()
+                } else {
+                    Send-Response -Ctx $ctx -StatusCode 404 -ContentType "text/plain" -Bytes ($Utf8NoBom.GetBytes("Not Found"))
                 }
             }
             elseif ($path -eq "/data/items_sprite.jpg") {
