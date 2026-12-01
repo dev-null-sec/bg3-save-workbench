@@ -228,12 +228,34 @@ function Parse-SingleSave {
     }
 
     New-Item -ItemType Directory -Force -Path $workDir | Out-Null
+    $toolOut = @()
+    $toolExit = 0
     if (Test-Path $SaveToolExe) {
-        & $SaveToolExe full $LsvFile $workDir | Out-Null
+        $toolOut = & $SaveToolExe full $LsvFile $workDir 2>&1
+        $toolExit = $LASTEXITCODE
     } else {
-        & dotnet exec $SaveToolDll full $LsvFile $workDir | Out-Null
+        $dotnetBin = $null
+        $cmdDotnet = Get-Command dotnet -ErrorAction SilentlyContinue
+        if ($cmdDotnet) {
+            $dotnetBin = $cmdDotnet.Source
+        } else {
+            $fallbackDotnet = Join-Path $env:ProgramFiles "dotnet\dotnet.exe"
+            if (Test-Path $fallbackDotnet) { $dotnetBin = $fallbackDotnet }
+        }
+        if (-not $dotnetBin) {
+            throw "未检测到 .NET 8 运行时（未找到 dotnet 命令），请执行：winget install Microsoft.DotNet.Runtime.8 （或安装 .NET 8.0 Desktop Runtime x64），安装完成后关闭黑框并重新启动工作台。"
+        }
+        $toolOut = & $dotnetBin exec --roll-forward LatestMajor $SaveToolDll full $LsvFile $workDir 2>&1
+        $toolExit = $LASTEXITCODE
     }
-    if ($LASTEXITCODE -ne 0) { throw "Bg3SaveTool failed with exit code $LASTEXITCODE" }
+    if ($toolExit -ne 0) {
+        $toolText = ($toolOut | ForEach-Object { [string]$_ }) -join "`n"
+        if ($toolExit -eq -2147450730 -or $toolExit -eq -2147450750 -or $toolText -match 'You must install or update \.NET|FrameworkMissingFailure|was not found') {
+            throw "缺少 .NET 8 运行时 (错误码 $toolExit / 0x80008096)，请执行：winget install Microsoft.DotNet.Runtime.8 （或安装 .NET 8.0 Desktop Runtime x64；已安装的话请关闭旧窗口后重新运行 启动存档工作台.bat）。"
+        }
+        $detailTail = if ($toolText) { " — $toolText" } else { "" }
+        throw "Bg3SaveTool 解析失败 (exit code $toolExit)$detailTail"
+    }
 
     $dict = Get-GameDict
     $guide = Get-GuideChecklist

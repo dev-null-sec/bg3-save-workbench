@@ -1,18 +1,24 @@
 {
-    "version":  "2.1.8",
-    "tag":  "v2.1.8",
+    "version":  "2.1.9",
+    "tag":  "v2.1.9",
     "releasedAt":  "2026-12-01",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "任务步骤判定与阿拉贝尔确认修复、一键导出脱敏诊断包",
+    "title":  ".NET 向前兼容与缺失提示、图鉴旧译名检索与善良线偷巴尔装备引导",
     "highlights":  [
-                       "修复前端成就/挑战自动判定与后端 15 名提夫林检测中读取任务步骤字段名不一致的问题（统一兼容 steps 数组与 currentStep），解决「解救阿拉贝尔」等已完成但初始步骤停留在前置节点的任务误显示「待确认」的情况。",
-                       "补充「从卡哈毒蛇下救出阿拉贝尔」对第二幕《寻找阿拉贝尔的父母》节点及「任务完成 + 人物存活状态」的交叉核验，同步将后端解析缓存升级至 schemaVersion 17。",
-                       "顶部工具栏与存档报错提示条新增「导出诊断包」按钮，可一键导出剔除本机路径与 Windows 用户名的脱敏 JSON，并在版本弹窗内支持「载入诊断包（排错复现）」只读回放。"
+                       ".NET 运行时开启 LatestMajor 向前兼容（.NET 9/10+ 可直接运行）并增加 %ProgramFiles%\\dotnet\\dotnet.exe 路径回退；遇到 -2147450730 (0x80008096) 时直接提示中文安装指令。",
+                       "装备图鉴、商人清单与 BD 选装搜索新增旧译名/别称索引（支持搜「火热之欲手套」「残缺的黯狱」「神秘无赖戒指」「巴尔甲」等 13 组别称及对应拼音首字母），并修复静态网页 catalog.js 序列化包裹导致的图鉴空白问题。",
+                       "修正第 3 幕谋杀裁判所善良线不杀小象偷窃巴尔装备流程（明确杀小象前阿巴兹加尔未刷出，需由非邪念队友触发审判召出临时受害者幽灵后卡对话、切盗贼雾云术扒窃幽灵背包）。"
                    ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.1.8",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.1.8/bg3-save-workbench-v2.1.8-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.1.9",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.1.9/bg3-save-workbench-v2.1.9-win.zip",
     "history":  [
+                    {
+                        "version":  "2.1.9",
+                        "date":  "2026-12-01",
+                        "title":  ".NET 向前兼容与缺失提示、图鉴旧译名检索与善良线偷巴尔装备引导",
+                        "summary":  "支持高版本.NET兼容及-2147450730中文指引；新增火热之欲等13组旧译名检索并修复静态图鉴；修正谋杀裁判所善良线偷受害者幽灵引导。"
+                    },
                     {
                         "version":  "2.1.8",
                         "date":  "2026-12-01",
@@ -84,7 +90,7 @@
                   {
                       "path":  "index.html",
                       "size":  359391,
-                      "sha256":  "5c1938cb23ef3b0cfc53d8c1b7c18768e841f3b5764637c825e535cd9f6a4e6c"
+                      "sha256":  "cfe3c9c8d90eb04a8b7bb699aacbfc62473e77c6caa764e8d4b431803c6c7ca9"
                   },
                   {
                       "path":  "README.md",
@@ -93,8 +99,8 @@
                   },
                   {
                       "path":  "bin/parse_save.ps1",
-                      "size":  56167,
-                      "sha256":  "184875a197cd13833f54a60daabde1f068f559dad3ec61f4d22553e324cdc83b"
+                      "size":  57535,
+                      "sha256":  "73215f5c9a96000240058352ff89ba13274be3caf8b9f3d8261d3d192d162022"
                   },
                   {
                       "path":  "bin/server.ps1",
