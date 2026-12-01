@@ -3985,7 +3985,7 @@
       function reloadAfterUpdate() {
         location.href = location.pathname + "?v=" + Date.now();
       }
-      const catalog = ref(Array.isArray(window.__BG3_CATALOG__) ? window.__BG3_CATALOG__ : []);
+      const catalog = ref(Array.isArray(window.__BG3_CATALOG__) ? window.__BG3_CATALOG__ : (window.__BG3_CATALOG__ && Array.isArray(window.__BG3_CATALOG__.value) ? window.__BG3_CATALOG__.value : []));
 
       const savedUT = loadJsonLS(LS_USERTAGS_KEY, { items: {}, customTags: [] });
       const userTags = reactive({

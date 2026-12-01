@@ -83,8 +83,8 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  359061,
-                      "sha256":  "2dc0d5d8f5683efdf1068b781cffe2c33a4559d8857c42d5bd1fd7e4264237fa"
+                      "size":  359166,
+                      "sha256":  "1986b3501978cd4958392785e4b094a9d2fca5c6677745f58074c011378db571"
                   },
                   {
                       "path":  "README.md",
@@ -103,13 +103,13 @@
                   },
                   {
                       "path":  "data/achievements.js",
-                      "size":  35387,
-                      "sha256":  "e71917ead522af34545fd9e1ba449c8ae650ec8187f8d674ad9801022d7c4315"
+                      "size":  88350,
+                      "sha256":  "0db199c5a652569d6eaf23d67459c7f3183ab13231ea00aea3cc69ae0a244da5"
                   },
                   {
                       "path":  "data/achievements.json",
-                      "size":  88318,
-                      "sha256":  "1257600cb0b66eaa486b4010a605ec44e14009649bcd74cdfc80b1cf7ba2ee28"
+                      "size":  88319,
+                      "sha256":  "b8c200f0bf613ace6983a09a172b70cdbb3304216e96cbe91d76f51bf4d93a1f"
                   },
                   {
                       "path":  "data/builds_db.js",
@@ -118,13 +118,13 @@
                   },
                   {
                       "path":  "data/builds_db.json",
-                      "size":  131961,
-                      "sha256":  "88e59fc368f6b4a0dc60f2ee79099acbbeeda4870230c913a7e56675dc7962b4"
+                      "size":  131962,
+                      "sha256":  "aafd63b0f1aedf634263a963f0b154ccc375f1204d251bcebc8555b2e9ef9a59"
                   },
                   {
                       "path":  "data/catalog.js",
-                      "size":  445346,
-                      "sha256":  "8bb901615cc8348482918b542bbb5414e308d8a826c93a422c4f6327b460b446"
+                      "size":  445324,
+                      "sha256":  "99a7facffbae326b021f21bc7ff75e78a8c2487ac6a5cad73ef05a5186d58c00"
                   },
                   {
                       "path":  "data/demo_snapshot.js",
@@ -138,18 +138,18 @@
                   },
                   {
                       "path":  "data/guide_checklist.js",
-                      "size":  40212,
-                      "sha256":  "1eb7c8c4862977214054303941d556696b7458cc75a834a6eabbfd4ac7997161"
+                      "size":  106563,
+                      "sha256":  "cf67056f8a6e4bce0fd601e945a383c9142d7dc86b25034ae95e8da51bd6df1c"
                   },
                   {
                       "path":  "data/guide_checklist.json",
-                      "size":  106528,
-                      "sha256":  "25a5634bf7cdd65948fb00fa7d963c910dcadf977b463e8ad289fe28ed8ff84d"
+                      "size":  106529,
+                      "sha256":  "c91419dccfdb639b44d5b03d0e54574090f7b90a11282d2a49522eac8f6aa971"
                   },
                   {
                       "path":  "data/item_catalog.json",
-                      "size":  445297,
-                      "sha256":  "a4b1e5dfc41202a0607c2fb3dd4fae74fd226e042995645da9e2670606afff48"
+                      "size":  445298,
+                      "sha256":  "ad552b0820116e887ced83de7c8582e4921aa49cf397195778bca61f6a5d9b93"
                   },
                   {
                       "path":  "data/items_sprite.jpg",
@@ -163,8 +163,8 @@
                   },
                   {
                       "path":  "data/quest_guides.json",
-                      "size":  138468,
-                      "sha256":  "d2f4428d650afb521f8ae91461d494422a1153534eddc5a8f06fcaf9c5d94ca9"
+                      "size":  138469,
+                      "sha256":  "4af19307ad9855a270ecb202aaaa4da999f461037de351a721d78aaa514b2fa7"
                   }
               ]
 }
