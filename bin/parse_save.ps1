@@ -221,7 +221,7 @@ function Parse-SingleSave {
     if ((-not $ForceParse) -and (Test-Path $parsedJsonPath)) {
         try {
             $cachedObj = [System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json
-            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 17) {
+            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 18) {
                 return $cachedObj
             }
         } catch {}
@@ -547,10 +547,33 @@ function Parse-SingleSave {
         "3a0351bd-0b2f-4fbf-84a6-30ad80bb3100" = "莱埃泽尔 (营地)"
         "159cdf9e-6665-4450-9375-8494e233b0e4" = "威尔 (营地)"
         "7ea87604-e604-4a6d-a7ac-b7b2f293c000" = "威尔 (营地)"
+        "c774d764-4a17-48dc-b470-32ace9ce447d" = "威尔 (营地)"
         "7628bc0e-52b8-42a7-856a-13a6fd413323" = "哈尔辛 (营地)"
         "25721313-0c15-4935-8176-9f134385451b" = "明萨拉 (营地)"
         "91b6b200-7d00-4d62-8dc9-99e8339dfa1a" = "贾希拉 (营地)"
         "0de603c5-42e2-4811-9dad-f652de080eba" = "明斯克 (营地)"
+        # 12 Withers Hirelings (Entity & Stats Template UUIDs)
+        "7bed07ee-d1db-498d-bbfd-600ddf04676e" = "埃尔德拉·卢斯琳 (雇佣兵)"
+        "aa621720-3722-43e2-98ca-4feb12c238fc" = "埃尔德拉·卢斯琳 (雇佣兵)"
+        "4d3c9cb3-ca34-46ba-9c81-44081270bfde" = "布里安娜·亮脊 (雇佣兵)"
+        "85b629ca-bcb9-4729-8400-615dc97e7a76" = "布里安娜·亮脊 (雇佣兵)"
+        "12e541ac-1eb3-4b8c-a8b8-95263e30b217" = "泽努斯·菲尔塞尔 (雇佣兵)"
+        "49f522f8-9ac9-431e-ab39-a45e38e222c2" = "达丹 (雇佣兵)"
+        "d61d12ad-dc80-4805-8c6e-fb876da196cd" = "瓦兰娜·繁日 (雇佣兵)"
+        "d9401d40-453b-4512-84ee-d1c6ab29afea" = "瓦兰娜·繁日 (雇佣兵)"
+        "0b149cab-4438-467a-953d-8697535b953d" = "辛娜·吉斯 (雇佣兵)"
+        "481bdfb0-104b-4f30-9ec0-dbc09d8bc502" = "辛娜·吉斯 (雇佣兵)"
+        "244e782b-a99c-444a-bd8d-d356c26c2902" = "科兹 (雇佣兵)"
+        "0488a406-402c-4bd1-ba38-63b28c112d8d" = "维里尔·文基尔 (雇佣兵)"
+        "15e83382-c44d-447d-874e-5426e8ed7694" = "维里尔·文基尔 (雇佣兵)"
+        "e4818484-7ee4-466b-82b3-60bbd7b2ff8f" = "玛达拉·死眼 (雇佣兵)"
+        "6df14611-1da5-4f2a-9300-ff74778d49b4" = "玛达拉·死眼 (雇佣兵)"
+        "097aa418-eda5-47f9-867f-29a4339be03e" = "杰斯林 (雇佣兵)"
+        "1215e534-4fe5-4ea1-a449-8f2307e1939c" = "杰斯林 (雇佣兵)"
+        "ee3f1f8d-f2d1-43f2-aba0-72cacafce03c" = "克莉·德里克 (雇佣兵)"
+        "8864a654-b9fa-4513-8a77-7fc50e2b3647" = "克莉·德里克 (雇佣兵)"
+        "2c8c93f0-898b-42d6-b2ca-cf4922852632" = "福泽朗普爵士 (雇佣兵)"
+        "3d24f5eb-7220-4e00-bc02-3e6ac819ac26" = "福泽朗普爵士 (雇佣兵)"
     }
 
     $anchors = New-Object System.Collections.ArrayList
@@ -561,16 +584,17 @@ function Parse-SingleSave {
         $ccIdx++
     }
     foreach ($rc in $rawChars) {
+        if ($rc.lvl -eq "SYS_Hirelings") { continue }
         # Skip if already matching active party position
         $isActive = $false
         foreach ($pa in $partyAnchors) {
             if ((Get-Dist3 $rc.pos $pa.pos) -lt 0.2) { $isActive = $true; break }
         }
         if ($isActive) { continue }
-        # Check if near any Camp Chest (within 55 units) and either known companion template or playable character
+        # Check if near any Camp Chest (within 90 units for large Act 2/3 camps) and known companion/hireling template
         $nearCamp = $false
         foreach ($cc in $campChests) {
-            if ((Get-Dist3 $rc.pos $cc.pos) -lt 55.0) { $nearCamp = $true; break }
+            if ((Get-Dist3 $rc.pos $cc.pos) -lt 90.0) { $nearCamp = $true; break }
         }
         if ($nearCamp) {
             $lbl = $null
@@ -1086,7 +1110,7 @@ function Parse-SingleSave {
     $honourIntact = $isHonourRule -and (-not $disabledSingleSave) -and (-not $hasDishonor)
 
     $result = [ordered]@{
-        schemaVersion = 17
+        schemaVersion = 18
         cacheKey = $key
         saveName = $saveInfo."Save Name"
         folderName = $fi.Directory.Name
