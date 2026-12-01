@@ -1890,7 +1890,7 @@
                       <div class="item-card-sub notranslate" translate="no">
                         <span class="ui-pill ui-pill-slot" style="padding:1px 6px;font-size:10.5px;">{{ it.slot }}</span>
                         <span v-if="it.en" class="notranslate" translate="no">{{ it.en }}</span>
-                        <span v-if="it.aka" style="color:var(--tx-dim);font-size:11px;">（别称：{{ it.aka }}）</span>
+                        <span v-if="it.aka && filterKeyword && filterKeyword.trim()" style="color:var(--tx-gold);font-size:11px;">（别称：{{ it.aka }}）</span>
                         <a v-if="it.en" class="wiki-lnk notranslate" translate="no" :href="getWikiUrl(it.en)" target="_blank" rel="noopener">Wiki ↗</a>
                       </div>
 

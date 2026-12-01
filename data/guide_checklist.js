@@ -547,7 +547,7 @@ window.__BG3_GUIDE_CHECKLIST__ = {
                                                       "stats":  [
                                                                     "MAG_Bhaalist_Armor"
                                                                 ],
-                                                      "where":  "谋杀裁判所成亵渎刺客购买；善良线不杀小象白嫖：非邪念队友对话召出受害者幽灵后停住，切盗贼云雾术扒窃幽灵（杀小象前商人未刷出）",
+                                                      "where":  "谋杀裁判所成亵渎刺客购买；善良线非邪念队友停审判对话偷受害者幽灵",
                                                       "core":  true
                                                   },
                                                   {
@@ -986,7 +986,7 @@ window.__BG3_GUIDE_CHECKLIST__ = {
                                                                     "MAG_Critical_Force_Gloves",
                                                                     "MAG_BG_OfTheMasters_Legacy_Gauntlet"
                                                                 ],
-                                                      "where":  "谋杀裁判所回响购买/善良线停审判对话偷幽灵（旧译火热之欲手套）/ 九号熔炉戴摩（大师的遗产）"
+                                                      "where":  "谋杀裁判所购买/偷幽灵（旧译火热之欲手套）/ 九号熔炉戴摩（大师的遗产）"
                                                   },
                                                   {
                                                       "slot":  "副手(云巨人流)",

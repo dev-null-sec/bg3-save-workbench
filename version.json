@@ -89,8 +89,8 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  359391,
-                      "sha256":  "cfe3c9c8d90eb04a8b7bb699aacbfc62473e77c6caa764e8d4b431803c6c7ca9"
+                      "size":  359433,
+                      "sha256":  "75e3c9a2a2f228279f65682c89e441ee890fad474308a227054755edd0312479"
                   },
                   {
                       "path":  "README.md",
@@ -129,8 +129,8 @@
                   },
                   {
                       "path":  "data/catalog.js",
-                      "size":  447589,
-                      "sha256":  "49d4779f424ebb7a35b7c24b722b7badab2d2ce28bf0087952293d8082dd3448"
+                      "size":  446130,
+                      "sha256":  "fbeead1709cb3555ca4219e8dcede3fe74fdaf521e0ac55aecd393d65e243b30"
                   },
                   {
                       "path":  "data/demo_snapshot.js",
@@ -144,18 +144,18 @@
                   },
                   {
                       "path":  "data/guide_checklist.js",
-                      "size":  106749,
-                      "sha256":  "ed14a0de2541fa91b0d69400cfbc9e140d0edb8c6951c6e10d128f5a87aa7c40"
+                      "size":  106629,
+                      "sha256":  "bee1e2b6afdff0e0d5fdeddb178f43de018c3f12bebb38d67746251a593d5ce9"
                   },
                   {
                       "path":  "data/guide_checklist.json",
-                      "size":  106715,
-                      "sha256":  "44cdf7070350099c4b4247e98a672444a39c02e3406ebce673dabbcc94c22941"
+                      "size":  106595,
+                      "sha256":  "34f78bf71bf1a5cbbf608c8403fb3ecb176a568b91f10adadf5c83be864310d7"
                   },
                   {
                       "path":  "data/item_catalog.json",
-                      "size":  447563,
-                      "sha256":  "d666dd8c47eea323ae0f8f3b8c2e0e3ff24efb56c1baacf3ccf45d0ab2f319e5"
+                      "size":  446104,
+                      "sha256":  "ece3f9de55a336e1725f16af00983e743b2603ef1acb4ae4a838d37d5ab36fb3"
                   },
                   {
                       "path":  "data/items_sprite.jpg",
@@ -164,13 +164,13 @@
                   },
                   {
                       "path":  "data/quest_guides.js",
-                      "size":  139330,
-                      "sha256":  "0bde4b26c0b65cb1028c1605bf828991793944dfd622ddc54781216f4696872f"
+                      "size":  139214,
+                      "sha256":  "42eed1c72108492a295dc1678ca80ebb7de4f1b8dbe5158b8e1b16fbf7f856c1"
                   },
                   {
                       "path":  "data/quest_guides.json",
-                      "size":  139299,
-                      "sha256":  "fdb3785479ad8aa205469b49fe6e7a979a9a1951223f0aae59da0ee6321d3137"
+                      "size":  139183,
+                      "sha256":  "58e31afa209211bb36cfd430ad93bbdc73ee1840d749bb2e8b4a66d56e6f2cca"
                   }
               ]
 }
