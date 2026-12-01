@@ -1825,7 +1825,7 @@
             <n-gi :class="{ 'filter-engaged': filterSlot !== 'ALL' }"><n-select v-model:value="filterSlot" :options="slotFilterOptions" size="small" :consistent-menu-width="false" /></n-gi>
             <n-gi :class="{ 'filter-engaged': filterOwn !== 'ALL' }"><n-select v-model:value="filterOwn" :options="ownFilterOptions" size="small" :consistent-menu-width="false" /></n-gi>
             <n-gi :class="{ 'filter-engaged': !!(filterKeyword && filterKeyword.trim()) }">
-              <n-input v-model:value="filterKeyword" size="small" clearable placeholder="搜索装备名/拼音/缩写(如 xjyj)/出处/ID...">
+              <n-input v-model:value="filterKeyword" size="small" clearable placeholder="搜索装备名/旧译名/拼音/缩写(如 xjyj)/出处/ID...">
                 <template #prefix><l-icon name="Search" :size="13" /></template>
               </n-input>
             </n-gi>
@@ -1890,6 +1890,7 @@
                       <div class="item-card-sub notranslate" translate="no">
                         <span class="ui-pill ui-pill-slot" style="padding:1px 6px;font-size:10.5px;">{{ it.slot }}</span>
                         <span v-if="it.en" class="notranslate" translate="no">{{ it.en }}</span>
+                        <span v-if="it.aka" style="color:var(--tx-dim);font-size:11px;">（别称：{{ it.aka }}）</span>
                         <a v-if="it.en" class="wiki-lnk notranslate" translate="no" :href="getWikiUrl(it.en)" target="_blank" rel="noopener">Wiki ↗</a>
                       </div>
 
@@ -4374,8 +4375,8 @@
           if (filterOwn.value === "OWNED" && !isOwned) return false;
           if (filterOwn.value === "WORLD" && (isOwned || it._own.world.length === 0)) return false;
           if (kw) {
-            const raw = `${it.zh} ${it.en || ""} ${it.id} ${it.slot} ${it.effect} ${it.desc} ${it.source} ${it.coords || ""} ${it.note} ${it.tags.join(" ")} ${it._routeTag || ""}`;
-            if (!matchesKeyword(kw, raw, [it.zh, it.en || "", it.slot, it.tags.join(" "), it.source])) return false;
+            const raw = `${it.zh} ${it.aka || ""} ${it.en || ""} ${it.id} ${it.slot} ${it.effect} ${it.desc} ${it.source} ${it.coords || ""} ${it.note} ${it.tags.join(" ")} ${it._routeTag || ""}`;
+            if (!matchesKeyword(kw, raw, [it.zh, it.aka || "", it.en || "", it.slot, it.tags.join(" "), it.source])) return false;
           }
           return true;
         });
@@ -4545,8 +4546,8 @@
           if (filterOwn.value === "WORLD" && (isOwned || it._own.world.length === 0)) return;
           if (kw) {
             const vStr = itemVendors.map(v => v.vendor).join(" ");
-            const raw = `${it.zh} ${it.en || ""} ${it.id} ${it.slot} ${it.source} ${vStr} ${it.tags.join(" ")}`;
-            if (!matchesKeyword(kw, raw, [it.zh, it.en || "", vStr, it.source])) return;
+            const raw = `${it.zh} ${it.aka || ""} ${it.en || ""} ${it.id} ${it.slot} ${it.source} ${vStr} ${it.tags.join(" ")}`;
+            if (!matchesKeyword(kw, raw, [it.zh, it.aka || "", it.en || "", vStr, it.source])) return;
           }
           itemVendors.forEach(v => {
             if (activeAct.value !== "ALL" && v.act !== activeAct.value) return;
@@ -5416,8 +5417,8 @@
             if (slotPicker.actFilter === "ACT2" && !rowActs.some(a => ["序章", "第一幕", "第1.5幕", "第二幕"].includes(a))) return false;
             if (slotPicker.actFilter === "ACT3" && !rowActs.includes("第三幕")) return false;
             if (kw) {
-              const raw = `${row.zh} ${row.en || ""} ${row.id} ${row.effect || ""} ${row.source || ""} ${row.act} ${(row.tags || []).join(" ")}`;
-              if (!matchesKeyword(kw, raw, [row.zh, row.en || "", row.effect || "", row.source || ""])) return false;
+              const raw = `${row.zh} ${row.aka || ""} ${row.en || ""} ${row.id} ${row.effect || ""} ${row.source || ""} ${row.act} ${(row.tags || []).join(" ")}`;
+              if (!matchesKeyword(kw, raw, [row.zh, row.aka || "", row.en || "", row.effect || "", row.source || ""])) return false;
             }
             return true;
           })
