@@ -695,7 +695,6 @@
                "updateCheckBtn":  "Check Updates",
                "updateDescIncremental":  "Incremental sync only fetches SHA-256 changed files and never overwrites your custom tags (user_tags.json) or save caches.",
                "updateDescOffline":  "Update server unreachable right now; all local read-only inspection features remain fully operational.",
-               "updateDescLive":  "Windows Local Edition supports one-click incremental online updates right inside the UI.",
                "updateDescWeb":  "Web Edition always serves the latest release on page refresh.",
                "updateAppliedTitle":  "Successfully updated to v{ver}!",
                "updateNeedsRestart":  "Local server scripts were updated—close the terminal window and re-launch \u003cb\u003e启动存档工作台.bat\u003c/b\u003e to apply.",
@@ -919,7 +918,15 @@
                "missingElixir":  "No Elixir: ",
                "questTriggerLabel":  "Trigger: ",
                "missingAid":  "Missing Aid: ",
-               "questTipLabel":  "Honour Tip: "
+               "questTipLabel":  "Honour Tip: ",
+               "updateNowFullAuto":  "⚡ One-Click Full Package Upgrade",
+               "updateAutoRestarting":  "Updated cleanly! Local server is restarting automatically — page will reload in a moment...",
+               "updateAutoZipReady":  "This release includes structural/backend changes. Click right to download and apply automatically while keeping your profile \u0026 cache:",
+               "updStageVerifying":  "Verifying SHA-256 \u0026 extracting...",
+               "updStageApplying":  "Applying files safely...",
+               "updateDescLive":  "Local mode supports one-click online updates (incremental sync or automatic full-ZIP self-upgrade) while preserving your profile \u0026 cache.",
+               "updStageChecking":  "Checking update manifest...",
+               "updStageDownloading":  "Downloading update package..."
            },
     "enums":  {
                   "acts":  {

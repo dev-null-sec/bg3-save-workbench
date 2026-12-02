@@ -9,16 +9,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.4.0"></script>
-  <script src="data/guide_checklist.js?v=2.4.0"></script>
-  <script src="data/builds_db.js?v=2.4.0"></script>
-  <script src="data/quest_guides.js?v=2.4.0"></script>
-  <script src="data/achievements.js?v=2.4.0"></script>
-  <script src="data/maps_meta.js?v=2.4.0"></script>
-  <script src="data/story_romance.js?v=2.4.0"></script>
-  <script src="data/i18n_en.js?v=2.4.0"></script>
-  <script src="data/version.js?v=2.4.0"></script>
-  <script src="data/demo_snapshot.js?v=2.4.0"></script>
+  <script src="data/catalog.js?v=2.4.1"></script>
+  <script src="data/guide_checklist.js?v=2.4.1"></script>
+  <script src="data/builds_db.js?v=2.4.1"></script>
+  <script src="data/quest_guides.js?v=2.4.1"></script>
+  <script src="data/achievements.js?v=2.4.1"></script>
+  <script src="data/maps_meta.js?v=2.4.1"></script>
+  <script src="data/story_romance.js?v=2.4.1"></script>
+  <script src="data/i18n_en.js?v=2.4.1"></script>
+  <script src="data/version.js?v=2.4.1"></script>
+  <script src="data/demo_snapshot.js?v=2.4.1"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -2271,8 +2271,8 @@
         </n-tag>
       </div>
       <n-space :size="6" align="center">
-        <n-button v-if="isLive && !updateState.requiresFullZip" size="tiny" type="primary" :loading="updateState.applying" @click="applyOnlineUpdate">
-          {{ t('updateNow', '⚡ 一键在线更新') }}
+        <n-button v-if="isLive && (!updateState.requiresFullZip || updateState.supportsZipSelfUpdate)" size="tiny" type="primary" :loading="updateState.applying" @click="applyOnlineUpdate">
+          {{ updateState.applying ? `${updateState.progress}%` : (updateState.requiresFullZip ? t('updateNowFullAuto', '⚡ 一键升级完整包') : t('updateNow', '⚡ 一键在线更新')) }}
         </n-button>
         <n-button size="tiny" secondary @click="openUpdateModal">{{ t('viewChanges', '查看更新内容') }}</n-button>
         <n-button size="tiny" quaternary @click="dismissUpdateBanner">{{ t('later', '稍后') }}</n-button>
@@ -4732,9 +4732,30 @@
         </n-button>
       </div>
 
+      <!-- Live Download & Apply Progress Bar -->
+      <div v-if="updateState.applying" style="margin-bottom:12px;padding:10px 12px;border-radius:7px;background:rgba(212,167,84,0.08);border:1px solid rgba(212,167,84,0.35);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;margin-bottom:6px;">
+          <strong style="color:var(--tx-gold-hi);">{{ updateProgressLabel }}</strong>
+          <span class="mono tabular" style="color:var(--tx-sub);">{{ updateProgressSizeText }}</span>
+        </div>
+        <n-progress
+          type="line"
+          :percentage="updateState.progress"
+          :indicator-placement="'inside'"
+          :height="14"
+          processing
+          :color="isLightTheme ? '#b58024' : '#d4a754'"
+          :rail-color="isLightTheme ? '#dde2eb' : '#1b2130'"
+        />
+        <div v-if="updateState.progressFile" class="mono" style="margin-top:5px;font-size:11px;color:var(--tx-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+          {{ updateState.progressFileTotal > 0 ? `[${updateState.progressFileIndex}/${updateState.progressFileTotal}] ` : '' }}{{ updateState.progressFile }}
+        </div>
+      </div>
+
       <!-- Update Apply Success Banner -->
       <n-alert v-if="updateState.appliedOk" type="success" size="small" style="margin-bottom:12px;" :title="t('updateAppliedTitle', '已成功更新至 v{ver}', { ver: updateState.appliedVersion }) + ' (' + updateState.appliedFiles.length + ')'">
-        <div v-if="updateState.needsRestart" style="font-size:12px;" v-html="t('updateNeedsRestart', '本次包含本地服务脚本更新，请关闭终端窗口后重新双击 <b>启动存档工作台.bat</b> 生效。')"></div>
+        <div v-if="updateState.autoRestarting" style="font-size:12px;">{{ t('updateAutoRestarting', '本地服务正在自动重启加载新脚本，页面将在数秒后自动刷新...') }}</div>
+        <div v-else-if="updateState.needsRestart" style="font-size:12px;" v-html="t('updateNeedsRestart', '本次包含本地服务脚本更新，请关闭终端窗口后重新双击 <b>启动存档工作台.bat</b> 生效。')"></div>
         <div v-else style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;">
           <span style="font-size:12px;">{{ t('updateHotReloadReady', '全部页面与图鉴数据已热更新完成，点击右侧立即刷新生效！') }}</span>
           <n-button size="tiny" type="primary" @click="reloadAfterUpdate">{{ t('updateReloadBtn', '立即刷新页面') }}</n-button>
@@ -4758,7 +4779,10 @@
       <!-- Action Buttons when Update Available -->
       <div v-if="updateState.hasUpdate && !updateState.appliedOk" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;padding:10px 12px;border-radius:7px;background:rgba(52,211,153,0.07);border:1px solid rgba(52,211,153,0.3);">
         <div style="font-size:12px;color:var(--tx-green);">
-          <template v-if="updateState.requiresFullZip">
+          <template v-if="updateState.requiresFullZip && isLive && updateState.supportsZipSelfUpdate">
+            {{ t('updateAutoZipReady', '该版本含新结构或底层升级，点击右侧即可自动下载整合包并保留个人配置完成升级：') }}
+          </template>
+          <template v-else-if="updateState.requiresFullZip">
             {{ t('updateRequiresZip', '该版本需要重新下载完整整合包，请前往 GitHub Release 获取。') }}
           </template>
           <template v-else-if="isLive">
@@ -4769,8 +4793,8 @@
           </template>
         </div>
         <n-space :size="8">
-          <n-button v-if="isLive && !updateState.requiresFullZip" type="primary" size="small" :loading="updateState.applying" @click="applyOnlineUpdate">
-            {{ t('updateNow', '⚡ 一键在线更新') }}
+          <n-button v-if="isLive && (!updateState.requiresFullZip || updateState.supportsZipSelfUpdate)" type="primary" size="small" :loading="updateState.applying" @click="applyOnlineUpdate">
+            {{ updateState.requiresFullZip ? t('updateNowFullAuto', '⚡ 一键下载完整包并升级') : t('updateNow', '⚡ 一键在线更新') }}
           </n-button>
           <a v-if="updateState.remote && updateState.remote.releaseUrl" :href="updateState.remote.releaseUrl" target="_blank" rel="noopener" style="text-decoration:none;">
             <n-button size="small" secondary>{{ t('updateGithubBtn', '前往 GitHub Release') }}</n-button>
@@ -5567,7 +5591,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.4.0";
+  const APP_FALLBACK_VERSION = "2.4.1";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -6447,6 +6471,7 @@
         offline: false,
         hasUpdate: false,
         requiresFullZip: false,
+        supportsZipSelfUpdate: false,
         remoteVersion: "",
         changedCount: 0,
         changedBytes: 0,
@@ -6457,7 +6482,30 @@
         appliedVersion: "",
         appliedFiles: [],
         needsRestart: false,
+        autoRestarting: false,
+        progress: 0,
+        progressStage: "",
+        progressFile: "",
+        progressFileIndex: 0,
+        progressFileTotal: 0,
+        progressLoadedBytes: 0,
+        progressTotalBytes: 0,
         errorMsg: ""
+      });
+      const updateProgressLabel = computed(() => {
+        const st = updateState.progressStage;
+        if (st === "checking") return t("updStageChecking", "正在校验更新清单...");
+        if (st === "verifying") return t("updStageVerifying", "正在校验 SHA-256 与解压...");
+        if (st === "applying") return t("updStageApplying", "正在安全写入本地文件...");
+        return t("updStageDownloading", "正在下载更新文件...");
+      });
+      const updateProgressSizeText = computed(() => {
+        const loaded = Number(updateState.progressLoadedBytes) || 0;
+        const total = Number(updateState.progressTotalBytes) || 0;
+        const fmt = (b) => b >= 1048576 ? (b / 1048576).toFixed(2) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+        if (loaded <= 0 && total <= 0) return `${updateState.progress || 0}%`;
+        if (total > 0) return `${fmt(loaded)} / ${fmt(total)} (${updateState.progress || 0}%)`;
+        return `${fmt(loaded)} (${updateState.progress || 0}%)`;
       });
       const showWhatsNewBanner = computed(() => {
         if (updateState.hasUpdate) return false;
@@ -6503,6 +6551,7 @@
           updateState.offline = false;
           updateState.hasUpdate = !!j.hasUpdate;
           updateState.requiresFullZip = !!j.requiresFullZip;
+          updateState.supportsZipSelfUpdate = !!j.supportsZipSelfUpdate;
           updateState.remoteVersion = j.remoteVersion || "";
           updateState.changedCount = Number(j.changedCount) || 0;
           updateState.changedBytes = Number(j.changedBytes) || 0;
@@ -6523,17 +6572,76 @@
         updateState.applying = true;
         updateState.errorMsg = "";
         updateState.appliedOk = false;
+        updateState.progress = 2;
+        updateState.progressStage = "checking";
+        updateState.progressFile = "";
+        updateState.progressFileIndex = 0;
+        updateState.progressFileTotal = 0;
+        updateState.progressLoadedBytes = 0;
+        updateState.progressTotalBytes = 0;
+        updateState.modalOpen = true;
         try {
-          const r = await fetch("/api/update/apply", { method: "POST" });
-          const j = await r.json();
-          if (!j.ok) throw new Error(j.error || t("errUpdateGeneric", "更新失败"));
+          const r = await fetch("/api/update/apply?stream=1", { method: "POST" });
+          let finalResult = null;
+          if (r.body && typeof r.body.getReader === "function") {
+            const reader = r.body.getReader();
+            const decoder = new TextDecoder("utf-8");
+            let buf = "";
+            const handleLine = (rawLine) => {
+              const ln = rawLine.trim();
+              if (!ln) return;
+              const ev = JSON.parse(ln);
+              if (ev.type === "progress") {
+                if (typeof ev.percent === "number") updateState.progress = Math.max(0, Math.min(100, ev.percent));
+                if (ev.stage) updateState.progressStage = ev.stage;
+                if (ev.file !== undefined) updateState.progressFile = ev.file || "";
+                updateState.progressFileIndex = Number(ev.fileIndex) || 0;
+                updateState.progressFileTotal = Number(ev.fileTotal) || 0;
+                updateState.progressLoadedBytes = Number(ev.loadedBytes) || 0;
+                updateState.progressTotalBytes = Number(ev.totalBytes) || 0;
+              } else if (ev.type === "error" || ev.ok === false) {
+                throw new Error(ev.error || t("errUpdateGeneric", "更新失败"));
+              } else if (ev.type === "done" || ev.ok === true) {
+                finalResult = ev;
+              }
+            };
+            while (true) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              buf += decoder.decode(value, { stream: true });
+              const lines = buf.split("\n");
+              buf = lines.pop() || "";
+              for (const ln of lines) handleLine(ln);
+            }
+            if (buf.trim()) handleLine(buf);
+          } else {
+            finalResult = await r.json();
+          }
+          const j = finalResult;
+          if (!j || !j.ok) throw new Error((j && j.error) || t("errUpdateGeneric", "更新失败"));
+          updateState.progress = 100;
           updateState.appliedOk = true;
           updateState.appliedVersion = j.updatedVersion || updateState.remoteVersion;
           updateState.appliedFiles = Array.isArray(j.updatedFiles) ? j.updatedFiles : [];
           updateState.needsRestart = !!j.needsRestart;
+          updateState.autoRestarting = !!j.autoRestarting;
           updateState.hasUpdate = false;
           updateState.modalOpen = true;
           message.success(t("toastUpdateOk", `成功更新至 v${updateState.appliedVersion}！`, { ver: updateState.appliedVersion }));
+          if (j.autoRestarting) {
+            setTimeout(async () => {
+              for (let attempt = 0; attempt < 20; attempt++) {
+                try {
+                  const pr = await fetch("/version.json?t=" + Date.now());
+                  if (pr.ok) {
+                    reloadAfterUpdate();
+                    return;
+                  }
+                } catch {}
+                await new Promise(res => setTimeout(res, 600));
+              }
+            }, 900);
+          }
         } catch (e) {
           updateState.errorMsg = t("toastUpdateErr", "在线更新失败：" + (e.message || e), { err: e.message || e });
           updateState.modalOpen = true;
@@ -10348,6 +10456,7 @@
         msPermaStats, filteredPermaBonuses, msNodeStats, filteredMilestonesByAct,
         filteredMaterialsIron, filteredMaterialsTadpole, isTadpoleWorldMatch, msMatStats, msAllBossTips, filteredBossTips,
         localVersion, localVersionMeta, updateState, showWhatsNewBanner, activeAnnouncement,
+        updateProgressLabel, updateProgressSizeText,
         openUpdateModal, closeUpdateModal, dismissUpdateBanner, markCurrentVersionSeen,
         checkForUpdates, applyOnlineUpdate, reloadAfterUpdate,
         toggleAchCheck, toggleAchPin, isAchRowExpanded, toggleAchRow, setAllAchExpanded, resetAchGroup,

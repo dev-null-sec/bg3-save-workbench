@@ -34,7 +34,7 @@ Open the [Online Companion](https://dev-null-sec.github.io/bg3-save-workbench/) 
 ### 2. Windows Local Save Reader (Live `.lsv` Analysis)
 1. Install the [.NET 8 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) (or run `winget install Microsoft.DotNet.Runtime.8`).
 2. Grab `bg3-save-workbench-vX.Y.Z-win.zip` from [Latest Release](../../releases/latest), extract it, and double-click **`启动存档工作台.bat`**.
-   - **Auto-Updates**: `v2.3.0+` supports one-click in-app incremental updates right from the top banner (`v2.2.x` and earlier should re-download the latest ZIP once due to the updated Patch 8 story parser).
+   - **Auto-Updates (`v2.4.1+`)**: Built-in one-click online updater automatically falls back across GitHub Pages and `raw.githubusercontent.com`, supports both incremental SHA-256 syncs and full-ZIP self-upgrades (preserving `cache/` and `data/user_profile.json` / `user_tags.json`), and auto-restarts/reloads when local scripts update (`v2.4.0` users can upgrade to `v2.4.1` in-app directly; `v2.3.x` and older should extract the latest ZIP once).
 3. Keep the tab open on a second monitor — hitting **`F5`** (or overwriting Honour Mode) refreshes your latest progress silently after ~1.5s. If your saves are outside the default folder, set `BG3_SAVE_DIR` before launching.
 
 ---

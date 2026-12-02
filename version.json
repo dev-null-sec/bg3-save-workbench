@@ -1,26 +1,32 @@
 {
-    "version":  "2.4.0",
-    "tag":  "v2.4.0",
+    "version":  "2.4.1",
+    "tag":  "v2.4.1",
     "releasedAt":  "2026-12-02",
-    "requiresFullZip":  true,
+    "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "完整英文国际化、双语品牌统一与在线更新白名单扩充",
-    "titleEn":  "Full English Localization, Unified Bilingual Branding \u0026 EN Docs",
+    "title":  "自适应自动更新器（支持进度条、全量包自升级与自动重启）",
+    "titleEn":  "Streaming Auto-Updater with Progress Bar, Full-ZIP Self-Upgrade \u0026 Auto-Restart",
     "highlights":  [
-                       "新增完整英文界面与游戏术语翻译（`data/i18n_en.json` / `data/i18n_en.js`），支持浏览器语言自动识别与顶部「🌐 EN / 中文」无刷新实时切换，覆盖全部 9 个主标签页、筛选选项、47 张互动大地图、568 件装备、158 条任务攻略、23 套荣誉 BD、118 项营地长休事件与成就监控。",
-                       "统一双语正式名称：中文定名为《博德之门3》读档查漏助手，英文定名为 BG3 Save Companion；同步新增英文文档 `README.en.md`，并支持战报 HTML 与版本历史弹窗的双语输出。",
-                       "存档解析脚本升至 `schemaVersion = 20`，补充角色、子职、地区、传送点、灵药、永久状态、任务日志及 15 人提夫林监测的英文字段，同时修复 `OrderedDictionary.ContainsKey` 引发的解析与 `/api/diff` 增量对比报错。",
-                       "修正 `ARM_BootsOfSpeed`（速度之靴）部位分类不一致导致的下拉重复项，并补齐 `data/game_dict.json` 中 22 条此前缺少英文文本的任务步骤描述。"
+                       "放宽 `bin/server.ps1` 更新白名单为目录+扩展名安全边界检查（显式隔离 `cache/`、`user_profile.json`、`user_tags.json` 与 `snapshot.js`），后续新增地图、词典或语言包均可直接增量更新。",
+                       "为 `/api/update/apply` 新增完整整合包（`zipUrl`）自动下载、SHA-256 校验与保留个人配置原地覆盖能力，不再因需要全量包而强制用户回 GitHub 手动下载覆盖；同步增加 `raw.githubusercontent.com` 多源下载回退与实时流式进度条（NDJSON + 前端百分比/容量展示）。",
+                       "更新 `启动存档工作台.bat` 支持退出码 `42` 无弹窗自动重启，前端在后端自更新脚本后自动轮询重连并刷新页面。"
                    ],
     "highlightsEn":  [
-                         "Added full idiomatic English localization (`data/i18n_en.json` / `data/i18n_en.js`) with browser-language auto-detection and instant switching across all 9 tabs, filter menus, 47 interactive maps, 568 gear items, 158 quest guides, 23 Honour builds, 118 camp events, and achievement audits.",
-                         "Unified official bilingual branding as BG3 Save Companion (`《博德之门3》读档查漏助手`), added `README.en.md`, and localized sanitized HTML report exports and changelog modals.",
-                         "Upgraded `bin/parse_save.ps1` to `schemaVersion = 20` with English metadata for companions, subclasses, regions, waypoints, elixirs, permanent buffs, quest logs, and tiefling monitoring rows, and fixed an `OrderedDictionary.ContainsKey` error affecting live parsing and `/api/diff`.",
-                         "Fixed `Boots of Speed` (`ARM_BootsOfSpeed`) slot inconsistency to remove duplicate dropdown options, and filled 22 missing English quest step descriptions in `data/game_dict.json`."
+                         "Replaced hardcoded filename update allowlist in `bin/server.ps1` with path-traversal-safe directory and extension checks (preserving `cache/`, `user_profile.json`, `user_tags.json`, and `snapshot.js`) so future data packs and assets sync incrementally without blocking.",
+                         "Added in-app full-ZIP self-upgrade support via `zipUrl`, automatic fallback to `raw.githubusercontent.com`, and real-time NDJSON streaming download/apply progress in the Update modal.",
+                         "Added automatic backend restart handling (`exit 42` in `启动存档工作台.bat` without opening duplicate tabs) with frontend health-poll auto-reload after script updates."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.4.0",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.4.0/bg3-save-workbench-v2.4.0-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.4.1",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.4.1/bg3-save-workbench-v2.4.1-win.zip",
     "history":  [
+                    {
+                        "version":  "2.4.1",
+                        "date":  "2026-12-02",
+                        "title":  "自适应自动更新器（支持进度条、全量包自升级与自动重启）",
+                        "titleEn":  "Streaming Auto-Updater with Progress Bar, Full-ZIP Self-Upgrade \u0026 Auto-Restart",
+                        "summary":  "新增下载进度条、自动拉取整包原地覆盖、通用安全路径规则与脚本更新自动重启。",
+                        "summaryEn":  "Added real-time update progress bar, automatic full-ZIP self-upgrade, path-safe allowlist, raw fallback, and auto-restart via launcher bat."
+                    },
                     {
                         "version":  "2.4.0",
                         "date":  "2026-12-02",
@@ -169,18 +175,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  572827,
-                      "sha256":  "b028479f3f19db622a8bf1f719fb395de6233dd130e61814eeca6ef7836d6e96"
+                      "size":  578945,
+                      "sha256":  "67dd8008acc30dccc56ea756340197adc43ea5f2ff8f85380757c9fe6caac864"
                   },
                   {
                       "path":  "README.md",
-                      "size":  8762,
-                      "sha256":  "6ee907f8d39b8b3ca6ae556acf54bd1ede69316ef057c17df5613353ed943682"
+                      "size":  8938,
+                      "sha256":  "f14ed3105b837a39c9b04a77f0ac5f49cdcb99f8939f7fd5fa940c7f3259755c"
                   },
                   {
                       "path":  "README.en.md",
-                      "size":  6645,
-                      "sha256":  "2126198c6c214821c5a853cdc4b3fb68b1f90a9d37669695a75dc2741fedb54c"
+                      "size":  6887,
+                      "sha256":  "edc2f36b0545992b5738634e1035597fb50be9ff88b15b66ab9539e3b36b999b"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
@@ -189,8 +195,8 @@
                   },
                   {
                       "path":  "bin/server.ps1",
-                      "size":  39710,
-                      "sha256":  "00a509aad4d418f491aff7299d7637319ae588b1f3e3ae21c42605cb18818dec"
+                      "size":  52912,
+                      "sha256":  "89b9ba70f94f26ec8687e914b8a5c946b6e3d4294de4ad324793b9c2386f0a4b"
                   },
                   {
                       "path":  "data/achievements.js",
@@ -239,13 +245,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  1089637,
-                      "sha256":  "7dfbc5e401d5b59575288e181f2075d0e0b65b730fba2be34a070b18e34d0ed6"
+                      "size":  1090365,
+                      "sha256":  "22dff37e3eff1a78748ba7f35c523f4f642428e83d5564a9587abacd6bf35acc"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  1089611,
-                      "sha256":  "276c5776f2bfe6c1c2f71c25e927fe1a4791eeb45a1733e749fd59e1d5a23f3b"
+                      "size":  1090339,
+                      "sha256":  "4c7b3555dda650d90d48ba8247b1ac501f3244f4bd50bbf23a09bc882591c35d"
                   },
                   {
                       "path":  "data/item_catalog.json",

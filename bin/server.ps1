@@ -10,7 +10,13 @@ $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 $BinDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $RootDir = Split-Path -Parent $BinDir
 $CacheDir = Join-Path $RootDir "cache"
-$UpdateBaseUrl = "https://dev-null-sec.github.io/bg3-save-workbench"
+$UpdateBaseUrls = @(
+    "https://dev-null-sec.github.io/bg3-save-workbench",
+    "https://raw.githubusercontent.com/dev-null-sec/bg3-save-workbench/main"
+)
+$UpdateBaseUrl = $UpdateBaseUrls[0]
+$Script:RestartRequested = $false
+try { Add-Type -AssemblyName System.IO.Compression.FileSystem } catch {}
 try { [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072 } catch {}
 
 function Get-FileSha256Hex {
@@ -41,17 +47,30 @@ function Compare-SemVer {
 
 function Test-AllowedUpdateRelPath {
     param([string]$Rel)
-    if (-not $Rel -or $Rel.Contains('..') -or $Rel.StartsWith('/') -or $Rel.StartsWith('\') -or $Rel.Contains(':')) { return $false }
-    return ($Rel -match '^(index\.html|README(\.en)?\.md|version\.json|bin/(parse_save|server)\.ps1|data/(achievements|builds_db|catalog|demo_snapshot|game_dict|guide_checklist|i18n_en|item_catalog|items_sprite|maps_meta|quest_guides|story_romance|version)\.(js|json|jpg)|data/maps/[a-z0-9_-]+\.jpg)$')
+    if (-not $Rel) { return $false }
+    $norm = ($Rel -replace '\\', '/').Trim()
+    if (-not $norm -or $norm.Contains('..') -or $norm.StartsWith('/') -or $norm.Contains(':') -or $norm.Contains('//')) { return $false }
+    if ($norm -match '^(cache/|\.git/|\.agents/|\.github/|docs/)' -or $norm -match '^data/(user_profile\.json|user_tags\.json|snapshot\.js)$' -or $norm -match '\.lsv$') {
+        return $false
+    }
+    if ($norm -match '^(index\.html|README(\.en)?\.md|version\.json|LICENSE|启动存档工作台\.bat)$') {
+        return $true
+    }
+    return ($norm -match '^(bin|data|vendor)/[A-Za-z0-9_./-]+\.(ps1|js|json|css|jpg|jpeg|png|webp|svg|woff2|dll|exe|txt|md)$')
 }
 
 function Invoke-HttpDownloadBytes {
-    param([string]$Url, [int]$TimeoutMs = 15000)
+    param(
+        [string]$Url,
+        [int]$TimeoutMs = 15000,
+        [scriptblock]$OnProgress = $null
+    )
     $req = [System.Net.HttpWebRequest]::Create($Url)
     $req.Method = "GET"
     $req.Timeout = $TimeoutMs
     $req.ReadWriteTimeout = $TimeoutMs
-    $req.UserAgent = "BG3-Save-Workbench-Updater/2.1"
+    $req.AllowAutoRedirect = $true
+    $req.UserAgent = "BG3-Save-Workbench-Updater/2.4"
     # Respect HTTPS_PROXY / HTTP_PROXY env vars first, otherwise auto-use Windows system proxy (Clash/v2rayN/etc.)
     $envProxy = if ($env:HTTPS_PROXY) { $env:HTTPS_PROXY } elseif ($env:https_proxy) { $env:https_proxy } elseif ($env:HTTP_PROXY) { $env:HTTP_PROXY } elseif ($env:http_proxy) { $env:http_proxy } else { "" }
     if ($envProxy -and $envProxy -match '^https?://') {
@@ -72,13 +91,49 @@ function Invoke-HttpDownloadBytes {
         throw $we.Message
     }
     try {
+        $totalLen = [int64]$resp.ContentLength
         $st = $resp.GetResponseStream()
         $ms = New-Object System.IO.MemoryStream
         try {
-            $st.CopyTo($ms)
+            if ($null -eq $OnProgress) {
+                $st.CopyTo($ms)
+            } else {
+                $buf = New-Object byte[] 65536
+                [int64]$loaded = 0
+                $sw = [System.Diagnostics.Stopwatch]::StartNew()
+                [int64]$lastEmitMs = -250
+                while (($read = $st.Read($buf, 0, $buf.Length)) -gt 0) {
+                    $ms.Write($buf, 0, $read)
+                    $loaded += $read
+                    if (($sw.ElapsedMilliseconds - $lastEmitMs) -ge 180) {
+                        $lastEmitMs = $sw.ElapsedMilliseconds
+                        try { & $OnProgress $loaded $totalLen } catch {}
+                    }
+                }
+                try { & $OnProgress $loaded $totalLen } catch {}
+            }
             return $ms.ToArray()
         } finally { $ms.Dispose(); $st.Dispose() }
     } finally { $resp.Close() }
+}
+
+function Invoke-UpdateFetchWithFallback {
+    param(
+        [string]$RelPath,
+        [string]$QuerySuffix = "",
+        [int]$TimeoutMs = 15000,
+        [scriptblock]$OnProgress = $null
+    )
+    $lastErr = $null
+    foreach ($base in $UpdateBaseUrls) {
+        $url = "$base/$RelPath$QuerySuffix"
+        try {
+            return (Invoke-HttpDownloadBytes -Url $url -TimeoutMs $TimeoutMs -OnProgress $OnProgress)
+        } catch {
+            $lastErr = $_
+        }
+    }
+    throw $lastErr
 }
 
 # Dot-source parse_save functions by wrapping or importing? Wait: parse_save.ps1 has param() + script body, so let's import its functions cleanly via scriptblock or invoke helper.
@@ -188,7 +243,7 @@ Write-Host " 只读模式: 绝不修改任何游戏存档 (.lsv) 或游戏文件
 Write-Host " 按 Ctrl+C 或关闭此窗口即可停止服务" -ForegroundColor Gray
 Write-Host "============================================================" -ForegroundColor Yellow
 
-if (-not $NoBrowser) {
+if (-not $NoBrowser -and $env:BG3_RESTART_QUIET -ne '1') {
     Start-Process $prefix
 }
 
@@ -457,6 +512,30 @@ try {
                     Send-Response -Ctx $ctx -StatusCode 404 -ContentType "text/plain" -Bytes ($Utf8NoBom.GetBytes("Not Found"))
                 }
             }
+            elseif ($path -match '^/data/([A-Za-z0-9_./-]+\.(?:js|json|css|jpg|jpeg|png|webp|svg))$') {
+                $relData = "data/$($Matches[1])"
+                if (Test-AllowedUpdateRelPath $relData) {
+                    $dFile = Join-Path $RootDir ($relData -replace '/', '\')
+                    if (Test-Path $dFile) {
+                        $ext = [System.IO.Path]::GetExtension($dFile).ToLowerInvariant()
+                        $ct = switch ($ext) {
+                            ".js" { "application/javascript; charset=utf-8" }
+                            ".json" { "application/json; charset=utf-8" }
+                            ".css" { "text/css; charset=utf-8" }
+                            ".png" { "image/png" }
+                            ".webp" { "image/webp" }
+                            ".svg" { "image/svg+xml" }
+                            default { "image/jpeg" }
+                        }
+                        $bytes = [System.IO.File]::ReadAllBytes($dFile)
+                        Send-Response -Ctx $ctx -StatusCode 200 -ContentType $ct -Bytes $bytes
+                    } else {
+                        Send-Response -Ctx $ctx -StatusCode 404 -ContentType "text/plain" -Bytes ($Utf8NoBom.GetBytes("Not found"))
+                    }
+                } else {
+                    Send-Response -Ctx $ctx -StatusCode 403 -ContentType "text/plain" -Bytes ($Utf8NoBom.GetBytes("Forbidden"))
+                }
+            }
             elseif ($path -match '^/vendor/([A-Za-z0-9._-]+)$') {
                 $vFile = Join-Path (Join-Path $RootDir "vendor") $Matches[1]
                 if (Test-Path $vFile) {
@@ -616,7 +695,7 @@ try {
                 $localVer = if ($localMeta -and $localMeta.version) { [string]$localMeta.version } else { "2.1.0" }
                 try {
                     $ticks = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
-                    $rawBytes = Invoke-HttpDownloadBytes -Url "$UpdateBaseUrl/version.json?t=$ticks" -TimeoutMs 6000
+                    $rawBytes = Invoke-UpdateFetchWithFallback -RelPath "version.json" -QuerySuffix "?t=$ticks" -TimeoutMs 6000
                     $remoteMeta = ($Utf8NoBom.GetString($rawBytes)) | ConvertFrom-Json
                     $remoteVer = if ($remoteMeta -and $remoteMeta.version) { [string]$remoteMeta.version } else { $localVer }
                     $cmp = Compare-SemVer -A $remoteVer -B $localVer
@@ -635,6 +714,7 @@ try {
                     }
                     $minOnlineVer = if ($remoteMeta.minOnlineUpdateVersion) { [string]$remoteMeta.minOnlineUpdateVersion } else { "" }
                     $mustFullZip = [bool]$remoteMeta.requiresFullZip -or ($minOnlineVer -and (Compare-SemVer -A $localVer -B $minOnlineVer) -lt 0)
+                    $canAutoZip = [bool]([string]$remoteMeta.zipUrl)
                     Send-Json -Ctx $ctx -Obj ([ordered]@{
                         ok = $true
                         offline = $false
@@ -642,6 +722,8 @@ try {
                         remoteVersion = $remoteVer
                         hasUpdate = ($cmp -gt 0)
                         requiresFullZip = $mustFullZip
+                        supportsZipSelfUpdate = $canAutoZip
+                        autoRestartCapable = ($env:BG3_MANAGED_BY_BAT -eq '1')
                         changedCount = $changedFiles.Count
                         changedBytes = $changedBytes
                         changedFiles = $changedFiles
@@ -659,69 +741,198 @@ try {
                 }
             }
             elseif ($path -eq "/api/update/apply" -and $req.HttpMethod -eq "POST") {
-                $localPath = Join-Path $RootDir "version.json"
-                $localMeta = if (Test-Path $localPath) { [System.IO.File]::ReadAllText($localPath, $Utf8NoBom) | ConvertFrom-Json } else { $null }
-                $localVer = if ($localMeta -and $localMeta.version) { [string]$localMeta.version } else { "2.1.2" }
-                $ticks = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
-                $rawBytes = Invoke-HttpDownloadBytes -Url "$UpdateBaseUrl/version.json?t=$ticks" -TimeoutMs 8000
-                $remoteText = $Utf8NoBom.GetString($rawBytes)
-                $remoteMeta = $remoteText | ConvertFrom-Json
-                if (-not $remoteMeta -or -not $remoteMeta.version -or -not $remoteMeta.files) {
-                    throw "远程版本清单格式无效"
+                $streamMode = ($qp["stream"] -eq "1")
+                $outStream = $null
+                if ($streamMode) {
+                    $resp = $ctx.Response
+                    $resp.StatusCode = 200
+                    $resp.ContentType = "application/x-ndjson; charset=utf-8"
+                    $resp.SendChunked = $true
+                    $resp.Headers.Add("Cache-Control", "no-store")
+                    $resp.Headers.Add("Access-Control-Allow-Origin", "*")
+                    $outStream = $resp.OutputStream
                 }
-                $minOnlineVer = if ($remoteMeta.minOnlineUpdateVersion) { [string]$remoteMeta.minOnlineUpdateVersion } else { "" }
-                $mustFullZip = [bool]$remoteMeta.requiresFullZip -or ($minOnlineVer -and (Compare-SemVer -A $localVer -B $minOnlineVer) -lt 0)
-                if ($mustFullZip) {
-                    throw "该版本需要重新下载完整整合包，请前往 GitHub Releases 获取。"
+                $emitEvent = {
+                    param($evObj)
+                    if (-not $streamMode -or $null -eq $outStream) { return }
+                    $line = ($evObj | ConvertTo-Json -Depth 10 -Compress) + "`n"
+                    $b = $Utf8NoBom.GetBytes($line)
+                    $outStream.Write($b, 0, $b.Length)
+                    $outStream.Flush()
                 }
                 $stageDir = Join-Path $CacheDir "_update_stage"
-                if (Test-Path $stageDir) { Remove-Item $stageDir -Recurse -Force }
-                New-Item -ItemType Directory -Force -Path $stageDir | Out-Null
-                $staged = @()
                 try {
-                    foreach ($f in $remoteMeta.files) {
-                        $rel = [string]$f.path
-                        if (-not (Test-AllowedUpdateRelPath $rel)) { continue }
-                        $expectedHash = ([string]$f.sha256).ToLowerInvariant()
-                        $dstFile = Join-Path $RootDir ($rel -replace '/', '\')
-                        if ((Get-FileSha256Hex $dstFile) -eq $expectedHash) { continue }
-                        $verParam = [Uri]::EscapeDataString([string]$remoteMeta.version)
-                        $dlUrl = "$UpdateBaseUrl/${rel}?v=$verParam&t=$ticks"
-                        try {
-                            $dlBytes = Invoke-HttpDownloadBytes -Url $dlUrl -TimeoutMs 25000
-                        } catch {
-                            throw "下载 $rel 失败：$($_.Exception.Message)"
-                        }
-                        $stageFile = Join-Path $stageDir ($rel -replace '/', '\')
-                        $stageParent = Split-Path -Parent $stageFile
-                        if (-not (Test-Path $stageParent)) { New-Item -ItemType Directory -Force -Path $stageParent | Out-Null }
-                        [System.IO.File]::WriteAllBytes($stageFile, $dlBytes)
-                        $actualHash = Get-FileSha256Hex $stageFile
-                        if ($actualHash -ne $expectedHash) {
-                            throw "文件校验失败（SHA-256 不匹配）：$rel"
-                        }
-                        $staged += @{ rel = $rel; src = $stageFile; dst = $dstFile }
+                    & $emitEvent ([ordered]@{ type = "progress"; percent = 2; stage = "checking"; file = "version.json"; loadedBytes = 0; totalBytes = 0 })
+                    $localPath = Join-Path $RootDir "version.json"
+                    $localMeta = if (Test-Path $localPath) { [System.IO.File]::ReadAllText($localPath, $Utf8NoBom) | ConvertFrom-Json } else { $null }
+                    $localVer = if ($localMeta -and $localMeta.version) { [string]$localMeta.version } else { "2.1.2" }
+                    $ticks = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+                    $rawBytes = Invoke-UpdateFetchWithFallback -RelPath "version.json" -QuerySuffix "?t=$ticks" -TimeoutMs 8000
+                    $remoteText = $Utf8NoBom.GetString($rawBytes)
+                    $remoteMeta = $remoteText | ConvertFrom-Json
+                    if (-not $remoteMeta -or -not $remoteMeta.version -or -not $remoteMeta.files) {
+                        throw "远程版本清单格式无效"
                     }
-                    # All downloads passed SHA-256 verification -> commit atomically
+                    $minOnlineVer = if ($remoteMeta.minOnlineUpdateVersion) { [string]$remoteMeta.minOnlineUpdateVersion } else { "" }
+                    $mustFullZip = [bool]$remoteMeta.requiresFullZip -or ($minOnlineVer -and (Compare-SemVer -A $localVer -B $minOnlineVer) -lt 0)
+                    if (Test-Path $stageDir) { Remove-Item $stageDir -Recurse -Force }
+                    New-Item -ItemType Directory -Force -Path $stageDir | Out-Null
                     $updatedRels = @()
-                    foreach ($st in $staged) {
-                        $dstParent = Split-Path -Parent $st.dst
-                        if (-not (Test-Path $dstParent)) { New-Item -ItemType Directory -Force -Path $dstParent | Out-Null }
-                        Copy-Item -Path $st.src -Destination $st.dst -Force
-                        $updatedRels += $st.rel
+                    $updateMode = "incremental"
+                    if ($mustFullZip) {
+                        $zipUrl = [string]$remoteMeta.zipUrl
+                        if (-not $zipUrl) {
+                            throw "该版本需要重新下载完整整合包，请前往 GitHub Releases 获取。"
+                        }
+                        $updateMode = "zip"
+                        $zipPath = Join-Path $stageDir "release.zip"
+                        $extractDir = Join-Path $stageDir "unzipped"
+                        $zipName = [System.IO.Path]::GetFileName(($zipUrl -split '\?')[0])
+                        & $emitEvent ([ordered]@{ type = "progress"; percent = 5; stage = "downloading"; file = $zipName; loadedBytes = 0; totalBytes = 0 })
+                        try {
+                            $zipBytes = Invoke-HttpDownloadBytes -Url $zipUrl -TimeoutMs 90000 -OnProgress {
+                                param($loaded, $total)
+                                $pct = if ($total -gt 0) { [Math]::Min(82, [Math]::Max(5, [int](($loaded * 82) / $total))) } else { 35 }
+                                & $emitEvent ([ordered]@{ type = "progress"; percent = $pct; stage = "downloading"; file = $zipName; loadedBytes = $loaded; totalBytes = $total })
+                            }
+                        } catch {
+                            throw "自动下载完整更新包失败：$($_.Exception.Message)"
+                        }
+                        & $emitEvent ([ordered]@{ type = "progress"; percent = 85; stage = "verifying"; file = $zipName; loadedBytes = $zipBytes.Length; totalBytes = $zipBytes.Length })
+                        [System.IO.File]::WriteAllBytes($zipPath, $zipBytes)
+                        [System.IO.Compression.ZipFile]::ExtractToDirectory($zipPath, $extractDir)
+                        $pkgRoot = $extractDir
+                        if (-not (Test-Path (Join-Path $pkgRoot "version.json"))) {
+                            $subDir = Get-ChildItem -Path $extractDir -Directory | Where-Object { Test-Path (Join-Path $_.FullName "version.json") } | Select-Object -First 1
+                            if ($subDir) { $pkgRoot = $subDir.FullName }
+                        }
+                        $zipVerPath = Join-Path $pkgRoot "version.json"
+                        if (-not (Test-Path $zipVerPath) -or -not (Test-Path (Join-Path $pkgRoot "index.html"))) {
+                            throw "更新包校验失败：缺少核心文件 (version.json / index.html)"
+                        }
+                        $zipMeta = ([System.IO.File]::ReadAllText($zipVerPath, $Utf8NoBom)) | ConvertFrom-Json
+                        if ([string]$zipMeta.version -ne [string]$remoteMeta.version) {
+                            throw "更新包版本校验失败（包内为 $($zipMeta.version)，清单为 $($remoteMeta.version)）"
+                        }
+                        & $emitEvent ([ordered]@{ type = "progress"; percent = 90; stage = "verifying"; file = "SHA-256"; loadedBytes = $zipBytes.Length; totalBytes = $zipBytes.Length })
+                        if ($remoteMeta.files) {
+                            foreach ($f in $remoteMeta.files) {
+                                $rel = [string]$f.path
+                                if (-not (Test-AllowedUpdateRelPath $rel)) { continue }
+                                $pkgFile = Join-Path $pkgRoot ($rel -replace '/', '\')
+                                if (-not (Test-Path $pkgFile)) {
+                                    throw "更新包完整性校验失败：缺少 $rel"
+                                }
+                                if ((Get-FileSha256Hex $pkgFile) -ne ([string]$f.sha256).ToLowerInvariant()) {
+                                    throw "更新包文件校验失败（SHA-256 不匹配）：$rel"
+                                }
+                            }
+                        }
+                        & $emitEvent ([ordered]@{ type = "progress"; percent = 95; stage = "applying"; file = $zipName; loadedBytes = $zipBytes.Length; totalBytes = $zipBytes.Length })
+                        $srcFiles = Get-ChildItem -Path $pkgRoot -Recurse -File
+                        foreach ($sf in $srcFiles) {
+                            $rel = $sf.FullName.Substring($pkgRoot.Length).TrimStart('\', '/') -replace '\\', '/'
+                            if (-not (Test-AllowedUpdateRelPath $rel)) { continue }
+                            if ($rel -eq "version.json" -or $rel -eq "data/version.js") { continue }
+                            $dstFile = Join-Path $RootDir ($rel -replace '/', '\')
+                            $srcHash = Get-FileSha256Hex $sf.FullName
+                            $dstHash = Get-FileSha256Hex $dstFile
+                            if ($srcHash -eq $dstHash) { continue }
+                            $dstParent = Split-Path -Parent $dstFile
+                            if (-not (Test-Path $dstParent)) { New-Item -ItemType Directory -Force -Path $dstParent | Out-Null }
+                            Copy-Item -Path $sf.FullName -Destination $dstFile -Force
+                            $updatedRels += $rel
+                        }
+                    } else {
+                        $todoFiles = @()
+                        [int64]$totalBytes = 0
+                        foreach ($f in $remoteMeta.files) {
+                            $rel = [string]$f.path
+                            if (-not (Test-AllowedUpdateRelPath $rel)) { continue }
+                            $expectedHash = ([string]$f.sha256).ToLowerInvariant()
+                            $dstFile = Join-Path $RootDir ($rel -replace '/', '\')
+                            if ((Get-FileSha256Hex $dstFile) -eq $expectedHash) { continue }
+                            $sz = if ($f.size) { [int64]$f.size } else { 4096 }
+                            $totalBytes += $sz
+                            $todoFiles += [ordered]@{ rel = $rel; expectedHash = $expectedHash; dstFile = $dstFile; size = $sz }
+                        }
+                        if ($totalBytes -le 0) { $totalBytes = [Math]::Max(1, $todoFiles.Count) * 4096 }
+                        $staged = @()
+                        [int64]$doneBytes = 0
+                        $fileTotal = $todoFiles.Count
+                        $verParam = [Uri]::EscapeDataString([string]$remoteMeta.version)
+                        for ($fi = 0; $fi -lt $fileTotal; $fi++) {
+                            $tf = $todoFiles[$fi]
+                            $rel = $tf.rel
+                            $fileIdx = $fi + 1
+                            $pctBase = [Math]::Min(90, [Math]::Max(5, [int](($doneBytes * 90) / $totalBytes)))
+                            & $emitEvent ([ordered]@{ type = "progress"; percent = $pctBase; stage = "downloading"; file = $rel; fileIndex = $fileIdx; fileTotal = $fileTotal; loadedBytes = $doneBytes; totalBytes = $totalBytes })
+                            try {
+                                $dlBytes = Invoke-UpdateFetchWithFallback -RelPath $rel -QuerySuffix "?v=$verParam&t=$ticks" -TimeoutMs 25000 -OnProgress {
+                                    param($loaded, $len)
+                                    $curLoaded = $doneBytes + $loaded
+                                    $curPct = [Math]::Min(90, [Math]::Max(5, [int](($curLoaded * 90) / $totalBytes)))
+                                    & $emitEvent ([ordered]@{ type = "progress"; percent = $curPct; stage = "downloading"; file = $rel; fileIndex = $fileIdx; fileTotal = $fileTotal; loadedBytes = $curLoaded; totalBytes = $totalBytes })
+                                }
+                            } catch {
+                                throw "下载 $rel 失败：$($_.Exception.Message)"
+                            }
+                            $doneBytes += $tf.size
+                            $stageFile = Join-Path $stageDir ($rel -replace '/', '\')
+                            $stageParent = Split-Path -Parent $stageFile
+                            if (-not (Test-Path $stageParent)) { New-Item -ItemType Directory -Force -Path $stageParent | Out-Null }
+                            [System.IO.File]::WriteAllBytes($stageFile, $dlBytes)
+                            $actualHash = Get-FileSha256Hex $stageFile
+                            if ($actualHash -ne $tf.expectedHash) {
+                                throw "文件校验失败（SHA-256 不匹配）：$rel"
+                            }
+                            $staged += @{ rel = $rel; src = $stageFile; dst = $tf.dstFile }
+                        }
+                        & $emitEvent ([ordered]@{ type = "progress"; percent = 95; stage = "applying"; file = "files"; fileIndex = $fileTotal; fileTotal = $fileTotal; loadedBytes = $totalBytes; totalBytes = $totalBytes })
+                        # All downloads passed SHA-256 verification -> commit atomically
+                        foreach ($st in $staged) {
+                            $dstParent = Split-Path -Parent $st.dst
+                            if (-not (Test-Path $dstParent)) { New-Item -ItemType Directory -Force -Path $dstParent | Out-Null }
+                            Copy-Item -Path $st.src -Destination $st.dst -Force
+                            $updatedRels += $st.rel
+                        }
                     }
                     # Write updated version.json and data/version.js last
                     [System.IO.File]::WriteAllText((Join-Path $RootDir "version.json"), $remoteText, $Utf8NoBom)
                     $vJs = "window.__BG3_VERSION__ = " + ($remoteMeta | ConvertTo-Json -Depth 10 -Compress) + ";"
                     [System.IO.File]::WriteAllText((Join-Path $RootDir "data\version.js"), $vJs, $Utf8NoBom)
-                    $needsRestart = ($updatedRels -contains "bin/server.ps1") -or ($updatedRels -contains "bin/parse_save.ps1")
-                    Send-Json -Ctx $ctx -Obj ([ordered]@{
+                    $needsRestart = ($updateMode -eq "zip") -or ($updatedRels -contains "bin/server.ps1") -or ($updatedRels -contains "bin/parse_save.ps1") -or [bool]($updatedRels | Where-Object { $_ -match '^bin/.*\.(dll|exe|ps1)$' })
+                    $canAutoRestart = $needsRestart -and ($env:BG3_MANAGED_BY_BAT -eq '1')
+                    if ($canAutoRestart) { $Script:RestartRequested = $true }
+                    $donePayload = [ordered]@{
+                        type = "done"
                         ok = $true
                         updatedVersion = [string]$remoteMeta.version
                         updatedCount = $updatedRels.Count
                         updatedFiles = $updatedRels
+                        updateMode = $updateMode
                         needsRestart = $needsRestart
-                    })
+                        autoRestarting = $canAutoRestart
+                    }
+                    if ($streamMode) {
+                        & $emitEvent $donePayload
+                        $outStream.Close()
+                    } else {
+                        Send-Json -Ctx $ctx -Obj $donePayload
+                    }
+                } catch {
+                    $errMsg = $_.Exception.Message
+                    if (-not $errMsg) { $errMsg = $_.ToString() }
+                    if ($streamMode) {
+                        try {
+                            & $emitEvent ([ordered]@{ type = "error"; ok = $false; error = $errMsg })
+                            $outStream.Close()
+                        } catch {
+                            try { $ctx.Response.Abort() } catch {}
+                        }
+                    } else {
+                        throw
+                    }
                 } finally {
                     if (Test-Path $stageDir) { Remove-Item $stageDir -Recurse -Force -ErrorAction SilentlyContinue }
                 }
@@ -737,7 +948,14 @@ try {
                 try { $ctx.Response.Abort() } catch {}
             }
         }
+        if ($Script:RestartRequested) {
+            Start-Sleep -Milliseconds 350
+            break
+        }
     }
 } finally {
     $listener.Stop()
+}
+if ($Script:RestartRequested) {
+    exit 42
 }

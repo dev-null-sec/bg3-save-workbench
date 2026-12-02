@@ -1,8 +1,10 @@
 @echo off
 chcp 65001 >nul
-title BG3 通用 Web 可视化存档工作台
+title 《博德之门3》读档查漏助手 / BG3 Save Companion
 cd /d "%~dp0"
-echo 正在启动博德之门3 Web 可视化存档工作台...
+set "BG3_MANAGED_BY_BAT=1"
+set "BG3_RESTART_QUIET="
+echo 正在启动《博德之门3》读档查漏助手 (BG3 Save Companion)...
 if exist "%~dp0bin\Bg3SaveTool.exe" (
   echo [便携版] 已内置免安装存档解析引擎 Bg3SaveTool.exe
   goto START_SERVER
@@ -18,4 +20,11 @@ if errorlevel 1 (
 )
 :START_SERVER
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0bin\server.ps1"
+if "%ERRORLEVEL%"=="42" (
+  echo.
+  echo [更新完成] 正在自动重启本地服务以应用新版本...
+  set "BG3_RESTART_QUIET=1"
+  ping -n 2 127.0.0.1 >nul
+  goto START_SERVER
+)
 pause
