@@ -55,16 +55,16 @@
 
 ---
 
-## ✨ Why BG3 Save Companion?
+## ✨ Built to Bridge Guides with Your Live Save
 
-Most wikis make you cross-reference spreadsheets manually. **BG3 Save Companion** inspects your live save file and tells you *exactly* what is still ahead or about to lock out:
+Wikis and community guides are invaluable for looking up full game mechanics; during an active playthrough—especially Honour Mode—**BG3 Save Companion** pairs structured reference data directly with your local `.lsv` save so you can see what applies to *this* run at a glance:
 
-| Pain Point | How BG3 Save Companion Solves It |
+| Common Playthrough Challenge | How BG3 Save Companion Helps |
 | :--- | :--- |
-| 🔍 **Not sure what gear or quests you missed** | Scans party equipment, bags, camp reserves, and Camp Chest from your `.lsv` save, flagging missing BiS gear and unstarted high-value side quests automatically |
-| 🗺️ **Text coordinates are tedious to hunt down** | Renders **47 unpacked official full-color Act 1–3 maps** (`343` pins for gear, Infernal Iron, Mithral Ore, and Parasites) — click any `(X, Y)` coordinate badge anywhere in the app to jump straight to the pin |
-| 💕 **Missed camp scenes & hidden approval thresholds** | Natively parses Patch 8 `StorySave.bin` (`LSLib v1.20.4` / Osiris `v1.15`) for exact `-50 to +100` approval across all 10 companions, romance lock-ins, and the live **1–8 Long Rest queue** |
-| 🛡️ **Avoiding spoilers on a first playthrough** | Built-in **Spoiler-Safe Mode** locks future acts, hides unrecruited companions, and masks pending camp scene titles while keeping gear tracking intact |
+| 🔍 **Tracking what gear or quests remain in the current Act** | Scans party equipment, bags, camp reserves, and Camp Chest from your `.lsv` save, highlighting missing BiS gear and unstarted high-value side quests automatically |
+| 🗺️ **Locating exact spots from coordinates alone** | Renders **47 unpacked official full-color Act 1–3 maps** (`343` pins for gear, Infernal Iron, Mithral Ore, and Parasites) — click any `(X, Y)` coordinate badge anywhere in the app to jump straight to the pin |
+| 💕 **Managing camp scene priority & approval thresholds** | Natively parses Patch 8 `StorySave.bin` (`LSLib v1.20.4` / Osiris `v1.15`) for exact `-50 to +100` approval across all 10 companions, romance lock-ins, and the live **1–8 Long Rest queue** |
+| 🛡️ **Avoiding spoilers on a first playthrough** | Built-in **Spoiler-Safe Mode** locks future acts, hides unrecruited companions, and masks pending camp scene titles while keeping missables tracking intact |
 
 ---
 
