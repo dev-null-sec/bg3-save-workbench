@@ -42,7 +42,7 @@ function Compare-SemVer {
 function Test-AllowedUpdateRelPath {
     param([string]$Rel)
     if (-not $Rel -or $Rel.Contains('..') -or $Rel.StartsWith('/') -or $Rel.StartsWith('\') -or $Rel.Contains(':')) { return $false }
-    return ($Rel -match '^(index\.html|README\.md|version\.json|bin/(parse_save|server)\.ps1|data/(achievements|builds_db|catalog|demo_snapshot|game_dict|guide_checklist|item_catalog|items_sprite|maps_meta|quest_guides|story_romance|version)\.(js|json|jpg)|data/maps/[a-z0-9_-]+\.jpg)$')
+    return ($Rel -match '^(index\.html|README(\.en)?\.md|version\.json|bin/(parse_save|server)\.ps1|data/(achievements|builds_db|catalog|demo_snapshot|game_dict|guide_checklist|i18n_en|item_catalog|items_sprite|maps_meta|quest_guides|story_romance|version)\.(js|json|jpg)|data/maps/[a-z0-9_-]+\.jpg)$')
 }
 
 function Invoke-HttpDownloadBytes {
@@ -182,7 +182,7 @@ if ($null -eq $listener) {
 }
 
 Write-Host "============================================================" -ForegroundColor Yellow
-Write-Host " BG3 荣誉模式 Web 可视化存档工作台 已启动" -ForegroundColor Green
+Write-Host " BG3 读档查漏助手 / BG3 Save Companion 已启动" -ForegroundColor Green
 Write-Host " 访问地址: $prefix" -ForegroundColor Cyan
 Write-Host " 只读模式: 绝不修改任何游戏存档 (.lsv) 或游戏文件" -ForegroundColor Gray
 Write-Host " 按 Ctrl+C 或关闭此窗口即可停止服务" -ForegroundColor Gray
@@ -407,6 +407,24 @@ try {
                     Send-Response -Ctx $ctx -StatusCode 404 -ContentType "application/json; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes("{}"))
                 }
             }
+            elseif ($path -eq "/data/i18n_en.js") {
+                $jsPath = Join-Path $RootDir "data\i18n_en.js"
+                if (Test-Path $jsPath) {
+                    $bytes = [System.IO.File]::ReadAllBytes($jsPath)
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/javascript; charset=utf-8" -Bytes $bytes
+                } else {
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/javascript; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes("window.__BG3_I18N_EN__ = null;"))
+                }
+            }
+            elseif ($path -eq "/data/i18n_en.json") {
+                $jPath = Join-Path $RootDir "data\i18n_en.json"
+                if (Test-Path $jPath) {
+                    $bytes = [System.IO.File]::ReadAllBytes($jPath)
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/json; charset=utf-8" -Bytes $bytes
+                } else {
+                    Send-Response -Ctx $ctx -StatusCode 404 -ContentType "application/json; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes("{}"))
+                }
+            }
             elseif ($path -match '^/data/maps/([A-Za-z0-9_-]+\.jpg)$') {
                 $mPath = Join-Path (Join-Path $RootDir "data\maps") $Matches[1]
                 if (Test-Path $mPath) {
@@ -560,9 +578,9 @@ try {
                 foreach ($q in $b.quests) {
                     $prev = $aQMap[$q.id]
                     if (-not $prev) {
-                        $progressed += [ordered]@{ id = $q.id; title = $q.title; type = "new_quest"; step = $q.currentStep; desc = $q.currentDesc }
+                        $progressed += [ordered]@{ id = $q.id; title = $q.title; titleEn = $q.titleEn; type = "new_quest"; step = $q.currentStep; desc = $q.currentDesc; descEn = $q.currentDescEn }
                     } elseif ($prev.currentStep -ne $q.currentStep -or $prev.steps.Count -ne $q.steps.Count) {
-                        $progressed += [ordered]@{ id = $q.id; title = $q.title; type = "updated"; prevStep = $prev.currentStep; step = $q.currentStep; desc = $q.currentDesc }
+                        $progressed += [ordered]@{ id = $q.id; title = $q.title; titleEn = $q.titleEn; type = "updated"; prevStep = $prev.currentStep; step = $q.currentStep; desc = $q.currentDesc; descEn = $q.currentDescEn }
                     }
                 }
 
@@ -584,8 +602,8 @@ try {
 
                 Send-Json -Ctx $ctx -Obj ([ordered]@{
                     ok = $true
-                    aName = $a.saveName; aTime = $a.saveTime
-                    bName = $b.saveName; bTime = $b.saveTime
+                    aName = $a.saveName; aNameEn = $a.saveNameEn; aTime = $a.saveTime
+                    bName = $b.saveName; bNameEn = $b.saveNameEn; bTime = $b.saveTime
                     newCompletedQuests = $newCompleted
                     progressedQuests = $progressed
                     newItems = $newItems

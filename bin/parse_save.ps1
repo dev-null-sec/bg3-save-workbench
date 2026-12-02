@@ -703,6 +703,21 @@ $OriginZhMap = @{
     "Custom" = "自定义主角"
     "QUEST_FOR_QuasitSummon" = "夸塞魔「小趴铲」"
 }
+$OriginEnMap = @{
+    "DarkUrge" = "The Dark Urge"
+    "Astarion" = "Astarion"
+    "Laezel" = "Lae'zel"
+    "Gale" = "Gale"
+    "Shadowheart" = "Shadowheart"
+    "Wyll" = "Wyll"
+    "Karlach" = "Karlach"
+    "Halsin" = "Halsin"
+    "Minthara" = "Minthara"
+    "Jaheira" = "Jaheira"
+    "Minsc" = "Minsc"
+    "Custom" = "Custom Origin"
+    "QUEST_FOR_QuasitSummon" = "Shovel (Quasit)"
+}
 
 $ClassZhMap = @{
     "Bard" = "吟游诗人"; "SwordsCollege" = "剑舞学院"; "LoreCollege" = "逸闻学院"; "ValorCollege" = "勇气学院"; "GlamourCollege" = "魅惑学院"
@@ -718,6 +733,20 @@ $ClassZhMap = @{
     "Cleric" = "牧师"; "LifeDomain" = "生命领域"; "LightDomain" = "光明领域"; "TempestDomain" = "风暴领域"; "WarDomain" = "战争领域"; "TrickeryDomain" = "诡术领域"; "DeathDomain" = "死亡领域"
     "Druid" = "德鲁伊"; "MoonCircle" = "月亮结社"; "LandCircle" = "大地结社"; "SporesCircle" = "孢子结社"; "StarsCircle" = "星辰结社"
 }
+$ClassEnMap = @{
+    "Bard" = "Bard"; "SwordsCollege" = "College of Swords"; "LoreCollege" = "College of Lore"; "ValorCollege" = "College of Valour"; "GlamourCollege" = "College of Glamour"
+    "Paladin" = "Paladin"; "Vengeance" = "Oath of Vengeance"; "Devotion" = "Oath of Devotion"; "Ancients" = "Oath of the Ancients"; "Crown" = "Oath of the Crown"; "Oathbreaker" = "Oathbreaker"
+    "Warlock" = "Warlock"; "Hexblade" = "Hexblade"; "Fiend" = "The Fiend"; "GreatOldOne" = "Great Old One"; "Archfey" = "The Archfey"
+    "Sorcerer" = "Sorcerer"; "DraconicBloodline" = "Draconic Bloodline"; "WildMagic" = "Wild Magic"; "StormSorcery" = "Storm Sorcery"; "ShadowMagic" = "Shadow Magic"
+    "Barbarian" = "Barbarian"; "Berserker" = "Berserker"; "Wildheart" = "Wildheart"; "WildMagicBarbarian" = "Wild Magic"; "Giant" = "Path of Giants"
+    "Rogue" = "Rogue"; "Thief" = "Thief"; "Assassin" = "Assassin"; "ArcaneTrickster" = "Arcane Trickster"; "Swashbuckler" = "Swashbuckler"
+    "Ranger" = "Ranger"; "GloomStalker" = "Gloom Stalker"; "Hunter" = "Hunter"; "BeastMaster" = "Beast Master"; "Swarmkeeper" = "Swarmkeeper"
+    "Fighter" = "Fighter"; "EldritchKnight" = "Eldritch Knight"; "BattleMaster" = "Battle Master"; "Champion" = "Champion"; "ArcaneArcher" = "Arcane Archer"
+    "Wizard" = "Wizard"; "EvocationSchool" = "Evocation"; "AbjurationSchool" = "Abjuration"; "DivinationSchool" = "Divination"; "Bladesinging" = "Bladesinging"
+    "Monk" = "Monk"; "OpenHand" = "Way of the Open Hand"; "Shadow" = "Way of Shadow"; "FourElements" = "Way of the Four Elements"; "DrunkenMaster" = "Way of the Drunken Master"
+    "Cleric" = "Cleric"; "LifeDomain" = "Life Domain"; "LightDomain" = "Light Domain"; "TempestDomain" = "Tempest Domain"; "WarDomain" = "War Domain"; "TrickeryDomain" = "Trickery Domain"; "DeathDomain" = "Death Domain"
+    "Druid" = "Druid"; "MoonCircle" = "Circle of the Moon"; "LandCircle" = "Circle of the Land"; "SporesCircle" = "Circle of Spores"; "StarsCircle" = "Circle of Stars"
+}
 
 $LevelZhMap = @{
     "TUT_Avernus_C" = "序章 · 鹦鹉螺"
@@ -729,6 +758,16 @@ $LevelZhMap = @{
     "IRN_Main_A" = "第三幕 · 钢铁王座"
     "END_Main" = "终章 · 至上真神"
 }
+$LevelEnMap = @{
+    "TUT_Avernus_C" = "Prologue · Nautiloid"
+    "WLD_Main_A" = "Act 1 · Wilderness / Underdark"
+    "CRE_Main_A" = "Act 1.5 · Rosymorn Monastery / Crèche Y'llek"
+    "SCL_Main_A" = "Act 2 · Shadow-Cursed Lands"
+    "BGO_Main_A" = "Act 3 · Rivington / Wyrm's Crossing"
+    "CTY_Main_A" = "Act 3 · Lower City"
+    "IRN_Main_A" = "Act 3 · Iron Throne"
+    "END_Main" = "Epilogue · High Hall / Endgame"
+}
 
 $SubregionZhMap = @{
     "PLA_ZhentDungeon_SUB" = "散塔林会地下室"
@@ -739,6 +778,16 @@ $SubregionZhMap = @{
     "UND_Main_A" = "幽暗地域"
     "UND_AdamantineForge" = "复仇之炉"
     "HAG_Main_A" = "阳谷湿地"
+}
+$SubregionEnMap = @{
+    "PLA_ZhentDungeon_SUB" = "Zhentarim Hideout"
+    "PLA_Main_A" = "The Risen Road"
+    "DEN_Main_A" = "Emerald Grove"
+    "FOR_Main_A" = "Blighted Village"
+    "GOB_Main_A" = "Goblin Camp"
+    "UND_Main_A" = "The Underdark"
+    "UND_AdamantineForge" = "Grymforge"
+    "HAG_Main_A" = "Sunlit Wetlands"
 }
 
 $WaypointZhMap = @{
@@ -783,6 +832,48 @@ $WaypointZhMap = @{
     "WAYP_LOW_CazadorsPalace" = "卡扎多尔宫殿"
     "WAYP_LOW_MorphicPoolDock" = "变形池码头"
 }
+$WaypointEnMap = @{
+    "WAYP_CHA_Top" = "Overgrown Ruins / Beach"
+    "WAYP_CHA_Chapel" = "Dank Crypt"
+    "WAYP_DEN_Camp" = "Emerald Grove Environs"
+    "WAYP_FOR_Ruins" = "Blighted Village"
+    "WAYP_FOR_Bottomless" = "Whispering Depths"
+    "WAYP_GOB_Temple" = "Goblin Camp"
+    "WAYP_HAG_Swamp" = "Putrid Bog / Teahouse"
+    "WAYP_PLA_Toll" = "The Risen Road"
+    "WAYP_PLA_Tavern" = "Waukeen's Rest"
+    "WAYP_PLA_ZhentDungeon" = "Zhentarim Hideout"
+    "WAYP_UND_Fort" = "Underdark - Selûnite Outpost"
+    "WAYP_UND_Beach" = "Underdark - Beach"
+    "WAYP_UND_Myconid" = "Underdark - Myconid Colony"
+    "WAYP_UND_Sussur" = "Underdark - Sussur Tree"
+    "WAYP_UND_Duergar" = "Underdark - Grymforge"
+    "WAYP_UND_AdamantineForge" = "Underdark - Ancient Forge"
+    "WAYP_CRE_Exterior" = "Trielta Crags"
+    "WAYP_CRE_Monastery" = "Rosymorn Monastery"
+    "WAYP_CRE_Creche" = "Crèche Y'llek"
+    "WAYP_SCL_Highroad" = "Shadowed Battlefield"
+    "WAYP_SCL_OliverHouse" = "Shadow-Cursed Lands - Ruined Battlefield"
+    "WAYP_HAV_Outside" = "Last Light Inn"
+    "WAYP_TWN_Center" = "Reithwin Town"
+    "WAYP_TWN_Mausoleum" = "Grand Mausoleum"
+    "WAYP_MOO_TowerExterior" = "Moonrise Towers"
+    "WAYP_SHA_Temple" = "Gauntlet of Shar"
+    "WAYP_SHA_NightsongPrison_Entrance" = "Verge of the Shadows"
+    "WAYP_WYR_Rivington" = "Rivington"
+    "WAYP_WYR_SharessCaress" = "South Span of Wyrm's Crossing"
+    "WAYP_WYR_WyrmRock" = "Wyrm's Rock Fortress"
+    "WAYP_LOW_StartingArea" = "Basilisk Gate"
+    "WAYP_LOW_CentralWall" = "Lower City Central Wall"
+    "WAYP_LOW_CityBeach" = "Heapside Strand"
+    "WAYP_LOW_BaldursGateArea" = "Baldur's Gate"
+    "WAYP_LOW_DocksArea" = "Grey Harbour Docks"
+    "WAYP_LOW_Cesspool" = "City Sewers"
+    "WAYP_LOW_UndercityRuins" = "Undercity Ruins"
+    "WAYP_LOW_BhaalTemple" = "Temple of Bhaal"
+    "WAYP_LOW_CazadorsPalace" = "Cazador's Dungeon"
+    "WAYP_LOW_MorphicPoolDock" = "Morphic Pool"
+}
 
 function Parse-SingleSave {
     param([string]$LsvFile, [switch]$ForceParse)
@@ -795,7 +886,7 @@ function Parse-SingleSave {
     if ((-not $ForceParse) -and (Test-Path $parsedJsonPath)) {
         try {
             $cachedObj = [System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json
-            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 19) {
+            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 20) {
                 return $cachedObj
             }
         } catch {}
@@ -855,6 +946,7 @@ function Parse-SingleSave {
     $hrs = [int][Math]::Floor($playSec / 3600)
     $mins = [int][Math]::Floor(($playSec % 3600) / 60)
     $playStr = "{0}时{1:D2}分" -f $hrs, $mins
+    $playStrEn = "{0}h {1:D2}m" -f $hrs, $mins
 
     $mods = @()
     $modDescs = $metaNode.SelectNodes(".//node[@id='ModuleShortDesc']")
@@ -884,34 +976,43 @@ function Parse-SingleSave {
         $pos = @([double]$ch.Position[0], [double]$ch.Position[1], [double]$ch.Position[2])
         if ($isSummon) {
             $sName = if ($OriginZhMap.ContainsKey($orig)) { $OriginZhMap[$orig] } else { $orig }
-            $partySummons += [ordered]@{ origin = $orig; name = $sName; level = [int]$ch.Level; pos = $pos }
-            $partyAnchors += @{ label = $sName; kind = "party_summon"; pos = $pos }
+            $sNameEn = if ($OriginEnMap.ContainsKey($orig)) { $OriginEnMap[$orig] } else { $orig }
+            $partySummons += [ordered]@{ origin = $orig; name = $sName; nameEn = $sNameEn; level = [int]$ch.Level; pos = $pos }
+            $partyAnchors += @{ label = $sName; labelEn = $sNameEn; kind = "party_summon"; pos = $pos }
             continue
         }
         $zhName = if ($idx -eq 0 -and $metaAttrs["LeaderName"]) { $metaAttrs["LeaderName"] } elseif ($OriginZhMap.ContainsKey($orig)) { $OriginZhMap[$orig] } else { $orig }
+        $enName = if ($idx -eq 0 -and $metaAttrs["LeaderName"]) { $metaAttrs["LeaderName"] } elseif ($OriginEnMap.ContainsKey($orig)) { $OriginEnMap[$orig] } else { $orig }
         $clsList = @()
+        $clsEnList = @()
         $baseClsList = @()
         foreach ($cl in $clsRaw) {
             $mZh = if ($ClassZhMap.ContainsKey($cl.Main)) { $ClassZhMap[$cl.Main] } else { $cl.Main }
+            $mEn = if ($ClassEnMap.ContainsKey($cl.Main)) { $ClassEnMap[$cl.Main] } else { $cl.Main }
             $sZh = if ($cl.Sub -and $ClassZhMap.ContainsKey($cl.Sub)) { $ClassZhMap[$cl.Sub] } elseif ($cl.Sub) { $cl.Sub } else { "" }
+            $sEn = if ($cl.Sub -and $ClassEnMap.ContainsKey($cl.Sub)) { $ClassEnMap[$cl.Sub] } elseif ($cl.Sub) { $cl.Sub } else { "" }
             if ($sZh) { $clsList += "$mZh($sZh)" } else { $clsList += $mZh }
+            if ($sEn) { $clsEnList += "$mEn ($sEn)" } else { $clsEnList += $mEn }
             if ($mZh -and ($baseClsList -notcontains $mZh)) { $baseClsList += $mZh }
         }
         $party += [ordered]@{
             index = $idx
             origin = $orig
             name = $zhName
+            nameEn = $enName
             race = $ch.Race
             level = [int]$ch.Level
             xpLevel = [int]$ch."Experience Points (Current level)"
             xpTotal = [int]$ch."Experience Points (Total)"
             subregion = $ch.Subregion
             subregionZh = if ($SubregionZhMap.ContainsKey($ch.Subregion)) { $SubregionZhMap[$ch.Subregion] } else { $ch.Subregion }
+            subregionEn = if ($SubregionEnMap.ContainsKey($ch.Subregion)) { $SubregionEnMap[$ch.Subregion] } else { $ch.Subregion }
             classes = ($clsList -join " / ")
+            classesEn = ($clsEnList -join " / ")
             baseClasses = @($baseClsList)
             pos = $pos
         }
-        $partyAnchors += @{ label = $zhName; kind = "party"; pos = $pos }
+        $partyAnchors += @{ label = $zhName; labelEn = $enName; kind = "party"; pos = $pos }
         $idx++
     }
 
@@ -1076,22 +1177,28 @@ function Parse-SingleSave {
             $cat = if ($questCategories.ContainsKey($qid)) { $questCategories[$qid] } else { "" }
             $qMeta = $dict.quests.$qid
             $qTitle = if ($qMeta -and $qMeta.title) { $qMeta.title } else { $qid }
+            $qTitleEn = if ($qMeta -and $qMeta.titleEn) { $qMeta.titleEn } else { $qid }
             $stepDetails = @()
             foreach ($sKey in $steps) {
                 $sDesc = ""
+                $sDescEn = ""
                 if ($qMeta -and $qMeta.steps -and $qMeta.steps.$sKey) {
                     $sDesc = $qMeta.steps.$sKey.desc
+                    if ($qMeta.steps.$sKey.descEn) { $sDescEn = $qMeta.steps.$sKey.descEn }
                 }
-                $stepDetails += [ordered]@{ id = $sKey; desc = $sDesc }
+                $stepDetails += [ordered]@{ id = $sKey; desc = $sDesc; descEn = $sDescEn }
             }
             $curDesc = ""
+            $curDescEn = ""
             if ($stepId -and $qMeta -and $qMeta.steps -and $qMeta.steps.$stepId) {
                 $curDesc = $qMeta.steps.$stepId.desc
+                if ($qMeta.steps.$stepId.descEn) { $curDescEn = $qMeta.steps.$stepId.descEn }
             }
             $status = if ($cat -eq "CompletedQuests") { "completed" } elseif ($disabled) { "disabled" } elseif ($unlocked) { "active" } else { "hidden" }
             $questsList += [ordered]@{
                 id = $qid
                 title = $qTitle
+                titleEn = $qTitleEn
                 category = $cat
                 protoCat = if ($qMeta) { $qMeta.cat } else { "" }
                 status = $status
@@ -1100,6 +1207,7 @@ function Parse-SingleSave {
                 objectiveId = $objId
                 currentStep = $stepId
                 currentDesc = $curDesc
+                currentDescEn = $curDescEn
                 steps = $steps
                 stepDetails = $stepDetails
             }
@@ -1150,32 +1258,62 @@ function Parse-SingleSave {
         "3d24f5eb-7220-4e00-bc02-3e6ac819ac26" = "福泽朗普爵士 (雇佣兵)"
     }
 
+    $knownCompEnTpls = @{
+        "3ed74f06-3c60-42dc-83f6-f034cb47c679" = "Shadowheart (Camp)"; "2ac51f22-e357-4639-b81d-022d462c8c6a" = "Shadowheart (Camp)"
+        "2c76687d-93a2-477b-8b18-8a14b549304c" = "Karlach (Camp)"; "3ab0a797-0904-47cb-955d-cdc3ec32409c" = "Karlach (Camp)"
+        "c7c13742-bacd-460a-8f65-f864fe41f255" = "Astarion (Camp)"; "5614c25e-0213-479f-864c-e95895adb30f" = "Astarion (Camp)"
+        "ad9af97d-75da-406a-ae13-7071c563f604" = "Gale (Camp)"; "7d427a86-81f0-418d-a32a-3b5676c86bfa" = "Gale (Camp)"
+        "58a69333-40bf-8358-1d17-fff240d7fb12" = "Lae'zel (Camp)"; "3a0351bd-0b2f-4fbf-84a6-30ad80bb3100" = "Lae'zel (Camp)"
+        "159cdf9e-6665-4450-9375-8494e233b0e4" = "Wyll (Camp)"; "7ea87604-e604-4a6d-a7ac-b7b2f293c000" = "Wyll (Camp)"; "c774d764-4a17-48dc-b470-32ace9ce447d" = "Wyll (Camp)"
+        "7628bc0e-52b8-42a7-856a-13a6fd413323" = "Halsin (Camp)"
+        "25721313-0c15-4935-8176-9f134385451b" = "Minthara (Camp)"
+        "91b6b200-7d00-4d62-8dc9-99e8339dfa1a" = "Jaheira (Camp)"
+        "0de603c5-42e2-4811-9dad-f652de080eba" = "Minsc (Camp)"
+        "7bed07ee-d1db-498d-bbfd-600ddf04676e" = "Eldra Luthrinn (Hireling)"; "aa621720-3722-43e2-98ca-4feb12c238fc" = "Eldra Luthrinn (Hireling)"
+        "4d3c9cb3-ca34-46ba-9c81-44081270bfde" = "Brinna Brightsong (Hireling)"; "85b629ca-bcb9-4729-8400-615dc97e7a76" = "Brinna Brightsong (Hireling)"
+        "12e541ac-1eb3-4b8c-a8b8-95263e30b217" = "Zenith Feur'sel (Hireling)"
+        "49f522f8-9ac9-431e-ab39-a45e38e222c2" = "Danton (Hireling)"
+        "d61d12ad-dc80-4805-8c6e-fb876da196cd" = "Varanna Sunblossom (Hireling)"; "d9401d40-453b-4512-84ee-d1c6ab29afea" = "Varanna Sunblossom (Hireling)"
+        "0b149cab-4438-467a-953d-8697535b953d" = "Sina'zith (Hireling)"; "481bdfb0-104b-4f30-9ec0-dbc09d8bc502" = "Sina'zith (Hireling)"
+        "244e782b-a99c-444a-bd8d-d356c26c2902" = "Kree Derryck (Hireling)"
+        "0488a406-402c-4bd1-ba38-63b28c112d8d" = "Verill Wenckier (Hireling)"; "15e83382-c44d-447d-874e-5426e8ed7694" = "Verill Wenckier (Hireling)"
+        "e4818484-7ee4-466b-82b3-60bbd7b2ff8f" = "Maddala Deadeye (Hireling)"; "6df14611-1da5-4f2a-9300-ff74778d49b4" = "Maddala Deadeye (Hireling)"
+        "097aa418-eda5-47f9-867f-29a4339be03e" = "Jacelyn (Hireling)"; "1215e534-4fe5-4ea1-a449-8f2307e1939c" = "Jacelyn (Hireling)"
+        "ee3f1f8d-f2d1-43f2-aba0-72cacafce03c" = "Kerz (Hireling)"; "8864a654-b9fa-4513-8a77-7fc50e2b3647" = "Kerz (Hireling)"
+        "2c8c93f0-898b-42d6-b2ca-cf4922852632" = "Sir Fuzzalump (Hireling)"; "3d24f5eb-7220-4e00-bc02-3e6ac819ac26" = "Sir Fuzzalump (Hireling)"
+    }
+
     $anchors = New-Object System.Collections.ArrayList
     foreach ($pa in $partyAnchors) { [void]$anchors.Add($pa) }
     $ccIdx = 1
     foreach ($cc in $campChests) {
-        [void]$anchors.Add(@{ label = "营地旅人箱"; kind = "camp_chest"; pos = $cc.pos })
+        [void]$anchors.Add(@{ label = "营地旅人箱"; labelEn = "Traveller's Chest (Camp)"; kind = "camp_chest"; pos = $cc.pos })
         $ccIdx++
     }
     foreach ($rc in $rawChars) {
         if ($rc.lvl -eq "SYS_Hirelings") { continue }
-        # Skip if already matching active party position
         $isActive = $false
         foreach ($pa in $partyAnchors) {
             if ((Get-Dist3 $rc.pos $pa.pos) -lt 0.2) { $isActive = $true; break }
         }
         if ($isActive) { continue }
-        # Check if near any Camp Chest (within 90 units for large Act 2/3 camps) and known companion/hireling template
         $nearCamp = $false
         foreach ($cc in $campChests) {
             if ((Get-Dist3 $rc.pos $cc.pos) -lt 90.0) { $nearCamp = $true; break }
         }
         if ($nearCamp) {
             $lbl = $null
-            if ($knownCompTpls.ContainsKey($rc.tpl)) { $lbl = $knownCompTpls[$rc.tpl] }
-            elseif ($dict.charsByTpl.($rc.tpl)) { $lbl = "$($dict.charsByTpl.($rc.tpl).zh) (营地)" }
+            $lblEn = $null
+            if ($knownCompTpls.ContainsKey($rc.tpl)) {
+                $lbl = $knownCompTpls[$rc.tpl]
+                $lblEn = if ($knownCompEnTpls.ContainsKey($rc.tpl)) { $knownCompEnTpls[$rc.tpl] } else { $lbl }
+            } elseif ($dict.charsByTpl.($rc.tpl)) {
+                $lbl = "$($dict.charsByTpl.($rc.tpl).zh) (营地)"
+                $enBase = if ($dict.charsByTpl.($rc.tpl).en) { $dict.charsByTpl.($rc.tpl).en } else { $dict.charsByTpl.($rc.tpl).zh }
+                $lblEn = "$enBase (Camp)"
+            }
             if ($lbl) {
-                [void]$anchors.Add(@{ label = $lbl; kind = "camp_companion"; pos = $rc.pos })
+                [void]$anchors.Add(@{ label = $lbl; labelEn = $lblEn; kind = "camp_companion"; pos = $rc.pos })
             }
         }
     }
@@ -1191,6 +1329,7 @@ function Parse-SingleSave {
     foreach ($it in $rawItems) {
         if (-not $it.stats) { continue }
         $ownerLabel = $null
+        $ownerLabelEn = $null
         $ownerKind = "world"
         if ($null -ne $it.pos) {
             $bestDist = 0.25
@@ -1199,6 +1338,7 @@ function Parse-SingleSave {
                 if ($d -lt $bestDist) {
                     $bestDist = $d
                     $ownerLabel = $anc.label
+                    $ownerLabelEn = if ($anc.labelEn) { $anc.labelEn } else { $anc.label }
                     $ownerKind = $anc.kind
                 }
             }
@@ -1207,6 +1347,7 @@ function Parse-SingleSave {
         $sMeta = $dict.itemsByStats.($it.stats)
         $tMeta = if ($it.tpl) { $dict.itemsByTpl.($it.tpl) } else { $null }
         $zhName = if ($sMeta -and $sMeta.zh) { $sMeta.zh } elseif ($tMeta -and $tMeta.zh) { $tMeta.zh } else { $it.stats }
+        $enName = if ($sMeta -and $sMeta.en) { $sMeta.en } elseif ($tMeta -and $tMeta.en) { $tMeta.en } else { $it.stats }
         $rarity = if ($sMeta -and $sMeta.rarity) { $sMeta.rarity } else { "" }
 
         if ($ownerKind -ne "world") {
@@ -1227,8 +1368,10 @@ function Parse-SingleSave {
                 [void]$ownedItems.Add([ordered]@{
                     stats = $it.stats
                     zh = $zhName
+                    en = $enName
                     rarity = $rarity
                     owner = $ownerLabel
+                    ownerEn = $ownerLabelEn
                     ownerKind = $ownerKind
                     tpl = $it.tpl
                 })
@@ -1365,6 +1508,7 @@ function Parse-SingleSave {
 
     $lvlId = $saveInfo."Current Level"
     $lvlZh = if ($LevelZhMap.ContainsKey($lvlId)) { $LevelZhMap[$lvlId] } else { $lvlId }
+    $lvlEn = if ($LevelEnMap.ContainsKey($lvlId)) { $LevelEnMap[$lvlId] } else { $lvlId }
 
     $ownedOwnersMap = [ordered]@{}
     foreach ($kv in $ownedByStats.GetEnumerator()) {
@@ -1396,6 +1540,26 @@ function Parse-SingleSave {
         "ALCH_ELIXIR_DARKVISION" = "黑暗视觉灵药"
         "ALCH_ELIXIR_SEE_INVISIBILITY" = "识破隐形灵药"
     }
+    $ElixirEnMap = [ordered]@{
+        "POTION_OF_STRENGTH_HILL_GIANT" = "Elixir of Hill Giant Strength (21 STR)"
+        "POTION_OF_STRENGTH_CLOUD_GIANT" = "Elixir of Cloud Giant Strength (27 STR)"
+        "ALCH_ELIXIR_BLOODLUST" = "Elixir of Bloodlust"
+        "ELIXIR_BLOODLUST" = "Elixir of Bloodlust"
+        "ALCH_ELIXIR_CRITICALS" = "Elixir of Viciousness"
+        "ELIXIR_VICIOUSNESS" = "Elixir of Viciousness"
+        "ALCH_ELIXIR_CONCENTRATION" = "Elixir of Peerless Focus"
+        "ELIXIR_PEERLESS_FOCUS" = "Elixir of Peerless Focus"
+        "ALCH_ELIXIR_ALERTNESS" = "Elixir of Vigilance (+5 Init)"
+        "ELIXIR_ALERTNESS" = "Elixir of Vigilance (+5 Init)"
+        "ALCH_ELIXIR_ARCANE_ACUITY" = "Elixir of Battlemage's Power (+3 Acuity)"
+        "ALCH_ELIXIR_UNIVERSAL_RESISTANCE" = "Elixir of Universal Resistance"
+        "ELIXIR_BATTLEMENT_RESISTANCE" = "Elixir of Universal Resistance"
+        "ALCH_ELIXIR_ENLARGE" = "Elixir of the Colossus"
+        "ELIXIR_COLOSSUS" = "Elixir of the Colossus"
+        "ALCH_ELIXIR_BARKSKIN" = "Elixir of Barkskin"
+        "ALCH_ELIXIR_DARKVISION" = "Elixir of Darkvision"
+        "ALCH_ELIXIR_SEE_INVISIBILITY" = "Elixir of See Invisibility"
+    }
     $PermaStatusMap = [ordered]@{
         "VOLO_ERSATZ_EYE" = "瓦罗魔眼 (永久反隐)"
         "DEN_VOLO_ERSATZEYE" = "瓦罗魔眼 (永久反隐)"
@@ -1407,6 +1571,18 @@ function Parse-SingleSave {
         "COL_GITHZERAI_MIND_TECHNIQUE" = "吉斯泽莱精神屏障 (智豁优势)"
         "WYR_CIRCUS_STATUEBLESS" = "马戏团雕塑常驻祝福 (+1d4)"
         "LOW_STORMSHORETABERNACLE_GODBLESSED" = "风暴海岸荣誉受膏 (全豁免+2)"
+    }
+    $PermaStatusEnMap = [ordered]@{
+        "VOLO_ERSATZ_EYE" = "Volo's Ersatz Eye (See Invisibility)"
+        "DEN_VOLO_ERSATZEYE" = "Volo's Ersatz Eye (See Invisibility)"
+        "LOVIATARS_LOVE" = "Loviatar's Love (+2 Atk/Save <30% HP)"
+        "BOOOAL_BENEDICTION" = "BOOOAL's Benediction"
+        "HAG_HAIR" = "Auntie Ethel's Hair (+1)"
+        "FOR_THAY_TOME_BUFF" = "Forbidden Knowledge"
+        "AWAKENED_BUFF" = "Awakened (Illithid Bonus Action)"
+        "COL_GITHZERAI_MIND_TECHNIQUE" = "Githzerai Mind Barrier (INT Save Adv)"
+        "WYR_CIRCUS_STATUEBLESS" = "Sweet Stone Features (Permanent Bless)"
+        "LOW_STORMSHORETABERNACLE_GODBLESSED" = "Anointed in Splendour (+2 All Saves)"
     }
     $missingLongstrider = @()
     $missingAid = @()
@@ -1420,12 +1596,17 @@ function Parse-SingleSave {
         }
         $stList = if ($matchedChar -and $matchedChar.statuses) { @($matchedChar.statuses) } else { @() }
         $elixirName = ""
+        $elixirNameEn = ""
         foreach ($ek in $ElixirMap.Keys) {
-            if ($stList -contains $ek) { $elixirName = $ElixirMap[$ek]; break }
+            if ($stList -contains $ek) {
+                $elixirName = $ElixirMap[$ek]
+                $elixirNameEn = if ($ElixirEnMap.Contains($ek)) { $ElixirEnMap[$ek] } else { $ek }
+                break
+            }
         }
         if (-not $elixirName) {
             $elMatch = $stList | Where-Object { $_ -match '^(ALCH_ELIXIR_|ELIXIR_|POTION_OF_)' -and $_ -notmatch 'SYR_CAMPCASTING' } | Select-Object -First 1
-            if ($elMatch) { $elixirName = $elMatch }
+            if ($elMatch) { $elixirName = $elMatch; $elixirNameEn = $elMatch }
         }
         $hasLongstrider = ($stList -contains "LONGSTRIDER")
         $hasAid = [bool]($stList | Where-Object { $_ -match '^AID(_\d+)?$' } | Select-Object -First 1)
@@ -1437,10 +1618,15 @@ function Parse-SingleSave {
         $hasFreedom = ($stList -contains "FREEDOM_OF_MOVEMENT")
         $hasWardingBond = ($stList -contains "WARDING_BOND")
         $permaHit = @()
+        $permaHitEn = @()
         foreach ($pk in $PermaStatusMap.Keys) {
-            if ($stList -contains $pk) { $permaHit += $PermaStatusMap[$pk] }
+            if ($stList -contains $pk) {
+                $permaHit += $PermaStatusMap[$pk]
+                if ($PermaStatusEnMap.Contains($pk)) { $permaHitEn += $PermaStatusEnMap[$pk] }
+            }
         }
         $pm["elixir"] = $elixirName
+        $pm["elixirEn"] = $elixirNameEn
         $pm["campBuffs"] = [ordered]@{
             longstrider = $hasLongstrider
             aid = $hasAid
@@ -1453,6 +1639,7 @@ function Parse-SingleSave {
             wardingBond = $hasWardingBond
         }
         $pm["permaStatuses"] = @($permaHit | Select-Object -Unique)
+        $pm["permaStatusesEn"] = @($permaHitEn | Select-Object -Unique)
         $pm["rawStatuses"] = @($stList | Where-Object { $_ -notmatch '^OUT_OF_COMBAT' })
         if (-not $hasLongstrider) { $missingLongstrider += $pm.name }
         if (-not $hasAid) { $missingAid += $pm.name }
@@ -1476,6 +1663,7 @@ function Parse-SingleSave {
     }
 
     $campCompanions = @($anchors | Where-Object { $_.kind -eq "camp_companion" } | ForEach-Object { ($_.label -replace '\s*\(营地\)$', '') } | Select-Object -Unique)
+    $campCompanionsEn = @($anchors | Where-Object { $_.kind -eq "camp_companion" } | ForEach-Object { ($_.labelEn -replace '\s*\(Camp\)$', '') } | Select-Object -Unique)
 
     # Tadpole jars unconsumed in party / camp chest / world
     $tadpolePartyOwners = @()
@@ -1547,21 +1735,21 @@ function Parse-SingleSave {
     }
 
     $quest24Tieflings = @(
-        @{ key = "alfira";   zh = "阿尔菲拉"; en = "Alfira";   tpl = "4a405fba-3000-4c63-97e5-a8001ebb883c"; note = "Act 1 林地高台；邪念长休前需非致命敲晕"; qFail = @(@(), @()) }
-        @{ key = "arabella"; zh = "阿拉贝尔"; en = "Arabella"; tpl = "02257c1c-bbec-4ae3-9bcb-31c75a0a982f"; note = "Act 1 卡哈毒蛇；Act 2 墓园门外对话"; qFail = @(@("DEN_SnakeCourt"), @("KidDied", "KidDiedFirst", "ParentMovedOn", "ParentDevastated")) }
-        @{ key = "bex";      zh = "贝克斯";   en = "Bex";      tpl = "dcf597c0-36c5-4c81-957a-6fe9fca50a68"; note = "Act 1 林地；Act 2 旅店（丹尼斯恋人）"; qFail = @(@(), @()) }
-        @{ key = "cal";      zh = "卡尔";     en = "Cal";      tpl = "d0187724-c0e2-4019-a01d-a03ee8153f1b"; note = "Act 1 劝留；Act 2 进水池前月出地牢救出"; qFail = @(@("HAV_SaveTieflingPrisoners"), @("CalPermaDefeated")) }
-        @{ key = "cerys";    zh = "塞尔里斯"; en = "Cerys";    tpl = "b304e07d-019c-4ec6-b5ea-c4ccb29ed892"; note = "备用首领；Act 2 旅店保卫战极易阵亡"; qFail = @(@(), @()) }
-        @{ key = "dammon";   zh = "戴摩";     en = "Dammon";   tpl = "e2ad06ec-8034-479a-9f69-b86faea6dc79"; note = "铁匠；Act 1/2/3 三幕均有剧情与商人位置"; qFail = @(@("ORI_COM_Karlach_SUB_ForgingOfTheHeart","ORI_Avatar_Karlach_SUB_ForgingOfTheHeart"), @("DammonPermadefeated")) }
-        @{ key = "danis";    zh = "丹尼斯";   en = "Danis";    tpl = "dd9178e7-1e3f-43bc-8a38-666dfcac7d0c"; note = "Act 2 进水池前月出地牢救出（贝克斯恋人）"; qFail = @(@(), @()) }
-        @{ key = "ide";      zh = "伊德";     en = "Ide";      tpl = "bd7f31a6-98e8-46cd-97be-4347fa45d387"; note = "提夫林小孩；依赖 Act 1 劝罗兰留下"; qFail = @(@(), @()) }
-        @{ key = "lakrissa"; zh = "拉克里萨"; en = "Lakrissa"; tpl = "23129d6c-8d39-4a4c-a4f6-cfc6637b597c"; note = "Act 1 山顶；Act 2 进水池前月出地牢救出"; qFail = @(@(), @()) }
-        @{ key = "lia";      zh = "莉娅";     en = "Lia";      tpl = "44d09b0b-0568-456c-b18d-559a0a3f981d"; note = "罗兰姐姐；Act 2 进水池前月出地牢救出"; qFail = @(@("HAV_SaveTieflingPrisoners"), @("LiaPermaDefeated")) }
-        @{ key = "mol";      zh = "摩尔";     en = "Mol";      tpl = "c8ab1ca6-96bb-467e-91c9-af87bc4d3925"; note = "小孩首领；Act 2 旅店；Act 3 公会大厅"; qFail = @(@(), @()) }
-        @{ key = "rolan";    zh = "罗兰";     en = "Rolan";    tpl = "b6a3a9e9-b6eb-4c19-ab3f-4c431178fe1b"; note = "Act 1 劝留；Act 2 河边救；Act 3 巫师塔"; qFail = @(@("HAV_FindRolan"), @("RolanPermaDefeated")) }
-        @{ key = "umi";      zh = "乌米";     en = "Umi";      tpl = "1f839ad2-2bcb-47d2-8de9-db7a1fb5d67f"; note = "提夫林小孩；依赖 Act 1 劝罗兰留下"; qFail = @(@(), @()) }
-        @{ key = "zevlor";   zh = "赛夫洛";   en = "Zevlor";   tpl = "475200ee-cc3c-4dbe-84b1-1820c02ea26a"; note = "首领；Act 2 殖民地勿点净化/决战勿送死"; qFail = @(@("COL_FindZevlor","DEN_Conflict_SUB_AoD"), @("ZevlorPurged","ZevlorPermaDefeated","ZevlorDied")) }
-        @{ key = "zorru";    zh = "苏洛";     en = "Zorru";    tpl = "77439e86-3f60-4456-bd55-931e2f45654f"; note = "Act 1 养鸡妹审问；Act 3 利文顿难民营"; qFail = @(@(), @()) }
+        @{ key = "alfira";   zh = "阿尔菲拉"; en = "Alfira";   tpl = "4a405fba-3000-4c63-97e5-a8001ebb883c"; note = "Act 1 林地高台；邪念长休前需非致命敲晕"; noteEn = "Act 1 Grove overlook; Dark Urge must toggle Non-Lethal KO before the camp night"; qFail = @(@(), @()) }
+        @{ key = "arabella"; zh = "阿拉贝尔"; en = "Arabella"; tpl = "02257c1c-bbec-4ae3-9bcb-31c75a0a982f"; note = "Act 1 卡哈毒蛇；Act 2 墓园门外对话"; noteEn = "Act 1 Kagha's snake trial; Act 2 speak outside the Graveyard gates"; qFail = @(@("DEN_SnakeCourt"), @("KidDied", "KidDiedFirst", "ParentMovedOn", "ParentDevastated")) }
+        @{ key = "bex";      zh = "贝克斯";   en = "Bex";      tpl = "dcf597c0-36c5-4c81-957a-6fe9fca50a68"; note = "Act 1 林地；Act 2 旅店（丹尼斯恋人）"; noteEn = "Act 1 Grove; Act 2 Last Light Inn (Danis's partner)"; qFail = @(@(), @()) }
+        @{ key = "cal";      zh = "卡尔";     en = "Cal";      tpl = "d0187724-c0e2-4019-a01d-a03ee8153f1b"; note = "Act 1 劝留；Act 2 进水池前月出地牢救出"; noteEn = "Act 1 persuade to stay; Act 2 rescue from Moonrise Prison before Shadowfell"; qFail = @(@("HAV_SaveTieflingPrisoners"), @("CalPermaDefeated")) }
+        @{ key = "cerys";    zh = "塞尔里斯"; en = "Cerys";    tpl = "b304e07d-019c-4ec6-b5ea-c4ccb29ed892"; note = "备用首领；Act 2 旅店保卫战极易阵亡"; noteEn = "Backup leader; vulnerable during Act 2 Isobel ambush at Last Light Inn"; qFail = @(@(), @()) }
+        @{ key = "dammon";   zh = "戴摩";     en = "Dammon";   tpl = "e2ad06ec-8034-479a-9f69-b86faea6dc79"; note = "铁匠；Act 1/2/3 三幕均有剧情与商人位置"; noteEn = "Smith & trader; appears in Act 1, Act 2, and Act 3 (Forge of the Nine)"; qFail = @(@("ORI_COM_Karlach_SUB_ForgingOfTheHeart","ORI_Avatar_Karlach_SUB_ForgingOfTheHeart"), @("DammonPermadefeated")) }
+        @{ key = "danis";    zh = "丹尼斯";   en = "Danis";    tpl = "dd9178e7-1e3f-43bc-8a38-666dfcac7d0c"; note = "Act 2 进水池前月出地牢救出（贝克斯恋人）"; noteEn = "Act 2 rescue from Moonrise Prison before Shadowfell (Bex's partner)"; qFail = @(@(), @()) }
+        @{ key = "ide";      zh = "伊德";     en = "Ide";      tpl = "bd7f31a6-98e8-46cd-97be-4347fa45d387"; note = "提夫林小孩；依赖 Act 1 劝罗兰留下"; noteEn = "Tiefling child; requires persuading Rolan to stay in Act 1"; qFail = @(@(), @()) }
+        @{ key = "lakrissa"; zh = "拉克里萨"; en = "Lakrissa"; tpl = "23129d6c-8d39-4a4c-a4f6-cfc6637b597c"; note = "Act 1 山顶；Act 2 进水池前月出地牢救出"; noteEn = "Act 1 Grove overlook; Act 2 rescue from Moonrise Prison before Shadowfell"; qFail = @(@(), @()) }
+        @{ key = "lia";      zh = "莉娅";     en = "Lia";      tpl = "44d09b0b-0568-456c-b18d-559a0a3f981d"; note = "罗兰姐姐；Act 2 进水池前月出地牢救出"; noteEn = "Rolan's sister; Act 2 rescue from Moonrise Prison before Shadowfell"; qFail = @(@("HAV_SaveTieflingPrisoners"), @("LiaPermaDefeated")) }
+        @{ key = "mol";      zh = "摩尔";     en = "Mol";      tpl = "c8ab1ca6-96bb-467e-91c9-af87bc4d3925"; note = "小孩首领；Act 2 旅店；Act 3 公会大厅"; noteEn = "Kids' leader; Act 2 Last Light Inn; Act 3 Guildhall"; qFail = @(@(), @()) }
+        @{ key = "rolan";    zh = "罗兰";     en = "Rolan";    tpl = "b6a3a9e9-b6eb-4c19-ab3f-4c431178fe1b"; note = "Act 1 劝留；Act 2 河边救；Act 3 巫师塔"; noteEn = "Act 1 persuade to stay; Act 2 rescue by the river; Act 3 Sorcerous Sundries"; qFail = @(@("HAV_FindRolan"), @("RolanPermaDefeated")) }
+        @{ key = "umi";      zh = "乌米";     en = "Umi";      tpl = "1f839ad2-2bcb-47d2-8de9-db7a1fb5d67f"; note = "提夫林小孩；依赖 Act 1 劝罗兰留下"; noteEn = "Tiefling child; requires persuading Rolan to stay in Act 1"; qFail = @(@(), @()) }
+        @{ key = "zevlor";   zh = "赛夫洛";   en = "Zevlor";   tpl = "475200ee-cc3c-4dbe-84b1-1820c02ea26a"; note = "首领；Act 2 殖民地勿点净化/决战勿送死"; noteEn = "Leader; in Act 2 Mind Flayer Colony, rescue from pod (never purge) and keep alive"; qFail = @(@("COL_FindZevlor","DEN_Conflict_SUB_AoD"), @("ZevlorPurged","ZevlorPermaDefeated","ZevlorDied")) }
+        @{ key = "zorru";    zh = "苏洛";     en = "Zorru";    tpl = "77439e86-3f60-4456-bd55-931e2f45654f"; note = "Act 1 养鸡妹审问；Act 3 利文顿难民营"; noteEn = "Act 1 Lae'zel interrogation; Act 3 Rivington refugee camp"; qFail = @(@(), @()) }
     )
 
     $tfRows = @()
@@ -1577,9 +1765,11 @@ function Parse-SingleSave {
         }
         $npcLvl = ""
         $npcLvlZh = ""
+        $npcLvlEn = ""
         if ($null -ne $rc) {
             $npcLvl = [string]$rc.lvl
             $npcLvlZh = if ($npcLvl -and $LevelZhMap.ContainsKey($npcLvl)) { $LevelZhMap[$npcLvl] } else { $npcLvl }
+            $npcLvlEn = if ($npcLvl -and $LevelEnMap.ContainsKey($npcLvl)) { $LevelEnMap[$npcLvl] } else { $npcLvl }
             if ($rc.flags) {
                 try { if (([uint64]$rc.flags -band $deadBitMask) -ne 0) { $deadFlag = $true } } catch {}
             }
@@ -1590,26 +1780,30 @@ function Parse-SingleSave {
                 }
             }
         }
-        $st = "alive"; $stLabel = "存活"; $evidence = ""
+        $st = "alive"; $stLabel = "存活"; $stLabelEn = "Alive"; $evidence = ""; $evidenceEn = ""
         if ($deadFlag -or $deadStatus -or $questHit) {
-            $st = "dead"; $stLabel = "已阵亡"
-            $evParts = @()
-            if ($deadFlag) { $evParts += "角色已标记死亡" }
-            if ($deadStatus) { $evParts += "角色处于濒死/死亡状态" }
-            if ($questHit) { $evParts += "任务状态已记录阵亡($questHit)" }
+            $st = "dead"; $stLabel = "已阵亡"; $stLabelEn = "Deceased"
+            $evParts = @(); $evPartsEn = @()
+            if ($deadFlag) { $evParts += "角色已标记死亡"; $evPartsEn += "Dead bit flagged on save character" }
+            if ($deadStatus) { $evParts += "角色处于濒死/死亡状态"; $evPartsEn += "Character has DYING/DEAD status" }
+            if ($questHit) { $evParts += "任务状态已记录阵亡($questHit)"; $evPartsEn += "Quest step recorded death ($questHit)" }
             $evidence = $evParts -join " + "
+            $evidenceEn = $evPartsEn -join " + "
             $tfDead++
         } elseif ($null -eq $rc) {
-            $st = "unspawned"; $stLabel = "未入场"
+            $st = "unspawned"; $stLabel = "未入场"; $stLabelEn = "Not Yet Spawned"
             $evidence = "尚未进入对应地图（默认未阵亡）"
+            $evidenceEn = "Area not visited yet (presumed alive)"
             $tfUnspawned++
         } elseif ($knockedOut) {
-            $st = "knocked_out"; $stLabel = "已击晕(未死)"
+            $st = "knocked_out"; $stLabel = "已击晕(未死)"; $stLabelEn = "Knocked Out (Alive)"
             $evidence = "非致命击晕状态，未阵亡"
+            $evidenceEn = "Non-lethal Knocked Out status (counts as alive)"
             $tfKnocked++
         } else {
             $tfAlive++
             $evidence = "存档角色存活"
+            $evidenceEn = "Character alive in save data"
         }
         $tfRows += [ordered]@{
             key = $tf.key
@@ -1618,10 +1812,14 @@ function Parse-SingleSave {
             tpl = $tf.tpl
             status = $st
             statusLabel = $stLabel
+            statusLabelEn = $stLabelEn
             level = $npcLvl
             levelZh = $npcLvlZh
+            levelEn = $npcLvlEn
             note = $tf.note
+            noteEn = $tf.noteEn
             evidence = $evidence
+            evidenceEn = $evidenceEn
         }
     }
     $tieflingMonitor = [ordered]@{
@@ -1678,6 +1876,7 @@ function Parse-SingleSave {
 
     $uniqueWaypoints = @($waypoints | Select-Object -Unique)
     $waypointsZh = @($uniqueWaypoints | ForEach-Object { if ($WaypointZhMap.ContainsKey($_)) { $WaypointZhMap[$_] } else { $_ } })
+    $waypointsEn = @($uniqueWaypoints | ForEach-Object { if ($WaypointEnMap.ContainsKey($_)) { $WaypointEnMap[$_] } else { $_ } })
 
     $disabledSingleSave = ($metaAttrs["DisabledSingleSave"] -eq "True")
     $dishonorDiff = if ($metaAttrs.ContainsKey("DishonorDifficultySelection")) { [string]$metaAttrs["DishonorDifficultySelection"] } else { "" }
@@ -1688,17 +1887,19 @@ function Parse-SingleSave {
     $storyRomanceSummary = Build-StoryRomanceSummary -WorkDir $workDir -LevelId $lvlId
 
     $result = [ordered]@{
-        schemaVersion = 19
+        schemaVersion = 20
         cacheKey = $key
         saveName = $saveInfo."Save Name"
         folderName = $fi.Directory.Name
         lsvPath = $fi.FullName
         saveTime = $saveTimeStr
         playTime = $playStr
+        playTimeEn = $playStrEn
         playSeconds = $playSec
         gameVersion = $saveInfo."Game Version"
         level = $lvlId
         levelZh = $lvlZh
+        levelEn = $lvlEn
         difficulty = $saveInfo.Difficulty
         isHonour = $isHonourRule
         disabledSingleSave = $disabledSingleSave
@@ -1711,6 +1912,7 @@ function Parse-SingleSave {
         party = $party
         partySummons = $partySummons
         campCompanions = $campCompanions
+        campCompanionsEn = $campCompanionsEn
         partyInspection = [ordered]@{
             missingLongstrider = $missingLongstrider
             missingAid = $missingAid
@@ -1724,6 +1926,7 @@ function Parse-SingleSave {
         }
         waypoints = $uniqueWaypoints
         waypointsZh = $waypointsZh
+        waypointsEn = $waypointsEn
         waypointsTotal = [Math]::Max($wpByGuid.Count, 40)
         quests = $questsList
         questStats = [ordered]@{

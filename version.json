@@ -1,141 +1,196 @@
 {
-    "version":  "2.3.2",
-    "tag":  "v2.3.2",
+    "version":  "2.4.0",
+    "tag":  "v2.4.0",
     "releasedAt":  "2026-12-02",
-    "requiresFullZip":  false,
-    "minOnlineUpdateVersion":  "2.3.0",
-    "title":  "本地个人配置自动持久化、全量备份导入导出与尼讷任务失效判定修正",
+    "requiresFullZip":  true,
+    "minOnlineUpdateVersion":  "2.4.0",
+    "title":  "完整英文国际化、双语品牌统一与在线更新白名单扩充",
+    "titleEn":  "Full English Localization, Unified Bilingual Branding \u0026 EN Docs",
     "highlights":  [
-                       "新增本地个人数据自动持久化机制：Windows 本地版自动将手动勾选、成就打卡与标星、4 人 BD 配装、永久增益分配及防剧透/主题等偏好同步保存至 data/user_profile.json（独立于浏览器缓存、端口与更新包），清理浏览器数据或切换浏览器打开时自动从硬盘回填恢复。",
-                       "新增「导出全部个人备份 / 导入恢复」功能（支持纯网页版与跨设备迁移），在存档总览面板与版本详情弹窗 footer 内可一键导出/恢复完整配置 JSON。",
-                       "依据解包 Patch 8 游戏脚本（Act1_UND_DuergarCamp_Excavation / Act1_UND_DuergarCamp_Misc）修正「救出真魂者尼讷」与「寻找爆炸物」截止线与避坑提示：抵达复仇之炉触发尼讷求救后，「长休」与「全队传送离开复仇之炉」共用同一组 2 次超时计数（累计第 2 次即触发尼讷窒息死亡、灰矮人与侏儒散场，哪怕只长休 1 次再传离复仇之炉也会触发）。"
+                       "新增完整英文界面与游戏术语翻译（`data/i18n_en.json` / `data/i18n_en.js`），支持浏览器语言自动识别与顶部「🌐 EN / 中文」无刷新实时切换，覆盖全部 9 个主标签页、筛选选项、47 张互动大地图、568 件装备、158 条任务攻略、23 套荣誉 BD、118 项营地长休事件与成就监控。",
+                       "统一双语正式名称：中文定名为《博德之门3》读档查漏助手，英文定名为 BG3 Save Companion；同步新增英文文档 `README.en.md`，并支持战报 HTML 与版本历史弹窗的双语输出。",
+                       "存档解析脚本升至 `schemaVersion = 20`，补充角色、子职、地区、传送点、灵药、永久状态、任务日志及 15 人提夫林监测的英文字段，同时修复 `OrderedDictionary.ContainsKey` 引发的解析与 `/api/diff` 增量对比报错。",
+                       "修正 `ARM_BootsOfSpeed`（速度之靴）部位分类不一致导致的下拉重复项，并补齐 `data/game_dict.json` 中 22 条此前缺少英文文本的任务步骤描述。"
                    ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.3.2",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.3.2/bg3-save-workbench-v2.3.2-win.zip",
+    "highlightsEn":  [
+                         "Added full idiomatic English localization (`data/i18n_en.json` / `data/i18n_en.js`) with browser-language auto-detection and instant switching across all 9 tabs, filter menus, 47 interactive maps, 568 gear items, 158 quest guides, 23 Honour builds, 118 camp events, and achievement audits.",
+                         "Unified official bilingual branding as BG3 Save Companion (`《博德之门3》读档查漏助手`), added `README.en.md`, and localized sanitized HTML report exports and changelog modals.",
+                         "Upgraded `bin/parse_save.ps1` to `schemaVersion = 20` with English metadata for companions, subclasses, regions, waypoints, elixirs, permanent buffs, quest logs, and tiefling monitoring rows, and fixed an `OrderedDictionary.ContainsKey` error affecting live parsing and `/api/diff`.",
+                         "Fixed `Boots of Speed` (`ARM_BootsOfSpeed`) slot inconsistency to remove duplicate dropdown options, and filled 22 missing English quest step descriptions in `data/game_dict.json`."
+                     ],
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.4.0",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.4.0/bg3-save-workbench-v2.4.0-win.zip",
     "history":  [
+                    {
+                        "version":  "2.4.0",
+                        "date":  "2026-12-02",
+                        "title":  "完整英文国际化、双语品牌统一与在线更新白名单扩充",
+                        "titleEn":  "Full English Localization, Unified Bilingual Branding \u0026 EN Docs",
+                        "summary":  "新增完整英文界面与术语库、README.en.md 与双语品牌统一，解析升至 schemaVersion 20 并修复 OrderedDictionary 报错与 Boots 重复项。",
+                        "summaryEn":  "Added full EN UI \u0026 data localization, README.en.md, unified bilingual branding, schemaVersion 20 EN parser fields, and OrderedDictionary/slot fixes."
+                    },
                     {
                         "version":  "2.3.2",
                         "date":  "2026-12-02",
                         "title":  "本地个人配置自动持久化、全量备份导入导出与尼讷任务失效判定修正",
-                        "summary":  "新增本地 data/user_profile.json 自动存盘、全量配置导出导入恢复，并按解包脚本修正尼讷长休与传送共用 2 次计数说明。"
+                        "summary":  "新增本地 data/user_profile.json 自动存盘、全量配置导出导入恢复，并按解包脚本修正尼讷长休与传送共用 2 次计数说明。",
+                        "titleEn":  "Local Profile Auto-Persistence, Full Backup Export/Restore \u0026 Nere Timer Fix",
+                        "summaryEn":  "Added automatic local persistence via data/user_profile.json, full progress backup JSON export/import, and corrected Nere\u0027s shared Long Rest/waypoint counter note from game scripts."
                     },
                     {
                         "version":  "2.3.1",
                         "date":  "2026-12-02",
                         "title":  "一周目防剧透模式、首次游玩引导弹窗、多栏导航与死灵书阶段判定修正",
-                        "summary":  "新增一周目防剧透模式与首次游玩选择弹窗，补齐任务/长休/图鉴遮罩与锁幕，修正死灵书 Act 1/3 部分完成判定与主导航栏自适应换行。"
+                        "summary":  "新增一周目防剧透模式与首次游玩选择弹窗，补齐任务/长休/图鉴遮罩与锁幕，修正死灵书 Act 1/3 部分完成判定与主导航栏自适应换行。",
+                        "titleEn":  "Spoiler Shield Mode, Playstyle Onboarding, Nav Layout \u0026 Thay Tome Partial Check",
+                        "summaryEn":  "Added First-Playthrough Spoiler Shield mode and onboarding prompt, masked future-act quests/nights/maps, fixed Necromancy of Thay Act 1/3 partial detection, and refined header navigation wrapping."
                     },
                     {
                         "version":  "2.3.0",
                         "date":  "2026-12-02",
                         "title":  "队友精确好感、长休队列预测与 F5 无感跟进更新",
-                        "summary":  "升级 LSLib v1.20.4 解析 Patch 8 故事库，新增剧情与好感页签及 F5 自动跟进监听。"
+                        "summary":  "升级 LSLib v1.20.4 解析 Patch 8 故事库，新增剧情与好感页签及 F5 自动跟进监听。",
+                        "titleEn":  "Exact Companion Approval, Long Rest Queue Forecast \u0026 F5 Auto-Follow",
+                        "summaryEn":  "Upgraded LSLib v1.20.4 for Patch 8 story DB parsing, added Story \u0026 Approvals tab with Long Rest camp queue prediction, and added silent F5 auto-follow save monitoring."
                     },
                     {
                         "version":  "2.2.0",
                         "date":  "2026-12-01",
                         "title":  "全幕高清互动大地图、全站坐标直跳定位与坐标标点校对",
-                        "summary":  "新增47张解包高清互动大地图与343个装备/收集品坐标标点，全站坐标点击直跳大地图弹窗，校准8处偏差坐标及区域归属判定。"
+                        "summary":  "新增47张解包高清互动大地图与343个装备/收集品坐标标点，全站坐标点击直跳大地图弹窗，校准8处偏差坐标及区域归属判定。",
+                        "titleEn":  "47 Unpacked HD Interactive Maps, Click-to-Locate Coords \u0026 Marker Calibration",
+                        "summaryEn":  "Added 47 unpacked HD interactive maps and 343 gear/collectible markers with click-to-locate modal jumps, calibrating 8 marker offsets and sub-region mappings."
                     },
                     {
                         "version":  "2.1.10",
                         "date":  "2026-12-01",
                         "title":  "补全营地雇佣兵与威尔模板装备识别（感谢麦麦寺反馈）",
-                        "summary":  "补齐12名守墓人雇佣兵与威尔camp模板装备检测，cache升至schemaVersion 18（感谢小黑盒用户麦麦寺反馈）。"
+                        "summary":  "补齐12名守墓人雇佣兵与威尔camp模板装备检测，cache升至schemaVersion 18（感谢小黑盒用户麦麦寺反馈）。",
+                        "titleEn":  "Camp Hirelings \u0026 Wyll Camp Template Gear Detection",
+                        "summaryEn":  "Added gear detection for all 12 Withers hirelings and Wyll\u0027s camp template entity, bumping save cache to schemaVersion 18."
                     },
                     {
                         "version":  "2.1.9",
                         "date":  "2026-12-01",
                         "title":  ".NET 向前兼容与缺失提示、图鉴旧译名检索与善良线偷巴尔装备引导",
-                        "summary":  "支持高版本.NET兼容及-2147450730中文指引；新增火热之欲等13组旧译名检索并修复静态图鉴；修正谋杀裁判所善良线偷受害者幽灵引导。"
+                        "summary":  "支持高版本.NET兼容及-2147450730中文指引；新增火热之欲等13组旧译名检索并修复静态图鉴；修正谋杀裁判所善良线偷受害者幽灵引导。",
+                        "titleEn":  ".NET Forward Compatibility, Legacy CN Alias Search \u0026 Bhaal Vendor Pickpocket Tip",
+                        "summaryEn":  "Added higher-.NET runtime fallback guidance, 13 legacy Chinese gear name aliases, static snapshot display fixes, and good-aligned Act 3 Bhaal ghost trader notes."
                     },
                     {
                         "version":  "2.1.8",
                         "date":  "2026-12-01",
                         "title":  "任务步骤判定与阿拉贝尔确认修复、一键导出脱敏诊断包",
-                        "summary":  "修复任务步骤 steps 读取字段遗漏导致的「解救阿拉贝尔」等成就误判，并新增一键导出/载入脱敏诊断包功能。"
+                        "summary":  "修复任务步骤 steps 读取字段遗漏导致的「解救阿拉贝尔」等成就误判，并新增一键导出/载入脱敏诊断包功能。",
+                        "titleEn":  "Quest Step Detection, Arabella Check Fix \u0026 Sanitized Diagnostic Bundles",
+                        "summaryEn":  "Fixed quest step array parsing for achievements like Saving Arabella and added one-click sanitized diagnostic JSON export/replay."
                     },
                     {
                         "version":  "2.1.7",
                         "date":  "2026-11-30",
                         "title":  "重构 Patch 8 荣誉 T0~T2 BD 体系、修复召唤物挤队与动态永久增益加点计算",
-                        "summary":  "排除夸塞魔等召唤物防止挤队；重构23套Patch8荣誉BD与动态永久增益加点计算；永久增益增至12项并细化失落之镜分步操作与实战避坑。"
+                        "summary":  "排除夸塞魔等召唤物防止挤队；重构23套Patch8荣誉BD与动态永久增益加点计算；永久增益增至12项并细化失落之镜分步操作与实战避坑。",
+                        "titleEn":  "Patch 8 Honour T0-T2 Build System, Summon Filtering \u0026 Dynamic Perma Planner",
+                        "summaryEn":  "Filtered summons from 4-hero planner slots, rebuilt 23 Patch 8 Honour builds with dynamic perma-stat math, and expanded permanent buff tracking to 12 entries."
                     },
                     {
                         "version":  "2.1.6",
                         "date":  "2026-11-30",
                         "title":  "新增「布阿尔的祝福」鱼人免献祭攻略，成就文案去技术化与排版精简",
-                        "summary":  "新增第1幕溃烂海湾「布阿尔的祝福」偷镰刀免献祭与击晕留活口提醒并接入存档检测；精简装备图鉴法术标签提示，成就防漏文案去技术化并修复加粗显示。"
+                        "summary":  "新增第1幕溃烂海湾「布阿尔的祝福」偷镰刀免献祭与击晕留活口提醒并接入存档检测；精简装备图鉴法术标签提示，成就防漏文案去技术化并修复加粗显示。",
+                        "titleEn":  "BOOOAL Sickle Steal Exploit \u0026 Streamlined Achievement Notes",
+                        "summaryEn":  "Added Act 1 Festering Cove BOOOAL\u0027s Benediction non-sacrifice pickpocket guide and detection, streamlined spell tooltips, and refined achievement wording."
                     },
                     {
                         "version":  "2.1.5",
                         "date":  "2026-11-30",
                         "title":  "基于游戏解包核验修正全部成就判定 \u0026 新增「无人掉队」15人存活监测",
-                        "summary":  "按解包脚本核验「无人掉队」15人名单并新增存档实时存活监测，修正奥林第一滴血、卖艺街头艺人、扎尔克、安苏、戈塔什与全酒长休等判定（致谢 @祈求大人的吻）。"
+                        "summary":  "按解包脚本核验「无人掉队」15人名单并新增存档实时存活监测，修正奥林第一滴血、卖艺街头艺人、扎尔克、安苏、戈塔什与全酒长休等判定（致谢 @祈求大人的吻）。",
+                        "titleEn":  "Unpacked Achievement Audits \u0026 Leave No One Behind 15-NPC Monitor",
+                        "summaryEn":  "Verified achievement triggers against unpacked scripts, added live survival monitoring for all 15 tracked tieflings, and fixed Orin, Busker, Zhalk, Ansur, and Gortash checks."
                     },
                     {
                         "version":  "2.1.4",
                         "date":  "2026-11-30",
                         "title":  "全量任务攻略补齐、夺心魔标本坐标与图鉴文案校对",
-                        "summary":  "补齐 158 个任务攻略与 26 处夺心魔标本坐标/存档检测，移除「破头盔」「丹农的靴子」，修正精金出处、护甲 AC、全库标点、夸塞魔成就指引及手机端排版适配。"
+                        "summary":  "补齐 158 个任务攻略与 26 处夺心魔标本坐标/存档检测，移除「破头盔」「丹农的靴子」，修正精金出处、护甲 AC、全库标点、夸塞魔成就指引及手机端排版适配。",
+                        "titleEn":  "Complete 158 Quest Guides, 26 Tadpole Coordinates \u0026 Catalog Proofreading",
+                        "summaryEn":  "Completed all 158 quest guides and 26 Mind Flayer Parasite coordinates/detection, removed cut items, and fixed Adamantine sources, AC values, and mobile layout."
                     },
                     {
                         "version":  "2.1.3",
                         "date":  "2026-11-29",
                         "title":  "新增柔和白天主题与顶部切换开关",
-                        "summary":  "新增低眩光浅色主题及右上角图标切换按钮，本地持久化保存主题偏好。"
+                        "summary":  "新增低眩光浅色主题及右上角图标切换按钮，本地持久化保存主题偏好。",
+                        "titleEn":  "Soft Daylight Theme \u0026 Header Toggle",
+                        "summaryEn":  "Added a low-glare daylight theme with persistent preference and header toggle button."
                     },
                     {
                         "version":  "2.1.2",
                         "date":  "2026-11-29",
                         "title":  "修复在线增量更新 404 与校验问题",
-                        "summary":  "修复更新脚本 URL 变量插值导致的 HTTP 404，统一 LF 换行符保证 SHA-256 校验与线上一致。"
+                        "summary":  "修复更新脚本 URL 变量插值导致的 HTTP 404，统一 LF 换行符保证 SHA-256 校验与线上一致。",
+                        "titleEn":  "Online Incremental Update URL \u0026 LF Hash Alignment",
+                        "summaryEn":  "Fixed update script URL interpolation 404s and enforced LF line endings for SHA-256 parity with GitHub Pages."
                     },
                     {
                         "version":  "2.1.1",
                         "date":  "2026-11-29",
                         "title":  "「永久增益 \u0026 避坑」视图调整",
-                        "summary":  "拆分为 4 个分区切换卡，永久增益与节点改为折叠列表，独立地狱铁/秘银矿坐标视图并新增 Boss 按幕筛选。"
+                        "summary":  "拆分为 4 个分区切换卡，永久增益与节点改为折叠列表，独立地狱铁/秘银矿坐标视图并新增 Boss 按幕筛选。",
+                        "titleEn":  "Perma Buffs \u0026 Tips Tab Restructure",
+                        "summaryEn":  "Split Perma Buffs \u0026 Tips into 4 subviews with collapsible cards, dedicated Iron/Mithral views, and Act filtering for Boss Tips."
                     },
                     {
                         "version":  "2.1.0",
                         "date":  "2026-11-29",
                         "title":  "成就防漏页、地狱铁坐标与在线更新",
-                        "summary":  "新增成就防漏独立标签页、在线增量更新与版本记录弹窗、地狱铁/秘银矿坐标，并移除 12 件删减装备。"
+                        "summary":  "新增成就防漏独立标签页、在线增量更新与版本记录弹窗、地狱铁/秘银矿坐标，并移除 12 件删减装备。",
+                        "titleEn":  "Dedicated Achievements Tab, Infernal Iron Coords \u0026 Online Updater",
+                        "summaryEn":  "Added the dedicated Achievements tab, online incremental updater, changelog modal, Infernal Iron/Mithral coordinates, and removed 12 cut items."
                     },
                     {
                         "version":  "2.0.1",
                         "date":  "2026-11-29",
                         "title":  "图鉴数据核验与补全",
-                        "summary":  "移除歌唱之剑/坚韧之靴/穿刺者 3 件删减装备，补齐粉碎机之戒、速度之靴、矮人板条甲、俄耳甫斯之锤等 14 件装备及图标。"
+                        "summary":  "移除歌唱之剑/坚韧之靴/穿刺者 3 件删减装备，补齐粉碎机之戒、速度之靴、矮人板条甲、俄耳甫斯之锤等 14 件装备及图标。",
+                        "titleEn":  "Catalog Verification \u0026 14 Restored Icons/Items",
+                        "summaryEn":  "Removed 3 cut gear entries and restored Crusher\u0027s Ring, Boots of Speed, Dwarven Splintmail, Orphic Hammer, and 10 more items with icons."
                     },
                     {
                         "version":  "2.0.0",
                         "date":  "2026-11-28",
                         "title":  "原版图标图鉴与 BD 规划",
-                        "summary":  "新增 38 位商人清单、18 套 BD 规划、62 条任务防漏节点、传送点解析与离线 HTML 战报导出。"
+                        "summary":  "新增 38 位商人清单、18 套 BD 规划、62 条任务防漏节点、传送点解析与离线 HTML 战报导出。",
+                        "titleEn":  "In-Game Sprite Icons \u0026 4-Hero Build Planner",
+                        "summaryEn":  "Added 38 merchants, 18 builds, 62 missable quest nodes, waypoint parsing, and sanitized offline HTML report export."
                     }
                 ],
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  509486,
-                      "sha256":  "fed27e052f3252777118b843cb9792cb3f0d33da93aa069be0f833829e3486ab"
+                      "size":  569555,
+                      "sha256":  "ea4cf604e7e7ebdc3b7a38fe8f7a025ec7691b0d97953c99dd10dca83b8eb454"
                   },
                   {
                       "path":  "README.md",
-                      "size":  8642,
-                      "sha256":  "a9db33c7467bda22b11e1406e5ac82dd31d7cd1b0544532972bf8bf4e1920ee8"
+                      "size":  8762,
+                      "sha256":  "6ee907f8d39b8b3ca6ae556acf54bd1ede69316ef057c17df5613353ed943682"
+                  },
+                  {
+                      "path":  "README.en.md",
+                      "size":  6645,
+                      "sha256":  "2126198c6c214821c5a853cdc4b3fb68b1f90a9d37669695a75dc2741fedb54c"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
-                      "size":  85770,
-                      "sha256":  "4ebdd555603a95cd6508fb1dff9f95e82abd55041fddcba6ed175406250cb63e"
+                      "size":  100303,
+                      "sha256":  "4aecb632aea6ca03df87fceb6fba5c6821b72adc4f476f3033aede0c8a23794e"
                   },
                   {
                       "path":  "bin/server.ps1",
-                      "size":  38418,
-                      "sha256":  "73173289bec514f9e3d3a200e18a317c34f6130941855f15aa56ca6207dd8cbb"
+                      "size":  39710,
+                      "sha256":  "00a509aad4d418f491aff7299d7637319ae588b1f3e3ae21c42605cb18818dec"
                   },
                   {
                       "path":  "data/achievements.js",
@@ -159,18 +214,18 @@
                   },
                   {
                       "path":  "data/catalog.js",
-                      "size":  446138,
-                      "sha256":  "c4fce9d76c12782378cdb22b149a1915795dbc31483ece704f3c0d0d2b7dd2f6"
+                      "size":  688669,
+                      "sha256":  "eb67fc20ade1b2364868dc2206b8821582d2852d6f932defcc7ceada83880239"
                   },
                   {
                       "path":  "data/demo_snapshot.js",
-                      "size":  235048,
-                      "sha256":  "2a3110532513fed95f1f6a1eb232939a5cc41d9cc8e58411d456733272472d25"
+                      "size":  281544,
+                      "sha256":  "c8b28f352eef3934653752504307e71741ca949b3864259307df47ba5d246cd0"
                   },
                   {
                       "path":  "data/game_dict.json",
-                      "size":  2166418,
-                      "sha256":  "fb7db46a9448952a096eb379f7af4c036e117f0586dc2f25225279b50fb995df"
+                      "size":  8847020,
+                      "sha256":  "06bc3a773ad14b332b9464c6940c06c265d83d08e5a8c9362968bce43e7f68e7"
                   },
                   {
                       "path":  "data/guide_checklist.js",
@@ -183,9 +238,19 @@
                       "sha256":  "34f78bf71bf1a5cbbf608c8403fb3ecb176a568b91f10adadf5c83be864310d7"
                   },
                   {
+                      "path":  "data/i18n_en.js",
+                      "size":  1089627,
+                      "sha256":  "151197145fac9d2c94ff8249ad64798b1bff48513609f4b4745bae61840d670a"
+                  },
+                  {
+                      "path":  "data/i18n_en.json",
+                      "size":  1089601,
+                      "sha256":  "698a69f9efbf4559111392f1f7742d44e371622816c34299db4cbee34541b0a1"
+                  },
+                  {
                       "path":  "data/item_catalog.json",
-                      "size":  446112,
-                      "sha256":  "f17f6d038463e2b91f5e39978f12e0da2a9cc140bf774c75e9d3585eff6b1639"
+                      "size":  688643,
+                      "sha256":  "3e1d29ffd8878eaadef6509f4def64ca5f189930ac03259be5955b3a611c7791"
                   },
                   {
                       "path":  "data/items_sprite.jpg",
