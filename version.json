@@ -4,19 +4,21 @@
     "releasedAt":  "2026-12-03",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "全图鉴装备出处与暗坑核实修订、新增 28 处地图坐标及就地详情弹窗 / 返回交互重构",
-    "titleEn":  "Full Gear Source \u0026 Trap Verification Audit, 28 New Map Coordinates \u0026 In-Place Detail Modal / Return UX",
+    "title":  "全三幕装备出处与暗坑核对、新增 28 处坐标及原页详情弹窗",
+    "titleEn":  "Act 1-3 Gear Source \u0026 Trap Verification, 28 New Map Pins \u0026 In-Place Detail Popups",
     "highlights":  [
-                       "全面核实并修正第 1～3 幕装备出处、商人清单与地图定位（含「破空者」「奥术祝福法杖」「不羁库席戈之衣 / 抵御之戒」「涟漪之力锁甲」「发光手套」「暮光戒指」「静待良机」「东倒西歪」「剥皮者」「奥术力场之弩」「发光盾牌」「翼猫颈圈」「清晨面纱 / 孢子守护者护甲」商人归属及 `Flawed Helldusk` 正式定名等）。",
-                       "为「密斯特拉的优雅」（平庸宝箱餐具伪装）、「月泪坠饰」（雕像祷词防炸）、弗格·德罗戈（勿带白毛影心靠近）、「蔽影戒指」（灭尽火把刷怪）、「沾污护符」「烙印护符」「苍白橡树」「奇异的牛」等易漏装备补齐暗坑与互斥避坑提示，并新增 28 处实测坐标（带坐标装备增至 `335` 件，全地图总标点 `371` 处）。",
-                       "重构 BD 规划、任务奖励、存档总览、背包表格与地图的装备点击交互为**就地装备详情弹窗**（直接查看出处、词条、法术、坐标定位与标记已拿，并附「去图鉴查看 ↗」），查阅完零跳转直接关闭回到原位。",
-                       "移除全局导航栏内引起跳动的返回按钮；显式跨页跳转后改为在右下角显示独立**悬浮返回胶囊**，并接入浏览器 `History API`（`pushState` / `popstate`），点击浏览器返回键、鼠标侧键或手机侧滑准确回到站内上一页与原滚动位置。"
+                       "**全三幕装备出处与商人清单复核**：对照实机与百科逐条核对第 1～3 幕装备，重点修正「破空者」「奥术祝福法杖」「不羁库席戈之衣 / 抵御之戒」「涟漪之力锁甲」「发光手套」「暮光戒指」「静待良机」「东倒西歪」「剥皮者」「奥术力场之弩」「发光盾牌」「翼猫颈圈」等多处误写出处，「清晨面纱」「孢子守护者护甲」更正归属至「神秘腐肉」，并移除「烙印护符」误标的商店购买来源。",
+                       "**补齐暗坑伪装提醒与 28 处新坐标**：为「密斯特拉的优雅」（平庸宝箱内伪装成金属叉餐具）、「月泪坠饰」（先读神像背后祷词防炸）、「蔽影戒指」（先灭尽火把再刷怪）、弗格·德罗戈（勿带白毛影心靠近防跑路），以及「沾污护符」「苍白橡树」「奇异的牛」等补齐防错过提示；带坐标装备由 307 件扩充至 335 件（全地图共 371 处定位点）。",
+                       "**点装备改为原页弹窗查看**：在 BD 规划、任务进度、存档总览、背包对比与互动地图中点击装备，改为直接弹出轻量详情卡片，当场即可查看出处、暗坑提醒、词条法术、地图定位及勾选已拿，看完关闭仍留在原页；需要按全图鉴筛选时再点卡片内的「去图鉴查看 ↗」。",
+                       "**更顺手的返回体验**：拿掉顶部导航栏中的返回按钮，避免导航栏跳动；通过「去图鉴查看 ↗」或「在图鉴中集中查看」跨页后，右下角会出现独立的**悬浮返回胶囊**；同时支持直接按浏览器后退键、鼠标侧键或手机侧滑退回上一板块并恢复原浏览位置，不会误退关闭网页。",
+                       "**优化更新公告弹窗排版**：修复更新说明中的加粗与高亮文本此前原样显示符号的问题，并将更新说明统一改为面向玩家的易懂表达。"
                    ],
     "highlightsEn":  [
-                         "Audited and corrected Act 1–3 gear sources, merchant inventories, and coordinates against game data and bg3.wiki (including Skybreaker, Staff of Arcane Blessing, Armour of Uninhibited Kushigo / Bracing Band via Sergeant Thrinn, Rippling Force Mail, Luminous Gloves, Ring of Twilight, Bided Time, Punch-Drunk Bastard, The Skinburster, Glowing Shield, Tressym Collar, Mystic Carrion vendor fixes, and official Flawed Helldusk English names).",
-                         "Added disguise, trap, and choice pitfall warnings (Chest of the Mundane cutlery disguise on Mystra\u0027s Grace, Moondrop Pendant prayer sheet trap, Ferg Drogher white-haired Shadowheart lockout, Shadow-Cloaked Ring torch trigger, Tarnished Charm, Amulet of Branding, Pale Oak) and expanded verified gear coordinates from 307 to 335 (371 total map pins).",
-                         "Upgraded gear clicks in Build Planner, Quests, Overview, Inventory, and World Map to open an **in-place Item Detail Modal** (showing full source, trap notes, map jump, effects, spells, tags, owned toggles, and an explicit View in Catalog action) without leaving your active view.",
-                         "Removed the back button from the global navigation bar to prevent layout shifts, added a bottom-right **floating Return pill** for explicit cross-tab jumps, and wired History API (`pushState` / `popstate`) so browser Back, mouse side buttons, and mobile swipe-back restore the previous tab and scroll offset instead of leaving the site."
+                         "**Act 1–3 Gear Sources \u0026 Merchants Verified**: Audited gear sources across all three acts against live game data and bg3.wiki, fixing misattributed drops and chests for Skybreaker, Staff of Arcane Blessing, Armour of Uninhibited Kushigo / Bracing Band (Sergeant Thrinn), Rippling Force Mail, Luminous Gloves, Ring of Twilight, Bided Time, Punch-Drunk Bastard, The Skinburster, Crossbow of Arcane Force, Glowing Shield, Tressym Collar, Mystic Carrion\u0027s stock, and official Flawed Helldusk naming.",
+                         "**Disguise, Trap \u0026 Choice Warnings + 28 New Map Pins**: Added missable warnings for Mystra\u0027s Grace (disguised as a Metal Fork inside the Chest of the Mundane), Moondrop Pendant (read the prayer behind the statue first), Shadow-Cloaked Ring (extinguish all torches first), Ferg Drogher (leave white-haired Shadowheart at camp), Tarnished Charm, Pale Oak, and Strange Ox, expanding mapped gear from 307 to 335 (371 total map pins).",
+                         "**In-Place Item Detail Popups**: Clicking gear inside Build Planner, Quests, Overview, Inventory, or World Map now opens an in-place detail card with full source, trap notes, map coordinates, spells, and owned toggles—keeping you right where you were, with an optional View in Catalog button when needed.",
+                         "**Cleaner Back Navigation**: Removed the back button from the top navigation bar and added a bottom-right **floating Return button** after cross-tab jumps; browser Back/Forward, mouse side buttons, and mobile swipe-back now smoothly return to the previous tab and scroll spot without exiting the page.",
+                         "**Release Notes Layout \u0026 Formatting Fix**: Rendered inline bold/highlight formatting cleanly in the What\u0027s New modal and updated release notes to clear player-facing wording."
                      ],
     "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.5.0",
     "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.5.0/bg3-save-workbench-v2.5.0-win.zip",
@@ -24,10 +26,10 @@
                     {
                         "version":  "2.5.0",
                         "date":  "2026-12-03",
-                        "title":  "全图鉴装备出处与暗坑核实修订、新增 28 处地图坐标及就地详情弹窗 / 返回交互重构",
-                        "titleEn":  "Full Gear Source \u0026 Trap Verification Audit, 28 New Map Coordinates \u0026 In-Place Detail Modal / Return UX",
-                        "summary":  "全面核实修正全三幕装备出处、商人归属与暗坑陷阱说明（坐标增至 335 处/371 标点），并将跨页点装重构为就地详情弹窗、右下角悬浮返回胶囊与浏览器 History 返回同步。",
-                        "summaryEn":  "Audited and fixed Act 1-3 gear sources, vendor lists, and disguise/trap notes (335 gear coords / 371 map pins), and upgraded cross-tab gear inspection to an in-place detail modal, floating return pill, and browser History back-navigation sync."
+                        "title":  "全三幕装备出处与暗坑核对、新增 28 处坐标及原页详情弹窗",
+                        "titleEn":  "Act 1-3 Gear Source \u0026 Trap Verification, 28 New Map Pins \u0026 In-Place Detail Popups",
+                        "summary":  "核对修正全三幕装备出处、商人归属与暗坑伪装提醒（坐标增至 335 处），点装备改为原页详情弹窗，优化右下角悬浮返回与公告排版。",
+                        "summaryEn":  "Audited Act 1-3 gear sources, vendors, and disguise/trap notes (335 mapped items), added in-place item detail popups, floating return pill, and formatted release notes."
                     },
                     {
                         "version":  "2.4.3",
@@ -201,8 +203,8 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  609824,
-                      "sha256":  "224d943524bcad5e0d8b04704df852893883bd06fd0b33507b6625f3795bfad9"
+                      "size":  611678,
+                      "sha256":  "4083f7aeb375f0bc3e71bc8653994df625049891c1d23fa242521a7daad8e25b"
                   },
                   {
                       "path":  "README.md",

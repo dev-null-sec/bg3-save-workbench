@@ -2178,6 +2178,61 @@
       background: rgba(255, 255, 255, 0.16);
       color: var(--tx-title);
     }
+    .ann-card {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--bg-inset);
+      border: 1px solid var(--bd-soft);
+      font-size: 13px;
+      color: var(--tx-body);
+      line-height: 1.68;
+    }
+    .ann-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+    .ann-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--tx-gold);
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+    .ann-item-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      word-break: break-word;
+    }
+    .ann-strong {
+      color: var(--tx-title);
+      font-weight: 700;
+    }
+    .ann-code {
+      display: inline-block;
+      padding: 0 5px;
+      margin: 0 1px;
+      border-radius: 4px;
+      background: rgba(212, 167, 84, 0.14);
+      border: 1px solid rgba(212, 167, 84, 0.28);
+      color: var(--tx-gold-hi);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+    .ann-quote {
+      color: var(--tx-gold);
+      font-weight: 600;
+    }
+    html.theme-light .ann-code {
+      background: rgba(180, 128, 36, 0.10);
+      border-color: rgba(180, 128, 36, 0.28);
+      color: #8a560b;
+    }
     html.theme-light .wb-nav-bar {
       background: #ffffff;
       border-color: rgba(15, 23, 42, 0.10);
@@ -4934,14 +4989,17 @@
       <n-alert v-if="updateState.errorMsg" type="error" size="small" style="margin-bottom:12px;">{{ updateState.errorMsg }}</n-alert>
 
       <!-- Active Release Notes (Remote if update available, otherwise Local) -->
-      <div v-if="activeAnnouncement" style="margin-bottom:12px;">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:6px;">
+      <div v-if="activeAnnouncement" style="margin-bottom:14px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:8px;">
           <n-tag size="small" type="warning" :bordered="false" style="flex-shrink:0;">v{{ activeAnnouncement.version }}</n-tag>
-          <strong style="color:var(--tx-title);font-size:14px;flex:1 1 auto;min-width:0;">{{ (lang === 'en' && activeAnnouncement.titleEn) ? activeAnnouncement.titleEn : activeAnnouncement.title }}</strong>
+          <strong style="color:var(--tx-title);font-size:14.5px;flex:1 1 auto;min-width:0;line-height:1.4;">{{ (lang === 'en' && activeAnnouncement.titleEn) ? activeAnnouncement.titleEn : activeAnnouncement.title }}</strong>
           <span v-if="activeAnnouncement.releasedAt" class="mono tabular" style="font-size:11.5px;color:var(--tx-muted);white-space:nowrap;flex-shrink:0;">{{ activeAnnouncement.releasedAt }}</span>
         </div>
-        <div style="display:flex;flex-direction:column;gap:5px;padding:10px 12px;border-radius:7px;background:var(--bg-inset);border:1px solid var(--bd-soft);font-size:12.5px;color:var(--tx-body);line-height:1.6;">
-          <div v-for="(h, hi) in ((lang === 'en' && activeAnnouncement.highlightsEn && activeAnnouncement.highlightsEn.length) ? activeAnnouncement.highlightsEn : (activeAnnouncement.highlights || []))" :key="hi">• {{ h }}</div>
+        <div class="ann-card">
+          <div v-for="(h, hi) in ((lang === 'en' && activeAnnouncement.highlightsEn && activeAnnouncement.highlightsEn.length) ? activeAnnouncement.highlightsEn : (activeAnnouncement.highlights || []))" :key="hi" class="ann-item">
+            <span class="ann-dot"></span>
+            <span class="ann-item-text" v-html="formatAnnouncementHtml(h)"></span>
+          </div>
         </div>
       </div>
 
@@ -4981,7 +5039,7 @@
               <strong style="font-size:12px;color:var(--tx-body);flex:1 1 auto;min-width:0;">{{ (lang === 'en' && hv.titleEn) ? hv.titleEn : hv.title }}</strong>
               <span class="mono tabular" style="font-size:11px;color:var(--tx-dim);white-space:nowrap;flex-shrink:0;">{{ hv.date }}</span>
             </div>
-            <div style="font-size:11.5px;color:var(--tx-sub);line-height:1.5;">{{ (lang === 'en' && hv.summaryEn) ? hv.summaryEn : hv.summary }}</div>
+            <div style="font-size:12px;color:var(--tx-sub);line-height:1.6;" v-html="formatAnnouncementHtml((lang === 'en' && hv.summaryEn) ? hv.summaryEn : hv.summary)"></div>
           </div>
         </div>
       </div>
@@ -8127,6 +8185,19 @@
         return lines.map((l, idx) => `<div style="${idx === 0 ? "" : "margin-top:4px;"}">${l}</div>`).join("");
       }
 
+      function formatAnnouncementHtml(raw) {
+        if (!raw) return "";
+        const esc = String(raw)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+        return esc
+          .replace(/`([^`]+)`/g, '<code class="ann-code">$1</code>')
+          .replace(/\*\*([^*]+)\*\*/g, '<strong class="ann-strong">$1</strong>')
+          .replace(/「([^」]+)」/g, '<span class="ann-quote">「$1」</span>');
+      }
+
       function positionSpellTip(ev, sp) {
         const rect = ev.currentTarget.getBoundingClientRect();
         const popW = Math.min(310, window.innerWidth - 24);
@@ -11106,7 +11177,7 @@
         milestoneData, filteredMilestones,
         invOwnerOptions, filteredInvItems,
         getXpPercent, getXpLabel,
-        getWikiUrl, copyCoord, openCoordMap, mapsMeta, spoilerMapsMeta, mapAllPins, mapRemainingCount, mapPartyInfo, tabMapFocus, mapModal, toggleTagQuickFilter, getIconStyle, formatEffectHtml, formatTipHtml, showSpellTip, hideSpellTip, toggleSpellTip, isGateExpanded, toggleGate, jumpToItem, isVendorExpanded, toggleSingleVendor,
+        getWikiUrl, copyCoord, openCoordMap, mapsMeta, spoilerMapsMeta, mapAllPins, mapRemainingCount, mapPartyInfo, tabMapFocus, mapModal, toggleTagQuickFilter, getIconStyle, formatEffectHtml, formatTipHtml, formatAnnouncementHtml, showSpellTip, hideSpellTip, toggleSpellTip, isGateExpanded, toggleGate, jumpToItem, isVendorExpanded, toggleSingleVendor,
         getPartyNotableItems, jumpToAct, onActChange, isRegionExpanded, toggleSingleRegion, toggleAllRegions, toggleCoreStar,
         setManualCheck, openTagModal, addCustomTag, saveModal, resetModalOverride,
         exportUserTags, triggerImportTags, onImportTagsFile,
