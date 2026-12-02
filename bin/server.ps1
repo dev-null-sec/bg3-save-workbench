@@ -42,7 +42,7 @@ function Compare-SemVer {
 function Test-AllowedUpdateRelPath {
     param([string]$Rel)
     if (-not $Rel -or $Rel.Contains('..') -or $Rel.StartsWith('/') -or $Rel.StartsWith('\') -or $Rel.Contains(':')) { return $false }
-    return ($Rel -match '^(index\.html|README\.md|version\.json|bin/(parse_save|server)\.ps1|data/(achievements|builds_db|catalog|demo_snapshot|game_dict|guide_checklist|item_catalog|items_sprite|maps_meta|quest_guides|version)\.(js|json|jpg)|data/maps/[a-z0-9_-]+\.jpg)$')
+    return ($Rel -match '^(index\.html|README\.md|version\.json|bin/(parse_save|server)\.ps1|data/(achievements|builds_db|catalog|demo_snapshot|game_dict|guide_checklist|item_catalog|items_sprite|maps_meta|quest_guides|story_romance|version)\.(js|json|jpg)|data/maps/[a-z0-9_-]+\.jpg)$')
 }
 
 function Invoke-HttpDownloadBytes {
@@ -93,6 +93,66 @@ Invoke-Expression $funcOnly
 # Warm up dictionaries once at server start
 $null = Get-GameDict
 $null = Get-GuideChecklist
+$null = Get-StoryRomanceData
+
+function Get-LatestSaveWatchState {
+    $saves = Get-SavesList
+    if ($saves.Count -eq 0) {
+        return [ordered]@{
+            ok = $true
+            saves = @()
+            latest = $null
+            fingerprint = ""
+            ready = $false
+            cached = $false
+            reason = "no_saves"
+        }
+    }
+    $latest = $saves[0]
+    $fp = "$($latest.path)|$($latest.size)|$($latest.mtimeUtcTicks)"
+    $ready = $false
+    $cached = $false
+    $reason = ""
+    try {
+        $fi = Get-Item $latest.path -ErrorAction Stop
+        $ageMs = ([DateTime]::UtcNow.Ticks - $fi.LastWriteTimeUtc.Ticks) / 10000.0
+        if ($ageMs -lt 1200) {
+            $reason = "writing_debounce"
+        } else {
+            # Non-destructive shared open to ensure game finished flushing LSV file handle
+            $fs = [System.IO.File]::Open($fi.FullName, [System.IO.FileMode]::Open, [System.IO.FileAccess]::Read, [System.IO.FileShare]::ReadWrite)
+            $fs.Dispose()
+            $ready = $true
+
+            $key = Get-CacheKey $fi
+            $pJson = Join-Path (Join-Path $CacheDir $key) "parsed.json"
+            if (Test-Path $pJson) {
+                try {
+                    $sr = New-Object System.IO.StreamReader($pJson, $Utf8NoBom)
+                    try {
+                        $buf = New-Object char[] 512
+                        $nRead = $sr.Read($buf, 0, 512)
+                        $head = -join $buf[0..([Math]::Max(0, $nRead - 1))]
+                        if ($head -match '"schemaVersion"\s*:\s*(\d+)' -and [int]$Matches[1] -ge 19) {
+                            $cached = $true
+                        }
+                    } finally { $sr.Dispose() }
+                } catch {}
+            }
+        }
+    } catch {
+        $reason = "file_locked"
+    }
+    return [ordered]@{
+        ok = $true
+        saves = $saves
+        latest = $latest
+        fingerprint = $fp
+        ready = $ready
+        cached = $cached
+        reason = $reason
+    }
+}
 
 if ($SelfTest) {
     $saves = Get-SavesList
@@ -329,6 +389,24 @@ try {
                     Send-Response -Ctx $ctx -StatusCode 404 -ContentType "application/json; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes("[]"))
                 }
             }
+            elseif ($path -eq "/data/story_romance.js") {
+                $jsPath = Join-Path $RootDir "data\story_romance.js"
+                if (Test-Path $jsPath) {
+                    $bytes = [System.IO.File]::ReadAllBytes($jsPath)
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/javascript; charset=utf-8" -Bytes $bytes
+                } else {
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/javascript; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes("window.__BG3_STORY_ROMANCE__ = null;"))
+                }
+            }
+            elseif ($path -eq "/data/story_romance.json") {
+                $jPath = Join-Path $RootDir "data\story_romance.json"
+                if (Test-Path $jPath) {
+                    $bytes = [System.IO.File]::ReadAllBytes($jPath)
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/json; charset=utf-8" -Bytes $bytes
+                } else {
+                    Send-Response -Ctx $ctx -StatusCode 404 -ContentType "application/json; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes("{}"))
+                }
+            }
             elseif ($path -match '^/data/maps/([A-Za-z0-9_-]+\.jpg)$') {
                 $mPath = Join-Path (Join-Path $RootDir "data\maps") $Matches[1]
                 if (Test-Path $mPath) {
@@ -399,6 +477,20 @@ try {
                 $saves = Get-SavesList
                 Send-Json -Ctx $ctx -Obj ([ordered]@{ ok = $true; saves = $saves })
             }
+            elseif ($path -eq "/api/watch") {
+                $ws = Get-LatestSaveWatchState
+                $includeSaves = ($qp["withSaves"] -eq "1")
+                $payload = [ordered]@{
+                    ok = $true
+                    latest = $ws.latest
+                    fingerprint = $ws.fingerprint
+                    ready = $ws.ready
+                    cached = $ws.cached
+                    reason = $ws.reason
+                }
+                if ($includeSaves) { $payload["saves"] = $ws.saves }
+                Send-Json -Ctx $ctx -Obj $payload
+            }
             elseif ($path -eq "/api/parse") {
                 $lsv = $qp["path"]
                 $forceFlag = ($qp["force"] -eq "1")
@@ -408,7 +500,19 @@ try {
                     $lsv = $saves[0].path
                 }
                 if ($lsv -notmatch '\.lsv$') { throw "仅允许解析 .lsv 存档文件" }
-                $parsed = Parse-SingleSave -LsvFile $lsv -ForceParse:$forceFlag
+                $parsed = $null
+                $lastErr = $null
+                for ($attempt = 0; $attempt -lt 4; $attempt++) {
+                    try {
+                        $parsed = Parse-SingleSave -LsvFile $lsv -ForceParse:$forceFlag
+                        $lastErr = $null
+                        break
+                    } catch {
+                        $lastErr = $_
+                        Start-Sleep -Milliseconds 500
+                    }
+                }
+                if ($null -ne $lastErr) { throw $lastErr }
                 Send-Json -Ctx $ctx -Obj ([ordered]@{ ok = $true; data = $parsed })
             }
             elseif ($path -eq "/api/thumb") {

@@ -1,20 +1,26 @@
 {
-    "version":  "2.2.0",
-    "tag":  "v2.2.0",
-    "releasedAt":  "2026-12-01",
-    "requiresFullZip":  false,
-    "minOnlineUpdateVersion":  "2.2.0",
-    "title":  "全幕高清互动大地图、全站坐标直跳定位与坐标标点校对",
+    "version":  "2.3.0",
+    "tag":  "v2.3.0",
+    "releasedAt":  "2026-12-02",
+    "requiresFullZip":  true,
+    "minOnlineUpdateVersion":  "2.3.0",
+    "title":  "队友精确好感、长休队列预测与 F5 无感跟进更新",
     "highlights":  [
-                       "解包第 1 / 1.5 / 2 / 3 幕共 47 张游戏原版小地图底图（约 8.64 MB），新增「互动地图」独立标签页，覆盖 307 处装备坐标与 36 处关键收集品（8 处地狱铁、2 处秘银矿、26 处灵吸怪标本），共 343 个可交互标点。",
-                       "支持地图滚轮缩放、拖拽平移、邻近标点聚合与独立高精覆盖层渲染（4 倍放大下图标与文字保持清晰），可按装备/收集品分类、关键词及核心标记筛选，存档已持有或手动标记已拿的条目在「未获取」视图自动隐藏，并实时显示当前存档小队所在坐标点。",
-                       "将全站 11 处坐标徽章统一抽出为 CoordBadge 矢量图标组件，点击图鉴、商人、任务引导、材料或成就页面中的任意坐标即可直接弹出互动大地图并聚焦至对应点位。",
-                       "逐一排查修正 8 处坐标录入偏差或 X/Y 对调问题（含发光护甲、斩击头盔、法师之友、血肉消熔披风、破空者、武士刀、地穴领主戒指、培罗的阳光之刃），并调整区域推断优先级使幕次字段优先于描述关键词，避免熊地精商人、武士刀、瑰晨学会会馆等条目跳错地图。",
-                       "由于本版新增 47 张地图图片与元数据且旧版更新白名单未包含 data/maps/ 目录，v2.1.10 及更早本地版本需下载完整压缩包升级；升级至 v2.2.0 后，后续版本继续支持一键在线增量更新。"
+                       "升级内置 LSLib 引擎至 v1.20.4 并重构 Bg3SaveTool，支持直读 Patch 8 存档内的 StorySave.bin（Osiris v1.15），解析缓存 schemaVersion 升至 19（旧缓存将自动重建）。",
+                       "新增「剧情与好感」独立页签与 data/story_romance.json/.js（116 条营地夜话条目中 115 条已按反编译 GustavDev 脚本核对定义与优先级，覆盖 17 处营地与 10 名起源/招募队友）。",
+                       "实时读取 DB_ApprovalRating 精确好感度（-50~100）、恋爱状态（暧昧/挚爱锁定/曾暧昧）与双人暧昧上限提示，按剧本门槛计算距离下一好感节点的精确分差，并推演下 1~8 次长休待播队列及历史长休日志。",
+                       "新增服务端轻量接口 /api/watch 与顶栏「F5 自动跟进」开关（1.2 秒写入防抖与非独占只读占用检测，默认仅在查看最新档时静默局部刷新；停留在历史旧档时不强行切页，仅在后续有新存盘或原地覆盖时显示非打断提示条）。",
+                       "由于本版本升级了 bin/ 下 LSLib.dll 与 K4os.Compression.LZ4 / System.IO.Pipelines 等运行库（在线更新白名单不包含 .dll 文件），v2.2.0 及更早版本需下载完整压缩包更新；升级至 v2.3.0 后可继续使用一键在线增量更新。"
                    ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.2.0",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.2.0/bg3-save-workbench-v2.2.0-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.3.0",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.3.0/bg3-save-workbench-v2.3.0-win.zip",
     "history":  [
+                    {
+                        "version":  "2.3.0",
+                        "date":  "2026-12-02",
+                        "title":  "队友精确好感、长休队列预测与 F5 无感跟进更新",
+                        "summary":  "升级 LSLib v1.20.4 解析 Patch 8 故事库，新增剧情与好感页签及 F5 自动跟进监听。"
+                    },
                     {
                         "version":  "2.2.0",
                         "date":  "2026-12-01",
@@ -103,23 +109,23 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  422413,
-                      "sha256":  "02f313837fab065b0853355bc47083865f1293d7469423782505751bb6cf37d7"
+                      "size":  457323,
+                      "sha256":  "a91eaa0a97b42b1fe9b8a55f8885b240e022f8766471579755de0828a850badd"
                   },
                   {
                       "path":  "README.md",
-                      "size":  7008,
-                      "sha256":  "8fdcf15f7baf49631e3972671509f63dec2f9e2f94cf6e4d34794df01077173c"
+                      "size":  7859,
+                      "sha256":  "70e29811d169be39dd2bdf9b945e2b6dc25e34085ae0894171ffa218e5f8763a"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
-                      "size":  59412,
-                      "sha256":  "ac6511cb00e311a84af7ccea30b9a6218e9b380058928134381e2980866cce07"
+                      "size":  85573,
+                      "sha256":  "5d4791d033e1646cbfebb6fdc69903c2ba750ec6c18e5c2fe24cdacee1745140"
                   },
                   {
                       "path":  "bin/server.ps1",
-                      "size":  33224,
-                      "sha256":  "44088716fa4767a746d36b9f523da7f3b79933f9ae5b52e1f72448f3fa0524d3"
+                      "size":  37449,
+                      "sha256":  "6ede4fad7401e110f7bb513a0dce329e3aa3a88deccbd5e70f39e6d29f6d6839"
                   },
                   {
                       "path":  "data/achievements.js",
@@ -148,8 +154,8 @@
                   },
                   {
                       "path":  "data/demo_snapshot.js",
-                      "size":  144448,
-                      "sha256":  "ebe75f1e6852ded21317a7b98c67dc13c8794f54cf329cf97bcf4f321145b763"
+                      "size":  235048,
+                      "sha256":  "2a3110532513fed95f1f6a1eb232939a5cc41d9cc8e58411d456733272472d25"
                   },
                   {
                       "path":  "data/game_dict.json",
@@ -195,6 +201,16 @@
                       "path":  "data/quest_guides.json",
                       "size":  139183,
                       "sha256":  "58e31afa209211bb36cfd430ad93bbdc73ee1840d749bb2e8b4a66d56e6f2cca"
+                  },
+                  {
+                      "path":  "data/story_romance.js",
+                      "size":  46027,
+                      "sha256":  "a3e602ae00782511c69a562fd0e8d7b56e190f38f542dc7bac43f8965fb9f4cc"
+                  },
+                  {
+                      "path":  "data/story_romance.json",
+                      "size":  45995,
+                      "sha256":  "7c8322f282690887ae18fcd82f6c4c5953e347eb072c62bb5181902dfc52798b"
                   },
                   {
                       "path":  "data/maps/bgo_ansur.jpg",

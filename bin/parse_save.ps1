@@ -23,7 +23,7 @@ function Get-SaveSearchRoots {
     if ($SaveRoot -and (Test-Path $SaveRoot)) {
         $roots += $SaveRoot
     }
-    if (-not $PSBoundParameters.ContainsKey('SaveRoot') -or $SaveRoot -eq $DefaultSaveRoot) {
+    if ((-not $env:BG3_SAVE_DIR) -and (-not $PSBoundParameters.ContainsKey('SaveRoot') -or $SaveRoot -eq $DefaultSaveRoot)) {
         $profilesDir = Join-Path $env:LOCALAPPDATA "Larian Studios\Baldur's Gate 3\PlayerProfiles"
         if (Test-Path $profilesDir) {
             Get-ChildItem -Path $profilesDir -Directory | ForEach-Object {
@@ -58,6 +58,7 @@ function Get-SavesList {
                     size = [int64]$lsv.Length
                     mtime = $lsv.LastWriteTime.ToString("yyyy-MM-dd HH:mm:ss")
                     mtimeUtcTicks = [int64]$lsv.LastWriteTimeUtc.Ticks
+                    fingerprint = "$($lsv.FullName)|$($lsv.Length)|$($lsv.LastWriteTimeUtc.Ticks)"
                     type = $saveType
                 }
             }
@@ -112,6 +113,579 @@ function Get-GuideChecklist {
         $script:ChecklistCache = $raw | ConvertFrom-Json
     }
     return $script:ChecklistCache
+}
+
+$script:StoryRomanceCache = $null
+function Get-StoryRomanceData {
+    if ($null -eq $script:StoryRomanceCache) {
+        $p = Join-Path $DataDir "story_romance.json"
+        if (Test-Path $p) {
+            $raw = [System.IO.File]::ReadAllText($p, $Utf8NoBom)
+            $script:StoryRomanceCache = $raw | ConvertFrom-Json
+        }
+    }
+    return $script:StoryRomanceCache
+}
+
+function Strip-OsirisUuid {
+    param([string]$Name)
+    if (-not $Name) { return "" }
+    return ($Name -replace '_[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$', '')
+}
+
+function Get-DbRows {
+    param($DbsObj, [string]$DbName)
+    if ($null -eq $DbsObj) { return ,@() }
+    $prop = $DbsObj.PSObject.Properties[$DbName]
+    if ($null -eq $prop -or $null -eq $prop.Value) { return ,@() }
+    return ,@($prop.Value)
+}
+
+function Resolve-CampNightMeta {
+    param([string]$RawId, $NightMetaByKey)
+    $key = Strip-OsirisUuid $RawId
+    if ($NightMetaByKey.ContainsKey($key)) { return $NightMetaByKey[$key] }
+    $noPatch = ($key -replace 'Patch$', '')
+    if ($NightMetaByKey.ContainsKey($noPatch)) { return $NightMetaByKey[$noPatch] }
+    if ($key -match '^NIGHT_(.+)$') { $alt = "NIGHT_$($Matches[1] -replace '_Avatar$|_Fallback$', '')"; if ($NightMetaByKey.ContainsKey($alt)) { return $NightMetaByKey[$alt] } }
+    $cleanTitle = ($key -replace '^(?:NIGHT|CAMP)_', '' -replace '_', ' ').Trim()
+    $guessComp = "all"
+    if ($key -match 'ShadowHeart|Shadowheart') { $guessComp = "shadowheart" }
+    elseif ($key -match 'Astarion') { $guessComp = "astarion" }
+    elseif ($key -match 'Gale') { $guessComp = "gale" }
+    elseif ($key -match 'Laezel') { $guessComp = "laezel" }
+    elseif ($key -match 'Wyll|Mizora') { $guessComp = "wyll" }
+    elseif ($key -match 'Karlach|BurningUpForYou') { $guessComp = "karlach" }
+    elseif ($key -match 'Halsin') { $guessComp = "halsin" }
+    elseif ($key -match 'Minthara') { $guessComp = "minthara" }
+    elseif ($key -match 'DarkUrge') { $guessComp = "durge" }
+    return [pscustomobject]@{
+        key = $key; title = "营地事件：$cleanTitle"; act = 0; category = "companion"
+        companion = $guessComp; missable = $false; priority = 0; window = ""
+    }
+}
+
+function Build-StoryRomanceSummary {
+    param([string]$WorkDir, [string]$LevelId)
+    $srData = Get-StoryRomanceData
+    $storyPath = Join-Path $WorkDir "StorySave.json"
+    if (-not (Test-Path $storyPath) -or $null -eq $srData) {
+        return [ordered]@{
+            available = $false
+            reason = if (-not (Test-Path $storyPath)) { "存档未导出 StorySave.json（请确认使用最新版本重扫此存档）" } else { "缺少 story_romance.json 剧情数据库" }
+            longRestCount = 0
+            estimatedRestsNeeded = 0
+            activeCamp = ""
+            activeCampName = ""
+            currentAct = 1
+            isDarkUrge = $false
+            doubleDatingCapped = $false
+            datingCount = 0
+            partneredCount = 0
+            companions = @()
+            queuedNights = @()
+            completedNights = @()
+            milestones = @()
+        }
+    }
+
+    $storyRaw = [System.IO.File]::ReadAllText($storyPath, $Utf8NoBom)
+    $storyObj = $storyRaw | ConvertFrom-Json
+    $dbs = $storyObj.databases
+
+    $globalFlags = @{}
+    foreach ($r in (Get-DbRows $dbs "DB_GlobalFlag")) { if ($r -and $r[0]) { $globalFlags[[string]$r[0]] = $true } }
+    $avatars = @{}; $avatarOrder = @()
+    foreach ($r in (Get-DbRows $dbs "DB_Avatars")) { if ($r -and $r[0]) { $avatars[[string]$r[0]] = $true; $avatarOrder += [string]$r[0] } }
+    $deadSet = @{}
+    foreach ($r in (Get-DbRows $dbs "DB_Dead")) { if ($r -and $r[0]) { $deadSet[[string]$r[0]] = $true } }
+    $inCampSet = @{}
+    foreach ($r in (Get-DbRows $dbs "DB_InCamp")) { if ($r -and $r[0]) { $inCampSet[[string]$r[0]] = $true } }
+    $partySet = @{}
+    foreach ($r in (Get-DbRows $dbs "DB_PartyMembers")) { if ($r -and $r[0]) { $partySet[[string]$r[0]] = $true } }
+    $partOfTeam = @{}
+    foreach ($r in (Get-DbRows $dbs "DB_PartOfTheTeam")) { if ($r -and $r[0]) { $partOfTeam[[string]$r[0]] = $true } }
+
+    $campTonight = @{}
+    foreach ($k in $inCampSet.Keys) { if (-not $deadSet.ContainsKey($k)) { $campTonight[$k] = $true } }
+    foreach ($k in $partySet.Keys) { if (-not $deadSet.ContainsKey($k)) { $campTonight[$k] = $true } }
+
+    $activeCampRows = Get-DbRows $dbs "DB_ActiveCamp"
+    $activeCamp = if ($activeCampRows.Count -gt 0 -and $activeCampRows[0].Count -gt 0) { [string]$activeCampRows[0][0] } else { "" }
+    $activeCampName = $activeCamp
+    $actFromLevel = switch -Regex ($LevelId) {
+        '^CRE' { 1.5; break }
+        '^SCL|^INT' { 2; break }
+        '^BGO|^CTY|^IRN|^END' { 3; break }
+        default { 1; break }
+    }
+    $currentAct = $actFromLevel
+    if ($activeCamp -and $srData.camps.PSObject.Properties[$activeCamp]) {
+        $cMeta = $srData.camps.PSObject.Properties[$activeCamp].Value
+        $activeCampName = [string]$cMeta.name
+        if ($null -ne $cMeta.act) { $currentAct = [double]$cMeta.act }
+    }
+
+    $isDarkUrge = $false
+    foreach ($fk in $globalFlags.Keys) {
+        if ($fk -match 'GLO_Origin_Avatar_DarkUrge|NIGHT_DarkUrge_') { $isDarkUrge = $true; break }
+    }
+
+    $nightMetaByKey = @{}
+    foreach ($cn in @($srData.campNights)) { $nightMetaByKey[[string]$cn.key] = $cn }
+
+    # Completed & Long Rest History
+    $doneNights = @{}
+    foreach ($r in (Get-DbRows $dbs "DB_CampNight_Completed")) {
+        if ($r -and $r[0]) { $doneNights[[string]$r[0]] = $true }
+    }
+    $metricRows = @()
+    $maxRest = 0
+    $doneByKey = @{}
+    foreach ($r in (Get-DbRows $dbs "DB_CAMP_METRIC_NIGHT")) {
+        if ($r -and $r.Count -ge 2) {
+            $rn = [int]$r[0]
+            $nid = [string]$r[1]
+            if ($rn -gt $maxRest) { $maxRest = $rn }
+            $doneNights[$nid] = $true
+            $meta = Resolve-CampNightMeta $nid $nightMetaByKey
+            $doneByKey[$meta.key] = $rn
+            $metricRows += [ordered]@{
+                restNum = $rn
+                nightId = $nid
+                key = $meta.key
+                title = $meta.title
+                act = $meta.act
+                category = $meta.category
+                companion = $meta.companion
+            }
+        }
+    }
+    foreach ($nid in $doneNights.Keys) {
+        $meta = Resolve-CampNightMeta $nid $nightMetaByKey
+        if (-not $doneByKey.ContainsKey($meta.key)) {
+            $doneByKey[$meta.key] = 0
+            $metricRows += [ordered]@{
+                restNum = 0
+                nightId = $nid
+                key = $meta.key
+                title = $meta.title
+                act = $meta.act
+                category = $meta.category
+                companion = $meta.companion
+            }
+        }
+    }
+    $completedNights = @($metricRows | Sort-Object -Property @{ Expression = { $_.restNum }; Descending = $true }, @{ Expression = { $_.title }; Descending = $false })
+
+    # Approvals & Romance states
+    $approvals = @{}
+    foreach ($r in (Get-DbRows $dbs "DB_ApprovalRating")) {
+        if ($r -and $r.Count -ge 3) {
+            $compG = [string]$r[0]; $avG = [string]$r[1]; $sc = [int]$r[2]
+            if ($avatars.Count -eq 0 -or $avatars.ContainsKey($avG)) {
+                if (-not $approvals.ContainsKey($compG) -or $sc -gt $approvals[$compG]) {
+                    $approvals[$compG] = $sc
+                }
+            }
+        }
+    }
+
+    $datingMap = @{}; $datingByAvatar = @{}
+    foreach ($r in (Get-DbRows $dbs "DB_ORI_Dating")) {
+        if ($r -and $r.Count -ge 2) {
+            $av = [string]$r[0]; $co = [string]$r[1]
+            $datingMap[$co] = $av
+            if (-not $datingByAvatar.ContainsKey($av)) { $datingByAvatar[$av] = 0 }
+            $datingByAvatar[$av] = [int]$datingByAvatar[$av] + 1
+        }
+    }
+    $partnerMap = @{}; $partneredAvatars = @{}
+    foreach ($r in (Get-DbRows $dbs "DB_ORI_Partnered")) {
+        if ($r -and $r.Count -ge 2) {
+            $av = [string]$r[0]; $co = [string]$r[1]
+            $partnerMap[$co] = $av
+            $partneredAvatars[$av] = $co
+        }
+    }
+    $wasDatingMap = @{}
+    foreach ($r in (Get-DbRows $dbs "DB_ORI_WasDating")) {
+        if ($r -and $r.Count -ge 2) { $wasDatingMap[[string]$r[1]] = [string]$r[0] }
+    }
+
+    $datingCount = $datingMap.Count
+    $partneredCount = $partnerMap.Count
+    $doubleDatingCapped = $false
+    foreach ($av in $avatars.Keys) {
+        if ($datingByAvatar.ContainsKey($av) -and [int]$datingByAvatar[$av] -ge 2) { $doubleDatingCapped = $true; break }
+    }
+
+    $companionsList = @()
+    foreach ($c in @($srData.companions)) {
+        $g = [string]$c.guid
+        $isAv = $avatars.ContainsKey($g)
+        $isDead = $deadSet.ContainsKey($g)
+        $inParty = $partySet.ContainsKey($g)
+        $inCamp = $inCampSet.ContainsKey($g)
+        $recruited = $partOfTeam.ContainsKey($g) -or $campTonight.ContainsKey($g) -or $approvals.ContainsKey($g)
+        $score = if ($approvals.ContainsKey($g)) { [int]$approvals[$g] } else { $null }
+
+        $tierLabel = "未入队"; $tierColor = "#64748b"
+        if ($null -ne $score) {
+            foreach ($tr in @($srData.approvalTiers)) {
+                if ($score -ge [int]$tr.min -and $score -le [int]$tr.max) {
+                    $tierLabel = [string]$tr.label; $tierColor = [string]$tr.color; break
+                }
+            }
+        }
+
+        $romState = if (-not $c.romanceable) { "non_romance" }
+                    elseif ($partnerMap.ContainsKey($g)) { "partnered" }
+                    elseif ($datingMap.ContainsKey($g)) { "dating" }
+                    elseif ($wasDatingMap.ContainsKey($g)) { "was_dating" }
+                    else { "single" }
+        $romLabel = switch ($romState) {
+            "partnered"   { "挚爱锁定" }
+            "dating"      { "暧昧中" }
+            "was_dating"  { "已错失/分手" }
+            "non_romance" { "纯战友" }
+            default       { if ($isAv) { "当前主角" } elseif ($recruited) { "单身可追" } else { "尚未入队" } }
+        }
+
+        $nextThresh = $null
+        if ($null -ne $score -and -not $isAv -and -not $isDead) {
+            $candTs = @($c.thresholds | Sort-Object -Property @{ Expression = { [int]$_.min } }, @{ Expression = { [double]$_.act } })
+            foreach ($t in $candTs) {
+                $tMin = [int]$t.min
+                $tAct = [double]$t.act
+                if ($score -lt $tMin -and ($tAct -ge [Math]::Floor($currentAct) -or $romState -ne "was_dating")) {
+                    $nextThresh = [ordered]@{
+                        min = $tMin
+                        pointsNeeded = ($tMin - $score)
+                        act = $tAct
+                        label = [string]$t.label
+                        note = [string]$t.note
+                        reached = $false
+                    }
+                    break
+                }
+            }
+            if ($null -eq $nextThresh -and $candTs.Count -gt 0) {
+                $lastT = $candTs[$candTs.Count - 1]
+                $nextThresh = [ordered]@{
+                    min = [int]$lastT.min
+                    pointsNeeded = 0
+                    act = [double]$lastT.act
+                    label = [string]$lastT.label
+                    note = [string]$lastT.note
+                    reached = ($score -ge [int]$lastT.min)
+                }
+            }
+        }
+
+        $companionsList += [ordered]@{
+            id = [string]$c.id
+            guid = $g
+            name = [string]$c.name
+            enName = [string]$c.enName
+            color = [string]$c.color
+            romanceable = [bool]$c.romanceable
+            isAvatar = $isAv
+            isDead = $isDead
+            inParty = $inParty
+            inCamp = $inCamp
+            recruited = $recruited
+            approval = $score
+            tierLabel = $tierLabel
+            tierColor = $tierColor
+            romanceState = $romState
+            romanceLabel = $romLabel
+            actWindow = [string]$c.actWindow
+            doubleDatingNote = [string]$c.doubleDatingNote
+            nextThreshold = $nextThresh
+            thresholds = @($c.thresholds)
+        }
+    }
+
+    # Build CampNight ruleset for live Queue Simulation (mirrors GLO_CampNights.txt)
+    $campValid = @{}
+    $campAnyDefined = @{}
+    foreach ($r in (Get-DbRows $dbs "DB_CampNight_Camp")) {
+        if ($r -and $r.Count -ge 2) {
+            $campAnyDefined[[string]$r[0]] = $true
+            if ([string]$r[1] -eq $activeCamp) { $campValid[[string]$r[0]] = $true }
+        }
+    }
+    $reqsByNight = @{}
+    foreach ($r in (Get-DbRows $dbs "DB_CampNight_Requirement")) {
+        if ($r -and $r.Count -ge 2) {
+            $nid = [string]$r[0]
+            if (-not $reqsByNight.ContainsKey($nid)) { $reqsByNight[$nid] = @() }
+            $flags = @()
+            for ($ci = 1; $ci -lt $r.Count; $ci++) { if ($r[$ci]) { $flags += [string]$r[$ci] } }
+            $reqsByNight[$nid] += ,$flags
+        }
+    }
+    $cancelledByMap = @{}
+    foreach ($r in (Get-DbRows $dbs "DB_CampNight_CancelledBy")) {
+        if ($r -and $r.Count -ge 2) {
+            $nid = [string]$r[0]
+            if (-not $cancelledByMap.ContainsKey($nid)) { $cancelledByMap[$nid] = @() }
+            $cancelledByMap[$nid] += [string]$r[1]
+        }
+    }
+    $cancelsMap = @{}
+    foreach ($r in (Get-DbRows $dbs "DB_CampNight_Cancels")) {
+        if ($r -and $r.Count -ge 2) {
+            $nid = [string]$r[0]
+            if (-not $cancelsMap.ContainsKey($nid)) { $cancelsMap[$nid] = @() }
+            $cancelsMap[$nid] += [string]$r[1]
+        }
+    }
+    $appReqs = @{}
+    foreach ($r in (Get-DbRows $dbs "DB_CampNight_Requirement_Approval")) {
+        if ($r -and $r.Count -ge 3) { $appReqs[[string]$r[0]] = @{ c = [string]$r[1]; min = [int]$r[2] } }
+    }
+    $datingReqs = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_Requirement_Dating")) { if ($r -and $r.Count -ge 2) { $datingReqs[[string]$r[0]] = [string]$r[1] } }
+    $partnerReqs = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_Requirement_Partner")) { if ($r -and $r.Count -ge 2) { $partnerReqs[[string]$r[0]] = [string]$r[1] } }
+    $canStartReqs = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_Requirement_CanStartDating")) { if ($r -and $r.Count -ge 2) { $canStartReqs[[string]$r[0]] = [string]$r[1] } }
+    $sameUserReqs = @{}
+    foreach ($r in (Get-DbRows $dbs "DB_CampNight_Requirement_SameUser")) {
+        if ($r -and $r.Count -ge 3) { $sameUserReqs[[string]$r[0]] = @([string]$r[1], [string]$r[2]) }
+    }
+
+    $exclSet = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_ExclusiveMoment")) { if ($r -and $r[0]) { $exclSet[[string]$r[0]] = $true } }
+    $crdByNight = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_CRD")) { if ($r -and $r.Count -ge 2) { $n = [string]$r[0]; if (-not $crdByNight.ContainsKey($n)) { $crdByNight[$n] = @() }; $crdByNight[$n] += [string]$r[1] } }
+    $romSpkByNight = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_RomanceNight")) { if ($r -and $r.Count -ge 2) { $n = [string]$r[0]; if (-not $romSpkByNight.ContainsKey($n)) { $romSpkByNight[$n] = @() }; $romSpkByNight[$n] += [string]$r[1] } }
+    $cfmSet = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_CFM")) { if ($r -and $r[0]) { $cfmSet[[string]$r[0]] = $true } }
+    $ivbSet = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_IVB")) { if ($r -and $r[0]) { $ivbSet[[string]$r[0]] = $true } }
+    $scoSet = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_SCO")) { if ($r -and $r[0]) { $scoSet[[string]$r[0]] = $true } }
+    $mCfmSet = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_MorningCFM")) { if ($r -and $r[0]) { $mCfmSet[[string]$r[0]] = $true } }
+    $mIvbSet = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_MorningIVB")) { if ($r -and $r[0]) { $mIvbSet[[string]$r[0]] = $true } }
+    $avDreamSet = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_AvatarDream")) { if ($r -and $r[0]) { $avDreamSet[[string]$r[0]] = $true } }
+    $soloDreamMap = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_SoloDream")) { if ($r -and $r.Count -ge 2) { $soloDreamMap[[string]$r[0]] = [string]$r[1] } }
+
+    # Deduplicate DB_CampNight keeping highest priority
+    $candById = @{}
+    foreach ($r in (Get-DbRows $dbs "DB_CampNight")) {
+        if (-not $r -or $r.Count -lt 2) { continue }
+        $nid = [string]$r[0]
+        if (-not $nid -or $nid -match '^NULL_') { continue }
+        $pri = [int]$r[1]
+        if ($r.Count -ge 3 -and $r[2] -and $avatars.ContainsKey([string]$r[2])) { $pri += 1000 }
+        if (-not $candById.ContainsKey($nid) -or $pri -gt $candById[$nid].priority) {
+            $candById[$nid] = @{ nightId = $nid; priority = $pri }
+        }
+    }
+
+    $readyPool = @()
+    foreach ($entry in $candById.Values) {
+        $nid = $entry.nightId
+        if ($doneNights.ContainsKey($nid)) { continue }
+        if ($campAnyDefined.ContainsKey($nid) -and $activeCamp -and (-not $campValid.ContainsKey($nid))) { continue }
+
+        # CancelledBy
+        $isCancelled = $false
+        if ($cancelledByMap.ContainsKey($nid)) {
+            foreach ($cf in $cancelledByMap[$nid]) {
+                if ($globalFlags.ContainsKey($cf) -or $doneNights.ContainsKey($cf)) { $isCancelled = $true; break }
+            }
+        }
+        if ($isCancelled) { continue }
+
+        # Flags
+        if ($reqsByNight.ContainsKey($nid)) {
+            $anyRowOk = $false
+            foreach ($flist in $reqsByNight[$nid]) {
+                $rowOk = $true
+                foreach ($fl in $flist) { if (-not $globalFlags.ContainsKey($fl)) { $rowOk = $false; break } }
+                if ($rowOk) { $anyRowOk = $true; break }
+            }
+            if (-not $anyRowOk) { continue }
+        }
+
+        # Speakers availability
+        $hasFixedNonCrd = $cfmSet.ContainsKey($nid) -or $ivbSet.ContainsKey($nid) -or $scoSet.ContainsKey($nid) -or $mCfmSet.ContainsKey($nid) -or $mIvbSet.ContainsKey($nid) -or $avDreamSet.ContainsKey($nid)
+        if ($soloDreamMap.ContainsKey($nid)) {
+            $sdAv = $soloDreamMap[$nid]
+            if (-not ($avatars.ContainsKey($sdAv) -and $campTonight.ContainsKey($sdAv))) { continue }
+        } elseif (-not $hasFixedNonCrd) {
+            $spkOk = $false
+            foreach ($sp in (@($crdByNight[$nid]) + @($romSpkByNight[$nid]))) {
+                if ($sp -and $campTonight.ContainsKey($sp)) { $spkOk = $true; break }
+            }
+            if (-not $spkOk) { continue }
+        }
+
+        # Approval / Romance / SameUser checks
+        if ($appReqs.ContainsKey($nid)) {
+            $ar = $appReqs[$nid]
+            if (-not $campTonight.ContainsKey($ar.c)) { continue }
+            $scVal = if ($approvals.ContainsKey($ar.c)) { [int]$approvals[$ar.c] } else { 0 }
+            if ($scVal -lt $ar.min) { continue }
+        }
+        if ($datingReqs.ContainsKey($nid)) {
+            $dc = $datingReqs[$nid]
+            if (-not ($datingMap.ContainsKey($dc) -and $campTonight.ContainsKey($datingMap[$dc]) -and $campTonight.ContainsKey($dc))) { continue }
+        }
+        if ($partnerReqs.ContainsKey($nid)) {
+            $pc = $partnerReqs[$nid]
+            if (-not ($partnerMap.ContainsKey($pc) -and $campTonight.ContainsKey($partnerMap[$pc]) -and $campTonight.ContainsKey($pc))) { continue }
+        }
+        if ($canStartReqs.ContainsKey($nid)) {
+            $cc = $canStartReqs[$nid]
+            if ($datingMap.ContainsKey($cc) -or (-not $campTonight.ContainsKey($cc)) -or $avatars.ContainsKey($cc)) { continue }
+            $anyAvailAv = $false
+            foreach ($av in $avatars.Keys) {
+                $avDatingCnt = if ($datingByAvatar.ContainsKey($av)) { [int]$datingByAvatar[$av] } else { 0 }
+                if ($campTonight.ContainsKey($av) -and (-not $partneredAvatars.ContainsKey($av)) -and $avDatingCnt -lt 2) {
+                    $anyAvailAv = $true; break
+                }
+            }
+            if (-not $anyAvailAv) { continue }
+        }
+        if ($sameUserReqs.ContainsKey($nid)) {
+            $pair = $sameUserReqs[$nid]
+            if (-not ($campTonight.ContainsKey($pair[0]) -and $campTonight.ContainsKey($pair[1]))) { continue }
+        }
+
+        $readyPool += $entry
+    }
+
+    # Multi-night exclusivity batching (up to 8 rests)
+    $remaining = @($readyPool | Sort-Object -Property priority -Descending)
+    $queuedNights = @()
+    $queuedByKey = @{}
+    $restNum = 0
+    $simCancelled = @{}
+
+    while ($remaining.Count -gt 0 -and $restNum -lt 8) {
+        $restNum++
+        $pickedAny = $false
+        $hasExcl = $false
+        $resEvening = @{}
+        $resSleep = @{}
+        $resMorning = @{}
+        $nextRemaining = @()
+
+        foreach ($cand in $remaining) {
+            $nid = $cand.nightId
+            if ($simCancelled.ContainsKey($nid)) { continue }
+
+            $isExcl = $exclSet.ContainsKey($nid)
+            if ($hasExcl -or ($isExcl -and $pickedAny)) {
+                $nextRemaining += ,$cand
+                continue
+            }
+
+            $needEvening = @(); $needSleep = @(); $needMorning = @()
+            if ($crdByNight.ContainsKey($nid)) { foreach ($s in $crdByNight[$nid]) { if ($campTonight.ContainsKey($s)) { $needEvening += $s } } }
+            if ($cfmSet.ContainsKey($nid) -or $ivbSet.ContainsKey($nid)) { $needEvening += "__CAMPFIRE__" }
+            if ($romSpkByNight.ContainsKey($nid)) { foreach ($s in $romSpkByNight[$nid]) { if ($campTonight.ContainsKey($s)) { $needSleep += $s } } }
+            if ($soloDreamMap.ContainsKey($nid)) { $needSleep += $soloDreamMap[$nid] }
+            if ($scoSet.ContainsKey($nid) -or $avDreamSet.ContainsKey($nid)) { $needSleep += "__SLEEP_GLOBAL__" }
+            if ($mCfmSet.ContainsKey($nid) -or $mIvbSet.ContainsKey($nid)) { $needMorning += "__MORNING_GLOBAL__" }
+
+            $conflict = $false
+            foreach ($s in $needEvening) { if ($resEvening.ContainsKey($s)) { $conflict = $true; break } }
+            if (-not $conflict) { foreach ($s in $needSleep) { if ($resSleep.ContainsKey($s)) { $conflict = $true; break } } }
+            if (-not $conflict) { foreach ($s in $needMorning) { if ($resMorning.ContainsKey($s)) { $conflict = $true; break } } }
+
+            if ($conflict) {
+                $nextRemaining += ,$cand
+                continue
+            }
+
+            $pickedAny = $true
+            if ($isExcl) { $hasExcl = $true }
+            foreach ($s in $needEvening) { $resEvening[$s] = $true }
+            foreach ($s in $needSleep) { $resSleep[$s] = $true }
+            foreach ($s in $needMorning) { $resMorning[$s] = $true }
+            if ($cancelsMap.ContainsKey($nid)) {
+                foreach ($cn in $cancelsMap[$nid]) { $simCancelled[$cn] = $true }
+            }
+
+            $slotLabel = if ($isExcl) { "独占夜" }
+                         elseif ($needSleep.Count -gt 0 -and $needEvening.Count -eq 0) { "入睡梦境" }
+                         elseif ($needMorning.Count -gt 0 -and $needEvening.Count -eq 0) { "清晨对话" }
+                         elseif ($needSleep.Count -gt 0 -and $needEvening.Count -gt 0) { "傍晚+入睡" }
+                         else { "营地傍晚" }
+
+            $meta = Resolve-CampNightMeta $nid $nightMetaByKey
+            $queuedByKey[$meta.key] = $restNum
+            $queuedNights += [ordered]@{
+                restIndex = $restNum
+                slotLabel = $slotLabel
+                exclusive = $isExcl
+                priority = [int]$cand.priority
+                nightId = $nid
+                key = $meta.key
+                title = $meta.title
+                act = $meta.act
+                category = $meta.category
+                companion = $meta.companion
+                missable = [bool]$meta.missable
+                window = [string]$meta.window
+            }
+        }
+        $remaining = $nextRemaining
+        if (-not $pickedAny) { break }
+    }
+
+    $estimatedRestsNeeded = if ($queuedNights.Count -gt 0) { ($queuedNights | ForEach-Object { [int]$_.restIndex } | Measure-Object -Maximum).Maximum } else { 0 }
+
+    # Evaluate Curated Milestones across Acts
+    $compById = @{}
+    foreach ($co in $companionsList) { $compById[$co.id] = $co }
+    $milestones = @()
+    foreach ($cn in @($srData.campNights)) {
+        if ($cn.category -eq "durge" -and (-not $isDarkUrge)) { continue }
+        $k = [string]$cn.key
+        $cAct = [double]$cn.act
+        $st = "upcoming"
+        $restInfo = 0
+        if ($doneByKey.ContainsKey($k)) {
+            $st = "completed"
+            $restInfo = [int]$doneByKey[$k]
+        } elseif ($queuedByKey.ContainsKey($k)) {
+            $st = "queued"
+            $restInfo = [int]$queuedByKey[$k]
+        } elseif ($cAct -lt [Math]::Floor($currentAct)) {
+            $st = "missed_window"
+        } elseif ($cn.companion -and $compById.ContainsKey([string]$cn.companion) -and $compById[[string]$cn.companion].isDead) {
+            $st = "blocked_dead"
+        }
+        $milestones += [ordered]@{
+            key = $k
+            title = [string]$cn.title
+            act = $cAct
+            category = [string]$cn.category
+            companion = [string]$cn.companion
+            missable = [bool]$cn.missable
+            priority = [int]$cn.priority
+            window = [string]$cn.window
+            status = $st
+            restNum = $restInfo
+        }
+    }
+
+    return [ordered]@{
+        available = $true
+        reason = ""
+        longRestCount = $maxRest
+        estimatedRestsNeeded = $estimatedRestsNeeded
+        activeCamp = $activeCamp
+        activeCampName = $activeCampName
+        currentAct = $currentAct
+        isDarkUrge = $isDarkUrge
+        doubleDatingCapped = $doubleDatingCapped
+        datingCount = $datingCount
+        partneredCount = $partneredCount
+        companions = @($companionsList)
+        queuedNights = @($queuedNights)
+        completedNights = @($completedNights)
+        milestones = @($milestones)
+    }
 }
 
 $OriginZhMap = @{
@@ -221,7 +795,7 @@ function Parse-SingleSave {
     if ((-not $ForceParse) -and (Test-Path $parsedJsonPath)) {
         try {
             $cachedObj = [System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json
-            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 18) {
+            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 19) {
                 return $cachedObj
             }
         } catch {}
@@ -1109,8 +1683,10 @@ function Parse-SingleSave {
     $isHonourRule = ($saveInfo.Difficulty -contains "RulesetHonour")
     $honourIntact = $isHonourRule -and (-not $disabledSingleSave) -and (-not $hasDishonor)
 
+    $storyRomanceSummary = Build-StoryRomanceSummary -WorkDir $workDir -LevelId $lvlId
+
     $result = [ordered]@{
-        schemaVersion = 18
+        schemaVersion = 19
         cacheKey = $key
         saveName = $saveInfo."Save Name"
         folderName = $fi.Directory.Name
@@ -1170,6 +1746,7 @@ function Parse-SingleSave {
         milestones = $evalMilestones
         missableGates = $evalGates
         tieflingMonitor = $tieflingMonitor
+        storyRomance = $storyRomanceSummary
         builds = $evalBuilds
         bossTips = $guide.bossTips
     }

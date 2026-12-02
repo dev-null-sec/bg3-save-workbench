@@ -9,14 +9,15 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.2.0"></script>
-  <script src="data/guide_checklist.js?v=2.2.0"></script>
-  <script src="data/builds_db.js?v=2.2.0"></script>
-  <script src="data/quest_guides.js?v=2.2.0"></script>
-  <script src="data/achievements.js?v=2.2.0"></script>
-  <script src="data/maps_meta.js?v=2.2.0"></script>
-  <script src="data/version.js?v=2.2.0"></script>
-  <script src="data/demo_snapshot.js?v=2.2.0"></script>
+  <script src="data/catalog.js?v=2.3.0"></script>
+  <script src="data/guide_checklist.js?v=2.3.0"></script>
+  <script src="data/builds_db.js?v=2.3.0"></script>
+  <script src="data/quest_guides.js?v=2.3.0"></script>
+  <script src="data/achievements.js?v=2.3.0"></script>
+  <script src="data/maps_meta.js?v=2.3.0"></script>
+  <script src="data/story_romance.js?v=2.3.0"></script>
+  <script src="data/version.js?v=2.3.0"></script>
+  <script src="data/demo_snapshot.js?v=2.3.0"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -905,7 +906,19 @@
     .ver-new-btn:hover { background: rgba(52,211,153,0.3); }
     .update-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; padding: 9px 14px; border-radius: 8px; background: linear-gradient(90deg, rgba(212,167,84,0.12), rgba(16,21,32,0.92)); border: 1px solid rgba(212,167,84,0.38); font-size: 12.5px; color: #f5e6c4; }
     .update-banner.is-available { background: linear-gradient(90deg, rgba(52,211,153,0.14), rgba(16,21,32,0.94)); border-color: rgba(52,211,153,0.48); color: #d1fae5; }
+    .sr-comp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .sr-comp-card { background: var(--bg-inset); border: 1px solid var(--bd-soft); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; transition: border-color 0.16s ease; }
+    .sr-comp-card:hover { border-color: rgba(212, 167, 84, 0.42); }
+    .sr-comp-card.is-partnered { border-color: rgba(244, 63, 94, 0.55); box-shadow: inset 3px 0 0 #f43f5e; }
+    .sr-comp-card.is-dating { border-color: rgba(212, 167, 84, 0.48); box-shadow: inset 3px 0 0 #d4a754; }
+    .sr-comp-card.is-dead { opacity: 0.55; }
+    .sr-bar-track { position: relative; height: 8px; border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; }
+    .sr-bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .sr-bar-zero { position: absolute; left: 33.33%; top: 0; bottom: 0; width: 1.5px; background: rgba(255, 255, 255, 0.35); pointer-events: none; }
+    .sr-queue-card { background: var(--bg-inset); border: 1px solid var(--bd-soft); border-left: 3px solid #d4a754; border-radius: 7px; padding: 10px 13px; display: flex; flex-direction: column; gap: 4px; }
+    .sr-queue-card.is-rest1 { border-left-color: #34d399; background: rgba(52, 211, 153, 0.05); }
     @media (max-width: 768px) {
+      .sr-comp-grid { grid-template-columns: 1fr; }
       .n-card > .n-card-header { align-items: flex-start !important; gap: 6px 10px !important; }
       .n-card > .n-card-header .n-card-header__main { flex: 1 1 100% !important; min-width: 0 !important; word-break: break-word; }
       .n-card > .n-card-header .n-card-header__extra { flex: 1 1 100% !important; justify-content: flex-start !important; gap: 6px !important; }
@@ -1385,6 +1398,20 @@
       background: #f7f9fc;
       border-color: rgba(15, 23, 42, 0.10);
     }
+    html.theme-light .sr-comp-card {
+      background: #f7f9fc;
+      border-color: rgba(15, 23, 42, 0.10);
+    }
+    html.theme-light .sr-queue-card {
+      background: #f7f9fc;
+      border-color: rgba(15, 23, 42, 0.10);
+      border-left-color: #b58024;
+    }
+    html.theme-light .sr-queue-card.is-rest1 {
+      border-left-color: #109664;
+      background: rgba(16, 185, 129, 0.06);
+    }
+    html.theme-light .sr-bar-zero { background: rgba(15, 23, 42, 0.30); }
 
     /* Version pills & Update banner */
     html.theme-light .ver-pill-btn {
@@ -1906,6 +1933,17 @@
             <template #icon><l-icon name="Zap" :size="14" /></template>
             重解析
           </n-button>
+          <n-button
+            v-if="isLive"
+            size="small"
+            :secondary="!autoFollowLatest || !isFollowingLatest"
+            :type="autoFollowLatest ? (isFollowingLatest ? 'success' : 'warning') : 'default'"
+            @click="toggleAutoFollowLatest"
+            :title="autoFollowLatest ? (isFollowingLatest ? '已开启无感监听：仅在当前查看最新档时随 F5 自动刷新' : '当前正查看历史旧档，已暂停自动切档（点击可开关监听）') : '开启按 F5 自动无声刷新最新存档'"
+          >
+            <template #icon><l-icon :name="watchSyncState === 'syncing' ? 'RefreshCw' : (autoFollowLatest ? (isFollowingLatest ? 'Radio' : 'Lock') : 'Lock')" :size="14" /></template>
+            {{ watchSyncState === 'syncing' ? '同步新档中...' : (watchSyncState === 'writing' ? '写入防抖中...' : (autoFollowLatest ? (isFollowingLatest ? 'F5 自动跟进' : '查看旧档中') : 'F5 跟进: 关')) }}
+          </n-button>
           <n-button secondary size="small" @click="exportCleanHtmlReport">
             <template #icon><l-icon name="FileDown" :size="14" /></template>
             导出纯净战报
@@ -1926,6 +1964,22 @@
         </n-space>
       </div>
     </n-card>
+
+    <!-- Pending New Save Banner (when viewing older save or auto-follow disabled) -->
+    <div v-if="isLive && pendingNewSave" class="update-banner is-available">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
+        <strong>🆕 检测到最新存档更新</strong>
+        <span style="font-size:12px;">
+          <b>{{ pendingNewSave.name }}</b>
+          <span v-if="pendingNewSave.mtime" style="opacity:0.78;"> ({{ pendingNewSave.mtime }})</span>
+          · 因当前停留在历史存档，已保留你的视图未强行打断
+        </span>
+      </div>
+      <n-space :size="6">
+        <n-button size="tiny" type="primary" @click="jumpToLatestSave">立即切到最新并跟进</n-button>
+        <n-button size="tiny" quaternary @click="dismissPendingNewSave">暂不切换</n-button>
+      </n-space>
+    </div>
 
     <!-- Diagnostic Replay / Load Error Alert Banner -->
     <div v-if="isDiagReplay" class="update-banner" style="border-color:rgba(96,165,250,0.45);background:rgba(96,165,250,0.08);">
@@ -3444,6 +3498,350 @@
         </n-card>
       </n-tab-pane>
 
+      <!-- Tab: Companion Approval, Romance & Long Rest Queue Diagnostics -->
+      <n-tab-pane name="story" tab="剧情与好感">
+        <template #tab>
+          <n-space align="center" :size="6">
+            <l-icon name="HeartPulse" :size="15" />
+            <span>剧情与好感</span>
+            <n-tag v-if="storySummary.available && storySummary.queuedNights.length > 0" type="warning" size="tiny" :bordered="false">
+              队列 +{{ storySummary.queuedNights.length }}
+            </n-tag>
+          </n-space>
+        </template>
+
+        <!-- Needs reparse / Offline Notice Banner -->
+        <n-alert v-if="currentSave && !storySummary.available" type="warning" style="margin-bottom:12px;" :show-icon="true">
+          <template #header>需要重新扫描当前存档以提取精确好感度与长休队列</template>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="font-size:12.5px;color:var(--tx-body);">
+              当前加载的是旧版缓存或静态示例存档（不含 StorySave 故事库解析数据）。下方已展示完整全幕好感门槛与长休百科供查阅。
+            </span>
+            <n-button v-if="isLive && selectedSavePath" size="small" type="primary" :loading="forceLoading" @click="forceReparse">
+              <template #icon><l-icon name="RefreshCw" :size="14" /></template>
+              立即强刷解析好感与长休数据
+            </n-button>
+          </div>
+        </n-alert>
+
+        <!-- 4 KPI Switcher Cards -->
+        <div class="ms-kpi-grid">
+          <div
+            class="ach-kpi-box"
+            :class="{ 'is-active': storySubView === 'overview', 'is-ok': storySummary.available && storySummary.queuedNights.length === 0, 'is-warn': storySummary.available && storySummary.queuedNights.length > 0 }"
+            @click="storySubView = 'overview'"
+          >
+            <div class="ach-kpi-label">
+              <span>🌙 营地队列 &amp; 好感总览</span>
+              <n-tag size="tiny" :type="storySummary.queuedNights.length > 0 ? 'warning' : 'success'" :bordered="false">
+                {{ storySummary.available ? (storySummary.queuedNights.length > 0 ? ('需睡 ' + storySummary.estimatedRestsNeeded + ' 次') : '队列已清') : '百科模式' }}
+              </n-tag>
+            </div>
+            <div class="ach-kpi-val">{{ storySummary.available ? (storySummary.queuedNights.length + ' 个待播剧情') : '10 位队友' }}</div>
+            <div class="ach-kpi-sub">{{ storySummary.activeCampName || '点击查看队列预测与精确好感条' }}</div>
+          </div>
+
+          <div
+            class="ach-kpi-box"
+            :class="{ 'is-active': storySubView === 'companions' }"
+            @click="storySubView = 'companions'"
+          >
+            <div class="ach-kpi-label">
+              <span>💖 恋爱关系 &amp; 门槛攻略</span>
+              <n-tag v-if="storySummary.doubleDatingCapped" size="tiny" type="warning" :bordered="false">暧昧上限 2/2</n-tag>
+            </div>
+            <div class="ach-kpi-val">
+              {{ storySummary.available ? (storySummary.partneredCount > 0 ? (storySummary.partneredCount + ' 位挚爱') : (storySummary.datingCount + ' 位暧昧中')) : '8 位可恋爱' }}
+            </div>
+            <div class="ach-kpi-sub">查看全队友阈值、差多少分及锁恋关口</div>
+          </div>
+
+          <div
+            class="ach-kpi-box"
+            :class="{ 'is-active': storySubView === 'history' }"
+            @click="storySubView = 'history'"
+          >
+            <div class="ach-kpi-label">
+              <span>🏕️ 已触发长休日志</span>
+              <n-tag v-if="storySummary.isDarkUrge" size="tiny" type="error" :bordered="false">邪念线</n-tag>
+            </div>
+            <div class="ach-kpi-val">已休 {{ storySummary.longRestCount }} 次</div>
+            <div class="ach-kpi-sub">已收录 {{ storySummary.completedNights.length }} 个完成事件</div>
+          </div>
+
+          <div
+            class="ach-kpi-box"
+            :class="{ 'is-active': storySubView === 'milestones' }"
+            @click="storySubView = 'milestones'"
+          >
+            <div class="ach-kpi-label">
+              <span>📜 全幕营地防顶替清单</span>
+              <n-tag size="tiny" type="info" :bordered="false">{{ storySummary.milestones.length }} 条</n-tag>
+            </div>
+            <div class="ach-kpi-val">{{ storyMilestoneStats.completed }}/{{ storySummary.milestones.length }}</div>
+            <div class="ach-kpi-sub">按幕次与队友筛选防漏夜话</div>
+          </div>
+        </div>
+
+        <!-- View 1: Combined Live Overview (Camp Queue + Companion Approval Grid) -->
+        <template v-if="storySubView === 'overview'">
+          <!-- Queue Predictor Box -->
+          <n-card size="small" style="margin-bottom: 12px;">
+            <template #header>
+              <n-space align="center" :size="8">
+                <l-icon name="Sparkles" :size="16" color="#d4a754" />
+                <span>今晚 / 近期长休剧情队列预测</span>
+                <n-tag v-if="storySummary.activeCampName" size="small" type="info" :bordered="false">{{ storySummary.activeCampName }}</n-tag>
+              </n-space>
+            </template>
+            <template #header-extra>
+              <n-tag v-if="storySummary.available && storySummary.queuedNights.length > 0" type="warning" size="small" :bordered="false">
+                建议连休 {{ storySummary.estimatedRestsNeeded }} 次（可用「部分休息」不耗补给）
+              </n-tag>
+              <n-tag v-else-if="storySummary.available" type="success" size="small" :bordered="false">当前营地队列已清空 ✓</n-tag>
+            </template>
+
+            <div v-if="storySummary.doubleDatingCapped" class="ach-coexist-box" style="margin-bottom:10px;">
+              💘 <b>系统「同时暧昧上限（2人）」提示</b>：当前主角已有 {{ storySummary.datingCount }} 位处于「暧昧中」的队友，其余尚未开启暧昧线的队友将暂时不会在营地主动求欢（需要等解除其中一段或在第二幕二选一后才释放名额）。
+            </div>
+
+            <template v-if="storySummary.available && storySummary.queuedNights.length > 0">
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div v-for="qn in storySummary.queuedNights" :key="qn.nightId" class="sr-queue-card" :class="{ 'is-rest1': qn.restIndex === 1 }">
+                  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                      <n-tag size="small" :type="qn.restIndex === 1 ? 'success' : 'warning'" :bordered="false">
+                        {{ qn.restIndex === 1 ? '今晚（第 1 次长休）' : ('第 ' + qn.restIndex + ' 次长休') }}
+                      </n-tag>
+                      <n-tag size="tiny" type="default" :bordered="false">{{ qn.slotLabel }}</n-tag>
+                      <n-tag v-if="qn.category === 'romance'" size="tiny" type="error" :bordered="false">恋爱线</n-tag>
+                      <n-tag v-else-if="qn.category === 'durge'" size="tiny" type="error" :bordered="false">邪念专属</n-tag>
+                      <strong style="font-size:13.5px;color:var(--tx-title);">{{ qn.title }}</strong>
+                    </div>
+                    <span class="tabular" style="font-size:11px;color:var(--tx-muted);">优先级 {{ qn.priority }}</span>
+                  </div>
+                  <div v-if="qn.window" style="font-size:12px;color:var(--tx-sub);line-height:1.5;">💡 {{ qn.window }}</div>
+                </div>
+              </div>
+              <div style="margin-top:8px;font-size:11.5px;color:var(--tx-muted);">
+                注：基于存档当前已达成的全局旗标、队友好感度与恋爱状态实时推演；若长休前继续对话或触发新剧情，会有更高优先级事件插队。
+              </div>
+            </template>
+            <div v-else-if="storySummary.available" style="font-size:13px;color:var(--tx-green);padding:6px 0;">
+              ✓ 以你当前的全局进度、好感度及所在营地检查，暂无压在队列里尚未播放的营地长休剧情，可以放心推进地图！
+            </div>
+            <div v-else style="font-size:12.5px;color:var(--tx-sub);padding:4px 0;">
+              载入本地新版本解析的存档后，此处将精确模拟下 1～8 次长休即将触发的事件顺序与「需要部分休息几次清空队列」。
+            </div>
+          </n-card>
+
+          <!-- Companion Approval & Gap Radar -->
+          <n-card size="small" title="队友精准确切好感度 &amp; 下一步门槛差值">
+            <template #header-extra>
+              <n-text depth="3" style="font-size:11.5px;">标准好感范围 -50 ～ +100（部分版本可超 -50）</n-text>
+            </template>
+            <div class="sr-comp-grid">
+              <div
+                v-for="c in storySummary.companions"
+                :key="c.id"
+                class="sr-comp-card"
+                :class="{ 'is-partnered': c.romanceState === 'partnered', 'is-dating': c.romanceState === 'dating', 'is-dead': c.isDead }"
+              >
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                    <span style="display:inline-block;width:9px;height:9px;border-radius:999px;" :style="{ background: c.color }"></span>
+                    <strong style="font-size:14.5px;color:var(--tx-title);">{{ c.name }}</strong>
+                    <n-tag v-if="c.isDead" size="tiny" type="error" :bordered="false">已阵亡</n-tag>
+                    <n-tag v-else-if="c.isAvatar" size="tiny" type="info" :bordered="false">主角操控</n-tag>
+                    <n-tag v-else-if="c.inParty" size="tiny" type="success" :bordered="false">随行小队</n-tag>
+                    <n-tag v-else-if="c.inCamp" size="tiny" type="default" :bordered="false">留守营地</n-tag>
+                    <n-tag v-else-if="!c.recruited" size="tiny" type="default" :bordered="false">未入队</n-tag>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <n-tag
+                      size="tiny"
+                      :bordered="false"
+                      :type="c.romanceState === 'partnered' ? 'error' : (c.romanceState === 'dating' ? 'warning' : (c.romanceState === 'was_dating' ? 'default' : 'info'))"
+                    >
+                      {{ c.romanceLabel }}
+                    </n-tag>
+                  </div>
+                </div>
+
+                <!-- Numeric Score + Progress Bar -->
+                <div v-if="c.approval !== null && c.approval !== undefined" style="display:flex;flex-direction:column;gap:4px;">
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                    <span class="tabular" style="font-size:20px;font-weight:800;" :style="{ color: c.tierColor }">
+                      {{ c.approval }}
+                      <span style="font-size:11.5px;font-weight:500;color:var(--tx-muted);">/ 100 · {{ c.tierLabel }}</span>
+                    </span>
+                    <span v-if="c.nextThreshold && !c.nextThreshold.reached && !c.isAvatar && !c.isDead" style="font-size:11.5px;color:var(--tx-gold-hi);font-weight:600;">
+                      差 {{ c.nextThreshold.pointsNeeded }} 分 → {{ c.nextThreshold.min }}
+                    </span>
+                    <span v-else-if="c.nextThreshold && c.nextThreshold.reached && !c.isAvatar && !c.isDead" style="font-size:11.5px;color:var(--tx-green);">
+                      ✓ 已达关键好感线 ({{ c.nextThreshold.min }})
+                    </span>
+                  </div>
+                  <div class="sr-bar-track">
+                    <div class="sr-bar-fill" :style="{ width: getApprovalPercent(c.approval) + '%', background: c.tierColor }"></div>
+                    <div class="sr-bar-zero" title="好感 0 分基准线"></div>
+                  </div>
+                  <div v-if="c.nextThreshold && !c.isAvatar && !c.isDead" style="font-size:11.5px;color:var(--tx-sub);line-height:1.45;">
+                    <template v-if="!c.nextThreshold.reached">
+                      🎯 下个节点：<b>{{ c.nextThreshold.label }}</b>（需好感 ≥ {{ c.nextThreshold.min }}）
+                    </template>
+                    <template v-else>
+                      ✓ {{ c.nextThreshold.label }}（{{ c.nextThreshold.note }}）
+                    </template>
+                  </div>
+                </div>
+                <div v-else style="font-size:12px;color:var(--tx-muted);padding:4px 0;">
+                  {{ c.isAvatar ? '作为主控角色无好感度数值，可推动他人暧昧/挚爱。' : c.actWindow }}
+                </div>
+
+                <div style="font-size:11.5px;color:var(--tx-muted);border-top:1px dashed var(--bd-soft);padding-top:5px;line-height:1.45;">
+                  📌 {{ c.actWindow }}
+                </div>
+              </div>
+            </div>
+          </n-card>
+        </template>
+
+        <!-- View 2: Detailed Companion Romance Threshold Guide -->
+        <n-card v-else-if="storySubView === 'companions'" size="small" title="全队友恋爱机制、硬门槛分数与双人暧昧避坑说明">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div v-for="c in storySummary.companions" :key="'det-' + c.id" class="ach-step-row" style="flex-direction:column;gap:6px;">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;width:100%;">
+                <div style="display:flex;align-items:center;gap:7px;">
+                  <span style="display:inline-block;width:10px;height:10px;border-radius:999px;" :style="{ background: c.color }"></span>
+                  <strong style="font-size:14.5px;color:var(--tx-title);">{{ c.name }}</strong>
+                  <span style="font-size:11.5px;color:var(--tx-muted);">{{ c.enName }}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span v-if="c.approval !== null && c.approval !== undefined" class="tabular" style="font-size:13px;font-weight:700;" :style="{ color: c.tierColor }">
+                    当前 {{ c.approval }}（{{ c.tierLabel }}）
+                  </span>
+                  <n-tag size="tiny" :bordered="false" :type="c.romanceState === 'partnered' ? 'error' : (c.romanceState === 'dating' ? 'warning' : 'info')">
+                    {{ c.romanceLabel }}
+                  </n-tag>
+                </div>
+              </div>
+              <div style="font-size:12px;color:var(--tx-body);">🗓 <b>路线窗口</b>：{{ c.actWindow }}</div>
+              <div style="font-size:12px;color:var(--tx-sub);">⚠️ <b>避坑提示</b>：{{ c.doubleDatingNote }}</div>
+              <div v-if="c.thresholds && c.thresholds.length > 0" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;">
+                <div
+                  v-for="(t, tidx) in c.thresholds"
+                  :key="c.id + '-t-' + tidx"
+                  style="font-size:11.5px;padding:4px 8px;border-radius:5px;border:1px solid var(--bd-soft);background:var(--bg-deep);"
+                  :style="{ borderColor: (c.approval !== null && c.approval >= t.min) ? 'rgba(52,211,153,0.45)' : 'var(--bd-soft)' }"
+                >
+                  <span :style="{ color: (c.approval !== null && c.approval >= t.min) ? 'var(--tx-green)' : 'var(--tx-gold)' }" style="font-weight:700;">
+                    {{ (c.approval !== null && c.approval >= t.min) ? '✓' : '○' }} Act {{ t.act }} · 好感 ≥ {{ t.min }}
+                  </span>
+                  <span style="color:var(--tx-title);margin-left:4px;">{{ t.label }}</span>
+                  <div style="font-size:11px;color:var(--tx-muted);margin-top:1px;">{{ t.note }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </n-card>
+
+        <!-- View 3: Completed Long Rest History -->
+        <n-card v-else-if="storySubView === 'history'" size="small" :title="'已触发的营地长休剧情记录（累计长休 ' + storySummary.longRestCount + ' 次）'">
+          <template v-if="storySummary.completedNights.length > 0">
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <div v-for="(hn, hidx) in storySummary.completedNights" :key="hn.nightId + '-' + hidx" class="ach-step-row is-done">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;width:100%;">
+                  <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                    <n-tag size="tiny" type="success" :bordered="false">
+                      {{ hn.restNum > 0 ? ('第 ' + hn.restNum + ' 夜') : '已完成' }}
+                    </n-tag>
+                    <n-tag v-if="hn.act" size="tiny" type="default" :bordered="false">Act {{ hn.act }}</n-tag>
+                    <strong style="font-size:13px;color:var(--tx-title);">{{ hn.title }}</strong>
+                  </div>
+                  <span style="font-size:11px;color:var(--tx-muted);">{{ hn.key }}</span>
+                </div>
+              </div>
+            </div>
+          </template>
+          <n-empty v-else :description="storySummary.available ? '当前存档尚未经历带剧情的长休事件' : '请加载新版解析后的存档查看历次长休事件日志'" />
+        </n-card>
+
+        <!-- View 4: All-Act Camp Night Missable Checklist -->
+        <n-card v-else size="small" title="全幕核心营地夜 &amp; 恋爱防顶替总表">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
+            <n-select
+              v-model:value="storyActFilter"
+              size="small"
+              style="width:130px;"
+              :options="[
+                { label: '全部幕次', value: 'ALL' },
+                { label: '第一幕 (Act 1)', value: '1' },
+                { label: '第1.5幕 (养育间)', value: '1.5' },
+                { label: '第二幕 (Act 2)', value: '2' },
+                { label: '第三幕 (Act 3)', value: '3' }
+              ]"
+            />
+            <n-select
+              v-model:value="storyCompFilter"
+              size="small"
+              style="width:150px;"
+              :options="storyCompFilterOptions"
+            />
+            <n-select
+              v-model:value="storyCatFilter"
+              size="small"
+              style="width:130px;"
+              :options="[
+                { label: '全部分类', value: 'ALL' },
+                { label: '仅看恋爱线', value: 'romance' },
+                { label: '仅看队友剧情', value: 'companion' },
+                { label: '主线与梦境', value: 'main' },
+                { label: '邪念专属', value: 'durge' },
+                { label: '营地伙伴', value: 'camp' }
+              ]"
+            />
+            <n-input v-model:value="storySearch" size="small" clearable placeholder="搜索夜话关键词（如 舞、喂装、沃斯、阿尔菲拉）..." style="width:260px;max-width:100%;" />
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div
+              v-for="ms in filteredStoryMilestones"
+              :key="ms.key"
+              class="ach-step-row"
+              :class="{ 'is-done': ms.status === 'completed', 'is-fail': ms.status === 'missed_window' && ms.missable, 'is-skip': ms.status === 'blocked_dead' }"
+              style="flex-direction:column;gap:4px;"
+            >
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;width:100%;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                  <n-tag size="tiny" type="info" :bordered="false">Act {{ ms.act }}</n-tag>
+                  <n-tag v-if="ms.category === 'romance'" size="tiny" type="error" :bordered="false">恋爱线</n-tag>
+                  <n-tag v-else-if="ms.category === 'durge'" size="tiny" type="error" :bordered="false">邪念</n-tag>
+                  <n-tag v-else-if="ms.category === 'camp'" size="tiny" type="success" :bordered="false">营地</n-tag>
+                  <strong style="font-size:13px;color:var(--tx-title);">{{ ms.title }}</strong>
+                </div>
+                <div>
+                  <n-tag v-if="ms.status === 'completed'" size="tiny" type="success" :bordered="false">
+                    ✓ 已触发{{ ms.restNum > 0 ? (' (第' + ms.restNum + '夜)') : '' }}
+                  </n-tag>
+                  <n-tag v-else-if="ms.status === 'queued'" size="tiny" type="warning" :bordered="false">
+                    ⏳ 已进队列 (第{{ ms.restNum }}次长休)
+                  </n-tag>
+                  <n-tag v-else-if="ms.status === 'missed_window'" size="tiny" :type="ms.missable ? 'error' : 'default'" :bordered="false">
+                    {{ ms.missable ? '⚠ 幕次已过（可能已错过）' : '○ 往幕事件' }}
+                  </n-tag>
+                  <n-tag v-else-if="ms.status === 'blocked_dead'" size="tiny" type="default" :bordered="false">
+                    角色已阵亡
+                  </n-tag>
+                  <n-tag v-else size="tiny" type="default" :bordered="false">○ 待解锁</n-tag>
+                </div>
+              </div>
+              <div v-if="ms.window" style="font-size:11.5px;color:var(--tx-sub);line-height:1.45;">{{ ms.window }}</div>
+            </div>
+          </div>
+        </n-card>
+      </n-tab-pane>
+
       <!-- Tab: Achievements Missable Tracker -->
       <n-tab-pane name="achievements" tab="成就防漏">
         <template #tab>
@@ -4584,7 +4982,7 @@
     isLightTheme.value = !isLightTheme.value;
     syncThemeDom(isLightTheme.value);
   }
-  const APP_FALLBACK_VERSION = "2.2.0";
+  const APP_FALLBACK_VERSION = "2.3.0";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -5285,8 +5683,22 @@
       const selectedSavePath = ref(null);
       const currentSave = ref(null);
       const thumbUrl = ref("");
+      const autoFollowLatest = ref((() => { try { return localStorage.getItem("bg3_auto_follow_latest_v1") !== "0"; } catch { return true; } })());
+      const isFollowingLatest = ref(true);
+      const activeSaveFingerprint = ref("");
+      const pendingNewSave = ref(null);
+      const dismissedWatchFingerprint = ref("");
+      const watchSyncState = ref("idle");
+      const watchBusy = ref(false);
+      let watchTimer = null;
       const checklistFallback = ref(window.__BG3_CHECKLIST__ || null);
       const achDb = ref(window.__BG3_ACHIEVEMENTS__ || null);
+      const storyRomanceDb = ref(window.__BG3_STORY_ROMANCE__ || null);
+      const storySubView = ref("overview");
+      const storyActFilter = ref("ALL");
+      const storyCompFilter = ref("ALL");
+      const storyCatFilter = ref("ALL");
+      const storySearch = ref("");
       const mapsMeta = ref(window.__BG3_MAPS_META__ || []);
       const tabMapFocus = ref(null);
       const mapModal = reactive({ open: false, title: "", focusReq: null });
@@ -6522,10 +6934,19 @@
         }
       ];
 
-      async function loadSave(lsvPath, force = false) {
+      function getSaveFingerprintFromList(lsvPath) {
+        const hit = (saves.value || []).find(s => s && s.path === lsvPath);
+        if (!hit) return "";
+        return hit.fingerprint || `${hit.path}|${hit.size}|${hit.mtimeUtcTicks}`;
+      }
+
+      async function loadSave(lsvPath, force = false, opts = {}) {
         if (!lsvPath) return;
-        if (force) forceLoading.value = true;
-        else loadingSave.value = true;
+        const silent = !!(opts && opts.silent);
+        if (!silent) {
+          if (force) forceLoading.value = true;
+          else loadingSave.value = true;
+        }
         try {
           const res = await fetch(`/api/parse?path=${encodeURIComponent(lsvPath)}&force=${force ? "1" : "0"}`);
           const j = await res.json();
@@ -6535,13 +6956,23 @@
           lastDiagError.value = "";
           currentSave.value = j.data;
           thumbUrl.value = `/api/thumb?key=${encodeURIComponent(j.data.cacheKey)}&t=${Date.now()}`;
+          const fp = (opts && opts.fingerprint) || getSaveFingerprintFromList(lsvPath);
+          if (fp) activeSaveFingerprint.value = fp;
+          if (saves.value.length > 0 && lsvPath === saves.value[0].path) {
+            pendingNewSave.value = null;
+          }
           if (force) message.success("已完成全量重解析");
+          else if (silent) message.success(`🔄 已自动跟进最新存档：${j.data.saveName || ""}`, { duration: 2400 });
         } catch (err) {
-          lastDiagError.value = "解析存档失败: " + (err && err.message ? err.message : String(err));
-          message.error("解析存档失败: " + err.message);
+          if (!silent) {
+            lastDiagError.value = "解析存档失败: " + (err && err.message ? err.message : String(err));
+            message.error("解析存档失败: " + err.message);
+          }
         } finally {
-          loadingSave.value = false;
-          forceLoading.value = false;
+          if (!silent) {
+            loadingSave.value = false;
+            forceLoading.value = false;
+          }
         }
       }
 
@@ -6581,8 +7012,93 @@
         }
       }
 
+      function toggleAutoFollowLatest() {
+        autoFollowLatest.value = !autoFollowLatest.value;
+        try { localStorage.setItem("bg3_auto_follow_latest_v1", autoFollowLatest.value ? "1" : "0"); } catch {}
+        if (autoFollowLatest.value) {
+          dismissedWatchFingerprint.value = "";
+          if (isFollowingLatest.value) {
+            message.success("已开启 F5 自动跟进：正查看最新档时将静默同步");
+            pollWatchOnce();
+          } else {
+            message.info("已开启 F5 自动跟进（当前在历史旧档，暂不会强切你的视图）");
+          }
+        } else {
+          watchSyncState.value = "idle";
+          message.info("已关闭 F5 自动跟进");
+        }
+      }
+
+      async function jumpToLatestSave() {
+        if (!isLive.value || !saves.value || saves.value.length === 0) return;
+        const target = pendingNewSave.value ? pendingNewSave.value.path : saves.value[0].path;
+        selectedSavePath.value = target;
+        isFollowingLatest.value = true;
+        pendingNewSave.value = null;
+        dismissedWatchFingerprint.value = "";
+        await loadSave(target, false);
+      }
+
+      function dismissPendingNewSave() {
+        if (pendingNewSave.value && pendingNewSave.value.fingerprint) {
+          dismissedWatchFingerprint.value = pendingNewSave.value.fingerprint;
+        }
+        pendingNewSave.value = null;
+      }
+
+      async function pollWatchOnce() {
+        if (!isLive.value || isDemoMode.value || isDiagReplay.value || loadingSave.value || forceLoading.value || watchBusy.value) return;
+        try {
+          const res = await fetch("/api/watch?withSaves=1");
+          if (!res.ok) return;
+          const j = await res.json();
+          if (!j || !j.ok) return;
+          if (Array.isArray(j.saves) && j.saves.length > 0) {
+            saves.value = j.saves;
+          }
+          if (!j.latest || !j.fingerprint) return;
+          if (j.fingerprint === activeSaveFingerprint.value) {
+            pendingNewSave.value = null;
+            watchSyncState.value = "idle";
+            return;
+          }
+          if (j.fingerprint === dismissedWatchFingerprint.value) return;
+          if (!j.ready) {
+            watchSyncState.value = "writing";
+            return;
+          }
+          if (autoFollowLatest.value && isFollowingLatest.value) {
+            watchBusy.value = true;
+            watchSyncState.value = "syncing";
+            try {
+              selectedSavePath.value = j.latest.path;
+              await loadSave(j.latest.path, false, { silent: true, fingerprint: j.fingerprint });
+            } finally {
+              watchSyncState.value = "idle";
+              watchBusy.value = false;
+            }
+          } else {
+            watchSyncState.value = "idle";
+            pendingNewSave.value = {
+              name: j.latest.name,
+              path: j.latest.path,
+              fingerprint: j.fingerprint,
+              mtime: j.latest.mtime || ""
+            };
+          }
+        } catch {}
+      }
+
       function onSelectSave(val) {
         if (isLive.value) {
+          isFollowingLatest.value = !!(saves.value.length > 0 && val === saves.value[0].path);
+          if (isFollowingLatest.value) {
+            pendingNewSave.value = null;
+            dismissedWatchFingerprint.value = "";
+          } else if (saves.value.length > 0) {
+            pendingNewSave.value = null;
+            dismissedWatchFingerprint.value = getSaveFingerprintFromList(saves.value[0].path);
+          }
           loadSave(val, false);
           return;
         }
@@ -6617,6 +7133,7 @@
               if (!selectedSavePath.value || !j.saves.some(s => s.path === selectedSavePath.value)) {
                 selectedSavePath.value = j.saves[0].path;
               }
+              isFollowingLatest.value = (selectedSavePath.value === j.saves[0].path);
               await loadSave(selectedSavePath.value, false);
               message.success("存档列表已刷新");
             } else {
@@ -8010,6 +8527,81 @@
         });
       });
 
+      const storySummary = computed(() => {
+        const s = currentSave.value;
+        const live = s && s.storyRomance;
+        if (live && live.available) {
+          return live;
+        }
+        const db = storyRomanceDb.value || { companions: [], campNights: [], camps: {} };
+        return {
+          available: false,
+          reason: live && live.reason ? live.reason : "",
+          longRestCount: 0,
+          estimatedRestsNeeded: 0,
+          activeCamp: "",
+          activeCampName: "",
+          currentAct: 1,
+          isDarkUrge: false,
+          doubleDatingCapped: false,
+          datingCount: 0,
+          partneredCount: 0,
+          companions: (db.companions || []).map(c => ({
+            ...c,
+            isAvatar: false, isDead: false, inParty: false, inCamp: false, recruited: false,
+            approval: null, tierLabel: "百科参考", tierColor: "#94a3b8",
+            romanceState: c.romanceable ? "single" : "non_romance",
+            romanceLabel: c.romanceable ? "可恋爱" : "纯战友",
+            nextThreshold: null
+          })),
+          queuedNights: [],
+          completedNights: [],
+          milestones: (db.campNights || []).map(cn => ({ ...cn, status: "upcoming", restNum: 0 }))
+        };
+      });
+
+      const storyMilestoneStats = computed(() => {
+        const list = storySummary.value.milestones || [];
+        return {
+          completed: list.filter(x => x.status === "completed").length,
+          queued: list.filter(x => x.status === "queued").length,
+          missed: list.filter(x => x.status === "missed_window" && x.missable).length
+        };
+      });
+
+      const storyCompFilterOptions = computed(() => {
+        const base = [{ label: "全部角色", value: "ALL" }];
+        const comps = storySummary.value.companions || [];
+        for (const c of comps) {
+          base.push({ label: c.name, value: c.id });
+        }
+        base.push({ label: "邪念主角线", value: "durge" });
+        base.push({ label: "全队/主线/梦境", value: "all" });
+        base.push({ label: "营地宠物与访客", value: "camp" });
+        return base;
+      });
+
+      const filteredStoryMilestones = computed(() => {
+        const q = (storySearch.value || "").trim().toLowerCase();
+        return (storySummary.value.milestones || []).filter(ms => {
+          if (storyActFilter.value !== "ALL" && String(ms.act) !== storyActFilter.value) return false;
+          if (storyCompFilter.value !== "ALL" && ms.companion !== storyCompFilter.value) return false;
+          if (storyCatFilter.value !== "ALL" && ms.category !== storyCatFilter.value) return false;
+          if (q) {
+            const hay = `${ms.title || ""} ${ms.window || ""} ${ms.key || ""}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      });
+
+      function getApprovalPercent(val) {
+        const n = Number(val);
+        if (!Number.isFinite(n)) return 0;
+        const clamped = Math.max(-50, Math.min(100, n));
+        return Math.round(((clamped + 50) / 150) * 100);
+      }
+
       const pinnedAchievementsList = computed(() => {
         const out = [];
         if (achDb.value && achDb.value.tieflingTrack && achPins[achDb.value.tieflingTrack.id]) {
@@ -8093,12 +8685,15 @@
                 saves.value = sj.saves;
                 if (sj.saves.length > 0) {
                   selectedSavePath.value = sj.saves[0].path;
+                  isFollowingLatest.value = true;
                   diffPathB.value = sj.saves[0].path;
                   diffPathA.value = sj.saves.length > 1 ? sj.saves[1].path : sj.saves[0].path;
                   await loadSave(sj.saves[0].path, false);
+                  if (!watchTimer) watchTimer = setInterval(pollWatchOnce, 2500);
                   checkForUpdates(false);
                   return;
                 }
+                if (!watchTimer) watchTimer = setInterval(pollWatchOnce, 2500);
                 checkForUpdates(false);
                 if (sj.saves.length === 0) return;
               } else {
@@ -8134,10 +8729,17 @@
             if (rm.ok) mapsMeta.value = await rm.json();
           } catch {}
         }
+        if (!storyRomanceDb.value && location.protocol.startsWith("http")) {
+          try {
+            const rsr = await fetch("data/story_romance.json");
+            if (rsr.ok) storyRomanceDb.value = await rsr.json();
+          } catch {}
+        }
         activeTab.value = "catalog";
       });
 
       onUnmounted(() => {
+        if (watchTimer) { clearInterval(watchTimer); watchTimer = null; }
         window.removeEventListener("resize", onViewportResize);
         window.removeEventListener("scroll", hideSpellTip, true);
         window.removeEventListener("click", hideSpellTip);
@@ -8186,6 +8788,10 @@
         isDarkUrgeSave, tieflingStepsEvaluated, filteredTieflingSteps, tieflingStats, tieflingMonitorEval,
         sazzaStepsEvaluated, sazzaStats, honourAuditSummary, saveAuditEvaluated,
         challengesEvaluated, filteredChallenges, challengeStats, pinnedAchievementsList,
+        storyRomanceDb, storySubView, storyActFilter, storyCompFilter, storyCatFilter, storySearch,
+        storySummary, storyMilestoneStats, storyCompFilterOptions, filteredStoryMilestones, getApprovalPercent,
+        autoFollowLatest, isFollowingLatest, pendingNewSave, watchSyncState,
+        toggleAutoFollowLatest, jumpToLatestSave, dismissPendingNewSave,
         onSelectSave, refreshSaves, forceReparse, runDiff
       };
     }
