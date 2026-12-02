@@ -1,47 +1,126 @@
-[简体中文](README.md) | **English**
+<div align="center">
 
-# BG3 Save Companion (`bg3-save-workbench`)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo.en.png" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/logo.en.light.png" />
+  <img src="docs/logo.en.png" alt="BG3 Save Companion" width="560" />
+</picture>
 
-**Zero-database, 100% offline & read-only** save inspector, missables tracker, interactive map, camp-queue predictor, and 4-player Honour Mode build planner for *Baldur's Gate 3* (Patch 8 ready).
+<p><strong>Zero-database, 100% offline &amp; read-only save inspector, interactive map, camp-queue predictor, and 4-hero Honour Mode planner for <em>Baldur's Gate 3</em> (Patch 8).</strong></p>
 
-> **Achievement & Honour Mode Safe**: Strictly read-only inspection of local `.lsv` saves. Never modifies game files, never writes to saves, and never flips `Modded=True`.
+<p>
+  <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
+    <img src="https://img.shields.io/badge/Release-v2.4.1-C9A45C?style=flat-square" alt="Release v2.4.1" />
+  </a>
+  <img src="https://img.shields.io/badge/Baldur's%20Gate%203-Patch%208%20Ready-6B46C1?style=flat-square" alt="Patch 8 Ready" />
+  <img src="https://img.shields.io/badge/Save%20Safety-100%25%20Read--Only%20%C2%B7%20Honour%20Safe-2F855A?style=flat-square" alt="100% Read-Only & Honour Safe" />
+  <img src="https://img.shields.io/badge/i18n-English%20%2F%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-D97706?style=flat-square" alt="Bilingual EN/ZH" />
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-4B5563?style=flat-square" alt="MIT License" />
+  </a>
+</p>
 
-- 🌐 **Live Web App (No Install — PC / Tablet / Mobile)**: [https://dev-null-sec.github.io/bg3-save-workbench/](https://dev-null-sec.github.io/bg3-save-workbench/) (includes an anonymized Honour Mode preview save + blank planning mode)
-- 💻 **Windows Local Save Reader**: [Download from Releases](../../releases/latest) — reads your `.lsv` saves directly on disk with real-time `F5` quicksave auto-follow and local auto-backup (`data/user_profile.json`)
+<p>
+  <a href="README.md">简体中文</a> &nbsp;|&nbsp; <strong>English</strong>
+</p>
+
+<p>
+  <a href="https://dev-null-sec.github.io/bg3-save-workbench/"><strong>🌐 Launch Web App (No Install)</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest"><strong>💻 Download Windows Save Reader</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="#-screenshots"><strong>📸 Screenshots</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="#-quick-start"><strong>🚀 Quick Start</strong></a>
+</p>
+
+</div>
 
 ---
 
-## ✨ Key Features
+> [!IMPORTANT]
+> **Achievement & Honour Mode Safe**: Strictly offline and read-only inspection of local `.lsv` saves. Never hooks into the game process, never writes to save files, and never flips `Modded=True`. Your personal checkmarks, party builds, and spoiler settings auto-sync locally to `data/user_profile.json` so clearing your browser cache will not wipe your progress.
 
-| Module | What It Does |
+---
+
+## 📊 At a Glance
+
+<div align="center">
+
+| **568** | **47** | **38** | **23** | **158** | **116** |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| Obtainable Items<br>(Official Icons) | Interactive Maps<br>(`343` Unpacked Pins) | Key Merchants<br>Grouped by Act | Patch 8 Builds<br>(`0` Gear Conflicts) | Quest Guides &<br>Cutoff Red-Lines | Long-Rest Events<br>Queue Predictor |
+
+</div>
+
+---
+
+## ✨ Why BG3 Save Companion?
+
+Most wikis make you cross-reference spreadsheets manually. **BG3 Save Companion** inspects your live save file and tells you *exactly* what is still ahead or about to lock out:
+
+| Pain Point | How BG3 Save Companion Solves It |
 | :--- | :--- |
-| **568-Item Gear Catalog** | Covers all **568** obtainable items across Prologue–Act 3 (cut content pruned), complete with official in-game icons, verified rarities, **198** hoverable spell/skill tooltips, **307** unpacked `(X, Y)` coordinates (click to jump straight to the map), and custom build-tag JSON import/export |
-| **47 Official Interactive Maps** | All **47** high-res in-game maps from Act 1 to Act 3 (**343** pins total: 307 gear + 8 Infernal Iron + 2 Mithral Ore + 26 Parasite Specimens), pan/zoom, pin clustering, auto-hide owned gear, live party position pin, and one-click jump from any coordinate badge across the site |
-| **38 Key Merchants View** | Aggregates all act-specific vendor inventories (*Araj Oblodra*, *Roah Moonglow*, *Dammon*, *Quartermaster Talli*, *Sorcerous Sundries*, etc.) in scannable dual-column cards with total missing `gp` cost |
-| **23 Patch 8 Builds & 4-Hero Planner** | Full Honour Mode coverage including Patch 8 subclasses (*Bladesinging Wizard*, *Hexblade*, *Giant Barbarian*, *Arcane Archer*, *Death Cleric*, *Oathbreaker*, etc.), proficiency & two-handed checks, **0-conflict** full-party presets, visual slot picker, 3-Act gear scaling, and **12 dynamic permanent-stat calculations** (*Auntie Ethel's Hair*, *Potion of Everlasting Vigour*, *Mirror of Loss*) |
-| **158 Quest Guides & Missables Radar** | Covers all main/side/origin quests with linked reward item chips, cutoff red-lines, unstarted high-value side-quest radar, and a verified **First-Playthrough Spoiler-Safe Mode** (locks future acts, hides unrecruited companions, masks pending camp nights, and veils quest spoilers while preserving gear tracking) |
-| **💖 Story, Approvals & Long-Rest Queue** | Native Patch 8 `StorySave.bin` (`LSLib v1.20.4` / Osiris `v1.15`) parsing: live `-50 to +100` approval scores for all **10 companions**, dating/partnered lock-ins, double-dating warnings, exact points to the next story threshold, live **1–8 Long Rest queue predictor** (with Partial Rest counts), completed camp log, and **116** missable camp-event checklist |
-| **🏆 Achievements Monitor** | Dedicated tracking for **Leave No One Behind** (live survival scan of all **15** Tieflings: Alive / Knocked Out / Dead + 11 key steps), **She Cannot Be Caged!** (3 rescues + Minthara coexistence), **BOOOAL's Benediction** (companion-free sickle steal route), **Foehammer** gold dice eligibility, **Jack-of-all-Trades**, Shovel permanent summon, Karlach's engine, and 12 unpacked Boss/cumulative checks |
-| **Local `.lsv` Inspector & `F5` Auto-Follow** | Offline read-only breakdown of party classes, daily elixirs, Longstrider/Aid/Heroes' Feast camp buffs, unconsumed tadpoles, Camp Chest & hireling gear, and save-to-save incremental diffs. Built-in **`F5` silent auto-follow** (only updates when you're viewing the latest save so inspecting older saves is never interrupted), local **`data/user_profile.json`** auto-persistence (clearing browser cache won't wipe your checkmarks/builds), and **EN / 中文** instant switching |
+| 🔍 **Not sure what gear or quests you missed** | Scans party equipment, bags, camp reserves, and Camp Chest from your `.lsv` save, flagging missing BiS gear and unstarted high-value side quests automatically |
+| 🗺️ **Text coordinates are tedious to hunt down** | Renders **47 unpacked official full-color Act 1–3 maps** (`343` pins for gear, Infernal Iron, Mithral Ore, and Parasites) — click any `(X, Y)` coordinate badge anywhere in the app to jump straight to the pin |
+| 💕 **Missed camp scenes & hidden approval thresholds** | Natively parses Patch 8 `StorySave.bin` (`LSLib v1.20.4` / Osiris `v1.15`) for exact `-50 to +100` approval across all 10 companions, romance lock-ins, and the live **1–8 Long Rest queue** |
+| 🛡️ **Avoiding spoilers on a first playthrough** | Built-in **Spoiler-Safe Mode** locks future acts, hides unrecruited companions, and masks pending camp scene titles while keeping gear tracking intact |
+
+---
+
+## 🧩 Core Modules
+
+### 1. 💻 Local `.lsv` Save Inspector & `F5` Silent Auto-Follow
+- **Full Party & Camp Audit**: Inspect active classes, daily elixirs, Longstrider / Aid / Heroes' Feast camp buffs, unconsumed Illithid tadpoles, camp companions, Camp Chest inventory, and save-to-save incremental diffs.
+- **`F5` Quicksave Auto-Follow**: Background file watcher (`1.2s` debounce) refreshes silently whenever you quicksave (`F5`) or overwrite Honour Mode — and automatically pauses while you're inspecting an older historical save.
+- **Portable Backup & HTML Export**: Export a sanitized bilingual HTML run report, or test everything zero-install on desktop/mobile using the hosted [Online Companion](https://dev-null-sec.github.io/bg3-save-workbench/) (includes an anonymized Honour Mode preview save + blank planning mode).
+
+### 2. ⚔️ 568-Item Catalog · 47 Official Maps · 38 Merchants
+- **568 Obtainable Items**: Cut content pruned, paired with official sprite-sheet icons, verified rarities, **198** hoverable spell/skill tooltips, **307** unpacked coordinates, and custom build-tag JSON import/export.
+- **47 Interactive Act 1–3 Maps**: Pan & zoom across all 47 official maps (**343 pins**: 307 gear + 8 Infernal Iron + 2 Mithral Ore + 26 Parasite Specimens), with clustering, auto-hide owned gear, and a live party position pin.
+- **38 Key Merchants**: Scannable dual-column vendor cards (*Araj Oblodra*, *Roah Moonglow*, *Dammon*, *Quartermaster Talli*, *Sorcerous Sundries*, etc.) with remaining `gp` totals.
+
+### 3. 💖 Story Approvals & Long-Rest Queue Predictor
+- **Native Patch 8 `StorySave.bin` Decoding**: Reads live Osiris `v1.15` story state without any in-game mods.
+- **Companion Thresholds & Romance Safety**: Tracks `-50 to +100` approval for all **10 companions**, dating/partnered lock-in states, double-dating warnings, and exact points needed for the next story threshold.
+- **Camp Night Queue**: Predicts the next **1–8 queued camp nights** (including recommended consecutive Partial Rests), logs already-triggered scenes, and tracks **116** missable camp events.
+
+### 4. 🏆 Achievements · Permanent Buffs · 158 Quest Guides
+- **High-Risk Achievement Monitors**:
+  - **Leave No One Behind**: Live survival scan of all **15** tracked Tieflings (`Alive` / `Knocked Out` / `Dead`) + **11** key rescue milestones;
+  - **She Cannot Be Caged!**: Sazza 3-rescue route tracker (including Minthara coexistence);
+  - **BOOOAL's Benediction** (companion-free sickle steal route), **Foehammer** gold dice eligibility, **Jack-of-all-Trades**, Shovel permanent summon, Karlach's engine, and 12 unpacked Boss/cumulative checks.
+- **158 Quest Guides & Cutoff Red-Lines**: Links reward gear chips directly, surfaces unstarted high-value side quests, evaluates 5 major point-of-no-return gates, and tracks Act-split progress for *Auntie Ethel's Hair*, *Potion of Everlasting Vigour*, *Mirror of Loss*, and *Necromancy of Thay*.
+
+### 5. 🧠 23 Patch 8 Honour Builds (`0`-Conflict Full Party)
+- Covers Patch 8 subclasses (*Bladesinging Wizard*, *Hexblade*, *Giant Barbarian*, *Arcane Archer*, *Death Cleric*, *Oathbreaker*, etc.) with armour proficiency & two-handed weapon checks.
+- Includes visual slot picker, one-click unique-item conflict resolution, save-class auto-matching, 3-Act gear progression, and **12 dynamic permanent-stat calculations**.
 
 ---
 
 ## 🚀 Quick Start
 
-### 1. Web Edition (Zero Setup)
-Open the [Online Companion](https://dev-null-sec.github.io/bg3-save-workbench/) (or open `index.html` locally) to browse all 568 items, 47 interactive maps, 38 merchants, 158 quest guides, and 23 builds. Toggle **EN / 中文** anytime in the top-right bar, and export/import full JSON backups from Save Overview.
+### Option 1: Web Edition (Zero Install — Desktop / Tablet / Mobile)
+1. Open the **[Online Companion](https://dev-null-sec.github.io/bg3-save-workbench/)** (or open `index.html` locally).
+2. Switch freely between the built-in anonymized Honour Mode save and blank planning mode, and toggle **EN / 中文** anytime in the top-right dropdown.
 
-### 2. Windows Local Save Reader (Live `.lsv` Analysis)
-1. Install the [.NET 8 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) (or run `winget install Microsoft.DotNet.Runtime.8`).
-2. Grab `bg3-save-workbench-vX.Y.Z-win.zip` from [Latest Release](../../releases/latest), extract it, and double-click **`启动存档工作台.bat`**.
-   - **Auto-Updates (`v2.4.1+`)**: Built-in one-click online updater automatically falls back across GitHub Pages and `raw.githubusercontent.com`, supports both incremental SHA-256 syncs and full-ZIP self-upgrades (preserving `cache/` and `data/user_profile.json` / `user_tags.json`), and auto-restarts/reloads when local scripts update (`v2.4.0` users can upgrade to `v2.4.1` in-app directly; `v2.3.x` and older should extract the latest ZIP once).
-3. Keep the tab open on a second monitor — hitting **`F5`** (or overwriting Honour Mode) refreshes your latest progress silently after ~1.5s. If your saves are outside the default folder, set `BG3_SAVE_DIR` before launching.
+### Option 2: Windows Local Save Reader (Live `.lsv` Inspection + In-App Auto-Updates)
+1. **Prerequisite**: Install the **[.NET 8 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)** (or run in PowerShell):
+   ```powershell
+   winget install Microsoft.DotNet.Runtime.8
+   ```
+2. **Download & Launch**: Grab `bg3-save-workbench-vX.Y.Z-win.zip` from **[Latest Release](https://github.com/dev-null-sec/bg3-save-workbench/releases/latest)**, extract it, and double-click **`启动存档工作台.bat`**.
+3. **In-App Auto-Updater (`v2.4.1+`)**: No more manually re-downloading ZIPs on every release — click the update button in the web UI for a live streaming progress bar, automatic fallback across GitHub Pages and `raw.githubusercontent.com`, full-ZIP self-upgrades that preserve `cache/` & `data/user_profile.json`, and automatic backend restart.
+4. **Custom Save Path**: If your saves live outside the default `%LocalAppData%\Larian Studios\Baldur's Gate 3\PlayerProfiles` folder, set `BG3_SAVE_DIR` before launching:
+   ```cmd
+   set BG3_SAVE_DIR=D:\Your\Custom\SaveFolder
+   ```
 
 ---
 
 ## 📸 Screenshots
 
-| Save Overview & F5 Auto-Follow | 47 Official Interactive Maps |
+| Save Overview & `F5` Auto-Follow | 47 Official Interactive Maps |
 | :---: | :---: |
 | ![Save Overview](docs/screenshots/en/overview.png) | ![Interactive Maps](docs/screenshots/en/map.png) |
 
@@ -68,7 +147,62 @@ Open the [Online Companion](https://dev-null-sec.github.io/bg3-save-workbench/) 
 
 ---
 
+## ❓ FAQ
+
+<details>
+<summary><strong>1. Can inspecting my saves affect Steam/GOG achievements or void Honour Mode?</strong></summary>
+
+**Never.** BG3 Save Companion performs strictly read-only unpacking of `.lsv` files on disk, never injects anything into the game process, never edits `modsettings.lsx`, and never writes back to your saves — `Modded` remains `False`.
+
+</details>
+
+<details>
+<summary><strong>2. Will clearing my browser cache or auto-updating erase my checkmarks and builds?</strong></summary>
+
+**No.** When running the Windows local server, your manual checkmarks, achievement verification states, 4-hero loadouts, custom tags, and spoiler preferences automatically sync to `data/user_profile.json` and `data/user_tags.json` on disk. You can also export/import full JSON backups anytime from Save Overview.
+
+</details>
+
+<details>
+<summary><strong>3. I pressed F5 in-game, why didn't the page switch automatically?</strong></summary>
+
+Make sure the top badge says `Local Server Connected` and you have the **newest** save selected. By design, `F5` auto-follow stays silent when you're inspecting an older historical save so it never interrupts your comparison — switch back to the latest save or click **`Reparse`** to refresh manually.
+
+</details>
+
+---
+
+<details>
+<summary>📁 Project Layout (For Contributors)</summary>
+
+```text
+BG3存档工作台/
+├── 启动存档工作台.bat          # Windows launcher & exit-42 auto-restart wrapper
+├── index.html                   # Single-page app (Vue 3 + Naive UI + Lucide + pinyin-pro)
+├── vendor/                      # Offline frontend bundles (no CDN dependency required)
+├── docs/screenshots/            # ZH & EN README showcase screenshots
+├── bin/
+│   ├── Bg3SaveTool.* / LSLib*   # Read-only .NET 8 save/story unpacker built on LSLib v1.20.4
+│   ├── parse_save.ps1           # Save analyzer, buff/tadpole audit & act gate evaluator
+│   └── server.ps1               # Local HTTP API, F5 watcher & streaming auto-updater
+└── data/
+    ├── items_sprite.jpg         # 568 official item icons sprite sheet (~890 KB)
+    ├── maps/                    # 47 unpacked Act 1–3 mini-maps (~8.6 MB)
+    ├── maps_meta.json / .js     # World-to-map projection bounds for all 47 maps
+    ├── item_catalog.json / .js  # 568 obtainable gear items catalog
+    ├── builds_db.json / .js     # 23 Honour Mode builds, alternatives & 0-conflict teams
+    ├── quest_guides.json / .js  # 158 quest guides linked with reward gear
+    ├── achievements.json / .js  # Tiefling tracker, Sazza, Foehammer & Boss checks
+    ├── story_romance.json / .js # Companion thresholds, 17 camps & 116 camp events
+    ├── guide_checklist.json/.js # Permanent buffs, cutoff warnings & Boss checklists
+    ├── i18n_en.json / .js       # Complete English UI & game-data localization pack
+    ├── demo_snapshot.js         # Anonymized Honour Mode snapshot for GitHub Pages demo
+    └── game_dict.json           # Localized item/character/quest dictionary
+```
+
+</details>
+
 ## 🙏 Credits & License
 
-- Save & story unpacking powered by [Norbyte/lslib](https://github.com/Norbyte/lslib); item stats, quest scripts, and English localization cross-referenced directly with unpacked game files and [bg3.wiki](https://bg3.wiki/).
-- Released under the [MIT License](LICENSE).
+- Save & story unpacking powered by **[Norbyte/lslib](https://github.com/Norbyte/lslib)**; item stats, quest scripts, and English localization cross-referenced directly with unpacked game files and **[bg3.wiki](https://bg3.wiki/)**.
+- Released under the **[MIT License](LICENSE)** — stars ⭐, issues, and PRs are always welcome.

@@ -1,45 +1,126 @@
-**简体中文** | [English](README.en.md)
+<div align="center">
 
-# 《博德之门3》读档查漏助手（BG3 Save Companion）
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo.png" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/logo.light.png" />
+  <img src="docs/logo.png" alt="BG3读档查漏助手 · BG3 Save Companion" width="560" />
+</picture>
 
-**零数据库、100% 离线只读**的《博德之门3》（Baldur's Gate 3）读档查漏、全收集互动地图、长休剧情预测与 4 人智能 BD 规划助手（支持 **中文 / English** 一键切换）。
+<p><strong>零数据库 · 100% 离线只读的《博德之门3》（Baldur's Gate 3）存档体检、互动大地图、剧情好感推演与 4 人荣誉 BD 规划台</strong></p>
 
-- 🌐 **在线体验（手机/平板/PC 免安装）**：[https://dev-null-sec.github.io/bg3-save-workbench/](https://dev-null-sec.github.io/bg3-save-workbench/)（内置脱敏示例荣誉存档，可一键切空白图鉴）
-- 💻 **Windows 完整读档版**：[前往 Releases 下载整合包](../../releases)（读取本机 `.lsv` 存档，绝对只读，不改存档、不触发 Modded，**荣誉模式金骰子与成就安全**）
+<p>
+  <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
+    <img src="https://img.shields.io/badge/Release-v2.4.1-C9A45C?style=flat-square" alt="Release v2.4.1" />
+  </a>
+  <img src="https://img.shields.io/badge/Baldur's%20Gate%203-Patch%208%20Ready-6B46C1?style=flat-square" alt="Patch 8 Ready" />
+  <img src="https://img.shields.io/badge/Save%20Safety-100%25%20Read--Only%20%C2%B7%20Honour%20Safe-2F855A?style=flat-square" alt="100% Read-Only & Honour Safe" />
+  <img src="https://img.shields.io/badge/i18n-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%20%2F%20English-D97706?style=flat-square" alt="Bilingual ZH/EN" />
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-4B5563?style=flat-square" alt="MIT License" />
+  </a>
+</p>
+
+<p>
+  <strong>简体中文</strong> &nbsp;|&nbsp; <a href="README.en.md">English</a>
+</p>
+
+<p>
+  <a href="https://dev-null-sec.github.io/bg3-save-workbench/"><strong>🌐 在线体验（免安装演示版）</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest"><strong>💻 下载 Windows 本地读档版</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="#-界面预览"><strong>📸 界面预览</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="#-快速开始"><strong>🚀 快速上手</strong></a>
+</p>
+
+</div>
 
 ---
 
-## ✨ 核心功能一览
+> [!IMPORTANT]
+> **荣誉模式与成就 100% 安全**：本工具对本机 `.lsv` 存档与游戏目录执行**严格离线只读解析**——绝不注入游戏进程、绝不修改任何游戏文件或写回存档、绝不触发 `Modded=True` 标记；Windows 版自动将手动勾选、配装方案与防剧透设置同步备份至本地 `data/user_profile.json`，清理浏览器缓存也不丢记录。
 
-| 模块 | 核心能力 |
+---
+
+## 📊 核心规模一览
+
+<div align="center">
+
+| **568 件** | **47 张** | **38 位** | **23 套** | **158 条** | **116 项** |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 原版图标实装装备 | 高清原版大地图<br>(`343` 处解包标点) | 全幕关键商人<br>聚合采购清单 | Patch 8 流派 BD<br>全队 `0` 装备冲突 | 主支线任务攻略<br>与绝版红线预警 | 营地长休防顶替<br>队列推演事件 |
+
+</div>
+
+---
+
+## ✨ 为什么选择 BG3 Save Companion？
+
+市面上多数攻略站只能「翻表格、对照查」，而本作直接读取你的真实存档现场做判断：
+
+| 痛点 | 本项目如何解决 |
 | :--- | :--- |
-| **568 件原版图标图鉴** | 568/568 实装可获取装备（已全面剔除删减废案）、官方原版图标雪碧图、按继承链校对品阶、**198 件附带法术悬停详情**、307 处解包 `(X, Y)` 坐标（点击直达大地图定位）、中英/全拼首字母检索与 JSON 导入导出 |
-| **47 张原版高清互动大地图** | 解包第 1 / 1.5 / 2 / 3 幕 **47 张官方原版全彩小地图**（共 **343 个标点**：307 处装备 + 8 处地狱铁 + 2 处秘银矿 + 26 处灵吸怪标本），支持滚轮缩放平移、标点聚合与详情卡、已拿物品在「未获取」视图自动隐藏、实时定位当前小队坐标；全站坐标标签组件化点击弹窗直跳对应位置 |
-| **38 位商人采购清单** | 按第 1 / 1.5 / 2 / 3 幕聚合全部关键商人（含阿拉吉风险戒指、军械库敏捷之铠等），双列图标卡片展示，实时汇总核心已拿与待购总底价 `gp` |
-| **23 套智能 BD 规划** | 覆盖 Patch 8 新子职与主流荣誉流派，对照游戏本体完成**护甲熟练度与双手武器校验**，整队组合全幕 **0 冲突**；带可视化选装弹窗、一键消解唯一装备撞车、按存档职业匹配、三幕切换、**12 项永久增益动态属性算点**与图鉴缺口联动 |
-| **158 条智能任务防漏** | 覆盖全量主支线与同伴任务，关联带图标奖励装备芯片；内置「本幕未触发高价值支线雷达」与按幕分级的绝版预警红线，默认折叠英文 QuestID 噪音 |
-| **永久增益 & 绝版雷达** | 覆盖鬼婆头皮 / 力量药 / 失落之镜 / 死灵书（精准区分 Act 1 部分完成与 Act 3 完结）等全周目增益与高危 Boss 避坑，实时评估 5 大不可逆剧情关口 |
-| **🏆 成就防漏追踪** | 独立专题追踪**「无人掉队」15 名监听提夫林存活状态实时监测与 11 处关键节点**、**「放了她！」萨扎三救（含共存路线）**；读档自动核验荣誉模式金骰子资格、万金油 12 职业进度、小趴铲永久契约与卡菈克引擎状态，附 12 项已按解包代码核验的 Boss / 累计成就追踪 |
-| **💖 剧情好感与长休预测** | 基于 `LSLib v1.20.4` 原生解析 Patch 8 `StorySave.bin`（Osiris `v1.15`）及反编译 `GustavDev` 脚本数据，实时提取 10 名队友精确好感度（`-50 ~ 100`）、暧昧/挚爱锁定与双人暧昧上限、计算距离下一关键剧情门槛的精确差值，并现场推演下 1～8 次营地长休待播队列（提示连续「部分休息」次数）、汇总已触发长休日志与 116 条全幕防顶替事件清单 |
-| **`.lsv` 实机存档体检** | Windows 本地离线只读解析出战小队职业、每日灵药、营地 Buff、未消耗蝌蚪、营地同伴、带图标/中文品阶的全队与旅人箱库存及历史存档增量 Diff，支持导出双语纯净 HTML 战报；内置 **F5 实时无感跟进监听**（1.2s 写入防抖，默认仅在查看最新档时静默局部刷新，看旧档时不强行打断）、**一周目防剧透模式**与**本地 `data/user_profile.json` 自动存盘护航**（清浏览器缓存不丢记录） |
+| 🔍 **不知这幕漏了啥装备/任务** | 直接解析 `.lsv` 全队背包、已穿戴装备、旅人箱与营地待命队友，自动标红未获取的核心装备与未触发的高价值支线 |
+| 🗺️ **攻略文字坐标找不到地方** | 解包第 1～3 幕 **47 张官方原版小地图**，343 处装备/地狱铁/秘银矿/蝌蚪直接落点地图，点击站内任意 `(X, Y)` 坐标徽章即刻直达定位 |
+| 💕 **长休被顶掉、好感差几点不知道** | 原生解析 Patch 8 `StorySave.bin`（`LSLib v1.20.4` / Osiris `v1.15`），实时算清 10 名队友精确好感度、下一剧情门槛差值及未来 1～8 次长休排队序列 |
+| 🛡️ **害怕一周目被全图鉴直接剧透** | 内置**一周目防剧透模式**：按当前存档幕数与已入队队友自动锁幕遮罩，待播营地剧情隐藏标题，查漏照样精准、主线悬念不穿帮 |
+
+---
+
+## 🧩 核心功能矩阵
+
+### 1. 💻 `.lsv` 实机存档体检 & `F5` 无感跟进
+- **全维度开档/行军体检**：自动提取出战 4 人职业等级、每日灵药覆盖、营地常驻 Buff（大步奔行/援助术/英雄盛宴）、未消耗灵吸怪标本、营地队友及全库存对照。
+- **`F5` 静默无感追踪**：本地服务端内置 `1.2s` 写入防抖监听；仅当你正在查看最新存档时自动局部无感刷新，回溯历史旧档对比 Diff 时绝不强行切走。
+- **双语战报 & 多端演示**：一键导出脱敏纯净 HTML 战报；线上 GitHub Pages 版内置荣誉模式脱敏快照，支持随时切回「空白规划模式」在手机/平板浏览器使用。
+
+### 2. ⚔️ 568 件原版图鉴 · 47 张互动大地图 · 38 位商人
+- **568 件实装可获取装备**：全面剔除游戏删减废案，采用官方原版雪碧图图标、按继承链核对品阶，**198 件**附带法术/技能悬停详情，支持中英文及全拼首字母检索、自定义标签 JSON 导入导出。
+- **47 张官方高清大地图**：覆盖第 1 / 1.5 / 2 / 3 幕共 **343 个标点**（307 装备 + 8 地狱铁 + 2 秘银矿 + 26 灵吸怪标本），支持缩放平移、标点聚合、「未获取」自动隐去已拿物品、实时显示小队当前位置。
+- **38 位商人采购清单**：双列图标卡片汇总阿拉吉、罗阿、戴摩、塔利军需官、巫术杂货铺等全幕商人货单，实时结算核心待购 `gp` 总预算。
+
+### 3. 💖 剧情好感与长休排队预测
+- **原生解码 `StorySave.bin`**：无需任何游戏内 Mod，直读 Patch 8 Osiris 剧情数据库。
+- **队友关系精算**：实时显示 10 位队友精确好感度（`-50 ~ 100`）、暧昧/挚爱锁恋状态、双人暧昧上限警示与距下一浪漫/剧情阈值的精确点数差。
+- **长休队列推演**：现场推演接下来 **1～8 次长休** 待播剧情队列（含建议连续「部分休息」次数），汇总已触发长休日志与 **116 条**全幕防顶替事件清单。
+
+### 4. 🏆 成就防漏 · 永久增益 · 158 条智能任务
+- **高危成就专精监控**：
+  - **「无人掉队」**：实时扫描 **15 名**监听提夫林存活状态（存活 / 击晕 / 死亡）与 **11 处**关键剧情节点；
+  - **「放了她！」**：追踪萨扎 3 次营救（含与明萨拉共存路线）；
+  - **「波尔的恩惠」**：标注无牺牲队友窃取镰刀路线，同步校验 **荣誉模式金骰子资格**、万金油 12 职业、小趴铲永久契约、卡菈克引擎及 12 项解包核验的 Boss/累计成就。
+- **158 条主支线 & 5 大绝版红线**：关联带图标的奖励装备芯片，提示本幕未触发高价值支线与鬼婆头皮 / 力量药 / 失落之镜 / 塞尔死灵书（精确区分 Act 1 半解锁与 Act 3 完结）等永久增益。
+
+### 5. 🧠 23 套 Patch 8 智能 BD 规划（全队 `0` 冲突）
+- 覆盖吟游诗人/剑咏法师/咒剑士/巨人野蛮人/奥术射手/死亡牧师/破誓者等 Patch 8 新子职与经典荣誉强力流派，对照游戏本体完成**护甲熟练度与双手武器校验**。
+- 支持可视化槽位选装弹窗、一键消解唯一装备撞车、按当前存档职业智能匹配、三幕过渡替换及 **12 项永久增益动态属性算点**。
 
 ---
 
 ## 🚀 快速开始
 
-### 1. 纯网页版（推荐直接体验）
-直接打开 [在线工作台](https://dev-null-sec.github.io/bg3-save-workbench/)（或本地双击 `index.html`），即可使用全图鉴、互动大地图、商人清单、158 条全量任务攻略与 23 套 BD 规划；自定义勾选与配装自动保存在浏览器本地。
+### 方式一：纯网页版（零安装 · 手机 / 平板 / 浏览器即开即用）
+1. 直接访问 **[在线工作台](https://dev-null-sec.github.io/bg3-save-workbench/)**（或下载代码后本地双击 `index.html`）。
+2. 可使用内置脱敏荣誉模式示例存档预览，或在顶部切换「空白图鉴规划模式」与右上角 `🌐 语言下拉菜单`（简体中文 / English）。
 
-### 2. Windows 本地读档版（解析本机 `.lsv` 存档）
-1. 确保已安装 [.NET 8 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)（或终端执行 `winget install Microsoft.DotNet.Runtime.8`）。
-2. 在 [Latest Release](../../releases/latest) 下载最新桌面整合包 `bg3-save-workbench-vX.Y.Z-win.zip` 解压，双击 **`启动存档工作台.bat`** 即可自动扫描存档并打开工作台（**`v2.4.1+` 支持页面内一键在线更新**，含自动多源回退、跨版本自动拉取完整压缩包保留个人配置原地升级，以及配合 `.bat` 自动重启刷新服务；`v2.4.0` 用户可直接点击页面内一键更新平滑升至 `v2.4.1`，`v2.3.x` 及更早老版本建议覆盖一次整合包）。
-3. 保持网页开启即可在你游戏内按 `F5` 保存时自动无声跟进最新档（如需切回历史旧档则自动暂停强切）；也可点击顶部 **`⚡ 重解析`** 手动强刷。若存档不在默认目录，可先设置环境变量 `BG3_SAVE_DIR` 再启动。
+### 方式二：Windows 本地读档版（解析本机 `.lsv` 存档 + 一键在线热更新）
+1. **准备环境**：确保系统已安装 **[.NET 8 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)**（或直接在终端运行）：
+   ```powershell
+   winget install Microsoft.DotNet.Runtime.8
+   ```
+2. **下载启动**：前往 **[Latest Release](https://github.com/dev-null-sec/bg3-save-workbench/releases/latest)** 下载 `bg3-save-workbench-vX.Y.Z-win.zip` 解压到任意英文/中文目录，双击 **`启动存档工作台.bat`** 即可自动扫描本地存档并打开工作台。
+3. **自动更新（`v2.4.1+`）**：后续版本无需再手动回 GitHub 覆盖压缩包——点击网页内更新按钮即可自动显示流式进度条、在 GitHub Pages 与 `raw.githubusercontent.com` 之间自动回退，并支持**保留 `cache/` 与个人配置**的增量或整包原地自升级与服务自动重启。
+4. **自定义存档路径**：若你的存档不在 `%LocalAppData%\Larian Studios\Baldur's Gate 3\PlayerProfiles` 默认路径下，可在启动前设置环境变量：
+   ```cmd
+   set BG3_SAVE_DIR=D:\Your\Custom\SaveFolder
+   ```
 
 ---
 
 ## 📸 界面预览
 
-| 存档总览 & F5 无感跟进 | 47 张原版高清互动大地图 |
+| 存档总览 & `F5` 无感跟进 | 47 张原版高清互动大地图 |
 | :---: | :---: |
 | ![存档总览与F5无感跟进](docs/screenshots/overview.png) | ![47张原版高清互动大地图](docs/screenshots/map.png) |
 
@@ -48,9 +129,9 @@
 | ![剧情好感与长休队列预测](docs/screenshots/story.png) | ![全装备图鉴与地区查漏](docs/screenshots/catalog.png) |
 
 <details>
-<summary>📷 展开查看更多界面截图（一周目防剧透 / 成就防漏 / 任务防漏 / 商人清单 / 4人BD / 选装弹窗 / 永久增益）</summary>
+<summary>📷 展开查看全部模块截图（防剧透模式 / 成就追踪 / 任务防漏 / 商人清单 / 4 人 BD / 选装弹窗 / 永久增益）</summary>
 
-| 🛡 一周目防剧透模式（锁幕与任务遮罩） | 🏆 成就防漏（15 提夫林实时存活监测） |
+| 🛡️ 一周目防剧透模式（锁幕与遮罩） | 🏆 成就防漏（15 提夫林实时存活监测） |
 | :---: | :---: |
 | ![一周目防剧透模式](docs/screenshots/spoiler_mode.png) | ![成就防漏与15提夫林监测](docs/screenshots/achievements.png) |
 
@@ -66,19 +147,44 @@
 
 ---
 
+## ❓ 常见问题（FAQ）
+
+<details>
+<summary><strong>1. 会不会影响 Steam / GOG 成就或破坏荣誉模式金骰子资格？</strong></summary>
+
+**完全不会。** 工具不向游戏注入任何 DLL，不改动 `modsettings.lsx`，也绝不会写入或重打包你的 `.lsv` 存档文件；所有分析都在内存中或本地临时只读解包后展示，游戏端 `Modded` 标记始终保持 `False`。
+
+</details>
+
+<details>
+<summary><strong>2. 清理浏览器缓存或升级新版本会丢失我手动勾选的装备/配装吗？</strong></summary>
+
+**不会。** 在 Windows 本地服务模式下，你的手动勾选、成就核验、4 人 BD 方案、自定义标签和防剧透设置都会自动双写到磁盘 `data/user_profile.json` 与 `data/user_tags.json`。即便清空浏览器缓存或执行应用内自动更新，个人记录也会自动保留并恢复；你也可以随时在「存档总览」手动导出/导入完整 JSON 备份。
+
+</details>
+
+<details>
+<summary><strong>3. 游戏内按了 F5 快速保存，但是页面没刷新？</strong></summary>
+
+请先确认顶部状态栏显示绿色 `本地服务已连接`（Local Server Connected），且当前选中的是列表里**最新的一份存档**。为了避免你在查看历史旧档对比差异时被打断，当选中的不是最新档时，`F5 自动跟进` 会暂停切换，你可切回最新档或点击 `⚡ 重解析`。
+
+</details>
+
+---
+
 <details>
 <summary>📁 项目目录结构（开发者参考）</summary>
 
 ```text
 BG3存档工作台/
-├── 启动存档工作台.bat          # Windows 一键启动入口（含 .NET 8 检测）
+├── 启动存档工作台.bat          # Windows 一键启动与自更新自动重启入口
 ├── index.html                   # Vue 3 + Naive UI + Lucide + pinyin-pro 单页工作台
-├── vendor/                      # 本地离线前端依赖
-├── docs/screenshots/            # README 界面预览截图
+├── vendor/                      # 本地离线前端依赖（零外部 CDN 强依赖）
+├── docs/screenshots/            # 中英文 README 界面预览截图（zh & en/）
 ├── bin/
-│   ├── Bg3SaveTool.* / LSLib*   # 基于 LSLib 的只读 .NET 8 存档解包器与源码
+│   ├── Bg3SaveTool.* / LSLib*   # 基于 LSLib v1.20.4 的只读 .NET 8 存档解包器与源码
 │   ├── parse_save.ps1           # .lsv 存档解析、Buff/蝌蚪体检与关口评估引擎
-│   └── server.ps1               # 本地静态资源与解析 API 服务
+│   └── server.ps1               # 本地静态资源、F5 监听与流式自更新服务
 └── data/
     ├── items_sprite.jpg         # 568 件官方装备原版图标雪碧图 (~890 KB)
     ├── maps/                    # 47 张官方解包第 1~3 幕小地图底图 (~8.6 MB)
@@ -89,13 +195,14 @@ BG3存档工作台/
     ├── achievements.json / .js  # 成就防漏库（无人掉队 / 萨扎三救 / 金骰子体检 / Boss 挑战）
     ├── story_romance.json / .js # 队友恋爱阈值、17 处营地与 116 条长休事件防漏库
     ├── guide_checklist.json/.js # 永久增益、绝版关口与高危 Boss 提醒
+    ├── i18n_en.json / .js       # 完整英文前端及全量图鉴/任务/剧情术语本地化包
     ├── demo_snapshot.js         # 在线演示用脱敏示例荣誉存档快照
     └── game_dict.json           # 中文本地化物品/角色/任务映射词典
 ```
 
 </details>
 
-## 🙏 致谢 & License
+## 🙏 致谢 & 开源协议
 
-- 存档解包基于 [Norbyte/lslib](https://github.com/Norbyte/lslib)，装备与百科数据核对参考游戏解包资源及 [bg3.wiki](https://bg3.wiki/)。
-- 本项目采用 [MIT License](LICENSE) 开源。
+- 存档与剧情脚本解析基于开源项目 **[Norbyte/lslib](https://github.com/Norbyte/lslib)**；装备词条、任务分支与机制核对参考游戏解包数据及 **[bg3.wiki](https://bg3.wiki/)**。
+- 本项目基于 **[MIT License](LICENSE)** 开源，欢迎 Star ⭐、Issue 反馈与 PR 贡献。

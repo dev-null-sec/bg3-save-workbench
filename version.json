@@ -182,13 +182,13 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  8938,
-                      "sha256":  "f14ed3105b837a39c9b04a77f0ac5f49cdcb99f8939f7fd5fa940c7f3259755c"
+                      "size":  14051,
+                      "sha256":  "a50a69f4dce601d02a87e0ed17c0200b02de08e73086d6268d1ab9af63abba7e"
                   },
                   {
                       "path":  "README.en.md",
-                      "size":  6920,
-                      "sha256":  "aa3823d332d76c42b2f367a6e7bee41f6dffed27d4e6efe5f8be681fd784b675"
+                      "size":  13376,
+                      "sha256":  "d8e711dbeecd111dd38471e29b5359716f92ecd875e75d17d967bf9b0ff54919"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
