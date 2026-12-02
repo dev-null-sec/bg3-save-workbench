@@ -7,11 +7,13 @@
     "title":  "自适应自动更新器（支持进度条、全量包自升级与自动重启）",
     "titleEn":  "Streaming Auto-Updater with Progress Bar, Full-ZIP Self-Upgrade \u0026 Auto-Restart",
     "highlights":  [
+                       "向近期（v2.2.0～v2.4.0）因新增地图、故事库与英文语言包而多次手动回 GitHub 下载覆盖的用户诚挚致歉；本版专门重构更新机制，从本版起绝大多数更新（含跨版本整包）均可直接在应用内自动完成。",
                        "放宽 `bin/server.ps1` 更新白名单为目录+扩展名安全边界检查（显式隔离 `cache/`、`user_profile.json`、`user_tags.json` 与 `snapshot.js`），后续新增地图、词典或语言包均可直接增量更新。",
-                       "为 `/api/update/apply` 新增完整整合包（`zipUrl`）自动下载、SHA-256 校验与保留个人配置原地覆盖能力，不再因需要全量包而强制用户回 GitHub 手动下载覆盖；同步增加 `raw.githubusercontent.com` 多源下载回退与实时流式进度条（NDJSON + 前端百分比/容量展示）。",
+                       "为 `/api/update/apply` 新增完整整合包（`zipUrl`）自动下载、SHA-256 校验与保留个人配置原地覆盖能力，同步增加 `raw.githubusercontent.com` 多源下载回退与实时流式进度条（NDJSON + 前端百分比/容量展示）。",
                        "更新 `启动存档工作台.bat` 支持退出码 `42` 无弹窗自动重启，前端在后端自更新脚本后自动轮询重连并刷新页面。"
                    ],
     "highlightsEn":  [
+                         "Sincere apologies to everyone who had to repeatedly download full archives from GitHub across v2.2.0–v2.4.0 when new maps, story databases, and English language packs were added; v2.4.1 rewrites the updater so future incremental and full-package upgrades run automatically inside the app.",
                          "Replaced hardcoded filename update allowlist in `bin/server.ps1` with path-traversal-safe directory and extension checks (preserving `cache/`, `user_profile.json`, `user_tags.json`, and `snapshot.js`) so future data packs and assets sync incrementally without blocking.",
                          "Added in-app full-ZIP self-upgrade support via `zipUrl`, automatic fallback to `raw.githubusercontent.com`, and real-time NDJSON streaming download/apply progress in the Update modal.",
                          "Added automatic backend restart handling (`exit 42` in `启动存档工作台.bat` without opening duplicate tabs) with frontend health-poll auto-reload after script updates."
@@ -24,8 +26,8 @@
                         "date":  "2026-12-02",
                         "title":  "自适应自动更新器（支持进度条、全量包自升级与自动重启）",
                         "titleEn":  "Streaming Auto-Updater with Progress Bar, Full-ZIP Self-Upgrade \u0026 Auto-Restart",
-                        "summary":  "新增下载进度条、自动拉取整包原地覆盖、通用安全路径规则与脚本更新自动重启。",
-                        "summaryEn":  "Added real-time update progress bar, automatic full-ZIP self-upgrade, path-safe allowlist, raw fallback, and auto-restart via launcher bat."
+                        "summary":  "新增下载进度条、自动拉取整包原地覆盖、通用安全路径规则与脚本更新自动重启，向近期手动覆盖升级用户致歉并更新英文 README 截图。",
+                        "summaryEn":  "Added real-time update progress bar, automatic full-ZIP self-upgrade, path-safe allowlist, auto-restart via launcher bat, and EN README screenshots."
                     },
                     {
                         "version":  "2.4.0",
@@ -185,8 +187,8 @@
                   },
                   {
                       "path":  "README.en.md",
-                      "size":  6887,
-                      "sha256":  "edc2f36b0545992b5738634e1035597fb50be9ff88b15b66ab9539e3b36b999b"
+                      "size":  6920,
+                      "sha256":  "aa3823d332d76c42b2f367a6e7bee41f6dffed27d4e6efe5f8be681fd784b675"
                   },
                   {
                       "path":  "bin/parse_save.ps1",

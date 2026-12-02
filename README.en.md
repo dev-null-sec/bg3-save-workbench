@@ -43,26 +43,26 @@ Open the [Online Companion](https://dev-null-sec.github.io/bg3-save-workbench/) 
 
 | Save Overview & F5 Auto-Follow | 47 Official Interactive Maps |
 | :---: | :---: |
-| ![Save Overview](docs/screenshots/overview.png) | ![Interactive Maps](docs/screenshots/map.png) |
+| ![Save Overview](docs/screenshots/en/overview.png) | ![Interactive Maps](docs/screenshots/en/map.png) |
 
 | Story Approvals & Long-Rest Queue | 568-Item Gear Catalog |
 | :---: | :---: |
-| ![Story & Camp Queue](docs/screenshots/story.png) | ![Gear Catalog](docs/screenshots/catalog.png) |
+| ![Story & Camp Queue](docs/screenshots/en/story.png) | ![Gear Catalog](docs/screenshots/en/catalog.png) |
 
 <details>
 <summary>📷 More Previews (Spoiler-Safe Mode / Tiefling Survival Monitor / Quests / Merchants / Build Planner)</summary>
 
 | Spoiler-Safe Mode | Leave No One Behind (15 Tieflings) |
 | :---: | :---: |
-| ![Spoiler-Safe Mode](docs/screenshots/spoiler_mode.png) | ![Achievements Monitor](docs/screenshots/achievements.png) |
+| ![Spoiler-Safe Mode](docs/screenshots/en/spoiler_mode.png) | ![Achievements Monitor](docs/screenshots/en/achievements.png) |
 
 | Smart Quest Tracker | Merchants Checklist | Visual Slot Picker |
 | :---: | :---: | :---: |
-| ![Quests](docs/screenshots/quests.png) | ![Merchants](docs/screenshots/vendors.png) | ![Slot Picker](docs/screenshots/loadout_picker.png) |
+| ![Quests](docs/screenshots/en/quests.png) | ![Merchants](docs/screenshots/en/vendors.png) | ![Slot Picker](docs/screenshots/en/loadout_picker.png) |
 
 | 4-Hero Build Planner | Permanent Buffs & Tome Checks |
 | :---: | :---: |
-| ![Build Planner](docs/screenshots/loadout.png) | ![Permanent Buffs](docs/screenshots/milestones.png) |
+| ![Build Planner](docs/screenshots/en/loadout.png) | ![Permanent Buffs](docs/screenshots/en/milestones.png) |
 
 </details>
 
