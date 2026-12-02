@@ -119,8 +119,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  7956,
-                      "sha256":  "970836513293730bc6b4b64a5d24ecdaa619434dd30a87351f4f4259242917b7"
+                      "size":  8642,
+                      "sha256":  "a9db33c7467bda22b11e1406e5ac82dd31d7cd1b0544532972bf8bf4e1920ee8"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
