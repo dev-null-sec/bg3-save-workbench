@@ -94,7 +94,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  21,
         "tier":  "core",
         "isCore":  true,
-        "source":  "Act 1·翠绿林地：完成摩尔「偷走神像」任务奖励",
+        "source":  "Act 1·翠绿林地：完成摩尔「偷走神像」任务奖励（⚠️ 暗坑顺序：必须先完成「调查卡哈」停止仪式再偷神像，否则德鲁伊立刻屠杀难民；且必须在击败地精三头目开宴会前交还摩尔，否则提夫林离营绝版）",
         "tags":  [
                      "通用强力"
                  ],
@@ -340,7 +340,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  21,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 1·翠绿林地：揭露卡哈与暗影德鲁伊阴谋后由拉斯奖励（或内殿奖励）",
+        "source":  "Act 1·翠绿林地：揭露卡哈与暗影德鲁伊阴谋并劝她迷途知返后获赠（⚠️ 仅限「德鲁伊」职业主角对话可拿此杖，且须在击败地精三头目之前完成调查卡哈）",
         "tags":  [
                      "近战/常规"
                  ],
@@ -423,7 +423,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  21,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 1·翠绿林地：牢笼地精萨札/地精战利品或林地搜刮",
+        "source":  "Act 1·翠绿林地→破碎圣所：从林地牢笼救出地精「萨扎」并护送至明萨拉房间内，再次与萨扎对话获赠（直接击杀她或搜刮亦可获取）",
         "tags":  [
                      "近战/暴击/圣武"
                  ],
@@ -854,7 +854,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  21,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 1·翠绿林地：揭露卡哈或拯救提夫林后赛夫洛奖励袋",
+        "source":  "Act 1·翠绿林地：击败地精三头目后与赛夫洛对话领取奖励袋（⚠️ 暗坑：对话中切勿选「我不要报酬」婉拒，否则拿不到奖励袋与瓦皮拉的皇冠）",
         "tags":  [
                      "光耀/回响/辅助"
                  ],
@@ -1203,16 +1203,16 @@ window.__BG3_CATALOG__ = [
         "rarity":  "Uncommon",
         "slot":  "盾牌",
         "act":  "第一幕",
-        "region":  "第一幕 · 染疫村落 / 低语深处",
-        "regionOrder":  22,
+        "region":  "第一幕 · 地精营地 / 破碎圣所",
+        "regionOrder":  24,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 1·荒野/染疫村落高处：半身人尸体旁或村落哨岗上锁宝箱",
+        "source":  "Act 1·地精营地外围高坡（营地后方山坡）：上锁木箱内拾取",
         "tags":  [
                      "通用强力"
                  ],
         "gp":  72,
-        "coords":  "X: 117, Y: 476",
+        "coords":  "X: -54, Y: 462",
         "spr":  [
                     16,
                     1
@@ -1420,7 +1420,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  22,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 1·晋升之路附近圣坛/荒野塞伦涅秘密藏宝",
+        "source":  "Act 1·染疫村落枭熊洞穴：塞伦涅神像前镀金宝箱（⚠️ 暗坑陷阱：直接撬锁硬开会触发强力爆炸结界！须绕到神像背后通过感知检定捡起地面《塞伦涅祷词》阅读后再开，亦可带影心特殊对话）",
         "tags":  [
                      "功能/过渡"
                  ],
@@ -1978,11 +1978,11 @@ window.__BG3_CATALOG__ = [
                      "通用强力"
                  ],
         "gp":  108,
-        "coords":  "X: -144, Y: 55",
         "spr":  [
                     1,
                     0
-                ]
+                ],
+        "coords":  "X: -674, Y: -401"
     },
     {
         "id":  "MAG_Throwable_Pike",
@@ -2365,7 +2365,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  24,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 1·破碎圣所：苦痛牧师阿布狄拉克身旁桌子上拾取",
+        "source":  "Act 1·破碎圣所：苦痛牧师「阿布狄拉克」本人随身携带（⚠️ 非桌上拾取；需扒窃、命令术缴械或击败搜刮，建议拿完「劳薇塔的爱」永久增益后再动手）",
         "tags":  [
                      "近战/常规"
                  ],
@@ -2852,12 +2852,12 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  24,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 1·破碎圣所：高台木架/沃格林牢房附近上锁石棺或宝箱内拾取",
+        "source":  "Act 1·破碎圣所：明萨拉房间隔壁通往座狼兽栏入口前的角落骷髅上拾取",
         "tags":  [
                      "功能/过渡"
                  ],
         "gp":  200,
-        "coords":  "X: 336, Y: 14",
+        "coords":  "X: 340, Y: 15",
         "spr":  [
                     4,
                     17
@@ -3123,7 +3123,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     23,
                     3
-                ]
+                ],
+        "coords":  "X: 95, Y: 226"
     },
     {
         "id":  "ARM_HAG_Phylactery",
@@ -3138,7 +3139,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  25,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 1·翠绿林地（或阳谷湿地鬼婆茶室）：从艾赛尔婶婶身上扒窃或击败掉落",
+        "source":  "Act 1·翠绿林地或鬼婆茶室：击败艾赛尔婶婶搜刮掉落（⚠️ 互斥暗坑：若为拿「鬼婆头皮(+1属性)」而在 20% 血以下放过她，则击杀项链与头皮通常只能二选一；如需双收须提前潜行扒窃她或等待第三幕再杀）",
         "tags":  [
                      "通用强力"
                  ],
@@ -3222,16 +3223,16 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  26,
         "tier":  "core",
         "isCore":  true,
-        "source":  "Act 1·幽暗地域塞伦涅哨所：射击宝石解除屏障后打开隐藏房间宝箱拾取",
         "tags":  [
                      "光耀/回响/辅助"
                  ],
         "gp":  250,
-        "coords":  "X: 148, Y: -246",
         "spr":  [
                     3,
                     4
-                ]
+                ],
+        "coords":  "X: 176, Y: -247",
+        "source":  "Act 1·幽暗地域塞伦涅哨所：西南侧通过感知检定开启隐藏门后，打开带陷阱的华丽宝箱拾取"
     },
     {
         "id":  "MAG_Acid_AcidDamageOnWeaponAttack_Ring",
@@ -3364,7 +3365,6 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  26,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 1·幽暗地域奥术塔：塔顶露台高台上直接拾取",
         "tags":  [
                      "法系/飞弹/敏锐",
                      "光耀/回响/辅助",
@@ -3382,7 +3382,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     9,
                     4
-                ]
+                ],
+        "source":  "Act 1·幽暗地域奥法高塔：隐藏地下室（需佩戴「照明灯」乘升降梯下行）桌旁拾取"
     },
     {
         "id":  "ARM_CircletOfBlasting",
@@ -3453,11 +3454,11 @@ window.__BG3_CATALOG__ = [
         "rarity":  "Uncommon",
         "slot":  "护甲/服装",
         "act":  "第一幕",
-        "region":  "第一幕 · 幽暗地域(主区)",
+        "region":  "第一幕 · 幽暗地域(复仇之炉)",
         "regionOrder":  26,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 1·幽暗地域海滩：击杀灰矮人头目格克·煤球搜刮",
+        "source":  "Act 1·复仇之炉：将「速度之靴」归还给中士瑟琳时二选一任务奖励（与「抵御之戒」互斥；⚠️ 暗坑：先交靴子领奖后再开战击杀瑟琳可回收速度之靴，若直接击杀则拿不到此二选一奖励）",
         "tags":  [
                      "投掷流",
                      "武僧/徒手",
@@ -3467,7 +3468,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     12,
                     4
-                ]
+                ],
+        "coords":  "X: -628, Y: 320"
     },
     {
         "id":  "UND_Myco_Alchemist_HealerGloves",
@@ -3507,11 +3509,11 @@ window.__BG3_CATALOG__ = [
         "rarity":  "Uncommon",
         "slot":  "戒指",
         "act":  "第一幕",
-        "region":  "第一幕 · 幽暗地域(主区)",
+        "region":  "第一幕 · 幽暗地域(复仇之炉)",
         "regionOrder":  26,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 1·幽暗地域海滩：击杀灰矮人头目格克·煤球搜刮",
+        "source":  "Act 1·复仇之炉：将「速度之靴」归还给中士瑟琳时二选一任务奖励（与「不羁库席戈之衣」互斥；⚠️ 暗坑：先交靴子领奖后再开战击杀瑟琳可回收速度之靴，若直接击杀则拿不到此二选一奖励）",
         "tags":  [
                      "通用强力"
                  ],
@@ -3519,7 +3521,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     13,
                     4
-                ]
+                ],
+        "coords":  "X: -628, Y: 320"
     },
     {
         "id":  "UND_Duergar_ShortswordOfFirstBlood",
@@ -3558,7 +3561,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  26,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 1·幽暗地域奥术塔：塔顶露台宝箱",
+        "source":  "Act 1·幽暗地域奥术塔（三楼卧室层）：床尾箱子内拾取（无需打伯纳德即可拿取）",
         "tags":  [
                      "功能/过渡"
                  ],
@@ -3643,7 +3646,6 @@ window.__BG3_CATALOG__ = [
         "rarity":  "Rare",
         "slot":  "项链",
         "act":  "第一幕",
-        "region":  "第一幕 · 幽暗地域(主区)",
         "regionOrder":  26,
         "tier":  "strong",
         "isCore":  false,
@@ -3673,7 +3675,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     16,
                     4
-                ]
+                ],
+        "region":  "第一幕 · 幽暗地域(复仇之炉)"
     },
     {
         "id":  "MAG_Healer_DisengageOnHeal_ChainShirt",
@@ -3732,7 +3735,6 @@ window.__BG3_CATALOG__ = [
         "rarity":  "Uncommon",
         "slot":  "近战武器",
         "act":  "第一幕",
-        "region":  "第一幕 · 幽暗地域(主区)",
         "regionOrder":  26,
         "tier":  "normal",
         "isCore":  false,
@@ -3744,7 +3746,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     12,
                     2
-                ]
+                ],
+        "region":  "第一幕 · 幽暗地域(复仇之炉)"
     },
     {
         "id":  "UND_DuergarRaft_PestKillerAxe",
@@ -3818,7 +3821,6 @@ window.__BG3_CATALOG__ = [
         "rarity":  "Rare",
         "slot":  "手套",
         "act":  "第一幕",
-        "region":  "第一幕 · 幽暗地域(主区)",
         "regionOrder":  26,
         "tier":  "strong",
         "isCore":  false,
@@ -3831,7 +3833,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     20,
                     4
-                ]
+                ],
+        "region":  "第一幕 · 幽暗地域(复仇之炉)"
     },
     {
         "id":  "UND_Minotaur_BeltAmulet",
@@ -3932,11 +3935,9 @@ window.__BG3_CATALOG__ = [
         "rarity":  "Uncommon",
         "slot":  "项链",
         "act":  "第一幕",
-        "region":  "第一幕 · 幽暗地域(主区)",
         "regionOrder":  26,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 1·破碎圣所：女祭司卧室上锁箱子",
         "tags":  [
                      "通用强力"
                  ],
@@ -3952,7 +3953,9 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     7,
                     4
-                ]
+                ],
+        "region":  "第一幕 · 地精营地 / 破碎圣所",
+        "source":  "Act 1·破碎圣所：女祭司卧室（食人魔波尔玛身后）镀金宝箱（Patch 5 起幽暗地域奥米伦亦可能出售）"
     },
     {
         "id":  "UND_Tower_BootsFeatherFall",
@@ -3967,12 +3970,12 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  26,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 1·幽暗地域奥术塔：地下室/阳台的「平庸宝箱」内拾取",
+        "source":  "Act 1·幽暗地域奥术塔三楼北侧阳台：在「平庸宝箱」内拾取（⚠️ 暗坑伪装机制：该宝箱受幻象影响，打开时内部道具会伪装成普通餐具杂物——其中「金属叉」就是这双靴子！将杂物拿进角色背包或在宝箱旁放轻语花消除魔力后即可显形）",
         "tags":  [
                      "功能/过渡"
                  ],
         "gp":  72,
-        "coords":  "X: -34, Y: -264",
+        "coords":  "X: -36, Y: -265",
         "spells":  [
                        {
                            "name":  "羽落术",
@@ -4048,17 +4051,14 @@ window.__BG3_CATALOG__ = [
         "rarity":  "Rare",
         "slot":  "远程武器",
         "act":  "第一幕",
-        "region":  "第一幕 · 幽暗地域(主区)",
         "regionOrder":  26,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 1·复仇之炉：海盗商人卡尔萨/斯顿购买",
         "tags":  [
                      "远程/潜行/刺客",
                      "近战/暴击/圣武"
                  ],
         "gp":  192,
-        "coords":  "X: -447, Y: -525",
         "spr":  [
                     2,
                     1
@@ -4068,7 +4068,10 @@ window.__BG3_CATALOG__ = [
                             "act":  "第一幕",
                             "vendor":  "复仇之炉 · 海盗商人灰蒙 (Corsair Greymon)"
                         }
-                    ]
+                    ],
+        "region":  "第一幕 · 幽暗地域(复仇之炉)",
+        "coords":  "X: -626, Y: 327",
+        "source":  "Act 1·复仇之炉：海盗商人「格雷蒙」(Corsair Greymon) 购买或击杀掉落（渡船途中切勿推下水）"
     },
     {
         "id":  "UND_DuergarBlacksmithHammer",
@@ -4079,16 +4082,13 @@ window.__BG3_CATALOG__ = [
         "rarity":  "Uncommon",
         "slot":  "近战武器",
         "act":  "第一幕",
-        "region":  "第一幕 · 幽暗地域(主区)",
         "regionOrder":  26,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 1·复仇之炉：锻造区/灰矮人铁匠区域宝箱",
         "tags":  [
                      "近战/暴击/圣武"
                  ],
         "gp":  64,
-        "coords":  "X: -640, Y: 410",
         "spells":  [
                        {
                            "name":  "炽焰斩",
@@ -4099,7 +4099,10 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     0,
                     5
-                ]
+                ],
+        "region":  "第一幕 · 幽暗地域(主区)",
+        "coords":  "X: 28, Y: -295",
+        "source":  "Act 1·幽暗地域奥法高塔门口：上锁的沉重宝箱内拾取"
     },
     {
         "id":  "MAG_Colossal_Greatsword",
@@ -4110,16 +4113,13 @@ window.__BG3_CATALOG__ = [
         "rarity":  "Rare",
         "slot":  "近战武器",
         "act":  "第一幕",
-        "region":  "第一幕 · 幽暗地域(主区)",
         "regionOrder":  26,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 1·复仇之炉：海盗商人卡尔萨/斯顿购买",
         "tags":  [
                      "近战/暴击/圣武"
                  ],
         "gp":  384,
-        "coords":  "X: -447, Y: -525",
         "spells":  [
                        {
                            "name":  "巨大冲击",
@@ -4136,7 +4136,10 @@ window.__BG3_CATALOG__ = [
                             "act":  "第一幕",
                             "vendor":  "复仇之炉 · 海盗商人灰蒙 (Corsair Greymon)"
                         }
-                    ]
+                    ],
+        "region":  "第一幕 · 幽暗地域(复仇之炉)",
+        "coords":  "X: -626, Y: 327",
+        "source":  "Act 1·复仇之炉：海盗商人「格雷蒙」(Corsair Greymon) 购买或击杀掉落（渡船途中切勿推下水）"
     },
     {
         "id":  "MAG_Fire_HeatOnInflictBurning_Boots",
@@ -4207,16 +4210,13 @@ window.__BG3_CATALOG__ = [
         "rarity":  "Uncommon",
         "slot":  "近战武器",
         "act":  "第一幕",
-        "region":  "第一幕 · 幽暗地域(主区)",
         "regionOrder":  26,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 1·复仇之炉：海盗商人卡尔萨/斯顿购买",
         "tags":  [
                      "近战/常规"
                  ],
         "gp":  64,
-        "coords":  "X: -447, Y: -525",
         "spr":  [
                     2,
                     5
@@ -4226,7 +4226,10 @@ window.__BG3_CATALOG__ = [
                             "act":  "第一幕",
                             "vendor":  "复仇之炉 · 海盗商人灰蒙 (Corsair Greymon)"
                         }
-                    ]
+                    ],
+        "region":  "第一幕 · 幽暗地域(复仇之炉)",
+        "coords":  "X: -626, Y: 327",
+        "source":  "Act 1·复仇之炉：海盗商人「格雷蒙」(Corsair Greymon) 购买或击杀掉落（渡船途中切勿推下水）"
     },
     {
         "id":  "UND_KC_Elder_Warpick",
@@ -4237,7 +4240,6 @@ window.__BG3_CATALOG__ = [
         "rarity":  "Uncommon",
         "slot":  "近战武器",
         "act":  "第一幕",
-        "region":  "第一幕 · 幽暗地域(主区)",
         "regionOrder":  26,
         "tier":  "normal",
         "isCore":  false,
@@ -4249,7 +4251,9 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     3,
                     5
-                ]
+                ],
+        "region":  "第一幕 · 幽暗地域(复仇之炉)",
+        "coords":  "X: -631, Y: 326"
     },
     {
         "id":  "UND_SwordInStone",
@@ -4396,16 +4400,16 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  26,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 1·幽暗地域：灰矮人木筏停靠码头区域",
         "tags":  [
                      "近战/常规"
                  ],
         "gp":  102,
-        "coords":  "X: -454, Y: -525",
         "spr":  [
                     7,
                     5
-                ]
+                ],
+        "coords":  "X: -447, Y: -525",
+        "source":  "Act 1·幽暗地域→复仇之炉渡船中途：格雷蒙灰矮人木筏上的水密宝箱内拾取"
     },
     {
         "id":  "UND_SocietyOfBrilliance_PullingRing",
@@ -4473,7 +4477,6 @@ window.__BG3_CATALOG__ = [
         "rarity":  "Uncommon",
         "slot":  "盾牌",
         "act":  "第一幕",
-        "region":  "第一幕 · 幽暗地域(主区)",
         "regionOrder":  26,
         "tier":  "normal",
         "isCore":  false,
@@ -4493,7 +4496,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     10,
                     5
-                ]
+                ],
+        "region":  "第一幕 · 幽暗地域(复仇之炉)"
     },
     {
         "id":  "UNI_UND_RingOfMindShielding",
@@ -4642,21 +4646,21 @@ window.__BG3_CATALOG__ = [
         "rarity":  "Uncommon",
         "slot":  "远程武器",
         "act":  "第一幕",
-        "region":  "第一幕 · 幽暗地域(主区)",
         "regionOrder":  26,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 1·复仇之炉：击杀欲望魔（美瑞戈）及地狱野猪战利品",
         "tags":  [
                      "远程/潜行/刺客",
                      "近战/暴击/圣武"
                  ],
         "gp":  102,
-        "coords":  "X: -175, Y: 106",
         "spr":  [
                     14,
                     5
-                ]
+                ],
+        "region":  "第一幕 · 幽暗地域(复仇之炉)",
+        "coords":  "X: -579, Y: 382",
+        "source":  "Act 1·复仇之炉（地狱野猪与美瑞戈宿舍）：华丽宝箱内拾取"
     },
     {
         "id":  "UND_MyconidAmulet_Evil",
@@ -4844,7 +4848,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  26,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 1·幽暗地域奥术塔顶层：对话激活伯纳德自动人偶后取得（随后用它可打开隐藏地下室）",
+        "source":  "Act 1·幽暗地域奥术塔顶层：按在塔内读过的书本诗句选择正确台词对话「伯纳德」后放在桌上和平取得；若选错触发战斗，则击杀伯纳德搜刮（佩戴此戒可在升降梯解锁隐藏地下室）",
         "tags":  [
                      "功能/过渡"
                  ],
@@ -4946,11 +4950,9 @@ window.__BG3_CATALOG__ = [
         "rarity":  "Uncommon",
         "slot":  "戒指",
         "act":  "第一幕",
-        "region":  "第一幕 · 幽暗地域(主区)",
         "regionOrder":  26,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 1·复仇之炉：中士斯林任务奖励或击杀掉落",
         "tags":  [
                      "功能/过渡"
                  ],
@@ -4966,7 +4968,9 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     23,
                     5
-                ]
+                ],
+        "region":  "第一幕 · 幽暗地域(复仇之炉)",
+        "source":  "Act 1·复仇之炉：中士瑟琳任务奖励或击杀掉落"
     },
     {
         "id":  "UND_FairyRing_AntiCharmHelmet",
@@ -5047,7 +5051,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     5,
                     17
-                ]
+                ],
+        "coords":  "X: 82, Y: -207"
     },
     {
         "id":  "TWN_Tollhouse_TradersRing",
@@ -5384,11 +5389,9 @@ window.__BG3_CATALOG__ = [
         "rarity":  "Rare",
         "slot":  "远程武器",
         "act":  "第一幕",
-        "region":  "第一幕 · 幽暗地域(复仇之炉)",
         "regionOrder":  27,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "散塔林会·勃姆商店",
         "tags":  [
                      "远程/潜行/刺客",
                      "近战/暴击/圣武"
@@ -5403,7 +5406,9 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     6,
                     2
-                ]
+                ],
+        "region":  "第一幕 · 晋升之路 / 散塔林会",
+        "source":  "Act 1·散塔林会窝点：商人「勃姆」购买（需完成「寻找失踪的货物」）"
     },
     {
         "id":  "UND_DeadInWater_CallarduranTrinket",
@@ -5445,11 +5450,9 @@ window.__BG3_CATALOG__ = [
         "rarity":  "Rare",
         "slot":  "头盔/饰环",
         "act":  "第一幕",
-        "region":  "第一幕 · 幽暗地域(复仇之炉)",
         "regionOrder":  27,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 1·复仇之炉：灰矮人战斗区域掉落/宝箱",
         "tags":  [
                      "功能/过渡"
                  ],
@@ -5457,7 +5460,10 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     14,
                     6
-                ]
+                ],
+        "region":  "第一幕 · 幽暗地域(复仇之炉)",
+        "coords":  "X: -617, Y: 320",
+        "source":  "Act 1·复仇之炉：击败灰矮人「萨德」(Thudd) 掉落"
     },
     {
         "id":  "MAG_Gish_ArcaneSynergy_Ring",
@@ -5564,7 +5570,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     18,
                     6
-                ]
+                ],
+        "coords":  "X: 1330, Y: -661"
     },
     {
         "id":  "MAG_BG_OfDexterity_Gloves",
@@ -5614,11 +5621,11 @@ window.__BG3_CATALOG__ = [
                      "近战/暴击/圣武"
                  ],
         "gp":  42,
-        "coords":  "X: 10, Y: 143",
         "spr":  [
                     4,
                     4
-                ]
+                ],
+        "coords":  "X: 1360, Y: -657"
     },
     {
         "id":  "MAG_PHB_PeriaptofWoundClosure_Amulet",
@@ -5715,7 +5722,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  29,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 1.5·瑰晨修道院哨卡：吉斯洋基队长装备掉落",
+        "source":  "Act 1.5·伊莱克养育间：商栈（军需官对面大厅）击败吉斯洋基「掠夺者格\u0027拉斯」掉落",
         "tags":  [
                      "远程/潜行/刺客",
                      "近战/暴击/圣武"
@@ -5751,16 +5758,16 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  29,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 1.5·伊莱克养育间：洛山达密道机关前探索宝箱",
         "tags":  [
                      "功能/过渡"
                  ],
         "gp":  72,
-        "coords":  "X: -15, Y: 139",
         "spr":  [
                     0,
                     7
-                ]
+                ],
+        "coords":  "X: 1335, Y: -660",
+        "source":  "Act 1.5·伊雷珂养育间（审判官房间）：展示柜内拾取"
     },
     {
         "id":  "MAG_ZOC_ForceConduit_Halberd",
@@ -5775,7 +5782,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  29,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 1.5·瑰晨修道院外：悬崖隐蔽处掩埋的宝箱",
+        "source":  "Act 1.5·伊莱克养育间（审判官房间内）：倚靠在东/东北侧展示柜旁的地上直接拾取",
         "tags":  [
                      "近战/暴击/圣武"
                  ],
@@ -5931,17 +5938,11 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  29,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 1.5·伊莱克养育间：吉斯洋基军需官掉落/购买",
+        "source":  "Act 1.5·伊莱克养育间：击败军需官「阿贾克\u0027尼尔·吉拉」掉落（⚠️ 暗坑：她的商店不出售此项链，只能击杀/击晕搜刮；开战前务必先买光她的敏捷手套等商品）",
         "tags":  [
                      "近战/暴击/圣武"
                  ],
         "gp":  126,
-        "vendors":  [
-                        {
-                            "act":  "第1.5幕",
-                            "vendor":  "养育间 · 吉拉军需官 (Jeera)"
-                        }
-                    ],
         "spells":  [
                        {
                            "name":  "标记弱点",
@@ -6151,16 +6152,16 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  29,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 1.5·伊莱克养育间审判室：审判官房间密室战利品",
         "tags":  [
                      "光耀/回响/辅助"
                  ],
         "gp":  90,
-        "coords":  "X: -3, Y: 120",
         "spr":  [
                     9,
                     7
-                ]
+                ],
+        "coords":  "X: 1348, Y: -677",
+        "source":  "Act 1.5·伊雷珂养育间（审判官房间）：西南角优雅宝箱内拾取"
     },
     {
         "id":  "MAG_Revitalizing_Warpick",
@@ -6419,16 +6420,16 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  29,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 1.5·伊莱克养育间：审判官房间高阶宝箱/秘宝库",
+        "source":  "Act 1.5·伊莱克养育间：审判官房间东侧展示柜拾取（若第 1.5 幕错过，第 3 幕利文顿北方沉船海滩陷阱旅行箱 X: -95, Y: 110 内亦可拿到第二条）",
         "tags":  [
                      "近战/暴击/圣武"
                  ],
         "gp":  63,
-        "coords":  "X: 29, Y: 139",
         "spr":  [
                     17,
                     7
-                ]
+                ],
+        "coords":  "X: 1379, Y: -662"
     },
     {
         "id":  "MAG_BG_Darkfire_Shortbow",
@@ -6480,7 +6481,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  41,
         "tier":  "core",
         "isCore":  true,
-        "source":  "Act 2·终焉光芒旅店：击杀奇异牛掉落",
+        "source":  "Act 2·终焉光芒旅店：击杀马厩「奇异的牛」掉落（⚠️ 剧情权衡：若在 Act 2 放生并到 Act 3 利文顿帮它进城，它会在终局成为可召唤的强力盟友，但此帽无法在不击杀下拿取）",
         "tags":  [
                      "法系/飞弹/敏锐"
                  ],
@@ -6546,7 +6547,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  41,
         "tier":  "core",
         "isCore":  true,
-        "source":  "Act 2·终焉光芒旅店：地下室/幽影封印旁宝箱",
+        "source":  "Act 2·终焉光芒旅店地下室：地窖密门后隐藏房间宝箱内拾取（⚠️ 须搬开木桶或直接击碎地下室那面脆墙绕路进去）",
         "tags":  [
                      "光耀/回响/辅助"
                  ],
@@ -7070,7 +7071,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  41,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 2·终焉光芒旅店地下室陷阱宝箱",
+        "source":  "Act 2·终焉光芒旅店（铁匠铺上方二楼）：上锁的简朴箱子内拾取（⚠️ 注意：在戴摩铁匠铺二楼而非地下室）",
         "tags":  [
                      "近战/暴击/圣武"
                  ],
@@ -7408,7 +7409,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  41,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 2·终焉光芒旅店一楼地板暗格拾取",
+        "source":  "Act 2·终焉光芒旅店一楼客房：床旁地板通过感知检定撬开「松动木板」暗格拾取",
         "tags":  [
                      "功能/过渡"
                  ],
@@ -7559,7 +7560,7 @@ window.__BG3_CATALOG__ = [
     {
         "id":  "MAG_Lesser_Infernal_Plate_Armor",
         "zh":  "幽狱护甲",
-        "en":  "Hellgloom Armour",
+        "en":  "Flawed Helldusk Armour",
         "effect":  "基础AC 19 (重甲·板甲)；【次级地狱惩戒】在2米范围内命中你的敌人可能承受1d4火焰伤害；【卓越板甲】受到的穿刺伤害减少1。",
         "desc":  "\"我从卡里西姆身上学到很多东西。各种各样的锻造工艺... 抱 - 抱歉。只是我每次一想到他，他体内那些人的哭泣就会让我... 我不知道。不管怎么说，成为最好的铁匠是值得的。值得成为最棒的。\" —— 铁匠戴摩偷听到的信息",
         "rarity":  "Rare",
@@ -7569,7 +7570,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  41,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 2·终焉光芒旅店：带「地狱铁」找铁匠戴摩锻造获得",
+        "source":  "Act 2·终焉光芒旅店：带「地狱铁」找铁匠戴摩锻造获得（游戏内官译作「残缺的黯狱护甲」）",
         "tags":  [
                      "近战/暴击/圣武"
                  ],
@@ -7589,7 +7590,7 @@ window.__BG3_CATALOG__ = [
     {
         "id":  "MAG_Lesser_Infernal_Metal_Gloves",
         "zh":  "幽狱手套",
-        "en":  "Hellgloom Gloves",
+        "en":  "Flawed Helldusk Gloves",
         "effect":  "【次级地狱之触】武器攻击额外造成1d4火焰伤害。徒手攻击额外造成1d4暗蚀伤害，且可能造成流血。",
         "desc":  "\"在痛苦的尖叫声之下，我听见类似很多人痛苦的呻吟声，还有一把大锤的玎珰声。卡里西姆的锻造间就在附近。\" —— 铁匠戴摩偷听到的信息",
         "rarity":  "Rare",
@@ -7599,7 +7600,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  41,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 2·终焉光芒旅店：带「地狱铁」找铁匠戴摩锻造获得",
+        "source":  "Act 2·终焉光芒旅店：带「地狱铁」找铁匠戴摩锻造获得（游戏内官译作「残缺的黯狱手套」）",
         "tags":  [
                      "武僧/徒手"
                  ],
@@ -7619,7 +7620,7 @@ window.__BG3_CATALOG__ = [
     {
         "id":  "MAG_Lesser_Infernal_Metal_Helmet",
         "zh":  "幽狱头盔",
-        "en":  "Hellgloom Helmet",
+        "en":  "Flawed Helldusk Helmet",
         "effect":  "【魔法耐受】使用者对抗法术的豁免检定获得+2的加值。",
         "desc":  "\"当我发现卡里西姆的时候，他转向了我，他的体内塞满了那些可怜人的灵魂，然后他... 他咧开嘴冲着我笑了。紧接着，他对我说到：我一直在等你，小子。\" —— 从铁匠戴摩那里听来的信息",
         "rarity":  "Rare",
@@ -7629,7 +7630,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  41,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 2·终焉光芒旅店：带「地狱铁」找铁匠戴摩锻造获得",
+        "source":  "Act 2·终焉光芒旅店：带「地狱铁」找铁匠戴摩锻造获得（游戏内官译作「残缺的黯狱头盔」）",
         "tags":  [
                      "通用强力"
                  ],
@@ -7719,7 +7720,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  41,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 2·终焉光芒旅店外/幽影诅咒之地：焰拳士兵尸体拾取",
+        "source":  "Act 2·终焉光芒旅店周边：马库斯战死后对其尸体使用「死者交谈」问出隐藏点，或在旅店东侧围栏外草丛中失踪焰拳士兵尸体上直接搜刮（非马库斯本人掉落）",
         "tags":  [
                      "近战/暴击/圣武",
                      "通用强力"
@@ -7777,12 +7778,12 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  42,
         "tier":  "core",
         "isCore":  true,
-        "source":  "Act 2·雷斯文小镇：石匠行会（塞伦涅密室）宝箱",
+        "source":  "Act 2·幽影之地废弃战场（陶工小屋高石台）：撬锁打开陶工宝箱拾取（DC14，非石匠行会）",
         "tags":  [
                      "光耀/回响/辅助"
                  ],
         "gp":  108,
-        "coords":  "X: -52, Y: 13",
+        "coords":  "X: -53, Y: 12",
         "spr":  [
                     23,
                     8
@@ -7848,7 +7849,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  42,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 2·幽影之地：击败隐蔽暗影獒犬驯犬人伏击掉落",
+        "source":  "Act 2·幽影之地废弃营地（陶工小屋北侧）：击败「幽影獒犬首领」掉落（⚠️ 暗坑触发条件：必须先把周围发光的长明火把全部打破或熄灭，使营地彻底陷入黑暗才会刷出首领伏击）",
         "tags":  [
                      "武僧/徒手"
                  ],
@@ -7988,7 +7989,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  42,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 2·雷斯文残月酒厂：击败西索博德·索姆掉落或酒厂拾取",
+        "source":  "Act 2·雷斯文残月酒厂：酒厂金属门后区域的木箱内拾取（无需击杀酒保Boss西索博德，潜行/撬锁亦可拿到）",
         "tags":  [
                      "近战/常规"
                  ],
@@ -8066,12 +8067,12 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  42,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 2·雷斯文停尸房隐蔽毒雾区宝箱",
+        "source":  "Act 2·雷斯文治疗中心停尸房：入口大厅南侧隐藏毒雾隔间内的木箱拾取（⚠️ 毒雾陷阱区域，建议先堵喷孔或潜行拆箱）",
         "tags":  [
                      "功能/过渡"
                  ],
         "gp":  192,
-        "coords":  "X: 70, Y: -276",
+        "coords":  "X: 86, Y: -1007",
         "spells":  [
                        {
                            "name":  "艾伐黑触手",
@@ -8112,7 +8113,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     5,
                     9
-                ]
+                ],
+        "coords":  "X: -250, Y: -32"
     },
     {
         "id":  "MAG_Harpers_ShieldsOfShadows",
@@ -8127,7 +8129,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  42,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 2·雷斯文小镇/月出之塔码头探索宝箱",
+        "source":  "Act 2·幽影之地废弃战场（营救罗兰的桥南区域）：旅行箱内拾取",
         "tags":  [
                      "远程/潜行/刺客"
                  ],
@@ -8175,7 +8177,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  42,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 2·雷斯文征税所：探索隐藏宝箱",
+        "source":  "Act 2·雷斯文征税所二楼：被藤蔓封死的密室重箱子内拾取（⚠️ 绕路机关：须爬上外墙屋顶或用传送/跳进该二楼密室）",
         "tags":  [
                      "功能/过渡"
                  ],
@@ -8278,12 +8280,12 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  42,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 2·雷斯文小镇波特家族地下室/塔楼幸存者宝箱",
+        "source":  "Act 2·雷斯文治疗中心停尸房：僵尸地窖最南侧房间上锁重箱子内拾取",
         "tags":  [
                      "近战/暴击/圣武"
                  ],
         "gp":  250,
-        "coords":  "X: 43, Y: -1006",
+        "coords":  "X: 46, Y: -1005",
         "spr":  [
                     7,
                     9
@@ -8310,7 +8312,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     8,
                     9
-                ]
+                ],
+        "coords":  "X: -250, Y: -32"
     },
     {
         "id":  "MAG_Harpers_RingOfTwilight",
@@ -8325,12 +8328,12 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  42,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 2·雷斯文治疗中心/月出之塔审讯室隐藏宝箱",
+        "source":  "Act 2·幽影之地废弃战场：陶工小屋旁残破圆柱塔内，打碎/移开罐子后露出的行李箱拾取",
         "tags":  [
                      "通用强力"
                  ],
         "gp":  70,
-        "coords":  "X: -31, Y: -12",
+        "coords":  "X: -33, Y: -14",
         "spr":  [
                     9,
                     9
@@ -8480,7 +8483,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     12,
                     9
-                ]
+                ],
+        "coords":  "X: -141, Y: 120"
     },
     {
         "id":  "MAG_Druid_Ironvine_Shield",
@@ -9880,7 +9884,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     23,
                     10
-                ]
+                ],
+        "coords":  "X: -845, Y: -793"
     },
     {
         "id":  "MAG_Frost_GenerateFrostOnStatusApply_Hat",
@@ -9895,7 +9900,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  44,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 2·月出之塔巴萨扎尔密室：书架机关隐藏房宝箱",
+        "source":  "Act 2·月出之塔巴萨扎尔房间：互动书架墙上特定书籍机关开启隐藏密室后，打开箱子拾取",
         "tags":  [
                      "功能/过渡"
                  ],
@@ -10536,7 +10541,6 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  44,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 2·月出之塔二楼肉墙裂隙调查或食人魔区域",
         "tags":  [
                      "近战/常规"
                  ],
@@ -10552,7 +10556,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     3,
                     9
-                ]
+                ],
+        "source":  "Act 2·月出之塔一楼：食人魔「米格」(Mig) 携带/掉落"
     },
     {
         "id":  "MAG_PHB_OfFreeAction_Ring",
@@ -10620,7 +10625,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  51,
         "tier":  "core",
         "isCore":  true,
-        "source":  "Act 3·利文顿：弗格·德罗戈购买",
+        "source":  "Act 3·利文顿：难民营旁莎尔线人「弗格·德罗戈」购买（⚠️ 极大暗坑：靠近他时千万不能带「白毛塞伦涅线影心」在队伍里！白毛影心一靠近就会触发认人事件导致商人永久消失、全部商品绝版）",
         "tags":  [
                      "投掷流"
                  ],
@@ -10634,7 +10639,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     7,
                     5
-                ]
+                ],
+        "coords":  "X: 45, Y: -98"
     },
     {
         "id":  "MAG_Infernal_Metal_Boots",
@@ -10743,7 +10749,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  51,
         "tier":  "core",
         "isCore":  true,
-        "source":  "Act 3·利文顿入口：商人弗格·德罗戈（影心敌对前买）",
+        "source":  "Act 3·利文顿入口：莎尔线人「弗格·德罗戈」购买（⚠️ 极大暗坑：靠近他时千万不能带「白毛塞伦涅线影心」，否则他会立刻永久消失！）",
         "tags":  [
                      "远程/潜行/刺客",
                      "近战/暴击/圣武",
@@ -10759,7 +10765,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     7,
                     2
-                ]
+                ],
+        "coords":  "X: 45, Y: -98"
     },
     {
         "id":  "MAG_Arcanist_Gloves",
@@ -10798,7 +10805,6 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  51,
         "tier":  "core",
         "isCore":  true,
-        "source":  "Act 3·利文顿铁匠铺：矮人铁匠「艾克斯维基亚普」购买",
         "tags":  [
                      "近战/暴击/圣武",
                      "通用强力"
@@ -10814,7 +10820,8 @@ window.__BG3_CATALOG__ = [
                             "act":  "第三幕",
                             "vendor":  "利文顿 · 铁匠铺艾克斯维基亚普 (Exxvikyap)"
                         }
-                    ]
+                    ],
+        "source":  "Act 3·利文顿铁匠铺（利文顿杂货铺）：龙裔店员「艾克斯维基亚普」购买"
     },
     {
         "id":  "MAG_TheThorns_Trident",
@@ -11115,7 +11122,6 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  51,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 3·利文顿铁匠铺：矮人铁匠「艾克斯维基亚普」购买",
         "tags":  [
                      "远程/潜行/刺客",
                      "近战/暴击/圣武",
@@ -11132,7 +11138,8 @@ window.__BG3_CATALOG__ = [
                             "act":  "第三幕",
                             "vendor":  "利文顿 · 铁匠铺艾克斯维基亚普 (Exxvikyap)"
                         }
-                    ]
+                    ],
+        "source":  "Act 3·利文顿铁匠铺（利文顿杂货铺）：龙裔店员「艾克斯维基亚普」购买"
     },
     {
         "id":  "MAG_Barbarian_BoneSpike_Shoes",
@@ -11178,7 +11185,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  51,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 3·利文顿：难民营旁莎尔线人「弗格·德罗」购买",
+        "source":  "Act 3·利文顿：难民营旁莎尔线人「弗格·德罗戈」购买（⚠️ 极大暗坑：靠近他时千万不能带「白毛塞伦涅线影心」在队伍里，否则他会立刻永久消失！）",
         "tags":  [
                      "近战/暴击/圣武",
                      "通用强力"
@@ -11193,7 +11200,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     14,
                     10
-                ]
+                ],
+        "coords":  "X: 45, Y: -98"
     },
     {
         "id":  "MAG_Harpers_Harmonizing_Rapier",
@@ -11392,7 +11400,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  51,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 3·利文顿：带影心与莎尔线人弗格·德罗交谈解锁隐藏商店购买",
+        "source":  "Act 3·利文顿：莎尔线人「弗格·德罗戈」隐藏商品（⚠️ 须先支开白毛影心防止商人跑路，再通过 DC18 游说查看隐藏货物或带黑暗法官影心直接解锁）",
         "tags":  [
                      "通用强力"
                  ],
@@ -11406,7 +11414,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     6,
                     12
-                ]
+                ],
+        "coords":  "X: 45, Y: -98"
     },
     {
         "id":  "MAG_Wizard_Pointy_Hat",
@@ -11465,7 +11474,8 @@ window.__BG3_CATALOG__ = [
                             "act":  "第三幕",
                             "vendor":  "利文顿 · 铁手侏儒班布尔 (Bumpnagel)"
                         }
-                    ]
+                    ],
+        "coords":  "X: 32, Y: 28"
     },
     {
         "id":  "MAG_PHB_ElvenChain_Armor",
@@ -11480,7 +11490,6 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  51,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 3·利文顿铁匠铺：矮人铁匠「艾克斯维基亚普」购买",
         "tags":  [
                      "通用强力"
                  ],
@@ -11495,7 +11504,8 @@ window.__BG3_CATALOG__ = [
                             "act":  "第三幕",
                             "vendor":  "利文顿 · 铁匠铺艾克斯维基亚普 (Exxvikyap)"
                         }
-                    ]
+                    ],
+        "source":  "Act 3·利文顿铁匠铺（利文顿杂货铺）：龙裔店员「艾克斯维基亚普」购买"
     },
     {
         "id":  "MAG_Bhaalist_Paralyzing_Dagger",
@@ -11681,7 +11691,8 @@ window.__BG3_CATALOG__ = [
                             "act":  "第三幕",
                             "vendor":  "利文顿 · 铁手侏儒班布尔 (Bumpnagel)"
                         }
-                    ]
+                    ],
+        "coords":  "X: 32, Y: 28"
     },
     {
         "id":  "MAG_BG_Nimblefinger_Gloves",
@@ -11710,7 +11721,8 @@ window.__BG3_CATALOG__ = [
                             "act":  "第三幕",
                             "vendor":  "利文顿 · 铁手侏儒班布尔 (Bumpnagel)"
                         }
-                    ]
+                    ],
+        "coords":  "X: 32, Y: 28"
     },
     {
         "id":  "MAG_Finesse_Glaive",
@@ -11725,7 +11737,6 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  51,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 3·利文顿铁匠铺：矮人铁匠「艾克斯维基亚普」购买",
         "tags":  [
                      "近战/暴击/圣武"
                  ],
@@ -11747,7 +11758,8 @@ window.__BG3_CATALOG__ = [
                             "act":  "第三幕",
                             "vendor":  "利文顿 · 铁匠铺艾克斯维基亚普 (Exxvikyap)"
                         }
-                    ]
+                    ],
+        "source":  "Act 3·利文顿铁匠铺（利文顿杂货铺）：龙裔店员「艾克斯维基亚普」购买"
     },
     {
         "id":  "UNI_WYR_Circus_WheelRing",
@@ -11799,7 +11811,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  51,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 3·利文顿：带影心与莎尔线人弗格·德罗交谈解锁隐藏商店购买",
+        "source":  "Act 3·利文顿：莎尔线人「弗格·德罗戈」隐藏商品（⚠️ 须先支开白毛影心防止商人跑路，再通过 DC18 游说查看隐藏货物或带黑暗法官影心直接解锁）",
         "tags":  [
                      "近战/常规"
                  ],
@@ -11830,7 +11842,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     10,
                     8
-                ]
+                ],
+        "coords":  "X: 45, Y: -98"
     },
     {
         "id":  "MAG_OfBlink_Ring",
@@ -11876,7 +11889,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  51,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 3·利文顿：带影心与莎尔线人弗格·德罗交谈解锁隐藏商店购买",
+        "source":  "Act 3·利文顿/下城区：在利文顿莎尔线人弗格·德罗戈隐藏商店购买（须支开白毛影心并过 DC18 游说/带法官影心），或在下城区会计事务所「高安 1 号金库」拾取第二件",
         "tags":  [
                      "功能/过渡"
                  ],
@@ -11913,7 +11926,6 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  51,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 3·利文顿铁匠铺：艾克斯维基亚普购买",
         "tags":  [
                      "近战/暴击/圣武",
                      "通用强力"
@@ -11929,7 +11941,8 @@ window.__BG3_CATALOG__ = [
                             "act":  "第三幕",
                             "vendor":  "利文顿 · 铁匠铺艾克斯维基亚普 (Exxvikyap)"
                         }
-                    ]
+                    ],
+        "source":  "Act 3·利文顿铁匠铺（利文顿杂货铺）：龙裔店员「艾克斯维基亚普」购买"
     },
     {
         "id":  "MAG_BarbMonk_Leather_Circlet",
@@ -11958,7 +11971,8 @@ window.__BG3_CATALOG__ = [
                             "act":  "第三幕",
                             "vendor":  "利文顿 · 提夫林商店马蒂斯 (Mattis)"
                         }
-                    ]
+                    ],
+        "coords":  "X: 59, Y: -127"
     },
     {
         "id":  "MAG_Monk_Magic_Armor_1",
@@ -12109,7 +12123,8 @@ window.__BG3_CATALOG__ = [
                             "act":  "第三幕",
                             "vendor":  "利文顿 · 提夫林商店马蒂斯 (Mattis)"
                         }
-                    ]
+                    ],
+        "coords":  "X: 59, Y: -127"
     },
     {
         "id":  "MAG_WYRM_Farlin_Dagger",
@@ -12207,7 +12222,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  51,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 3·利文顿邮局屋顶：盖尔的翼猫塔拉交换获得",
+        "source":  "Act 3·利文顿/下城区屋顶：仅能通过击杀盖尔的翼猫「塔拉」搜刮掉落（⚠️ 极大暗坑：用道具交换拿不到，且非致命击晕也不掉落；正常流程推荐仅换取敏锐施法者之帽/飞索鞋）",
         "tags":  [
                      "功能/过渡"
                  ],
@@ -12291,7 +12306,6 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  51,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 3·利文顿铁匠铺：矮人铁匠「艾克斯维基亚普」购买",
         "tags":  [
                      "通用强力"
                  ],
@@ -12306,7 +12320,8 @@ window.__BG3_CATALOG__ = [
                             "act":  "第三幕",
                             "vendor":  "利文顿 · 铁匠铺艾克斯维基亚普 (Exxvikyap)"
                         }
-                    ]
+                    ],
+        "source":  "Act 3·利文顿铁匠铺（利文顿杂货铺）：龙裔店员「艾克斯维基亚普」购买"
     },
     {
         "id":  "WYR_Circus_MumblingStaff",
@@ -12351,7 +12366,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  51,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 3·利文顿：探索营地/飞龙关外围建筑内拾取",
+        "source":  "Act 3·飞龙关弗雷戈招待所阁楼：衣柜背后暗门（用繁花钥匙或撬锁）进入密室，在破衣柜内拾取（费蓊遇害案现场）",
         "tags":  [
                      "远程/潜行/刺客",
                      "功能/过渡"
@@ -12643,7 +12658,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     5,
                     13
-                ]
+                ],
+        "coords":  "X: -182, Y: -31"
     },
     {
         "id":  "MAG_OfSpellPower_Quarterstaff",
@@ -12738,7 +12754,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     8,
                     13
-                ]
+                ],
+        "coords":  "X: -56, Y: -92"
     },
     {
         "id":  "SCE_KhalidsGift",
@@ -12913,7 +12930,8 @@ window.__BG3_CATALOG__ = [
                             "act":  "第三幕",
                             "vendor":  "下城区 · 神秘腐肉 (Mystic Carrion)"
                         }
-                    ]
+                    ],
+        "coords":  "X: -9, Y: -158"
     },
     {
         "id":  "MAG_EndGameCaster_Cloak",
@@ -13628,7 +13646,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  52,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 3·下城区费尔格雷夫宅邸：木乃伊「神秘卡里翁」购买",
+        "source":  "Act 3·下城区菲尔格雷夫宅邸：向木乃伊商人「神秘腐肉」(Mystic Carrion) 购买（⚠️ 若提前帮斯伦博破坏其心脏罐开战则会失去商店，务必先买完再翻脸）",
         "tags":  [
                      "法系/飞弹/敏锐",
                      "通用强力"
@@ -13637,13 +13655,14 @@ window.__BG3_CATALOG__ = [
         "vendors":  [
                         {
                             "act":  "第三幕",
-                            "vendor":  "下城区 · 音乐商店 / 公会酒保 / 卡迈兹"
+                            "vendor":  "下城区 · 神秘腐肉 (Mystic Carrion)"
                         }
                     ],
         "spr":  [
                     8,
                     14
-                ]
+                ],
+        "coords":  "X: -9, Y: -158"
     },
     {
         "id":  "MAG_LC_CazadorVampiric_Quarterstaff",
@@ -13813,7 +13832,6 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  52,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 3·下城区商店（维科尼亚之前区域 / 坡道武器商）购买",
         "tags":  [
                      "近战/常规"
                  ],
@@ -13830,10 +13848,11 @@ window.__BG3_CATALOG__ = [
                     14,
                     4
                 ],
+        "source":  "Act 3·下城区风暴海岸军械库：商人「菲茨」(Fytz the Firecracker) 购买",
         "vendors":  [
                         {
                             "act":  "第三幕",
-                            "vendor":  "下城区 · 风暴海岸军械库 (Gloomy Fentonson)"
+                            "vendor":  "下城区 · 菲茨 (Fytz the Firecracker)"
                         }
                     ]
     },
@@ -13881,18 +13900,11 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  52,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "下城区·巫术杂货铺",
         "tags":  [
                      "近战/常规"
                  ],
         "gp":  960,
         "coords":  "X: 366, Y: 940",
-        "vendors":  [
-                        {
-                            "act":  "第三幕",
-                            "vendor":  "下城区 · 巫术杂货铺 (Sorcerous Sundries)"
-                        }
-                    ],
         "spells":  [
                        {
                            "name":  "准备",
@@ -13908,7 +13920,11 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     10,
                     8
-                ]
+                ],
+        "source":  "Act 3·下城区巫术杂货铺秘库（拉玛吉斯高塔秘库）：白银之手门后幻象区镀金宝箱",
+        "vendors":  [
+
+                    ]
     },
     {
         "id":  "MAG_Infernal_Hellbeard_Halberd",
@@ -14019,16 +14035,13 @@ window.__BG3_CATALOG__ = [
                  ],
         "gp":  240,
         "coords":  "X: -8, Y: -17",
-        "vendors":  [
-                        {
-                            "act":  "第三幕",
-                            "vendor":  "下城区 · 九号熔炉戴摩 (Dammon)"
-                        }
-                    ],
         "spr":  [
                     4,
                     10
-                ]
+                ],
+        "vendors":  [
+
+                    ]
     },
     {
         "id":  "MAG_DevilsBlackmith_ScaleMail",
@@ -14073,7 +14086,6 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  52,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 3·下城区地下恶魔铁匠区域宝箱",
         "tags":  [
                      "通用强力"
                  ],
@@ -14082,7 +14094,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     19,
                     14
-                ]
+                ],
+        "source":  "Act 3·下城区「九号熔炉」（戴摩铁匠铺）地下室：锁住的箱子内拾取"
     },
     {
         "id":  "UNI_LOW_SteelWatchFoundry_ExplodingCollar",
@@ -14120,7 +14133,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  52,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "星界(第三幕终局)/从俄耳甫斯身上搜刮",
+        "source":  "Act 3·终局星界棱镜：仅当在终局选择让「君主同化俄耳甫斯」（或俄耳甫斯阵亡）时，可从俄耳甫斯的遗体上搜刮获得",
         "tags":  [
                      "功能/过渡"
                  ],
@@ -14150,7 +14163,6 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  52,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 3·下城区：击败夺心魔/九指公会区域",
         "tags":  [
                      "通用强力"
                  ],
@@ -14159,7 +14171,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     21,
                     14
-                ]
+                ],
+        "source":  "Act 3·下城区精灵之歌酒馆地下「君主旧藏身点」（盾徽骑士藏匿处）：密室按钮后衣柜拾取"
     },
     {
         "id":  "MAG_Illithid_Carapace_Gloves",
@@ -14394,7 +14407,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     4,
                     3
-                ]
+                ],
+        "coords":  "X: -48, Y: -126"
     },
     {
         "id":  "LOW_GuildRing",
@@ -14752,22 +14766,19 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  52,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "下城区·巫术杂货铺",
         "tags":  [
                      "功能/过渡"
                  ],
         "gp":  158,
         "coords":  "X: 415, Y: 995",
-        "vendors":  [
-                        {
-                            "act":  "第三幕",
-                            "vendor":  "下城区 · 巫术杂货铺 (Sorcerous Sundries)"
-                        }
-                    ],
         "spr":  [
                     10,
                     15
-                ]
+                ],
+        "source":  "Act 3·下城区巫术杂货铺秘库（拉玛吉斯高塔秘库）：伊尔明斯特门后隐形华丽宝箱",
+        "vendors":  [
+
+                    ]
     },
     {
         "id":  "MAG_LOW_Rat_Keepsake_Ring",
@@ -14979,7 +14990,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  52,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 3·终章高庭/主脑之战：背叛君主路线击败君主掉落",
+        "source":  "Act 3·终局星界棱镜/主脑之战：背叛君主路线可在主脑决战击杀君主搜刮；若让君主入队参战亦可直接使用/缴械获取",
         "tags":  [
                      "法系/飞弹/敏锐",
                      "通用强力"
@@ -15252,7 +15263,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  52,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 3·下城区「魔鬼的小费」屋顶：用任意魔法物品与翼猫「塔拉」交换获取",
+        "source":  "Act 3·下城区「魔鬼的小费」屋顶：用任意魔法物品与盖尔的翼猫「塔拉」交换（⚠️ 移动路线：塔拉依次出现在利文顿慈爱神殿屋顶 → 长休后移至魔鬼的小费屋顶 → 再移至品酒节旁建筑屋顶）",
         "tags":  [
                      "法系/飞弹/敏锐"
                  ],
@@ -15309,7 +15320,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  52,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 3·下城区卡扎多尔宫殿：机关棺材拾取",
+        "source":  "Act 3·下城区卡扎多尔地牢（秘道下层 X: -1928, Y: 852）：用迷踪步跳到断桥下方，过 DC15 感知挖开土堆后解锁陷阱玫瑰木棺材拾取（⚠️ 注意炸弹/伤害陷阱）",
         "tags":  [
                      "近战/暴击/圣武"
                  ],
@@ -15365,22 +15376,19 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  52,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "下城区·巫术杂货铺",
         "tags":  [
                      "近战/常规"
                  ],
         "gp":  480,
         "coords":  "X: 328, Y: 1002",
-        "vendors":  [
-                        {
-                            "act":  "第三幕",
-                            "vendor":  "下城区 · 巫术杂货铺 (Sorcerous Sundries)"
-                        }
-                    ],
         "spr":  [
                     21,
                     15
-                ]
+                ],
+        "source":  "Act 3·下城区巫术杂货铺秘库（拉玛吉斯高塔秘库）：卡尔萨斯门后隐形镀金宝箱",
+        "vendors":  [
+
+                    ]
     },
     {
         "id":  "MAG_OfTheDevout_Amulet",
@@ -15420,7 +15428,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  52,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 3·下城区费尔格雷夫宅邸：木乃伊「神秘卡里翁」购买",
+        "source":  "Act 3·下城区菲尔格雷夫宅邸：向木乃伊商人「神秘腐肉」(Mystic Carrion) 购买（⚠️ 若提前帮斯伦博破坏其心脏罐开战则会失去商店，务必先买完再翻脸）",
         "tags":  [
                      "通用强力"
                  ],
@@ -15428,7 +15436,7 @@ window.__BG3_CATALOG__ = [
         "vendors":  [
                         {
                             "act":  "第三幕",
-                            "vendor":  "下城区 · 音乐商店 / 公会酒保 / 卡迈兹"
+                            "vendor":  "下城区 · 神秘腐肉 (Mystic Carrion)"
                         }
                     ],
         "spells":  [
@@ -15441,7 +15449,8 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     23,
                     15
-                ]
+                ],
+        "coords":  "X: -9, Y: -158"
     },
     {
         "id":  "LOW_OskarsBeloved_TorchOfRevocation",
@@ -15563,7 +15572,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  52,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 3·下城区简娜丝庄园：解放画家任务线（奥斯卡与克莉）获得",
+        "source":  "Act 3·下城区简娜丝庄园：「解放画家」任务线中若让亡灵克莉杀死画家奥斯卡后获取（⚠️ 与「至死不渝」不同，正常救下奥斯卡拿不到此戒）",
         "tags":  [
                      "功能/过渡"
                  ],
@@ -15748,7 +15757,6 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  52,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 3·下城区下水道：被遗忘的头骨附近宝箱拾取",
         "tags":  [
                      "通用强力"
                  ],
@@ -15756,7 +15764,9 @@ window.__BG3_CATALOG__ = [
         "spr":  [
                     4,
                     9
-                ]
+                ],
+        "source":  "Act 3·下城区下水道：将「萨琳的头骨」归还给「萨琳的骸骨」奖励",
+        "coords":  "X: -126, Y: 830"
     },
     {
         "id":  "MAG_Viconia_Robe",
@@ -15855,7 +15865,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  52,
         "tier":  "normal",
         "isCore":  false,
-        "source":  "Act 3·下城区害羞的美人鱼酒馆：击败格雷斯利船长/真鬼婆掉落",
+        "source":  "Act 3·下城区「脸红的美人鱼」地下室：击杀或非致命击晕真鬼婆分身形态的「格雷斯利船长」及面具随从掉落（⚠️ 建议下地下室拆蘑菇后再清）",
         "tags":  [
                      "近战/常规"
                  ],
@@ -16009,7 +16019,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  52,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 3·下城区卡扎多尔宫殿：维多利亚卧室宝箱",
+        "source":  "Act 3·下城区卡扎多尔宫殿：一楼维多利亚受诅咒尸体房间内华丽宝箱（⚠️ 暗坑陷阱：房间内维多利亚尸体自带永久高伤「吸取诅咒」光环，接近开箱极易暴毙，建议先远程搬走尸体或开回合速取）",
         "tags":  [
                      "功能/过渡"
                  ],
@@ -16070,7 +16080,7 @@ window.__BG3_CATALOG__ = [
                      "功能/过渡"
                  ],
         "gp":  210,
-        "coords":  "X: 158, Y: -16",
+        "coords":  "X: -56, Y: -92",
         "spells":  [
                        {
                            "name":  "攀云步",
@@ -16319,7 +16329,7 @@ window.__BG3_CATALOG__ = [
         "regionOrder":  52,
         "tier":  "strong",
         "isCore":  false,
-        "source":  "Act 3·下城区简娜丝庄园：解放画家任务线（奥斯卡与简娜丝）获得",
+        "source":  "Act 3·下城区简娜丝庄园：「解放画家」任务线驱散亡灵救下画家奥斯卡并促成（或劝离）简娜丝后获得奖励，亦可从简娜丝夫人身上扒窃",
         "tags":  [
                      "功能/过渡"
                  ],

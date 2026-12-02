@@ -49,7 +49,7 @@
 
 | **568** | **47** | **38** | **23** | **158** | **116** |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| Obtainable Items<br>(Official Icons) | Interactive Maps<br>(`343` Unpacked Pins) | Key Merchants<br>Grouped by Act | Patch 8 Builds<br>(`0` Gear Conflicts) | Quest Guides &<br>Cutoff Red-Lines | Long-Rest Events<br>Queue Predictor |
+| Obtainable Items<br>(Official Icons) | Interactive Maps<br>(`371` Unpacked Pins) | Key Merchants<br>Grouped by Act | Patch 8 Builds<br>(`0` Gear Conflicts) | Quest Guides &<br>Cutoff Red-Lines | Long-Rest Events<br>Queue Predictor |
 
 </div>
 
@@ -62,7 +62,7 @@ Wikis and community guides are invaluable for looking up full game mechanics; du
 | Common Playthrough Challenge | How BG3 Save Companion Helps |
 | :--- | :--- |
 | 🔍 **Tracking what gear or quests remain in the current Act** | Scans party equipment, bags, camp reserves, and Camp Chest from your `.lsv` save, highlighting missing BiS gear and unstarted high-value side quests automatically |
-| 🗺️ **Locating exact spots from coordinates alone** | Renders **47 unpacked official full-color Act 1–3 maps** (`343` pins for gear, Infernal Iron, Mithral Ore, and Parasites) — click any `(X, Y)` coordinate badge anywhere in the app to jump straight to the pin |
+| 🗺️ **Locating exact spots from coordinates alone** | Renders **47 unpacked official full-color Act 1–3 maps** (`371` pins for gear, Infernal Iron, Mithral Ore, and Parasites) — click any `(X, Y)` coordinate badge anywhere in the app to jump straight to the pin |
 | 💕 **Managing camp scene priority & approval thresholds** | Natively parses Patch 8 `StorySave.bin` (`LSLib v1.20.4` / Osiris `v1.15`) for exact `-50 to +100` approval across all 10 companions, romance lock-ins, and the live **1–8 Long Rest queue** |
 | 🛡️ **Avoiding spoilers on a first playthrough** | Built-in **Spoiler-Safe Mode** locks future acts, hides unrecruited companions, and masks pending camp scene titles while keeping missables tracking intact |
 
@@ -76,8 +76,8 @@ Wikis and community guides are invaluable for looking up full game mechanics; du
 - **Portable Backup & HTML Export**: Export a sanitized bilingual HTML run report, or test everything zero-install on desktop/mobile using the hosted [Online Companion](https://dev-null-sec.github.io/bg3-save-workbench/) (includes an anonymized Honour Mode preview save + blank planning mode).
 
 ### 2. ⚔️ 568-Item Catalog · 47 Official Maps · 38 Merchants
-- **568 Obtainable Items**: Cut content pruned, paired with official sprite-sheet icons, verified rarities, **198** hoverable spell/skill tooltips, **307** unpacked coordinates, and custom build-tag JSON import/export.
-- **47 Interactive Act 1–3 Maps**: Pan & zoom across all 47 official maps (**343 pins**: 307 gear + 8 Infernal Iron + 2 Mithral Ore + 26 Parasite Specimens), with clustering, auto-hide owned gear, and a live party position pin.
+- **568 Obtainable Items**: Cut content pruned, paired with official sprite-sheet icons, verified rarities, **198** hoverable spell/skill tooltips, **335** unpacked coordinates, and custom build-tag JSON import/export.
+- **47 Interactive Act 1–3 Maps**: Pan & zoom across all 47 official maps (**371 pins**: 335 gear + 8 Infernal Iron + 2 Mithral Ore + 26 Parasite Specimens), with clustering, auto-hide owned gear, and a live party position pin.
 - **38 Key Merchants**: Scannable dual-column vendor cards (*Araj Oblodra*, *Roah Moonglow*, *Dammon*, *Quartermaster Talli*, *Sorcerous Sundries*, etc.) with remaining `gp` totals.
 
 ### 3. 💖 Story Approvals & Long-Rest Queue Predictor

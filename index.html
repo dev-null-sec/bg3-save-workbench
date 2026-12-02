@@ -9,16 +9,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.4.3"></script>
-  <script src="data/guide_checklist.js?v=2.4.3"></script>
-  <script src="data/builds_db.js?v=2.4.3"></script>
-  <script src="data/quest_guides.js?v=2.4.3"></script>
-  <script src="data/achievements.js?v=2.4.3"></script>
-  <script src="data/maps_meta.js?v=2.4.3"></script>
-  <script src="data/story_romance.js?v=2.4.3"></script>
-  <script src="data/i18n_en.js?v=2.4.3"></script>
-  <script src="data/version.js?v=2.4.3"></script>
-  <script src="data/demo_snapshot.js?v=2.4.3"></script>
+  <script src="data/catalog.js?v=2.5.0"></script>
+  <script src="data/guide_checklist.js?v=2.5.0"></script>
+  <script src="data/builds_db.js?v=2.5.0"></script>
+  <script src="data/quest_guides.js?v=2.5.0"></script>
+  <script src="data/achievements.js?v=2.5.0"></script>
+  <script src="data/maps_meta.js?v=2.5.0"></script>
+  <script src="data/story_romance.js?v=2.5.0"></script>
+  <script src="data/i18n_en.js?v=2.5.0"></script>
+  <script src="data/version.js?v=2.5.0"></script>
+  <script src="data/demo_snapshot.js?v=2.5.0"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -2114,6 +2114,70 @@
     .wb-nav-badge.is-err { background: rgba(248, 113, 113, 0.18); color: var(--tx-red); }
     .wb-nav-badge.is-gold { background: rgba(212, 167, 84, 0.22); color: var(--tx-gold-hi); }
     .wb-tabs-headless > .n-tabs-nav { display: none !important; }
+    .wb-float-return {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 95;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: calc(100vw - 24px);
+      padding: 7px 10px 7px 8px;
+      border-radius: 999px;
+      background: rgba(16, 21, 32, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(212, 167, 84, 0.56);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(212, 167, 84, 0.14);
+    }
+    .wb-float-return-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #d4a754, #b88a3a);
+      color: #141821;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: filter 0.14s ease, transform 0.14s ease;
+    }
+    .wb-float-return-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .wb-float-return-reason {
+      font-size: 12px;
+      color: var(--tx-sub);
+      max-width: 210px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .wb-float-return-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--tx-muted);
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .wb-float-return-close:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--tx-title);
+    }
     html.theme-light .wb-nav-bar {
       background: #ffffff;
       border-color: rgba(15, 23, 42, 0.10);
@@ -2135,6 +2199,23 @@
       color: #7c4d08;
       box-shadow: 0 2px 8px rgba(180, 128, 36, 0.14);
     }
+    html.theme-light .wb-float-return {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: rgba(180, 128, 36, 0.58);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+    }
+    html.theme-light .wb-float-return-btn {
+      background: linear-gradient(135deg, #c28b2c, #a47019);
+      color: #ffffff;
+    }
+    html.theme-light .wb-float-return-close {
+      background: rgba(15, 23, 42, 0.06);
+      color: #64748b;
+    }
+    html.theme-light .wb-float-return-close:hover {
+      background: rgba(15, 23, 42, 0.12);
+      color: #0f172a;
+    }
     @media (max-width: 768px) {
       .wb-nav-bar {
         display: flex;
@@ -2148,6 +2229,14 @@
         justify-content: center;
         padding: 5px 8px;
         font-size: 12px;
+      }
+      .wb-float-return {
+        right: 12px;
+        bottom: 14px;
+        padding: 6px 8px 6px 6px;
+      }
+      .wb-float-return-reason {
+        display: none;
       }
     }
     [v-cloak] { display: none; }
@@ -2360,48 +2449,58 @@
 
     <!-- Primary Navigation Pill Bar (All 9 Modules Visible at a Glance) -->
     <nav class="wb-nav-bar" :aria-label="t('navAriaLabel', '功能板块导航')">
-      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'overview' }" @click="activeTab = 'overview'">
+      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'overview' }" @click="switchTab('overview')">
         <l-icon name="Compass" :size="15" />
         <span>{{ t('navOverview', '存档总览') }}</span>
       </button>
-      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'catalog' }" @click="activeTab = 'catalog'">
+      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'catalog' }" @click="switchTab('catalog')">
         <l-icon name="Sword" :size="15" />
         <span>{{ t('navCatalog', '装备与商人图鉴') }}</span>
       </button>
-      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'worldmap' }" @click="activeTab = 'worldmap'">
+      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'worldmap' }" @click="switchTab('worldmap')">
         <l-icon name="Map" :size="15" />
         <span>{{ t('navMap', '互动地图') }}</span>
         <span class="wb-nav-badge is-warn tabular">{{ mapRemainingCount }}</span>
       </button>
-      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'quests' }" @click="activeTab = 'quests'">
+      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'quests' }" @click="switchTab('quests')">
         <l-icon name="ScrollText" :size="15" />
         <span>{{ t('navQuests', '任务进度') }}</span>
         <span v-if="questStats.urgent > 0" class="wb-nav-badge is-err tabular">{{ questStats.urgent }}{{ t('badgeUrgentSuffix', ' 紧迫') }}</span>
       </button>
-      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'milestones' }" @click="activeTab = 'milestones'">
+      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'milestones' }" @click="switchTab('milestones')">
         <l-icon name="Sparkles" :size="15" />
         <span>{{ t('navMilestones', '永久增益 & 避坑') }}</span>
       </button>
-      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'inventory' }" @click="activeTab = 'inventory'">
+      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'inventory' }" @click="switchTab('inventory')">
         <l-icon name="Backpack" :size="15" />
         <span>{{ t('navInventory', '背包 & 对比') }}</span>
       </button>
-      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'loadout' }" @click="activeTab = 'loadout'">
+      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'loadout' }" @click="switchTab('loadout')">
         <l-icon name="Users" :size="15" />
         <span>{{ t('navLoadout', '智能 BD 规划') }}</span>
         <span v-if="loadoutConflicts.length > 0" class="wb-nav-badge is-err tabular">{{ loadoutConflicts.length }}{{ t('badgeConflictSuffix', ' 冲突') }}</span>
       </button>
-      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'story' }" @click="activeTab = 'story'">
+      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'story' }" @click="switchTab('story')">
         <l-icon name="HeartPulse" :size="15" />
         <span>{{ t('navStory', '剧情与好感') }}</span>
         <span v-if="storySummary.available && storySummary.queuedNights.length > 0" class="wb-nav-badge is-warn tabular">{{ t('badgeQueuePrefix', '队列 +') }}{{ storySummary.queuedNights.length }}</span>
       </button>
-      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'achievements' }" @click="activeTab = 'achievements'">
+      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'achievements' }" @click="switchTab('achievements')">
         <l-icon name="Trophy" :size="15" />
         <span>{{ t('navAchievements', '成就防漏') }}</span>
         <span v-if="pinnedAchievementsList.length > 0" class="wb-nav-badge is-gold tabular">★{{ pinnedAchievementsList.length }}</span>
       </button>
     </nav>
+
+    <!-- Floating Bottom-Right Return Pill (Shown Only After Explicit Cross-View Jumps) -->
+    <div v-if="activeJumpBanner && canNavBack" class="wb-float-return" role="region" :aria-label="t('returnBarBackBtn', '返回「{tab}」', { tab: navBackTabLabel })">
+      <button type="button" class="wb-float-return-btn" @click="goBackNav">
+        <l-icon name="ArrowLeft" :size="14" />
+        <span>{{ t('returnBarBackBtn', '返回「{tab}」', { tab: navBackTabLabel }) }}</span>
+      </button>
+      <span v-if="activeJumpBanner.reason" class="wb-float-return-reason" :title="activeJumpBanner.reason">{{ activeJumpBanner.reason }}</span>
+      <button type="button" class="wb-float-return-close" :title="t('returnBarDismiss', '隐藏')" :aria-label="t('returnBarDismiss', '隐藏')" @click="dismissJumpBanner">×</button>
+    </div>
 
     <!-- Primary Tab Panes -->
     <n-tabs v-model:value="activeTab" type="line" size="large" class="wb-tabs-headless" style="margin-bottom: 14px;">
@@ -2599,7 +2698,7 @@
                     :key="pm.id"
                     class="gate-miss-btn"
                     style="border-color:rgba(248,113,113,0.45);color:var(--tx-red);"
-                    @click="activeTab = 'milestones'"
+                    @click="jumpToMilestones('perma')"
                   >
                     {{ t('gatePermaPrefix', '★ 永久增益: {name} ↗', { name: LPermaBonus(pm).name }) }}
                   </button>
@@ -2607,7 +2706,7 @@
                     v-for="it in g.items.filter(x => !x.owned)"
                     :key="it.stats"
                     class="gate-miss-btn"
-                    @click="jumpToItem(it.zh)"
+                    @click="openItemDetail(it.stats || it.zh)"
                   >
                     ○ {{ LItemName(getCatalogItem(it.stats) || it) }} ↗
                   </button>
@@ -2631,8 +2730,8 @@
           <n-empty :description="t('emptyModeDesc', '当前处于纯图鉴空白规划模式（零持有记录，适合对照自身游戏手动勾选）')">
             <template #extra>
               <n-space justify="center" wrap>
-                <n-button type="primary" @click="activeTab = 'catalog'">{{ t('emptyBrowseCatalog', '浏览 {n} 件全装备与商人图鉴', { n: overviewStats.total }) }}</n-button>
-                <n-button secondary @click="activeTab = 'loadout'">{{ t('emptyOpenLoadout', '打开 4 人配装沙盘') }}</n-button>
+                <n-button type="primary" @click="switchTab('catalog')">{{ t('emptyBrowseCatalog', '浏览 {n} 件全装备与商人图鉴', { n: overviewStats.total }) }}</n-button>
+                <n-button secondary @click="switchTab('loadout')">{{ t('emptyOpenLoadout', '打开 4 人配装沙盘') }}</n-button>
                 <n-button v-if="hasStaticDemo" type="warning" secondary @click="toggleStaticSaveMode">{{ t('emptyLoadDemo', '载入示例荣誉存档预览') }}</n-button>
               </n-space>
             </template>
@@ -2962,8 +3061,8 @@
             :is-mobile="isMobile"
             :max-act-num="spoilerSafeMode ? spoilerCapAct : 99"
             @toggle-manual="(ev) => setManualCheck(ev.key, ev.val)"
-            @jump-item="(nm) => jumpToItem(nm)"
-            @jump-materials="() => { activeTab = 'milestones'; msSubView = 'materials'; }"
+            @jump-item="(nm) => openItemDetail(nm)"
+            @jump-materials="() => jumpToMilestones('materials')"
             @copy-coord="copyCoord"
           />
         </div>
@@ -3066,8 +3165,8 @@
                   :key="ri.id"
                   class="reward-chip"
                   :class="{ owned: ri.owned }"
-                  :title="t('questRewardJumpTip', '点击跳转图鉴：{name}', { name: LItemName(ri) })"
-                  @click="jumpToItem(LItemName(ri))"
+                  :title="t('questRewardDetailTip', '点击查看装备详情：{name}', { name: LItemName(ri) })"
+                  @click="openItemDetail(ri.id || LItemName(ri))"
                 >
                   <span class="mini-icon-box" style="width:20px;height:20px;border-radius:4px;" :class="'rarity-box-' + (ri.rarity || 'Common')">
                     <span v-if="ri.spr" class="mini-icon-img" style="width:18px;height:18px;" :style="getIconStyle(ri, 18)"></span>
@@ -3145,8 +3244,8 @@
                   :key="ri.id"
                   class="reward-chip"
                   :class="{ owned: ri.owned }"
-                  :title="t('questRewardJumpTip', '点击跳转图鉴：{name}', { name: LItemName(ri) })"
-                  @click="jumpToItem(LItemName(ri))"
+                  :title="t('questRewardDetailTip', '点击查看装备详情：{name}', { name: LItemName(ri) })"
+                  @click="openItemDetail(ri.id || LItemName(ri))"
                 >
                   <span class="mini-icon-box" style="width:20px;height:20px;border-radius:4px;" :class="'rarity-box-' + (ri.rarity || 'Common')">
                     <span v-if="ri.spr" class="mini-icon-img" style="width:18px;height:18px;" :style="getIconStyle(ri, 18)"></span>
@@ -3782,8 +3881,8 @@
                 <div
                   class="mini-icon-box"
                   :class="member.slots[sl.key] ? ('rarity-box-' + (getCatalogItem(member.slots[sl.key])?.rarity || 'Common')) : 'empty'"
-                  :title="member.slots[sl.key] ? t('bdSlotClickCatalog', '点击在图鉴查看：{name}', { name: LItemName(getCatalogItem(member.slots[sl.key])) || member.slots[sl.key] }) : t('bdSlotClickPick', '点击右侧挑选装备')"
-                  @click="member.slots[sl.key] ? jumpToItem(getCatalogItem(member.slots[sl.key])?.zh || member.slots[sl.key]) : openSlotPicker(mIdx, sl)"
+                  :title="member.slots[sl.key] ? t('bdSlotClickDetail', '点击查看装备详情：{name}', { name: LItemName(getCatalogItem(member.slots[sl.key])) || member.slots[sl.key] }) : t('bdSlotClickPick', '点击右侧挑选装备')"
+                  @click="member.slots[sl.key] ? openItemDetail(member.slots[sl.key]) : openSlotPicker(mIdx, sl)"
                 >
                   <span
                     v-if="member.slots[sl.key] && getCatalogItem(member.slots[sl.key])?.spr"
@@ -3891,7 +3990,8 @@
               v-for="row in bdMissingChecklist"
               :key="row.id"
               style="display:flex;align-items:center;gap:9px;background:var(--bg-inset);border:1px solid var(--bd-soft);border-radius:7px;padding:8px 10px;cursor:pointer;"
-              @click="jumpToItem(row.zh)"
+              :title="t('questRewardDetailTip', '点击查看装备详情：{name}', { name: LItemName(row) })"
+              @click="openItemDetail(row.id || row.zh)"
             >
               <div class="mini-icon-box" :class="'rarity-box-' + (row.rarity || 'Common')">
                 <span v-if="row.spr" class="mini-icon-img" :style="getIconStyle(row, 24)"></span>
@@ -4995,6 +5095,114 @@
       </div>
     </n-modal>
 
+    <!-- In-Place Item Detail Modal (Triggered by clicking gear in BD / Quests / Overview / Map / Inventory) -->
+    <n-modal
+      v-model:show="itemDetailModal.open"
+      preset="card"
+      :auto-focus="false"
+      style="width: 600px; max-width: 95vw;"
+    >
+      <template #header>
+        <div v-if="detailModalItem" style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <div class="item-icon-box" :class="'rarity-box-' + (detailModalItem.rarity || 'Common')" style="flex-shrink:0;">
+            <span v-if="detailModalItem.spr" class="item-icon-img" :style="getIconStyle(detailModalItem)"></span>
+            <span v-else class="item-icon-fallback">{{ (LSlot(detailModalItem.slot) || 'Gear').slice(0, 2) }}</span>
+            <span v-if="detailModalItem._own.owned || detailModalItem._manualDone" class="item-icon-chk" :title="t('itemIconChk', '已获取')">✓</span>
+          </div>
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <button class="ui-star" :class="{ on: detailModalItem.isCore }" :title="t('coreStarTitle', '切换是否为核心必拿')" @click="toggleCoreStar(detailModalItem)">
+                <svg width="15" height="15" viewBox="0 0 24 24" :fill="detailModalItem.isCore ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+              <span :class="'rarity-' + (detailModalItem.rarity || 'Common')" style="font-weight:700;font-size:16px;line-height:1.25;">{{ LItemName(detailModalItem) }}</span>
+              <span v-if="detailModalItem.isCore" class="ui-pill ui-pill-core">{{ t('coreTag', '核心') }}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px;font-size:12px;color:var(--tx-muted);" class="notranslate" translate="no">
+              <span class="ui-pill ui-pill-slot" style="padding:1px 6px;font-size:10.5px;">{{ LSlot(detailModalItem.slot) }}</span>
+              <span v-if="detailModalItem.rarity" :class="'rarity-' + detailModalItem.rarity" style="font-weight:600;">{{ LRarity(detailModalItem.rarity) }}</span>
+              <span v-if="lang === 'zh' && detailModalItem.en">{{ detailModalItem.en }}</span>
+              <a v-if="detailModalItem.en" class="wiki-lnk" :href="getWikiUrl(detailModalItem.en)" target="_blank" rel="noopener">Wiki ↗</a>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <div v-if="detailModalItem" style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="ui-pill ui-pill-slot">{{ LAct(detailModalItem.act) }} · {{ LRegion(detailModalItem.region) }}</span>
+            <span v-if="detailModalItem.gp" class="ui-pill ui-pill-gp tabular notranslate" translate="no">{{ detailModalItem.gp }} gp</span>
+          </div>
+          <div>
+            <span v-if="detailModalItem._own.owned" class="ui-pill ui-pill-done">✓ {{ detailModalItem._own.owners.map(o => LOwner(o)).join(', ') }}</span>
+            <span v-else-if="detailModalItem._manualDone" class="ui-pill ui-pill-done">{{ t('pillManualDone', '✓ 手动') }}</span>
+            <span v-else-if="detailModalItem._own.world.length > 0" class="ui-pill ui-pill-world">{{ t('pillWorld', '● 世界已刷出') }}</span>
+            <span v-else class="ui-pill ui-pill-miss">{{ t('pillMiss', '未获取') }}</span>
+          </div>
+        </div>
+
+        <div class="meta-row" style="margin-bottom:0;">
+          <span class="meta-k meta-k-src">{{ t('metaSource', '出处') }}</span>
+          <span style="color:var(--tx-gold);font-size:13px;line-height:1.55;">{{ LItemMeta(detailModalItem).source }}</span>
+          <coord-badge kind="item" :item-id="detailModalItem.id" :coords="detailModalItem.coords" :title="LItemName(detailModalItem)" :act="detailModalItem.act" :source="LItemMeta(detailModalItem).source" />
+        </div>
+
+        <div v-if="detailModalItem.vendors && detailModalItem.vendors.length > 0" class="meta-row" style="margin-bottom:0;align-items:center;">
+          <span class="meta-k" style="background:rgba(212,167,84,0.14);color:var(--tx-gold-hi);border:1px solid rgba(212,167,84,0.34);margin-top:0;">{{ t('itemDetailVendorLabel', '商人') }}</span>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;">
+            <span v-for="vd in detailModalItem.vendors" :key="vd.act + vd.vendor" class="ui-pill ui-pill-slot">{{ LAct(vd.act) }} · {{ LVendor(vd.vendor) }}</span>
+          </div>
+        </div>
+
+        <div v-if="LItemMeta(detailModalItem).effect" class="meta-row" style="margin-bottom:0;">
+          <span class="meta-k meta-k-fx">{{ t('metaEffect', '词条') }}</span>
+          <span style="color:var(--tx-body);font-size:13px;line-height:1.55;" v-html="formatEffectHtml(LItemMeta(detailModalItem).effect)"></span>
+        </div>
+
+        <div v-if="detailModalItem.spells && detailModalItem.spells.length > 0" class="meta-row" style="margin-bottom:0;align-items:center;">
+          <span class="meta-k" style="background:rgba(139,92,246,0.16);color:var(--tx-purple);border:1px solid rgba(167,139,250,0.36);margin-top:0;">{{ t('metaSpell', '法术') }}</span>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
+            <span
+              v-for="sp in detailModalItem.spells"
+              :key="sp.name"
+              class="spell-chip"
+              @mouseenter="showSpellTip($event, LSpell(sp))"
+              @mouseleave="hideSpellTip"
+              @click.stop="toggleSpellTip($event, LSpell(sp))"
+            >✦ {{ LSpell(sp).name }}</span>
+          </div>
+        </div>
+
+        <div v-if="LItemMeta(detailModalItem).desc" class="lore-txt" style="margin-top:2px;">{{ LItemMeta(detailModalItem).desc }}</div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px solid var(--bd-soft);">
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
+            <span v-for="tg in detailModalItem.tags" :key="tg" class="ui-tag" style="margin:0;">{{ LTag(tg) }}</span>
+            <button class="ui-edit-btn" style="margin-left:4px;" @click="openTagModal(detailModalItem)">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+              {{ t('catEditTags', '编辑标注') }}
+            </button>
+          </div>
+          <span class="mono" style="color:var(--tx-dim);font-size:11px;">{{ detailModalItem.id }}</span>
+        </div>
+      </div>
+
+      <template #footer>
+        <div v-if="detailModalItem" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;width:100%;">
+          <div>
+            <label v-if="!detailModalItem._own.owned" class="ui-chk">
+              <input type="checkbox" :checked="detailModalItem._manualDone" @change="setManualCheck('cat:' + detailModalItem.id, $event.target.checked)" />
+              {{ t('markedManually', '手动标记已拿') }}
+            </label>
+          </div>
+          <n-space :size="8">
+            <n-button size="small" secondary @click="jumpFromDetailToCatalog">{{ t('itemDetailOpenCatalog', '去图鉴查看 ↗') }}</n-button>
+            <n-button size="small" type="primary" @click="itemDetailModal.open = false">{{ t('itemDetailClose', '关闭') }}</n-button>
+          </n-space>
+        </div>
+      </template>
+    </n-modal>
+
     <!-- Tag / Source / Effect Editor Modal -->
     <n-modal v-model:show="modal.open" preset="card" :title="t('modalTagTitle', '编辑装备标注：{name}', { name: lang === 'en' ? (modal.en || modal.zh) : modal.zh })" style="width: 580px; max-width: 95vw;">
       <div class="mono" style="color:var(--tx-muted);margin-bottom:12px;">{{ modal.id }}</div>
@@ -5057,8 +5265,8 @@
         :is-mobile="isMobile"
         :max-act-num="spoilerSafeMode ? spoilerCapAct : 99"
         @toggle-manual="(ev) => setManualCheck(ev.key, ev.val)"
-        @jump-item="(nm) => { mapModal.open = false; jumpToItem(nm); }"
-        @jump-materials="() => { mapModal.open = false; activeTab = 'milestones'; msSubView = 'materials'; }"
+        @jump-item="(nm) => { mapModal.open = false; openItemDetail(nm); }"
+        @jump-materials="() => { mapModal.open = false; jumpToMilestones('materials'); }"
         @copy-coord="copyCoord"
       />
     </n-modal>
@@ -5664,7 +5872,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.4.3";
+  const APP_FALLBACK_VERSION = "2.5.0";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -5805,15 +6013,7 @@
     GOB_Pens_Dagger: { mapId: "wld_goblin_int", x: 342, y: -12 },
     GOB_Pens_BeastmasterAmulet: { mapId: "wld_goblin_int", x: 342, y: -12 },
     GOB_DrowCommander_Amulet: { mapId: "wld_goblin_int", x: 342, y: -12 },
-    MAG_BG_OfTheBanshee_Bow: { mapId: "wld_underdark", x: -28, y: -210 },
-    MAG_Colossal_Greatsword: { mapId: "wld_underdark", x: -28, y: -210 },
-    MAG_Radiant_Radiating_Hammer: { mapId: "wld_underdark", x: -28, y: -210 },
     UND_DuergarRaft_GruesomeHammer: { mapId: "wld_underdark", x: -28, y: -210 },
-    MAG_Fire_IncreasePiercingDamageToBurning_HandCrossbow: { mapId: "wld_grymforge", x: -650, y: 440 },
-    MAG_Gish_PsychicDamageBonusWhileConcentrating_Ring: { mapId: "cre_creche", x: 1355, y: -675 },
-    MAG_Frost_IceSurfaceProneImmunity_Boots: { mapId: "cre_creche", x: 1355, y: -675 },
-    MAG_Thunder_Reverberation_Gloves: { mapId: "cre_creche", x: 1355, y: -675 },
-    MAG_ElementalGish_CantripBooster_Amulet: { mapId: "cre_creche", x: 1355, y: -675 },
     MAG_BlackTentacle_Amulet: { mapId: "scl_hospital", x: 50, y: -950 },
     MAG_SHA_SeluneBlessing_Spear: { mapId: "scl_shar", x: -748, y: -915 },
     UNI_DarkJusticiarArmor_HalfPlate: { mapId: "scl_shar", x: -748, y: -915 },
@@ -6949,6 +7149,179 @@
       }
 
       const activeTab = ref("overview");
+      const navBackStack = ref([]);
+      const activeJumpBanner = ref(null);
+      let navSeqCounter = 0;
+      let currentNavSeq = 0;
+      const TAB_TITLES = {
+        overview: { key: "navOverview", fallback: "存档总览" },
+        catalog: { key: "navCatalog", fallback: "装备与商人图鉴" },
+        worldmap: { key: "navMap", fallback: "互动地图" },
+        quests: { key: "navQuests", fallback: "任务进度" },
+        milestones: { key: "navMilestones", fallback: "永久增益 & 避坑" },
+        inventory: { key: "navInventory", fallback: "背包 & 对比" },
+        loadout: { key: "navLoadout", fallback: "智能 BD 规划" },
+        story: { key: "navStory", fallback: "剧情与好感" },
+        achievements: { key: "navAchievements", fallback: "成就防漏" }
+      };
+      function getTabLabel(tabKey) {
+        const m = TAB_TITLES[tabKey];
+        return m ? t(m.key, m.fallback) : String(tabKey || "");
+      }
+      const canNavBack = computed(() => navBackStack.value.length > 0);
+      const navBackTabLabel = computed(() => {
+        const last = navBackStack.value[navBackStack.value.length - 1];
+        return last && last.snap ? getTabLabel(last.snap.tab) : "";
+      });
+      function captureNavSnapshot(scrollOverride = null) {
+        return {
+          tab: activeTab.value,
+          scrollY: scrollOverride !== null ? scrollOverride : (window.scrollY || document.documentElement.scrollTop || 0),
+          msSubView: msSubView.value,
+          achSubView: achSubView.value,
+          loadoutStage: loadoutStage.value,
+          catalog: {
+            activeAct: activeAct.value,
+            filterRegion: filterRegion.value,
+            filterTag: filterTag.value,
+            filterTier: filterTier.value,
+            filterSlot: filterSlot.value,
+            filterOwn: filterOwn.value,
+            filterKeyword: filterKeyword.value,
+            catalogViewMode: catalogViewMode.value,
+            filterBdOnly: filterBdOnly.value
+          }
+        };
+      }
+      function restoreNavSnapshot(snap, jumpBanner) {
+        if (!snap) return;
+        hideSpellTip();
+        if (mapModal && mapModal.open) mapModal.open = false;
+        if (slotPicker && slotPicker.open) slotPicker.open = false;
+        if (itemDetailModal && itemDetailModal.open) itemDetailModal.open = false;
+        if (snap.msSubView) msSubView.value = snap.msSubView;
+        if (snap.achSubView) achSubView.value = snap.achSubView;
+        if (snap.loadoutStage && ["Act 1", "Act 2", "Act 3"].includes(snap.loadoutStage)) {
+          loadoutStage.value = snap.loadoutStage;
+        }
+        if (snap.catalog) {
+          activeAct.value = snap.catalog.activeAct || "ALL";
+          filterRegion.value = snap.catalog.filterRegion || "ALL";
+          filterTag.value = snap.catalog.filterTag || "ALL";
+          filterTier.value = snap.catalog.filterTier || "ALL";
+          filterSlot.value = snap.catalog.filterSlot || "ALL";
+          filterOwn.value = snap.catalog.filterOwn || "ALL";
+          filterKeyword.value = snap.catalog.filterKeyword || "";
+          catalogViewMode.value = snap.catalog.catalogViewMode || "region";
+          filterBdOnly.value = !!snap.catalog.filterBdOnly;
+        }
+        activeTab.value = snap.tab || "overview";
+        activeJumpBanner.value = jumpBanner ? { ...jumpBanner } : null;
+        const targetY = Number(snap.scrollY) || 0;
+        nextTick(() => {
+          requestAnimationFrame(() => window.scrollTo({ top: targetY, behavior: "auto" }));
+        });
+      }
+      function replaceCurrentNavState() {
+        try {
+          window.history.replaceState({
+            wbSeq: currentNavSeq,
+            snap: captureNavSnapshot(),
+            jumpBanner: activeJumpBanner.value ? { ...activeJumpBanner.value } : null
+          }, "");
+        } catch {}
+      }
+      function setTabSilently(tab) {
+        activeTab.value = tab;
+        replaceCurrentNavState();
+      }
+      function commitNavTransition(applyTargetFn, opts = {}) {
+        const prevSnap = captureNavSnapshot();
+        const prevSeq = currentNavSeq;
+        try {
+          window.history.replaceState({
+            wbSeq: prevSeq,
+            snap: prevSnap,
+            jumpBanner: activeJumpBanner.value ? { ...activeJumpBanner.value } : null
+          }, "");
+        } catch {}
+        const stack = navBackStack.value.slice();
+        stack.push({ wbSeq: prevSeq, snap: prevSnap });
+        if (stack.length > 30) stack.shift();
+        navBackStack.value = stack;
+        if (typeof applyTargetFn === "function") applyTargetFn();
+        activeJumpBanner.value = opts.jumpReason ? { fromTab: prevSnap.tab, reason: opts.jumpReason } : null;
+        navSeqCounter += 1;
+        currentNavSeq = navSeqCounter;
+        const nextSnap = captureNavSnapshot(opts.scrollToTop ? 0 : null);
+        try {
+          window.history.pushState({
+            wbSeq: currentNavSeq,
+            snap: nextSnap,
+            jumpBanner: activeJumpBanner.value ? { ...activeJumpBanner.value } : null
+          }, "");
+        } catch {}
+        if (opts.scrollToTop) {
+          nextTick(() => window.scrollTo({ top: 0, behavior: "auto" }));
+        }
+      }
+      function switchTab(tab) {
+        if (!tab || tab === activeTab.value) return;
+        commitNavTransition(() => { activeTab.value = tab; }, { scrollToTop: false });
+      }
+      function jumpToMilestones(subView = "perma") {
+        const reason = subView === "materials"
+          ? t("returnBarJumpMaterials", "查看重要材料坐标")
+          : t("returnBarJumpPerma", "查看永久增益");
+        commitNavTransition(() => {
+          msSubView.value = subView;
+          activeTab.value = "milestones";
+        }, { jumpReason: reason, scrollToTop: true });
+      }
+      function dismissJumpBanner() {
+        activeJumpBanner.value = null;
+        replaceCurrentNavState();
+      }
+      function onPopState(ev) {
+        const st = ev && ev.state;
+        if (!st || typeof st.wbSeq !== "number" || !st.snap) return;
+        const targetSeq = st.wbSeq;
+        if (targetSeq <= currentNavSeq) {
+          const idx = navBackStack.value.findIndex(x => x.wbSeq === targetSeq);
+          if (idx >= 0) navBackStack.value = navBackStack.value.slice(0, idx);
+          else if (targetSeq === 0) navBackStack.value = [];
+        } else {
+          const prevSnap = captureNavSnapshot();
+          const stack = navBackStack.value.slice();
+          if (!stack.some(x => x.wbSeq === currentNavSeq)) {
+            stack.push({ wbSeq: currentNavSeq, snap: prevSnap });
+            if (stack.length > 30) stack.shift();
+          }
+          navBackStack.value = stack;
+        }
+        currentNavSeq = targetSeq;
+        restoreNavSnapshot(st.snap, st.jumpBanner);
+      }
+      function goBackNav() {
+        if (navBackStack.value.length === 0) return;
+        const target = navBackStack.value[navBackStack.value.length - 1];
+        const prevSeq = currentNavSeq;
+        if (window.history && window.history.state && typeof window.history.state.wbSeq === "number" && currentNavSeq > 0) {
+          window.history.back();
+          setTimeout(() => {
+            if (currentNavSeq === prevSeq && navBackStack.value.length > 0) {
+              const popped = navBackStack.value[navBackStack.value.length - 1];
+              navBackStack.value = navBackStack.value.slice(0, -1);
+              currentNavSeq = popped.wbSeq;
+              restoreNavSnapshot(popped.snap, null);
+            }
+          }, 120);
+        } else {
+          navBackStack.value = navBackStack.value.slice(0, -1);
+          currentNavSeq = target.wbSeq;
+          restoreNavSnapshot(target.snap, null);
+        }
+      }
       const catalogViewMode = ref("region");
       const showExtraMeta = ref(false);
       const filterBdOnly = ref(false);
@@ -7379,10 +7752,12 @@
       }
 
       function jumpToAct(actName) {
-        activeAct.value = actName;
-        filterRegion.value = "ALL";
-        expandedRegions.value = groupedCatalog.value.slice(0, 2).map(g => g.region);
-        activeTab.value = "catalog";
+        commitNavTransition(() => {
+          activeAct.value = actName;
+          filterRegion.value = "ALL";
+          expandedRegions.value = groupedCatalog.value.slice(0, 2).map(g => g.region);
+          activeTab.value = "catalog";
+        }, { jumpReason: t("returnBarJumpAct", "已切换至：{act}", { act: LAct(actName) }), scrollToTop: true });
       }
 
       const regionFilterOptions = computed(() => {
@@ -7539,7 +7914,7 @@
         const byId = Object.fromEntries(maps.map(m => [m.id, m]));
         const pins = [];
 
-        // 1. Equipment coordinates (307 catalog items)
+        // 1. Equipment coordinates (335 catalog items)
         effectiveCatalog.value.forEach(it => {
           if (!it.coords || !isActWithinSpoilerCap(it.act)) return;
           const ov = PIN_MAP_OVERRIDES[it.id] || null;
@@ -7788,16 +8163,56 @@
       }
 
       function jumpToItem(keyword) {
-        filterBdOnly.value = false;
-        activeAct.value = "ALL";
-        filterRegion.value = "ALL";
-        filterTag.value = "ALL";
-        filterTier.value = "ALL";
-        filterSlot.value = "ALL";
-        filterOwn.value = "ALL";
-        catalogViewMode.value = "region";
-        filterKeyword.value = keyword || "";
-        activeTab.value = "catalog";
+        const kw = keyword || "";
+        const hit = catalog.value.find(x => x.id === kw || x.zh === kw || (x.en && x.en.toLowerCase() === kw.toLowerCase()));
+        const dispKw = hit ? LItemName(hit) : kw;
+        const searchKw = hit ? (hit.zh || kw) : kw;
+        commitNavTransition(() => {
+          filterBdOnly.value = false;
+          activeAct.value = "ALL";
+          filterRegion.value = "ALL";
+          filterTag.value = "ALL";
+          filterTier.value = "ALL";
+          filterSlot.value = "ALL";
+          filterOwn.value = "ALL";
+          catalogViewMode.value = "region";
+          filterKeyword.value = searchKw;
+          activeTab.value = "catalog";
+        }, { jumpReason: dispKw ? t("returnBarJumpItem", "已定位装备：{kw}", { kw: dispKw }) : "", scrollToTop: true });
+      }
+
+      const itemDetailModal = reactive({ open: false, itemId: "" });
+      const detailModalItem = computed(() => {
+        if (!itemDetailModal.open || !itemDetailModal.itemId) return null;
+        return catalogById.value.get(itemDetailModal.itemId) || null;
+      });
+      function findCatalogItemByKey(idOrName) {
+        const key = String(idOrName || "").trim();
+        if (!key) return null;
+        const byId = catalogById.value.get(key);
+        if (byId) return byId;
+        const low = key.toLowerCase();
+        return effectiveCatalog.value.find(x =>
+          x.zh === key ||
+          (x.en && x.en.toLowerCase() === low) ||
+          LItemName(x).toLowerCase() === low
+        ) || null;
+      }
+      function openItemDetail(idOrName) {
+        const hit = findCatalogItemByKey(idOrName);
+        if (!hit) {
+          jumpToItem(idOrName);
+          return;
+        }
+        hideSpellTip();
+        itemDetailModal.itemId = hit.id;
+        itemDetailModal.open = true;
+      }
+      function jumpFromDetailToCatalog() {
+        const it = detailModalItem.value;
+        if (!it) return;
+        itemDetailModal.open = false;
+        jumpToItem(it.zh || it.en || it.id);
       }
 
       const evaluatedGates = computed(() => {
@@ -8289,8 +8704,8 @@
               children.push(h("span", {
                 class: rCls,
                 style: catIt ? "font-weight:700;cursor:pointer;text-decoration:underline dotted rgba(212,167,84,0.45);text-underline-offset:3px;" : "font-weight:700;",
-                title: catIt ? t("itemClickInspect", "点击跳转图鉴查看详情") : "",
-                onClick: catIt ? () => jumpToItem(LItemName(catIt)) : undefined
+                title: catIt ? t("itemClickDetail", "点击查看装备详情") : "",
+                onClick: catIt ? () => openItemDetail(catIt.id) : undefined
               }, dispName));
               return h("div", { style: "display:inline-flex;align-items:center;gap:7px;" }, children);
             }
@@ -9238,12 +9653,14 @@
       });
 
       function jumpToCatalogBdMissing() {
-        activeAct.value = "ALL";
-        resetCatalogFilters();
-        filterBdOnly.value = true;
-        filterOwn.value = "MISSING";
-        catalogViewMode.value = "region";
-        activeTab.value = "catalog";
+        commitNavTransition(() => {
+          activeAct.value = "ALL";
+          resetCatalogFilters();
+          filterBdOnly.value = true;
+          filterOwn.value = "MISSING";
+          catalogViewMode.value = "region";
+          activeTab.value = "catalog";
+        }, { jumpReason: t("returnBarJumpBdMissing", "已筛选：本队 BD 未入手装备"), scrollToTop: true });
       }
 
       function persistLoadout() {
@@ -10290,6 +10707,8 @@
         window.addEventListener("resize", onViewportResize);
         window.addEventListener("scroll", hideSpellTip, true);
         window.addEventListener("click", hideSpellTip);
+        window.addEventListener("popstate", onPopState);
+        replaceCurrentNavState();
         if (loadoutParty.every(m => !m.slots || Object.keys(m.slots).length === 0)) {
           const usedInit = new Set();
           loadoutParty.forEach((m, idx) => {
@@ -10383,7 +10802,7 @@
             if (rsr.ok) storyRomanceDb.value = await rsr.json();
           } catch {}
         }
-        activeTab.value = "catalog";
+        setTabSilently("catalog");
       });
 
       onUnmounted(() => {
@@ -10391,6 +10810,7 @@
         window.removeEventListener("resize", onViewportResize);
         window.removeEventListener("scroll", hideSpellTip, true);
         window.removeEventListener("click", hideSpellTip);
+        window.removeEventListener("popstate", onPopState);
       });
 
       function LItemMeta(it) {
@@ -10662,7 +11082,10 @@
         isDiagReplay, diagReplayMeta, lastDiagError, importDiagFileRef,
         exportDiagnosticBundle, triggerImportDiag, onImportDiagFile, exitDiagReplay,
         LOADOUT_SLOTS, catalog, catalogViewMode, showExtraMeta, filterBdOnly, loadoutDemandIds, spellTip, isLive, loadingSave, forceLoading, saves, selectedSavePath, currentSave, thumbUrl,
-        manualChecks, activeTab, activeAct, filterRegion, filterTag, filterTier, filterSlot,
+        manualChecks, activeTab, navBackStack, activeJumpBanner, canNavBack, navBackTabLabel,
+        switchTab, goBackNav, dismissJumpBanner, jumpToMilestones,
+        itemDetailModal, detailModalItem, openItemDetail, jumpFromDetailToCatalog,
+        activeAct, filterRegion, filterTag, filterTier, filterSlot,
         filterOwn, filterKeyword, expandedRegions, expandedVendors, allExpanded, importFileRef, importLoadoutFileRef,
         loadoutParty, loadoutStage, bdSheetOpen, tierGuideOpen, permaCalcMode, permaPlan,
         buildsDb, teamPresetsList, buildSelectOptions, playableParty, getBuildById, getCatalogItem, getMemberPermSpec,

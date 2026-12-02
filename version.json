@@ -1,24 +1,34 @@
 {
-    "version":  "2.4.3",
-    "tag":  "v2.4.3",
-    "releasedAt":  "2026-12-02",
+    "version":  "2.5.0",
+    "tag":  "v2.5.0",
+    "releasedAt":  "2026-12-03",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "手机端弹窗溢出回归修复、任务长标签折行与全宽导航条",
-    "titleEn":  "Mobile Modal Containment Hotfix, Wrapping Quest Pills \u0026 Full-Width Nav",
+    "title":  "全图鉴装备出处与暗坑核实修订、新增 28 处地图坐标及就地详情弹窗 / 返回交互重构",
+    "titleEn":  "Full Gear Source \u0026 Trap Verification Audit, 28 New Map Coordinates \u0026 In-Place Detail Modal / Return UX",
     "highlights":  [
-                       "修复手机端弹窗（`v2.4.2` 引入的 `max-height: 90dvh` 强行裁切导致内容与底部按钮超出白底卡片之外的回归问题），恢复 Naive UI 原生整卡外层滚动包裹同时保留标题与 `×` 关闭按钮单行对齐。",
-                       "修复手机端 `.ui-pill` 长警示标签（如尼讷救人 41 字截止提示）因 `white-space: nowrap` 把页面撑出约 470px 导致整页右侧出现灰色留白带的问题，在移动端允许 `.ui-pill` 自动换行并开启 `overflow-x: clip`。",
-                       "将手机端顶部 9 项导航栏由单行横向隐藏滚动恢复为全宽弹性换行网格（`flex: 1 1 auto`），全部板块同屏可见且每行左右齐边铺满。"
+                       "全面核实并修正第 1～3 幕装备出处、商人清单与地图定位（含「破空者」「奥术祝福法杖」「不羁库席戈之衣 / 抵御之戒」「涟漪之力锁甲」「发光手套」「暮光戒指」「静待良机」「东倒西歪」「剥皮者」「奥术力场之弩」「发光盾牌」「翼猫颈圈」「清晨面纱 / 孢子守护者护甲」商人归属及 `Flawed Helldusk` 正式定名等）。",
+                       "为「密斯特拉的优雅」（平庸宝箱餐具伪装）、「月泪坠饰」（雕像祷词防炸）、弗格·德罗戈（勿带白毛影心靠近）、「蔽影戒指」（灭尽火把刷怪）、「沾污护符」「烙印护符」「苍白橡树」「奇异的牛」等易漏装备补齐暗坑与互斥避坑提示，并新增 28 处实测坐标（带坐标装备增至 `335` 件，全地图总标点 `371` 处）。",
+                       "重构 BD 规划、任务奖励、存档总览、背包表格与地图的装备点击交互为**就地装备详情弹窗**（直接查看出处、词条、法术、坐标定位与标记已拿，并附「去图鉴查看 ↗」），查阅完零跳转直接关闭回到原位。",
+                       "移除全局导航栏内引起跳动的返回按钮；显式跨页跳转后改为在右下角显示独立**悬浮返回胶囊**，并接入浏览器 `History API`（`pushState` / `popstate`），点击浏览器返回键、鼠标侧键或手机侧滑准确回到站内上一页与原滚动位置。"
                    ],
     "highlightsEn":  [
-                         "Fixed the mobile modal overflow regression from v2.4.2 where `max-height: 90dvh` caused card bodies and footer buttons to spill outside the modal background, restoring Naive UI native full-card outer scrolling while keeping single-row title + close (`×`) headers.",
-                         "Fixed horizontal mobile viewport overflow caused by long `.ui-pill` warning badges (such as Nere\u0027s cutoff pill) using `white-space: nowrap`, enabling responsive pill wrapping and `overflow-x: clip` to remove the right-side grey gutter.",
-                         "Restored the mobile 9-tab navigation bar from clipped horizontal scrolling to a full-width wrapping pill grid (`flex: 1 1 auto`) so all tabs remain visible and flush edge-to-edge."
+                         "Audited and corrected Act 1–3 gear sources, merchant inventories, and coordinates against game data and bg3.wiki (including Skybreaker, Staff of Arcane Blessing, Armour of Uninhibited Kushigo / Bracing Band via Sergeant Thrinn, Rippling Force Mail, Luminous Gloves, Ring of Twilight, Bided Time, Punch-Drunk Bastard, The Skinburster, Glowing Shield, Tressym Collar, Mystic Carrion vendor fixes, and official Flawed Helldusk English names).",
+                         "Added disguise, trap, and choice pitfall warnings (Chest of the Mundane cutlery disguise on Mystra\u0027s Grace, Moondrop Pendant prayer sheet trap, Ferg Drogher white-haired Shadowheart lockout, Shadow-Cloaked Ring torch trigger, Tarnished Charm, Amulet of Branding, Pale Oak) and expanded verified gear coordinates from 307 to 335 (371 total map pins).",
+                         "Upgraded gear clicks in Build Planner, Quests, Overview, Inventory, and World Map to open an **in-place Item Detail Modal** (showing full source, trap notes, map jump, effects, spells, tags, owned toggles, and an explicit View in Catalog action) without leaving your active view.",
+                         "Removed the back button from the global navigation bar to prevent layout shifts, added a bottom-right **floating Return pill** for explicit cross-tab jumps, and wired History API (`pushState` / `popstate`) so browser Back, mouse side buttons, and mobile swipe-back restore the previous tab and scroll offset instead of leaving the site."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.4.3",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.4.3/bg3-save-workbench-v2.4.3-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.5.0",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.5.0/bg3-save-workbench-v2.5.0-win.zip",
     "history":  [
+                    {
+                        "version":  "2.5.0",
+                        "date":  "2026-12-03",
+                        "title":  "全图鉴装备出处与暗坑核实修订、新增 28 处地图坐标及就地详情弹窗 / 返回交互重构",
+                        "titleEn":  "Full Gear Source \u0026 Trap Verification Audit, 28 New Map Coordinates \u0026 In-Place Detail Modal / Return UX",
+                        "summary":  "全面核实修正全三幕装备出处、商人归属与暗坑陷阱说明（坐标增至 335 处/371 标点），并将跨页点装重构为就地详情弹窗、右下角悬浮返回胶囊与浏览器 History 返回同步。",
+                        "summaryEn":  "Audited and fixed Act 1-3 gear sources, vendor lists, and disguise/trap notes (335 gear coords / 371 map pins), and upgraded cross-tab gear inspection to an in-place detail modal, floating return pill, and browser History back-navigation sync."
+                    },
                     {
                         "version":  "2.4.3",
                         "date":  "2026-12-02",
@@ -191,18 +201,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  589077,
-                      "sha256":  "79612641d682538cd5939889d06db098ea9465b10fca7677d70ba3c71698d193"
+                      "size":  609824,
+                      "sha256":  "224d943524bcad5e0d8b04704df852893883bd06fd0b33507b6625f3795bfad9"
                   },
                   {
                       "path":  "README.md",
                       "size":  14232,
-                      "sha256":  "ed14abd64c490dcdfb2f79a5aef9b9b8f18d257deef8e9bae62f9f404876e0c2"
+                      "sha256":  "ce07415cff24ece3426a956e1a525fbb95cc766a5b74d4992f68405a8eab13f2"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  13542,
-                      "sha256":  "4e88b0f2260e774f9249b2e13e0c4b5adbdb647444ac615580e6b54a909cf7f1"
+                      "sha256":  "30dc154d6541686e7f483ce65b605e2b33da4d05eb5a3e72aecf99f706d07127"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
@@ -236,8 +246,8 @@
                   },
                   {
                       "path":  "data/catalog.js",
-                      "size":  688669,
-                      "sha256":  "eb67fc20ade1b2364868dc2206b8821582d2852d6f932defcc7ceada83880239"
+                      "size":  695874,
+                      "sha256":  "e8b20a7a36a6dee7aeb057de4a5c2eeb28f467f515b7fbc5644a8201574ebc9b"
                   },
                   {
                       "path":  "data/demo_snapshot.js",
@@ -261,18 +271,18 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  1090365,
-                      "sha256":  "22dff37e3eff1a78748ba7f35c523f4f642428e83d5564a9587abacd6bf35acc"
+                      "size":  1096049,
+                      "sha256":  "b8a70299277b8210e6cc1a5a9144f695f6c0226148e687aa0b586fbc45ce32ad"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  1090339,
-                      "sha256":  "4c7b3555dda650d90d48ba8247b1ac501f3244f4bd50bbf23a09bc882591c35d"
+                      "size":  1096023,
+                      "sha256":  "0107bc3537fc41075892401ed7e2474ff26ea10aa1351204aa93c2ab68175d7b"
                   },
                   {
                       "path":  "data/item_catalog.json",
-                      "size":  688643,
-                      "sha256":  "3e1d29ffd8878eaadef6509f4def64ca5f189930ac03259be5955b3a611c7791"
+                      "size":  695848,
+                      "sha256":  "5259fa7f380518e25d8fc3c95420076f55306c88edc24b37bca849883348bd58"
                   },
                   {
                       "path":  "data/items_sprite.jpg",

@@ -58,6 +58,21 @@
                "navMilestones":  "Perma Buffs \u0026 Tips",
                "navInventory":  "Inventory \u0026 Diff",
                "navLoadout":  "Build Planner",
+               "navBackShort":  "Back",
+               "navBackTitle":  "Back to {tab}",
+               "returnBarBackBtn":  "Back to {tab}",
+               "returnBarJumpItem":  "Located: {kw}",
+               "returnBarJumpBdMissing":  "Filtered: Party Build Missing Gear",
+               "returnBarJumpAct":  "Act Filter: {act}",
+               "returnBarJumpPerma":  "Viewing Permanent Buffs",
+               "returnBarJumpMaterials":  "Viewing Key Material Locations",
+               "returnBarDismiss":  "Dismiss",
+               "questRewardDetailTip":  "Click to view item details: {name}",
+               "bdSlotClickDetail":  "Click to view item details: {name}",
+               "itemClickDetail":  "Click to view item details",
+               "itemDetailVendorLabel":  "Vendor",
+               "itemDetailOpenCatalog":  "View in Catalog ↗",
+               "itemDetailClose":  "Close",
                "navStory":  "Story \u0026 Approvals",
                "navAchievements":  "Achievements",
                "navUrgentSuffix":  "{n} Urgent",
@@ -5892,7 +5907,7 @@
                   "MAG_PHB_Ring_Of_Protection":  {
                                                      "effect":  "+1 Armour Class; +1 to all Saving Throws.",
                                                      "desc":  "Delicate ward motifs—bucklers, wards, crests, roundels, targes, and buffers—are finely etched into the band.",
-                                                     "source":  "Act 1 · Emerald Grove: Reward from Mol for completing \u0027Steal the Sacred Idol\u0027",
+                                                     "source":  "Act 1 · Emerald Grove: Reward from Mol for \"Steal the Sacred Idol\" (⚠️ Sequence Trap: expose Kagha to stop the rite BEFORE stealing the idol, and turn it in BEFORE the tiefling party)",
                                                      "tierNote":  ""
                                                  },
                   "UNI_DarkUrge_Bhaal_Cloak":  {
@@ -5946,7 +5961,7 @@
                   "DEN_FaithwardenStaff":  {
                                                "effect":  "1d6 Bludgeoning (+1); grants spell: Faithwarden\u0027s Vines (WIS); Faithwarden\u0027s Stride: Immune to druid vines and Difficult Terrain from vines.",
                                                "desc":  "Oak staves infused with Silvanus\u0027 power, bestowed upon Faithwardens sworn to defend the wilds.",
-                                               "source":  "Act 1 · Emerald Grove: Reward from Rath after exposing Kagha and the Shadow Druids",
+                                               "source":  "Act 1 · Emerald Grove: Awarded after exposing the Shadow Druids and convincing Kagha to repent (⚠️ Druid-only main character reward; must finish Investigate Kagha before killing the goblin leaders)",
                                                "tierNote":  ""
                                            },
                   "MAG_Healer_HealSelfPoisonWeapon_Amulet":  {
@@ -5964,7 +5979,7 @@
                   "DEN_CapturedGoblin_MurderDagger":  {
                                                           "effect":  "1d4 Piercing (+1); +1 Weapon Enchantment; Lethal Slumber: Deals an extra 1d4 Necrotic damage to Prone or Sleeping targets.",
                                                           "desc":  "A slender, wicked blade balanced to slip cleanly between an unsuspecting victim\u0027s ribs.",
-                                                          "source":  "Act 1 · Emerald Grove: Goblin prisoner Sazza / Grove loot",
+                                                          "source":  "Act 1 · Emerald Grove -\u003e Shattered Sanctum: Free Sazza from her cage and speak to her again in Minthara\u0027s chamber (or loot her)",
                                                           "tierNote":  ""
                                                       },
                   "ORI_Wyll_Infernal_Robe":  {
@@ -6054,7 +6069,7 @@
                   "MAG_Healer_HealSelf_Helmet":  {
                                                      "effect":  "Highest Tribute: When you heal another creature, you regain 1d6 Hit Points.",
                                                      "desc":  "Forged by a druid to honour the noble stag that gave its life to save her.",
-                                                     "source":  "Act 1 · Emerald Grove: Reward pouch from Zevlor after exposing Kagha or saving the tieflings",
+                                                     "source":  "Act 1 · Emerald Grove: Given inside Zevlor\u0027s reward pouch after defeating the goblin leaders (⚠️ Warning: do NOT refuse his reward in dialogue or you miss the crown)",
                                                      "tierNote":  ""
                                                  },
                   "DEN_RaidingParty_GoblinCaptain_Gloves":  {
@@ -6132,7 +6147,7 @@
                   "MAG_LowHP_TemporaryHP_Shield":  {
                                                        "effect":  "+2 AC (Shield); Love\u0027s Protection: Once per Short Rest, taking damage at or below 50% HP grants 8 Temporary HP.",
                                                        "desc":  "Faint, forgotten whispers drift from the steel, leaving an inexplicable feeling of safety.",
-                                                       "source":  "Act 1 · Wilderness / Blighted Village: Locked chest on the northern lookout ridge",
+                                                       "source":  "Act 1 · Goblin Camp (upper slope behind the camp): Inside a locked wooden chest",
                                                        "tierNote":  ""
                                                    },
                   "UNI_ARM_OfDefense_Gloves":  {
@@ -6186,7 +6201,7 @@
                   "MAG_LowHP_IgnoreAttackOfOpportunity_Amulet":  {
                                                                      "effect":  "Painful Dance: While at or below 50% HP, you do not provoke Opportunity Attacks.",
                                                                      "desc":  "Engraved beneath a crescent moon: \"You are no longer an apprentice, Robin. The Lady\u0027s light is yours.\"",
-                                                                     "source":  "Act 1 · Owlbear Cave / Selûnite shrine cache near the Risen Road",
+                                                                     "source":  "Act 1 · Owlbear Nest (Act 1): Locked Selûnite Gilded Chest (⚠️ Trap Warning: forcing it triggers a heavy blast seal—find and read the Selûnite Prayer Sheet hidden behind the statue first to unlock safely)",
                                                                      "tierNote":  ""
                                                                  },
                   "MAG_Mobility_JumpOnDash_Gloves":  {
@@ -6388,7 +6403,7 @@
                   "GOB_PainPriest_Scourge":  {
                                                  "effect":  "1d6 Bludgeoning (+1); Necrotic Resistance; Whip of Will: Deals +1d6 Necrotic damage to all nearby creatures—including the wielder.",
                                                  "desc":  "Closer to a serrated club than a whip, engineered for long, shallow lacerations.",
-                                                 "source":  "Act 1 · Shattered Sanctum: Table beside Abdirak, Priest of Loviatar",
+                                                 "source":  "Act 1 · Shattered Sanctum: Carried directly by Abdirak (⚠️ Not on the table—pickpocket, Command: Drop, or defeat him after claiming Loviatar\u0027s Love)",
                                                  "tierNote":  ""
                                              },
                   "MAG_Healer_TempHPOnHeal_Boots":  {
@@ -6486,7 +6501,7 @@
                   "ARM_RingOfPoisonResistance":  {
                                                      "effect":  "Poison Resistance.",
                                                      "desc":  "Its dull ochre stone glows with a faint, sinister sheen.",
-                                                     "source":  "Act 1 · Shattered Sanctum: Locked chest/sarcophagus behind Priestess Gut\u0027s quarters",
+                                                     "source":  "Act 1 · Shattered Sanctum: On a skeleton in the corner near the entrance to the Worg Pens next to Minthara\u0027s area",
                                                      "tierNote":  ""
                                                  },
                   "UNI_Bow_SpellslotRecharge":  {
@@ -6546,7 +6561,7 @@
                   "ARM_HAG_Phylactery":  {
                                              "effect":  "Fey Life: Grants +3 bonus (easier success) on Death Saving Throws.",
                                              "desc":  "Manic giggles echo from the twisted gem, whispering of biting, maiming, and slaughter.",
-                                             "source":  "Act 1 · Emerald Grove / Riverside Teahouse: Pickpocketed or looted from Auntie Ethel",
+                                             "source":  "Act 1 · Druid Grove / Teahouse: Looted from Auntie Ethel (⚠️ Choice Trap: sparing Ethel at low HP for Hag\u0027s Hair locks out her corpse loot unless you pickpocket her beforehand or defeat her in Act 3)",
                                              "tierNote":  ""
                                          },
                   "MAG_Monk_Magic_Gloves":  {
@@ -6564,8 +6579,8 @@
                   "MAG_Radiant_RadiatingOrb_Armor":  {
                                                          "effect":  "15 AC (Medium Armour · Breastplate); Radiant Shockwave: Dealing Radiant damage triggers a Radiant Shockwave (applying Radiating Orb in an area).",
                                                          "desc":  "Countless delvers swallowed by nameless crypts have yearned for a single spark of light.",
-                                                         "source":  "Act 1 · Underdark (Selûnite Outpost): Hidden vault chest behind the illusory wall",
-                                                         "tierNote":  ""
+                                                         "tierNote":  "",
+                                                         "source":  "Act 1 · Underdark (Selûnite Outpost): Locked \u0026 trapped opulent chest behind the illusory wall (Perception check)"
                                                      },
                   "MAG_Acid_AcidDamageOnWeaponAttack_Ring":  {
                                                                  "effect":  "Noxious Secretion: Weapon attacks deal an extra 2 Acid damage.",
@@ -6594,8 +6609,8 @@
                   "UND_Tower_StaffBlessMystra":  {
                                                      "effect":  "1d6 Bludgeoning (+1); Mystra\u0027s Blessing: Bless grants +1d4 to Saves/Weapon Attacks and +2d4 to Spell Attack Rolls; grants Bless.",
                                                      "desc":  "Dust clings to its grooves, yet a soothing aura lingers—abandoned when none remained to bless.",
-                                                     "source":  "Act 1 · Underdark (Arcane Tower): Top-floor terrace ledge",
-                                                     "tierNote":  ""
+                                                     "tierNote":  "",
+                                                     "source":  "Act 1 · Underdark (Arcane Tower): Hidden basement (equip Guiding Light on elevator), leaning next to a table"
                                                  },
                   "ARM_CircletOfBlasting":  {
                                                 "effect":  "Grants spell: Scorching Ray.",
@@ -6612,7 +6627,7 @@
                   "MAG_Monk_Magic_Armor":  {
                                                "effect":  "10 AC (Clothing); Kushigo\u0027s Counter: When missed by a melee attack while Patient Defence is active, use a Reaction to make an Unarmed Strike.",
                                                "desc":  "Light, refined garments—a far cry from the horned plate of Kushigo\u0027s battle legends.",
-                                               "source":  "Act 1 · Underdark (Decrepit Village): Looted from duergar leader Gekh Coal",
+                                               "source":  "Act 1 · Grymforge: 1-of-2 quest reward from Sergeant Thrinn for returning the Boots of Speed (mutually exclusive with Bracing Band; ⚠️ Tip: turn in the boots for the reward first, then defeat her afterward to reclaim the Boots of Speed)",
                                                "tierNote":  ""
                                            },
                   "UND_Myco_Alchemist_HealerGloves":  {
@@ -6624,7 +6639,7 @@
                   "MAG_Shove_ACboost_Ring":  {
                                                  "effect":  "Personal Space: Shoving an enemy grants +1 AC until the start of your next turn.",
                                                  "desc":  "An unassuming band with no filigree—yet something about it feels strangely potent.",
-                                                 "source":  "Act 1 · Underdark (Decrepit Village): Looted from Gekh Coal",
+                                                 "source":  "Act 1 · Grymforge: 1-of-2 quest reward from Sergeant Thrinn for returning the Boots of Speed (mutually exclusive with Armour of Uninhibited Kushigo; ⚠️ Tip: turn in the boots for the reward first, then defeat her afterward to reclaim the Boots of Speed)",
                                                  "tierNote":  ""
                                              },
                   "UND_Duergar_ShortswordOfFirstBlood":  {
@@ -6636,7 +6651,7 @@
                   "UND_Tower_RingArcana":  {
                                                "effect":  "+1 Arcana; +1 Religion.",
                                                "desc":  "Tucked neatly into a bedside chest, yet coated in dust and cobwebs.",
-                                               "source":  "Act 1 · Underdark (Arcane Tower): Chest on the top-floor terrace",
+                                               "source":  "Act 1 · Underdark Arcane Tower (3F Bedroom floor): Found inside a chest at the foot of the bed",
                                                "tierNote":  ""
                                            },
                   "MAG_Corrosive_Flail":  {
@@ -6714,13 +6729,13 @@
                   "GOB_DrowCommander_Amulet":  {
                                                    "effect":  "Grants spell: Misty Step.",
                                                    "desc":  "Set with sapphire from Menzoberranzan\u0027s private mines—a token of respect or a desperate plea for mercy.",
-                                                   "source":  "Act 1 · Shattered Sanctum: Locked chest in Priestess Gut\u0027s quarters",
-                                                   "tierNote":  ""
+                                                   "tierNote":  "",
+                                                   "source":  "Act 1 · Shattered Sanctum: Gilded chest behind Polma in Priestess Gut\u0027s quarters (or sold by Omeluum in Patch 5+)"
                                                },
                   "UND_Tower_BootsFeatherFall":  {
                                                      "effect":  "Grants spell: Feather Fall.",
                                                      "desc":  "Walking in these boots feels like striding across clouds of spun cotton.",
-                                                     "source":  "Act 1 · Underdark (Arcane Tower): Chest of the Mundane on the lower balcony",
+                                                     "source":  "Act 1 · Underdark Arcane Tower (3F North Balcony): Inside the \"Chest of the Mundane\" (⚠️ Disguise Trap: items inside appear disguised as heavy cutlery/dishes—the \"Metal Fork\" is actually Mystra\u0027s Grace! Loot it into your inventory or place a Sussur Bloom nearby to reveal its true form)",
                                                      "tierNote":  ""
                                                  },
                   "UND_DrowDisguiseCowl":  {
@@ -6738,20 +6753,20 @@
                   "MAG_BG_OfTheBanshee_Bow":  {
                                                   "effect":  "1d6 Piercing (+1); Terrifying: Hits may Frighten targets; +1d4 Attack \u0026 Damage against Frightened targets.",
                                                   "desc":  "Carved with a screaming elf visage that contorts and wails as you draw the string.",
-                                                  "source":  "Act 1 · Grymforge: Bought from Corsair Greymon",
-                                                  "tierNote":  ""
+                                                  "tierNote":  "",
+                                                  "source":  "Act 1 · Grymforge: Bought from or looted off Corsair Greymon (keep him alive on the skiff)"
                                               },
                   "UND_DuergarBlacksmithHammer":  {
                                                       "effect":  "1d4 Bludgeoning (+1); grants spell: Searing Smite (Once per Long Rest).",
                                                       "desc":  "Let them feel celestial radiance—even if we must tear open the heavens to bring it down.",
-                                                      "source":  "Act 1 · Grymforge: Chest near the duergar smiths / forge area",
-                                                      "tierNote":  ""
+                                                      "tierNote":  "",
+                                                      "source":  "Act 1 · Underdark (Arcane Tower): Locked heavy chest outside the tower entrance"
                                                   },
                   "MAG_Colossal_Greatsword":  {
                                                   "effect":  "2d6 Slashing (+1); grants spell: Colossal Onslaught.",
                                                   "desc":  "Castle-forged steel towering over a sturdy leather grip—built to gut giants in a single sweep.",
-                                                  "source":  "Act 1 · Grymforge: Bought from Corsair Greymon",
-                                                  "tierNote":  ""
+                                                  "tierNote":  "",
+                                                  "source":  "Act 1 · Grymforge: Bought from or looted off Corsair Greymon (keep him alive on the skiff)"
                                               },
                   "MAG_Fire_HeatOnInflictBurning_Boots":  {
                                                               "effect":  "Cinder Shoes: Inflicting Burning on a foe grants 2 turns of Heat.",
@@ -6768,8 +6783,8 @@
                   "MAG_Radiant_Radiating_Hammer":  {
                                                        "effect":  "1d4 Bludgeoning (+1); Eternal Radiance: +1d4 Radiant damage; Light: Sheds a 7.5m light aura.",
                                                        "desc":  "Remember Selure Blackhope—fallen paladin turned Bhaalist—to see how righteous tools serve wicked ends.",
-                                                       "source":  "Act 1 · Grymforge: Bought from Corsair Greymon",
-                                                       "tierNote":  ""
+                                                       "tierNote":  "",
+                                                       "source":  "Act 1 · Grymforge: Bought from or looted off Corsair Greymon (keep him alive on the skiff)"
                                                    },
                   "UND_KC_Elder_Warpick":  {
                                                "effect":  "1d8 Piercing (+1); Bone-Jarring: Hits inflict Exhaustion / sap target\u0027s stamina (Weary).",
@@ -6804,8 +6819,8 @@
                   "UND_DuergarRaft_GruesomeHammer":  {
                                                          "effect":  "1d8 Bludgeoning (+1); Repulsive Blast: Killing a target or landing a Critical Hit knocks nearby enemies Prone.",
                                                          "desc":  "Refined lines conceal brutal, crushing force—a weapon that never yields an inch.",
-                                                         "source":  "Act 1 · Underdark: Duergar skiff dock / raft ambush",
-                                                         "tierNote":  ""
+                                                         "tierNote":  "",
+                                                         "source":  "Act 1 · Underdark to Grymforge Skiff: Watertight chest on the duergar boat during the lake crossing"
                                                      },
                   "UND_SocietyOfBrilliance_PullingRing":  {
                                                               "effect":  "Salving: Whenever you heal another creature, it regains an additional 2 Hit Points.",
@@ -6852,8 +6867,8 @@
                   "MAG_Fire_IncreasePiercingDamageToBurning_HandCrossbow":  {
                                                                                 "effect":  "1d6 Piercing (+1); Ember Edge: Deals an extra 1d4 Piercing damage to Burning targets.",
                                                                                 "desc":  "Its bolts look fiercely hot, yet the crossbow feels comfortably warm in hand.",
-                                                                                "source":  "Act 1 · Grymforge: Looted from the Merregon and hellboars",
-                                                                                "tierNote":  ""
+                                                                                "tierNote":  "",
+                                                                                "source":  "Act 1 · Grymforge: Opulent chest in the dormitory room with the Merregon and hellboars"
                                                                             },
                   "UND_MyconidAmulet_Evil":  {
                                                  "effect":  "Grants spells: Voice of the Circle, Tyrant Tongue (+2 Intimidation).",
@@ -6894,7 +6909,7 @@
                   "UND_Tower_RingLight":  {
                                               "effect":  "Grants spell: Light.",
                                               "desc":  "Used to navigate the Underdark\u0027s pitch-black corners—reflecting a light that isn\u0027t truly there.",
-                                              "source":  "Act 1 · Underdark (Arcane Tower): Given by Bernard via dialogue (unlocks the secret basement)",
+                                              "source":  "Act 1 · Underdark Arcane Tower (Top Floor): Placed on the table if you recite the correct tower poem lines to Bernard; otherwise dropped by defeating him (wear it to reveal the Basement button on the elevator)",
                                               "tierNote":  ""
                                           },
                   "MAG_Shadow_SpellDCBonusWhileObscured_Circlet":  {
@@ -7014,8 +7029,8 @@
                   "MAG_MeleeDebuff_AttackDebuff2_OnDamage_HeavyCrossbow":  {
                                                                                "effect":  "1d10 Piercing (+1); Heavy Strike: Weapon hits inflict Reeling on the target for 2 turns.",
                                                                                "desc":  "Fabled weapon of an elven ranger who felled dozens of hill giants single-handedly.",
-                                                                               "source":  "Act 1 · Zhentarim Hideout: Bought from Brem",
-                                                                               "tierNote":  ""
+                                                                               "tierNote":  "",
+                                                                               "source":  "Act 1 · Zhentarim Hideout: Bought from Brem after completing Find the Missing Shipment"
                                                                            },
                   "UND_DeadInWater_CallarduranTrinket":  {
                                                              "effect":  "Grants spell: Invisibility.",
@@ -7026,8 +7041,8 @@
                   "MAG_Violence_ViolenceOnDamaged_Helmet":  {
                                                                 "effect":  "Last Stand: Starting your turn at or below 50% HP in combat grants Wrath for 1 turn.",
                                                                 "desc":  "With every blow you take, the cap seems to tighten, narrowing your vision to the kill.",
-                                                                "source":  "Act 1 · Grymforge: Chest/loot in the duergar combat area",
-                                                                "tierNote":  ""
+                                                                "tierNote":  "",
+                                                                "source":  "Act 1 · Grymforge: Dropped by Thudd (duergar near the cave-in)"
                                                             },
                   "MAG_Gish_ArcaneSynergy_Ring":  {
                                                       "effect":  "Synergetic Cantrip: Dealing damage with a cantrip grants Arcane Synergy for 2 turns.",
@@ -7086,19 +7101,19 @@
                   "MAG_Githborn_TelekineticBolt_HeavyCrossbow":  {
                                                                      "effect":  "1d10 Piercing (+1); grants Brace (Ranged) \u0026 Arcane Ammunition.",
                                                                      "desc":  "A faint hum of telekinetic power vibrates through the alien metal frame.",
-                                                                     "source":  "Act 1.5 · Rosymorn Monastery Checkpoint: Dropped by the Githyanki captain",
+                                                                     "source":  "Act 1.5 · Crèche Y\u0027llek: Dropped by Raider G\u0027r\u0027ath near the quartermaster trading hall",
                                                                      "tierNote":  ""
                                                                  },
                   "MAG_Frost_IceSurfaceProneImmunity_Boots":  {
                                                                   "effect":  "Steady on Frost: Cannot slip and fall Prone on icy surfaces.",
                                                                   "desc":  "Fine ice crystals form natural crampons across the frost-resistant soles.",
-                                                                  "source":  "Act 1.5 · Crèche Y\u0027llek: Chest near the secret passage to the Blood of Lathander",
-                                                                  "tierNote":  ""
+                                                                  "tierNote":  "",
+                                                                  "source":  "Act 1.5 · Crèche Y\u0027llek: Display case inside the Inquisitor\u0027s chamber"
                                                               },
                   "MAG_ZOC_ForceConduit_Halberd":  {
                                                        "effect":  "1d10 Slashing (+1); Force Conduit: Dealing melee damage with this weapon grants 2 turns of Force Conduit.",
                                                        "desc":  "In soft light, the curved steel head twists into an eerie, toothy grin.",
-                                                       "source":  "Act 1.5 · Rosymorn Monastery Exterior: Buried chest on the hidden cliffside",
+                                                       "source":  "Act 1.5 · Crèche Y\u0027llek (Inquisitor\u0027s Chamber): Resting on the floor beside a display case inside the chamber",
                                                        "tierNote":  ""
                                                    },
                   "MAG_Thunder_ThunderClap_Quarterstaff":  {
@@ -7128,7 +7143,7 @@
                   "MAG_Gish_WeaknessBranding_Amulet":  {
                                                            "effect":  "Grants spell: Brand the Weak (inflict Vulnerability to Bludgeoning, Slashing, or Piercing damage).",
                                                            "desc":  "Small and refined, yet its pendant hangs heavy against the chest.",
-                                                           "source":  "Act 1.5 · Crèche Y\u0027llek: Bought or looted from A\u0027jak\u0027nir Jeera",
+                                                           "source":  "Act 1.5 · Crèche Y\u0027llek: Dropped by Quartermaster A\u0027jak\u0027nir Jeera on defeat (⚠️ Note: NOT sold in her shop inventory—buy Gloves of Baneful/Dexterity and her other stock before fighting her)",
                                                            "tierNote":  ""
                                                        },
                   "MAG_CQCaster_CloseRangedSpellMastery_Gloves":  {
@@ -7170,8 +7185,8 @@
                   "MAG_Thunder_Reverberation_Gloves":  {
                                                            "effect":  "Thunderous Conversion: Dealing Thunder, Lightning, or Radiant damage inflicts 2 turns of Reverberation.",
                                                            "desc":  "Clenching your fist sets your knuckles ringing like storm clouds and cathedral bells.",
-                                                           "source":  "Act 1.5 · Crèche Y\u0027llek: Secret chamber behind the Inquisitor\u0027s room",
-                                                           "tierNote":  ""
+                                                           "tierNote":  "",
+                                                           "source":  "Act 1.5 · Crèche Y\u0027llek: Elegant chest in the southwest corner of the Inquisitor\u0027s chamber"
                                                        },
                   "MAG_Revitalizing_Warpick":  {
                                                    "effect":  "1d8 Piercing (+1); grants Weakening Strike, Piercing Strike, and Revitalising Strike.",
@@ -7224,7 +7239,7 @@
                   "MAG_ElementalGish_CantripBooster_Amulet":  {
                                                                   "effect":  "Elemental Augmentation: Cantrips dealing Acid, Cold, Fire, Lightning, or Thunder damage add your Spellcasting Ability modifier to damage.",
                                                                   "desc":  "The tourmaline burns hot against your chest from its own inner fire.",
-                                                                  "source":  "Act 1.5 · Crèche Y\u0027llek: Display chest in the Inquisitor\u0027s chamber",
+                                                                  "source":  "Act 1.5 · Crèche Y\u0027llek: Display case in the Inquisitor\u0027s Chamber (missable backup: a second copy exists in Act 3 Rivington north beach shipwreck chest at X: -95, Y: 110)",
                                                                   "tierNote":  ""
                                                               },
                   "MAG_BG_Darkfire_Shortbow":  {
@@ -7236,7 +7251,7 @@
                   "MAG_Fire_ArcaneAcuityOnFireDamage_Hat":  {
                                                                 "effect":  "Fire Acuity: Dealing Fire damage grants Arcane Acuity for 2 turns.",
                                                                 "desc":  "Some wizard hats are said to keep a cool head—both literally and figuratively.",
-                                                                "source":  "Act 2 · Last Light Inn: Dropped by the Strange Ox",
+                                                                "source":  "Act 2 · Last Light Inn: Dropped by killing the Strange Ox (⚠️ Trade-off: sparing it lets it become a Gather Your Allies summon in Act 3, but you miss this BiS caster hat)",
                                                                 "tierNote":  ""
                                                             },
                   "MAG_BarbMonk_Offensive_Cloth":  {
@@ -7248,7 +7263,7 @@
                   "MAG_Radiant_RadiatingOrb_Ring":  {
                                                         "effect":  "Arcane Radiance: Dealing spell damage while illuminated inflicts 2 turns of Radiating Orb.",
                                                         "desc":  "Chiselled facets gleam with a bold, defiant light.",
-                                                        "source":  "Act 2 · Last Light Inn: Chest in the cellar beside the cracked wall",
+                                                        "source":  "Act 2 · Last Light Inn Cellar: Chest behind a cracked wall you must break through to bypass the blocked passage",
                                                         "tierNote":  ""
                                                     },
                   "MAG_CKM_SerpenScale_Armor":  {
@@ -7344,7 +7359,7 @@
                   "MAG_ZOC_ForceConduit_ChainMail":  {
                                                          "effect":  "17 AC (Heavy Armour · Chain Mail); Force Absorption: Taking Bludgeoning, Piercing, or Slashing damage grants Force Conduit.",
                                                          "desc":  "Every dent and notch across the mail rings marks another attacker who tasted its arcane recoil.",
-                                                         "source":  "Act 2 · Last Light Inn: Trapped chest in the cellar",
+                                                         "source":  "Act 2 · Last Light Inn (2F above Dammon\u0027s forge): Inside a locked Rustic Chest (upper floor workshop, not the cellar)",
                                                          "tierNote":  ""
                                                      },
                   "MAG_OfTheBalancedHands_Gloves":  {
@@ -7410,7 +7425,7 @@
                   "MAG_Frost_GenerateSurfaceOnColdDamage_Ring":  {
                                                                      "effect":  "Snowburst: Dealing Cold damage creates a 4.5m circle of ice around the target.",
                                                                      "desc":  "Crossed-out names line the inner band; only the final word remains untouched: Mine.",
-                                                                     "source":  "Act 2 · Last Light Inn: Loose floorboards on the ground floor",
+                                                                     "source":  "Act 2 · Last Light Inn (1F Guest Room): Hidden under Loose Planks beside the bed (requires a Perception check)",
                                                                      "tierNote":  ""
                                                                  },
                   "MAG_FlamingFist_ScoutRing":  {
@@ -7470,7 +7485,7 @@
                   "MAG_FlamingFist_Flaming_Shield":  {
                                                          "effect":  "+2 AC (Shield); Fire Resistance; Shield Bash (Reaction); grants spell: Blazing Retaliation.",
                                                          "desc":  "Flaming Fist artificers bound tiefling-like hellfire into standard-issue kite shields.",
-                                                         "source":  "Act 2 · Shadow-Cursed Lands: Looted from a fallen Flaming Fist near Last Light Inn",
+                                                         "source":  "Act 2 · Outside Last Light Inn: On a hidden Flaming Fist corpse east of the inn (revealed via Speak with Dead on Marcus after defeating him, not dropped by Marcus himself)",
                                                          "tierNote":  ""
                                                      },
                   "MAG_ElementalGish_ArcaneAcuity_Helmet":  {
@@ -7482,7 +7497,7 @@
                   "MAG_Radiant_RadiatingOrb_Gloves":  {
                                                           "effect":  "Gloves of Radiating Orb: Dealing Radiant damage inflicts 2 turns of Radiating Orb on the target.",
                                                           "desc":  "Each padded fingertip shimmers softly across the woven cloth.",
-                                                          "source":  "Act 2 · Reithwin Town: Chest in the Mason\u0027s Guild (Selûnite secret room)",
+                                                          "source":  "Act 2 · Shadow-Cursed Lands (Ruined Battlefield Potter\u0027s House): Inside a locked Potter\u0027s Chest (DC 14 Sleight of Hand)",
                                                           "tierNote":  ""
                                                       },
                   "MAG_Fire_HeatOnFireDamage_Gloves":  {
@@ -7500,7 +7515,7 @@
                   "SCL_MastiffPoachers_Ring":  {
                                                    "effect":  "Shadow Thief: Weapon and Unarmed attacks deal an extra 1d4 damage to Obscured targets and shadow creatures.",
                                                    "desc":  "Refuses to catch even the brightest light, wrapped forever in hungry shadow.",
-                                                   "source":  "Act 2 · Shadow-Cursed Lands: Dropped by the shadow mastiff handler ambush",
+                                                   "source":  "Act 2 · Shadow-Cursed Lands (camp north of Ruined Pottery): Dropped by Shadow Mastiff Alpha (⚠️ Trigger Trap: you must extinguish or destroy all nearby glowing torches to summon the ambush)",
                                                    "tierNote":  ""
                                                },
                   "MAG_Frost_GenerateFrostOnDamage_Robe":  {
@@ -7530,7 +7545,7 @@
                   "MAG_TWN_Brewery_Greatclub":  {
                                                     "effect":  "1d8 Bludgeoning (+1); Drunkard\u0027s Wrath: While Drunk, gain Advantage on Attack Rolls and hits deal 1d4 Thunder damage in a 3m radius.",
                                                     "desc":  "Listen *hic* this thing is... *burp* ...oh hell, it\u0027s a greatclub. Nice.",
-                                                    "source":  "Act 2 · Reithwin Town (The Waning Moon): Dropped by Thisobald Thorm or found in the brewery",
+                                                    "source":  "Act 2 · Reithwin (The Waning Moon backroom): Inside a wooden chest behind the locked metal gate (does not require killing Thisobald Thorm)",
                                                     "tierNote":  ""
                                                 },
                   "MAG_Raven_Gloves":  {
@@ -7548,7 +7563,7 @@
                   "MAG_BlackTentacle_Amulet":  {
                                                    "effect":  "Grants spell: Evard\u0027s Black Tentacles.",
                                                    "desc":  "Eldritch sigils writhe across the tarnished metalwork of this amulet.",
-                                                   "source":  "Act 2 · Reithwin Town (House of Healing Morgue): Chest in the poison-filled side cavern",
+                                                   "source":  "Act 2 · House of Healing Morgue: Wooden chest in the hidden poison-vent alcove just south of the entrance hall",
                                                    "tierNote":  ""
                                                },
                   "MAG_Githborn_MageHandSupport_Gloves":  {
@@ -7560,7 +7575,7 @@
                   "MAG_Harpers_ShieldsOfShadows":  {
                                                        "effect":  "+2 AC (Shield); +1 Stealth.",
                                                        "desc":  "Rumoured to be woven from a lock of hair stolen from the Prince of Shadevar.",
-                                                       "source":  "Act 2 · Reithwin Town / Moonrise Docks: Chest along the shadowy waterfront",
+                                                       "source":  "Act 2 · Shadow-Cursed Lands (Ruined Battlefield south of where you rescue Rolan): Found inside a Traveller\u0027s Chest",
                                                        "tierNote":  ""
                                                    },
                   "MAG_CQCaster_TempHPAfterCast_Cloak":  {
@@ -7572,7 +7587,7 @@
                   "MAG_Fire_HeatOnTakingFireDamage_Amulet":  {
                                                                  "effect":  "Searing Flame: Taking Fire damage from another creature grants 2 turns of Heat.",
                                                                  "desc":  "Crimson reflections dance across your skin like ghostly embers.",
-                                                                 "source":  "Act 2 · Reithwin Tollhouse: Hidden chest inside the building",
+                                                                 "source":  "Act 2 · Reithwin Tollhouse (2F): Heavy Chest inside the vine-blocked upper room (enter via roof or teleport)",
                                                                  "tierNote":  ""
                                                              },
                   "SCL_MAG_SkepticalRobber_WifesRing":  {
@@ -7596,7 +7611,7 @@
                   "MAG_CQCaster_GainArcaneChargeOnDamaged_Robe":  {
                                                                       "effect":  "Base AC 10 (Clothing); Right on Cue: Gain Arcane Charge when hit by a melee attack.",
                                                                       "desc":  "Revenge is a dish best served—whether cold or burning hot hardly matters.",
-                                                                      "source":  "Act 2 · Reithwin Town: Potter basement / tower survivor chest",
+                                                                      "source":  "Act 2 · House of Healing Morgue: Inside a locked Heavy Chest in the southernmost room past the zombie crypt",
                                                                       "tierNote":  ""
                                                                   },
                   "MAG_Githborn_MagicEating_HalfPlate":  {
@@ -7608,7 +7623,7 @@
                   "MAG_Harpers_RingOfTwilight":  {
                                                      "effect":  "Twilight Walker: +1 AC while Obscured.",
                                                      "desc":  "Dark smoke coils within the ring\u0027s onyx stone, shielding whatever lies inside.",
-                                                     "source":  "Act 2 · Reithwin House of Healing / Moonrise Towers interrogation room hidden chest",
+                                                     "source":  "Act 2 · Shadow-Cursed Lands (Ruined Battlefield ruined tower near Potter\u0027s House): In a Traveller\u0027s Chest hidden behind pots",
                                                      "tierNote":  ""
                                                  },
                   "MAG_TWN_Taxblade_Morningstar":  {
@@ -7938,7 +7953,7 @@
                   "MAG_Frost_GenerateFrostOnStatusApply_Hat":  {
                                                                    "effect":  "Overflowing Chill (1/Turn): Applying any condition also inflicts 2 turns of Encrusted with Frost.",
                                                                    "desc":  "Gaze inside the upturned brim and you\u0027ll feel the dizzying drop of a bottomless frozen well.",
-                                                                   "source":  "Act 2 · Moonrise Towers (Balthazar\u0027s quarters): chest behind the bookshelf secret door",
+                                                                   "source":  "Act 2 · Moonrise Towers (Balthazar\u0027s Chamber): Chest inside the secret room unlocked via the bookshelf mechanism",
                                                                    "tierNote":  ""
                                                                },
                   "MAG_Druid_Late_Hide_Armor_2":  {
@@ -8076,8 +8091,8 @@
                   "MAG_Poison_Greatclub":  {
                                                "effect":  "1d8+1 Bludgeoning (+1); Grants Poison Cloud (Action, 1/Short Rest).",
                                                "desc":  "Few things settle an argument faster than hauling out this greatclub—and it reeks, too.",
-                                               "source":  "Act 2 · Moonrise Towers (2F): near the fleshy wall crack / ogre area",
-                                               "tierNote":  ""
+                                               "tierNote":  "",
+                                               "source":  "Act 2 · Moonrise Towers (Main Floor): Carried/dropped by Mig"
                                            },
                   "MAG_PHB_OfFreeAction_Ring":  {
                                                     "effect":  "Unwavering: Ignore Difficult Terrain; cannot be Paralysed or Restrained.",
@@ -8094,7 +8109,7 @@
                   "MAG_PHB_DwarvenThrower_Warhammer":  {
                                                            "effect":  "1d8+2 Bludgeoning (+2); Homing Weapon (returns when thrown); Dwarven Thrower (when thrown by a Dwarf: +1d8 Bludgeoning, or +2d8 vs Large+ targets).",
                                                            "desc":  "Invented completely by accident—dwarven annals record: \u0027Scrap that design... wait, anyone else hear that humming getting louder?\u0027",
-                                                           "source":  "Act 3 · Rivington: bought from Ferg Drogher",
+                                                           "source":  "Act 3 · Rivington: Sold by Ferg Drogher (⚠️ Critical Trap: leave white-haired Selûnite Shadowheart at camp! Bringing her near Ferg makes him flee permanently with all his stock)",
                                                            "tierNote":  ""
                                                        },
                   "MAG_Infernal_Metal_Boots":  {
@@ -8118,7 +8133,7 @@
                   "MAG_WYR_Hellrider_Longbow":  {
                                                     "effect":  "1d8+1 Piercing (+1); Heightened Awareness (+3 Initiative, Advantage on Perception); Fiendish Flame (1/Turn: hits may inflict Faerie Fire).",
                                                     "desc":  "Reforged from shards of \u0027Silver\u0027 Stanislav\u0027s shield salvaged years ago from Ravenloft\u0027s ruins.",
-                                                    "source":  "Act 3 · Rivington entrance: bought from Ferg Drogher (before Shadowheart turns him hostile)",
+                                                    "source":  "Act 3 · Rivington: Sold by Ferg Drogher (⚠️ Critical Trap: do NOT approach with Selûnite Shadowheart or he disappears permanently)",
                                                     "tierNote":  ""
                                                 },
                   "MAG_Arcanist_Gloves":  {
@@ -8202,7 +8217,7 @@
                   "MAG_Frost_Offhand_Dagger":  {
                                                    "effect":  "1d4+2 Piercing (+2); +1 AC; Chilling (when missed in melee while off-hand, inflict Chilled).",
                                                    "desc":  "Tiny ice crystals fizz and sing merrily across the steel like bathwater bubbles.",
-                                                   "source":  "Act 3 · Rivington: bought from Ferg Drogher",
+                                                   "source":  "Act 3 · Rivington: Sold by Ferg Drogher (⚠️ Critical Trap: do NOT approach with Selûnite Shadowheart or he disappears permanently)",
                                                    "tierNote":  ""
                                                },
                   "MAG_Harpers_Harmonizing_Rapier":  {
@@ -8244,7 +8259,7 @@
                   "MAG_OfArcanicDefense_Robe":  {
                                                     "effect":  "Base AC 10 (Clothing); Exquisite Focus (add Spellcasting modifier to Saving Throws and +1 AC while Concentrating).",
                                                     "desc":  "Tenser designed this sturdier robe after Bigby sicced his hound Bigboy on Tenser\u0027s original set.",
-                                                    "source":  "Act 3 · Rivington: Ferg Drogher\u0027s secret stash (bring Shadowheart)",
+                                                    "source":  "Act 3 · Rivington: Ferg Drogher\u0027s secret stash (⚠️ Pass DC 18 Persuasion or bring Dark Justiciar Shadowheart—NEVER bring white-haired Selûnite Shadowheart or he vanishes!)",
                                                     "tierNote":  ""
                                                 },
                   "MAG_Wizard_Pointy_Hat":  {
@@ -8322,7 +8337,7 @@
                   "MAG_SpiritualStand_Greataxe":  {
                                                       "effect":  "1d12+2 Slashing (+2); Grants Sethan: Spiritual Greataxe (Bonus Action, 1/Long Rest), Sethan: Reduce (1/Long Rest), Prepare.",
                                                       "desc":  "As this axe arcs toward an unlucky skull, its spectral twin howls right behind it.",
-                                                      "source":  "Act 3 · Rivington: Ferg Drogher\u0027s secret stash (bring Shadowheart)",
+                                                      "source":  "Act 3 · Rivington: Ferg Drogher\u0027s secret stash (⚠️ Pass DC 18 Persuasion or bring Dark Justiciar Shadowheart—NEVER bring white-haired Selûnite Shadowheart or he vanishes!)",
                                                       "tierNote":  ""
                                                   },
                   "MAG_OfBlink_Ring":  {
@@ -8334,7 +8349,7 @@
                   "MAG_LC_Nymph_Cloak":  {
                                              "effect":  "Grants Dominate Person (Action, 1/Long Rest).",
                                              "desc":  "Feywild charmers all share one gift: making you feel like the only gem in the entire world.",
-                                             "source":  "Act 3 · Rivington: Ferg Drogher\u0027s secret stash (bring Shadowheart)",
+                                             "source":  "Act 3 · Rivington / Lower City: Ferg Drogher\u0027s secret stash (pass DC 18 Persuasion without Selûnite Shadowheart), OR inside Counting House High Security Vault № 1",
                                              "tierNote":  ""
                                          },
                   "MAG_Steadfast_Shield":  {
@@ -8400,7 +8415,7 @@
                   "MAG_Taras_Collar_Amulet":  {
                                                   "effect":  "Grants Telekinesis (Action, 1/Long Rest).",
                                                   "desc":  "Engraved with its Waterdhavian wizard\u0027s name—Gale Dekarios—just in case a tressym ever goes missing.",
-                                                  "source":  "Act 3 · Rivington / Wyrm\u0027s Crossing (Post Office roof): trade with Tara",
+                                                  "source":  "Act 3 · Rivington / Lower City Rooftops: Only obtained by killing and looting Tara (⚠️ Trap: trading does NOT give it, and non-lethal knockouts do NOT drop it)",
                                                   "tierNote":  ""
                                               },
                   "MAG_OfWarMaster_Gloves":  {
@@ -8430,7 +8445,7 @@
                   "ARM_Leather_1_Red":  {
                                             "effect":  "Base AC 12 (Light, +DEX); Quiet (+1 Stealth).",
                                             "desc":  "Tailored leather jerkin reinforced with neat diamond quilting.",
-                                            "source":  "Act 3 · Rivington / Wyrm\u0027s Crossing: looted in outer buildings",
+                                            "source":  "Act 3 · Wyrm\u0027s Crossing (Fraygo\u0027s Flophouse attic): Inside the Shabby Wardrobe behind the secret door (unlocked via Flowery Key or lockpicking)",
                                             "tierNote":  ""
                                         },
                   "MAG_Infernal_Plate_Armor":  {
@@ -8678,7 +8693,7 @@
                   "MAG_Druid_Spore_Magic_Leather_Armor":  {
                                                               "effect":  "Base AC 13 (Light, Leather); Unholy Spores (+1 Spell Save DC, +1 Necrotic damage); Spore Sacks (spread Bibberbang, Timmask, and Haste Spores during Symbiotic Entity).",
                                                               "desc":  "Rumoured to be condensed from the spores of a Myconid Sovereign, shimmering like a giant fungal cap.",
-                                                              "source":  "Act 3 · Lower City (Philgrave\u0027s Mansion): bought from Mystic Carrion",
+                                                              "source":  "Act 3 · Lower City (Philgrave\u0027s Mansion): Sold by Mystic Carrion (⚠️ Buy before destroying his heart jar / turning him hostile)",
                                                               "tierNote":  ""
                                                           },
                   "MAG_LC_CazadorVampiric_Quarterstaff":  {
@@ -8720,8 +8735,8 @@
                   "MAG_BG_OfAges_Flail":  {
                                               "effect":  "1d8+1 Bludgeoning (+1); Elemental Age (inflicts Acid, Chilled, or Burning based on active Elemental Age); Grants Elemental Age (Bonus Action, 1/Long Rest: +1 Attack \u0026 +1d4 Acid, Cold, or Fire).",
                                               "desc":  "Crafted by a warlike rakshasa and once prized by Lord de\u0027Arnise—pure, unforgiving destruction.",
-                                              "source":  "Act 3 · Lower City: bought from the weapon merchant on the slope before House of Grief",
-                                              "tierNote":  ""
+                                              "tierNote":  "",
+                                              "source":  "Act 3 · Lower City (Stormshore Armoury): Bought from Fytz the Firecracker"
                                           },
                   "MAG_OfUndeadServant_Ring":  {
                                                    "effect":  "Grants Create Undead (Action, 1/Long Rest): raise a corpse as a Mummy ally.",
@@ -8732,8 +8747,8 @@
                   "MAG_WATCHER_Human_Greataxe":  {
                                                      "effect":  "1d12+2 Slashing (+2); Hellfire (ignores Fire Resistance); Thermal Momentum (gain 2 turns of Heat on hit); Grants Hellflame Cleave (1/Short Rest) \u0026 Prepare.",
                                                      "desc":  "Anything it strikes enjoys roughly the lifespan of a glass hammer.",
-                                                     "source":  "Act 3 · Lower City: Sorcerous Sundries (vault)",
-                                                     "tierNote":  ""
+                                                     "tierNote":  "",
+                                                     "source":  "Act 3 · Lower City (Sorcerous Vault): Gilded chest in the Illusion section behind the Silverhand door"
                                                  },
                   "MAG_Infernal_Hellbeard_Halberd":  {
                                                          "effect":  "1d10+2 Slashing (+2); Infernal Weapon (+6 Poison damage on hit, may inflict Poisoned).",
@@ -8768,8 +8783,8 @@
                   "MAG_DevilsBlackmith_Gloves":  {
                                                      "effect":  "+1 Attack Rolls.",
                                                      "desc":  "Unfinished yet potent with dark magic—clearly another abandoned smithy order.",
-                                                     "source":  "Act 3 · Lower City (Forge of the Nine basement): chest",
-                                                     "tierNote":  ""
+                                                     "tierNote":  "",
+                                                     "source":  "Act 3 · Lower City (Forge of the Nine basement): Locked chest"
                                                  },
                   "UNI_LOW_SteelWatchFoundry_ExplodingCollar":  {
                                                                     "effect":  "Quest Item: Detonating collar worn by Gondians inside the Steel Watch Foundry (no combat stats).",
@@ -8780,14 +8795,14 @@
                   "MAG_Orpheus_Ring":  {
                                            "effect":  "Grants Confusion (Level 5, Action, 1/Long Rest).",
                                            "desc":  "Catch the light just right and it shimmers with a radiance worthy of the Prince of the Comet.",
-                                           "source":  "Act 3 Finale (Astral Plane): looted from Orpheus",
+                                           "source":  "Act 3 · Endgame Astral Plane: Looted from Orpheus\u0027s body if The Emperor assimilates Orpheus (or if Orpheus dies)",
                                            "tierNote":  ""
                                        },
                   "MAG_Illithid_Carapace_Armor":  {
                                                       "effect":  "Base AC 18 (Heavy, Plate); Frightened Immunity; Mind Flayer Guard (+1 INT, WIS, and CHA saves if tadpoled).",
                                                       "desc":  "The tiny carved tentacles are a remarkably nice touch.",
-                                                      "source":  "Act 3 · Lower City: Mind Flayer / Guildhall area",
-                                                      "tierNote":  ""
+                                                      "tierNote":  "",
+                                                      "source":  "Act 3 · Lower City (Knights of the Shield Hideout beneath Elfsong Tavern): Wardrobe in the hidden back room"
                                                   },
                   "MAG_Illithid_Carapace_Gloves":  {
                                                        "effect":  "Illithid Euphoria: Gain +1d4 to Attack Rolls and Saving Throws after Charming or Frightening a creature.",
@@ -8918,8 +8933,8 @@
                   "MAG_Fire_BonusActionOnFireSpell_Circlet":  {
                                                                   "effect":  "Fire Reclaim: Dealing Fire damage with a levelled spell inflicts Burning on you and grants an extra Bonus Action this turn.",
                                                                   "desc":  "Even holding it flushes your skin with heat, filling you with fiery resolve.",
-                                                                  "source":  "Act 3 · Lower City: Sorcerous Sundries (vault)",
-                                                                  "tierNote":  ""
+                                                                  "tierNote":  "",
+                                                                  "source":  "Act 3 · Lower City (Sorcerous Vault): Invisible opulent chest behind the Elminster door"
                                                               },
                   "MAG_LOW_Rat_Keepsake_Ring":  {
                                                     "effect":  "Grants Dominate Beast (Action, 1/Long Rest).",
@@ -8966,7 +8981,7 @@
                   "END_Emperor_Staff":  {
                                             "effect":  "1d6+2 Bludgeoning (+2); Arcane Enchantment (+1 Spell Save DC \u0026 Spell Attack); Domineering Retribution (when you succeed on a save, the caster must pass an INT save or be Stunned for 1 turn).",
                                             "desc":  "Ceremorphosis erased almost everything—yet touching this staff sparks a fleeting memory of sea-spray and adventure.",
-                                            "source":  "Act 3 Finale (High Hall / Netherbrain): dropped by the Emperor if betrayed",
+                                            "source":  "Act 3 · Endgame Astral Plane / Brain: Dropped by The Emperor if opposed, or equipped on him when allied in the finale",
                                             "tierNote":  ""
                                         },
                   "LOW_Elfsong_EmperorSword_LongSword":  {
@@ -9020,7 +9035,7 @@
                   "MAG_OfSharpCaster_Hat":  {
                                                 "effect":  "Sharp Caster: Reroll 1s and 2s on spell damage dice.",
                                                 "desc":  "All you need now is a staff holster, chewing tobacco, and a pack mule to look just like Bings.",
-                                                "source":  "Act 3 · Lower City (Devil\u0027s Fee roof): trade any magic item with Tara",
+                                                "source":  "Act 3 · Lower City (Devil\u0027s Fee Roof): Barter any magical item with Tara (note: Tara moves from Open Hand Temple roof -\u003e Devil\u0027s Fee roof after long rest -\u003e Highberry\u0027s roof)",
                                                 "tierNote":  ""
                                             },
                   "MAG_Gortash_Gloves":  {
@@ -9032,7 +9047,7 @@
                   "MAG_LC_RadiantLight_Rapier":  {
                                                      "effect":  "1d8+1 Piercing (+1) + 1d4 Radiant; Bane of the Undead (Advantage on Attack Rolls vs Undead).",
                                                      "desc":  "Chosen by Pelor to purge the undead after slicing open Kas the Bloody-Handed\u0027s throat.",
-                                                     "source":  "Act 3 · Lower City (Szarr Palace): puzzle sarcophagus",
+                                                     "source":  "Act 3 · Lower City (Cazador\u0027s Dungeon lower ledge, X: -1928, Y: 852): Misty Step down past the elevator, pass DC 15 Perception to dig the dirt mound, and disarm the trapped rosewood casket",
                                                      "tierNote":  ""
                                                  },
                   "MAG_OfShielding_Shield":  {
@@ -9044,8 +9059,8 @@
                   "MAG_TheDestroyer_Maul":  {
                                                 "effect":  "2d6+2 Bludgeoning (+2); Overpowering (ignores Bludgeoning Resistance).",
                                                 "desc":  "Every story about a young adventurer needs one burly, no-nonsense cook—it\u0027s practically tradition.",
-                                                "source":  "Act 3 · Lower City: Sorcerous Sundries (vault)",
-                                                "tierNote":  ""
+                                                "tierNote":  "",
+                                                "source":  "Act 3 · Lower City (Sorcerous Vault): Invisible gilded chest behind the Karsus door"
                                             },
                   "MAG_OfTheDevout_Amulet":  {
                                                  "effect":  "High Spellcasting (+2 Spell Save DC); Gods\u0027 Will (+1 Channel Divinity charge per Long Rest); +1 Level 1 spell slot.",
@@ -9056,7 +9071,7 @@
                   "MAG_WYRM_UndeadProtector_Robe":  {
                                                         "effect":  "Base AC 10 (Clothing); Let the Undead Tremble in Fear! (Undead have Disadvantage attacking you; Advantage on saves vs Undead); Grants Turn Undead (1/Long Rest).",
                                                         "desc":  "Woven from celestial feathers, unicorn horn, and bottled sunlight—a miracle they didn\u0027t hang garlic on it too.",
-                                                        "source":  "Act 3 · Lower City (Philgrave\u0027s Mansion): bought from Mystic Carrion",
+                                                        "source":  "Act 3 · Lower City (Philgrave\u0027s Mansion): Sold by Mystic Carrion (⚠️ Buy before destroying his heart jar / turning him hostile)",
                                                         "tierNote":  ""
                                                     },
                   "LOW_OskarsBeloved_TorchOfRevocation":  {
@@ -9086,7 +9101,7 @@
                   "LOW_KerriRing_Ring":  {
                                              "effect":  "After Death Do Us Part: When Downed, revive at half HP, but become Shadow-Possessed.",
                                              "desc":  "Love is autumn\u0027s final falling leaf—heavy with quiet sorrow.",
-                                             "source":  "Act 3 · Lower City (Lady Jannath\u0027s Estate): Free the Artist questline (Oskar \u0026 Kerri)",
+                                             "source":  "Act 3 · Lower City (Lady Jannath\u0027s Estate): Obtained in \"Free the Artist\" if Kerri\u0027s ghost kills Oskar",
                                              "tierNote":  ""
                                          },
                   "MAG_RadiantLight_Morningstar":  {
@@ -9122,8 +9137,8 @@
                   "MAG_SecondChance_Amulet":  {
                                                   "effect":  "Innate Grit (1/Long Rest): Spend Reaction to gain Advantage on an Attack Roll or Saving Throw.",
                                                   "desc":  "Blessed by Tymora\u0027s kiss—though someone scratched across the back: \u0027Lady Luck, stay out of my porridge!\u0027",
-                                                  "source":  "Act 3 · Lower City Sewers: chest near the Forgotten Skull",
-                                                  "tierNote":  ""
+                                                  "tierNote":  "",
+                                                  "source":  "Act 3 · Lower City Sewers: Reward for returning Sarin\u0027s Skull to Sarin\u0027s Skeleton"
                                               },
                   "MAG_Viconia_Robe":  {
                                            "effect":  "Base AC 10 (Clothing); +1 AC; Shar\u0027s Shadow (Stealth Advantage while Obscured); Shroud of Shar (Shield of Faith grants +2 to Saving Throws).",
@@ -9146,7 +9161,7 @@
                   "MAG_LC_PirateCommander_Scimitar":  {
                                                           "effect":  "1d6+2 Slashing (+2); Grants Command (Action, 1/Long Rest).",
                                                           "desc":  "Shiver me timbers, this is one viciously salty blade.",
-                                                          "source":  "Act 3 · Lower City (Blushing Mermaid): dropped by Captain Grisly / Auntie Ethel",
+                                                          "source":  "Act 3 · Lower City (The Blushing Mermaid Basement): Dropped by / looted from Captain Grisly (and her masks)",
                                                           "tierNote":  ""
                                                       },
                   "MAG_Cleric_Devotees_Mace":  {
@@ -9176,7 +9191,7 @@
                   "MAG_LowHP_BonusAction_Helmet":  {
                                                        "effect":  "Grit: Gain an extra Bonus Action when your HP is at 50% or below.",
                                                        "desc":  "One touch sends a surge of defiance rushing through your veins, as if nothing can stop you.",
-                                                       "source":  "Act 3 · Lower City (Szarr Palace): chest in Victoria\u0027s room",
+                                                       "source":  "Act 3 · Lower City (Szarr Palace): Opulent Chest in Victoria\u0027s cursed room (⚠️ Hazard: her corpse radiates a lethal Sapping Curse aura—use Turn-Based Mode or move the body first)",
                                                        "tierNote":  ""
                                                    },
                   "MAG_EndGame_StuddedLeather_Armor":  {
@@ -9242,7 +9257,7 @@
                   "LOW_JannathRing_Ring":  {
                                                "effect":  "Grants Beacon of Hope (Action, 1/Long Rest).",
                                                "desc":  "Love is a lovely little songbird that just might migrate into your heart.",
-                                               "source":  "Act 3 · Lower City (Lady Jannath\u0027s Estate): Free the Artist questline (Oskar \u0026 Jannath)",
+                                               "source":  "Act 3 · Lower City (Lady Jannath\u0027s Estate): Reward in \"Free the Artist\" after resolving the haunting, or pickpocketed from Lady Jannath",
                                                "tierNote":  ""
                                            },
                   "MAG_Gortash_HeavyCrossbow":  {
