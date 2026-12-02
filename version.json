@@ -219,8 +219,8 @@
                   },
                   {
                       "path":  "data/demo_snapshot.js",
-                      "size":  281544,
-                      "sha256":  "c8b28f352eef3934653752504307e71741ca949b3864259307df47ba5d246cd0"
+                      "size":  281937,
+                      "sha256":  "13465e9240c7f75ce834a0005830e47aba54da410327cdac70cd4d0e4464e934"
                   },
                   {
                       "path":  "data/game_dict.json",
