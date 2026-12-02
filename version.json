@@ -169,8 +169,8 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  569555,
-                      "sha256":  "ea4cf604e7e7ebdc3b7a38fe8f7a025ec7691b0d97953c99dd10dca83b8eb454"
+                      "size":  572827,
+                      "sha256":  "b028479f3f19db622a8bf1f719fb395de6233dd130e61814eeca6ef7836d6e96"
                   },
                   {
                       "path":  "README.md",
@@ -239,13 +239,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  1089627,
-                      "sha256":  "151197145fac9d2c94ff8249ad64798b1bff48513609f4b4745bae61840d670a"
+                      "size":  1089637,
+                      "sha256":  "7dfbc5e401d5b59575288e181f2075d0e0b65b730fba2be34a070b18e34d0ed6"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  1089601,
-                      "sha256":  "698a69f9efbf4559111392f1f7742d44e371622816c34299db4cbee34541b0a1"
+                      "size":  1089611,
+                      "sha256":  "276c5776f2bfe6c1c2f71c25e927fe1a4791eeb45a1733e749fd59e1d5a23f3b"
                   },
                   {
                       "path":  "data/item_catalog.json",

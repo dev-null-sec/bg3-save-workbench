@@ -86,6 +86,54 @@
     .header-card {
       border-top: 2px solid #d4a754 !important;
     }
+    .wb-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .wb-brand-block {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .wb-header-utils {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+    .wb-util-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.045);
+      color: #d8dee9;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .wb-util-btn:hover {
+      background: rgba(212, 167, 84, 0.12);
+      border-color: rgba(212, 167, 84, 0.5);
+      color: #fde4a8;
+    }
+    .wb-theme-btn {
+      width: 28px;
+      padding: 0;
+      justify-content: center;
+    }
+    .wb-header-toolbar {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.08);
+    }
     .brand-eyebrow {
       font-size: 11px;
       font-weight: 700;
@@ -1427,6 +1475,20 @@
       border-color: rgba(16, 150, 100, 0.45);
     }
     html.theme-light .ver-new-btn:hover { background: rgba(16, 150, 100, 0.22); }
+    html.theme-light .wb-util-btn {
+      background: #ffffff;
+      color: #2c3545;
+      border-color: rgba(15, 23, 42, 0.14);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    html.theme-light .wb-util-btn:hover {
+      background: rgba(180, 128, 36, 0.08);
+      border-color: rgba(180, 128, 36, 0.48);
+      color: #7c4d08;
+    }
+    html.theme-light .wb-header-toolbar {
+      border-top-color: rgba(15, 23, 42, 0.09);
+    }
     html.theme-light .update-banner {
       background: linear-gradient(90deg, rgba(180, 128, 36, 0.11), #f4f6f9);
       border-color: rgba(180, 128, 36, 0.35);
@@ -2029,8 +2091,8 @@
   <div class="app-shell notranslate" translate="no">
     <!-- Top Header -->
     <n-card class="header-card" size="small" :bordered="true" style="margin-bottom: 14px;">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
-        <div>
+      <div class="wb-header-top">
+        <div class="wb-brand-block">
           <h1 class="brand-title">
             {{ lang === 'en' ? 'BG3 Save Companion' : '《博德之门3》读档查漏助手' }}
             <button class="ver-pill-btn" @click="openUpdateModal" :title="t('verPillTitle', '查看更新公告 / 检查在线更新')">v{{ localVersion }}</button>
@@ -2040,6 +2102,37 @@
           </h1>
           <n-text depth="3" style="font-size:12.5px;">{{ subHeaderText }}</n-text>
         </div>
+        <div class="wb-header-utils">
+          <n-dropdown
+            trigger="click"
+            placement="bottom-end"
+            :options="langDropdownOptions"
+            @select="onSelectLang"
+          >
+            <button
+              type="button"
+              class="wb-util-btn wb-lang-btn"
+              :title="t('switchLangTitle', 'Switch Language / 切换语言')"
+              :aria-label="t('switchLangTitle', 'Switch Language / 切换语言')"
+            >
+              <l-icon name="Globe" :size="14" />
+              <span>{{ lang === 'en' ? 'English' : '简体中文' }}</span>
+              <l-icon name="ChevronDown" :size="13" style="opacity:0.72;" />
+            </button>
+          </n-dropdown>
+          <button
+            type="button"
+            class="wb-util-btn wb-theme-btn"
+            @click="toggleTheme"
+            :aria-label="isLightTheme ? t('darkThemeTitle', '切换到暗夜模式') : t('lightThemeTitle', '切换到白天模式')"
+            :title="isLightTheme ? t('darkThemeTitle', '切换到暗夜模式') : t('lightThemeTitle', '切换到白天模式')"
+          >
+            <l-icon :name="isLightTheme ? 'Sun' : 'Moon'" :size="14" />
+          </button>
+        </div>
+      </div>
+
+      <div class="wb-header-toolbar">
         <n-space align="center" :size="8" wrap>
           <n-tag :type="connTagType" size="small" round :bordered="true">
             <template #icon><l-icon :name="isLive ? 'Radio' : 'FileText'" :size="13" /></template>
@@ -2095,23 +2188,6 @@
           <n-button secondary size="small" @click="exportDiagnosticBundle" :title="t('exportDiag', '一键导出脱敏诊断包（已剔除本机路径与用户名，可直接发送给作者排错）')">
             <template #icon><l-icon name="ShieldAlert" :size="14" /></template>
             {{ t('exportDiag', '导出诊断包') }}
-          </n-button>
-          <n-button
-            secondary
-            size="small"
-            @click="toggleLang"
-            :title="t('switchLangTitle', 'Switch Language / 切换语言')"
-          >
-            {{ lang === 'en' ? '🌐 中文' : '🌐 EN' }}
-          </n-button>
-          <n-button
-            secondary
-            size="small"
-            @click="toggleTheme"
-            :aria-label="isLightTheme ? t('darkThemeTitle', '切换到暗夜模式') : t('lightThemeTitle', '切换到白天模式')"
-            :title="isLightTheme ? t('darkThemeTitle', '切换到暗夜模式') : t('lightThemeTitle', '切换到白天模式')"
-          >
-            <template #icon><l-icon :name="isLightTheme ? 'Sun' : 'Moon'" :size="14" /></template>
           </n-button>
         </n-space>
       </div>
@@ -5351,9 +5427,14 @@
     try { localStorage.setItem(LS_LANG_KEY, l); } catch {}
   }
   syncLangDom(lang.value);
+  function setLang(nextLang) {
+    const normalized = nextLang === "en" ? "en" : "zh";
+    if (lang.value === normalized) return;
+    lang.value = normalized;
+    syncLangDom(normalized);
+  }
   function toggleLang() {
-    lang.value = lang.value === "en" ? "zh" : "en";
-    syncLangDom(lang.value);
+    setLang(lang.value === "en" ? "zh" : "en");
   }
 
   function t(key, zhFallback, vars) {
@@ -10208,8 +10289,28 @@
         };
       }
 
+      const langDropdownOptions = computed(() => [
+        {
+          label: () => h("div", { style: "display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:106px;" }, [
+            h("span", { style: lang.value === "zh" ? "font-weight:700;color:var(--tx-gold-hi);" : "" }, "简体中文"),
+            lang.value === "zh" ? h(LIcon, { name: "Check", size: 13, style: "color:var(--tx-gold-hi);" }) : null
+          ]),
+          key: "zh"
+        },
+        {
+          label: () => h("div", { style: "display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:106px;" }, [
+            h("span", { style: lang.value === "en" ? "font-weight:700;color:var(--tx-gold-hi);" : "" }, "English"),
+            lang.value === "en" ? h(LIcon, { name: "Check", size: 13, style: "color:var(--tx-gold-hi);" }) : null
+          ]),
+          key: "en"
+        }
+      ]);
+      function onSelectLang(key) {
+        setLang(key);
+      }
+
       return {
-        lang, toggleLang, t, LAct, LSlot, LRarity, LRegion, LTag, LVendor, LClass, LClassCombo, LOwner, LElixir, LPermaStatus, LItemName, LItemMeta, LSpell, LMap, LRouteTag, LSaveType, LMemberName, DEFAULT_MEMBER_EN,
+        lang, setLang, toggleLang, langDropdownOptions, onSelectLang, t, LAct, LSlot, LRarity, LRegion, LTag, LVendor, LClass, LClassCombo, LOwner, LElixir, LPermaStatus, LItemName, LItemMeta, LSpell, LMap, LRouteTag, LSaveType, LMemberName, DEFAULT_MEMBER_EN,
         LQuestGuide, LQuestDisplay, LPermaBonus, LMilestone, LBossTip, LGate, LTeamPreset, LPermaMeta, LBuild, LStoryComp, LStoryNight, LCompThresh, LApprovalTier, LRomanceLabel, LActiveCamp, LCampSlot, LAchTrack, LAchStep, LAchAudit, LAchChall, LMat, LTieflingRow, LEvidence,
         isLightTheme, toggleTheme,
         isMobile, isDemoMode, hasStaticDemo, toggleStaticSaveMode,

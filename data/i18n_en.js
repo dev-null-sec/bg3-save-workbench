@@ -88,9 +88,6 @@ window.__BG3_I18N_EN__ = {
                "campRoster":  "Camp Bench",
                "campEmpty":  "Camp Bench: None detected",
                "tadpolesSummary":  "Unconsumed Parasite Specimens: {party} in Party / {camp} in Camp Chest",
-               "missingLongstrider":  "Missing Longstrider",
-               "missingAid":  "Missing Aid",
-               "missingElixir":  "No Elixir",
                "allHaveLongstrider":  "All Party Have Longstrider",
                "allHaveAid":  "All Party Have Aid",
                "allHaveElixir":  "All Party Have Elixir",
@@ -138,11 +135,7 @@ window.__BG3_I18N_EN__ = {
                "questVeilMissedHint":  "🛡 Spoiler-Safe veiled: pitfalls, cutoff spoilers \u0026 permanent bonus details",
                "questPeekBtn":  "👁 Peek Guide",
                "questHidePeekBtn":  "🙈 Hide Hint",
-               "questTriggerLabel":  "Trigger:",
-               "questNextLabel":  "Next Step:",
-               "questTipLabel":  "Honour Tip:",
                "questRewardsLabel":  "Rewards:",
-               "questCurDescLabel":  "Current Log:",
                "questNotStarted":  "Not Started",
                "questInProgress":  "Active",
                "questDoneBadge":  "✓ Completed",
@@ -919,7 +912,14 @@ window.__BG3_I18N_EN__ = {
                "coreTag":  "Core",
                "mapWeapons":  "Weapons",
                "mapArmour":  "Armour",
-               "mapAccessories":  "Accessories"
+               "mapAccessories":  "Accessories",
+               "questCurDescLabel":  "Current Log: ",
+               "questNextLabel":  "Next Step: ",
+               "missingLongstrider":  "Missing Longstrider: ",
+               "missingElixir":  "No Elixir: ",
+               "questTriggerLabel":  "Trigger: ",
+               "missingAid":  "Missing Aid: ",
+               "questTipLabel":  "Honour Tip: "
            },
     "enums":  {
                   "acts":  {
