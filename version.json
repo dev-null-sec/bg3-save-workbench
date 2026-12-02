@@ -1,20 +1,25 @@
 {
-    "version":  "2.3.0",
-    "tag":  "v2.3.0",
+    "version":  "2.3.1",
+    "tag":  "v2.3.1",
     "releasedAt":  "2026-12-02",
-    "requiresFullZip":  true,
+    "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.3.0",
-    "title":  "队友精确好感、长休队列预测与 F5 无感跟进更新",
+    "title":  "一周目防剧透模式、首次游玩引导弹窗、多栏导航与死灵书阶段判定修正",
     "highlights":  [
-                       "升级内置 LSLib 引擎至 v1.20.4 并重构 Bg3SaveTool，支持直读 Patch 8 存档内的 StorySave.bin（Osiris v1.15），解析缓存 schemaVersion 升至 19（旧缓存将自动重建）。",
-                       "新增「剧情与好感」独立页签与 data/story_romance.json/.js（116 条营地夜话条目中 115 条已按反编译 GustavDev 脚本核对定义与优先级，覆盖 17 处营地与 10 名起源/招募队友）。",
-                       "实时读取 DB_ApprovalRating 精确好感度（-50~100）、恋爱状态（暧昧/挚爱锁定/曾暧昧）与双人暧昧上限提示，按剧本门槛计算距离下一好感节点的精确分差，并推演下 1~8 次长休待播队列及历史长休日志。",
-                       "新增服务端轻量接口 /api/watch 与顶栏「F5 自动跟进」开关（1.2 秒写入防抖与非独占只读占用检测，默认仅在查看最新档时静默局部刷新；停留在历史旧档时不强行切页，仅在后续有新存盘或原地覆盖时显示非打断提示条）。",
-                       "由于本版本升级了 bin/ 下 LSLib.dll 与 K4os.Compression.LZ4 / System.IO.Pipelines 等运行库（在线更新白名单不包含 .dll 文件），v2.2.0 及更早版本需下载完整压缩包更新；升级至 v2.3.0 后可继续使用一键在线增量更新。"
+                       "新增「一周目防剧透模式」与首次打开游玩定位弹窗（可选一周目防剧透或全量/荣誉模式），按当前存档所处幕次锁定后续装备图鉴、互动大地图、永久增益、Boss 机制与成就节点，并完善切至锁定幕次的空状态与锁标提示。",
+                       "「任务进度」与「剧情与好感」同步接入防剧透遮罩：默认屏蔽未入队同伴与待播长休剧透标题，任务卡片保留进度日志、触发入口与装备奖励芯片，同时将下一步指引、跨幕截止线与避坑剧透收入单卡「偷看」开关。",
+                       "修正《塞尔死灵法术典籍》+ 塞尔词典跨幕判定：Act 1 仅取书或完成前三页检定而尚未完成 Act 3《萨奇亚特法典》流程时，改为标记为「部分完成」而非直接判定全部已获，并在防剧透模式下隐藏第三幕后续阶段内容。",
+                       "重构顶部主导航栏为自适应多行胶囊导航，消除中窄屏下最右侧「成就防漏」等页签被裁切的问题，并同步提升暗夜/浅色模式切换辨识度。"
                    ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.3.0",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.3.0/bg3-save-workbench-v2.3.0-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.3.1",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.3.1/bg3-save-workbench-v2.3.1-win.zip",
     "history":  [
+                    {
+                        "version":  "2.3.1",
+                        "date":  "2026-12-02",
+                        "title":  "一周目防剧透模式、首次游玩引导弹窗、多栏导航与死灵书阶段判定修正",
+                        "summary":  "新增一周目防剧透模式与首次游玩选择弹窗，补齐任务/长休/图鉴遮罩与锁幕，修正死灵书 Act 1/3 部分完成判定与主导航栏自适应换行。"
+                    },
                     {
                         "version":  "2.3.0",
                         "date":  "2026-12-02",
@@ -109,18 +114,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  457323,
-                      "sha256":  "a91eaa0a97b42b1fe9b8a55f8885b240e022f8766471579755de0828a850badd"
+                      "size":  496334,
+                      "sha256":  "b8360d82855831f6181d5d5be9058787837049461b000c29855cc8e559dd9601"
                   },
                   {
                       "path":  "README.md",
-                      "size":  7859,
-                      "sha256":  "70e29811d169be39dd2bdf9b945e2b6dc25e34085ae0894171ffa218e5f8763a"
+                      "size":  7956,
+                      "sha256":  "970836513293730bc6b4b64a5d24ecdaa619434dd30a87351f4f4259242917b7"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
-                      "size":  85573,
-                      "sha256":  "5d4791d033e1646cbfebb6fdc69903c2ba750ec6c18e5c2fe24cdacee1745140"
+                      "size":  85770,
+                      "sha256":  "4ebdd555603a95cd6508fb1dff9f95e82abd55041fddcba6ed175406250cb63e"
                   },
                   {
                       "path":  "bin/server.ps1",

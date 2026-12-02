@@ -9,15 +9,15 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.3.0"></script>
-  <script src="data/guide_checklist.js?v=2.3.0"></script>
-  <script src="data/builds_db.js?v=2.3.0"></script>
-  <script src="data/quest_guides.js?v=2.3.0"></script>
-  <script src="data/achievements.js?v=2.3.0"></script>
-  <script src="data/maps_meta.js?v=2.3.0"></script>
-  <script src="data/story_romance.js?v=2.3.0"></script>
-  <script src="data/version.js?v=2.3.0"></script>
-  <script src="data/demo_snapshot.js?v=2.3.0"></script>
+  <script src="data/catalog.js?v=2.3.1"></script>
+  <script src="data/guide_checklist.js?v=2.3.1"></script>
+  <script src="data/builds_db.js?v=2.3.1"></script>
+  <script src="data/quest_guides.js?v=2.3.1"></script>
+  <script src="data/achievements.js?v=2.3.1"></script>
+  <script src="data/maps_meta.js?v=2.3.1"></script>
+  <script src="data/story_romance.js?v=2.3.1"></script>
+  <script src="data/version.js?v=2.3.1"></script>
+  <script src="data/demo_snapshot.js?v=2.3.1"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -1500,7 +1500,8 @@
       cursor: pointer;
       transition: all 0.12s;
     }
-    .bg3-map-act-btn:hover { border-color: rgba(212, 167, 84, 0.45); color: var(--tx-title); }
+    .bg3-map-act-btn:hover:not(:disabled) { border-color: rgba(212, 167, 84, 0.45); color: var(--tx-title); }
+    .bg3-map-act-btn:disabled { opacity: 0.42; cursor: not-allowed; }
     .bg3-map-act-btn.is-active {
       background: #f0d7a2;
       color: #18130a;
@@ -1885,6 +1886,138 @@
       .bg3-map-hud-top { left: 66px; }
       .bg3-map-popover { left: 10px; right: 10px; top: auto; bottom: 10px; width: auto; max-height: 55%; }
     }
+    .spoiler-veil-box {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px dashed rgba(56, 189, 248, 0.40);
+      background: rgba(56, 189, 248, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--tx-sub);
+    }
+    .onboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .onboard-card {
+      text-align: left;
+      padding: 14px;
+      border-radius: 9px;
+      border: 1px solid var(--bd-soft);
+      background: var(--bg-deep);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--tx-body);
+    }
+    .onboard-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(212, 167, 84, 0.65);
+      background: rgba(212, 167, 84, 0.07);
+    }
+    .onboard-card.is-safe:hover {
+      border-color: rgba(56, 189, 248, 0.72);
+      background: rgba(56, 189, 248, 0.09);
+    }
+    .onboard-card ul {
+      margin: 6px 0 0;
+      padding-left: 16px;
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--tx-sub);
+    }
+    html.theme-light .spoiler-veil-box { background: rgba(2, 132, 199, 0.06); border-color: rgba(2, 132, 199, 0.35); }
+    html.theme-light .onboard-card { background: #f8fafc; }
+    html.theme-light .onboard-card:hover { background: rgba(180, 128, 36, 0.08); }
+    html.theme-light .onboard-card.is-safe:hover { background: rgba(2, 132, 199, 0.08); }
+    .ach-step-row.is-partial {
+      border-color: rgba(245, 158, 11, 0.42);
+      background: rgba(245, 158, 11, 0.05);
+    }
+    /* Primary Nav Pill Bar */
+    .wb-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 8px;
+      border-radius: 10px;
+      background: #12161f;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 12px;
+    }
+    .wb-nav-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--tx-sub);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.25;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .wb-nav-item:hover {
+      color: var(--tx-title);
+      background: rgba(255, 255, 255, 0.065);
+      border-color: rgba(212, 167, 84, 0.35);
+    }
+    .wb-nav-item.is-active {
+      background: linear-gradient(135deg, rgba(212, 167, 84, 0.22), rgba(212, 167, 84, 0.08));
+      border-color: rgba(212, 167, 84, 0.68);
+      color: #fde4a8;
+      font-weight: 700;
+      box-shadow: 0 2px 10px rgba(212, 167, 84, 0.12);
+    }
+    .wb-nav-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .wb-nav-badge.is-warn { background: rgba(245, 158, 11, 0.18); color: var(--tx-gold-hi); }
+    .wb-nav-badge.is-err { background: rgba(248, 113, 113, 0.18); color: var(--tx-red); }
+    .wb-nav-badge.is-gold { background: rgba(212, 167, 84, 0.22); color: var(--tx-gold-hi); }
+    .wb-tabs-headless > .n-tabs-nav { display: none !important; }
+    html.theme-light .wb-nav-bar {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.10);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    html.theme-light .wb-nav-item {
+      background: #f4f6fa;
+      border-color: rgba(15, 23, 42, 0.07);
+      color: #475569;
+    }
+    html.theme-light .wb-nav-item:hover {
+      background: #eaeef5;
+      border-color: rgba(180, 128, 36, 0.45);
+      color: #0f172a;
+    }
+    html.theme-light .wb-nav-item.is-active {
+      background: linear-gradient(135deg, rgba(180, 128, 36, 0.16), rgba(180, 128, 36, 0.06));
+      border-color: #b58024;
+      color: #7c4d08;
+      box-shadow: 0 2px 8px rgba(180, 128, 36, 0.14);
+    }
     [v-cloak] { display: none; }
   </style>
 </head>
@@ -1944,6 +2077,16 @@
             <template #icon><l-icon :name="watchSyncState === 'syncing' ? 'RefreshCw' : (autoFollowLatest ? (isFollowingLatest ? 'Radio' : 'Lock') : 'Lock')" :size="14" /></template>
             {{ watchSyncState === 'syncing' ? '同步新档中...' : (watchSyncState === 'writing' ? '写入防抖中...' : (autoFollowLatest ? (isFollowingLatest ? 'F5 自动跟进' : '查看旧档中') : 'F5 跟进: 关')) }}
           </n-button>
+          <n-button
+            size="small"
+            :secondary="!spoilerSafeMode"
+            :type="spoilerSafeMode ? 'info' : 'default'"
+            @click="toggleSpoilerSafeMode"
+            :title="spoilerSafeMode ? '一周目防剧透已开启：自动屏蔽后续幕次内容、未结识同伴与待播长休剧透' : '开启一周目防剧透模式（按当前进度遮蔽后续剧透与待播长休名）'"
+          >
+            <template #icon><l-icon name="ShieldCheck" :size="14" /></template>
+            {{ spoilerSafeMode ? ('防剧透: 开 (Act ' + spoilerCapAct + ')') : '防剧透: 关' }}
+          </n-button>
           <n-button secondary size="small" @click="exportCleanHtmlReport">
             <template #icon><l-icon name="FileDown" :size="14" /></template>
             导出纯净战报
@@ -1964,6 +2107,31 @@
         </n-space>
       </div>
     </n-card>
+
+    <!-- Spoiler Safe Mode Active Notice Banner -->
+    <div v-if="spoilerSafeMode" class="update-banner" style="border-color:rgba(56,189,248,0.45);background:rgba(56,189,248,0.08);">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
+        <strong>🛡 一周目防剧透已开启（当前上限：Act {{ spoilerCapAct }}）</strong>
+        <span style="font-size:12px;color:var(--tx-sub);">
+          已隐藏后续幕次图鉴/地图/任务/Boss、未入队同伴与待播长休标题（已发生历史剧情正常显示）
+        </span>
+      </div>
+      <n-space align="center" :size="6">
+        <n-select
+          v-if="!currentSave"
+          v-model:value="spoilerManualAct"
+          size="tiny"
+          style="width:118px;"
+          :options="[
+            { label: '进度：第一幕', value: 1 },
+            { label: '进度：第1.5幕', value: 1.5 },
+            { label: '进度：第二幕', value: 2 },
+            { label: '进度：第三幕', value: 3 }
+          ]"
+        />
+        <n-button size="tiny" quaternary @click="toggleSpoilerSafeMode">关闭防剧透</n-button>
+      </n-space>
+    </div>
 
     <!-- Pending New Save Banner (when viewing older save or auto-follow disabled) -->
     <div v-if="isLive && pendingNewSave" class="update-banner is-available">
@@ -2036,8 +2204,53 @@
       </n-space>
     </div>
 
-    <!-- Primary Navigation Tabs -->
-    <n-tabs v-model:value="activeTab" type="line" size="large" style="margin-bottom: 14px;">
+    <!-- Primary Navigation Pill Bar (All 9 Modules Visible at a Glance) -->
+    <nav class="wb-nav-bar" aria-label="功能板块导航">
+      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'overview' }" @click="activeTab = 'overview'">
+        <l-icon name="Compass" :size="15" />
+        <span>存档总览</span>
+      </button>
+      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'catalog' }" @click="activeTab = 'catalog'">
+        <l-icon name="Sword" :size="15" />
+        <span>装备与商人图鉴</span>
+      </button>
+      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'worldmap' }" @click="activeTab = 'worldmap'">
+        <l-icon name="Map" :size="15" />
+        <span>互动地图</span>
+        <span class="wb-nav-badge is-warn tabular">{{ mapRemainingCount }}</span>
+      </button>
+      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'quests' }" @click="activeTab = 'quests'">
+        <l-icon name="ScrollText" :size="15" />
+        <span>任务进度</span>
+        <span v-if="questStats.urgent > 0" class="wb-nav-badge is-err tabular">{{ questStats.urgent }} 紧迫</span>
+      </button>
+      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'milestones' }" @click="activeTab = 'milestones'">
+        <l-icon name="Sparkles" :size="15" />
+        <span>永久增益 &amp; 避坑</span>
+      </button>
+      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'inventory' }" @click="activeTab = 'inventory'">
+        <l-icon name="Backpack" :size="15" />
+        <span>背包 &amp; 对比</span>
+      </button>
+      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'loadout' }" @click="activeTab = 'loadout'">
+        <l-icon name="Users" :size="15" />
+        <span>智能 BD 规划</span>
+        <span v-if="loadoutConflicts.length > 0" class="wb-nav-badge is-err tabular">{{ loadoutConflicts.length }} 冲突</span>
+      </button>
+      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'story' }" @click="activeTab = 'story'">
+        <l-icon name="HeartPulse" :size="15" />
+        <span>剧情与好感</span>
+        <span v-if="storySummary.available && storySummary.queuedNights.length > 0" class="wb-nav-badge is-warn tabular">队列 +{{ storySummary.queuedNights.length }}</span>
+      </button>
+      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'achievements' }" @click="activeTab = 'achievements'">
+        <l-icon name="Trophy" :size="15" />
+        <span>成就防漏</span>
+        <span v-if="pinnedAchievementsList.length > 0" class="wb-nav-badge is-gold tabular">★{{ pinnedAchievementsList.length }}</span>
+      </button>
+    </nav>
+
+    <!-- Primary Tab Panes -->
+    <n-tabs v-model:value="activeTab" type="line" size="large" class="wb-tabs-headless" style="margin-bottom: 14px;">
       <n-tab-pane name="overview" tab="存档总览">
         <template #tab>
           <n-space align="center" :size="6"><l-icon name="Compass" :size="15" /><span>存档总览</span></n-space>
@@ -2323,9 +2536,9 @@
             <n-tab name="ALL" tab="全部阶段" />
             <n-tab name="序章" tab="序章" />
             <n-tab name="第一幕" tab="第一幕" />
-            <n-tab name="第1.5幕" tab="第1.5幕 (养育间)" />
-            <n-tab name="第二幕" tab="第二幕" />
-            <n-tab name="第三幕" tab="第三幕" />
+            <n-tab name="第1.5幕" :tab="spoilerSafeMode && !isActWithinSpoilerCap('第1.5幕') ? '🔒 第1.5幕' : '第1.5幕 (养育间)'" :disabled="spoilerSafeMode && !isActWithinSpoilerCap('第1.5幕')" />
+            <n-tab name="第二幕" :tab="spoilerSafeMode && !isActWithinSpoilerCap('第二幕') ? '🔒 第二幕' : '第二幕'" :disabled="spoilerSafeMode && !isActWithinSpoilerCap('第二幕')" />
+            <n-tab name="第三幕" :tab="spoilerSafeMode && !isActWithinSpoilerCap('第三幕') ? '🔒 第三幕' : '第三幕'" :disabled="spoilerSafeMode && !isActWithinSpoilerCap('第三幕')" />
           </n-tabs>
 
           <n-grid :x-gap="8" :y-gap="8" cols="1 s:2 m:6" responsive="screen">
@@ -2343,7 +2556,7 @@
         </n-card>
 
         <n-card v-if="catalogViewMode === 'region' && groupedCatalog.length === 0" size="large">
-          <n-empty description="当前筛选条件下没有匹配装备" />
+          <n-empty :description="spoilerSafeMode ? ('🛡 防剧透已开启（当前上限 Act ' + spoilerCapAct + '）：后续幕次装备已隐藏，或当前筛选无匹配项') : '当前筛选条件下没有匹配装备'" />
         </n-card>
 
         <div v-else-if="catalogViewMode === 'region'">
@@ -2457,7 +2670,7 @@
 
         <!-- Merchant Aggregator View -->
         <div v-else>
-          <n-card v-if="vendorGroups.length === 0" size="large"><n-empty description="当前筛选条件下没有匹配的商人售卖装备" /></n-card>
+          <n-card v-if="vendorGroups.length === 0" size="large"><n-empty :description="spoilerSafeMode ? ('🛡 防剧透已开启（当前上限 Act ' + spoilerCapAct + '）：后续幕次商人已隐藏，或当前筛选无匹配项') : '当前筛选条件下没有匹配的商人售卖装备'" /></n-card>
           <div v-else>
             <n-alert type="info" size="small" :show-icon="false" style="margin-bottom:10px;">
               按商人聚合当前阶段共 <strong>{{ vendorGroups.length }}</strong> 位主要商人，可结合顶部筛选「尚未入手 (查漏)」+「仅看核心必拿」一键列好入城前血拼清单（价格为底价 gp）。
@@ -2578,11 +2791,12 @@
         </template>
         <div style="height: min(76vh, 780px); min-height: 540px;">
           <bg3-map-board
-            :maps="mapsMeta"
+            :maps="spoilerMapsMeta"
             :pins="mapAllPins"
             :party-pos="mapPartyInfo"
             :focus-request="tabMapFocus"
             :is-mobile="isMobile"
+            :max-act-num="spoilerSafeMode ? spoilerCapAct : 99"
             @toggle-manual="(ev) => setManualCheck(ev.key, ev.val)"
             @jump-item="(nm) => jumpToItem(nm)"
             @jump-materials="() => { activeTab = 'milestones'; msSubView = 'materials'; }"
@@ -2612,8 +2826,8 @@
             <div style="font-size:20px;font-weight:800;color:var(--tx-blue);margin-top:2px;" class="tabular">{{ questStats.active }}</div>
           </div>
           <div class="quest-kpi-box" :class="{ active: questFilter === 'missed' }" @click="questFilter = 'missed'">
-            <div style="font-size:11.5px;color:var(--tx-gold-hi);">{{ currentSave ? '本幕待触发高价值支线' : '全周目高价值攻略库' }}</div>
-            <div style="font-size:20px;font-weight:800;color:var(--tx-gold-hi);margin-top:2px;" class="tabular">{{ currentSave ? missedSideQuests.length : (questGuidesDb.guides || []).length }}</div>
+            <div style="font-size:11.5px;color:var(--tx-gold-hi);">{{ currentSave ? '本幕待触发高价值支线' : (spoilerSafeMode ? '已解锁支线攻略库' : '全周目高价值攻略库') }}</div>
+            <div style="font-size:20px;font-weight:800;color:var(--tx-gold-hi);margin-top:2px;" class="tabular">{{ currentSave ? missedSideQuests.length : visibleQuestGuideTotal }}</div>
           </div>
           <div class="quest-kpi-box" :class="{ active: questFilter === 'completed' }" @click="questFilter = 'completed'">
             <div style="font-size:11.5px;color:var(--tx-green);">已完成任务</div>
@@ -2648,7 +2862,12 @@
             </n-space>
           </div>
           <div style="font-size:12px;color:var(--tx-muted);">
-            已内置 {{ (questGuidesDb.guides || []).length }} 条主支线与同伴攻略（覆盖全部实装任务）及装备奖励关联；仅当前幕临近截止的任务会标红提醒，点击装备芯片可直接跳转图鉴。
+            <template v-if="spoilerSafeMode">
+              🛡 防剧透模式已生效（当前解锁 {{ visibleQuestGuideTotal }} 条 · Act {{ spoilerCapAct }}）：已自动遮蔽后续步骤指引、跨幕截止线与避坑剧透（保留游戏内已解锁进度与装备奖励防漏），需要时可点单张任务卡的「查看提示」。
+            </template>
+            <template v-else>
+              已内置 {{ (questGuidesDb.guides || []).length }} 条主支线与同伴攻略（覆盖全部实装任务）及装备奖励关联；仅当前幕临近截止的任务会标红提醒，点击装备芯片可直接跳转图鉴。
+            </template>
           </div>
         </n-card>
 
@@ -2657,7 +2876,7 @@
           <template #header>
             <span>未触发高价值支线防漏雷达（当前范围：{{ missedScopeLabel }} · 共 {{ filteredMissedQuests.length }} 条）</span>
           </template>
-          <n-empty v-if="filteredMissedQuests.length === 0" description="当前阶段高价值支线均已触发或完成！" />
+          <n-empty v-if="filteredMissedQuests.length === 0" :description="spoilerSafeMode ? ('🛡 防剧透已开启（当前上限 Act ' + spoilerCapAct + '）：当前可见范围内高价值支线均已触发，后续幕次已锁定') : '当前阶段高价值支线均已触发或完成！'" />
           <div v-else>
             <div v-for="mq in filteredMissedQuests" :key="mq.id" class="quest-card" :class="{ 'is-urgent': !!mq.cutoff, 'is-core': mq.priority === 'core' }">
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
@@ -2665,7 +2884,8 @@
                   <span class="ui-pill ui-pill-slot">{{ mq.act }} · {{ mq.region }}</span>
                   <strong style="color:var(--tx-title);font-size:14px;">{{ mq.title }}</strong>
                   <span v-if="mq.priority === 'core'" class="ui-pill ui-pill-core">核心必做</span>
-                  <span v-if="mq.cutoff" class="ui-pill" style="background:rgba(248,113,113,0.16);color:var(--tx-red);">⚠️ {{ mq.cutoff }}</span>
+                  <span v-if="mq.cutoff && (!spoilerSafeMode || peekedQuestIds[mq.id])" class="ui-pill" style="background:rgba(248,113,113,0.16);color:var(--tx-red);">⚠️ {{ mq.cutoff }}</span>
+                  <span v-else-if="mq.cutoff" class="ui-pill" style="background:rgba(248,113,113,0.16);color:var(--tx-red);">⚠️ 防漏节点</span>
                   <span v-if="showQuestTech" class="mono" style="color:var(--tx-muted);font-size:11px;">{{ mq.id }}</span>
                 </div>
                 <span class="ui-pill ui-pill-warning">尚未触发</span>
@@ -2674,9 +2894,9 @@
                 <span><b>触发位置：</b>{{ mq.trigger }}</span>
                 <coord-badge :coords="mq.coords" :title="mq.title" :act="mq.act" :source="(mq.region ? mq.region + ' · ' : '') + (mq.trigger || '')" />
               </div>
-              <div v-if="mq.rewardItems.length > 0 || mq.perma" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px;">
+              <div v-if="mq.rewardItems.length > 0 || (mq.perma && (!spoilerSafeMode || peekedQuestIds[mq.id]))" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px;">
                 <span style="font-size:11.5px;color:var(--tx-sub);font-weight:600;">关键奖励：</span>
-                <span v-if="mq.perma" class="ui-pill ui-pill-core">★ {{ mq.perma }}</span>
+                <span v-if="mq.perma && (!spoilerSafeMode || peekedQuestIds[mq.id])" class="ui-pill ui-pill-core">★ {{ mq.perma }}</span>
                 <span
                   v-for="ri in mq.rewardItems"
                   :key="ri.id"
@@ -2692,7 +2912,16 @@
                   <span v-if="ri.owned" style="color:var(--tx-green);font-size:10.5px;">✓</span>
                 </span>
               </div>
-              <div v-if="mq.tip" class="quest-tip-box"><b>避坑提醒：</b><span v-html="formatTipHtml(mq.tip)"></span></div>
+              <template v-if="!spoilerSafeMode || peekedQuestIds[mq.id]">
+                <div v-if="mq.tip" class="quest-tip-box"><b>避坑提醒：</b><span v-html="formatTipHtml(mq.tip)"></span></div>
+                <div v-if="spoilerSafeMode && (mq.tip || mq.cutoff || mq.perma)" style="margin-top:6px;text-align:right;">
+                  <n-button size="tiny" quaternary @click="togglePeekQuest(mq.id)">🙈 收起剧透提示</n-button>
+                </div>
+              </template>
+              <div v-else-if="mq.tip || mq.cutoff || mq.perma" class="spoiler-veil-box">
+                <span>🛡 防剧透已遮蔽：避坑剧透 / 节点截止线 / 关键永久奖励详情</span>
+                <n-button size="tiny" secondary type="info" @click="togglePeekQuest(mq.id)">👁 偷看避坑提示</n-button>
+              </div>
             </div>
           </div>
         </n-card>
@@ -2706,7 +2935,7 @@
             </div>
           </n-alert>
 
-          <n-card v-if="filteredQuests.length === 0" size="large"><n-empty description="当前筛选条件下未匹配到任务" /></n-card>
+          <n-card v-if="filteredQuests.length === 0" size="large"><n-empty :description="spoilerSafeMode ? ('🛡 防剧透已开启（当前上限 Act ' + spoilerCapAct + '）：后续幕次任务已隐藏，或当前筛选无匹配任务') : '当前筛选条件下未匹配到任务'" /></n-card>
           <div v-else>
             <div
               v-for="q in filteredQuests"
@@ -2723,12 +2952,13 @@
                   <span class="ui-pill ui-pill-slot">{{ q.actZh }}{{ q.regionZh ? ' · ' + q.regionZh : '' }}</span>
                   <strong style="color:var(--tx-title);font-size:14px;">{{ q.title }}</strong>
                   <span v-if="q.guide && q.guide.priority === 'core'" class="ui-pill ui-pill-core">核心</span>
-                  <span v-if="q.isUrgent && q.guide && q.guide.cutoff" class="ui-pill" style="background:rgba(248,113,113,0.16);color:var(--tx-red);">⚠️ {{ q.guide.cutoff }}</span>
-                  <span v-else-if="q.guide && q.guide.cutoff && q.status !== 'completed'" class="ui-pill ui-pill-warning">节点：{{ q.guide.cutoff }}</span>
+                  <span v-if="q.isUrgent && q.guide && q.guide.cutoff && (!spoilerSafeMode || peekedQuestIds[q.id])" class="ui-pill" style="background:rgba(248,113,113,0.16);color:var(--tx-red);">⚠️ {{ q.guide.cutoff }}</span>
+                  <span v-else-if="q.isUrgent && q.guide && q.guide.cutoff" class="ui-pill" style="background:rgba(248,113,113,0.16);color:var(--tx-red);">⚠️ 本幕限时节点</span>
+                  <span v-else-if="q.guide && q.guide.cutoff && q.status !== 'completed' && (!spoilerSafeMode || peekedQuestIds[q.id])" class="ui-pill ui-pill-warning">节点：{{ q.guide.cutoff }}</span>
                   <span v-if="showQuestTech" class="mono" style="color:var(--tx-muted);font-size:11px;">{{ q.id }}</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:6px;">
-                  <coord-badge v-if="q.guide && q.status !== 'completed'" :coords="q.guide.coords" :title="q.title" :act="q.actZh" :source="(q.regionZh ? q.regionZh + ' · ' : '') + (q.guide.nextHint || q.guide.trigger || '')" />
+                  <coord-badge v-if="q.guide && q.status !== 'completed'" :coords="q.guide.coords" :title="q.title" :act="q.actZh" :source="(q.regionZh ? q.regionZh + ' · ' : '') + (!spoilerSafeMode || peekedQuestIds[q.id] ? (q.guide.nextHint || q.guide.trigger || '') : '任务定位')" />
                   <span class="ui-pill" :class="q.status === 'completed' ? 'ui-pill-done' : (q.status === 'active' ? 'ui-pill-info' : 'ui-pill-miss')">
                     {{ q.status === 'completed' ? '✓ 已完成' : (q.status === 'active' ? '进行中' : q.status) }}
                   </span>
@@ -2739,13 +2969,13 @@
                 <span style="color:var(--tx-muted);">当前进度：</span>{{ q.currentDesc }}
               </div>
 
-              <div v-if="q.guide && q.guide.nextHint && q.status === 'active'" class="quest-next-box">
+              <div v-if="q.guide && q.guide.nextHint && q.status === 'active' && (!spoilerSafeMode || peekedQuestIds[q.id])" class="quest-next-box">
                 <b>下一步指引：</b><span v-html="formatTipHtml(q.guide.nextHint)"></span>
               </div>
 
-              <div v-if="(q.rewardItems && q.rewardItems.length > 0) || (q.guide && q.guide.perma)" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px;">
+              <div v-if="(q.rewardItems && q.rewardItems.length > 0) || (q.guide && q.guide.perma && (!spoilerSafeMode || peekedQuestIds[q.id]))" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px;">
                 <span style="font-size:11.5px;color:var(--tx-sub);font-weight:600;">关联奖励：</span>
-                <span v-if="q.guide && q.guide.perma" class="ui-pill ui-pill-core">★ {{ q.guide.perma }}</span>
+                <span v-if="q.guide && q.guide.perma && (!spoilerSafeMode || peekedQuestIds[q.id])" class="ui-pill ui-pill-core">★ {{ q.guide.perma }}</span>
                 <span
                   v-for="ri in q.rewardItems"
                   :key="ri.id"
@@ -2762,8 +2992,17 @@
                 </span>
               </div>
 
-              <div v-if="q.guide && q.guide.tip" class="quest-tip-box">
-                <b>荣誉避坑：</b><span v-html="formatTipHtml(q.guide.tip)"></span>
+              <template v-if="!spoilerSafeMode || peekedQuestIds[q.id]">
+                <div v-if="q.guide && q.guide.tip" class="quest-tip-box">
+                  <b>荣誉避坑：</b><span v-html="formatTipHtml(q.guide.tip)"></span>
+                </div>
+                <div v-if="spoilerSafeMode && q.guide && ((q.guide.nextHint && q.status === 'active') || q.guide.tip || q.guide.cutoff || q.guide.perma)" style="margin-top:6px;text-align:right;">
+                  <n-button size="tiny" quaternary @click="togglePeekQuest(q.id)">🙈 收起攻略提示</n-button>
+                </div>
+              </template>
+              <div v-else-if="q.guide && ((q.guide.nextHint && q.status === 'active') || q.guide.tip || (q.guide.cutoff && q.status !== 'completed') || q.guide.perma)" class="spoiler-veil-box">
+                <span>🛡 防剧透已遮蔽：下一步指引 / 避坑剧透与后续节点提示（已保留装备奖励防漏）</span>
+                <n-button size="tiny" secondary type="info" @click="togglePeekQuest(q.id)">👁 偷看攻略提示</n-button>
               </div>
 
               <div v-if="q.stepDetails && q.stepDetails.length > 0" style="margin-top:7px;">
@@ -2781,7 +3020,7 @@
           </div>
         </template>
         <n-card v-else size="large">
-          <n-empty :description="'纯空白模式下可点上方「未触发支线」直接按幕浏览 ' + (questGuidesDb.guides || []).length + ' 条任务与避坑攻略'" />
+          <n-empty :description="'纯空白模式下可点上方「未触发支线」直接按幕浏览 ' + visibleQuestGuideTotal + ' 条任务与' + (spoilerSafeMode ? '防漏攻略' : '避坑攻略')" />
         </n-card>
       </n-tab-pane>
 
@@ -2874,8 +3113,8 @@
 
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
               <n-space :size="6" wrap>
-                <n-button v-for="a in ['ALL','Act 1','Act 2','Act 3']" :key="a" size="tiny" :type="msPermaAct === a ? 'primary' : 'default'" secondary @click="msPermaAct = a">
-                  {{ a === 'ALL' ? '全部 (' + msPermaStats.total + ')' : a }}
+                <n-button v-for="a in ['ALL','Act 1','Act 2','Act 3']" :key="a" size="tiny" :type="msPermaAct === a ? 'primary' : 'default'" secondary :disabled="a !== 'ALL' && spoilerSafeMode && !isActWithinSpoilerCap(a)" @click="msPermaAct = a">
+                  {{ a === 'ALL' ? '全部 (' + msPermaStats.total + ')' : (spoilerSafeMode && !isActWithinSpoilerCap(a) ? '🔒 ' + a : a) }}
                 </n-button>
               </n-space>
               <label class="ui-chk">
@@ -2884,13 +3123,13 @@
               </label>
             </div>
 
-            <n-empty v-if="filteredPermaBonuses.length === 0" description="当前筛选下的永久增益已全部到手！" style="padding:18px 0;" />
+            <n-empty v-if="filteredPermaBonuses.length === 0" :description="spoilerSafeMode ? ('🛡 防剧透已开启（当前上限 Act ' + spoilerCapAct + '）：当前可见幕次永久增益已全获，后续幕次已锁定') : '当前筛选下的永久增益已全部到手！'" style="padding:18px 0;" />
             <div v-else style="display:flex;flex-direction:column;gap:7px;">
               <div
                 v-for="p in filteredPermaBonuses"
                 :key="p.id"
                 class="ach-step-row"
-                :class="{ 'is-done': p.acquired || !!manualChecks['perma:' + p.id] }"
+                :class="{ 'is-done': p.acquired || !!manualChecks['perma:' + p.id], 'is-partial': !p.acquired && !manualChecks['perma:' + p.id] && !!p.partialDone }"
               >
                 <input
                   type="checkbox"
@@ -2908,13 +3147,21 @@
                     <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
                       <n-tag v-if="p.acquired" type="success" size="tiny" :bordered="false">✓ 存档已获 ({{ Array.isArray(p.evidence) ? p.evidence.join(', ') : (p.evidence || '') }})</n-tag>
                       <n-tag v-else-if="manualChecks['perma:' + p.id]" type="success" size="tiny" :bordered="false">✓ 手动已标</n-tag>
+                      <n-tag v-else-if="p.partialDone" type="info" size="tiny" :bordered="false">◐ {{ p.partialLabel }}</n-tag>
                       <n-tag v-else type="warning" size="tiny" :bordered="false">尚未获取</n-tag>
                       <span style="font-size:11px;color:var(--tx-muted);">{{ isAchRowExpanded('perma_' + p.id, false) ? '收起 ▴' : '详情 ▾' }}</span>
                     </div>
                   </div>
                   <div v-if="isAchRowExpanded('perma_' + p.id, false)" class="ach-step-body">
-                    <div style="font-size:12.5px;color:var(--tx-body);line-height:1.6;" v-html="formatTipHtml(p.detail)"></div>
-                    <div v-if="p.warning" class="ach-danger-line" v-html="formatTipHtml('🚨 避坑红线：' + p.warning)"></div>
+                    <div style="font-size:12.5px;color:var(--tx-body);line-height:1.6;" v-html="formatTipHtml(p.visibleDetail || p.detail)"></div>
+                    <div v-if="p.visibleWarning" class="ach-danger-line" v-html="formatTipHtml('🚨 避坑红线：' + p.visibleWarning)"></div>
+                    <div v-if="p.hasMaskedLaterPhase && !peekedPermaIds[p.id]" class="spoiler-veil-box">
+                      <span>🛡 防剧透已遮蔽本条目的第三幕后续阶段详情与避坑联动</span>
+                      <n-button size="tiny" secondary type="info" @click.stop="togglePeekPerma(p.id)">👁 偷看后续阶段</n-button>
+                    </div>
+                    <div v-else-if="p.hasMaskedLaterPhase && peekedPermaIds[p.id]" style="margin-top:6px;text-align:right;">
+                      <n-button size="tiny" quaternary @click.stop="togglePeekPerma(p.id)">🙈 收起后续剧透</n-button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -2938,8 +3185,8 @@
 
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
               <n-space :size="6" wrap>
-                <n-button v-for="a in ['ALL','Act 1','Act 1.5','Act 2','Act 3']" :key="a" size="tiny" :type="msNodeAct === a ? 'primary' : 'default'" secondary @click="msNodeAct = a">
-                  {{ a === 'ALL' ? '全部幕次' : a }}
+                <n-button v-for="a in ['ALL','Act 1','Act 1.5','Act 2','Act 3']" :key="a" size="tiny" :type="msNodeAct === a ? 'primary' : 'default'" secondary :disabled="a !== 'ALL' && spoilerSafeMode && !isActWithinSpoilerCap(a)" @click="msNodeAct = a">
+                  {{ a === 'ALL' ? '全部幕次' : (spoilerSafeMode && !isActWithinSpoilerCap(a) ? '🔒 ' + a : a) }}
                 </n-button>
               </n-space>
               <n-select
@@ -2950,7 +3197,7 @@
               />
             </div>
 
-            <n-empty v-if="filteredMilestonesByAct.length === 0" description="当前筛选条件下暂无节点" style="padding:18px 0;" />
+            <n-empty v-if="filteredMilestonesByAct.length === 0" :description="spoilerSafeMode ? ('🛡 防剧透已开启（当前上限 Act ' + spoilerCapAct + '）：后续幕次已锁定，当前筛选下暂无节点') : '当前筛选条件下暂无节点'" style="padding:18px 0;" />
             <div v-else style="display:flex;flex-direction:column;gap:7px;">
               <div
                 v-for="m in filteredMilestonesByAct"
@@ -3007,8 +3254,8 @@
             </template>
             <template #header-extra>
               <n-space :size="6" wrap>
-                <n-button v-for="a in ['ALL','第一幕','第1.5幕','第二幕','第三幕']" :key="a" size="tiny" :type="msMatAct === a ? 'primary' : 'default'" secondary @click="msMatAct = a">
-                  {{ a === 'ALL' ? '全部幕次' : a }}
+                <n-button v-for="a in ['ALL','第一幕','第1.5幕','第二幕','第三幕']" :key="a" size="tiny" :type="msMatAct === a ? 'primary' : 'default'" secondary :disabled="a !== 'ALL' && spoilerSafeMode && !isActWithinSpoilerCap(a)" @click="msMatAct = a">
+                  {{ a === 'ALL' ? '全部幕次' : (spoilerSafeMode && !isActWithinSpoilerCap(a) ? '🔒 ' + a : a) }}
                 </n-button>
               </n-space>
             </template>
@@ -3091,6 +3338,8 @@
                 </div>
               </div>
             </template>
+
+            <n-empty v-if="filteredMaterialsIron.length === 0 && !(msMatAct === 'ALL' || msMatAct === '第一幕') && filteredMaterialsTadpole.length === 0" :description="spoilerSafeMode ? ('🛡 防剧透已开启（当前上限 Act ' + spoilerCapAct + '）：后续幕次材料点位已锁定') : '当前幕次暂无关键材料记录'" style="padding:18px 0;" />
           </n-card>
 
           <!-- Sub-view 4: Honour Mode High-Risk Boss Mechanics -->
@@ -3103,13 +3352,13 @@
             </template>
             <template #header-extra>
               <n-space :size="6" wrap>
-                <n-button v-for="a in ['ALL','Act 1','Act 1.5','Act 2','Act 3']" :key="a" size="tiny" :type="msBossAct === a ? 'primary' : 'default'" secondary @click="msBossAct = a">
-                  {{ a === 'ALL' ? '全部幕次' : a }}
+                <n-button v-for="a in ['ALL','Act 1','Act 1.5','Act 2','Act 3']" :key="a" size="tiny" :type="msBossAct === a ? 'primary' : 'default'" secondary :disabled="a !== 'ALL' && spoilerSafeMode && !isActWithinSpoilerCap(a)" @click="msBossAct = a">
+                  {{ a === 'ALL' ? '全部幕次' : (spoilerSafeMode && !isActWithinSpoilerCap(a) ? '🔒 ' + a : a) }}
                 </n-button>
               </n-space>
             </template>
 
-            <n-empty v-if="filteredBossTips.length === 0" description="当前幕次暂无高危 Boss 记录" style="padding:18px 0;" />
+            <n-empty v-if="filteredBossTips.length === 0" :description="spoilerSafeMode ? ('🛡 防剧透已开启（当前上限 Act ' + spoilerCapAct + '）：后续幕次 Boss 情报已锁定') : '当前幕次暂无高危 Boss 记录'" style="padding:18px 0;" />
             <div v-else class="ach-card-grid">
               <div v-for="bt in filteredBossTips" :key="bt.boss" class="ach-audit-card">
                 <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
@@ -3607,20 +3856,32 @@
 
             <template v-if="storySummary.available && storySummary.queuedNights.length > 0">
               <div style="display:flex;flex-direction:column;gap:8px;">
-                <div v-for="qn in storySummary.queuedNights" :key="qn.nightId" class="sr-queue-card" :class="{ 'is-rest1': qn.restIndex === 1 }">
+                <div v-for="(qn, qidx) in storySummary.queuedNights" :key="qn.nightId" class="sr-queue-card" :class="{ 'is-rest1': qn.restIndex === 1 }">
                   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
                     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
                       <n-tag size="small" :type="qn.restIndex === 1 ? 'success' : 'warning'" :bordered="false">
                         {{ qn.restIndex === 1 ? '今晚（第 1 次长休）' : ('第 ' + qn.restIndex + ' 次长休') }}
                       </n-tag>
                       <n-tag size="tiny" type="default" :bordered="false">{{ qn.slotLabel }}</n-tag>
-                      <n-tag v-if="qn.category === 'romance'" size="tiny" type="error" :bordered="false">恋爱线</n-tag>
-                      <n-tag v-else-if="qn.category === 'durge'" size="tiny" type="error" :bordered="false">邪念专属</n-tag>
-                      <strong style="font-size:13.5px;color:var(--tx-title);">{{ qn.title }}</strong>
+                      <n-tag v-if="qn.category === 'romance' && (!spoilerSafeMode || peekedNightIds[qn.nightId])" size="tiny" type="error" :bordered="false">恋爱线</n-tag>
+                      <n-tag v-else-if="qn.category === 'durge' && (!spoilerSafeMode || peekedNightIds[qn.nightId])" size="tiny" type="error" :bordered="false">邪念专属</n-tag>
+                      <strong style="font-size:13.5px;color:var(--tx-title);">
+                        {{ (spoilerSafeMode && !peekedNightIds[qn.nightId]) ? getSpoilerMaskedNightTitle(qn, qidx + 1) : qn.title }}
+                      </strong>
                     </div>
-                    <span class="tabular" style="font-size:11px;color:var(--tx-muted);">优先级 {{ qn.priority }}</span>
+                    <n-space align="center" :size="8">
+                      <n-button v-if="spoilerSafeMode" size="tiny" quaternary @click="togglePeekNight(qn.nightId)">
+                        {{ peekedNightIds[qn.nightId] ? '🙈 收起' : '👁 偷看详情' }}
+                      </n-button>
+                      <span class="tabular" style="font-size:11px;color:var(--tx-muted);">优先级 {{ qn.priority }}</span>
+                    </n-space>
                   </div>
-                  <div v-if="qn.window" style="font-size:12px;color:var(--tx-sub);line-height:1.5;">💡 {{ qn.window }}</div>
+                  <div v-if="!spoilerSafeMode || peekedNightIds[qn.nightId]" style="font-size:12px;color:var(--tx-sub);line-height:1.5;">
+                    <template v-if="qn.window">💡 {{ qn.window }}</template>
+                  </div>
+                  <div v-else style="font-size:12px;color:var(--tx-muted);line-height:1.5;">
+                    🛡 防剧透盲盒模式：已遮蔽具体事件标题，按顺序长休即可不漏剧情；如需确认可点击右侧「偷看详情」。
+                  </div>
                 </div>
               </div>
               <div style="margin-top:8px;font-size:11.5px;color:var(--tx-muted);">
@@ -3642,7 +3903,7 @@
             </template>
             <div class="sr-comp-grid">
               <div
-                v-for="c in storySummary.companions"
+                v-for="c in visibleStoryCompanions"
                 :key="c.id"
                 class="sr-comp-card"
                 :class="{ 'is-partnered': c.romanceState === 'partnered', 'is-dating': c.romanceState === 'dating', 'is-dead': c.isDead }"
@@ -3675,34 +3936,43 @@
                       {{ c.approval }}
                       <span style="font-size:11.5px;font-weight:500;color:var(--tx-muted);">/ 100 · {{ c.tierLabel }}</span>
                     </span>
-                    <span v-if="c.nextThreshold && !c.nextThreshold.reached && !c.isAvatar && !c.isDead" style="font-size:11.5px;color:var(--tx-gold-hi);font-weight:600;">
-                      差 {{ c.nextThreshold.pointsNeeded }} 分 → {{ c.nextThreshold.min }}
+                    <span v-if="c.visibleNextThreshold && !c.visibleNextThreshold.reached && !c.isAvatar && !c.isDead" style="font-size:11.5px;color:var(--tx-gold-hi);font-weight:600;">
+                      差 {{ c.visibleNextThreshold.pointsNeeded }} 分 → {{ c.visibleNextThreshold.min }}
                     </span>
-                    <span v-else-if="c.nextThreshold && c.nextThreshold.reached && !c.isAvatar && !c.isDead" style="font-size:11.5px;color:var(--tx-green);">
-                      ✓ 已达关键好感线 ({{ c.nextThreshold.min }})
+                    <span v-else-if="c.visibleNextThreshold && c.visibleNextThreshold.reached && !c.isAvatar && !c.isDead" style="font-size:11.5px;color:var(--tx-green);">
+                      ✓ 已达当前好感线 ({{ c.visibleNextThreshold.min }})
                     </span>
                   </div>
                   <div class="sr-bar-track">
                     <div class="sr-bar-fill" :style="{ width: getApprovalPercent(c.approval) + '%', background: c.tierColor }"></div>
                     <div class="sr-bar-zero" title="好感 0 分基准线"></div>
                   </div>
-                  <div v-if="c.nextThreshold && !c.isAvatar && !c.isDead" style="font-size:11.5px;color:var(--tx-sub);line-height:1.45;">
-                    <template v-if="!c.nextThreshold.reached">
-                      🎯 下个节点：<b>{{ c.nextThreshold.label }}</b>（需好感 ≥ {{ c.nextThreshold.min }}）
+                  <div v-if="c.visibleNextThreshold && !c.isAvatar && !c.isDead" style="font-size:11.5px;color:var(--tx-sub);line-height:1.45;">
+                    <template v-if="spoilerSafeMode">
+                      {{ c.visibleNextThreshold.reached ? '✓ 已达到当前阶段关键好感门槛' : ('🎯 距离当前阶段下一个好感门槛还差 ' + c.visibleNextThreshold.pointsNeeded + ' 分（需 ≥ ' + c.visibleNextThreshold.min + '）') }}
+                    </template>
+                    <template v-else-if="!c.visibleNextThreshold.reached">
+                      🎯 下个节点：<b>{{ c.visibleNextThreshold.label }}</b>（需好感 ≥ {{ c.visibleNextThreshold.min }}）
                     </template>
                     <template v-else>
-                      ✓ {{ c.nextThreshold.label }}（{{ c.nextThreshold.note }}）
+                      ✓ {{ c.visibleNextThreshold.label }}（{{ c.visibleNextThreshold.note }}）
                     </template>
                   </div>
                 </div>
                 <div v-else style="font-size:12px;color:var(--tx-muted);padding:4px 0;">
-                  {{ c.isAvatar ? '作为主控角色无好感度数值，可推动他人暧昧/挚爱。' : c.actWindow }}
+                  {{ c.isAvatar ? '作为主控角色无好感度数值，可推动他人暧昧/挚爱。' : (spoilerSafeMode ? '防剧透模式：已隐藏未结识角色的后续路线。' : c.actWindow) }}
                 </div>
 
                 <div style="font-size:11.5px;color:var(--tx-muted);border-top:1px dashed var(--bd-soft);padding-top:5px;line-height:1.45;">
-                  📌 {{ c.actWindow }}
+                  📌 {{ spoilerSafeMode ? '防剧透保护中：仅显示好感度、当前关系状态与当前阶段门槛' : c.actWindow }}
                 </div>
               </div>
+            </div>
+            <div v-if="spoilerSafeMode && hiddenStoryCompanionsCount > 0" style="margin-top:10px;padding:8px 10px;border-radius:6px;background:var(--bg-deep);border:1px dashed var(--bd-soft);font-size:12px;color:var(--tx-muted);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span>🛡 另有 {{ hiddenStoryCompanionsCount }} 名尚未入队的后续同伴因防剧透已折叠（在游戏内结识入队后自动出现）</span>
+              <n-button size="tiny" quaternary @click="revealFutureCompanions = !revealFutureCompanions">
+                {{ revealFutureCompanions ? '🙈 重新折叠' : '👁 临时显示全部角色' }}
+              </n-button>
             </div>
           </n-card>
         </template>
@@ -3710,7 +3980,7 @@
         <!-- View 2: Detailed Companion Romance Threshold Guide -->
         <n-card v-else-if="storySubView === 'companions'" size="small" title="全队友恋爱机制、硬门槛分数与双人暧昧避坑说明">
           <div style="display:flex;flex-direction:column;gap:10px;">
-            <div v-for="c in storySummary.companions" :key="'det-' + c.id" class="ach-step-row" style="flex-direction:column;gap:6px;">
+            <div v-for="c in visibleStoryCompanions" :key="'det-' + c.id" class="ach-step-row" style="flex-direction:column;gap:6px;">
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;width:100%;">
                 <div style="display:flex;align-items:center;gap:7px;">
                   <span style="display:inline-block;width:10px;height:10px;border-radius:999px;" :style="{ background: c.color }"></span>
@@ -3726,11 +3996,14 @@
                   </n-tag>
                 </div>
               </div>
-              <div style="font-size:12px;color:var(--tx-body);">🗓 <b>路线窗口</b>：{{ c.actWindow }}</div>
-              <div style="font-size:12px;color:var(--tx-sub);">⚠️ <b>避坑提示</b>：{{ c.doubleDatingNote }}</div>
-              <div v-if="c.thresholds && c.thresholds.length > 0" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;">
+              <template v-if="!spoilerSafeMode">
+                <div style="font-size:12px;color:var(--tx-body);">🗓 <b>路线窗口</b>：{{ c.actWindow }}</div>
+                <div style="font-size:12px;color:var(--tx-sub);">⚠️ <b>避坑提示</b>：{{ c.doubleDatingNote }}</div>
+              </template>
+              <div v-else style="font-size:12px;color:var(--tx-muted);">🛡 防剧透模式：已屏蔽后续幕次的恋爱路线剧透说明，下方仅保留至当前幕次（Act {{ spoilerCapAct }}）的好感门槛。</div>
+              <div v-if="c.visibleThresholds && c.visibleThresholds.length > 0" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;">
                 <div
-                  v-for="(t, tidx) in c.thresholds"
+                  v-for="(t, tidx) in c.visibleThresholds"
                   :key="c.id + '-t-' + tidx"
                   style="font-size:11.5px;padding:4px 8px;border-radius:5px;border:1px solid var(--bd-soft);background:var(--bg-deep);"
                   :style="{ borderColor: (c.approval !== null && c.approval >= t.min) ? 'rgba(52,211,153,0.45)' : 'var(--bd-soft)' }"
@@ -3738,8 +4011,8 @@
                   <span :style="{ color: (c.approval !== null && c.approval >= t.min) ? 'var(--tx-green)' : 'var(--tx-gold)' }" style="font-weight:700;">
                     {{ (c.approval !== null && c.approval >= t.min) ? '✓' : '○' }} Act {{ t.act }} · 好感 ≥ {{ t.min }}
                   </span>
-                  <span style="color:var(--tx-title);margin-left:4px;">{{ t.label }}</span>
-                  <div style="font-size:11px;color:var(--tx-muted);margin-top:1px;">{{ t.note }}</div>
+                  <span style="color:var(--tx-title);margin-left:4px;">{{ spoilerSafeMode ? '阶段门槛' : t.label }}</span>
+                  <div v-if="!spoilerSafeMode" style="font-size:11px;color:var(--tx-muted);margin-top:1px;">{{ t.note }}</div>
                 </div>
               </div>
             </div>
@@ -3773,14 +4046,8 @@
             <n-select
               v-model:value="storyActFilter"
               size="small"
-              style="width:130px;"
-              :options="[
-                { label: '全部幕次', value: 'ALL' },
-                { label: '第一幕 (Act 1)', value: '1' },
-                { label: '第1.5幕 (养育间)', value: '1.5' },
-                { label: '第二幕 (Act 2)', value: '2' },
-                { label: '第三幕 (Act 3)', value: '3' }
-              ]"
+              style="width:155px;"
+              :options="storyActOptions"
             />
             <n-select
               v-model:value="storyCompFilter"
@@ -3806,7 +4073,7 @@
 
           <div style="display:flex;flex-direction:column;gap:7px;">
             <div
-              v-for="ms in filteredStoryMilestones"
+              v-for="(ms, midx) in filteredStoryMilestones"
               :key="ms.key"
               class="ach-step-row"
               :class="{ 'is-done': ms.status === 'completed', 'is-fail': ms.status === 'missed_window' && ms.missable, 'is-skip': ms.status === 'blocked_dead' }"
@@ -3815,12 +4082,17 @@
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;width:100%;">
                 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
                   <n-tag size="tiny" type="info" :bordered="false">Act {{ ms.act }}</n-tag>
-                  <n-tag v-if="ms.category === 'romance'" size="tiny" type="error" :bordered="false">恋爱线</n-tag>
-                  <n-tag v-else-if="ms.category === 'durge'" size="tiny" type="error" :bordered="false">邪念</n-tag>
-                  <n-tag v-else-if="ms.category === 'camp'" size="tiny" type="success" :bordered="false">营地</n-tag>
-                  <strong style="font-size:13px;color:var(--tx-title);">{{ ms.title }}</strong>
+                  <n-tag v-if="ms.category === 'romance' && (ms.status === 'completed' || !spoilerSafeMode || peekedNightIds[ms.key])" size="tiny" type="error" :bordered="false">恋爱线</n-tag>
+                  <n-tag v-else-if="ms.category === 'durge' && (ms.status === 'completed' || !spoilerSafeMode || peekedNightIds[ms.key])" size="tiny" type="error" :bordered="false">邪念</n-tag>
+                  <n-tag v-else-if="ms.category === 'camp' && (ms.status === 'completed' || !spoilerSafeMode || peekedNightIds[ms.key])" size="tiny" type="success" :bordered="false">营地</n-tag>
+                  <strong style="font-size:13px;color:var(--tx-title);">
+                    {{ (spoilerSafeMode && ms.status !== 'completed' && !peekedNightIds[ms.key]) ? getSpoilerMaskedNightTitle(ms, midx + 1) : ms.title }}
+                  </strong>
                 </div>
-                <div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <n-button v-if="spoilerSafeMode && ms.status !== 'completed'" size="tiny" quaternary @click="togglePeekNight(ms.key)">
+                    {{ peekedNightIds[ms.key] ? '🙈 收起' : '👁 偷看详情' }}
+                  </n-button>
                   <n-tag v-if="ms.status === 'completed'" size="tiny" type="success" :bordered="false">
                     ✓ 已触发{{ ms.restNum > 0 ? (' (第' + ms.restNum + '夜)') : '' }}
                   </n-tag>
@@ -3836,8 +4108,9 @@
                   <n-tag v-else size="tiny" type="default" :bordered="false">○ 待解锁</n-tag>
                 </div>
               </div>
-              <div v-if="ms.window" style="font-size:11.5px;color:var(--tx-sub);line-height:1.45;">{{ ms.window }}</div>
+              <div v-if="ms.window && (ms.status === 'completed' || !spoilerSafeMode || peekedNightIds[ms.key])" style="font-size:11.5px;color:var(--tx-sub);line-height:1.45;">{{ ms.window }}</div>
             </div>
+            <n-empty v-if="filteredStoryMilestones.length === 0" :description="spoilerSafeMode ? ('🛡 防剧透已开启（当前上限 Act ' + spoilerCapAct + '）：后续幕次已锁定，或当前筛选暂无匹配事件') : '当前筛选暂无匹配的营地事件'" style="padding:18px 0;" />
           </div>
         </n-card>
       </n-tab-pane>
@@ -3964,8 +4237,8 @@
 
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
               <n-space :size="6" wrap>
-                <n-button v-for="a in ['ALL','第一幕','第二幕','第三幕']" :key="a" size="tiny" :type="achTieflingAct === a ? 'primary' : 'default'" secondary @click="achTieflingAct = a">
-                  {{ a === 'ALL' ? '全部三幕 (' + tieflingStats.total + ')' : a }}
+                <n-button v-for="a in ['ALL','第一幕','第二幕','第三幕']" :key="a" size="tiny" :type="achTieflingAct === a ? 'primary' : 'default'" secondary :disabled="a !== 'ALL' && spoilerSafeMode && !isActWithinSpoilerCap(a)" @click="achTieflingAct = a">
+                  {{ a === 'ALL' ? '全部三幕 (' + tieflingStats.total + ')' : (spoilerSafeMode && !isActWithinSpoilerCap(a) ? '🔒 ' + a : a) }}
                 </n-button>
               </n-space>
               <label class="ui-chk">
@@ -3974,7 +4247,7 @@
               </label>
             </div>
 
-            <n-empty v-if="filteredTieflingSteps.length === 0" description="当前筛选条件下全部节点均已完成！" style="padding:18px 0;" />
+            <n-empty v-if="filteredTieflingSteps.length === 0" :description="spoilerSafeMode ? ('🛡 防剧透已开启（当前上限 Act ' + spoilerCapAct + '）：当前可见节点已全处理，后续幕次已锁定') : '当前筛选条件下全部节点均已完成！'" style="padding:18px 0;" />
             <div v-else style="display:flex;flex-direction:column;gap:7px;">
               <div
                 v-for="st in filteredTieflingSteps"
@@ -4259,7 +4532,7 @@
               </label>
             </div>
 
-            <n-empty v-if="filteredChallenges.length === 0" description="当前分类已全部打卡完成！" style="padding:18px 0;" />
+            <n-empty v-if="filteredChallenges.length === 0" :description="spoilerSafeMode ? ('🛡 防剧透已开启（当前上限 Act ' + spoilerCapAct + '）：当前可见挑战已全打卡，后续幕次已锁定') : '当前分类已全部打卡完成！'" style="padding:18px 0;" />
             <div v-else class="ach-card-grid">
               <div
                 v-for="ch in filteredChallenges"
@@ -4592,16 +4865,73 @@
     >
       <bg3-map-board
         v-if="mapModal.open"
-        :maps="mapsMeta"
+        :maps="spoilerMapsMeta"
         :pins="mapAllPins"
         :party-pos="mapPartyInfo"
         :focus-request="mapModal.focusReq"
         :is-mobile="isMobile"
+        :max-act-num="spoilerSafeMode ? spoilerCapAct : 99"
         @toggle-manual="(ev) => setManualCheck(ev.key, ev.val)"
         @jump-item="(nm) => { mapModal.open = false; jumpToItem(nm); }"
         @jump-materials="() => { mapModal.open = false; activeTab = 'milestones'; msSubView = 'materials'; }"
         @copy-coord="copyCoord"
       />
+    </n-modal>
+
+    <!-- First-Visit Playstyle Onboarding Modal -->
+    <n-modal
+      v-model:show="showPlaystyleModal"
+      preset="card"
+      :auto-focus="false"
+      :mask-closable="true"
+      :closable="true"
+      @update:show="onDismissPlaystyleModal"
+      title="🎲 选择你的当前游玩模式"
+      style="width: min(94vw, 660px);"
+    >
+      <div style="font-size:13px;color:var(--tx-sub);line-height:1.6;">
+        你是第一次开荒想防剧透拿装备，还是多周目冲金骰子 / 全成就？选一个最贴近现在游玩的模式：
+      </div>
+      <div class="onboard-grid">
+        <button type="button" class="onboard-card is-safe" @click="applyPlaystyleChoice('first_playthrough')">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+              <strong style="font-size:15px;color:var(--tx-title);">🛡 一周目 / 初见玩家</strong>
+              <n-tag size="tiny" type="info" :bordered="false">防剧透护航</n-tag>
+            </div>
+            <div style="font-size:12.5px;color:var(--tx-body);line-height:1.55;">
+              只想<b>装备收集防漏、找商人/宝箱位置</b>，不想提前被剧透后续剧情和结局。
+            </div>
+            <ul>
+              <li>自动开启「防剧透」，按当前存档进度锁定后续幕次</li>
+              <li>隐藏未入队同伴、待播长休剧透与任务攻略步骤剧透</li>
+              <li>完整保留装备奖励、坐标定位与支线防漏提醒</li>
+            </ul>
+          </div>
+          <n-button size="small" type="info" strong style="width:100%;">启用一周目防剧透模式 →</n-button>
+        </button>
+
+        <button type="button" class="onboard-card" @click="applyPlaystyleChoice('veteran')">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+              <strong style="font-size:15px;color:var(--tx-title);">⚔️ 多周目 / 荣誉模式玩家</strong>
+              <n-tag size="tiny" type="warning" :bordered="false">全量百科</n-tag>
+            </div>
+            <div style="font-size:12.5px;color:var(--tx-body);line-height:1.55;">
+              <b>已通关或不介意剧透</b>，想直接查全流程任务避坑、荣誉 Boss 机制和全成就。
+            </div>
+            <ul>
+              <li>解锁全三幕 568 件图鉴、互动大地图与全部任务线</li>
+              <li>直接显示跨幕关键截止点、Boss 防翻车与高难提示</li>
+              <li>明牌展示营地长休待播队列与全部同伴好感门槛</li>
+            </ul>
+          </div>
+          <n-button size="small" type="primary" strong style="width:100%;">进入多周目 / 全量模式 →</n-button>
+        </button>
+      </div>
+      <div style="margin-top:12px;font-size:11.5px;color:var(--tx-muted);text-align:center;">
+        选择会记在本地浏览器中，之后随时可点页面顶部的「🛡 防剧透」按钮一键切换。
+      </div>
     </n-modal>
 
     <n-back-top :right="isMobile ? 12 : 24" :bottom="isMobile ? 16 : 28" />
@@ -4635,10 +4965,15 @@
             type="button"
             class="bg3-map-act-btn"
             :class="{ 'is-active': selectedAct === act }"
+            :disabled="isActLocked(act)"
+            :title="isActLocked(act) ? '已开启防剧透：推进到对应幕次后自动解锁' : ''"
             @click="selectAct(act)"
-          >{{ act === 'ALL' ? '全部' : act }}</button>
+          >{{ isActLocked(act) ? ('🔒 ' + act) : (act === 'ALL' ? '全部' : act) }}</button>
         </div>
         <div class="bg3-map-zone-list">
+          <div v-if="actFilteredMaps.length === 0" style="padding:10px 8px;font-size:11.5px;color:var(--tx-muted);line-height:1.5;">
+            🛡 已开启防剧透（上限 Act {{ maxActNum }}），后续幕次地图已锁定；可在顶栏切换开关查看全部区域。
+          </div>
           <button
             v-for="m in actFilteredMaps"
             :key="m.id"
@@ -4982,7 +5317,7 @@
     isLightTheme.value = !isLightTheme.value;
     syncThemeDom(isLightTheme.value);
   }
-  const APP_FALLBACK_VERSION = "2.3.0";
+  const APP_FALLBACK_VERSION = "2.3.1";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -5213,7 +5548,8 @@
       pins: { type: Array, default: () => [] },
       partyPos: { type: Object, default: null },
       focusRequest: { type: Object, default: null },
-      isMobile: { type: Boolean, default: false }
+      isMobile: { type: Boolean, default: false },
+      maxActNum: { type: Number, default: 99 }
     },
     emits: ["toggle-manual", "jump-item", "jump-materials", "copy-coord"],
     setup(props, { emit }) {
@@ -5244,6 +5580,16 @@
       let imgLoadedForMap = "";
 
       const actTabs = ["ALL", "第一幕", "第1.5幕", "第二幕", "第三幕"];
+      const mapActOrder = { "第一幕": 1, "第1.5幕": 1.5, "第二幕": 2, "第三幕": 3 };
+      function isActLocked(act) {
+        if (act === "ALL") return false;
+        return (mapActOrder[act] || 1) > Number(props.maxActNum ?? 99);
+      }
+      watch(() => props.maxActNum, () => {
+        if (isActLocked(selectedAct.value)) {
+          selectAct("ALL");
+        }
+      });
       const activeMap = computed(() => {
         const list = props.maps || [];
         return list.find(m => m.id === activeMapId.value) || list[0] || null;
@@ -5476,6 +5822,7 @@
       }
 
       function selectAct(act) {
+        if (isActLocked(act)) return;
         selectedAct.value = act;
         const first = actFilteredMaps.value.find(m => m.primary) || actFilteredMaps.value[0];
         if (first && (!activeMap.value || (act !== "ALL" && activeMap.value.act !== act))) {
@@ -5578,7 +5925,7 @@
       });
 
       return {
-        stageRef, sidebarCollapsed, selectedAct, activeMapId, activeMap, actTabs, actFilteredMaps,
+        stageRef, sidebarCollapsed, selectedAct, activeMapId, activeMap, actTabs, actFilteredMaps, isActLocked,
         statusMode, onlyCore, showLabels, kwFilter, catEnabled, view, isDragging, hoverWorld,
         equipCats: MAP_CAT_EQUIP, matCats: MAP_CAT_MAT,
         mapTodoCounts, currentMapAllCount, currentMapDoneCount, currentMapTodoCount, catCounts,
@@ -5689,6 +6036,127 @@
       const pendingNewSave = ref(null);
       const dismissedWatchFingerprint = ref("");
       const watchSyncState = ref("idle");
+      const spoilerSafeMode = ref((() => { try { return localStorage.getItem("bg3_spoiler_safe_v1") === "1"; } catch { return false; } })());
+      const showPlaystyleModal = ref((() => { try { return localStorage.getItem("bg3_onboarded_v1") !== "1"; } catch { return false; } })());
+      const spoilerManualAct = ref((() => { try { const v = Number(localStorage.getItem("bg3_spoiler_manual_act_v1") || "1"); return [1, 1.5, 2, 3].includes(v) ? v : 1; } catch { return 1; } })());
+      const peekedNightIds = reactive({});
+      const peekedQuestIds = reactive({});
+      const peekedPermaIds = reactive({});
+      const revealFutureCompanions = ref(false);
+
+      watch(spoilerManualAct, v => { try { localStorage.setItem("bg3_spoiler_manual_act_v1", String(v)); } catch {} });
+
+      function getActNumFromStr(actStr) {
+        const s = String(actStr || "").trim();
+        if (!s) return 1;
+        if (s.includes("序章") || s === "0") return 0;
+        if (s.includes("1.5")) return 1.5;
+        if (s.includes("第一幕") || s === "1" || s === "Act 1") return 1;
+        if (s.includes("第二幕") || s === "2" || s === "Act 2") return 2;
+        if (s.includes("第三幕") || s.includes("终章") || s === "3" || s === "Act 3") return 3;
+        return 1;
+      }
+
+      const spoilerCapAct = computed(() => {
+        const d = currentSave.value;
+        if (!d) return Number(spoilerManualAct.value) || 1;
+        let maxAct = 1;
+        const lv = String(d.level || "");
+        if (lv === "TUT_Avernus_C") maxAct = 0;
+        else if (lv === "CRE_Main_A") maxAct = 1.5;
+        else if (lv === "SCL_Main_A") maxAct = 2;
+        else if (["BGO_Main_A", "CTY_Main_A", "IRN_Main_A", "END_Main"].includes(lv)) maxAct = 3;
+        const wps = toArr(d.waypoints);
+        if (wps.some(w => /^WAYP_(BGO|CTY|WYR|LOW|IRN)_/.test(w))) maxAct = Math.max(maxAct, 3);
+        else if (wps.some(w => /^WAYP_(SCL|HAV|TWN|MOO|SHA)_/.test(w))) maxAct = Math.max(maxAct, 2);
+        else if (wps.some(w => /^WAYP_CRE_/.test(w))) maxAct = Math.max(maxAct, 1.5);
+        if (d.storyRomance && d.storyRomance.currentAct) {
+          maxAct = Math.max(maxAct, Number(d.storyRomance.currentAct) || 1);
+        }
+        return maxAct;
+      });
+
+      const spoilerCapStage = computed(() => {
+        const a = spoilerCapAct.value;
+        if (a <= 0) return 0;
+        if (a < 1.5) return 1;
+        if (a < 2) return 2;
+        if (a < 3) return 3;
+        return 5;
+      });
+
+      function isActWithinSpoilerCap(actStr) {
+        if (!spoilerSafeMode.value) return true;
+        return getActNumFromStr(actStr) <= spoilerCapAct.value;
+      }
+
+      function resetLockedActFilters() {
+        if (!spoilerSafeMode.value) return;
+        if (activeAct.value !== "ALL" && !isActWithinSpoilerCap(activeAct.value)) activeAct.value = "ALL";
+        if (!["ALL", "ALL_ACTS", "同伴线", "主线", "全流程"].includes(questActFilter.value) && !isActWithinSpoilerCap(questActFilter.value)) questActFilter.value = "ALL";
+        if (storyActFilter.value !== "ALL" && !isActWithinSpoilerCap(storyActFilter.value)) storyActFilter.value = "ALL";
+        if (msPermaAct.value !== "ALL" && !isActWithinSpoilerCap(msPermaAct.value)) msPermaAct.value = "ALL";
+        if (msNodeAct.value !== "ALL" && !isActWithinSpoilerCap(msNodeAct.value)) msNodeAct.value = "ALL";
+        if (msBossAct.value !== "ALL" && !isActWithinSpoilerCap(msBossAct.value)) msBossAct.value = "ALL";
+        if (msMatAct.value !== "ALL" && !isActWithinSpoilerCap(msMatAct.value)) msMatAct.value = "ALL";
+        if (achTieflingAct.value !== "ALL" && !isActWithinSpoilerCap(achTieflingAct.value)) achTieflingAct.value = "ALL";
+      }
+
+      watch(spoilerCapAct, () => { resetLockedActFilters(); });
+
+      function toggleSpoilerSafeMode() {
+        spoilerSafeMode.value = !spoilerSafeMode.value;
+        try {
+          localStorage.setItem("bg3_spoiler_safe_v1", spoilerSafeMode.value ? "1" : "0");
+          localStorage.setItem("bg3_onboarded_v1", "1");
+        } catch {}
+        if (spoilerSafeMode.value) {
+          revealFutureCompanions.value = false;
+          resetLockedActFilters();
+          message.info(`已开启一周目防剧透模式（当前上限：Act ${spoilerCapAct.value}）`);
+        } else {
+          message.info("已关闭防剧透模式，恢复全量百科与剧透视图");
+        }
+      }
+
+      function applyPlaystyleChoice(mode) {
+        const safe = mode === "first_playthrough";
+        spoilerSafeMode.value = safe;
+        try {
+          localStorage.setItem("bg3_spoiler_safe_v1", safe ? "1" : "0");
+          localStorage.setItem("bg3_onboarded_v1", "1");
+        } catch {}
+        showPlaystyleModal.value = false;
+        if (safe) {
+          revealFutureCompanions.value = false;
+          resetLockedActFilters();
+          message.success(`已切换为「一周目防剧透模式」（当前上限 Act ${spoilerCapAct.value}）`);
+        } else {
+          message.success("已切换为「多周目 / 荣誉全量模式」");
+        }
+      }
+
+      function onDismissPlaystyleModal(val) {
+        if (!val) {
+          showPlaystyleModal.value = false;
+          try { localStorage.setItem("bg3_onboarded_v1", "1"); } catch {}
+        }
+      }
+
+      function togglePeekNight(id) {
+        if (!id) return;
+        peekedNightIds[id] = !peekedNightIds[id];
+      }
+
+      function togglePeekQuest(id) {
+        if (!id) return;
+        peekedQuestIds[id] = !peekedQuestIds[id];
+      }
+
+      function togglePeekPerma(id) {
+        if (!id) return;
+        peekedPermaIds[id] = !peekedPermaIds[id];
+      }
       const watchBusy = ref(false);
       let watchTimer = null;
       const checklistFallback = ref(window.__BG3_CHECKLIST__ || null);
@@ -6045,7 +6513,7 @@
           if (done) b.owned++;
           if (it.isCore) { b.coreTotal++; if (done) b.coreOwned++; }
         });
-        return Object.values(map);
+        return Object.values(map).filter(b => isActWithinSpoilerCap(b.name));
       });
 
       const BG3_XP_NEXT = { 1: 300, 2: 600, 3: 1800, 4: 3800, 5: 6500, 6: 9000, 7: 12000, 8: 16000, 9: 21000, 10: 26000, 11: 36000 };
@@ -6185,6 +6653,7 @@
       const filteredCatalog = computed(() => {
         const kw = (filterKeyword.value || "").trim().toLowerCase();
         return catalogDisplayEntries.value.filter(it => {
+          if (!isActWithinSpoilerCap(it.act)) return false;
           if (filterBdOnly.value && !loadoutDemandIds.value.has(it.id)) return false;
           if (activeAct.value !== "ALL" && it.act !== activeAct.value) return false;
           if (filterRegion.value !== "ALL" && it.region !== filterRegion.value) return false;
@@ -6218,15 +6687,19 @@
         }
       }
 
+      const spoilerMapsMeta = computed(() =>
+        (mapsMeta.value || []).filter(m => isActWithinSpoilerCap(m.act))
+      );
+
       const mapAllPins = computed(() => {
-        const maps = mapsMeta.value || [];
+        const maps = spoilerMapsMeta.value || [];
         if (maps.length === 0) return [];
         const byId = Object.fromEntries(maps.map(m => [m.id, m]));
         const pins = [];
 
         // 1. Equipment coordinates (307 catalog items)
         effectiveCatalog.value.forEach(it => {
-          if (!it.coords) return;
+          if (!it.coords || !isActWithinSpoilerCap(it.act)) return;
           const ov = PIN_MAP_OVERRIDES[it.id] || null;
           let mp = ov ? byId[ov.mapId] : null;
           let xy = ov ? { x: ov.x, y: ov.y } : parseCoordXY(it.coords);
@@ -6274,6 +6747,7 @@
           const pushMats = (arr, catKey, label) => {
             const meta = MAP_CAT_META[catKey];
             toArr(arr).forEach(m => {
+              if (!isActWithinSpoilerCap(m.act)) return;
               const xy = parseCoordXY(m.coords);
               if (!xy) return;
               const mp = resolveMapForPoint(m.act, m.where, xy.x, xy.y, maps);
@@ -6478,13 +6952,14 @@
 
       const evaluatedGates = computed(() => {
         const d = currentSave.value;
+        const filterGates = list => spoilerSafeMode.value ? list.filter(g => Number(g.stageOrder || 1) <= spoilerCapStage.value) : list;
         if (d && Array.isArray(d.missableGates) && d.missableGates.length > 0) {
-          return d.missableGates.map(g => {
+          return filterGates(d.missableGates.map(g => {
             const items = toArr(g.items).map(it => ({ ...it, owned: it.owned || !!manualChecks["cat:" + it.stats] }));
             const perma = toArr(g.perma).map(pm => ({ ...pm, acquired: pm.acquired || !!manualChecks["perma:" + pm.id] }));
             const missingCount = items.filter(x => !x.owned).length + perma.filter(x => !x.acquired).length;
             return { ...g, items, perma, missingCount };
-          });
+          }));
         }
         const fb = checklistFallback.value;
         if (!fb || !Array.isArray(fb.missableGates)) return [];
@@ -6493,7 +6968,7 @@
         const stageByLevel = { TUT_Avernus_C: 0, WLD_Main_A: 1, CRE_Main_A: 2, SCL_Main_A: 3, BGO_Main_A: 4, CTY_Main_A: 4, IRN_Main_A: 4, END_Main: 5 };
         const curLvl = d && d.level ? d.level : "";
         const curStage = curLvl && stageByLevel[curLvl] !== undefined ? stageByLevel[curLvl] : 1;
-        return fb.missableGates.map(g => {
+        return filterGates(fb.missableGates.map(g => {
           const items = toArr(g.checkItems).map(stId => {
             const c = catMap.get(stId);
             const owned = !!(c && (c._own.owned || c._manualDone));
@@ -6510,7 +6985,7 @@
             : (g.stageOrder === 1 ? "active_gate" : "upcoming");
           const missingCount = items.filter(x => !x.owned).length + perma.filter(x => !x.acquired).length;
           return { ...g, state: gState, items, perma, missingCount };
-        });
+        }));
       });
 
       const vendorGroups = computed(() => {
@@ -6535,6 +7010,7 @@
             if (!matchesKeyword(kw, raw, [it.zh, it.aka || "", it.en || "", vStr, it.source])) return;
           }
           itemVendors.forEach(v => {
+            if (!isActWithinSpoilerCap(v.act)) return;
             if (activeAct.value !== "ALL" && v.act !== activeAct.value) return;
             if (!map.has(v.vendor)) {
               map.set(v.vendor, {
@@ -6726,19 +7202,23 @@
 
       const questGuidesDb = window.__BG3_QUEST_GUIDES__ || { catLabels: {}, guides: [] };
       const questGuideMap = new Map((questGuidesDb.guides || []).map(g => [g.id, g]));
-      const questActOptions = [
-        { label: "当前幕 / 全部", value: "ALL" },
-        { label: `全周目全部 (${(questGuidesDb.guides || []).length}条)`, value: "ALL_ACTS" },
-        { label: "序章", value: "序章" },
-        { label: "第一幕", value: "第一幕" },
-        { label: "第1.5幕", value: "第1.5幕" },
-        { label: "第二幕", value: "第二幕" },
-        { label: "第三幕", value: "第三幕" },
-        { label: "终章", value: "终章" },
-        { label: "同伴线", value: "同伴线" },
-        { label: "主线", value: "主线" },
-        { label: "全流程", value: "全流程" }
-      ];
+      const questActOptions = computed(() => {
+        const cap = spoilerCapAct.value;
+        const on = spoilerSafeMode.value;
+        return [
+          { label: "当前幕 / 全部", value: "ALL" },
+          { label: on ? `已解锁全部 (≤ Act ${cap})` : `全周目全部 (${(questGuidesDb.guides || []).length}条)`, value: "ALL_ACTS" },
+          { label: "序章", value: "序章" },
+          { label: "第一幕", value: "第一幕" },
+          { label: (on && cap < 1.5) ? "🔒 第1.5幕 (防剧透已锁)" : "第1.5幕", value: "第1.5幕", disabled: on && cap < 1.5 },
+          { label: (on && cap < 2) ? "🔒 第二幕 (防剧透已锁)" : "第二幕", value: "第二幕", disabled: on && cap < 2 },
+          { label: (on && cap < 3) ? "🔒 第三幕 (防剧透已锁)" : "第三幕", value: "第三幕", disabled: on && cap < 3 },
+          { label: (on && cap < 3) ? "🔒 终章 (防剧透已锁)" : "终章", value: "终章", disabled: on && cap < 3 },
+          { label: "同伴线", value: "同伴线" },
+          { label: "主线", value: "主线" },
+          { label: "全流程", value: "全流程" }
+        ];
+      });
 
       const currentSaveActLabel = computed(() => {
         const lvl = (currentSave.value && currentSave.value.level) || "";
@@ -6795,11 +7275,36 @@
 
       const saveQuestIdSet = computed(() => new Set(((currentSave.value && currentSave.value.quests) || []).map(q => q.id)));
 
+      const FUTURE_QUEST_MIN_ACT = {
+        ORI_COM_Wyll_SUB_Duke: 3,
+        ORI_Avatar_Wyll_SUB_Duke: 3,
+        ORI_COM_ShadowHeart_SUB_Justiciar: 2,
+        ORI_Avatar_ShadowHeart_SUB_ChosenOfShar: 2,
+        GLO_PrinceOrpheus: 2
+      };
+
+      function getQuestGuideMinAct(g) {
+        if (!g) return 1;
+        if (FUTURE_QUEST_MIN_ACT[g.id] !== undefined) return FUTURE_QUEST_MIN_ACT[g.id];
+        if (["序章", "第一幕", "第1.5幕", "第二幕", "第三幕", "终章"].includes(g.act)) return getActNumFromStr(g.act);
+        return 1;
+      }
+
+      function isQuestGuideWithinSpoilerCap(g) {
+        if (!spoilerSafeMode.value) return true;
+        return getQuestGuideMinAct(g) <= spoilerCapAct.value;
+      }
+
+      const visibleQuestGuideTotal = computed(() => {
+        const list = questGuidesDb.guides || [];
+        return spoilerSafeMode.value ? list.filter(g => isQuestGuideWithinSpoilerCap(g)).length : list.length;
+      });
+
       function buildMissedQuestList(targetAct) {
         const seen = saveQuestIdSet.value;
         const gdQuests = (window.__BG3_CHECKLIST__ && window.__BG3_CHECKLIST__.questTitles) || {};
         return (questGuidesDb.guides || [])
-          .filter(g => !seen.has(g.id) && (targetAct === "ALL_ACTS" || g.act === targetAct))
+          .filter(g => !seen.has(g.id) && (targetAct === "ALL_ACTS" || g.act === targetAct) && isQuestGuideWithinSpoilerCap(g))
           .map(g => {
             const rewardItems = resolveQuestRewards(g.rewards);
             const fallbackTitle = (g.trigger || "").split("→")[0].slice(0, 26);
@@ -6827,7 +7332,8 @@
         return buildMissedQuestList(targetAct).filter(mq => {
           if (!kw) return true;
           const rStr = mq.rewardItems.map(x => x.zh).join(" ");
-          const raw = `${mq.title} ${mq.id} ${mq.act} ${mq.region} ${mq.trigger} ${mq.tip} ${mq.perma || ""} ${rStr}`;
+          const extra = (!spoilerSafeMode.value || peekedQuestIds[mq.id]) ? `${mq.tip} ${mq.perma || ""}` : "";
+          const raw = `${mq.title} ${mq.id} ${mq.act} ${mq.region} ${mq.trigger} ${extra} ${rStr}`;
           return matchesKeyword(kw, raw, [mq.title, mq.region, rStr]);
         });
       });
@@ -6841,10 +7347,13 @@
             if (questFilter.value === "urgent" && !q.isUrgent) return false;
             if (questFilter.value === "active" && q.status !== "active") return false;
             if (questFilter.value === "completed" && q.status !== "completed") return false;
+            if (!isActWithinSpoilerCap(q.actZh)) return false;
             if (questActFilter.value !== "ALL" && questActFilter.value !== "ALL_ACTS" && q.actZh !== questActFilter.value) return false;
             if (kw) {
               const rStr = q.rewardItems.map(x => x.zh).join(" ");
-              const tipStr = (q.guide && (q.guide.tip + " " + q.guide.nextHint + " " + (q.guide.perma || ""))) || "";
+              const tipStr = (!spoilerSafeMode.value || peekedQuestIds[q.id])
+                ? ((q.guide && (q.guide.tip + " " + q.guide.nextHint + " " + (q.guide.perma || ""))) || "")
+                : "";
               const raw = `${q.title} ${q.id} ${q.actZh} ${q.regionZh} ${q.currentDesc} ${rStr} ${tipStr} ${(q.steps || []).join(" ")}`;
               if (!matchesKeyword(kw, raw, [q.title, rStr, q.regionZh])) return false;
             }
@@ -8216,6 +8725,7 @@
 
       const filteredTieflingSteps = computed(() => {
         return tieflingStepsEvaluated.value.filter(st => {
+          if (!isActWithinSpoilerCap(st.act)) return false;
           if (achTieflingAct.value !== "ALL" && st.act !== achTieflingAct.value) return false;
           if (achTieflingOnlyTodo.value && st.effectiveDone && st.auto.state !== "fail") return false;
           return true;
@@ -8430,6 +8940,7 @@
 
       const filteredChallenges = computed(() => {
         return challengesEvaluated.value.filter(ch => {
+          if (!isActWithinSpoilerCap(ch.act)) return false;
           if (achChallengeCat.value !== "ALL" && ch.category !== achChallengeCat.value) return false;
           if (achChallengeOnlyTodo.value && achChecks[ch.id]) return false;
           return true;
@@ -8449,12 +8960,60 @@
       const msPermaList = computed(() => {
         const cur = (milestoneData.value && Array.isArray(milestoneData.value.permaBonuses)) ? milestoneData.value.permaBonuses : [];
         const fb = (checklistFallback.value && Array.isArray(checklistFallback.value.permaBonuses)) ? checklistFallback.value.permaBonuses : [];
-        if (fb.length === 0) return cur;
-        const curMap = new Map(cur.map(p => [p.id, p]));
-        const merged = fb.map(p => curMap.get(p.id) || { ...p, acquired: false, owners: [] });
-        const fbIds = new Set(fb.map(p => p.id));
-        cur.forEach(p => { if (!fbIds.has(p.id)) merged.push(p); });
-        return merged;
+        let merged;
+        if (fb.length === 0) {
+          merged = cur.map(p => ({ ...p }));
+        } else {
+          const curMap = new Map(cur.map(p => [p.id, p]));
+          merged = fb.map(p => ({ ...(curMap.get(p.id) || { ...p, acquired: false, owners: [] }) }));
+          const fbIds = new Set(fb.map(p => p.id));
+          cur.forEach(p => { if (!fbIds.has(p.id)) merged.push({ ...p }); });
+        }
+        const sv = currentSave.value;
+        const quests = (sv && Array.isArray(sv.quests)) ? sv.quests : [];
+        const partyList = (sv && Array.isArray(sv.party)) ? sv.party : [];
+        const spoilerMaskAct3 = spoilerSafeMode.value && spoilerCapAct.value < 3;
+        return merged.map(p => {
+          const out = { ...p, partialDone: false, partialLabel: "", visibleDetail: p.detail || "", visibleWarning: p.warning || "", hasMaskedLaterPhase: false };
+          if (p.id === "thay_book" && sv) {
+            const useQ = quests.find(q => q.id === "FOR_DangerousBook_SUB_UseTome");
+            const bookQ = quests.find(q => q.id === "FOR_DangerousBook");
+            const useSteps = (useQ && Array.isArray(useQ.steps)) ? useQ.steps : [];
+            const bookSteps = (bookQ && Array.isArray(bookQ.steps)) ? bookQ.steps : [];
+            const hasThayBuff = partyList.some(pm =>
+              (Array.isArray(pm.rawStatuses) && pm.rawStatuses.some(st => /FOR_THAY_TOME_BUFF/i.test(st)))
+              || (Array.isArray(pm.permaStatuses) && pm.permaStatuses.some(st => String(st).includes("塞尔死灵之语")))
+            );
+            const hasAct3Status = partyList.some(pm =>
+              (Array.isArray(pm.rawStatuses) && pm.rawStatuses.some(st => /THARCHIATE|DANSE_MACABRE/i.test(st)))
+              || (Array.isArray(pm.permaStatuses) && pm.permaStatuses.some(st => /萨奇亚特|死亡之舞/.test(String(st))))
+            );
+            const act1Done = hasThayBuff || useSteps.includes("InvestigateMissingKnowledge") || useSteps.includes("FinishTome") || bookSteps.includes("ReachedLastPage");
+            const act3Done = hasAct3Status || !!(useQ && useQ.status === "completed");
+            const hasEvidence = !!(Array.isArray(p.evidence) && p.evidence.length > 0) || act1Done || !!(useQ && useQ.unlocked) || !!(bookQ && bookQ.unlocked);
+            if (act3Done) {
+              out.acquired = true;
+            } else if (hasEvidence) {
+              out.acquired = false;
+              out.partialDone = true;
+              if (act1Done) {
+                out.partialLabel = spoilerMaskAct3
+                  ? "Act 1 已完成（禁忌知识，后续章节待推进）"
+                  : "部分完成：Act 1 已完成，待 Act 3 读《萨奇亚特法典》";
+              } else {
+                out.partialLabel = "部分完成：已获典籍/钥匙，待完成 Act 1 检定";
+              }
+            }
+          }
+          if (p.id === "thay_book" && spoilerMaskAct3) {
+            out.hasMaskedLaterPhase = true;
+            if (!peekedPermaIds[p.id]) {
+              out.visibleDetail = String(p.detail || "").split("\n").filter(ln => !/Act\s*3|萨奇亚特|食尸鬼|巫术杂货铺/.test(ln)).join("\n");
+              out.visibleWarning = "";
+            }
+          }
+          return out;
+        });
       });
       const msPermaStats = computed(() => {
         const list = msPermaList.value;
@@ -8463,6 +9022,7 @@
       });
       const filteredPermaBonuses = computed(() => {
         return msPermaList.value.filter(p => {
+          if (!isActWithinSpoilerCap(p.act)) return false;
           if (msPermaAct.value !== "ALL" && !String(p.act || "").includes(msPermaAct.value)) return false;
           if (msPermaOnlyTodo.value && (p.acquired || !!manualChecks["perma:" + p.id])) return false;
           return true;
@@ -8477,6 +9037,7 @@
       });
       const filteredMilestonesByAct = computed(() => {
         return filteredMilestones.value.filter(m => {
+          if (!isActWithinSpoilerCap(m.act)) return false;
           if (msNodeAct.value !== "ALL" && m.act !== msNodeAct.value) return false;
           return true;
         });
@@ -8485,12 +9046,12 @@
       const filteredMaterialsIron = computed(() => {
         const list = (achDb.value && achDb.value.keyMaterials && Array.isArray(achDb.value.keyMaterials.infernalIron))
           ? achDb.value.keyMaterials.infernalIron : [];
-        return list.filter(m => msMatAct.value === "ALL" || m.act === msMatAct.value);
+        return list.filter(m => isActWithinSpoilerCap(m.act) && (msMatAct.value === "ALL" || m.act === msMatAct.value));
       });
       const filteredMaterialsTadpole = computed(() => {
         const list = (achDb.value && achDb.value.keyMaterials && Array.isArray(achDb.value.keyMaterials.tadpoleSpecimens))
           ? achDb.value.keyMaterials.tadpoleSpecimens : [];
-        return list.filter(m => msMatAct.value === "ALL" || m.act === msMatAct.value);
+        return list.filter(m => isActWithinSpoilerCap(m.act) && (msMatAct.value === "ALL" || m.act === msMatAct.value));
       });
       function isTadpoleWorldMatch(item) {
         const s = currentSave.value;
@@ -8522,6 +9083,7 @@
       const msAllBossTips = computed(() => (milestoneData.value && Array.isArray(milestoneData.value.bossTips)) ? milestoneData.value.bossTips : []);
       const filteredBossTips = computed(() => {
         return msAllBossTips.value.filter(bt => {
+          if (!isActWithinSpoilerCap(bt.act)) return false;
           if (msBossAct.value === "ALL") return true;
           return String(bt.act || "").includes(msBossAct.value);
         });
@@ -8560,8 +9122,66 @@
         };
       });
 
+      function isCompanionSpoilerVisible(c) {
+        if (!spoilerSafeMode.value || revealFutureCompanions.value) return true;
+        if (storySummary.value.available) {
+          return !!(c.recruited || c.isAvatar);
+        }
+        if (spoilerCapAct.value < 2) {
+          return !["minthara", "halsin", "jaheira", "minsc"].includes(c.id);
+        }
+        if (spoilerCapAct.value < 3) {
+          return c.id !== "minsc";
+        }
+        return true;
+      }
+
+      const visibleStoryCompanions = computed(() => {
+        const list = storySummary.value.companions || [];
+        return list.filter(isCompanionSpoilerVisible).map(c => {
+          const vThresh = (c.thresholds || []).filter(t => !spoilerSafeMode.value || Number(t.act || 1) <= spoilerCapAct.value);
+          let vNext = c.nextThreshold || null;
+          if (spoilerSafeMode.value) {
+            vNext = null;
+            if (c.approval !== null && c.approval !== undefined && vThresh.length > 0) {
+              const sorted = vThresh.slice().sort((a, b) => Number(a.min) - Number(b.min));
+              for (const t of sorted) {
+                if (c.approval < Number(t.min)) {
+                  vNext = { min: Number(t.min), pointsNeeded: Number(t.min) - c.approval, act: Number(t.act || 1), label: t.label, note: t.note, reached: false };
+                  break;
+                }
+              }
+              if (!vNext) {
+                const lastT = sorted[sorted.length - 1];
+                vNext = { min: Number(lastT.min), pointsNeeded: 0, act: Number(lastT.act || 1), label: lastT.label, note: lastT.note, reached: c.approval >= Number(lastT.min) };
+              }
+            }
+          }
+          return { ...c, visibleThresholds: vThresh, visibleNextThreshold: vNext };
+        });
+      });
+
+      const hiddenStoryCompanionsCount = computed(() => {
+        if (!spoilerSafeMode.value || revealFutureCompanions.value) return 0;
+        const list = storySummary.value.companions || [];
+        return list.filter(c => !isCompanionSpoilerVisible(c)).length;
+      });
+
+      function getSpoilerMaskedNightTitle(item, seqNum) {
+        const compMap = Object.fromEntries((storySummary.value.companions || []).map(c => [c.id, c]));
+        let compLabel = "营地/主线";
+        if (item.companion === "durge") compLabel = "主角个人线";
+        else if (item.companion === "camp") compLabel = "营地访客";
+        else if (item.companion && item.companion !== "all" && compMap[item.companion]) {
+          compLabel = isCompanionSpoilerVisible(compMap[item.companion]) ? compMap[item.companion].name : "待结识同伴";
+        }
+        const catMap = { romance: "重要互动", companion: "同伴剧情", main: "核心推进", durge: "个人抉择", camp: "营地随机" };
+        const catLabel = catMap[item.category] || "营地剧情";
+        return `待播营地事件 #${seqNum}（涉及：${compLabel} · ${catLabel}）`;
+      }
+
       const storyMilestoneStats = computed(() => {
-        const list = storySummary.value.milestones || [];
+        const list = (storySummary.value.milestones || []).filter(ms => isActWithinSpoilerCap("Act " + ms.act));
         return {
           completed: list.filter(x => x.status === "completed").length,
           queued: list.filter(x => x.status === "queued").length,
@@ -8571,7 +9191,7 @@
 
       const storyCompFilterOptions = computed(() => {
         const base = [{ label: "全部角色", value: "ALL" }];
-        const comps = storySummary.value.companions || [];
+        const comps = visibleStoryCompanions.value || [];
         for (const c of comps) {
           base.push({ label: c.name, value: c.id });
         }
@@ -8581,13 +9201,27 @@
         return base;
       });
 
+      const storyActOptions = computed(() => {
+        const cap = spoilerCapAct.value;
+        const on = spoilerSafeMode.value;
+        return [
+          { label: "全部幕次", value: "ALL" },
+          { label: "第一幕 (Act 1)", value: "1" },
+          { label: (on && cap < 1.5) ? "🔒 第1.5幕 (防剧透已锁)" : "第1.5幕 (养育间)", value: "1.5", disabled: on && cap < 1.5 },
+          { label: (on && cap < 2) ? "🔒 第二幕 (防剧透已锁)" : "第二幕 (Act 2)", value: "2", disabled: on && cap < 2 },
+          { label: (on && cap < 3) ? "🔒 第三幕 (防剧透已锁)" : "第三幕 (Act 3)", value: "3", disabled: on && cap < 3 }
+        ];
+      });
+
       const filteredStoryMilestones = computed(() => {
         const q = (storySearch.value || "").trim().toLowerCase();
         return (storySummary.value.milestones || []).filter(ms => {
+          if (!isActWithinSpoilerCap("Act " + ms.act)) return false;
           if (storyActFilter.value !== "ALL" && String(ms.act) !== storyActFilter.value) return false;
           if (storyCompFilter.value !== "ALL" && ms.companion !== storyCompFilter.value) return false;
           if (storyCatFilter.value !== "ALL" && ms.category !== storyCatFilter.value) return false;
           if (q) {
+            if (spoilerSafeMode.value && ms.status !== "completed" && !peekedNightIds[ms.key]) return false;
             const hay = `${ms.title || ""} ${ms.window || ""} ${ms.key || ""}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
@@ -8772,7 +9406,7 @@
         milestoneData, filteredMilestones,
         invOwnerOptions, filteredInvItems,
         getXpPercent, getXpLabel,
-        getWikiUrl, copyCoord, openCoordMap, mapsMeta, mapAllPins, mapRemainingCount, mapPartyInfo, tabMapFocus, mapModal, toggleTagQuickFilter, getIconStyle, formatEffectHtml, formatTipHtml, showSpellTip, hideSpellTip, toggleSpellTip, isGateExpanded, toggleGate, jumpToItem, isVendorExpanded, toggleSingleVendor,
+        getWikiUrl, copyCoord, openCoordMap, mapsMeta, spoilerMapsMeta, mapAllPins, mapRemainingCount, mapPartyInfo, tabMapFocus, mapModal, toggleTagQuickFilter, getIconStyle, formatEffectHtml, formatTipHtml, showSpellTip, hideSpellTip, toggleSpellTip, isGateExpanded, toggleGate, jumpToItem, isVendorExpanded, toggleSingleVendor,
         getPartyNotableItems, jumpToAct, onActChange, isRegionExpanded, toggleSingleRegion, toggleAllRegions, toggleCoreStar,
         setManualCheck, openTagModal, addCustomTag, saveModal, resetModalOverride,
         exportUserTags, triggerImportTags, onImportTagsFile,
@@ -8789,7 +9423,10 @@
         sazzaStepsEvaluated, sazzaStats, honourAuditSummary, saveAuditEvaluated,
         challengesEvaluated, filteredChallenges, challengeStats, pinnedAchievementsList,
         storyRomanceDb, storySubView, storyActFilter, storyCompFilter, storyCatFilter, storySearch,
-        storySummary, storyMilestoneStats, storyCompFilterOptions, filteredStoryMilestones, getApprovalPercent,
+        storySummary, storyMilestoneStats, storyCompFilterOptions, storyActOptions, filteredStoryMilestones, getApprovalPercent,
+        spoilerSafeMode, showPlaystyleModal, spoilerManualAct, spoilerCapAct, spoilerCapStage, peekedNightIds, peekedQuestIds, peekedPermaIds, revealFutureCompanions,
+        isActWithinSpoilerCap, visibleStoryCompanions, hiddenStoryCompanionsCount, visibleQuestGuideTotal,
+        toggleSpoilerSafeMode, applyPlaystyleChoice, onDismissPlaystyleModal, togglePeekNight, togglePeekQuest, togglePeekPerma, getSpoilerMaskedNightTitle,
         autoFollowLatest, isFollowingLatest, pendingNewSave, watchSyncState,
         toggleAutoFollowLatest, jumpToLatestSave, dismissPendingNewSave,
         onSelectSave, refreshSaves, forceReparse, runDiff

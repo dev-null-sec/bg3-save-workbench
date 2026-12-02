@@ -1256,6 +1256,8 @@ function Parse-SingleSave {
                     foreach ($st in $pb.detectQuest.steps) {
                         if ($dq.steps -contains $st) { $acquired = $true; $evidence += "任务节点:$st" }
                     }
+                } elseif ($pb.id -eq "thay_book") {
+                    if ($dq.status -eq "completed") { $acquired = $true; $evidence += "任务完成:$($dq.id)" }
                 } elseif ($dq.status -eq "completed" -or $dq.unlocked) {
                     $acquired = $true; $evidence += "任务:$($dq.id)"
                 }
@@ -1264,7 +1266,7 @@ function Parse-SingleSave {
         if ($pb.detectStats) {
             foreach ($ds in $pb.detectStats) {
                 if ($ownedByStats.ContainsKey($ds)) {
-                    $acquired = $true
+                    if ($pb.id -ne "thay_book") { $acquired = $true }
                     $evidence += "持有:$($ownedByStats[$ds] -join ',')"
                 }
             }
