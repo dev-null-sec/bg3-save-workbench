@@ -9,16 +9,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.4.2"></script>
-  <script src="data/guide_checklist.js?v=2.4.2"></script>
-  <script src="data/builds_db.js?v=2.4.2"></script>
-  <script src="data/quest_guides.js?v=2.4.2"></script>
-  <script src="data/achievements.js?v=2.4.2"></script>
-  <script src="data/maps_meta.js?v=2.4.2"></script>
-  <script src="data/story_romance.js?v=2.4.2"></script>
-  <script src="data/i18n_en.js?v=2.4.2"></script>
-  <script src="data/version.js?v=2.4.2"></script>
-  <script src="data/demo_snapshot.js?v=2.4.2"></script>
+  <script src="data/catalog.js?v=2.4.3"></script>
+  <script src="data/guide_checklist.js?v=2.4.3"></script>
+  <script src="data/builds_db.js?v=2.4.3"></script>
+  <script src="data/quest_guides.js?v=2.4.3"></script>
+  <script src="data/achievements.js?v=2.4.3"></script>
+  <script src="data/maps_meta.js?v=2.4.3"></script>
+  <script src="data/story_romance.js?v=2.4.3"></script>
+  <script src="data/i18n_en.js?v=2.4.3"></script>
+  <script src="data/version.js?v=2.4.3"></script>
+  <script src="data/demo_snapshot.js?v=2.4.3"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -72,6 +72,7 @@
     html, body {
       margin: 0;
       padding: 0;
+      overflow-x: clip;
       background: #0b0e14;
       background-image: radial-gradient(ellipse 80% 40% at 50% 0%, rgba(212, 167, 84, 0.06), transparent 70%);
       color: #e6e2d8;
@@ -79,9 +80,11 @@
       -webkit-font-smoothing: antialiased;
     }
     .app-shell {
+      width: 100%;
       max-width: 1380px;
       margin: 0 auto;
       padding: 16px 20px 40px;
+      overflow-x: clip;
     }
     .header-card {
       border-top: 2px solid #d4a754 !important;
@@ -988,10 +991,8 @@
       .n-card:not(.n-modal) > .n-card-header .n-card-header__main { flex: 1 1 100% !important; min-width: 0 !important; word-break: break-word; }
       .n-card:not(.n-modal) > .n-card-header .n-card-header__extra { flex: 1 1 100% !important; justify-content: flex-start !important; gap: 6px !important; }
       .n-modal {
-        max-height: 90dvh !important;
         max-width: calc(100vw - 16px) !important;
-        display: flex !important;
-        flex-direction: column !important;
+        margin: 12px auto !important;
       }
       .n-modal > .n-card-header {
         padding: 13px 14px 10px !important;
@@ -999,13 +1000,18 @@
       }
       .n-modal > .n-card__content {
         padding: 10px 14px 14px !important;
-        overflow-y: auto !important;
-        -webkit-overflow-scrolling: touch;
-        flex: 1 1 auto !important;
-        min-height: 0 !important;
       }
       .n-modal > .n-card__footer {
         padding: 10px 14px 13px !important;
+      }
+      .ui-pill {
+        white-space: normal;
+        word-break: break-word;
+        max-width: 100%;
+        line-height: 1.35;
+      }
+      .n-card, .quest-card, .update-banner, .ach-kpi-grid, .ms-kpi-grid, .quest-kpi-grid {
+        max-width: 100%;
       }
       .ach-kpi-grid, .ms-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ach-kpi-val { font-size: 16px; }
@@ -2131,19 +2137,16 @@
     }
     @media (max-width: 768px) {
       .wb-nav-bar {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        overflow-y: hidden;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-        padding: 5px 6px;
+        display: flex;
+        flex-wrap: wrap;
+        padding: 6px;
         gap: 5px;
         margin-bottom: 10px;
       }
-      .wb-nav-bar::-webkit-scrollbar { display: none; }
       .wb-nav-item {
-        flex-shrink: 0;
-        padding: 5px 10px;
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 5px 8px;
         font-size: 12px;
       }
     }
@@ -2356,7 +2359,7 @@
     </div>
 
     <!-- Primary Navigation Pill Bar (All 9 Modules Visible at a Glance) -->
-    <nav ref="navBarRef" class="wb-nav-bar" :aria-label="t('navAriaLabel', '功能板块导航')">
+    <nav class="wb-nav-bar" :aria-label="t('navAriaLabel', '功能板块导航')">
       <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'overview' }" @click="activeTab = 'overview'">
         <l-icon name="Compass" :size="15" />
         <span>{{ t('navOverview', '存档总览') }}</span>
@@ -5661,7 +5664,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.4.2";
+  const APP_FALLBACK_VERSION = "2.4.3";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -6946,17 +6949,6 @@
       }
 
       const activeTab = ref("overview");
-      const navBarRef = ref(null);
-      watch(activeTab, () => {
-        if (!isMobile.value) return;
-        nextTick(() => {
-          const nav = navBarRef.value;
-          const activeEl = nav && nav.querySelector(".wb-nav-item.is-active");
-          if (activeEl && activeEl.scrollIntoView) {
-            try { activeEl.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch {}
-          }
-        });
-      });
       const catalogViewMode = ref("region");
       const showExtraMeta = ref(false);
       const filterBdOnly = ref(false);
@@ -10670,7 +10662,7 @@
         isDiagReplay, diagReplayMeta, lastDiagError, importDiagFileRef,
         exportDiagnosticBundle, triggerImportDiag, onImportDiagFile, exitDiagReplay,
         LOADOUT_SLOTS, catalog, catalogViewMode, showExtraMeta, filterBdOnly, loadoutDemandIds, spellTip, isLive, loadingSave, forceLoading, saves, selectedSavePath, currentSave, thumbUrl,
-        manualChecks, activeTab, navBarRef, activeAct, filterRegion, filterTag, filterTier, filterSlot,
+        manualChecks, activeTab, activeAct, filterRegion, filterTag, filterTier, filterSlot,
         filterOwn, filterKeyword, expandedRegions, expandedVendors, allExpanded, importFileRef, importLoadoutFileRef,
         loadoutParty, loadoutStage, bdSheetOpen, tierGuideOpen, permaCalcMode, permaPlan,
         buildsDb, teamPresetsList, buildSelectOptions, playableParty, getBuildById, getCatalogItem, getMemberPermSpec,

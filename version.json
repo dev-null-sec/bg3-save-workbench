@@ -1,26 +1,32 @@
 {
-    "version":  "2.4.2",
-    "tag":  "v2.4.2",
+    "version":  "2.4.3",
+    "tag":  "v2.4.3",
     "releasedAt":  "2026-12-02",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "手机端弹窗关闭按钮错位修复、地图双指捏合缩放与导航栏适配",
-    "titleEn":  "Mobile Modal Close Button Fix, Map Pinch-Zoom \u0026 Compact Mobile Nav",
+    "title":  "手机端弹窗溢出回归修复、任务长标签折行与全宽导航条",
+    "titleEn":  "Mobile Modal Containment Hotfix, Wrapping Quest Pills \u0026 Full-Width Nav",
     "highlights":  [
-                       "修复全部弹窗在手机端标题栏换行、关闭按钮（×）掉到第二行以及公告日期折行的问题，限制移动端弹窗高度为 90dvh 并支持内容区独立滚动。",
-                       "为互动地图补全双指捏合缩放与双指平移支持（同时兼容原生 Touch 事件与多指 Pointer 事件，起手落在图钉上也可正常双指缩放），松开单指后无缝切回单指拖动。",
-                       "将手机端顶栏导航改为单行横向滑动胶囊条，并在手机端地图顶栏隐藏鼠标悬停坐标，保留地图名与标点计数单行显示、增大触控缩放按钮。",
-                       "更新中英文 README 主页排版与自适应深/浅双主题透明背景 Logo。"
+                       "修复手机端弹窗（`v2.4.2` 引入的 `max-height: 90dvh` 强行裁切导致内容与底部按钮超出白底卡片之外的回归问题），恢复 Naive UI 原生整卡外层滚动包裹同时保留标题与 `×` 关闭按钮单行对齐。",
+                       "修复手机端 `.ui-pill` 长警示标签（如尼讷救人 41 字截止提示）因 `white-space: nowrap` 把页面撑出约 470px 导致整页右侧出现灰色留白带的问题，在移动端允许 `.ui-pill` 自动换行并开启 `overflow-x: clip`。",
+                       "将手机端顶部 9 项导航栏由单行横向隐藏滚动恢复为全宽弹性换行网格（`flex: 1 1 auto`），全部板块同屏可见且每行左右齐边铺满。"
                    ],
     "highlightsEn":  [
-                         "Fixed mobile modal headers wrapping the close button (×) onto a second line and date strings splitting across lines; constrained mobile modals to 90dvh with independent scrollable content.",
-                         "Added native two-finger pinch-zoom and simultaneous two-finger pan to the interactive map (via touch events and multi-pointer tracking, including gestures starting over pins), with seamless fallback when lifting one finger.",
-                         "Converted the mobile navigation bar into a single-row horizontally scrollable pill strip, hid the desktop-only hover coordinate pill on mobile map HUDs, and enlarged touch zoom buttons to 36px.",
-                         "Updated bilingual README layout with adaptive dark/light transparent logos."
+                         "Fixed the mobile modal overflow regression from v2.4.2 where `max-height: 90dvh` caused card bodies and footer buttons to spill outside the modal background, restoring Naive UI native full-card outer scrolling while keeping single-row title + close (`×`) headers.",
+                         "Fixed horizontal mobile viewport overflow caused by long `.ui-pill` warning badges (such as Nere\u0027s cutoff pill) using `white-space: nowrap`, enabling responsive pill wrapping and `overflow-x: clip` to remove the right-side grey gutter.",
+                         "Restored the mobile 9-tab navigation bar from clipped horizontal scrolling to a full-width wrapping pill grid (`flex: 1 1 auto`) so all tabs remain visible and flush edge-to-edge."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.4.2",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.4.2/bg3-save-workbench-v2.4.2-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.4.3",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.4.3/bg3-save-workbench-v2.4.3-win.zip",
     "history":  [
+                    {
+                        "version":  "2.4.3",
+                        "date":  "2026-12-02",
+                        "title":  "手机端弹窗溢出回归修复、任务长标签折行与全宽导航条",
+                        "titleEn":  "Mobile Modal Containment Hotfix, Wrapping Quest Pills \u0026 Full-Width Nav",
+                        "summary":  "修复 v2.4.2 移动端弹窗高度锁死导致的背景分离溢出，允许长警示标签在窄屏自动折行消除右侧留白，并将手机端导航栏改为全宽弹性换行铺满。",
+                        "summaryEn":  "Fixed v2.4.2 mobile modal overflow regression, enabled wrapping for long .ui-pill badges to eliminate horizontal overflow, and restored full-width mobile nav pills."
+                    },
                     {
                         "version":  "2.4.2",
                         "date":  "2026-12-02",
@@ -185,18 +191,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  589583,
-                      "sha256":  "5bfa9c0b84f2adc4a998cb06a0e5970431352e48c05ed848b88a70da8b6e7330"
+                      "size":  589077,
+                      "sha256":  "79612641d682538cd5939889d06db098ea9465b10fca7677d70ba3c71698d193"
                   },
                   {
                       "path":  "README.md",
                       "size":  14232,
-                      "sha256":  "1198dda1bcf85e764d9526b4838b6f6bc1458681c1e8e93178cc094eadcc7385"
+                      "sha256":  "ed14abd64c490dcdfb2f79a5aef9b9b8f18d257deef8e9bae62f9f404876e0c2"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  13542,
-                      "sha256":  "b4cfd8c9b51f9b344796edc49a5dfbf9a1708def23719b3f20646d3b0c5638b9"
+                      "sha256":  "4e88b0f2260e774f9249b2e13e0c4b5adbdb647444ac615580e6b54a909cf7f1"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
