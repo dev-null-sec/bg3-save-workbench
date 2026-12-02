@@ -4,6 +4,7 @@ cache/
 # Personal savegame snapshot & personal tag overrides
 data/snapshot.js
 data/user_tags.json
+data/user_profile.json
 
 # OS / temp files
 *.lsv

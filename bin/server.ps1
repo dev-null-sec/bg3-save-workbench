@@ -473,6 +473,21 @@ try {
                     Send-Json -Ctx $ctx -Obj ([ordered]@{ ok = $true; userTags = $tagData })
                 }
             }
+            elseif ($path -eq "/api/profile") {
+                $profPath = Join-Path $RootDir "data\user_profile.json"
+                if ($req.HttpMethod -eq "POST") {
+                    $srBody = New-Object System.IO.StreamReader($req.InputStream, $Utf8NoBom)
+                    $body = $srBody.ReadToEnd()
+                    $srBody.Dispose()
+                    $parsedProf = $body | ConvertFrom-Json
+                    $profJson = ($parsedProf | ConvertTo-Json -Depth 10 -Compress) -replace "`r`n", "`n"
+                    [System.IO.File]::WriteAllText($profPath, $profJson, $Utf8NoBom)
+                    Send-Json -Ctx $ctx -Obj ([ordered]@{ ok = $true })
+                } else {
+                    $profData = if (Test-Path $profPath) { [System.IO.File]::ReadAllText($profPath, $Utf8NoBom) | ConvertFrom-Json } else { $null }
+                    Send-Json -Ctx $ctx -Obj ([ordered]@{ ok = $true; profile = $profData })
+                }
+            }
             elseif ($path -eq "/api/saves") {
                 $saves = Get-SavesList
                 Send-Json -Ctx $ctx -Obj ([ordered]@{ ok = $true; saves = $saves })

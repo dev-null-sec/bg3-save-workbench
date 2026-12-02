@@ -1,19 +1,24 @@
 {
-    "version":  "2.3.1",
-    "tag":  "v2.3.1",
+    "version":  "2.3.2",
+    "tag":  "v2.3.2",
     "releasedAt":  "2026-12-02",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.3.0",
-    "title":  "一周目防剧透模式、首次游玩引导弹窗、多栏导航与死灵书阶段判定修正",
+    "title":  "本地个人配置自动持久化、全量备份导入导出与尼讷任务失效判定修正",
     "highlights":  [
-                       "新增「一周目防剧透模式」与首次打开游玩定位弹窗（可选一周目防剧透或全量/荣誉模式），按当前存档所处幕次锁定后续装备图鉴、互动大地图、永久增益、Boss 机制与成就节点，并完善切至锁定幕次的空状态与锁标提示。",
-                       "「任务进度」与「剧情与好感」同步接入防剧透遮罩：默认屏蔽未入队同伴与待播长休剧透标题，任务卡片保留进度日志、触发入口与装备奖励芯片，同时将下一步指引、跨幕截止线与避坑剧透收入单卡「偷看」开关。",
-                       "修正《塞尔死灵法术典籍》+ 塞尔词典跨幕判定：Act 1 仅取书或完成前三页检定而尚未完成 Act 3《萨奇亚特法典》流程时，改为标记为「部分完成」而非直接判定全部已获，并在防剧透模式下隐藏第三幕后续阶段内容。",
-                       "重构顶部主导航栏为自适应多行胶囊导航，消除中窄屏下最右侧「成就防漏」等页签被裁切的问题，并同步提升暗夜/浅色模式切换辨识度。"
+                       "新增本地个人数据自动持久化机制：Windows 本地版自动将手动勾选、成就打卡与标星、4 人 BD 配装、永久增益分配及防剧透/主题等偏好同步保存至 data/user_profile.json（独立于浏览器缓存、端口与更新包），清理浏览器数据或切换浏览器打开时自动从硬盘回填恢复。",
+                       "新增「导出全部个人备份 / 导入恢复」功能（支持纯网页版与跨设备迁移），在存档总览面板与版本详情弹窗 footer 内可一键导出/恢复完整配置 JSON。",
+                       "依据解包 Patch 8 游戏脚本（Act1_UND_DuergarCamp_Excavation / Act1_UND_DuergarCamp_Misc）修正「救出真魂者尼讷」与「寻找爆炸物」截止线与避坑提示：抵达复仇之炉触发尼讷求救后，「长休」与「全队传送离开复仇之炉」共用同一组 2 次超时计数（累计第 2 次即触发尼讷窒息死亡、灰矮人与侏儒散场，哪怕只长休 1 次再传离复仇之炉也会触发）。"
                    ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.3.1",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.3.1/bg3-save-workbench-v2.3.1-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.3.2",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.3.2/bg3-save-workbench-v2.3.2-win.zip",
     "history":  [
+                    {
+                        "version":  "2.3.2",
+                        "date":  "2026-12-02",
+                        "title":  "本地个人配置自动持久化、全量备份导入导出与尼讷任务失效判定修正",
+                        "summary":  "新增本地 data/user_profile.json 自动存盘、全量配置导出导入恢复，并按解包脚本修正尼讷长休与传送共用 2 次计数说明。"
+                    },
                     {
                         "version":  "2.3.1",
                         "date":  "2026-12-02",
@@ -114,8 +119,8 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  496334,
-                      "sha256":  "b8360d82855831f6181d5d5be9058787837049461b000c29855cc8e559dd9601"
+                      "size":  509486,
+                      "sha256":  "fed27e052f3252777118b843cb9792cb3f0d33da93aa069be0f833829e3486ab"
                   },
                   {
                       "path":  "README.md",
@@ -129,8 +134,8 @@
                   },
                   {
                       "path":  "bin/server.ps1",
-                      "size":  37449,
-                      "sha256":  "6ede4fad7401e110f7bb513a0dce329e3aa3a88deccbd5e70f39e6d29f6d6839"
+                      "size":  38418,
+                      "sha256":  "73173289bec514f9e3d3a200e18a317c34f6130941855f15aa56ca6207dd8cbb"
                   },
                   {
                       "path":  "data/achievements.js",
@@ -199,13 +204,13 @@
                   },
                   {
                       "path":  "data/quest_guides.js",
-                      "size":  139214,
-                      "sha256":  "42eed1c72108492a295dc1678ca80ebb7de4f1b8dbe5158b8e1b16fbf7f856c1"
+                      "size":  139529,
+                      "sha256":  "7d8f1d6eaff2949fef6dd47899e01e1d78a7856052da2a6c86f72499c641ddb7"
                   },
                   {
                       "path":  "data/quest_guides.json",
-                      "size":  139183,
-                      "sha256":  "58e31afa209211bb36cfd430ad93bbdc73ee1840d749bb2e8b4a66d56e6f2cca"
+                      "size":  139498,
+                      "sha256":  "ad4a80c7f8596c6497b912be8d481e3d5ede84c84d7e69c6461f2eaccbc12a86"
                   },
                   {
                       "path":  "data/story_romance.js",

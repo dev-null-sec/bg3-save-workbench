@@ -9,15 +9,15 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.3.1"></script>
-  <script src="data/guide_checklist.js?v=2.3.1"></script>
-  <script src="data/builds_db.js?v=2.3.1"></script>
-  <script src="data/quest_guides.js?v=2.3.1"></script>
-  <script src="data/achievements.js?v=2.3.1"></script>
-  <script src="data/maps_meta.js?v=2.3.1"></script>
-  <script src="data/story_romance.js?v=2.3.1"></script>
-  <script src="data/version.js?v=2.3.1"></script>
-  <script src="data/demo_snapshot.js?v=2.3.1"></script>
+  <script src="data/catalog.js?v=2.3.2"></script>
+  <script src="data/guide_checklist.js?v=2.3.2"></script>
+  <script src="data/builds_db.js?v=2.3.2"></script>
+  <script src="data/quest_guides.js?v=2.3.2"></script>
+  <script src="data/achievements.js?v=2.3.2"></script>
+  <script src="data/maps_meta.js?v=2.3.2"></script>
+  <script src="data/story_romance.js?v=2.3.2"></script>
+  <script src="data/version.js?v=2.3.2"></script>
+  <script src="data/demo_snapshot.js?v=2.3.2"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -2297,6 +2297,16 @@
                     当前为离线快照模式。如需实时切换历史存档、保存新进度或把标签写入本地 JSON，请双击运行目录内的 <b>启动存档工作台.bat</b>。
                   </template>
                 </n-alert>
+                <div style="margin-top:8px;padding:6px 10px;border-radius:6px;background:var(--bg-deep);border:1px solid var(--bd-soft);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                  <span style="font-size:11.5px;color:var(--tx-sub);">
+                    <template v-if="isLive">💾 本地自动护航已开启：手动勾选、成就打卡、BD 配装与防剧透设置已自动同步到 <code>data/user_profile.json</code>（清浏览器缓存不丢）</template>
+                    <template v-else>⚠️ 当前个人勾选与 BD 仅暂存于浏览器缓存（跨设备或清理浏览器前建议导出备份）</template>
+                  </span>
+                  <n-space :size="6">
+                    <n-button size="tiny" secondary @click="exportAllUserBackupJson">💾 导出全部备份</n-button>
+                    <n-button size="tiny" secondary @click="triggerImportAllBackup">📂 导入恢复</n-button>
+                  </n-space>
+                </div>
               </div>
             </div>
           </n-card>
@@ -4706,13 +4716,16 @@
 
       <template #footer>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;width:100%;">
-          <n-space :size="8">
+          <n-space :size="8" wrap>
+            <n-button size="small" secondary @click="exportAllUserBackupJson">💾 导出全部个人备份</n-button>
+            <n-button size="small" secondary @click="triggerImportAllBackup">📂 导入备份恢复</n-button>
             <n-button size="small" secondary @click="exportDiagnosticBundle">
               <template #icon><l-icon name="ShieldAlert" :size="13" /></template>
               导出脱敏诊断包
             </n-button>
             <n-button size="small" secondary @click="triggerImportDiag">载入诊断包 (排错复现)</n-button>
             <input ref="importDiagFileRef" type="file" accept=".json" style="display:none;" @change="onImportDiagFile" />
+            <input ref="importBackupFileRef" type="file" accept=".json" style="display:none;" @change="onImportAllBackupFile" />
           </n-space>
           <n-button size="small" type="primary" secondary @click="closeUpdateModal">知道了</n-button>
         </div>
@@ -5317,7 +5330,7 @@
     isLightTheme.value = !isLightTheme.value;
     syncThemeDom(isLightTheme.value);
   }
-  const APP_FALLBACK_VERSION = "2.3.1";
+  const APP_FALLBACK_VERSION = "2.3.2";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -6023,6 +6036,9 @@
       const diagReplayMeta = ref(null);
       const lastDiagError = ref("");
       const importDiagFileRef = ref(null);
+      const importBackupFileRef = ref(null);
+      let profileHydrated = false;
+      let profileSaveTimer = null;
       const hasStaticDemo = computed(() => !!(window.__BG3_SNAPSHOT__ || window.__BG3_DEMO_SNAPSHOT__));
       const loadingSave = ref(false);
       const forceLoading = ref(false);
@@ -6044,7 +6060,13 @@
       const peekedPermaIds = reactive({});
       const revealFutureCompanions = ref(false);
 
-      watch(spoilerManualAct, v => { try { localStorage.setItem("bg3_spoiler_manual_act_v1", String(v)); } catch {} });
+      watch(spoilerManualAct, v => {
+        try { localStorage.setItem("bg3_spoiler_manual_act_v1", String(v)); } catch {}
+        if (profileHydrated) schedulePersistProfile();
+      });
+      watch(isLightTheme, () => {
+        if (profileHydrated) schedulePersistProfile();
+      });
 
       function getActNumFromStr(actStr) {
         const s = String(actStr || "").trim();
@@ -6117,6 +6139,7 @@
         } else {
           message.info("已关闭防剧透模式，恢复全量百科与剧透视图");
         }
+        if (profileHydrated) schedulePersistProfile();
       }
 
       function applyPlaystyleChoice(mode) {
@@ -6134,12 +6157,14 @@
         } else {
           message.success("已切换为「多周目 / 荣誉全量模式」");
         }
+        if (profileHydrated) schedulePersistProfile();
       }
 
       function onDismissPlaystyleModal(val) {
         if (!val) {
           showPlaystyleModal.value = false;
           try { localStorage.setItem("bg3_onboarded_v1", "1"); } catch {}
+          if (profileHydrated) schedulePersistProfile();
         }
       }
 
@@ -6203,6 +6228,7 @@
       function markCurrentVersionSeen() {
         seenVersion.value = localVersion.value;
         try { localStorage.setItem(LS_SEEN_VER_KEY, localVersion.value); } catch {}
+        if (profileHydrated) schedulePersistProfile();
       }
       function dismissUpdateBanner() {
         updateState.bannerDismissed = true;
@@ -6303,6 +6329,7 @@
 
       function persistAchChecks() {
         try { localStorage.setItem(LS_ACH_KEY, JSON.stringify(achChecks)); } catch {}
+        if (profileHydrated) schedulePersistProfile();
       }
       function toggleAchCheck(id) {
         if (!id) return;
@@ -6315,6 +6342,7 @@
         if (achPins[id]) delete achPins[id];
         else achPins[id] = true;
         try { localStorage.setItem(LS_ACH_PINS_KEY, JSON.stringify(achPins)); } catch {}
+        if (profileHydrated) schedulePersistProfile();
       }
       function isAchRowExpanded(id, defaultOpen = false) {
         const v = achExpanded[id];
@@ -6386,6 +6414,7 @@
           mirrors: [...permaPlan.mirrors],
           boooal: !!permaPlan.boooal
         }));
+        if (profileHydrated) schedulePersistProfile();
       }
 
       const questFilter = ref("active");
@@ -6454,12 +6483,224 @@
             });
           } catch (e) { console.warn("persist /api/tags failed", e); }
         }
+        if (profileHydrated) schedulePersistProfile();
       }
 
       function setManualCheck(key, val) {
         if (val) manualChecks[key] = true;
         else delete manualChecks[key];
         localStorage.setItem(LS_MANUAL_KEY, JSON.stringify(manualChecks));
+        if (profileHydrated) schedulePersistProfile();
+      }
+
+      function buildUserBackupPayload() {
+        return {
+          schema: 1,
+          updatedAt: new Date().toISOString(),
+          manualChecks: { ...manualChecks },
+          achChecks: { ...achChecks },
+          achPins: { ...achPins },
+          loadoutStage: loadoutStage.value,
+          loadoutParty: JSON.parse(JSON.stringify(loadoutParty)),
+          permaPlan: {
+            mode: permaCalcMode.value,
+            owners: { ...permaPlan.owners },
+            mirrors: [...permaPlan.mirrors],
+            boooal: !!permaPlan.boooal
+          },
+          userTags: {
+            items: { ...userTags.items },
+            customTags: [...userTags.customTags]
+          },
+          prefs: {
+            theme: isLightTheme.value ? "light" : "dark",
+            spoilerSafeMode: !!spoilerSafeMode.value,
+            spoilerManualAct: Number(spoilerManualAct.value) || 1,
+            autoFollowLatest: !!autoFollowLatest.value,
+            onboarded: (() => { try { return localStorage.getItem("bg3_onboarded_v1") === "1"; } catch { return false; } })(),
+            seenVersion: seenVersion.value || ""
+          }
+        };
+      }
+
+      async function persistProfileNow() {
+        if (!isLive.value) return;
+        try {
+          await fetch("/api/profile", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(buildUserBackupPayload())
+          });
+        } catch (e) { console.warn("persist /api/profile failed", e); }
+      }
+
+      function schedulePersistProfile() {
+        if (!isLive.value) return;
+        if (profileSaveTimer) clearTimeout(profileSaveTimer);
+        profileSaveTimer = setTimeout(() => {
+          profileSaveTimer = null;
+          persistProfileNow();
+        }, 350);
+      }
+
+      function applyUserBackupPayload(src, opts = {}) {
+        if (!src || typeof src !== "object") return false;
+        const mergeMissing = !!opts.mergeOnlyIfMissing;
+        let touched = false;
+        const replaceDict = (target, incoming, lsKey) => {
+          if (!incoming || typeof incoming !== "object" || Array.isArray(incoming)) return;
+          if (mergeMissing) {
+            let hasLS = false;
+            try { hasLS = localStorage.getItem(lsKey) !== null; } catch {}
+            if (hasLS) return;
+          }
+          Object.keys(target).forEach(k => delete target[k]);
+          Object.entries(incoming).forEach(([k, v]) => { if (v) target[k] = v; });
+          try { localStorage.setItem(lsKey, JSON.stringify({ ...target })); } catch {}
+          touched = true;
+        };
+        replaceDict(manualChecks, src.manualChecks, LS_MANUAL_KEY);
+        replaceDict(achChecks, src.achChecks, LS_ACH_KEY);
+        replaceDict(achPins, src.achPins, LS_ACH_PINS_KEY);
+
+        if (typeof src.loadoutStage === "string" && ["Act 1", "Act 2", "Act 3"].includes(src.loadoutStage)) {
+          let hasLS = false;
+          try { hasLS = localStorage.getItem(LS_LOADOUT_STAGE_KEY) !== null; } catch {}
+          if (!mergeMissing || !hasLS) {
+            loadoutStage.value = src.loadoutStage;
+            try { localStorage.setItem(LS_LOADOUT_STAGE_KEY, src.loadoutStage); } catch {}
+            touched = true;
+          }
+        }
+        if (Array.isArray(src.loadoutParty) && src.loadoutParty.length === 4) {
+          let hasLS = false;
+          try { hasLS = localStorage.getItem(LS_LOADOUT_KEY) !== null; } catch {}
+          if (!mergeMissing || !hasLS) {
+            for (let i = 0; i < 4; i++) {
+              const m = src.loadoutParty[i];
+              if (!m || typeof m !== "object") continue;
+              loadoutParty[i].name = String(m.name || loadoutParty[i].name);
+              loadoutParty[i].role = String(m.role || "");
+              loadoutParty[i].buildId = String(m.buildId || "");
+              loadoutParty[i].slots = (m.slots && typeof m.slots === "object") ? { ...m.slots } : {};
+            }
+            try { localStorage.setItem(LS_LOADOUT_KEY, JSON.stringify(loadoutParty)); } catch {}
+            touched = true;
+          }
+        }
+        if (src.permaPlan && typeof src.permaPlan === "object") {
+          let hasLS = false;
+          try { hasLS = localStorage.getItem(LS_PERMA_PLAN_KEY) !== null; } catch {}
+          if (!mergeMissing || !hasLS) {
+            if (["linked", "none", "full"].includes(src.permaPlan.mode)) permaCalcMode.value = src.permaPlan.mode;
+            if (src.permaPlan.owners && typeof src.permaPlan.owners === "object") {
+              permaPlan.owners.hag_hair = src.permaPlan.owners.hag_hair ?? null;
+              permaPlan.owners.astarion_str = src.permaPlan.owners.astarion_str ?? null;
+              permaPlan.owners.necromancy_thay = src.permaPlan.owners.necromancy_thay ?? null;
+            }
+            if (Array.isArray(src.permaPlan.mirrors) && src.permaPlan.mirrors.length === 4) {
+              permaPlan.mirrors = src.permaPlan.mirrors.map(x => !!x);
+            }
+            if (typeof src.permaPlan.boooal === "boolean") permaPlan.boooal = src.permaPlan.boooal;
+            try {
+              localStorage.setItem(LS_PERMA_PLAN_KEY, JSON.stringify({
+                mode: permaCalcMode.value, owners: { ...permaPlan.owners }, mirrors: [...permaPlan.mirrors], boooal: !!permaPlan.boooal
+              }));
+            } catch {}
+            touched = true;
+          }
+        }
+        if (src.userTags && typeof src.userTags === "object") {
+          let hasLS = false;
+          try { hasLS = localStorage.getItem(LS_USERTAGS_KEY) !== null; } catch {}
+          if (!mergeMissing || !hasLS) {
+            if (src.userTags.items && typeof src.userTags.items === "object") userTags.items = { ...src.userTags.items };
+            if (Array.isArray(src.userTags.customTags)) userTags.customTags = [...src.userTags.customTags];
+            try { localStorage.setItem(LS_USERTAGS_KEY, JSON.stringify({ items: userTags.items, customTags: userTags.customTags })); } catch {}
+            touched = true;
+          }
+        }
+        if (src.prefs && typeof src.prefs === "object") {
+          const p = src.prefs;
+          let hasTheme = false, hasSpoiler = false, hasOnboard = false, hasAuto = false, hasSeen = false, hasManualAct = false;
+          try {
+            hasTheme = localStorage.getItem(LS_THEME_KEY) !== null;
+            hasSpoiler = localStorage.getItem("bg3_spoiler_safe_v1") !== null;
+            hasManualAct = localStorage.getItem("bg3_spoiler_manual_act_v1") !== null;
+            hasOnboard = localStorage.getItem("bg3_onboarded_v1") !== null;
+            hasAuto = localStorage.getItem("bg3_auto_follow_latest_v1") !== null;
+            hasSeen = localStorage.getItem(LS_SEEN_VER_KEY) !== null;
+          } catch {}
+          if ((p.theme === "light" || p.theme === "dark") && (!mergeMissing || !hasTheme)) {
+            isLightTheme.value = p.theme === "light";
+            syncThemeDom(isLightTheme.value);
+            touched = true;
+          }
+          if (typeof p.spoilerSafeMode === "boolean" && (!mergeMissing || !hasSpoiler)) {
+            spoilerSafeMode.value = p.spoilerSafeMode;
+            try { localStorage.setItem("bg3_spoiler_safe_v1", p.spoilerSafeMode ? "1" : "0"); } catch {}
+            if (p.spoilerSafeMode) resetLockedActFilters();
+            touched = true;
+          }
+          if ([1, 1.5, 2, 3].includes(Number(p.spoilerManualAct)) && (!mergeMissing || !hasManualAct)) {
+            spoilerManualAct.value = Number(p.spoilerManualAct);
+            try { localStorage.setItem("bg3_spoiler_manual_act_v1", String(spoilerManualAct.value)); } catch {}
+          }
+          if (typeof p.autoFollowLatest === "boolean" && (!mergeMissing || !hasAuto)) {
+            autoFollowLatest.value = p.autoFollowLatest;
+            try { localStorage.setItem("bg3_auto_follow_latest_v1", p.autoFollowLatest ? "1" : "0"); } catch {}
+          }
+          if (p.onboarded === true && (!mergeMissing || !hasOnboard)) {
+            showPlaystyleModal.value = false;
+            try { localStorage.setItem("bg3_onboarded_v1", "1"); } catch {}
+            touched = true;
+          }
+          if (typeof p.seenVersion === "string" && p.seenVersion && (!mergeMissing || !hasSeen)) {
+            seenVersion.value = p.seenVersion;
+            try { localStorage.setItem(LS_SEEN_VER_KEY, p.seenVersion); } catch {}
+          }
+        }
+        return touched;
+      }
+
+      function exportAllUserBackupJson() {
+        const stamp = new Date().toISOString().slice(0, 10);
+        const blob = new Blob([JSON.stringify(buildUserBackupPayload(), null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `bg3_workbench_backup_${stamp}.json`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        message.success("已导出全部个人勾选、成就、BD 配装与偏好设置备份");
+      }
+
+      function triggerImportAllBackup() {
+        if (importBackupFileRef.value) importBackupFileRef.value.click();
+      }
+
+      async function onImportAllBackupFile(e) {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = async () => {
+          try {
+            const parsed = JSON.parse(r.result);
+            if (!parsed || typeof parsed !== "object" || (!("manualChecks" in parsed) && !("achChecks" in parsed) && !("loadoutParty" in parsed) && !("userTags" in parsed))) {
+              throw new Error("备份文件格式不正确，未找到有效配置字段");
+            }
+            applyUserBackupPayload(parsed, { mergeOnlyIfMissing: false });
+            if (isLive.value) {
+              await persistUserTags();
+              await persistProfileNow();
+            }
+            message.success("已成功恢复全部个人记录（勾选、成就、BD 与设置）");
+          } catch (err) {
+            message.error("导入备份失败: " + (err && err.message ? err.message : String(err)));
+          }
+        };
+        r.readAsText(f);
+        e.target.value = "";
       }
 
       function getSaveOwnership(itemId) {
@@ -7524,6 +7765,7 @@
       function toggleAutoFollowLatest() {
         autoFollowLatest.value = !autoFollowLatest.value;
         try { localStorage.setItem("bg3_auto_follow_latest_v1", autoFollowLatest.value ? "1" : "0"); } catch {}
+        if (profileHydrated) schedulePersistProfile();
         if (autoFollowLatest.value) {
           dismissedWatchFingerprint.value = "";
           if (isFollowingLatest.value) {
@@ -8346,6 +8588,7 @@
 
       function persistLoadout() {
         localStorage.setItem(LS_LOADOUT_KEY, JSON.stringify(loadoutParty));
+        if (profileHydrated) schedulePersistProfile();
       }
 
       function syncPartyNamesToLoadout() {
@@ -9300,9 +9543,10 @@
         }
         if (location.protocol.startsWith("http") && (location.hostname === "127.0.0.1" || location.hostname === "localhost")) {
           try {
-            const [resSaves, resCat] = await Promise.all([
+            const [resSaves, resCat, resProf] = await Promise.all([
               fetch("/api/saves"),
-              fetch("/api/catalog").catch(() => null)
+              fetch("/api/catalog").catch(() => null),
+              fetch("/api/profile").catch(() => null)
             ]);
             if (resCat && resCat.ok) {
               const cj = await resCat.json();
@@ -9317,6 +9561,17 @@
               if (sj.ok && Array.isArray(sj.saves)) {
                 isLive.value = true;
                 saves.value = sj.saves;
+                if (resProf && resProf.ok) {
+                  try {
+                    const pj = await resProf.json();
+                    if (pj && pj.ok && pj.profile) {
+                      applyUserBackupPayload(pj.profile, { mergeOnlyIfMissing: true });
+                    } else if (pj && pj.ok && !pj.profile) {
+                      persistProfileNow();
+                    }
+                  } catch (e) { console.warn("hydrate /api/profile failed", e); }
+                }
+                profileHydrated = true;
                 if (sj.saves.length > 0) {
                   selectedSavePath.value = sj.saves[0].path;
                   isFollowingLatest.value = true;
@@ -9410,6 +9665,7 @@
         getPartyNotableItems, jumpToAct, onActChange, isRegionExpanded, toggleSingleRegion, toggleAllRegions, toggleCoreStar,
         setManualCheck, openTagModal, addCustomTag, saveModal, resetModalOverride,
         exportUserTags, triggerImportTags, onImportTagsFile,
+        importBackupFileRef, exportAllUserBackupJson, triggerImportAllBackup, onImportAllBackupFile,
         achDb, achChecks, achPins, achSubView, showMaterialsPanel, showKarlachIron,
         msSubView, msPermaAct, msPermaOnlyTodo, msNodeAct, msBossAct, msMatAct,
         msPermaStats, filteredPermaBonuses, msNodeStats, filteredMilestonesByAct,
