@@ -9,16 +9,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.6.1"></script>
-  <script src="data/guide_checklist.js?v=2.6.1"></script>
-  <script src="data/builds_db.js?v=2.6.1"></script>
-  <script src="data/quest_guides.js?v=2.6.1"></script>
-  <script src="data/achievements.js?v=2.6.1"></script>
-  <script src="data/maps_meta.js?v=2.6.1"></script>
-  <script src="data/story_romance.js?v=2.6.1"></script>
-  <script src="data/i18n_en.js?v=2.6.1"></script>
-  <script src="data/version.js?v=2.6.1"></script>
-  <script src="data/demo_snapshot.js?v=2.6.1"></script>
+  <script src="data/catalog.js?v=2.6.2"></script>
+  <script src="data/guide_checklist.js?v=2.6.2"></script>
+  <script src="data/builds_db.js?v=2.6.2"></script>
+  <script src="data/quest_guides.js?v=2.6.2"></script>
+  <script src="data/achievements.js?v=2.6.2"></script>
+  <script src="data/maps_meta.js?v=2.6.2"></script>
+  <script src="data/story_romance.js?v=2.6.2"></script>
+  <script src="data/i18n_en.js?v=2.6.2"></script>
+  <script src="data/version.js?v=2.6.2"></script>
+  <script src="data/demo_snapshot.js?v=2.6.2"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -958,8 +958,15 @@
     .ach-class-chip { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 11px; margin: 2px 3px 2px 0; border: 1px solid rgba(255,255,255,0.1); color: #8e97a8; background: rgba(255,255,255,0.03); }
     .ach-class-chip.is-hit { color: #86efac; border-color: rgba(110,231,183,0.4); background: rgba(110,231,183,0.12); font-weight: 600; }
     .mat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .mat-item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 6px 8px; padding: 8px 10px; border-radius: 6px; background: #0b0f17; border: 1px solid rgba(255,255,255,0.07); }
+    .mat-item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 6px 8px; padding: 9px 11px; border-radius: 7px; background: var(--bg-deep); border: 1px solid var(--bd-soft); transition: border-color 0.14s ease; }
+    .mat-item:hover { border-color: rgba(212, 167, 84, 0.36); }
     .mat-item > div:first-child { flex: 1 1 200px; min-width: 0; }
+    .inv-group-box { border: 1px solid var(--bd-soft); border-left: 3px solid rgba(148, 163, 184, 0.45); border-radius: 9px; padding: 11px 13px; background: var(--bg-deep); }
+    .inv-group-box.is-success { border-left-color: #10b981; }
+    .inv-group-box.is-info { border-left-color: #38bdf8; }
+    .inv-group-box.is-warning { border-left-color: #d4a754; }
+    .inv-group-hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 8px; margin-bottom: 9px; border-bottom: 1px solid var(--bd-soft); }
+    .kpi-hd-icon { display: inline-flex; align-items: center; gap: 5px; }
     .n-card:not(.n-modal) > .n-card-header { flex-wrap: wrap; gap: 6px 12px; }
     .n-card:not(.n-modal) > .n-card-header .n-card-header__main { flex: 1 1 220px; min-width: 0; }
     .n-card:not(.n-modal) > .n-card-header .n-card-header__extra { flex: 0 1 auto; max-width: 100%; flex-wrap: wrap; }
@@ -985,28 +992,59 @@
     .ver-new-btn:hover { background: rgba(52,211,153,0.3); }
     .update-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; padding: 9px 14px; border-radius: 8px; background: linear-gradient(90deg, rgba(212,167,84,0.12), rgba(16,21,32,0.92)); border: 1px solid rgba(212,167,84,0.38); font-size: 12.5px; color: #f5e6c4; }
     .update-banner.is-available { background: linear-gradient(90deg, rgba(52,211,153,0.14), rgba(16,21,32,0.94)); border-color: rgba(52,211,153,0.48); color: #d1fae5; }
-    .boss-tactic-card { background: var(--bg-inset); border: 1px solid var(--bd-soft); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
-    .boss-tactic-hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; }
-    .boss-sec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .boss-sec { border-radius: 7px; padding: 8px 10px; font-size: 12px; line-height: 1.55; border: 1px solid var(--bd-soft); background: var(--bg-deep); }
-    .boss-sec-k { font-weight: 700; font-size: 11.5px; margin-bottom: 3px; display: block; }
-    .boss-sec.is-leg { border-color: rgba(248, 113, 113, 0.34); background: rgba(248, 113, 113, 0.06); }
-    .boss-sec.is-leg .boss-sec-k { color: var(--tx-red); }
-    .boss-sec.is-weak { border-color: rgba(56, 189, 248, 0.32); background: rgba(56, 189, 248, 0.06); }
-    .boss-sec.is-weak .boss-sec-k { color: var(--tx-blue); }
-    .boss-sec.is-prep { border-color: rgba(212, 167, 84, 0.32); background: rgba(212, 167, 84, 0.06); }
-    .boss-sec.is-prep .boss-sec-k { color: var(--tx-gold-hi); }
-    .boss-sec.is-tac { border-color: rgba(52, 211, 153, 0.32); background: rgba(52, 211, 153, 0.06); }
-    .boss-sec.is-tac .boss-sec-k { color: var(--tx-green); }
-    .fatal-card { background: var(--bg-inset); border: 1px solid rgba(248, 113, 113, 0.32); border-left: 3px solid #ef4444; border-radius: 8px; padding: 11px 13px; display: flex; flex-direction: column; gap: 6px; }
+    /* Professional Encounter Dossier & Fatal Redline Matrix */
+    .boss-dossier-shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 14px; align-items: start; }
+    .boss-rail { background: var(--bg-deep); border: 1px solid var(--bd-soft); border-radius: 10px; padding: 8px; max-height: 680px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 12px; }
+    .boss-rail-act-hd { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: var(--tx-muted); padding: 3px 8px 4px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--bd-soft); margin-bottom: 4px; }
+    .boss-nav-btn { width: 100%; text-align: left; background: transparent; border: 1px solid transparent; border-left: 3px solid transparent; border-radius: 7px; padding: 7px 9px; cursor: pointer; display: flex; align-items: flex-start; gap: 8px; transition: background 0.14s ease, border-color 0.14s ease; font-family: inherit; }
+    .boss-nav-btn:hover { background: rgba(255, 255, 255, 0.035); border-color: var(--bd-soft); }
+    .boss-nav-btn.is-active { background: rgba(212, 167, 84, 0.10); border-color: rgba(212, 167, 84, 0.28); border-left-color: #d4a754; }
+    .boss-sev-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+    .boss-sev-dot.is-critical { background: #ef4444; box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.18); }
+    .boss-sev-dot.is-trap { background: #f59e0b; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.18); }
+    .boss-sev-dot.is-normal { background: #38bdf8; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18); }
+    .boss-nav-title { font-size: 12.5px; font-weight: 600; color: var(--tx-title); line-height: 1.35; }
+    .boss-nav-btn.is-active .boss-nav-title { color: var(--tx-gold-hi); font-weight: 700; }
+    .boss-nav-sub { font-size: 11px; color: var(--tx-muted); line-height: 1.35; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .boss-dossier-card { background: var(--bg-inset); border: 1px solid var(--bd-soft); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+    .boss-dh { display: flex; flex-direction: column; gap: 7px; padding-bottom: 12px; border-bottom: 1px solid var(--bd-soft); }
+    .boss-dh-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .boss-dh-title { font-size: 17px; font-weight: 700; color: var(--tx-title); line-height: 1.35; margin: 0; }
+    .boss-dh-where { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--tx-muted); }
+    .boss-dh-tldr { font-size: 12.5px; color: var(--tx-sub); line-height: 1.55; padding: 7px 10px; border-radius: 6px; background: var(--bg-deep); border: 1px solid var(--bd-soft); }
+    .boss-callout-danger { border: 1px solid rgba(239, 68, 68, 0.22); border-left: 3px solid #ef4444; background: rgba(239, 68, 68, 0.055); border-radius: 0 8px 8px 0; padding: 10px 13px; font-size: 12.5px; line-height: 1.62; color: var(--tx-body); }
+    .boss-sec-hd { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 5px; }
+    .boss-brief-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--bg-deep); border: 1px solid var(--bd-soft); border-radius: 8px; overflow: hidden; }
+    .boss-brief-col { padding: 11px 13px; font-size: 12.5px; line-height: 1.6; color: var(--tx-body); display: flex; flex-direction: column; }
+    .boss-brief-col + .boss-brief-col { border-left: 1px solid var(--bd-soft); }
+    .boss-timeline { display: flex; flex-direction: column; gap: 7px; }
+    .boss-step-row { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border-radius: 8px; background: var(--bg-deep); border: 1px solid var(--bd-soft); font-size: 12.5px; line-height: 1.62; color: var(--tx-body); }
+    .boss-step-num { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; margin-top: 1px; display: inline-flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; background: rgba(212, 167, 84, 0.14); color: var(--tx-gold-hi); border: 1px solid rgba(212, 167, 84, 0.36); }
+    .fatal-matrix-card { background: var(--bg-inset); border: 1px solid var(--bd-soft); border-top: 2px solid rgba(239, 68, 68, 0.55); border-radius: 9px; overflow: hidden; display: flex; flex-direction: column; }
+    .fatal-matrix-hd { padding: 10px 13px; background: var(--bg-deep); border-bottom: 1px solid var(--bd-soft); display: flex; flex-direction: column; gap: 3px; }
+    .fatal-matrix-rows { display: flex; flex-direction: column; }
+    .fatal-matrix-row { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 8px; padding: 8px 13px; font-size: 12px; line-height: 1.55; color: var(--tx-body); align-items: start; }
+    .fatal-matrix-row + .fatal-matrix-row { border-top: 1px solid var(--bd-soft); }
+    .fatal-row-k { font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; text-align: center; white-space: nowrap; }
+    .fatal-row-k.is-trig { background: rgba(245, 158, 11, 0.12); color: var(--tx-gold-hi); border: 1px solid rgba(245, 158, 11, 0.25); }
+    .fatal-row-k.is-dead { background: rgba(239, 68, 68, 0.12); color: var(--tx-red); border: 1px solid rgba(239, 68, 68, 0.28); }
+    .fatal-row-k.is-safe { background: rgba(52, 211, 153, 0.12); color: var(--tx-green); border: 1px solid rgba(52, 211, 153, 0.28); }
     .inv-group-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
     .inv-item-card { display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 8px; background: var(--bg-inset); border: 1px solid var(--bd-soft); cursor: pointer; transition: border-color 0.14s ease, transform 0.12s ease; }
     .inv-item-card:hover { border-color: rgba(212, 167, 84, 0.5); transform: translateY(-1px); }
     .party-eq-chip { cursor: pointer; transition: border-color 0.14s ease, transform 0.1s ease; }
     .party-eq-chip:hover { border-color: rgba(212, 167, 84, 0.65) !important; transform: translateY(-1px); }
     .party-eq-slot { font-size: 10px; opacity: 0.72; margin-right: 4px; font-weight: 600; }
+    @media (max-width: 900px) {
+      .boss-dossier-shell { grid-template-columns: 1fr; }
+      .boss-rail { position: static; max-height: 220px; }
+    }
     @media (max-width: 768px) {
-      .boss-sec-grid { grid-template-columns: 1fr; }
+      .boss-brief-strip { grid-template-columns: 1fr; }
+      .boss-brief-col + .boss-brief-col { border-left: none; border-top: 1px solid var(--bd-soft); }
+      .boss-dossier-card { padding: 12px 12px; }
+      .fatal-matrix-row { grid-template-columns: 1fr; gap: 4px; }
+      .fatal-row-k { width: fit-content; }
       .inv-group-grid { grid-template-columns: 1fr; }
     }
     .sr-comp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -1536,6 +1574,28 @@
       background: #f7f9fc;
       border-color: rgba(15, 23, 42, 0.10);
     }
+    html.theme-light .boss-rail { background: #e8ecf2; }
+    html.theme-light .boss-nav-btn:hover { background: rgba(15, 23, 42, 0.045); }
+    html.theme-light .boss-nav-btn.is-active {
+      background: rgba(180, 128, 36, 0.12);
+      border-color: rgba(180, 128, 36, 0.34);
+      border-left-color: #b58024;
+    }
+    html.theme-light .boss-dossier-card { background: #f7f9fc; }
+    html.theme-light .boss-dh-tldr,
+    html.theme-light .boss-brief-strip,
+    html.theme-light .boss-step-row { background: #eef2f7; }
+    html.theme-light .boss-callout-danger {
+      border-color: rgba(220, 38, 38, 0.24);
+      border-left-color: #dc2626;
+      background: rgba(220, 38, 38, 0.055);
+    }
+    html.theme-light .boss-step-num {
+      background: rgba(180, 128, 36, 0.12);
+      border-color: rgba(180, 128, 36, 0.38);
+    }
+    html.theme-light .fatal-matrix-card { background: #f7f9fc; border-top-color: #dc2626; }
+    html.theme-light .fatal-matrix-hd { background: #eef2f7; }
     html.theme-light .sr-comp-card {
       background: #f7f9fc;
       border-color: rgba(15, 23, 42, 0.10);
@@ -3405,7 +3465,7 @@
               @click="msSubView = 'perma'"
             >
               <div class="ach-kpi-label">
-                <span>{{ t('msKpiPerma', '✨ 永久属性增益') }}</span>
+                <span class="kpi-hd-icon"><l-icon name="Sparkles" :size="13" style="color:var(--tx-gold-hi);" />{{ t('msKpiPermaClean', '永久属性增益') }}</span>
                 <n-tag size="tiny" :type="msPermaStats.done === msPermaStats.total ? 'success' : 'warning'" :bordered="false">{{ t('msKpiPermaBadge', '全周目核心') }}</n-tag>
               </div>
               <div class="ach-kpi-val">{{ msPermaStats.done }} / {{ msPermaStats.total }}</div>
@@ -3418,7 +3478,7 @@
               @click="msSubView = 'milestones'"
             >
               <div class="ach-kpi-label">
-                <span>{{ t('msKpiNodes', '🧭 高价值易漏节点') }}</span>
+                <span class="kpi-hd-icon"><l-icon name="Compass" :size="13" style="color:var(--tx-blue);" />{{ t('msKpiNodesClean', '高价值易漏节点') }}</span>
               </div>
               <div class="ach-kpi-val">{{ msNodeStats.done }} / {{ msNodeStats.total }}</div>
               <div class="ach-kpi-sub">{{ t('msKpiNodesSub', '自动关联存档任务与核心物品核验') }}</div>
@@ -3430,7 +3490,7 @@
               @click="msSubView = 'materials'"
             >
               <div class="ach-kpi-label">
-                <span>{{ t('msKpiMats', '🔥 材料 & 标本坐标') }}</span>
+                <span class="kpi-hd-icon"><l-icon name="Flame" :size="13" style="color:var(--tx-gold-hi);" />{{ t('msKpiMatsClean', '材料 & 标本坐标') }}</span>
                 <n-tag v-if="currentSave && currentSave.keyMaterials" size="tiny" type="warning" :bordered="false">
                   {{ t('msKpiMatsVal', '铁 {iron} / 矿 {mithral} / 虫 {jars}', { iron: currentSave.keyMaterials.infernalIronOwned || 0, mithral: currentSave.keyMaterials.mithralOreOwned || 0, jars: (currentSave.keyMaterials.tadpolePartyOwned ?? currentSave.partyInspection?.tadpoleUnconsumedParty ?? 0) + (currentSave.keyMaterials.tadpoleCampOwned ?? currentSave.partyInspection?.tadpoleUnconsumedCamp ?? 0) }) }}
                 </n-tag>
@@ -3445,7 +3505,7 @@
               @click="msSubView = 'boss'"
             >
               <div class="ach-kpi-label">
-                <span>{{ t('msKpiBoss', '☠️ 荣誉高危 Boss') }}</span>
+                <span class="kpi-hd-icon"><l-icon name="Skull" :size="13" style="color:var(--tx-red);" />{{ t('msKpiBossClean', '荣誉高危 Boss') }}</span>
                 <n-tag size="tiny" type="error" :bordered="false">{{ t('msKpiBossBadge', '全机制解析') }}</n-tag>
               </div>
               <div class="ach-kpi-val">{{ t('msKpiBossVal', '{n} 场', { n: msAllBossTips.length }) }}</div>
@@ -3453,12 +3513,12 @@
             </div>
 
             <div
-              class="ach-kpi-box is-warn"
-              :class="{ 'is-active': msSubView === 'fatal' }"
+              class="ach-kpi-box"
+              :class="{ 'is-active': msSubView === 'fatal', 'is-warn': msSubView === 'fatal' }"
               @click="msSubView = 'fatal'"
             >
               <div class="ach-kpi-label">
-                <span>{{ t('msKpiFatal', '⛔ 剧情必死红线') }}</span>
+                <span class="kpi-hd-icon"><l-icon name="ShieldAlert" :size="13" style="color:var(--tx-red);" />{{ t('msKpiFatalClean', '剧情必死红线') }}</span>
                 <n-tag size="tiny" type="error" :bordered="false">{{ t('msKpiFatalBadge', '秒灭团') }}</n-tag>
               </div>
               <div class="ach-kpi-val">{{ t('msKpiFatalVal', '{n} 处', { n: msAllFatalChoices.length }) }}</div>
@@ -3533,7 +3593,10 @@
                   </div>
                   <div v-if="isAchRowExpanded('perma_' + p.id, false)" class="ach-step-body">
                     <div style="font-size:12.5px;color:var(--tx-body);line-height:1.6;" v-html="formatTipHtml(p.visibleDetail || LPermaBonus(p).detail)"></div>
-                    <div v-if="p.visibleWarning" class="ach-danger-line" v-html="formatTipHtml(t('msPermaDangerPrefix', '🚨 避坑红线：') + p.visibleWarning)"></div>
+                    <div v-if="p.visibleWarning" class="ach-danger-line" style="display:flex;align-items:flex-start;gap:6px;">
+                      <l-icon name="AlertTriangle" :size="13" style="flex-shrink:0;margin-top:2px;" />
+                      <span v-html="formatTipHtml(t('msPermaDangerPrefixClean', '避坑红线：') + p.visibleWarning)"></span>
+                    </div>
                     <div v-if="p.hasMaskedLaterPhase && !peekedPermaIds[p.id]" class="spoiler-veil-box">
                       <span>{{ t('msPermaSpoilerMask', '🛡 防剧透已遮蔽本条目的第三幕后续阶段详情与避坑联动') }}</span>
                       <n-button size="tiny" secondary type="info" @click.stop="togglePeekPerma(p.id)">{{ t('msPermaSpoilerPeek', '👁 偷看后续阶段') }}</n-button>
@@ -3610,7 +3673,10 @@
                       <b>{{ t('msNodeRewardLabel', '关键奖励：') }}</b>{{ LMilestone(m).reward }}
                       <span v-if="m.evidence && m.evidence.length" style="color:var(--tx-green);">{{ t('msNodeDetectLabel', ' · [检测依据: {ev}]', { ev: Array.isArray(m.evidence) ? m.evidence.join(', ') : m.evidence }) }}</span>
                     </div>
-                    <div v-if="LMilestone(m).warn" class="ach-danger-line" v-html="formatTipHtml(t('msNodeWarnPrefix', '🚨 避坑提醒：') + LMilestone(m).warn)"></div>
+                    <div v-if="LMilestone(m).warn" class="ach-danger-line" style="display:flex;align-items:flex-start;gap:6px;">
+                      <l-icon name="AlertTriangle" :size="13" style="flex-shrink:0;margin-top:2px;" />
+                      <span v-html="formatTipHtml(t('msNodeWarnPrefixClean', '避坑提醒：') + LMilestone(m).warn)"></span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -3639,13 +3705,28 @@
               </n-space>
             </template>
 
-            <div style="font-size:12px;color:var(--tx-sub);margin-bottom:10px;padding:7px 10px;border-radius:6px;background:var(--bg-deep);border:1px solid var(--bd-soft);line-height:1.55;">
-              <div v-html="t('msMatsIntro1', '💡 <b>用途速览：</b>卡菈克引擎升级共需 <b>2 块地狱铁</b>（Act 1 & Act 2 各 1 块）；Act 2 戴摩锻造幽狱三件套共需 <b>3 块地狱铁</b>；复仇之炉古代熔炉全游戏仅 <b>2 块秘银矿</b>（推荐全做精金甲/盾）。')"></div>
-              <div style="margin-top:3px;" v-html="t('msMatsIntro2', '🧠 <b>标本检测说明：</b>存档可实时统计背包/旅人箱<b>未消耗标本数</b>与当前地图已刷出<b>尚未拾取的罐装标本</b>（符合点位会自动高亮「● 地图未捡」）；已吞噬转化成技能点的数量存于游戏二进制组件中，无法外部直读，建议配合复选框手动打卡。')"></div>
+            <div class="boss-brief-strip" style="margin-bottom:12px;">
+              <div class="boss-brief-col">
+                <div class="boss-sec-hd" style="color:var(--tx-gold-hi);">
+                  <l-icon name="Info" :size="13" />
+                  <span>{{ t('msMatsUsageTitle', '锻造与升级总需求') }}</span>
+                </div>
+                <div v-html="t('msMatsIntro1Clean', '卡菈克引擎升级共需 <b>2 块地狱铁</b>（Act 1 & Act 2 各 1 块）；Act 2 戴摩锻造幽狱三件套共需 <b>3 块地狱铁</b>；复仇之炉古代熔炉全游戏仅 <b>2 块秘银矿</b>（推荐全做精金甲/盾）。')"></div>
+              </div>
+              <div class="boss-brief-col">
+                <div class="boss-sec-hd" style="color:var(--tx-purple);">
+                  <l-icon name="Brain" :size="13" />
+                  <span>{{ t('msMatsDetectTitle', '寄生虫标本检测说明') }}</span>
+                </div>
+                <div v-html="t('msMatsIntro2Clean', '存档可实时统计背包/旅人箱<b>未消耗标本数</b>与当前地图已刷出<b>尚未拾取的罐装标本</b>（符合点位会自动高亮「● 地图未捡」）；已吞噬转化成技能点的数量存于二进制组件中，建议配合复选框手动打卡。')"></div>
+              </div>
             </div>
 
             <template v-if="filteredMaterialsIron.length > 0">
-              <div style="font-size:12.5px;font-weight:700;color:var(--tx-gold-hi);margin-bottom:7px;">{{ t('msMatsIronHeader', '🔥 地狱铁 / 地狱合金（点击坐标打开大地图定位）') }}</div>
+              <div class="boss-sec-hd" style="color:var(--tx-gold-hi);font-size:12.5px;margin-bottom:7px;">
+                <l-icon name="Flame" :size="14" />
+                <span>{{ t('msMatsIronHeaderClean', '地狱铁 / 地狱合金（点击坐标打开大地图定位）') }}</span>
+              </div>
               <div class="mat-grid" style="margin-bottom:14px;">
                 <div
                   v-for="m in filteredMaterialsIron"
@@ -3669,7 +3750,10 @@
             </template>
 
             <template v-if="msMatAct === 'ALL' || msMatAct === '第一幕'">
-              <div style="font-size:12.5px;font-weight:700;color:var(--tx-blue);margin-bottom:7px;">{{ t('msMatsMithralHeader', '⚒️ 秘银矿脉（复仇之炉古代熔炉，全游戏仅 2 块）') }}</div>
+              <div class="boss-sec-hd" style="color:var(--tx-blue);font-size:12.5px;margin-bottom:7px;">
+                <l-icon name="Hammer" :size="14" />
+                <span>{{ t('msMatsMithralHeaderClean', '秘银矿脉（复仇之炉古代熔炉，全游戏仅 2 块）') }}</span>
+              </div>
               <div class="mat-grid" style="margin-bottom:14px;">
                 <div
                   v-for="m in achDb.keyMaterials.mithralOre"
@@ -3693,7 +3777,10 @@
             </template>
 
             <template v-if="filteredMaterialsTadpole.length > 0">
-              <div style="font-size:12.5px;font-weight:700;color:var(--tx-purple);margin-bottom:7px;">{{ t('msMatsTadpoleHeader', '🧠 夺心魔寄生虫标本全收集坐标（共 {n} 处 / 约 29~30+ 个 · 点击坐标打开大地图定位）', { n: msMatStats.tadpoleLocTotal }) }}</div>
+              <div class="boss-sec-hd" style="color:var(--tx-purple);font-size:12.5px;margin-bottom:7px;">
+                <l-icon name="Brain" :size="14" />
+                <span>{{ t('msMatsTadpoleHeaderClean', '夺心魔寄生虫标本全收集坐标（共 {n} 处 / 约 29~30+ 个 · 点击坐标打开大地图定位）', { n: msMatStats.tadpoleLocTotal }) }}</span>
+              </div>
               <div class="mat-grid">
                 <div
                   v-for="m in filteredMaterialsTadpole"
@@ -3721,7 +3808,7 @@
             <n-empty v-if="filteredMaterialsIron.length === 0 && !(msMatAct === 'ALL' || msMatAct === '第一幕') && filteredMaterialsTadpole.length === 0" :description="spoilerSafeMode ? t('msEmptyNodesSpoiler', '🛡 防剧透已开启（当前上限 Act {act}）：后续幕次已锁定', { act: spoilerCapAct }) : t('msEmptyMats', '当前幕次暂无关键材料记录')" style="padding:18px 0;" />
           </n-card>
 
-          <!-- Sub-view 4: Honour Mode High-Risk Boss Mechanics (Structured Playbooks) -->
+          <!-- Sub-view 4: Honour Mode High-Risk Boss Mechanics (Master-Detail Encounter Dossier) -->
           <n-card v-else-if="msSubView === 'boss'" size="small" style="border-top:2px solid #f87171;">
             <template #header>
               <n-space align="center" :size="8" wrap>
@@ -3731,53 +3818,117 @@
             </template>
             <template #header-extra>
               <n-space :size="6" wrap>
-                <n-button size="tiny" secondary @click="setAllAchExpanded(filteredBossTips.map(b => 'boss_' + (b.id || b.boss)), true)">{{ t('msExpandAll', '全部展开') }}</n-button>
-                <n-button size="tiny" secondary @click="setAllAchExpanded(filteredBossTips.map(b => 'boss_' + (b.id || b.boss)), false)">{{ t('msCollapseAll', '全部收起') }}</n-button>
-              </n-space>
-            </template>
-
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-              <n-space :size="6" wrap>
                 <n-button v-for="a in ['ALL','序章','Act 1','Act 1.5','Act 2','Act 3','终战']" :key="a" size="tiny" :type="msBossAct === a ? 'primary' : 'default'" secondary :disabled="a !== 'ALL' && spoilerSafeMode && !isActWithinSpoilerCap(a)" @click="msBossAct = a">
                   {{ a === 'ALL' ? t('actAllLabel', '全部幕次') : (spoilerSafeMode && !isActWithinSpoilerCap(a) ? '🔒 ' + LAct(a) : LAct(a)) }}
                 </n-button>
               </n-space>
-            </div>
+            </template>
 
             <n-empty v-if="filteredBossTips.length === 0" :description="spoilerSafeMode ? t('msEmptyBoss', '🛡 防剧透已开启（当前上限 Act {act}）：后续幕次 Boss 情报已锁定', { act: spoilerCapAct }) : t('msEmptyMats', '当前幕次暂无高危 Boss 记录')" style="padding:18px 0;" />
-            <div v-else style="display:flex;flex-direction:column;gap:9px;">
-              <div v-for="(bt, bIdx) in filteredBossTips" :key="bt.id || bt.boss" class="boss-tactic-card">
-                <div class="boss-tactic-hd" @click="toggleAchRow('boss_' + (bt.id || bt.boss), bIdx < 2)">
-                  <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-                    <n-tag type="error" size="tiny" :bordered="false">{{ LBossTip(bt).act }}</n-tag>
-                    <n-tag v-if="LBossTip(bt).dangerLevel" type="warning" size="tiny" :bordered="false">{{ LBossTip(bt).dangerLevel }}</n-tag>
-                    <strong style="color:var(--tx-title);font-size:14px;">{{ LBossTip(bt).boss }}</strong>
-                    <span v-if="LBossTip(bt).where" style="font-size:11.5px;color:var(--tx-muted);">{{ LBossTip(bt).where }}</span>
+            <div v-else class="boss-dossier-shell">
+              <!-- Left Sticky Encounter Index -->
+              <aside class="boss-rail" aria-label="Boss Encounter Index">
+                <div v-for="grp in groupedBossTips" :key="grp.actKey">
+                  <div class="boss-rail-act-hd">
+                    <span>{{ LAct(grp.actKey) }}</span>
+                    <span class="mono tabular" style="opacity:0.7;">{{ grp.items.length }}</span>
                   </div>
-                  <span style="font-size:11.5px;color:var(--tx-muted);flex-shrink:0;">{{ isAchRowExpanded('boss_' + (bt.id || bt.boss), bIdx < 2) ? t('detailsCollapse', '收起 ▴') : t('detailsExpand', '战术详情 ▾') }}</span>
+                  <button
+                    v-for="bt in grp.items"
+                    :key="bt.id || bt.boss"
+                    type="button"
+                    class="boss-nav-btn"
+                    :class="{ 'is-active': activeBossTip && (activeBossTip.id || activeBossTip.boss) === (bt.id || bt.boss) }"
+                    @click="selectedBossId = (bt.id || bt.boss)"
+                  >
+                    <span class="boss-sev-dot" :class="'is-' + getBossDangerTone(bt.dangerLevel)"></span>
+                    <div style="flex:1;min-width:0;">
+                      <div class="boss-nav-title">{{ LBossTip(bt).boss }}</div>
+                      <div class="boss-nav-sub">
+                        <span v-if="LBossTip(bt).dangerLevel">{{ LBossTip(bt).dangerLevel }}</span>
+                        <span v-if="LBossTip(bt).dangerLevel && LBossTip(bt).where"> · </span>
+                        <span v-if="LBossTip(bt).where">{{ LBossTip(bt).where }}</span>
+                      </div>
+                    </div>
+                  </button>
                 </div>
-                <div v-if="!isAchRowExpanded('boss_' + (bt.id || bt.boss), bIdx < 2)" style="font-size:12px;color:var(--tx-body);line-height:1.5;">
-                  {{ LBossTip(bt).tip }}
+              </aside>
+
+              <!-- Right Active Encounter Dossier -->
+              <section v-if="activeBossTip" class="boss-dossier-card">
+                <div class="boss-dh">
+                  <div class="boss-dh-top">
+                    <n-space align="center" :size="6" wrap>
+                      <n-tag type="info" size="small" :bordered="false">{{ LBossTip(activeBossTip).act }}</n-tag>
+                      <n-tag
+                        v-if="LBossTip(activeBossTip).dangerLevel"
+                        :type="getBossDangerTone(activeBossTip.dangerLevel) === 'critical' ? 'error' : (getBossDangerTone(activeBossTip.dangerLevel) === 'trap' ? 'warning' : 'default')"
+                        size="small"
+                        :bordered="false"
+                      >{{ LBossTip(activeBossTip).dangerLevel }}</n-tag>
+                      <span class="mono tabular" style="font-size:11px;color:var(--tx-muted);">{{ (activeBossIndex + 1) }} / {{ filteredBossTips.length }}</span>
+                    </n-space>
+                    <n-space :size="6">
+                      <n-button size="tiny" secondary :disabled="activeBossIndex <= 0" @click="stepBossTip(-1)">
+                        <template #icon><l-icon name="ArrowLeft" :size="12" /></template>
+                        {{ t('prevEncounter', '上一场') }}
+                      </n-button>
+                      <n-button size="tiny" secondary :disabled="activeBossIndex < 0 || activeBossIndex >= filteredBossTips.length - 1" @click="stepBossTip(1)">
+                        {{ t('nextEncounter', '下一场') }}
+                        <template #icon><l-icon name="ArrowRight" :size="12" /></template>
+                      </n-button>
+                    </n-space>
+                  </div>
+
+                  <h3 class="boss-dh-title">{{ LBossTip(activeBossTip).boss }}</h3>
+                  <div v-if="LBossTip(activeBossTip).where" class="boss-dh-where">
+                    <l-icon name="MapPin" :size="13" style="color:var(--tx-gold-hi);" />
+                    <span>{{ LBossTip(activeBossTip).where }}</span>
+                  </div>
+                  <div v-if="LBossTip(activeBossTip).tip" class="boss-dh-tldr" v-html="formatTipHtml(LBossTip(activeBossTip).tip)"></div>
                 </div>
-                <div v-else class="boss-sec-grid">
-                  <div v-if="LBossTip(bt).legendary" class="boss-sec is-leg">
-                    <span class="boss-sec-k">{{ t('msBossLegendary', '⚡ 传奇动作与核心机制') }}</span>
-                    <div v-html="formatTipHtml(LBossTip(bt).legendary)"></div>
+
+                <!-- Primary Threat Accent (Legendary / Wipe Trigger) -->
+                <div v-if="LBossTip(activeBossTip).legendary" class="boss-callout-danger">
+                  <div class="boss-sec-hd" style="color:var(--tx-red);">
+                    <l-icon name="Zap" :size="14" />
+                    <span>{{ t('msBossLegendaryClean', '传奇动作与核心翻车机制') }}</span>
                   </div>
-                  <div v-if="LBossTip(bt).weakness" class="boss-sec is-weak">
-                    <span class="boss-sec-k">{{ t('msBossWeakness', '🛡 弱点与免疫避雷') }}</span>
-                    <div v-html="formatTipHtml(LBossTip(bt).weakness)"></div>
+                  <div v-html="formatTipHtml(LBossTip(activeBossTip).legendary)"></div>
+                </div>
+
+                <!-- Neutral Hairline 2-Column Brief (Weaknesses + Prep) -->
+                <div v-if="LBossTip(activeBossTip).weakness || LBossTip(activeBossTip).prep" class="boss-brief-strip">
+                  <div v-if="LBossTip(activeBossTip).weakness" class="boss-brief-col">
+                    <div class="boss-sec-hd" style="color:var(--tx-blue);">
+                      <l-icon name="ShieldAlert" :size="13" />
+                      <span>{{ t('msBossWeaknessClean', '弱点与免疫避雷') }}</span>
+                    </div>
+                    <div v-html="formatTipHtml(LBossTip(activeBossTip).weakness)"></div>
                   </div>
-                  <div v-if="LBossTip(bt).prep" class="boss-sec is-prep">
-                    <span class="boss-sec-k">{{ t('msBossPrep', '🎒 战前准备（药水/法术/站位）') }}</span>
-                    <div v-html="formatTipHtml(LBossTip(bt).prep)"></div>
-                  </div>
-                  <div v-if="LBossTip(bt).tactics" class="boss-sec is-tac">
-                    <span class="boss-sec-k">{{ t('msBossTactics', '⚔️ 战时稳过打法') }}</span>
-                    <div v-html="formatTipHtml(LBossTip(bt).tactics)"></div>
+                  <div v-if="LBossTip(activeBossTip).prep" class="boss-brief-col">
+                    <div class="boss-sec-hd" style="color:var(--tx-gold-hi);">
+                      <l-icon name="Backpack" :size="13" />
+                      <span>{{ t('msBossPrepClean', '战前准备（药水 / 法术 / 站位）') }}</span>
+                    </div>
+                    <div v-html="formatTipHtml(LBossTip(activeBossTip).prep)"></div>
                   </div>
                 </div>
-              </div>
+
+                <!-- Step-by-Step Winning Playbook -->
+                <div v-if="LBossTip(activeBossTip).tactics">
+                  <div class="boss-sec-hd" style="color:var(--tx-green);margin-bottom:7px;">
+                    <l-icon name="Swords" :size="14" />
+                    <span>{{ t('msBossTacticsClean', '战时稳过打法（分步清单）') }}</span>
+                  </div>
+                  <div class="boss-timeline">
+                    <div v-for="(st, sIdx) in splitTacticSteps(LBossTip(activeBossTip).tactics)" :key="sIdx" class="boss-step-row">
+                      <span class="boss-step-num">{{ st.num }}</span>
+                      <div style="flex:1;min-width:0;" v-html="st.html"></div>
+                    </div>
+                  </div>
+                </div>
+              </section>
             </div>
           </n-card>
 
@@ -3803,20 +3954,27 @@
 
             <n-empty v-if="filteredFatalChoices.length === 0" :description="spoilerSafeMode ? t('msEmptyNodesSpoiler', '🛡 防剧透已开启（当前上限 Act {act}）：后续幕次已锁定', { act: spoilerCapAct }) : t('msEmptyMats', '当前筛选暂无记录')" style="padding:18px 0;" />
             <div v-else class="ach-card-grid">
-              <div v-for="fc in filteredFatalChoices" :key="fc.id" class="fatal-card">
-                <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-                  <n-tag type="error" size="tiny" :bordered="false">{{ LFatalChoice(fc).act }}</n-tag>
-                  <strong style="color:var(--tx-title);font-size:13.5px;">{{ LFatalChoice(fc).who }}</strong>
-                  <span style="font-size:11.5px;color:var(--tx-muted);">{{ LFatalChoice(fc).where }}</span>
+              <div v-for="fc in filteredFatalChoices" :key="fc.id" class="fatal-matrix-card">
+                <div class="fatal-matrix-hd">
+                  <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                    <n-tag type="error" size="tiny" :bordered="false">{{ LFatalChoice(fc).act }}</n-tag>
+                    <strong style="color:var(--tx-title);font-size:13.5px;">{{ LFatalChoice(fc).who }}</strong>
+                  </div>
+                  <div v-if="LFatalChoice(fc).where" style="font-size:11.5px;color:var(--tx-muted);">{{ LFatalChoice(fc).where }}</div>
                 </div>
-                <div style="font-size:12px;color:var(--tx-body);line-height:1.5;">
-                  <b style="color:var(--tx-red);">{{ t('msFatalDangerLabel', '⛔ 必死红线：') }}</b><span v-html="formatTipHtml(LFatalChoice(fc).danger)"></span>
-                </div>
-                <div style="font-size:12px;color:var(--tx-red);line-height:1.5;">
-                  <b>{{ t('msFatalConseqLabel', '💥 后果：') }}</b><span v-html="formatTipHtml(LFatalChoice(fc).consequence)"></span>
-                </div>
-                <div style="font-size:12px;color:var(--tx-green);line-height:1.5;">
-                  <b>{{ t('msFatalSafeLabel', '✅ 安全做法：') }}</b><span v-html="formatTipHtml(LFatalChoice(fc).safeWay)"></span>
+                <div class="fatal-matrix-rows">
+                  <div class="fatal-matrix-row">
+                    <span class="fatal-row-k is-trig">{{ t('msFatalTriggerTag', '触发红线') }}</span>
+                    <div v-html="formatTipHtml(LFatalChoice(fc).danger)"></div>
+                  </div>
+                  <div class="fatal-matrix-row">
+                    <span class="fatal-row-k is-dead">{{ t('msFatalConseqTag', '直接后果') }}</span>
+                    <div style="color:var(--tx-red);" v-html="formatTipHtml(LFatalChoice(fc).consequence)"></div>
+                  </div>
+                  <div class="fatal-matrix-row">
+                    <span class="fatal-row-k is-safe">{{ t('msFatalSafeTag', '安全绕行') }}</span>
+                    <div style="color:var(--tx-green);" v-html="formatTipHtml(LFatalChoice(fc).safeWay)"></div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -3832,25 +3990,25 @@
         <template v-if="currentSave">
           <div class="ms-kpi-grid" style="margin-bottom:12px;">
             <div class="ach-kpi-box" :class="{ 'is-active': invScope === 'ALL' }" @click="invScope = 'ALL'">
-              <div class="ach-kpi-label"><span>{{ t('invKpiAll', '📦 全队贵重总藏') }}</span></div>
+              <div class="ach-kpi-label"><span class="kpi-hd-icon"><l-icon name="Package" :size="13" style="color:var(--tx-gold-hi);" />{{ t('invKpiAllClean', '全队贵重总藏') }}</span></div>
               <div class="ach-kpi-val">{{ invCounts.total }}</div>
               <div class="ach-kpi-sub">{{ t('invKpiAllSub', '穿戴 + 背包 + 旅人箱全部魔法物品') }}</div>
             </div>
             <div class="ach-kpi-box" :class="{ 'is-active': invScope === 'IDLE' }" @click="invScope = 'IDLE'">
               <div class="ach-kpi-label">
-                <span>{{ t('invKpiIdle', '🎒 背包 & 旅人箱闲置') }}</span>
+                <span class="kpi-hd-icon"><l-icon name="Backpack" :size="13" style="color:var(--tx-blue);" />{{ t('invKpiIdleClean', '背包 & 旅人箱闲置') }}</span>
                 <n-tag size="tiny" type="info" :bordered="false">{{ t('invKpiIdleBadge', '备选库') }}</n-tag>
               </div>
               <div class="ach-kpi-val">{{ invCounts.bag + invCounts.campChest }}</div>
               <div class="ach-kpi-sub">{{ t('invKpiIdleSub', '背包 {bag} · 旅人箱 {chest}', { bag: invCounts.bag, chest: invCounts.campChest }) }}</div>
             </div>
             <div class="ach-kpi-box" :class="{ 'is-active': invScope === 'EQUIPPED' }" @click="invScope = 'EQUIPPED'">
-              <div class="ach-kpi-label"><span>{{ t('invKpiEquipped', '🛡 当前穿戴在身') }}</span></div>
+              <div class="ach-kpi-label"><span class="kpi-hd-icon"><l-icon name="Shield" :size="13" style="color:var(--tx-green);" />{{ t('invKpiEquippedClean', '当前穿戴在身') }}</span></div>
               <div class="ach-kpi-val">{{ invCounts.equipped }}</div>
               <div class="ach-kpi-sub">{{ t('invKpiEquippedSub', '出战/营地角色实际佩戴中') }}</div>
             </div>
             <div class="ach-kpi-box" :class="{ 'is-active': invScope === 'CAMP_COMP' }" @click="invScope = 'CAMP_COMP'">
-              <div class="ach-kpi-label"><span>{{ t('invKpiCampComp', '👥 营地同伴携带') }}</span></div>
+              <div class="ach-kpi-label"><span class="kpi-hd-icon"><l-icon name="Users" :size="13" style="color:var(--tx-muted);" />{{ t('invKpiCampCompClean', '营地同伴携带') }}</span></div>
               <div class="ach-kpi-val">{{ invCounts.campComp }}</div>
               <div class="ach-kpi-sub">{{ t('invKpiCampCompSub', '留守营地的同伴所持物品') }}</div>
             </div>
@@ -3879,8 +4037,8 @@
             <n-empty v-if="filteredInvItems.length === 0" :description="t('invFilterEmpty', '当前筛选下没有匹配的背包或营地装备')" style="padding:18px 0;" />
 
             <div v-else-if="invViewMode === 'cards'" style="display:flex;flex-direction:column;gap:12px;">
-              <div v-for="grp in groupedInvItems" :key="grp.key" style="border:1px solid var(--bd-soft);border-radius:9px;padding:10px 12px;background:var(--bg-deep);">
-                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <div v-for="grp in groupedInvItems" :key="grp.key" class="inv-group-box" :class="'is-' + (grp.tagType || 'default')">
+                <div class="inv-group-hd">
                   <div style="display:flex;align-items:center;gap:7px;">
                     <strong style="color:var(--tx-title);font-size:13.5px;">{{ grp.title }}</strong>
                     <n-tag size="tiny" :type="grp.tagType" :bordered="false" class="tabular">{{ grp.items.length }} {{ t('invUnitCount', '件') }}</n-tag>
@@ -6163,7 +6321,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.6.1";
+  const APP_FALLBACK_VERSION = "2.6.2";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -11020,6 +11178,72 @@
           return String(bt.act || "") === msBossAct.value;
         });
       });
+      const selectedBossId = ref("");
+      const activeBossIndex = computed(() => {
+        const list = filteredBossTips.value;
+        if (!list.length) return -1;
+        if (selectedBossId.value) {
+          const idx = list.findIndex(b => (b.id || b.boss) === selectedBossId.value);
+          if (idx >= 0) return idx;
+        }
+        return 0;
+      });
+      const activeBossTip = computed(() => {
+        const list = filteredBossTips.value;
+        const idx = activeBossIndex.value;
+        return idx >= 0 && list[idx] ? list[idx] : null;
+      });
+      const groupedBossTips = computed(() => {
+        const order = ["序章", "Act 1", "Act 1.5", "Act 2", "Act 3", "终战"];
+        const buckets = new Map();
+        for (const bt of filteredBossTips.value) {
+          const k = String(bt.act || "Act 1");
+          if (!buckets.has(k)) buckets.set(k, []);
+          buckets.get(k).push(bt);
+        }
+        const out = [];
+        for (const k of order) {
+          if (buckets.has(k)) {
+            out.push({ actKey: k, items: buckets.get(k) });
+            buckets.delete(k);
+          }
+        }
+        for (const [k, items] of buckets.entries()) {
+          out.push({ actKey: k, items });
+        }
+        return out;
+      });
+      function stepBossTip(delta) {
+        const list = filteredBossTips.value;
+        if (!list.length) return;
+        const nextIdx = Math.max(0, Math.min(list.length - 1, activeBossIndex.value + delta));
+        const target = list[nextIdx];
+        if (target) selectedBossId.value = target.id || target.boss;
+      }
+      function getBossDangerTone(lbl) {
+        const s = String(lbl || "");
+        if (/极度|终局|灭团|必灭|绝版|Extreme|Finale|Lethal/i.test(s)) return "critical";
+        if (/荣誉|机制|连锁|Trap|Honour|Chain/i.test(s)) return "trap";
+        return "normal";
+      }
+      function splitTacticSteps(text) {
+        const raw = String(text || "").trim();
+        if (!raw) return [];
+        const circledMatches = [...raw.matchAll(/[①②③④⑤⑥⑦⑧]\s*/g)];
+        let parts = [];
+        if (circledMatches.length >= 2) {
+          for (let i = 0; i < circledMatches.length; i++) {
+            const start = circledMatches[i].index + circledMatches[i][0].length;
+            const end = i + 1 < circledMatches.length ? circledMatches[i + 1].index : raw.length;
+            const chunk = raw.slice(start, end).replace(/^[；;、,，\s]+|[；;\s]+$/g, "");
+            if (chunk) parts.push(chunk);
+          }
+        } else {
+          const semiParts = raw.split(/[；;]+/).map(x => x.trim()).filter(Boolean);
+          parts = semiParts.length >= 2 ? semiParts : [raw];
+        }
+        return parts.map((p, idx) => ({ num: idx + 1, html: formatTipHtml(p) }));
+      }
 
       const msAllFatalChoices = computed(() => {
         const fb = checklistFallback.value && Array.isArray(checklistFallback.value.fatalChoices) ? checklistFallback.value.fatalChoices : [];
@@ -11668,7 +11892,7 @@
         achDb, achChecks, achPins, achSubView, showMaterialsPanel, showKarlachIron,
         msSubView, msPermaAct, msPermaOnlyTodo, msNodeAct, msBossAct, msFatalAct, msMatAct,
         msPermaStats, filteredPermaBonuses, msNodeStats, filteredMilestonesByAct,
-        filteredMaterialsIron, filteredMaterialsTadpole, isTadpoleWorldMatch, msMatStats, msAllBossTips, filteredBossTips, msAllFatalChoices, filteredFatalChoices,
+        filteredMaterialsIron, filteredMaterialsTadpole, isTadpoleWorldMatch, msMatStats, msAllBossTips, filteredBossTips, selectedBossId, activeBossIndex, activeBossTip, groupedBossTips, stepBossTip, getBossDangerTone, splitTacticSteps, msAllFatalChoices, filteredFatalChoices,
         localVersion, localVersionMeta, updateState, showWhatsNewBanner, activeAnnouncement, githubRepoUrl, githubReleasesUrl,
         updateProgressLabel, updateProgressSizeText,
         openUpdateModal, closeUpdateModal, dismissUpdateBanner, markCurrentVersionSeen,

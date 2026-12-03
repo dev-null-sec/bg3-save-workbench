@@ -1,22 +1,32 @@
 {
-    "version":  "2.6.1",
-    "tag":  "v2.6.1",
+    "version":  "2.6.2",
+    "tag":  "v2.6.2",
     "releasedAt":  "2026-12-03",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "修正荣誉模式枭熊夫妻击杀顺序提醒（防小枭熊永久敌对 Bug）",
-    "titleEn":  "Honour Mode Owlbear Mate Kill-Order Fix (Prevents Hostile-Cub Bug)",
+    "title":  "Boss 战术手册改为左右分栏、分步时间轴及去彩框视觉升级",
+    "titleEn":  "Boss Encounter Dossier Redesign (Master-Detail Index, Step Timeline \u0026 Visual Polish)",
     "highlights":  [
-                       "**修正荣誉模式「枭熊夫妻」战时击杀顺序提醒**：明确标注必须**先集火打死召唤出来的成年公枭熊（配偶），最后再打死母枭熊**——若先打死母枭熊再杀公的，两只成年枭熊死后小枭熊可能触发 Bug 保持永久敌对并持续攻击，影响后续洞外收养与脱战。",
-                       "**完整包含 v2.6.0 全部更新**：总览仅展示已穿戴装备、「背包 \u0026 营地汇总」、20 处高价值节点、21 场 4 段式 Boss 战术手册、11 处剧情必死红线、16 类彩色流派标签与全 23 套 BD 校准、罗兰 Act 1 劝留自动检测，以及版本公告 GitHub 直达按钮。"
+                       "**Boss 战术手册重构为专业分栏样式**：桌面端改为「左侧按幕次紧凑目录 + 右侧单场战术简报」，彻底拿掉此前并排堆叠的 21 条长卡与红蓝黄绿四色描边大框，支持顶部上一场/下一场快速切换。",
+                       "**战术简报聚焦重点 + 分步行动清单**：单场 Boss 卡片仅保留「传奇动作与翻车机制」一条红色主警示，弱点与战前准备合并为极简细线双栏，战时打法自动按 ① ② ③ ④ 拆分为带数字序号的纵向步骤轴，开打前扫一眼就能按步骤执行。",
+                       "**剧情必死红线、材料指引与背包分组同步统一**：必死红线卡片改用左对齐语义标签矩阵（触发红线 / 直接后果 / 安全绕行）；移除永久增益、材料协调及背包汇总卡片标题中杂乱的系统 Emoji，统一改用细线矢量图标并增强按存放位置分组的视觉层级（日夜双主题清晰可读）。"
                    ],
     "highlightsEn":  [
-                         "**Owlbear Matriarch \u0026 Mate Kill-Order Fix**: Updated the Act 1 Honour Boss playbook to emphasize **killing the summoned Male Owlbear Mate FIRST before finishing off the Matriarch**—killing the Matriarch first can bug the Owlbear Cub into remaining permanently hostile after both adults die.",
-                         "**Includes All v2.6.0 Features**: Equipped-only party overview, Backpack \u0026 Camp grouped summary, 20 high-value nodes, 21 structured Boss playbooks, 11 fatal Game Over redlines, 16 color-coded archetype tags \u0026 23-build audit, Act 1 Rolan detection, and GitHub shortcut links in the What\u0027s New modal."
+                         "**Master-Detail Boss Encounter Dossier**: Replaced the 21 stacked accordion strips and noisy 4-colored border boxes with a clean left-hand Act-grouped index rail and a focused single-encounter dossier pane with Prev/Next navigation.",
+                         "**Focused Threat Callout \u0026 Numbered Playbook Timeline**: Highlights the Legendary Wipe Trigger cleanly with a single crimson accent bar, pairs Weaknesses \u0026 Prep inside a quiet hairline two-column strip, and splits Execution Tactics into numbered step rows for 3-second pre-fight scanning.",
+                         "**Unified Visual Polish Across Redlines, Materials \u0026 Backpack**: Upgraded Fatal Redline cards into a clean Trigger / Outcome / Safe Path matrix, replaced raw header emojis with crisp Lucide vector icons across KPI ribbons and Material guides, and refined Backpack \u0026 Camp storage container framing in both dark and light themes."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.6.1",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.6.1/bg3-save-workbench-v2.6.1-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.6.2",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.6.2/bg3-save-workbench-v2.6.2-win.zip",
     "history":  [
+                    {
+                        "version":  "2.6.2",
+                        "date":  "2026-12-03",
+                        "title":  "Boss 战术手册改为左右分栏、分步时间轴及去彩框视觉升级",
+                        "titleEn":  "Boss Encounter Dossier Redesign (Master-Detail Index, Step Timeline \u0026 Visual Polish)",
+                        "summary":  "重构 Boss 战术手册为左右目录分栏与分步行动时间轴，拿掉四色大边框卡片，并同步统一必死红线矩阵、材料指引与背包汇总的图标和视觉层级。",
+                        "summaryEn":  "Redesigned Boss playbooks into a master-detail Encounter Dossier with numbered execution steps, refined Fatal Redline cards, and unified vector icons and framing across Milestones and Backpack views."
+                    },
                     {
                         "version":  "2.6.1",
                         "date":  "2026-12-03",
@@ -213,18 +223,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  647235,
-                      "sha256":  "2a66b714512c2c158b5a091ae71ae351d98cfd7033843a467a283d9b19408f38"
+                      "size":  661509,
+                      "sha256":  "722665c5bd1dc8bd0598dcf4404374e63783b4714f048f7333dac38d543ab837"
                   },
                   {
                       "path":  "README.md",
                       "size":  14478,
-                      "sha256":  "89066a00845df6a0b63590e42633c622f1b667913606892a742950160d8329a0"
+                      "sha256":  "659c44add88417c0f72276ee1c16d2288cf3d19b575af282b057a0f57dfc4504"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  13621,
-                      "sha256":  "7983075120f6d8ef63452f8f7b7afcc2e77f51346e10b6726758f2c5708ff931"
+                      "sha256":  "7778dee4dc5cddd3f046b58542f954b00d2a37301b832148d05199495eaeac59"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
@@ -283,13 +293,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  1191782,
-                      "sha256":  "6b1235a75cf6a2c9685f3ce74b568da32716aeabcb4bca3ca69d8fba9d803de7"
+                      "size":  1194022,
+                      "sha256":  "3d357f1a1d2ef3e0cf76279dc4fc30c2b5cba3cbf82a116a452d44b92d78e3da"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  1191756,
-                      "sha256":  "c84d8e05d2f0ef3a51094a10a1670692d7241b3e283f5526b5f528813a81dafe"
+                      "size":  1193996,
+                      "sha256":  "53c8190e25e9b65d37c1e83521ece271ea9e3cf86475c60c243834af688d3294"
                   },
                   {
                       "path":  "data/item_catalog.json",
