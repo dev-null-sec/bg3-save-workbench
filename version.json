@@ -1,24 +1,30 @@
 {
-    "version":  "2.6.8",
-    "tag":  "v2.6.8",
+    "version":  "2.6.9",
+    "tag":  "v2.6.9",
     "releasedAt":  "2026-12-03",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "新增双栏「原版机制与词条速查」百科弹窗（3 张对比矩阵、41 条机制词典与 7 大误区）",
-    "titleEn":  "Added Two-Pane Mechanics Compendium Reader (3 Comparison Matrices, 41 Glossary Entries \u0026 7 Myths)",
+    "title":  "修复「原版机制速查」弹窗无法下滑问题并升级无嵌套框维基阅读排版",
+    "titleEn":  "Fixed Mechanics Compendium Scrolling \u0026 Upgraded to Flush Editorial Docs Layout",
     "highlights":  [
-                       "**双栏「原版机制速查」百科弹窗（不占顶部主标签栏）**：在「装备与商人图鉴」「智能 BD 规划」「永久增益 \u0026 避坑」三处新增「机制速查」入口，采用左侧章节目录+实时全局搜索、右侧结构化对比表格与词典双栏排版的文档式阅读界面（移动端自动切换顶部横滑胶囊）。",
-                       "**三大对比矩阵与 7 大实战误区**：内含高地/低地 `±2` 命中公式、控制状态横向对比表（失衡/眩晕/倒伏/震慑/麻痹）、优势 vs 固定加值 vs 法术DC 体系对比表、冰水电火元素反应表，以及“优势不叠加”“推击不是倒伏”“灼热趋同只吃第一束灼热射线”“残响 5 层等效 DC 15 且反应询问可能吞倒伏”“兼职按最后新获取施法职业计算”等 7 大常见踩坑真相对照。",
-                       "**校对并扩展 41 项悬停/点击原版机制词条**：将「灼热汇聚」正式统一为「灼热趋同」，修正「灼热」在回合开始时触发自伤及专注检定说明，补全「冻结」「失衡」词条与「怒火」「摇晃」常见俗称映射，全弹窗与悬停提示均支持中英双语切换。"
+                       "**修复弹窗内部无法上下滚动的问题**：重构弹窗内容区与右侧正文视口高度约束，鼠标滚轮、滚动条拖拽与手机端触控滑动均可顺畅直达末尾条目，不再被底部截断；切换左侧分类时正文自动回到顶部。",
+                       "**去掉“盒子套盒子”廉价边框，升级维基文档式阅读体验**：左侧导航改为齐边贴合侧栏，右侧采用充裕留白、章节引导副标题与 1px 细线分隔条目——「7 大实战机制误区」改为带左绿线结论的问答条目，「41 条机制词典」改为开放式双栏词条流，阅读节奏更轻盈专业。"
                    ],
     "highlightsEn":  [
-                         "**Two-Pane Mechanics \u0026 Status Compendium (Zero Top-Tab Clutter)**: Added quick Mechanics entry buttons in Item Catalog, Smart BD Planner, and Milestones/Pitfalls opening a wiki-style two-pane reader with instant search across all terms, tables, and pitfalls.",
-                         "**3 Comparison Matrices \u0026 Top 7 Mechanics Myths**: Covers High/Low Ground (+/-2 within 2.5m+), Control Condition matrix (Off Balance / Dazed / Prone / Stunned / Paralysed), Accuracy math (Advantage vs Flat +X vs Spell Save DC), Elemental reaction combos, and 7 launch-verified myth-vs-fact rows including multiclass casting ability order.",
-                         "**Refined \u0026 Expanded 41 Vanilla Tooltip Entries**: Renamed Heat Convergence cleanly in ZH, corrected start-of-turn Heat self-damage/concentration rules, noted Reverberation effective DC 15 \u0026 reaction-swallow quirk, and added Frozen \u0026 Off Balance with EN/ZH support."
+                         "**Fixed Compendium Vertical Scrolling**: Constrained flex height on the modal body and reading pane so mouse wheel, scrollbar drag, and touch scroll smoothly reach all rows—and reset to top when switching chapters.",
+                         "**Eliminated Box-Inside-Box Clutter (Editorial Docs Layout)**: Replaced nested bordered panels with a flush left documentation rail, airy reading typography, section intro headers, open hairline lexicon ledgers, and verdict-bar myth-buster entries."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.6.8",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.6.8/bg3-save-workbench-v2.6.8-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.6.9",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.6.9/bg3-save-workbench-v2.6.9-win.zip",
     "history":  [
+                    {
+                        "version":  "2.6.9",
+                        "date":  "2026-12-03",
+                        "title":  "修复「原版机制速查」弹窗无法下滑问题并升级无嵌套框维基阅读排版",
+                        "titleEn":  "Fixed Mechanics Compendium Scrolling \u0026 Upgraded to Flush Editorial Docs Layout",
+                        "summary":  "修复机制速查弹窗底部截断无法下滑的问题，并拿掉多层嵌套边框改用齐边侧栏与维基风细线排版。",
+                        "summaryEn":  "Fixed Mechanics Compendium vertical scroll clipping and upgraded the layout from nested cards to a flush editorial docs reader."
+                    },
                     {
                         "version":  "2.6.8",
                         "date":  "2026-12-03",
@@ -271,18 +277,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  732475,
-                      "sha256":  "000a9f3f822f5988c497d79b5d9cd404002094146d7933a18b5fae3ee741a51d"
+                      "size":  734836,
+                      "sha256":  "f2f18019ee037412463c72d6cf6cc3dcdc349ae6d80c4ce23471701893f2f35b"
                   },
                   {
                       "path":  "README.md",
                       "size":  14702,
-                      "sha256":  "769cca2aad4b86e715ea9283df875b037d24b7fabed2d92d3e3b2e7ee2a777fa"
+                      "sha256":  "9df1697faaca791e26cba14223c96dfba7d9ccf7941da9f45a1ea367f2e9c1d1"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  13875,
-                      "sha256":  "3bd0e8a7f8a8139a0390d74536d42d041ae44459824eb39c8b894d23dd82e3c5"
+                      "sha256":  "e55c00f61e24f7b123a1ac08b03f03b604f2c1a1a6040aaaa700af542eb1ca4d"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
@@ -341,13 +347,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  1200109,
-                      "sha256":  "816d29b60def6c3cd42507534438e78fd5f48bef7cda722d6c3708791eed6ba5"
+                      "size":  1200537,
+                      "sha256":  "d9e3daccd4c3e57099c46dd941372217a9fd41b6ef680e10ef4fc84997b0ce86"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  1200083,
-                      "sha256":  "f3e428b4de396f674fdbc4060ac55f08fee7ff153d340a324f04169bda009902"
+                      "size":  1200511,
+                      "sha256":  "0912e5979e2f9496511bfa0115255b367139b52d54ecfc76ca654fb52b92c401"
                   },
                   {
                       "path":  "data/item_catalog.json",

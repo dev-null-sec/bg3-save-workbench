@@ -1027,7 +1027,10 @@ window.__BG3_I18N_EN__ = {
                "mechQuickBtn":  "Mechanics",
                "mechSecElemTable":  "Cold / Wet / Lightning / Fire Reactions",
                "mechColState":  "Condition",
-               "mechSecMyths":  "Top 7 BG3 Mechanics Misconceptions"
+               "mechSecMyths":  "Top 7 BG3 Mechanics Misconceptions",
+               "mechMatricesSub":  "At-a-glance hit chance, saving throw penalty \u0026 elemental reaction multipliers—built for fast build checking.",
+               "mechMythsSub":  "Launch-verified vs. Early Access rumors, D\u0026D 5e tabletop differences, and multiclass casting order.",
+               "mechLexiconSub":  "Synchronized directly with hover/click tooltips across Catalog \u0026 Build views ({n} entries)."
            },
     "enums":  {
                   "acts":  {

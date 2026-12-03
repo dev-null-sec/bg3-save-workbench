@@ -9,16 +9,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.6.8"></script>
-  <script src="data/guide_checklist.js?v=2.6.8"></script>
-  <script src="data/builds_db.js?v=2.6.8"></script>
-  <script src="data/quest_guides.js?v=2.6.8"></script>
-  <script src="data/achievements.js?v=2.6.8"></script>
-  <script src="data/maps_meta.js?v=2.6.8"></script>
-  <script src="data/story_romance.js?v=2.6.8"></script>
-  <script src="data/i18n_en.js?v=2.6.8"></script>
-  <script src="data/version.js?v=2.6.8"></script>
-  <script src="data/demo_snapshot.js?v=2.6.8"></script>
+  <script src="data/catalog.js?v=2.6.9"></script>
+  <script src="data/guide_checklist.js?v=2.6.9"></script>
+  <script src="data/builds_db.js?v=2.6.9"></script>
+  <script src="data/quest_guides.js?v=2.6.9"></script>
+  <script src="data/achievements.js?v=2.6.9"></script>
+  <script src="data/maps_meta.js?v=2.6.9"></script>
+  <script src="data/story_romance.js?v=2.6.9"></script>
+  <script src="data/i18n_en.js?v=2.6.9"></script>
+  <script src="data/version.js?v=2.6.9"></script>
+  <script src="data/demo_snapshot.js?v=2.6.9"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -1065,55 +1065,62 @@
     .party-eq-chip { cursor: pointer; transition: border-color 0.14s ease, transform 0.1s ease; }
     .party-eq-chip:hover { border-color: rgba(212, 167, 84, 0.65) !important; transform: translateY(-1px); }
     .party-eq-slot { font-size: 10px; opacity: 0.72; margin-right: 4px; font-weight: 600; }
-    /* Pro Reference Compendium Reader (Two-Pane Docs / Wiki Style) */
-    .mech-shell { display: grid; grid-template-columns: 222px minmax(0, 1fr); gap: 14px; height: min(74dvh, 660px); align-items: stretch; }
-    .mech-rail { background: var(--bg-deep); border: 1px solid var(--bd-soft); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
-    .mech-nav-list { display: flex; flex-direction: column; gap: 3px; }
-    .mech-nav-btn { width: 100%; text-align: left; background: transparent; border: 1px solid transparent; border-left: 3px solid transparent; border-radius: 6px; padding: 7px 10px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--tx-sub); font-size: 12.5px; font-weight: 600; font-family: inherit; transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease; }
+    /* Pro Editorial Documentation Split Layout (Flush Docs / Wiki Style, Zero Nested Box Clutter) */
+    .mech-shell { display: flex; flex-direction: row; width: 100%; height: 100%; min-height: 0; overflow: hidden; border-top: 1px solid var(--bd-soft); }
+    .mech-rail { width: 228px; flex: 0 0 228px; height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--bg-deep); border-right: 1px solid var(--bd-soft); padding: 14px 10px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .mech-rail-kicker { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tx-muted); padding: 2px 8px 0; }
+    .mech-nav-list { display: flex; flex-direction: column; gap: 2px; }
+    .mech-nav-btn { width: 100%; text-align: left; background: transparent; border: none; border-left: 2px solid transparent; border-radius: 0 6px 6px 0; padding: 8px 10px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--tx-sub); font-size: 12.5px; font-weight: 500; font-family: inherit; transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease; }
     .mech-nav-btn:hover { background: rgba(255, 255, 255, 0.04); color: var(--tx-title); }
-    .mech-nav-btn.is-active { background: rgba(212, 167, 84, 0.11); border-color: rgba(212, 167, 84, 0.25); border-left-color: #d4a754; color: var(--tx-gold-hi); font-weight: 700; }
-    .mech-nav-cnt { font-size: 11px; opacity: 0.72; font-variant-numeric: tabular-nums; padding: 1px 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.12); }
-    .mech-stage { min-width: 0; overflow-y: auto; padding-right: 4px; display: flex; flex-direction: column; gap: 16px; }
-    .mech-sec-title { font-size: 13.5px; font-weight: 700; color: var(--tx-title); display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
-    .mech-rule-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--bg-deep); border: 1px solid var(--bd-soft); border-radius: 9px; overflow: hidden; }
-    .mech-rule-col { padding: 11px 13px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 1.55; color: var(--tx-body); }
-    .mech-rule-col + .mech-rule-col { border-left: 1px solid var(--bd-soft); }
-    .mech-rule-k { font-size: 12px; font-weight: 700; color: var(--tx-gold-hi); display: flex; align-items: center; gap: 5px; }
-    .mech-tbl-wrap { background: var(--bg-deep); border: 1px solid var(--bd-soft); border-radius: 9px; overflow-x: auto; }
-    .mech-tbl { width: 100%; border-collapse: collapse; font-size: 12px; line-height: 1.5; text-align: left; }
-    .mech-tbl th { padding: 8px 11px; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; color: var(--tx-muted); background: rgba(255, 255, 255, 0.025); border-bottom: 1px solid var(--bd-soft); white-space: nowrap; }
-    .mech-tbl td { padding: 8px 11px; color: var(--tx-body); border-bottom: 1px solid var(--bd-soft); vertical-align: top; }
+    .mech-nav-btn.is-active { background: rgba(212, 167, 84, 0.10); border-left-color: #d4a754; color: var(--tx-gold-hi); font-weight: 700; }
+    .mech-nav-cnt { font-size: 11px; color: var(--tx-muted); font-variant-numeric: tabular-nums; font-weight: 600; }
+    .mech-nav-btn.is-active .mech-nav-cnt { color: var(--tx-gold-hi); }
+    .mech-rail-note { margin-top: auto; font-size: 11.5px; line-height: 1.55; color: var(--tx-muted); padding: 10px 8px 2px; border-top: 1px solid var(--bd-soft); }
+    .mech-stage { flex: 1 1 auto; min-width: 0; height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 20px 28px 34px; display: flex; flex-direction: column; gap: 22px; }
+    .mech-stage-hd { padding-bottom: 12px; border-bottom: 1px solid var(--bd-soft); }
+    .mech-stage-title { font-size: 16.5px; font-weight: 700; color: var(--tx-title); letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+    .mech-stage-sub { font-size: 12.5px; color: var(--tx-muted); margin-top: 3px; line-height: 1.5; }
+    .mech-sec-title { font-size: 13px; font-weight: 700; color: var(--tx-title); display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
+    .mech-rule-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--bd-soft); }
+    .mech-rule-col { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; line-height: 1.6; color: var(--tx-body); }
+    .mech-rule-col + .mech-rule-col { border-left: 1px solid var(--bd-soft); padding-left: 18px; }
+    .mech-rule-k { font-size: 12.5px; font-weight: 700; color: var(--tx-gold-hi); }
+    .mech-tbl-wrap { overflow-x: auto; }
+    .mech-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.58; text-align: left; }
+    .mech-tbl th { padding: 8px 10px 9px; font-size: 11px; font-weight: 700; letter-spacing: 0.03em; color: var(--tx-muted); border-bottom: 2px solid var(--bd-soft); white-space: nowrap; }
+    .mech-tbl td { padding: 9px 10px; color: var(--tx-body); border-bottom: 1px solid var(--bd-soft); vertical-align: top; }
     .mech-tbl tbody tr:last-child td { border-bottom: none; }
-    .mech-tbl tbody tr:hover td { background: rgba(255, 255, 255, 0.022); }
-    .mech-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+    .mech-tbl tbody tr:hover td { background: rgba(255, 255, 255, 0.024); }
+    .mech-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
     .mech-badge.soft { background: rgba(56, 189, 248, 0.13); color: #7dd3fc; }
     .mech-badge.hard { background: rgba(245, 158, 11, 0.14); color: #fcd34d; }
     .mech-badge.crit { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
-    .mech-ledger { background: var(--bg-deep); border: 1px solid var(--bd-soft); border-radius: 9px; overflow: hidden; }
-    .mech-lex-row { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 14px; padding: 11px 14px; border-bottom: 1px solid var(--bd-soft); align-items: start; }
+    .mech-ledger { display: flex; flex-direction: column; }
+    .mech-lex-row { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 18px; padding: 13px 2px; border-bottom: 1px solid var(--bd-soft); align-items: start; }
     .mech-lex-row:last-child { border-bottom: none; }
-    .mech-lex-row:hover { background: rgba(255, 255, 255, 0.02); }
-    .mech-lex-term { font-size: 13px; font-weight: 700; color: var(--tx-title); line-height: 1.35; }
-    .mech-lex-en { font-size: 11px; color: var(--tx-muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: 1px; }
-    .mech-lex-meta { font-size: 10.5px; color: var(--tx-gold-hi); margin-top: 4px; opacity: 0.9; }
+    .mech-lex-term { font-size: 14px; font-weight: 700; color: var(--tx-title); line-height: 1.35; }
+    .mech-lex-en { font-size: 11px; color: var(--tx-muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: 2px; }
+    .mech-lex-meta { display: inline-block; font-size: 11px; color: var(--tx-gold-hi); margin-top: 5px; font-weight: 600; }
     .mech-lex-alias { font-size: 11px; color: var(--tx-sub); margin-top: 3px; }
-    .mech-lex-desc { font-size: 12.5px; line-height: 1.62; color: var(--tx-body); }
-    .mech-lex-eg { font-size: 11.5px; color: var(--tx-muted); margin-top: 4px; }
-    .mech-myth-row { display: grid; grid-template-columns: 32px minmax(0, 0.85fr) minmax(0, 1.35fr); gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--bd-soft); align-items: start; }
-    .mech-myth-row:last-child { border-bottom: none; }
-    .mech-myth-idx { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; background: rgba(212, 167, 84, 0.14); color: var(--tx-gold-hi); border: 1px solid rgba(212, 167, 84, 0.34); font-variant-numeric: tabular-nums; }
-    .mech-myth-claim { font-size: 12.5px; line-height: 1.55; color: var(--tx-muted); }
-    .mech-myth-claim strong { display: block; font-size: 11px; color: #f87171; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 2px; }
-    .mech-myth-truth { font-size: 12.5px; line-height: 1.62; color: var(--tx-body); }
-    .mech-myth-truth strong { display: block; font-size: 11px; color: #34d399; letter-spacing: 0.03em; margin-bottom: 2px; }
+    .mech-lex-desc { font-size: 13px; line-height: 1.68; color: var(--tx-body); }
+    .mech-lex-eg { font-size: 11.5px; color: var(--tx-muted); margin-top: 5px; }
+    .mech-myth-item { padding: 14px 2px 15px; border-bottom: 1px solid var(--bd-soft); display: flex; flex-direction: column; gap: 8px; }
+    .mech-myth-item:last-child { border-bottom: none; }
+    .mech-myth-hd { display: flex; align-items: baseline; gap: 9px; font-size: 14px; font-weight: 700; color: var(--tx-title); line-height: 1.45; }
+    .mech-myth-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; color: var(--tx-muted); flex-shrink: 0; }
+    .mech-myth-pill { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: rgba(239, 68, 68, 0.13); color: #f87171; flex-shrink: 0; }
+    .mech-myth-verdict { margin-left: 22px; padding-left: 12px; border-left: 2px solid rgba(52, 211, 153, 0.58); font-size: 13px; line-height: 1.68; color: var(--tx-body); }
+    .mech-myth-verdict-tag { font-size: 11px; font-weight: 700; color: #34d399; margin-right: 6px; }
     @media (max-width: 900px) {
       .boss-dossier-shell { grid-template-columns: 1fr; }
       .boss-rail { position: static; max-height: 220px; }
-      .mech-shell { grid-template-columns: 1fr; height: auto; max-height: 76dvh; }
-      .mech-rail { overflow-x: auto; overflow-y: visible; padding: 8px; }
+      .mech-shell { flex-direction: column; }
+      .mech-rail { width: 100%; flex: 0 0 auto; height: auto; max-height: none; overflow: visible; border-right: none; border-bottom: 1px solid var(--bd-soft); padding: 10px 12px; gap: 8px; }
+      .mech-rail-kicker, .mech-rail-note { display: none; }
       .mech-nav-list { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-bottom: 2px; }
-      .mech-nav-btn { width: auto; white-space: nowrap; border-left-width: 1px; padding: 5px 10px; }
-      .mech-nav-btn.is-active { border-left-color: #d4a754; }
+      .mech-nav-btn { width: auto; white-space: nowrap; border-left: 1px solid var(--bd-soft); border-radius: 999px; padding: 4px 11px; font-size: 12px; }
+      .mech-nav-btn.is-active { border-color: #d4a754; }
+      .mech-stage { padding: 14px 16px 24px; gap: 18px; }
     }
     @media (max-width: 768px) {
       .boss-brief-strip { grid-template-columns: 1fr; }
@@ -1122,10 +1129,11 @@
       .fatal-matrix-row { grid-template-columns: 1fr; gap: 4px; }
       .fatal-row-k { width: fit-content; }
       .inv-group-grid { grid-template-columns: 1fr; }
-      .mech-rule-strip { grid-template-columns: 1fr; }
-      .mech-rule-col + .mech-rule-col { border-left: none; border-top: 1px solid var(--bd-soft); }
-      .mech-lex-row { grid-template-columns: 1fr; gap: 6px; padding: 10px 12px; }
-      .mech-myth-row { grid-template-columns: 1fr; gap: 6px; padding: 10px 12px; }
+      .mech-modal > .n-card__content { padding: 0 !important; }
+      .mech-rule-strip { grid-template-columns: 1fr; gap: 12px; }
+      .mech-rule-col + .mech-rule-col { border-left: none; border-top: 1px solid var(--bd-soft); padding-left: 0; padding-top: 12px; }
+      .mech-lex-row { grid-template-columns: 1fr; gap: 6px; padding: 12px 0; }
+      .mech-myth-verdict { margin-left: 0; }
     }
     .sr-comp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .sr-comp-card { background: var(--bg-inset); border: 1px solid var(--bd-soft); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; transition: border-color 0.16s ease; }
@@ -1701,20 +1709,17 @@
     }
     html.theme-light .fatal-matrix-card { background: #f7f9fc; border-top-color: #dc2626; }
     html.theme-light .fatal-matrix-hd { background: #eef2f7; }
-    html.theme-light .mech-rail,
-    html.theme-light .mech-rule-strip,
-    html.theme-light .mech-tbl-wrap,
-    html.theme-light .mech-ledger { background: #f7f9fc; }
-    html.theme-light .mech-tbl th { background: #e9edf4; }
-    html.theme-light .mech-tbl tbody tr:hover td,
-    html.theme-light .mech-lex-row:hover { background: rgba(15, 23, 42, 0.03); }
-    html.theme-light .mech-nav-btn:hover { background: rgba(15, 23, 42, 0.045); }
-    html.theme-light .mech-nav-btn.is-active { background: rgba(180, 128, 36, 0.12); border-color: rgba(180, 128, 36, 0.34); border-left-color: #b58024; }
+    html.theme-light .mech-rail { background: #eef1f6; }
+    html.theme-light .mech-stage { background: #f8f9fc; }
+    html.theme-light .mech-tbl tbody tr:hover td { background: rgba(15, 23, 42, 0.03); }
+    html.theme-light .mech-nav-btn:hover { background: rgba(15, 23, 42, 0.05); }
+    html.theme-light .mech-nav-btn.is-active { background: rgba(180, 128, 36, 0.13); border-left-color: #b58024; }
     html.theme-light .mech-badge.soft { background: rgba(2, 132, 199, 0.11); color: #0369a1; }
     html.theme-light .mech-badge.hard { background: rgba(217, 119, 6, 0.12); color: #b45309; }
     html.theme-light .mech-badge.crit { background: rgba(220, 38, 38, 0.11); color: #b91c1c; }
-    html.theme-light .mech-myth-claim strong { color: #b91c1c; }
-    html.theme-light .mech-myth-truth strong { color: #047857; }
+    html.theme-light .mech-myth-pill { background: rgba(220, 38, 38, 0.10); color: #b91c1c; }
+    html.theme-light .mech-myth-verdict { border-left-color: #059669; }
+    html.theme-light .mech-myth-verdict-tag { color: #047857; }
     html.theme-light .sr-comp-card {
       background: #f7f9fc;
       border-color: rgba(15, 23, 42, 0.10);
@@ -5908,14 +5913,15 @@
       </div>
     </n-modal>
 
-    <!-- Vanilla Mechanics & Status Compendium Reader (Two-Pane Wiki Style) -->
+    <!-- Vanilla Mechanics & Status Compendium Reader (Flush Editorial Two-Pane Docs) -->
     <n-modal
       v-model:show="mechanicsModalOpen"
+      class="mech-modal"
       preset="card"
       :auto-focus="false"
       :title="t('mechModalTitle', '原版机制与特效词条速查')"
       style="width: min(96vw, 1080px);"
-      :content-style="{ padding: isMobile ? '10px' : '14px' }"
+      :content-style="{ padding: 0, display: 'flex', flexDirection: 'column', height: isMobile ? 'min(80dvh, 640px)' : 'min(78dvh, 720px)', minHeight: 0, overflow: 'hidden' }"
     >
       <div class="mech-shell">
         <!-- Left Navigation Rail -->
@@ -5926,6 +5932,7 @@
             clearable
             :placeholder="t('mechSearchPlaceholder', '搜词条 / 英文 / 规则...')"
           />
+          <div class="mech-rail-kicker">BG3 · Patch 8</div>
           <div class="mech-nav-list">
             <button
               v-for="ch in mechChapters"
@@ -5933,13 +5940,13 @@
               type="button"
               class="mech-nav-btn"
               :class="{ 'is-active': !mechSearch.trim() && mechSection === ch.id }"
-              @click="mechSearch = ''; mechSection = ch.id"
+              @click="selectMechSection(ch.id)"
             >
               <span>{{ lang === 'en' ? ch.en : ch.zh }}</span>
               <span v-if="ch.count" class="mech-nav-cnt">{{ ch.count }}</span>
             </button>
           </div>
-          <div style="margin-top:auto;font-size:11px;line-height:1.5;color:var(--tx-muted);padding:6px 4px 0;border-top:1px solid var(--bd-soft);">
+          <div class="mech-rail-note">
             {{ t('mechRailHint', '提示：在图鉴与 BD 弹窗内鼠标悬停/点击带蓝色虚线的词条，也能直接看条文解释。') }}
           </div>
         </aside>
@@ -5948,11 +5955,13 @@
         <section class="mech-stage">
           <!-- Search Mode: Unified Cross-Section Results -->
           <template v-if="mechSearch.trim()">
-            <div class="mech-sec-title">
-              <l-icon name="Search" :size="15" style="color:var(--tx-gold-hi);" />
-              <span>{{ t('mechSearchHeading', '匹配词条与规则 ({n})', { n: mechFilteredLexicon.length + mechFilteredMyths.length }) }}</span>
+            <div class="mech-stage-hd">
+              <div class="mech-stage-title">
+                <l-icon name="Search" :size="16" style="color:var(--tx-gold-hi);" />
+                <span>{{ t('mechSearchHeading', '匹配词条与规则 ({n})', { n: mechFilteredLexicon.length + mechFilteredMyths.length }) }}</span>
+              </div>
             </div>
-            <div v-if="mechFilteredLexicon.length === 0 && mechFilteredMyths.length === 0" style="padding:28px 16px;text-align:center;font-size:12.5px;color:var(--tx-muted);">
+            <div v-if="mechFilteredLexicon.length === 0 && mechFilteredMyths.length === 0" style="padding:36px 16px;text-align:center;font-size:13px;color:var(--tx-muted);">
               {{ t('mechNoMatch', '未找到匹配词条，请尝试搜「残响」「敏锐」「趋同」「倒伏」或英文原名。') }}
             </div>
             <div v-if="mechFilteredLexicon.length > 0" class="mech-ledger">
@@ -5970,23 +5979,31 @@
               </div>
             </div>
             <div v-if="mechFilteredMyths.length > 0" class="mech-ledger">
-              <div v-for="m in mechFilteredMyths" :key="m.id" class="mech-myth-row">
-                <span class="mech-myth-idx">#{{ m.id }}</span>
-                <div class="mech-myth-claim"><strong>{{ t('mechMythClaimLbl', '常见误区') }}</strong>{{ lang === 'en' ? m.mythEn : m.mythZh }}</div>
-                <div class="mech-myth-truth"><strong>{{ t('mechMythTruthLbl', '正式版实测') }}</strong><span v-html="formatEffectHtml(lang === 'en' ? m.truthEn : m.truthZh)"></span></div>
+              <div v-for="m in mechFilteredMyths" :key="m.id" class="mech-myth-item">
+                <div class="mech-myth-hd">
+                  <span class="mech-myth-num">{{ String(m.id).padStart(2, '0') }}</span>
+                  <span class="mech-myth-pill">{{ t('mechMythClaimLbl', '常见误区') }}</span>
+                  <span>{{ lang === 'en' ? m.mythEn : m.mythZh }}</span>
+                </div>
+                <div class="mech-myth-verdict">
+                  <span class="mech-myth-verdict-tag">{{ t('mechMythTruthLbl', '正式版实测') }}</span>
+                  <span v-html="formatEffectHtml(lang === 'en' ? m.truthEn : m.truthZh)"></span>
+                </div>
               </div>
             </div>
           </template>
 
           <!-- Chapter 1: Overview Formula Strip & High-Density Comparison Tables -->
           <template v-else-if="mechSection === 'matrices'">
-            <div>
-              <div class="mech-sec-title"><l-icon name="Compass" :size="15" style="color:var(--tx-gold-hi);" /><span>{{ t('mechSecFormulas', '三大核心底层法则（正式版实测）') }}</span></div>
-              <div class="mech-rule-strip">
-                <div v-for="r in mechRuleStrip" :key="r.k" class="mech-rule-col">
-                  <div class="mech-rule-k">{{ lang === 'en' ? r.titleEn : r.titleZh }}</div>
-                  <div v-html="formatEffectHtml(lang === 'en' ? r.bodyEn : r.bodyZh)"></div>
-                </div>
+            <div class="mech-stage-hd">
+              <div class="mech-stage-title"><l-icon name="Compass" :size="16" style="color:var(--tx-gold-hi);" /><span>{{ t('mechSecFormulas', '三大核心底层法则与对比矩阵') }}</span></div>
+              <div class="mech-stage-sub">{{ t('mechMatricesSub', '直接对照游戏底层命中、豁免惩罚与元素连招倍率，不含繁琐冗长叙述。') }}</div>
+            </div>
+
+            <div class="mech-rule-strip">
+              <div v-for="r in mechRuleStrip" :key="r.k" class="mech-rule-col">
+                <div class="mech-rule-k">{{ lang === 'en' ? r.titleEn : r.titleZh }}</div>
+                <div v-html="formatEffectHtml(lang === 'en' ? r.bodyEn : r.bodyZh)"></div>
               </div>
             </div>
 
@@ -6067,9 +6084,12 @@
 
           <!-- Chapters 2-4: Lexicon Ledgers (Derived from FX_GLOSSARY) -->
           <template v-else-if="mechSection === 'stacks' || mechSection === 'cc' || mechSection === 'buffs'">
-            <div class="mech-sec-title">
-              <l-icon name="BookOpen" :size="15" style="color:var(--tx-gold-hi);" />
-              <span>{{ lang === 'en' ? (mechChapters.find(c => c.id === mechSection)?.en || '') : (mechChapters.find(c => c.id === mechSection)?.zh || '') }}</span>
+            <div class="mech-stage-hd">
+              <div class="mech-stage-title">
+                <l-icon name="BookOpen" :size="16" style="color:var(--tx-gold-hi);" />
+                <span>{{ lang === 'en' ? (mechChapters.find(c => c.id === mechSection)?.en || '') : (mechChapters.find(c => c.id === mechSection)?.zh || '') }}</span>
+              </div>
+              <div class="mech-stage-sub">{{ t('mechLexiconSub', '与装备悬停浮窗同源同步的原版 Patch 8 机制说明（共 {n} 条）。', { n: mechFilteredLexicon.length }) }}</div>
             </div>
             <div class="mech-ledger">
               <div v-for="item in mechFilteredLexicon" :key="item.key" class="mech-lex-row">
@@ -6089,15 +6109,24 @@
 
           <!-- Chapter 5: Top 7 Pitfalls & Misconceptions Audit -->
           <template v-else-if="mechSection === 'myths'">
-            <div class="mech-sec-title">
-              <l-icon name="AlertTriangle" :size="15" style="color:#f87171;" />
-              <span>{{ t('mechSecMyths', '最常踩坑的 7 个 BG3 正式版机制误区') }}</span>
+            <div class="mech-stage-hd">
+              <div class="mech-stage-title">
+                <l-icon name="AlertTriangle" :size="16" style="color:#f87171;" />
+                <span>{{ t('mechSecMyths', '最常踩坑的 7 个 BG3 正式版机制误区') }}</span>
+              </div>
+              <div class="mech-stage-sub">{{ t('mechMythsSub', '重点区分早期 EA 版误传、DND 5e 桌游规则差异，以及正式版兼职底层判定。') }}</div>
             </div>
             <div class="mech-ledger">
-              <div v-for="m in mechFilteredMyths" :key="m.id" class="mech-myth-row">
-                <span class="mech-myth-idx">#{{ m.id }}</span>
-                <div class="mech-myth-claim"><strong>{{ t('mechMythClaimLbl', '常见误区') }}</strong>{{ lang === 'en' ? m.mythEn : m.mythZh }}</div>
-                <div class="mech-myth-truth"><strong>{{ t('mechMythTruthLbl', '正式版实测') }}</strong><span v-html="formatEffectHtml(lang === 'en' ? m.truthEn : m.truthZh)"></span></div>
+              <div v-for="m in mechFilteredMyths" :key="m.id" class="mech-myth-item">
+                <div class="mech-myth-hd">
+                  <span class="mech-myth-num">{{ String(m.id).padStart(2, '0') }}</span>
+                  <span class="mech-myth-pill">{{ t('mechMythClaimLbl', '常见误区') }}</span>
+                  <span>{{ lang === 'en' ? m.mythEn : m.mythZh }}</span>
+                </div>
+                <div class="mech-myth-verdict">
+                  <span class="mech-myth-verdict-tag">{{ t('mechMythTruthLbl', '正式版实测') }}</span>
+                  <span v-html="formatEffectHtml(lang === 'en' ? m.truthEn : m.truthZh)"></span>
+                </div>
               </div>
             </div>
           </template>
@@ -6654,7 +6683,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.6.8";
+  const APP_FALLBACK_VERSION = "2.6.9";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -9323,6 +9352,18 @@
         mechSearch.value = "";
         mechSection.value = section || "matrices";
         mechanicsModalOpen.value = true;
+        nextTick(() => {
+          const st = document.querySelector(".mech-stage");
+          if (st) st.scrollTop = 0;
+        });
+      }
+      function selectMechSection(id) {
+        mechSearch.value = "";
+        mechSection.value = id;
+        nextTick(() => {
+          const st = document.querySelector(".mech-stage");
+          if (st) st.scrollTop = 0;
+        });
       }
 
       const MECH_CATEGORY_MAP = {
@@ -12872,7 +12913,7 @@
         milestoneData, filteredMilestones,
         invOwnerOptions, filteredInvItems, groupedInvItems,
         getXpPercent, getXpLabel,
-        getWikiUrl, copyCoord, openCoordMap, mapsMeta, spoilerMapsMeta, mapAllPins, mapRemainingCount, mapPartyInfo, tabMapFocus, mapModal, toggleTagQuickFilter, getIconStyle, formatEffectHtml, formatTipHtml, formatAnnouncementHtml, showSpellTip, hideSpellTip, toggleSpellTip, mechanicsModalOpen, mechSection, mechSearch, mechChapters, mechRuleStrip, mechCcRows, mechAccRows, mechElemRows, mechFilteredLexicon, mechFilteredMyths, openMechanicsModal, isGateExpanded, toggleGate, jumpToItem, isVendorExpanded, toggleSingleVendor,
+        getWikiUrl, copyCoord, openCoordMap, mapsMeta, spoilerMapsMeta, mapAllPins, mapRemainingCount, mapPartyInfo, tabMapFocus, mapModal, toggleTagQuickFilter, getIconStyle, formatEffectHtml, formatTipHtml, formatAnnouncementHtml, showSpellTip, hideSpellTip, toggleSpellTip, mechanicsModalOpen, mechSection, mechSearch, mechChapters, mechRuleStrip, mechCcRows, mechAccRows, mechElemRows, mechFilteredLexicon, mechFilteredMyths, openMechanicsModal, selectMechSection, isGateExpanded, toggleGate, jumpToItem, isVendorExpanded, toggleSingleVendor,
         getPartyNotableItems, jumpToAct, onActChange, isRegionExpanded, toggleSingleRegion, toggleAllRegions, toggleCoreStar,
         setManualCheck, openTagModal, addCustomTag, saveModal, resetModalOverride,
         exportUserTags, triggerImportTags, onImportTagsFile,
