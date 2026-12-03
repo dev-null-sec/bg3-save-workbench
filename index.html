@@ -1065,30 +1065,32 @@
     .party-eq-chip { cursor: pointer; transition: border-color 0.14s ease, transform 0.1s ease; }
     .party-eq-chip:hover { border-color: rgba(212, 167, 84, 0.65) !important; transform: translateY(-1px); }
     .party-eq-slot { font-size: 10px; opacity: 0.72; margin-right: 4px; font-weight: 600; }
-    /* Pro Editorial Documentation Split Layout (Flush Docs / Wiki Style, Zero Nested Box Clutter) */
-    .mech-shell { display: flex; flex-direction: row; width: 100%; height: 100%; min-height: 0; overflow: hidden; border-top: 1px solid var(--bd-soft); }
-    .mech-rail { width: 228px; flex: 0 0 228px; height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--bg-deep); border-right: 1px solid var(--bd-soft); padding: 14px 10px 14px; display: flex; flex-direction: column; gap: 10px; }
-    .mech-rail-kicker { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tx-muted); padding: 2px 8px 0; }
+    /* Pro Editorial Documentation Split Layout (Fixed-Height Bounded Scroll + Clean Modern Hierarchy) */
+    .mech-shell { display: flex; flex-direction: row; width: 100%; height: min(74vh, 600px); max-height: 74vh; overflow: hidden; border-top: 1px solid var(--bd-soft); }
+    .mech-rail { width: 206px; flex: 0 0 206px; height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--bg-deep); border-right: 1px solid var(--bd-soft); padding: 12px 10px; display: flex; flex-direction: column; gap: 10px; }
+    .mech-rail-kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tx-muted); padding: 2px 8px 0; }
     .mech-nav-list { display: flex; flex-direction: column; gap: 2px; }
     .mech-nav-btn { width: 100%; text-align: left; background: transparent; border: none; border-left: 2px solid transparent; border-radius: 0 6px 6px 0; padding: 8px 10px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--tx-sub); font-size: 12.5px; font-weight: 500; font-family: inherit; transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease; }
     .mech-nav-btn:hover { background: rgba(255, 255, 255, 0.04); color: var(--tx-title); }
     .mech-nav-btn.is-active { background: rgba(212, 167, 84, 0.10); border-left-color: #d4a754; color: var(--tx-gold-hi); font-weight: 700; }
     .mech-nav-cnt { font-size: 11px; color: var(--tx-muted); font-variant-numeric: tabular-nums; font-weight: 600; }
     .mech-nav-btn.is-active .mech-nav-cnt { color: var(--tx-gold-hi); }
-    .mech-rail-note { margin-top: auto; font-size: 11.5px; line-height: 1.55; color: var(--tx-muted); padding: 10px 8px 2px; border-top: 1px solid var(--bd-soft); }
-    .mech-stage { flex: 1 1 auto; min-width: 0; height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 20px 28px 34px; display: flex; flex-direction: column; gap: 22px; }
-    .mech-stage-hd { padding-bottom: 12px; border-bottom: 1px solid var(--bd-soft); }
-    .mech-stage-title { font-size: 16.5px; font-weight: 700; color: var(--tx-title); letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
-    .mech-stage-sub { font-size: 12.5px; color: var(--tx-muted); margin-top: 3px; line-height: 1.5; }
+    .mech-stage { flex: 1 1 0%; min-width: 0; height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 18px 24px 28px; display: flex; flex-direction: column; gap: 18px; }
+    .mech-stage::-webkit-scrollbar { width: 6px; }
+    .mech-stage::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
+    .mech-stage::-webkit-scrollbar-thumb:hover { background: rgba(212, 167, 84, 0.55); }
+    .mech-stage-hd { padding-bottom: 10px; border-bottom: 1px solid var(--bd-soft); }
+    .mech-stage-title { font-size: 15.5px; font-weight: 700; color: var(--tx-title); letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+    .mech-stage-sub { font-size: 12px; color: var(--tx-muted); margin-top: 3px; line-height: 1.5; }
     .mech-sec-title { font-size: 13px; font-weight: 700; color: var(--tx-title); display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
-    .mech-rule-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--bd-soft); }
-    .mech-rule-col { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; line-height: 1.6; color: var(--tx-body); }
-    .mech-rule-col + .mech-rule-col { border-left: 1px solid var(--bd-soft); padding-left: 18px; }
+    .mech-rule-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--bd-soft); }
+    .mech-rule-col { display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 1.58; color: var(--tx-body); }
+    .mech-rule-col + .mech-rule-col { border-left: 1px solid var(--bd-soft); padding-left: 16px; }
     .mech-rule-k { font-size: 12.5px; font-weight: 700; color: var(--tx-gold-hi); }
     .mech-tbl-wrap { overflow-x: auto; }
-    .mech-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.58; text-align: left; }
-    .mech-tbl th { padding: 8px 10px 9px; font-size: 11px; font-weight: 700; letter-spacing: 0.03em; color: var(--tx-muted); border-bottom: 2px solid var(--bd-soft); white-space: nowrap; }
-    .mech-tbl td { padding: 9px 10px; color: var(--tx-body); border-bottom: 1px solid var(--bd-soft); vertical-align: top; }
+    .mech-tbl { width: 100%; border-collapse: collapse; font-size: 12px; line-height: 1.55; text-align: left; }
+    .mech-tbl th { padding: 7px 10px 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.03em; color: var(--tx-muted); border-bottom: 2px solid var(--bd-soft); white-space: nowrap; }
+    .mech-tbl td { padding: 8px 10px; color: var(--tx-body); border-bottom: 1px solid var(--bd-soft); vertical-align: top; }
     .mech-tbl tbody tr:last-child td { border-bottom: none; }
     .mech-tbl tbody tr:hover td { background: rgba(255, 255, 255, 0.024); }
     .mech-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
@@ -1096,31 +1098,33 @@
     .mech-badge.hard { background: rgba(245, 158, 11, 0.14); color: #fcd34d; }
     .mech-badge.crit { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
     .mech-ledger { display: flex; flex-direction: column; }
-    .mech-lex-row { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 18px; padding: 13px 2px; border-bottom: 1px solid var(--bd-soft); align-items: start; }
+    .mech-lex-row { padding: 12px 2px; border-bottom: 1px solid var(--bd-soft); display: flex; flex-direction: column; gap: 5px; }
     .mech-lex-row:last-child { border-bottom: none; }
-    .mech-lex-term { font-size: 14px; font-weight: 700; color: var(--tx-title); line-height: 1.35; }
-    .mech-lex-en { font-size: 11px; color: var(--tx-muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: 2px; }
-    .mech-lex-meta { display: inline-block; font-size: 11px; color: var(--tx-gold-hi); margin-top: 5px; font-weight: 600; }
-    .mech-lex-alias { font-size: 11px; color: var(--tx-sub); margin-top: 3px; }
-    .mech-lex-desc { font-size: 13px; line-height: 1.68; color: var(--tx-body); }
-    .mech-lex-eg { font-size: 11.5px; color: var(--tx-muted); margin-top: 5px; }
-    .mech-myth-item { padding: 14px 2px 15px; border-bottom: 1px solid var(--bd-soft); display: flex; flex-direction: column; gap: 8px; }
+    .mech-lex-hd { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+    .mech-lex-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; }
+    .mech-lex-term { font-size: 13.5px; font-weight: 700; color: var(--tx-title); line-height: 1.3; }
+    .mech-lex-en { font-size: 11.5px; color: var(--tx-muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .mech-lex-meta { font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 4px; background: rgba(212, 167, 84, 0.12); color: var(--tx-gold-hi); }
+    .mech-lex-alias { font-size: 11px; color: var(--tx-sub); }
+    .mech-lex-desc { font-size: 12.5px; line-height: 1.65; color: var(--tx-body); }
+    .mech-lex-eg { font-size: 11.5px; color: var(--tx-muted); }
+    .mech-myth-item { padding: 13px 2px 14px; border-bottom: 1px solid var(--bd-soft); display: flex; flex-direction: column; gap: 7px; }
     .mech-myth-item:last-child { border-bottom: none; }
-    .mech-myth-hd { display: flex; align-items: baseline; gap: 9px; font-size: 14px; font-weight: 700; color: var(--tx-title); line-height: 1.45; }
+    .mech-myth-hd { display: flex; align-items: baseline; gap: 8px; font-size: 13.5px; font-weight: 700; color: var(--tx-title); line-height: 1.45; }
     .mech-myth-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; color: var(--tx-muted); flex-shrink: 0; }
     .mech-myth-pill { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: rgba(239, 68, 68, 0.13); color: #f87171; flex-shrink: 0; }
-    .mech-myth-verdict { margin-left: 22px; padding-left: 12px; border-left: 2px solid rgba(52, 211, 153, 0.58); font-size: 13px; line-height: 1.68; color: var(--tx-body); }
+    .mech-myth-verdict { margin-left: 20px; padding-left: 12px; border-left: 2px solid rgba(52, 211, 153, 0.58); font-size: 12.5px; line-height: 1.65; color: var(--tx-body); }
     .mech-myth-verdict-tag { font-size: 11px; font-weight: 700; color: #34d399; margin-right: 6px; }
     @media (max-width: 900px) {
       .boss-dossier-shell { grid-template-columns: 1fr; }
       .boss-rail { position: static; max-height: 220px; }
-      .mech-shell { flex-direction: column; }
-      .mech-rail { width: 100%; flex: 0 0 auto; height: auto; max-height: none; overflow: visible; border-right: none; border-bottom: 1px solid var(--bd-soft); padding: 10px 12px; gap: 8px; }
-      .mech-rail-kicker, .mech-rail-note { display: none; }
+      .mech-shell { flex-direction: column; height: min(76dvh, 580px); max-height: 76dvh; }
+      .mech-rail { width: 100%; flex: 0 0 auto; height: auto; overflow: visible; border-right: none; border-bottom: 1px solid var(--bd-soft); padding: 10px 12px; gap: 8px; }
+      .mech-rail-kicker { display: none; }
       .mech-nav-list { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-bottom: 2px; }
       .mech-nav-btn { width: auto; white-space: nowrap; border-left: 1px solid var(--bd-soft); border-radius: 999px; padding: 4px 11px; font-size: 12px; }
       .mech-nav-btn.is-active { border-color: #d4a754; }
-      .mech-stage { padding: 14px 16px 24px; gap: 18px; }
+      .mech-stage { padding: 14px 16px 24px; gap: 16px; }
     }
     @media (max-width: 768px) {
       .boss-brief-strip { grid-template-columns: 1fr; }
@@ -1132,7 +1136,6 @@
       .mech-modal > .n-card__content { padding: 0 !important; }
       .mech-rule-strip { grid-template-columns: 1fr; gap: 12px; }
       .mech-rule-col + .mech-rule-col { border-left: none; border-top: 1px solid var(--bd-soft); padding-left: 0; padding-top: 12px; }
-      .mech-lex-row { grid-template-columns: 1fr; gap: 6px; padding: 12px 0; }
       .mech-myth-verdict { margin-left: 0; }
     }
     .sr-comp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -5913,15 +5916,15 @@
       </div>
     </n-modal>
 
-    <!-- Vanilla Mechanics & Status Compendium Reader (Flush Editorial Two-Pane Docs) -->
+    <!-- Vanilla Mechanics & Status Compendium Reader (Bounded Scroll Editorial Wiki) -->
     <n-modal
       v-model:show="mechanicsModalOpen"
       class="mech-modal"
       preset="card"
       :auto-focus="false"
       :title="t('mechModalTitle', '原版机制与特效词条速查')"
-      style="width: min(96vw, 1080px);"
-      :content-style="{ padding: 0, display: 'flex', flexDirection: 'column', height: isMobile ? 'min(80dvh, 640px)' : 'min(78dvh, 720px)', minHeight: 0, overflow: 'hidden' }"
+      style="width: min(92vw, 940px);"
+      :content-style="{ padding: 0 }"
     >
       <div class="mech-shell">
         <!-- Left Navigation Rail -->
@@ -5946,9 +5949,6 @@
               <span v-if="ch.count" class="mech-nav-cnt">{{ ch.count }}</span>
             </button>
           </div>
-          <div class="mech-rail-note">
-            {{ t('mechRailHint', '提示：在图鉴与 BD 弹窗内鼠标悬停/点击带蓝色虚线的词条，也能直接看条文解释。') }}
-          </div>
         </aside>
 
         <!-- Right Reading Stage -->
@@ -5957,7 +5957,7 @@
           <template v-if="mechSearch.trim()">
             <div class="mech-stage-hd">
               <div class="mech-stage-title">
-                <l-icon name="Search" :size="16" style="color:var(--tx-gold-hi);" />
+                <l-icon name="Search" :size="15" style="color:var(--tx-gold-hi);" />
                 <span>{{ t('mechSearchHeading', '匹配词条与规则 ({n})', { n: mechFilteredLexicon.length + mechFilteredMyths.length }) }}</span>
               </div>
             </div>
@@ -5966,16 +5966,16 @@
             </div>
             <div v-if="mechFilteredLexicon.length > 0" class="mech-ledger">
               <div v-for="item in mechFilteredLexicon" :key="item.key" class="mech-lex-row">
-                <div>
-                  <div class="mech-lex-term">{{ lang === 'en' ? item.en : item.zh }}</div>
-                  <div class="mech-lex-en">{{ lang === 'en' ? item.zh : item.en }}</div>
-                  <div class="mech-lex-meta">{{ lang === 'en' ? item.metaEn : item.metaZh }}</div>
-                  <div v-if="item.aliasNote" class="mech-lex-alias">{{ item.aliasNote }}</div>
+                <div class="mech-lex-hd">
+                  <div class="mech-lex-left">
+                    <span class="mech-lex-term">{{ lang === 'en' ? item.en : item.zh }}</span>
+                    <span class="mech-lex-en">{{ lang === 'en' ? item.zh : item.en }}</span>
+                    <span class="mech-lex-meta">{{ lang === 'en' ? item.metaEn : item.metaZh }}</span>
+                  </div>
+                  <span v-if="item.aliasNote" class="mech-lex-alias">{{ item.aliasNote }}</span>
                 </div>
-                <div>
-                  <div class="mech-lex-desc" v-html="formatEffectHtml(lang === 'en' ? item.descEn : item.descZh)"></div>
-                  <div v-if="item.eg" class="mech-lex-eg">{{ t('mechExamplePrefix', '常见出处：') }}{{ item.eg }}</div>
-                </div>
+                <div class="mech-lex-desc" v-html="formatEffectHtml(lang === 'en' ? item.descEn : item.descZh)"></div>
+                <div v-if="item.eg" class="mech-lex-eg">{{ t('mechExamplePrefix', '常见出处：') }}{{ item.eg }}</div>
               </div>
             </div>
             <div v-if="mechFilteredMyths.length > 0" class="mech-ledger">
@@ -5996,7 +5996,7 @@
           <!-- Chapter 1: Overview Formula Strip & High-Density Comparison Tables -->
           <template v-else-if="mechSection === 'matrices'">
             <div class="mech-stage-hd">
-              <div class="mech-stage-title"><l-icon name="Compass" :size="16" style="color:var(--tx-gold-hi);" /><span>{{ t('mechSecFormulas', '三大核心底层法则与对比矩阵') }}</span></div>
+              <div class="mech-stage-title"><l-icon name="Compass" :size="15" style="color:var(--tx-gold-hi);" /><span>{{ t('mechSecFormulas', '三大核心底层法则与对比矩阵') }}</span></div>
               <div class="mech-stage-sub">{{ t('mechMatricesSub', '直接对照游戏底层命中、豁免惩罚与元素连招倍率，不含繁琐冗长叙述。') }}</div>
             </div>
 
@@ -6008,7 +6008,7 @@
             </div>
 
             <div>
-              <div class="mech-sec-title"><l-icon name="ShieldAlert" :size="15" style="color:#f59e0b;" /><span>{{ t('mechSecCcTable', '控制 / 弱化状态横向对比表') }}</span></div>
+              <div class="mech-sec-title"><l-icon name="ShieldAlert" :size="14" style="color:#f59e0b;" /><span>{{ t('mechSecCcTable', '控制 / 弱化状态横向对比表') }}</span></div>
               <div class="mech-tbl-wrap">
                 <table class="mech-tbl">
                   <thead>
@@ -6036,7 +6036,7 @@
             </div>
 
             <div>
-              <div class="mech-sec-title"><l-icon name="Crosshair" :size="15" style="color:#38bdf8;" /><span>{{ t('mechSecAccTable', '命中与施法成功率机制对比') }}</span></div>
+              <div class="mech-sec-title"><l-icon name="Crosshair" :size="14" style="color:#38bdf8;" /><span>{{ t('mechSecAccTable', '命中与施法成功率机制对比') }}</span></div>
               <div class="mech-tbl-wrap">
                 <table class="mech-tbl">
                   <thead>
@@ -6060,7 +6060,7 @@
             </div>
 
             <div>
-              <div class="mech-sec-title"><l-icon name="Flame" :size="15" style="color:#fb923c;" /><span>{{ t('mechSecElemTable', '冰 / 水 / 电 / 火元素反应矩阵') }}</span></div>
+              <div class="mech-sec-title"><l-icon name="Flame" :size="14" style="color:#fb923c;" /><span>{{ t('mechSecElemTable', '冰 / 水 / 电 / 火元素反应矩阵') }}</span></div>
               <div class="mech-tbl-wrap">
                 <table class="mech-tbl">
                   <thead>
@@ -6086,23 +6086,23 @@
           <template v-else-if="mechSection === 'stacks' || mechSection === 'cc' || mechSection === 'buffs'">
             <div class="mech-stage-hd">
               <div class="mech-stage-title">
-                <l-icon name="BookOpen" :size="16" style="color:var(--tx-gold-hi);" />
+                <l-icon name="BookOpen" :size="15" style="color:var(--tx-gold-hi);" />
                 <span>{{ lang === 'en' ? (mechChapters.find(c => c.id === mechSection)?.en || '') : (mechChapters.find(c => c.id === mechSection)?.zh || '') }}</span>
               </div>
               <div class="mech-stage-sub">{{ t('mechLexiconSub', '与装备悬停浮窗同源同步的原版 Patch 8 机制说明（共 {n} 条）。', { n: mechFilteredLexicon.length }) }}</div>
             </div>
             <div class="mech-ledger">
               <div v-for="item in mechFilteredLexicon" :key="item.key" class="mech-lex-row">
-                <div>
-                  <div class="mech-lex-term">{{ lang === 'en' ? item.en : item.zh }}</div>
-                  <div class="mech-lex-en">{{ lang === 'en' ? item.zh : item.en }}</div>
-                  <div class="mech-lex-meta">{{ lang === 'en' ? item.metaEn : item.metaZh }}</div>
-                  <div v-if="item.aliasNote" class="mech-lex-alias">{{ item.aliasNote }}</div>
+                <div class="mech-lex-hd">
+                  <div class="mech-lex-left">
+                    <span class="mech-lex-term">{{ lang === 'en' ? item.en : item.zh }}</span>
+                    <span class="mech-lex-en">{{ lang === 'en' ? item.zh : item.en }}</span>
+                    <span class="mech-lex-meta">{{ lang === 'en' ? item.metaEn : item.metaZh }}</span>
+                  </div>
+                  <span v-if="item.aliasNote" class="mech-lex-alias">{{ item.aliasNote }}</span>
                 </div>
-                <div>
-                  <div class="mech-lex-desc" v-html="formatEffectHtml(lang === 'en' ? item.descEn : item.descZh)"></div>
-                  <div v-if="item.eg" class="mech-lex-eg">{{ t('mechExamplePrefix', '常见出处：') }}{{ item.eg }}</div>
-                </div>
+                <div class="mech-lex-desc" v-html="formatEffectHtml(lang === 'en' ? item.descEn : item.descZh)"></div>
+                <div v-if="item.eg" class="mech-lex-eg">{{ t('mechExamplePrefix', '常见出处：') }}{{ item.eg }}</div>
               </div>
             </div>
           </template>
@@ -6111,7 +6111,7 @@
           <template v-else-if="mechSection === 'myths'">
             <div class="mech-stage-hd">
               <div class="mech-stage-title">
-                <l-icon name="AlertTriangle" :size="16" style="color:#f87171;" />
+                <l-icon name="AlertTriangle" :size="15" style="color:#f87171;" />
                 <span>{{ t('mechSecMyths', '最常踩坑的 7 个 BG3 正式版机制误区') }}</span>
               </div>
               <div class="mech-stage-sub">{{ t('mechMythsSub', '重点区分早期 EA 版误传、DND 5e 桌游规则差异，以及正式版兼职底层判定。') }}</div>
