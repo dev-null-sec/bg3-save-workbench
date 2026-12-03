@@ -14,8 +14,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "序章·螺壳舰舰桥：命令术丢弃或击杀指挥官扎尔克",
         "tags":  [
-                     "⏳ 前期强力过渡",
-                     "⚔️ 强力巨武/附伤"
+                     "⏳ 前期强力过渡"
                  ],
         "gp":  128,
         "spr":  [
@@ -38,7 +37,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1·翠绿林地：赛夫洛任务奖励或偷窃获得",
         "tags":  [
-                     "🩺 辅助毕业/核心"
+                     "🩺 辅助/治疗"
                  ],
         "gp":  108,
         "coords":  "X: -56, Y: 71",
@@ -62,7 +61,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1·翠绿林地：瓦罗交易/偷窃；或地精营地葛拉购买",
         "tags":  [
-                     "🩺 辅助毕业/核心"
+                     "🩺 辅助毕业"
                  ],
         "gp":  87,
         "vendors":  [
@@ -118,7 +117,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1·邪念起源：首次杀害女吟游诗人后营地赠予",
         "tags":  [
-                     "🩸 暴击骰-1/刺客"
+                     "🩸 暴击骰-1/暗杀"
                  ],
         "gp":  192,
         "coords":  "X: -633, Y: -195",
@@ -287,7 +286,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·营地旅人箱（数字豪华版DLC赠送）",
         "tags":  [
-                     "🧰 功能实用"
+
                  ],
         "gp":  1,
         "spells":  [
@@ -317,8 +316,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·翠绿林地（亦可在第二幕终焉光芒/第三幕利文顿）：击杀或通过任务交易从「奇异的牛」获得",
         "tags":  [
-                     "🪙 零元购/巧手",
-                     "💀 德鲁伊/死灵核心"
+                     "🪙 零元购/巧手"
                  ],
         "gp":  72,
         "spr":  [
@@ -341,7 +339,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·翠绿林地：揭露卡哈与暗影德鲁伊阴谋并劝她迷途知返后获赠（⚠️ 仅限「德鲁伊」职业主角对话可拿此杖，且须在击败地精三头目之前完成调查卡哈）",
         "tags":  [
-                     "💀 德鲁伊/死灵核心"
+
                  ],
         "gp":  600,
         "coords":  "X: -471, Y: -26",
@@ -372,8 +370,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·翠绿林地内殿：击杀或从卡哈身上搜刮/偷窃",
         "tags":  [
-                     "⚔️ 强力巨武/附伤",
-                     "⏳ 前期强力过渡"
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  63,
         "spr":  [
@@ -396,7 +393,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "营地·瓦罗",
         "tags":  [
-                     "🩺 辅助毕业/核心"
+
                  ],
         "gp":  160,
         "vendors":  [
@@ -448,7 +445,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·威尔剧情：按米佐拉要求杀死卡菈克后奖励",
         "tags":  [
-                     "🔥 火龙/射线毕业"
+
                  ],
         "gp":  1600,
         "spells":  [
@@ -597,7 +594,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·翠绿林地：阿尔菲拉旁上锁的吟游诗人宝箱",
         "tags":  [
-                     "🩺 辅助毕业/核心"
+                     "🩺 辅助/治疗"
                  ],
         "gp":  90,
         "coords":  "X: 288, Y: 486",
@@ -683,7 +680,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "营地(第一幕首次长休)/盖尔起源线由塔拉赠送",
         "tags":  [
-                     "🧰 功能实用"
+
                  ],
         "gp":  140,
         "spr":  [
@@ -735,7 +732,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·蔓生废墟（礼拜堂）：墓室石棺内拾取（触发陷阱机关房间）",
         "tags":  [
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  200,
         "coords":  "X: -297, Y: -301",
@@ -824,7 +821,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "林地·艾隆商店",
         "tags":  [
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  130,
         "coords":  "X: 205, Y: 516",
@@ -854,7 +851,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·翠绿林地：击败地精三头目后与赛夫洛对话领取奖励袋（⚠️ 暗坑：对话中切勿选「我不要报酬」婉拒，否则拿不到奖励袋与瓦皮拉的皇冠）",
         "tags":  [
-                     "🩺 辅助毕业/核心"
+                     "🩺 辅助/治疗"
                  ],
         "gp":  90,
         "coords":  "X: 184, Y: 555",
@@ -878,7 +875,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·翠绿林地外围战：地精头目掉落",
         "tags":  [
-                     "🪙 零元购/巧手"
+
                  ],
         "gp":  90,
         "spr":  [
@@ -930,7 +927,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·翠绿林地河边：熊旁石块下方隐蔽处拾取（按住 Alt 键或掀开石头）",
         "tags":  [
-                     "🧰 功能实用"
+
                  ],
         "gp":  63,
         "coords":  "X: 262, Y: 479",
@@ -985,8 +982,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "林地·艾隆商店",
         "tags":  [
-                     "❄️ 水电/冰龙术",
-                     "⏳ 前期强力过渡"
+                     "❄️ 水电/冰龙流"
                  ],
         "gp":  154,
         "coords":  "X: 205, Y: 516",
@@ -1101,7 +1097,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1·染疫村落：风车地下室木箱",
         "tags":  [
-                     "❄️ 水电/冰龙术"
+                     "❄️ 水电/冰龙流"
                  ],
         "gp":  240,
         "coords":  "X: -711, Y: -413",
@@ -1208,7 +1204,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·地精营地外围高坡（营地后方山坡）：上锁木箱内拾取",
         "tags":  [
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  72,
         "coords":  "X: -54, Y: 462",
@@ -1232,7 +1228,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·染疫村落：死灵书地下室机关后华丽宝箱",
         "tags":  [
-                     "🥋 武僧毕业/核心"
+                     "🥋 武僧/徒手"
                  ],
         "gp":  156,
         "coords":  "X: -657, Y: -370",
@@ -1304,7 +1300,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·染疫村落：铁匠地下室配合轻语树皮锻造",
         "tags":  [
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  80,
         "spr":  [
@@ -1327,8 +1323,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·染疫村落：铁匠地下室配合轻语树皮锻造",
         "tags":  [
-                     "⏳ 前期强力过渡",
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  150,
         "spr":  [
@@ -1398,7 +1393,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·染疫村落外枭熊洞穴：入口上方高台无头骷髅旁拾取",
         "tags":  [
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  130,
         "coords":  "X: -357, Y: -108",
@@ -1422,7 +1417,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·染疫村落枭熊洞穴：塞伦涅神像前镀金宝箱（⚠️ 暗坑陷阱：直接撬锁硬开会触发强力爆炸结界！须绕到神像背后通过感知检定捡起地面《塞伦涅祷词》阅读后再开，亦可带影心特殊对话）",
         "tags":  [
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  63,
         "coords":  "X: -328, Y: -136",
@@ -1446,7 +1441,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·荒野地图隐藏宝箱/地精哨卡搜刮",
         "tags":  [
-                     "🧰 功能实用"
+
                  ],
         "gp":  90,
         "coords":  "X: 79, Y: 347",
@@ -1477,7 +1472,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·低语深处（蜘蛛洞穴）：隐士营地附近蛛网边宝箱内拾取",
         "tags":  [
-                     "🧰 功能实用"
+
                  ],
         "gp":  72,
         "coords":  "X: -514, Y: -411",
@@ -1501,7 +1496,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·染疫村落往枭熊洞路上：搜刮垂死真魂者爱德温拿到矛尖，与枭熊体内矛杆合成",
         "tags":  [
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  330,
         "spr":  [
@@ -1524,7 +1519,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1·渥金休眠地：救出顾问弗洛瑞克三选一奖励（触发火场后勿在救出前长休，否则顾问死亡）",
         "tags":  [
-                     "✨ 飞弹/法系毕业"
+                     "✨ 飞弹/法系核心",
+                     "❄️ 水电/冰龙流"
                  ],
         "gp":  307,
         "spr":  [
@@ -1547,8 +1543,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1·散塔林会地下室：完整交还货物任务奖励",
         "tags":  [
-                     "⏳ 前期强力过渡",
-                     "🏹 弓弩/控场核心"
+                     "🏹 弓弩/控场",
+                     "⏳ 前期强力过渡"
                  ],
         "gp":  384,
         "spr":  [
@@ -1571,7 +1567,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1·散塔林会勃姆商店（需交还货物） / Act 2 月出之塔",
         "tags":  [
-                     "🏹 弓弩/控场核心"
+                     "🏹 弓弩/控场",
+                     "⏳ 前期强力过渡"
                  ],
         "gp":  399,
         "vendors":  [
@@ -1621,8 +1618,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1·晋升之路：击杀假提尔圣武士安德斯掉落",
         "tags":  [
-                     "⏳ 前期强力过渡",
-                     "⚔️ 强力巨武/附伤"
+                     "⏳ 前期强力过渡"
                  ],
         "gp":  128,
         "spells":  [
@@ -1676,8 +1672,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "散塔林会·勃姆商店",
         "tags":  [
-                     "❄️ 水电/冰龙术",
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  512,
         "vendors":  [
@@ -1776,7 +1771,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·晋升之路：豺狼人洞穴散塔林会货箱",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  90,
         "coords":  "X: 37, Y: 645",
@@ -1800,8 +1795,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·渥金休眠地：救出顾问弗洛瑞克三选一奖励",
         "tags":  [
-                     "❄️ 水电/冰龙术",
-                     "⏳ 前期强力过渡"
+                     "❄️ 水电/冰龙流"
                  ],
         "gp":  250,
         "spr":  [
@@ -1824,7 +1818,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·渥金休眠地：救出顾问弗洛瑞克三选一奖励",
         "tags":  [
-                     "❄️ 水电/冰龙术",
+                     "❄️ 水电/冰龙流",
                      "⏳ 前期强力过渡"
                  ],
         "gp":  307,
@@ -1848,7 +1842,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·散塔林会地下室：上锁仓库宝箱",
         "tags":  [
-                     "💀 德鲁伊/死灵核心"
+                     "💀 召唤/死灵"
                  ],
         "gp":  450,
         "coords":  "X: 307, Y: -168",
@@ -1872,8 +1866,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·渥金休眠地：焰拳耶娃持有",
         "tags":  [
-                     "⏳ 前期强力过渡",
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  128,
         "spr":  [
@@ -1972,7 +1965,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·晋升之路海关：地下密室隐藏宝箱（坐双椅子开启）",
         "tags":  [
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  108,
         "spr":  [
@@ -1996,7 +1989,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1·地精营地：商人葛拉购买",
         "tags":  [
-                     "🪨 投掷流必备"
+                     "🪨 投掷流必备",
+                     "⏳ 前期强力过渡"
                  ],
         "gp":  250,
         "vendors":  [
@@ -2025,7 +2019,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1·地精营地：商人葛拉购买",
         "tags":  [
-                     "🏹 弓弩/控场核心"
+                     "🏹 弓弩/控场",
+                     "⏳ 前期强力过渡"
                  ],
         "gp":  169,
         "vendors":  [
@@ -2054,8 +2049,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1·破碎圣所：德罗尔·拉格兹林王座后方楼梯上去的上锁宝库箱子",
         "tags":  [
-                     "⏳ 前期强力过渡",
-                     "⚔️ 强力巨武/附伤"
+                     "⏳ 前期强力过渡"
                  ],
         "gp":  225,
         "spr":  [
@@ -2101,7 +2095,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·破碎圣所：德罗尔·拉格兹林后方宝库",
         "tags":  [
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  192,
         "spr":  [
@@ -2148,8 +2142,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "地精营地·葛拉商店",
         "tags":  [
-                     "⏳ 前期强力过渡",
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  64,
         "coords":  "X: -100, Y: 425",
@@ -2222,8 +2215,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·破碎圣所：散塔林会商人「罗阿·月光」购买（亦可在Act 2月出之塔买，或Act 3巫术杂货铺拾取）",
         "tags":  [
-                     "🔥 火龙/射线毕业",
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  399,
         "vendors":  [
@@ -2273,7 +2265,6 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·破碎圣所：散塔林会商人「罗阿·月光」购买（亦可在Act 2月出之塔找她购买）",
         "tags":  [
-                     "🏹 弓弩/控场核心",
                      "⏳ 前期强力过渡"
                  ],
         "gp":  128,
@@ -2341,8 +2332,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·破碎圣所：击败明萨拉掉落",
         "tags":  [
-                     "🛡️ 防断专注/魔暗",
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  90,
         "spr":  [
@@ -2389,7 +2379,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "地精营地·葛拉商店",
         "tags":  [
-                     "🩺 辅助毕业/核心"
+                     "🩺 辅助/治疗"
                  ],
         "gp":  72,
         "vendors":  [
@@ -2503,8 +2493,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·破碎圣所：兽栏兽王祖尔克掉落",
         "tags":  [
-                     "⏳ 前期强力过渡",
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  192,
         "spr":  [
@@ -2601,7 +2590,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·破碎圣所：明萨拉所在区域宝箱",
         "tags":  [
-                     "❄️ 水电/冰龙术"
+                     "❄️ 水电/冰龙流"
                  ],
         "gp":  192,
         "coords":  "X: 338, Y: 41",
@@ -2625,7 +2614,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "地精营地·葛拉商店",
         "tags":  [
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  36,
         "vendors":  [
@@ -2654,7 +2643,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·破碎圣所座狼栏：尽头角落驯兽师宝箱内拾取",
         "tags":  [
-                     "🧰 功能实用"
+
                  ],
         "gp":  63,
         "coords":  "X: 378, Y: -45",
@@ -2770,7 +2759,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·破碎圣所：击败女祭司真魂者迦特掉落",
         "tags":  [
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  72,
         "spells":  [
@@ -2871,7 +2860,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "林地·艾隆商店",
         "tags":  [
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  102,
         "coords":  "X: 205, Y: 516",
@@ -2966,7 +2955,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·阳谷湿地：树精岛战斗处木匣宝箱",
         "tags":  [
-                     "🥋 武僧毕业/核心"
+                     "🥋 武僧/徒手"
                  ],
         "gp":  108,
         "coords":  "X: 92, Y: 212",
@@ -2990,7 +2979,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·翠绿林地/鬼婆茶室：向「艾赛尔婶婶」购买或击败搜刮",
         "tags":  [
-                     "🥋 武僧毕业/核心"
+
                  ],
         "gp":  102,
         "spr":  [
@@ -3098,7 +3087,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·腐坏林地：击败菘蓝树人掉落",
         "tags":  [
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  112,
         "spells":  [
@@ -3153,7 +3142,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1·幽暗地域：救巴伦后完成德里丝任务奖励",
         "tags":  [
-                     "🪨 投掷流必备"
+                     "🪨 投掷流毕业"
                  ],
         "gp":  240,
         "vendors":  [
@@ -3182,7 +3171,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1·幽暗地域：收集3个冰霜法杖部件（多恩/卓尔尸体/菲尔罗）合成",
         "tags":  [
-                     "❄️ 水电/冰龙术"
+                     "❄️ 水电/冰龙流"
                  ],
         "gp":  768,
         "spells":  [
@@ -3236,7 +3225,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1·幽暗地域：蕈人栖息地德里丝购买",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  585,
         "vendors":  [
@@ -3266,7 +3255,7 @@ window.__BG3_CATALOG__ = [
         "source":  "Act 1·幽暗地域：奥法高塔顶层打碎「山丘巨人力量凳」拾取",
         "tags":  [
                      "📊 属性固定/永久",
-                     "🏹 弓弩/控场核心"
+                     "🏹 弓弩/控场"
                  ],
         "gp":  64,
         "coords":  "X: -26, Y: -272",
@@ -3290,7 +3279,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1·幽暗地域：蕈人栖息地布尔格购买",
         "tags":  [
-                     "✨ 飞弹/法系毕业"
+                     "✨ 飞弹/法系核心"
                  ],
         "gp":  63,
         "vendors":  [
@@ -3327,7 +3316,7 @@ window.__BG3_CATALOG__ = [
         "source":  "Act 1·幽暗地域：帮奥米伦完成寄生虫任务后向他购买",
         "tags":  [
                      "☀️ 光耀/残响流",
-                     "❄️ 水电/冰龙术"
+                     "❄️ 水电/冰龙流"
                  ],
         "gp":  144,
         "vendors":  [
@@ -3355,8 +3344,8 @@ window.__BG3_CATALOG__ = [
         "tier":  "normal",
         "isCore":  false,
         "tags":  [
-                     "⏳ 前期强力过渡",
-                     "🩺 辅助毕业/核心"
+                     "🩺 辅助/治疗",
+                     "⏳ 前期强力过渡"
                  ],
         "gp":  102,
         "coords":  "X: 163, Y: -431",
@@ -3388,8 +3377,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·幽暗地域蕈人栖息地：大地精学者「布尔格」购买",
         "tags":  [
-                     "🔥 火龙/射线毕业",
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  300,
         "vendors":  [
@@ -3449,7 +3437,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·复仇之炉：将「速度之靴」归还给中士瑟琳时二选一任务奖励（与「抵御之戒」互斥；⚠️ 暗坑：先交靴子领奖后再开战击杀瑟琳可回收速度之靴，若直接击杀则拿不到此二选一奖励）",
         "tags":  [
-                     "🥋 武僧毕业/核心"
+                     "🥋 武僧/徒手"
                  ],
         "gp":  250,
         "spr":  [
@@ -3473,7 +3461,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "幽暗地域·德里丝商店",
         "tags":  [
-                     "🩺 辅助毕业/核心"
+
                  ],
         "gp":  90,
         "vendors":  [
@@ -3526,7 +3514,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·幽暗地域：蕈人栖息地附近深侏儒尸体搜刮",
         "tags":  [
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  64,
         "coords":  "X: 71, Y: -186",
@@ -3610,7 +3598,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·幽暗地域：蕈人栖息地布尔格购买",
         "tags":  [
-                     "❄️ 水电/冰龙术"
+
                  ],
         "gp":  90,
         "vendors":  [
@@ -3638,7 +3626,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·复仇之炉岩浆区对面小平台：开启精金宝箱拾取（感知护符任务起点）",
         "tags":  [
-                     "🥋 武僧毕业/核心"
+                     "🥋 武僧/徒手"
                  ],
         "gp":  126,
         "coords":  "X: -628, Y: 222",
@@ -3680,7 +3668,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·幽暗地域沸腾海湾：寇涛鱼人区域蘑菇宝箱",
         "tags":  [
-                     "🩺 辅助毕业/核心"
+
                  ],
         "gp":  130,
         "coords":  "X: -404, Y: 326",
@@ -3704,7 +3692,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·幽暗地域奥术塔：地下室隐藏工作间宝箱（需引导戒指开启）",
         "tags":  [
-                     "❄️ 水电/冰龙术"
+
                  ],
         "gp":  42,
         "coords":  "X: 158, Y: -429",
@@ -3891,8 +3879,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·幽暗地域蕈人栖息地：大地精学者「布尔格」购买",
         "tags":  [
-                     "⏳ 前期强力过渡",
-                     "✨ 飞弹/法系毕业"
+                     "⏳ 前期强力过渡"
                  ],
         "gp":  102,
         "vendors":  [
@@ -4042,8 +4029,8 @@ window.__BG3_CATALOG__ = [
         "tier":  "strong",
         "isCore":  false,
         "tags":  [
-                     "⏳ 前期强力过渡",
-                     "🏹 弓弩/控场核心"
+                     "🏹 弓弩/控场",
+                     "⏳ 前期强力过渡"
                  ],
         "gp":  192,
         "spr":  [
@@ -4104,8 +4091,7 @@ window.__BG3_CATALOG__ = [
         "tier":  "strong",
         "isCore":  false,
         "tags":  [
-                     "⏳ 前期强力过渡",
-                     "⚔️ 强力巨武/附伤"
+                     "⏳ 前期强力过渡"
                  ],
         "gp":  384,
         "spells":  [
@@ -4144,7 +4130,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·幽暗地域蕈人栖息地：大地精学者「布尔格」购买",
         "tags":  [
-                     "🔥 火龙/射线毕业"
+                     "🔥 火焰/灼热联动"
                  ],
         "gp":  72,
         "vendors":  [
@@ -4173,7 +4159,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·幽暗地域眼魔战场：石化卓尔指挥官杜恩掉落",
         "tags":  [
-                     "❄️ 水电/冰龙术"
+
                  ],
         "gp":  63,
         "coords":  "X: 119, Y: -245",
@@ -4202,7 +4188,7 @@ window.__BG3_CATALOG__ = [
         "tier":  "normal",
         "isCore":  false,
         "tags":  [
-                     "🧰 功能实用"
+
                  ],
         "gp":  64,
         "spr":  [
@@ -4259,8 +4245,7 @@ window.__BG3_CATALOG__ = [
         "source":  "Act 1·幽暗地域塞伦涅哨站附近：拔出岩石上的「生离死别」",
         "tags":  [
                      "☀️ 光耀/残响流",
-                     "🩺 辅助毕业/核心",
-                     "✨ 飞弹/法系毕业"
+                     "🩺 辅助/治疗"
                  ],
         "gp":  250,
         "coords":  "X: 116, Y: -190",
@@ -4355,7 +4340,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "幽暗地域·德里丝商店",
         "tags":  [
-                     "🧰 功能实用"
+
                  ],
         "gp":  55,
         "vendors":  [
@@ -4415,7 +4400,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "幽暗地域·奥米伦/布尔格",
         "tags":  [
-                     "🩺 辅助毕业/核心"
+
                  ],
         "gp":  42,
         "vendors":  [
@@ -4471,7 +4456,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·复仇之炉：高架陷阱裂谷对面宝箱",
         "tags":  [
-                     "❄️ 水电/冰龙术"
+
                  ],
         "gp":  72,
         "coords":  "X: -694, Y: 420",
@@ -4533,7 +4518,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "幽暗地域·德里丝商店",
         "tags":  [
-                     "🩺 辅助毕业/核心"
+
                  ],
         "gp":  213,
         "vendors":  [
@@ -4610,7 +4595,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·幽暗地域奥术塔：塔内宝箱拾取",
         "tags":  [
-                     "🧰 功能实用"
+
                  ],
         "gp":  126,
         "coords":  "X: -51, Y: -280",
@@ -4758,7 +4743,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "幽暗地域·奥米伦/布尔格",
         "tags":  [
-                     "❄️ 水电/冰龙术"
+
                  ],
         "gp":  307,
         "vendors":  [
@@ -4791,8 +4776,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·幽暗地域奥法高塔：顶层构装体伯纳德掉落",
         "tags":  [
-                     "⚔️ 强力巨武/附伤",
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  128,
         "spr":  [
@@ -4815,7 +4799,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·幽暗地域塞伦涅哨站：圣武士雕像/哨站区域",
         "tags":  [
-                     "🩺 辅助毕业/核心"
+
                  ],
         "gp":  112,
         "coords":  "X: 158, Y: -245",
@@ -4839,7 +4823,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·幽暗地域奥术塔顶层：按在塔内读过的书本诗句选择正确台词对话「伯纳德」后放在桌上和平取得；若选错触发战斗，则击杀伯纳德搜刮（佩戴此戒可在升降梯解锁隐藏地下室）",
         "tags":  [
-                     "🧰 功能实用"
+
                  ],
         "gp":  42,
         "coords":  "X: -28, Y: -285",
@@ -4870,7 +4854,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "幽暗地域·奥米伦/布尔格",
         "tags":  [
-                     "✨ 飞弹/法系毕业"
+
                  ],
         "gp":  312,
         "vendors":  [
@@ -4903,8 +4887,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "幽暗地域·奥米伦/布尔格",
         "tags":  [
-                     "✨ 飞弹/法系毕业",
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  156,
         "vendors":  [
@@ -4942,8 +4925,7 @@ window.__BG3_CATALOG__ = [
         "tier":  "normal",
         "isCore":  false,
         "tags":  [
-                     "⏳ 前期强力过渡",
-                     "☀️ 光耀/残响流"
+
                  ],
         "gp":  42,
         "coords":  "X: -628, Y: 320",
@@ -5079,7 +5061,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1·复仇之炉：击败真魂者纳雷掉落",
         "tags":  [
-                     "🧰 功能实用"
+                     "🧰 功能实用",
+                     "🏆 通用毕业"
                  ],
         "gp":  360,
         "spells":  [
@@ -5109,7 +5092,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1·古代熔炉：击败Boss格里姆掉落",
         "tags":  [
-                     "🪨 投掷流必备"
+
                  ],
         "gp":  562,
         "coords":  "X: -557, Y: 234",
@@ -5140,7 +5123,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1·复仇之炉精金熔炉：投入秘银矿石与板条甲模具锻造",
         "tags":  [
-                     "🛡️ 防断专注/魔暗"
+                     "⏳ 前期强力过渡"
                  ],
         "gp":  3840,
         "spr":  [
@@ -5186,7 +5169,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1·复仇之炉精金熔炉：投入秘银矿石与鳞甲模具锻造",
         "tags":  [
-                     "🛡️ 防断专注/魔暗"
+                     "⏳ 前期强力过渡"
                  ],
         "gp":  1280,
         "spr":  [
@@ -5209,7 +5192,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1·复仇之炉：陷阱桥上方石崖上锁宝箱",
         "tags":  [
-                     "❄️ 水电/冰龙术"
+                     "❄️ 水电/冰龙流"
                  ],
         "gp":  256,
         "coords":  "X: -645, Y: 362",
@@ -5281,7 +5264,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1·幽暗地域/复仇之炉暗夜法官骷髅搜刮（Act 2沉默图书馆亦可拾取）",
         "tags":  [
-
+                     "🩸 暴击骰-1/暗杀",
+                     "🌑 魔暗/致盲流"
                  ],
         "gp":  112,
         "coords":  "X: -610, Y: 246",
@@ -5372,8 +5356,7 @@ window.__BG3_CATALOG__ = [
         "tier":  "strong",
         "isCore":  false,
         "tags":  [
-                     "⏳ 前期强力过渡",
-                     "🏹 弓弩/控场核心"
+
                  ],
         "gp":  384,
         "vendors":  [
@@ -5459,7 +5442,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1.5·伊莱克养育间：吉斯洋基战士(Gish Far\u0027aag)掉落",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  70,
         "spr":  [
@@ -5482,7 +5465,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1.5·养育间：审讯官房间吉斯洋基巡逻者掉落",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  240,
         "spr":  [
@@ -5505,7 +5488,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1.5·养育间：吉斯洋基军需官购买",
         "tags":  [
-                     "🩸 暴击骰-1/刺客"
+                     "🩸 暴击骰-1/暗杀"
                  ],
         "gp":  1200,
         "coords":  "X: 1380, Y: -798",
@@ -5535,8 +5518,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1.5·修道院：四武器解密+地下室机关取洛山达之血",
         "tags":  [
-                     "☀️ 光耀/残响流",
-                     "🏆 通用毕业"
+                     "☀️ 光耀/残响流"
                  ],
         "gp":  640,
         "spells":  [
@@ -5597,7 +5579,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1.5·养育间：审讯官房间优雅宝箱",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  42,
         "spr":  [
@@ -5650,7 +5632,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1.5·修道院山路：商人艾丝特购买",
         "tags":  [
-                     "🥋 武僧毕业/核心",
+                     "🥋 武僧毕业",
                      "🪙 零元购/巧手"
                  ],
         "gp":  1040,
@@ -5680,7 +5662,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 1.5·伊莱克养育间：医务室吉斯洋基人掉落",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  42,
         "spr":  [
@@ -5738,7 +5720,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "tags":  [
                      "🧰 功能实用",
-                     "❄️ 水电/冰龙术"
+                     "❄️ 水电/冰龙流"
                  ],
         "gp":  72,
         "spr":  [
@@ -5823,8 +5805,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1.5·修道院山路：商人埃斯特女士购买",
         "tags":  [
-                     "⚔️ 强力巨武/附伤",
-                     "✨ 飞弹/法系毕业"
+
                  ],
         "gp":  146,
         "vendors":  [
@@ -5853,7 +5834,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1.5·修道院山路：商人「埃斯特女士」购买（或Act 1幽暗地域替格拉特除掉蕈人王斯伯的奖励）",
         "tags":  [
-                     "❄️ 水电/冰龙术"
+                     "❄️ 水电/冰龙流"
                  ],
         "gp":  169,
         "vendors":  [
@@ -5949,8 +5930,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1.5·伊莱克养育间：军需官阿贾克尼尔·吉拉购买",
         "tags":  [
-                     "⏳ 前期强力过渡",
-                     "✨ 飞弹/法系毕业"
+
                  ],
         "gp":  312,
         "coords":  "X: 1380, Y: -798",
@@ -5980,7 +5960,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1.5·修道院山路：商人埃斯特女士购买",
         "tags":  [
-                     "🥋 武僧毕业/核心"
+                     "🥋 武僧/徒手"
                  ],
         "gp":  240,
         "vendors":  [
@@ -6016,7 +5996,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1.5·伊莱克养育间：军需官阿贾克尼尔·吉拉购买",
         "tags":  [
-                     "🛡️ 防断专注/魔暗"
+
                  ],
         "gp":  240,
         "coords":  "X: 1380, Y: -798",
@@ -6070,7 +6050,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1.5·伊莱克养育间：军需官阿贾克尼尔·吉拉购买",
         "tags":  [
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  307,
         "coords":  "X: 1380, Y: -798",
@@ -6100,8 +6080,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1.5·伊莱克养育间队长室：击败凯斯拉克百夫长赛泽恩掉落",
         "tags":  [
-                     "⏳ 前期强力过渡",
-                     "⚔️ 强力巨武/附伤"
+                     "⏳ 前期强力过渡"
                  ],
         "gp":  384,
         "spells":  [
@@ -6131,7 +6110,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "tags":  [
                      "☀️ 光耀/残响流",
-                     "❄️ 水电/冰龙术"
+                     "❄️ 水电/冰龙流"
                  ],
         "gp":  90,
         "spr":  [
@@ -6333,8 +6312,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1.5·伊莱克养育间：军需官阿贾克尼尔·吉拉购买",
         "tags":  [
-                     "⏳ 前期强力过渡",
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  307,
         "coords":  "X: 1380, Y: -798",
@@ -6371,7 +6349,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1.5·修道院山路：商人埃斯特女士购买",
         "tags":  [
-                     "❄️ 水电/冰龙术"
+
                  ],
         "gp":  124,
         "vendors":  [
@@ -6400,7 +6378,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 1.5·伊莱克养育间：审判官房间东侧展示柜拾取（若第 1.5 幕错过，第 3 幕利文顿北方沉船海滩陷阱旅行箱 X: -95, Y: 110 内亦可拿到第二条）",
         "tags":  [
-                     "✨ 魔爆/戏法毕业"
+                     "✨ 飞弹/法系核心"
                  ],
         "gp":  63,
         "spr":  [
@@ -6424,8 +6402,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 2·终焉光芒旅店：铁匠戴摩购买",
         "tags":  [
-                     "⏳ 前期强力过渡",
-                     "🏹 弓弩/控场核心"
+                     "🏹 弓弩/控场"
                  ],
         "gp":  1560,
         "vendors":  [
@@ -6461,7 +6438,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 2·终焉光芒旅店：击杀马厩「奇异的牛」掉落（⚠️ 剧情权衡：若在 Act 2 放生并到 Act 3 利文顿帮它进城，它会在终局成为可召唤的强力盟友，但此帽无法在不击杀下拿取）",
         "tags":  [
-                     "🔥 火龙/射线毕业"
+                     "🔥 火龙术毕业"
                  ],
         "gp":  90,
         "spr":  [
@@ -6550,8 +6527,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 2·终焉光芒旅店：军需官塔利购买",
         "tags":  [
-                     "⏳ 前期强力过渡",
-                     "🏹 弓弩/控场核心"
+                     "🏹 弓弩/控场"
                  ],
         "gp":  960,
         "coords":  "X: -31, Y: 130",
@@ -6585,7 +6561,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 2·终焉光芒旅店：军需官塔利购买",
         "tags":  [
-                     "⏳ 前期强力过渡"
+                     "🏆 通用毕业"
                  ],
         "gp":  304,
         "coords":  "X: -31, Y: 130",
@@ -6619,7 +6595,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 2·终焉光芒旅店：月出监狱救出提夫林后阿尔菲拉奖励",
         "tags":  [
-                     "✨ 魔爆/戏法毕业"
+                     "✨ 魔爆流毕业"
                  ],
         "gp":  1600,
         "spr":  [
@@ -6666,7 +6642,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "终焉光芒·塔利",
         "tags":  [
-                     "🥋 武僧毕业/核心"
+
                  ],
         "gp":  390,
         "coords":  "X: -31, Y: 130",
@@ -6733,8 +6709,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·终焉光芒旅店：铁匠戴摩购买",
         "tags":  [
-                     "⚔️ 强力巨武/附伤",
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  384,
         "vendors":  [
@@ -6763,8 +6738,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·终焉光芒旅店：击败二楼牧师「伊索贝尔」掉落",
         "tags":  [
-                     "🩺 辅助毕业/核心",
-                     "🛡️ 防断专注/魔暗"
+
                  ],
         "gp":  1600,
         "spells":  [
@@ -6799,7 +6773,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "终焉光芒·塔利",
         "tags":  [
-                     "🩺 辅助毕业/核心"
+
                  ],
         "gp":  731,
         "coords":  "X: -31, Y: 130",
@@ -6836,7 +6810,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "终焉光芒·戴摩/马蒂斯",
         "tags":  [
-                     "🩸 暴击骰-1/刺客"
+
                  ],
         "gp":  72,
         "vendors":  [
@@ -6869,7 +6843,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "终焉光芒·塔利",
         "tags":  [
-                     "🔥 火龙/射线毕业"
+
                  ],
         "gp":  800,
         "coords":  "X: -31, Y: 130",
@@ -6899,7 +6873,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "终焉光芒·塔利",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  1440,
         "coords":  "X: -31, Y: 130",
@@ -6941,7 +6915,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·终焉光芒旅店：巴克斯·鲁特购买（需第1幕救他）",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  390,
         "vendors":  [
@@ -6977,7 +6951,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·终焉光芒旅店：铁匠戴摩购买",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  450,
         "vendors":  [
@@ -7006,8 +6980,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·终焉光芒旅店：铁匠戴摩购买",
         "tags":  [
-                     "⏳ 前期强力过渡",
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  192,
         "vendors":  [
@@ -7048,7 +7021,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·终焉光芒旅店（铁匠铺上方二楼）：上锁的简朴箱子内拾取（⚠️ 注意：在戴摩铁匠铺二楼而非地下室）",
         "tags":  [
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  1024,
         "coords":  "X: -21, Y: 177",
@@ -7139,7 +7112,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·终焉光芒旅店：铁匠戴摩购买",
         "tags":  [
-                     "🔥 火龙/射线毕业"
+                     "🔥 火焰/灼热联动"
                  ],
         "gp":  461,
         "vendors":  [
@@ -7198,7 +7171,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·终焉光芒旅店：小偷马蒂斯购买",
         "tags":  [
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  1040,
         "vendors":  [
@@ -7227,7 +7200,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·终焉光芒旅店：铁匠戴摩购买",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  307,
         "vendors":  [
@@ -7256,7 +7229,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "终焉光芒·塔利",
         "tags":  [
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  384,
         "coords":  "X: -31, Y: 130",
@@ -7316,7 +7289,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·终焉光芒旅店：军需官塔利购买",
         "tags":  [
-                     "🏆 通用毕业"
+
                  ],
         "gp":  126,
         "coords":  "X: -31, Y: 130",
@@ -7357,8 +7330,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·终焉光芒旅店：铁匠戴摩购买",
         "tags":  [
-                     "🩸 暴击骰-1/刺客",
-                     "⚔️ 强力巨武/附伤"
+                     "🩸 暴击骰-1/暗杀",
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  1560,
         "vendors":  [
@@ -7387,7 +7360,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·终焉光芒旅店一楼客房：床旁地板通过感知检定撬开「松动木板」暗格拾取",
         "tags":  [
-                     "❄️ 水电/冰龙术"
+                     "❄️ 水电/冰龙流"
                  ],
         "gp":  42,
         "coords":  "X: -79, Y: 156",
@@ -7446,7 +7419,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "终焉光芒·塔利",
         "tags":  [
-                     "🛡️ 防断专注/魔暗"
+
                  ],
         "gp":  512,
         "coords":  "X: -31, Y: 130",
@@ -7522,7 +7495,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·终焉光芒旅店地窖裂口：击败魔精怪（米诺克）区域",
         "tags":  [
-                     "🩸 暴击骰-1/刺客"
+                     "🩸 暴击骰-1/暗杀"
                  ],
         "gp":  72,
         "coords":  "X: 34, Y: -689",
@@ -7576,7 +7549,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·终焉光芒旅店：带「地狱铁」找铁匠戴摩锻造获得（游戏内官译作「残缺的黯狱手套」）",
         "tags":  [
-                     "🥋 武僧毕业/核心"
+
                  ],
         "gp":  288,
         "vendors":  [
@@ -7696,7 +7669,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·终焉光芒旅店周边：马库斯战死后对其尸体使用「死者交谈」问出隐藏点，或在旅店东侧围栏外草丛中失踪焰拳士兵尸体上直接搜刮（非马库斯本人掉落）",
         "tags":  [
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  192,
         "coords":  "X: -3, Y: 215",
@@ -7727,8 +7700,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 2·雷斯文小镇：石匠公会地下室宝箱",
         "tags":  [
-                     "✨ 飞弹/法系毕业",
-                     "🏹 弓弩/控场核心"
+                     "🏹 弓弩/控场",
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  72,
         "coords":  "X: 107, Y: -758",
@@ -7777,7 +7750,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·幽影之地：护送/伏击蛛化精灵队内龙裔法师「坎希夫」掉落",
         "tags":  [
-                     "🔥 火龙/射线毕业"
+                     "🔥 火焰/灼热联动"
                  ],
         "gp":  90,
         "spr":  [
@@ -7824,7 +7797,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·幽影之地废弃营地（陶工小屋北侧）：击败「幽影獒犬首领」掉落（⚠️ 暗坑触发条件：必须先把周围发光的长明火把全部打破或熄灭，使营地彻底陷入黑暗才会刷出首领伏击）",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  42,
         "spr":  [
@@ -7847,7 +7820,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·雷斯文小镇治疗中心外石棺拾取",
         "tags":  [
-                     "❄️ 水电/冰龙术"
+                     "❄️ 水电/冰龙流"
                  ],
         "gp":  800,
         "coords":  "X: -158, Y: 72",
@@ -7987,8 +7960,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·幽影之地「白鸦/渡鸦的侍从」任务：配合审讯死灵玛德琳后奖励",
         "tags":  [
-                     "💀 德鲁伊/死灵核心",
-                     "🧰 功能实用"
+
                  ],
         "gp":  156,
         "spells":  [
@@ -8073,7 +8045,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·幽影之地通往博德之门路途：吉斯洋基人伏击战战利品",
         "tags":  [
-                     "🧰 功能实用"
+
                  ],
         "gp":  540,
         "spells":  [
@@ -8152,7 +8124,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·雷斯文征税所二楼：被藤蔓封死的密室重箱子内拾取（⚠️ 绕路机关：须爬上外墙屋顶或用传送/跳进该二楼密室）",
         "tags":  [
-                     "🔥 火龙/射线毕业"
+
                  ],
         "gp":  63,
         "coords":  "X: -124, Y: -78",
@@ -8231,8 +8203,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·幽影之地奥利弗小屋附近：吉斯洋基人伏击/宝箱",
         "tags":  [
-                     "🛡️ 防断专注/魔暗",
-                     "✨ 飞弹/法系毕业"
+
                  ],
         "gp":  42,
         "coords":  "X: 77, Y: 42",
@@ -8256,7 +8227,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·雷斯文治疗中心停尸房：僵尸地窖最南侧房间上锁重箱子内拾取",
         "tags":  [
-                     "✨ 飞弹/法系毕业"
+
                  ],
         "gp":  250,
         "coords":  "X: 46, Y: -1005",
@@ -8328,7 +8299,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·雷斯文征税所：击败格灵戈瑟·索姆掉落",
         "tags":  [
-                     "🪨 投掷流必备"
+
                  ],
         "gp":  307,
         "coords":  "X: -113, Y: -92",
@@ -8521,8 +8492,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·治愈之屋：马鲁斯·索姆掉落",
         "tags":  [
-                     "🩸 暴击骰-1/刺客",
-                     "⚔️ 强力巨武/附伤"
+                     "🩸 暴击骰-1/暗杀",
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  126,
         "coords":  "X: -202, Y: 49",
@@ -8649,8 +8620,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·雷斯文停尸房深处宝箱",
         "tags":  [
-                     "🛡️ 防断专注/魔暗",
-                     "🏆 通用毕业"
+                     "🌑 魔暗/致盲流"
                  ],
         "gp":  42,
         "coords":  "X: 7, Y: -974",
@@ -8674,7 +8644,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·雷斯文征税所：二楼华丽宝箱",
         "tags":  [
-                     "🛡️ 防断专注/魔暗"
+
                  ],
         "gp":  288,
         "coords":  "X: -82, Y: -89",
@@ -8784,7 +8754,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 2·莎尔试炼场：寂静图书馆",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  192,
         "spr":  [
@@ -8807,8 +8777,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 2·莎尔试炼场（堕影冥界）：影心违抗莎尔并拯救暗夜歌后，由暗夜歌在营地赠予",
         "tags":  [
-                     "🩺 辅助毕业/核心",
-                     "💀 德鲁伊/死灵核心"
+
                  ],
         "gp":  640,
         "coords":  "X: 43, Y: -1426",
@@ -8844,8 +8813,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 2·莎尔试炼场：同我试炼拾取",
         "tags":  [
-                     "🩸 暴击骰-1/刺客",
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  140,
         "coords":  "X: -834, Y: -727",
@@ -8869,8 +8837,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 2·莎尔试炼场：巴萨扎尔房间金库内",
         "tags":  [
-                     "☀️ 光耀/残响流",
-                     "⚔️ 强力巨武/附伤"
+                     "☀️ 光耀/残响流"
                  ],
         "gp":  42,
         "coords":  "X: -819, Y: -751",
@@ -8894,8 +8861,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·莎尔试炼场沉默图书馆：解开密门后在最里侧机关架上拾取（与暗夜之矛同室）",
         "tags":  [
-                     "🛡️ 防断专注/魔暗",
-                     "⚔️ 强力巨武/附伤"
+                     "🌑 魔暗/致盲流"
                  ],
         "gp":  1440,
         "coords":  "X: -818, Y: -755",
@@ -8926,8 +8892,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·莎尔试炼场堕影冥界：影心按莎尔旨意刺死暗夜歌后获赐（AC19极品版）",
         "tags":  [
-                     "🛡️ 防断专注/魔暗",
-                     "⚔️ 强力巨武/附伤"
+                     "🌑 魔暗/致盲流"
                  ],
         "gp":  2880,
         "coords":  "X: 37, Y: -1404",
@@ -8958,7 +8923,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·莎尔试炼场堕影冥界：影心按莎尔旨意刺死暗夜歌后获赐",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  288,
         "coords":  "X: 37, Y: -1404",
@@ -8989,7 +8954,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·莎尔试炼场沉默图书馆：解开密门后隐藏室拾取",
         "tags":  [
-                     "🩸 暴击骰-1/刺客"
+                     "🩸 暴击骰-1/暗杀",
+                     "🌑 魔暗/致盲流"
                  ],
         "gp":  1600,
         "coords":  "X: -826, Y: -755",
@@ -9013,8 +8979,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·莎尔试炼场：击败「利尔辛多」（最后一位暗夜法官）掉落",
         "tags":  [
-                     "🛡️ 防断专注/魔暗",
-                     "⚔️ 强力巨武/附伤"
+                     "🌑 魔暗/致盲流",
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  480,
         "coords":  "X: -716, Y: -727",
@@ -9081,7 +9047,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·莎尔试炼场：台阶尽头或夺心魔寄主骷髅拾取",
         "tags":  [
-                     "🏹 弓弩/控场核心"
+
                  ],
         "gp":  192,
         "coords":  "X: -731, Y: -803",
@@ -9112,7 +9078,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·莎尔试炼场：击败尤格后于其身旁拾取",
         "tags":  [
-                     "🏹 弓弩/控场核心"
+                     "🏹 弓弩/控场"
                  ],
         "gp":  768,
         "spells":  [
@@ -9142,7 +9108,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·莎尔试炼场：击败「利尔辛多」（最后一位暗夜法官）掉落",
         "tags":  [
-                     "🛡️ 防断专注/魔暗"
+                     "🌑 魔暗/致盲流"
                  ],
         "gp":  300,
         "coords":  "X: -716, Y: -727",
@@ -9173,9 +9139,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·莎尔试炼场堕影冥界：影心用暗夜长矛刺死暗夜歌后转化获得（完全体莎尔黄昏长矛）",
         "tags":  [
-                     "🛡️ 防断专注/魔暗",
-                     "🩸 暴击骰-1/刺客",
-                     "⚔️ 强力巨武/附伤"
+                     "🌑 魔暗/致盲流",
+                     "🩸 暴击骰-1/暗杀"
                  ],
         "gp":  640,
         "coords":  "X: 35, Y: -1403",
@@ -9242,7 +9207,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·莎尔试炼场/营地：完成阿拉贝尔父母任务后奖励",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  105,
         "spells":  [
@@ -9326,8 +9291,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 2·月出之塔：罗阿·月光购买",
         "tags":  [
-                     "🏹 弓弩/控场核心",
-                     "✨ 飞弹/法系毕业"
+                     "🏹 弓弩/控场"
                  ],
         "gp":  799,
         "vendors":  [
@@ -9363,8 +9327,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 2·夺心魔殖民地：带威尔救出米佐拉并说服给予奖励",
         "tags":  [
-                     "⚔️ 强力巨武/附伤",
-                     "✨ 飞弹/法系毕业"
+                     "⚔️ 近战/附伤",
+                     "✨ 飞弹/法系核心"
                  ],
         "gp":  960,
         "spells":  [
@@ -9394,7 +9358,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 2·月出之塔监狱：典狱长掉落",
         "tags":  [
-                     "✨ 飞弹/法系毕业"
+                     "✨ 飞弹/法系核心"
                  ],
         "gp":  210,
         "coords":  "X: 569, Y: -655",
@@ -9425,7 +9389,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "月出之塔·阿拉杰",
         "tags":  [
-                     "❄️ 水电/冰龙术"
+                     "❄️ 水电/冰龙流"
                  ],
         "gp":  331,
         "spr":  [
@@ -9448,8 +9412,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 2·月出之塔：炼金师阿拉杰购买",
         "tags":  [
-                     "🏹 弓弩/控场核心",
-                     "✨ 魔爆/戏法毕业"
+                     "🏹 弓弩/控场",
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  576,
         "spr":  [
@@ -9478,8 +9442,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 2·月出之塔顶层/殖民地：击败凯瑟里克掉落",
         "tags":  [
-                     "🩺 辅助毕业/核心",
-                     "✨ 飞弹/法系毕业"
+                     "✨ 飞弹/法系核心",
+                     "🩺 辅助/治疗"
                  ],
         "gp":  300,
         "spr":  [
@@ -9555,7 +9519,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·月出之塔巴萨扎尔密室：携带盖尔操作仪式法阵触发制造",
         "tags":  [
-                     "💀 德鲁伊/死灵核心"
+                     "💀 召唤/死灵"
                  ],
         "gp":  192,
         "spells":  [
@@ -9616,7 +9580,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "月出之塔·阿拉杰",
         "tags":  [
-                     "✨ 飞弹/法系毕业"
+
                  ],
         "gp":  499,
         "spr":  [
@@ -9639,7 +9603,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·第二幕终章星界伏击战：击败吉斯洋基高级教士里\u0027瑞克掉落",
         "tags":  [
-                     "🥋 武僧毕业/核心"
+                     "🥋 武僧毕业"
                  ],
         "gp":  192,
         "spr":  [
@@ -9662,8 +9626,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·月出之塔：凯瑟里克卧室二楼宝箱怪掉落",
         "tags":  [
-                     "☀️ 光耀/残响流",
-                     "✨ 飞弹/法系毕业"
+                     "✨ 飞弹/法系核心",
+                     "☀️ 光耀/残响流"
                  ],
         "gp":  63,
         "coords":  "X: -169, Y: -198",
@@ -9687,7 +9651,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·月出之塔一楼：散塔林会商人罗阿·月光购买",
         "tags":  [
-                     "🩺 辅助毕业/核心"
+
                  ],
         "gp":  3840,
         "vendors":  [
@@ -9723,7 +9687,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "月出之塔·兰恩塔夫",
         "tags":  [
-                     "🥋 武僧毕业/核心"
+
                  ],
         "gp":  307,
         "coords":  "X: -163, Y: -167",
@@ -9784,7 +9748,7 @@ window.__BG3_CATALOG__ = [
         "source":  "Act 2·月出之塔一楼：散塔林会商人罗阿·月光购买",
         "tags":  [
                      "☀️ 光耀/残响流",
-                     "❄️ 水电/冰龙术"
+                     "❄️ 水电/冰龙流"
                  ],
         "gp":  202,
         "vendors":  [
@@ -9813,8 +9777,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "月出之塔·兰恩塔夫",
         "tags":  [
-                     "🥋 武僧毕业/核心",
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  800,
         "coords":  "X: -163, Y: -167",
@@ -9838,7 +9801,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·莎尔试炼场/殖民地：巴尔萨扎尔掉落",
         "tags":  [
-                     "💀 德鲁伊/死灵核心"
+                     "💀 召唤/死灵"
                  ],
         "gp":  240,
         "spells":  [
@@ -9869,7 +9832,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·月出之塔巴萨扎尔房间：互动书架墙上特定书籍机关开启隐藏密室后，打开箱子拾取",
         "tags":  [
-                     "❄️ 水电/冰龙术"
+                     "❄️ 水电/冰龙流"
                  ],
         "gp":  90,
         "coords":  "X: -155, Y: -174",
@@ -9893,7 +9856,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·月出之塔一楼：散塔林会商人罗阿·月光购买",
         "tags":  [
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  832,
         "vendors":  [
@@ -9975,8 +9938,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "月出之塔·阿拉杰",
         "tags":  [
-                     "⏳ 前期强力过渡",
-                     "✨ 飞弹/法系毕业"
+
                  ],
         "gp":  800,
         "spr":  [
@@ -9999,7 +9961,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "月出之塔·兰恩塔夫",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  960,
         "coords":  "X: -163, Y: -167",
@@ -10023,7 +9985,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "月出之塔·兰恩塔夫",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  384,
         "coords":  "X: -163, Y: -167",
@@ -10071,7 +10033,7 @@ window.__BG3_CATALOG__ = [
         "source":  "月出之塔·阿拉杰",
         "tags":  [
                      "☀️ 光耀/残响流",
-                     "❄️ 水电/冰龙术"
+                     "❄️ 水电/冰龙流"
                  ],
         "gp":  288,
         "spr":  [
@@ -10130,8 +10092,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·夺心魔殖民地：灵吸怪舱室/宝箱拾取",
         "tags":  [
-                     "⚔️ 强力巨武/附伤",
-                     "🛡️ 防断专注/魔暗"
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  90,
         "coords":  "X: 749, Y: -139",
@@ -10155,7 +10116,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·月出之塔一楼：散塔林会商人罗阿·月光购买",
         "tags":  [
-                     "🥋 武僧毕业/核心"
+                     "🥋 武僧/徒手"
                  ],
         "gp":  384,
         "vendors":  [
@@ -10184,8 +10145,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·月出之塔：熊地精商人「兰恩·塔夫」隐藏私货（需说服/好感度对话解锁）",
         "tags":  [
-                     "⏳ 前期强力过渡",
-                     "✨ 飞弹/法系毕业"
+
                  ],
         "gp":  422,
         "coords":  "X: -163, Y: -167",
@@ -10245,7 +10205,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·月出之塔一楼：散塔林会商人罗阿·月光购买",
         "tags":  [
-                     "🏹 弓弩/控场核心"
+
                  ],
         "gp":  216,
         "vendors":  [
@@ -10274,7 +10234,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·月出之塔：熊地精商人「兰恩·塔夫」隐藏私货（需说服/好感度对话解锁）",
         "tags":  [
-                     "🩸 暴击骰-1/刺客"
+
                  ],
         "gp":  307,
         "vendors":  [
@@ -10339,7 +10299,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·夺心魔殖民地终战：击败凯瑟里克·索姆掉落",
         "tags":  [
-                     "🛡️ 防断专注/魔暗"
+
                  ],
         "gp":  6400,
         "spells":  [
@@ -10369,7 +10329,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "月出之塔·阿拉杰",
         "tags":  [
-                     "🏹 弓弩/控场核心"
+
                  ],
         "gp":  225,
         "spr":  [
@@ -10428,7 +10388,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·月出之塔地下监狱：没收物品宝箱",
         "tags":  [
-                     "✨ 飞弹/法系毕业"
+
                  ],
         "gp":  90,
         "coords":  "X: 568, Y: -654",
@@ -10561,7 +10521,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 2·月出之塔：熊地精商人「兰恩·塔夫」隐藏私货（需说服泽瑞尔或通过好感度对话解锁）",
         "tags":  [
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  1100,
         "vendors":  [
@@ -10590,7 +10550,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·利文顿：难民营旁莎尔线人「弗格·德罗戈」购买（⚠️ 极大暗坑：靠近他时千万不能带「白毛塞伦涅线影心」在队伍里！白毛影心一靠近就会触发认人事件导致商人永久消失、全部商品绝版）",
         "tags":  [
-                     "🪨 投掷流必备"
+                     "🪨 投掷流毕业"
                  ],
         "gp":  768,
         "vendors":  [
@@ -10652,8 +10612,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·飞龙岩牢狱·巨龙之路试炼：击败亡灵巨龙安苏掉落",
         "tags":  [
-                     "⚔️ 强力巨武/附伤",
-                     "🏆 通用毕业"
+                     "⚔️ 巨武毕业"
                  ],
         "gp":  1280,
         "coords":  "X: 634, Y: -989",
@@ -10713,7 +10672,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·利文顿入口：莎尔线人「弗格·德罗戈」购买（⚠️ 极大暗坑：靠近他时千万不能带「白毛塞伦涅线影心」，否则他会立刻永久消失！）",
         "tags":  [
-                     "🏹 弓弩/控场核心"
+
                  ],
         "gp":  1560,
         "vendors":  [
@@ -10743,7 +10702,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·利文顿马戏团：完成找小丑德里波斯任务奖励（或偷窃鲁克里修斯）",
         "tags":  [
-                     "🔥 火龙/射线毕业"
+                     "🔥 火龙术毕业"
                  ],
         "gp":  292,
         "coords":  "X: -82, Y: -30",
@@ -10766,8 +10725,8 @@ window.__BG3_CATALOG__ = [
         "tier":  "core",
         "isCore":  true,
         "tags":  [
-                     "🥋 武僧毕业/核心",
-                     "⚔️ 强力巨武/附伤"
+                     "🥋 武僧/徒手",
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  1600,
         "coords":  "X: 7, Y: -31",
@@ -10798,8 +10757,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·利文顿马戏团：偷阿卡比灯神戒指转盘进恐龙丛林",
         "tags":  [
-                     "🪨 投掷流必备",
-                     "⚔️ 强力巨武/附伤"
+                     "🪨 投掷流毕业"
                  ],
         "gp":  832,
         "coords":  "X: 39, Y: -23",
@@ -10847,8 +10805,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·利文顿马戏团：恐龙丛林背包拾取",
         "tags":  [
-                     "🏹 弓弩/控场核心",
-                     "⚔️ 强力巨武/附伤"
+                     "🏹 弓弩/控场",
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  192,
         "coords":  "X: -16, Y: -22",
@@ -11059,7 +11017,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·利文顿：慈爱神殿屋顶翼猫塔拉交易获取",
         "tags":  [
-                     "🪨 投掷流必备"
+
                  ],
         "gp":  36,
         "coords":  "X: -16, Y: -68",
@@ -11113,8 +11071,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·利文顿下方海岸走私洞穴宝箱",
         "tags":  [
-                     "🥋 武僧毕业/核心",
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  68,
         "coords":  "X: -10, Y: -18",
@@ -11145,7 +11102,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·利文顿：难民营旁莎尔线人「弗格·德罗戈」购买（⚠️ 极大暗坑：靠近他时千万不能带「白毛塞伦涅线影心」在队伍里，否则他会立刻永久消失！）",
         "tags":  [
-                     "❄️ 水电/冰龙术"
+
                  ],
         "gp":  192,
         "vendors":  [
@@ -11175,7 +11132,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·飞龙关：丹瑟隆的舞斧武器店（伊萨尔）购买",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  384,
         "coords":  "X: -10, Y: 144",
@@ -11212,8 +11169,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "利文顿·马戏团",
         "tags":  [
-                     "🪨 投掷流必备",
-                     "🪙 零元购/巧手"
+
                  ],
         "gp":  499,
         "spr":  [
@@ -11236,7 +11192,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·飞龙岩要塞：戈塔什房间/巴奈特精装宝箱",
         "tags":  [
-                     "🥋 武僧毕业/核心"
+
                  ],
         "gp":  240,
         "coords":  "X: -32, Y: 197",
@@ -11297,7 +11253,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·飞龙关军械库/利文顿征用谷仓：焰拳宝箱",
         "tags":  [
-                     "🔥 火龙/射线毕业"
+
                  ],
         "gp":  2880,
         "coords":  "X: -29, Y: 182",
@@ -11328,7 +11284,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·利文顿马戏团：鲁克里修斯携带",
         "tags":  [
-                     "💀 德鲁伊/死灵核心"
+                     "💀 召唤/死灵"
                  ],
         "gp":  307,
         "spells":  [
@@ -11358,8 +11314,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·利文顿：莎尔线人「弗格·德罗戈」隐藏商品（⚠️ 须先支开白毛影心防止商人跑路，再通过 DC18 游说查看隐藏货物或带黑暗法官影心直接解锁）",
         "tags":  [
-                     "🛡️ 防断专注/魔暗",
-                     "✨ 飞弹/法系毕业"
+
                  ],
         "gp":  1600,
         "vendors":  [
@@ -11448,7 +11403,7 @@ window.__BG3_CATALOG__ = [
         "tier":  "strong",
         "isCore":  false,
         "tags":  [
-                     "🏆 通用毕业"
+
                  ],
         "gp":  512,
         "coords":  "X: 7, Y: -31",
@@ -11479,7 +11434,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·利文顿敞怀神殿地下谋杀洞穴：水池边多洛或桌面拾取",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  480,
         "coords":  "X: 68, Y: -1018",
@@ -11568,8 +11523,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·飞龙关：丹瑟隆的舞斧武器店（伊萨尔）购买",
         "tags":  [
-                     "🥋 武僧毕业/核心",
-                     "⚔️ 强力巨武/附伤"
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  225,
         "coords":  "X: -10, Y: 144",
@@ -11629,7 +11583,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·利文顿：铁手侏儒隐藏洞穴商人「班布尔」购买",
         "tags":  [
-                     "🥋 武僧毕业/核心"
+
                  ],
         "gp":  450,
         "spells":  [
@@ -11666,7 +11620,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·利文顿：铁手侏儒隐藏洞穴商人「班布尔」购买",
         "tags":  [
-                     "🪙 零元购/巧手"
+
                  ],
         "gp":  499,
         "spr":  [
@@ -11695,7 +11649,7 @@ window.__BG3_CATALOG__ = [
         "tier":  "strong",
         "isCore":  false,
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  960,
         "coords":  "X: 7, Y: -31",
@@ -11770,7 +11724,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·利文顿：莎尔线人「弗格·德罗戈」隐藏商品（⚠️ 须先支开白毛影心防止商人跑路，再通过 DC18 游说查看隐藏货物或带黑暗法官影心直接解锁）",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  960,
         "vendors":  [
@@ -11817,7 +11771,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·飞龙关邮局（索德广场）屋顶：用任意魔法物品与盖尔的翼猫「塔拉」交换获取",
         "tags":  [
-                     "🧰 功能实用"
+
                  ],
         "gp":  192,
         "coords":  "X: -44, Y: -5",
@@ -11884,7 +11838,7 @@ window.__BG3_CATALOG__ = [
         "tier":  "strong",
         "isCore":  false,
         "tags":  [
-                     "⏳ 前期强力过渡"
+
                  ],
         "gp":  360,
         "coords":  "X: 7, Y: -31",
@@ -11915,7 +11869,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "利文顿·提夫林商店",
         "tags":  [
-                     "🥋 武僧毕业/核心"
+
                  ],
         "gp":  499,
         "spr":  [
@@ -11975,7 +11929,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·利文顿敞怀神殿二楼宿舍宝箱",
         "tags":  [
-                     "🥋 武僧毕业/核心"
+
                  ],
         "gp":  240,
         "coords":  "X: -92, Y: -1",
@@ -12029,7 +11983,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·飞龙关：丹瑟隆的舞斧武器店（伊萨尔）购买",
         "tags":  [
-                     "🏹 弓弩/控场核心"
+
                  ],
         "gp":  960,
         "coords":  "X: -10, Y: 144",
@@ -12059,7 +12013,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "利文顿·提夫林商店",
         "tags":  [
-                     "🧰 功能实用"
+
                  ],
         "gp":  360,
         "spells":  [
@@ -12142,7 +12096,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·飞龙关：丹瑟隆的舞斧武器店（伊萨尔）购买",
         "tags":  [
-                     "🥋 武僧毕业/核心"
+
                  ],
         "gp":  450,
         "coords":  "X: -10, Y: 144",
@@ -12209,7 +12163,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·飞龙关：丹瑟隆的舞斧武器店（伊萨尔）购买",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  1920,
         "coords":  "X: -10, Y: 144",
@@ -12388,8 +12342,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·希望之邸：闺房击败哈勒普掉落",
         "tags":  [
-                     "⚔️ 强力巨武/附伤",
-                     "🔥 火龙/射线毕业"
+                     "⚔️ 近战/附伤",
+                     "🥋 武僧/徒手"
                  ],
         "gp":  540,
         "coords":  "X: -6479, Y: 2993",
@@ -12421,7 +12375,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·谋杀裁判所：回响商人「阿巴兹加尔」购买（成亵渎刺客解锁，或善良线停审判对话偷受害者幽灵）",
         "tags":  [
-                     "🩸 暴击骰-1/刺客"
+                     "🩸 刺客/穿刺毕业"
                  ],
         "gp":  2662,
         "coords":  "X: -1263, Y: 512",
@@ -12452,7 +12406,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·下城区贾希拉家地下藏宝室桌面拾取",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  480,
         "coords":  "X: -1572, Y: 976",
@@ -12493,7 +12447,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·下城区会计事务所：高安 4 号金库拾取",
         "tags":  [
-                     "❄️ 水电/冰龙术"
+                     "❄️ 水电/冰龙流"
                  ],
         "gp":  624,
         "coords":  "X: -708, Y: 885",
@@ -12517,8 +12471,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·下城区：九号熔炉铁匠戴摩购买",
         "tags":  [
-                     "⚔️ 强力巨武/附伤",
-                     "🏹 弓弩/控场核心"
+                     "⚔️ 近战/附伤",
+                     "🏹 弓弩/控场"
                  ],
         "gp":  2080,
         "vendors":  [
@@ -12547,7 +12501,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·钢铁卫士铸造厂：击败泰坦守护者掉落",
         "tags":  [
-                     "🏹 弓弩/控场核心"
+
                  ],
         "gp":  1024,
         "coords":  "X: -1943, Y: 206",
@@ -12583,7 +12537,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·下城区：击杀「多洛」掉落 1 把；谋杀裁判所回响商人可买第 2 把（成亵渎刺客或停审判偷幽灵）",
         "tags":  [
-                     "🩸 暴击骰-1/刺客"
+                     "🩸 刺客/穿刺毕业"
                  ],
         "gp":  192,
         "vendors":  [
@@ -12625,7 +12579,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·希望之邸档案室/秘宝展厅拾取",
         "tags":  [
-                     "✨ 飞弹/法系毕业"
+                     "✨ 法系毕业"
                  ],
         "gp":  480,
         "coords":  "X: -6487, Y: 2939",
@@ -12674,7 +12628,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·下城区：救出万娜后洛拉任务奖励",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  1280,
         "spells":  [
@@ -12720,8 +12674,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·下城区：贾希拉宅邸地下室隐藏房间",
         "tags":  [
-                     "💀 德鲁伊/死灵核心",
-                     "🩺 辅助毕业/核心"
+
                  ],
         "gp":  140,
         "coords":  "X: -1578, Y: 978",
@@ -12752,8 +12705,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·卡扎多尔宫殿：击败卡扎多尔掉落",
         "tags":  [
-                     "🏆 通用毕业",
-                     "✨ 飞弹/法系毕业"
+                     "✨ 法系毕业",
+                     "🏆 通用毕业"
                  ],
         "gp":  480,
         "coords":  "X: -1595, Y: 279",
@@ -12777,7 +12730,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·希望之邸：救出希望后任务奖励",
         "tags":  [
-                     "🥋 武僧毕业/核心"
+                     "🥋 武僧毕业"
                  ],
         "gp":  960,
         "spr":  [
@@ -12800,8 +12753,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·下城区：巫术杂货铺拉玛吉斯塔下层按钮解谜",
         "tags":  [
-                     "✨ 飞弹/法系毕业",
-                     "❄️ 水电/冰龙术"
+                     "✨ 法系毕业",
+                     "❄️ 水电/冰龙流"
                  ],
         "gp":  640,
         "coords":  "X: 4975, Y: 711",
@@ -12862,7 +12815,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·下城区：菲尔格雷夫宅邸地下室神秘腐肉购买",
         "tags":  [
-                     "✨ 飞弹/法系毕业"
+                     "✨ 法系毕业"
                  ],
         "gp":  1800,
         "spr":  [
@@ -12892,7 +12845,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·下城区：魔鬼的小费赫尔希克解锁隐藏商品",
         "tags":  [
-                     "✨ 飞弹/法系毕业"
+                     "✨ 法系毕业"
                  ],
         "gp":  936,
         "vendors":  [
@@ -12921,7 +12874,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·下城区：巫术杂货铺拉玛吉斯塔下层传送解谜",
         "tags":  [
-                     "✨ 飞弹/法系毕业"
+                     "✨ 法系毕业"
                  ],
         "gp":  2880,
         "coords":  "X: 4965, Y: 700",
@@ -12945,7 +12898,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·谋杀审判所：击败沙洛佛克掉落",
         "tags":  [
-                     "🩸 暴击骰-1/刺客"
+                     "🩸 暴击骰-1/暗杀"
                  ],
         "gp":  1600,
         "spr":  [
@@ -12968,7 +12921,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·下城区魔鬼的小费：二楼赫尔希克宝箱撬锁拾取",
         "tags":  [
-                     "🧰 功能实用"
+
                  ],
         "gp":  2080,
         "coords":  "X: -33, Y: 21",
@@ -13029,8 +12982,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·下城区：菲尔格雷夫宅邸击败神秘腐肉掉落",
         "tags":  [
-                     "💀 德鲁伊/死灵核心",
-                     "✨ 飞弹/法系毕业"
+                     "💀 召唤/死灵",
+                     "✨ 飞弹/法系核心"
                  ],
         "gp":  480,
         "spr":  [
@@ -13053,8 +13006,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·下城区：巫术杂货铺罗兰/投影购买",
         "tags":  [
-                     "✨ 魔爆/戏法毕业",
-                     "🔥 火龙/射线毕业"
+                     "✨ 魔爆流毕业",
+                     "✨ 法系毕业"
                  ],
         "gp":  810,
         "vendors":  [
@@ -13083,7 +13036,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·谋杀裁判所：回响商人「阿巴兹加尔」购买（成亵渎刺客解锁，或善良线停审判对话偷受害者幽灵）",
         "tags":  [
-                     "🩸 暴击骰-1/刺客"
+                     "🩸 暴击骰-1/暗杀"
                  ],
         "gp":  288,
         "coords":  "X: -1263, Y: 512",
@@ -13149,8 +13102,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·飞龙关/下城区夏芮丝的爱抚二楼：推进沃斯与拉斐尔的联盟线并承诺取回俄耳甫斯之锤后由沃斯正常赠予（亦可在 Act 1 晋升之路邪道提前骗取）",
         "tags":  [
-                     "⚔️ 强力巨武/附伤",
-                     "🏆 通用毕业"
+                     "⚔️ 巨武毕业"
                  ],
         "gp":  1280,
         "alsoIn":  [
@@ -13190,7 +13142,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·巴尔神殿：击败奥林掉落",
         "tags":  [
-                     "🩸 暴击骰-1/刺客"
+                     "🩸 刺客/穿刺毕业"
                  ],
         "gp":  640,
         "spr":  [
@@ -13213,7 +13165,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·下城区巫术杂货铺：罗兰（或洛若坎投影）购买",
         "tags":  [
-                     "🥋 武僧毕业/核心"
+                     "🥋 武僧毕业"
                  ],
         "gp":  1600,
         "vendors":  [
@@ -13294,8 +13246,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·下城区：烟花店旁菲茨购买",
         "tags":  [
-                     "🩸 暴击骰-1/刺客",
-                     "🏹 弓弩/控场核心"
+                     "🏹 弓弩/控场",
+                     "🩸 暴击骰-1/暗杀"
                  ],
         "gp":  1800,
         "coords":  "X: -37, Y: -83",
@@ -13325,7 +13277,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区巫术杂货铺顶层塔：击败洛若坎掉落",
         "tags":  [
-                     "✨ 飞弹/法系毕业"
+
                  ],
         "gp":  1024,
         "vendors":  [
@@ -13361,7 +13313,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区巫术杂货铺顶层塔：击败洛若坎掉落",
         "tags":  [
-                     "✨ 飞弹/法系毕业"
+
                  ],
         "gp":  192,
         "vendors":  [
@@ -13421,7 +13373,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区公会大厅「粘手吉格斯」购买",
         "tags":  [
-                     "🩸 暴击骰-1/刺客"
+                     "🩸 暴击骰-1/暗杀"
                  ],
         "gp":  562,
         "spr":  [
@@ -13450,7 +13402,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·希望之邸：盗取俄耳甫斯之锤的档案室/击败拉斐尔战利品",
         "tags":  [
-                     "🛡️ 防断专注/魔暗",
+                     "🌑 魔暗/致盲流",
                      "🏆 通用毕业"
                  ],
         "gp":  562,
@@ -13520,7 +13472,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区谋杀裁判所：击败沙洛佛克或完成刺客试炼获得（巴尔神殿钥匙）",
         "tags":  [
-                     "🩸 暴击骰-1/刺客"
+
                  ],
         "gp":  120,
         "coords":  "X: -1543, Y: 263",
@@ -13544,7 +13496,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·谋杀裁判所：回响商人「阿巴兹加尔」购买（成亵渎刺客解锁，或善良线停审判对话偷受害者幽灵）",
         "tags":  [
-                     "🩸 暴击骰-1/刺客"
+
                  ],
         "gp":  540,
         "coords":  "X: -1263, Y: 512",
@@ -13581,7 +13533,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区菲尔格雷夫宅邸：向木乃伊商人「神秘腐肉」(Mystic Carrion) 购买（⚠️ 若提前帮斯伦博破坏其心脏罐开战则会失去商店，务必先买完再翻脸）",
         "tags":  [
-                     "💀 德鲁伊/死灵核心"
+                     "💀 德鲁伊毕业"
                  ],
         "gp":  1434,
         "vendors":  [
@@ -13611,7 +13563,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区卡扎多尔宫殿：击败卡扎多尔·扎尔掉落",
         "tags":  [
-                     "✨ 飞弹/法系毕业"
+
                  ],
         "gp":  480,
         "spells":  [
@@ -13641,7 +13593,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区「魔鬼的小费」商店：店主赫尔希克购买（解锁隐藏商店需说服或搜刮）",
         "tags":  [
-                     "💀 德鲁伊/死灵核心"
+                     "💀 召唤/死灵"
                  ],
         "gp":  68,
         "vendors":  [
@@ -13717,7 +13669,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·飞龙岩要塞：击败恩维尔·戈塔什掉落",
         "tags":  [
-                     "🏆 通用毕业"
+
                  ],
         "gp":  100,
         "spr":  [
@@ -13762,7 +13714,7 @@ window.__BG3_CATALOG__ = [
         "tier":  "strong",
         "isCore":  false,
         "tags":  [
-                     "❄️ 水电/冰龙术"
+
                  ],
         "gp":  480,
         "coords":  "X: -37, Y: -83",
@@ -13800,7 +13752,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区：菲尔格雷夫宅邸帮萨姆博消灭神秘腐肉奖励",
         "tags":  [
-                     "💀 德鲁伊/死灵核心"
+                     "💀 召唤/死灵"
                  ],
         "gp":  1000,
         "coords":  "X: 12, Y: -159",
@@ -13830,8 +13782,8 @@ window.__BG3_CATALOG__ = [
         "tier":  "strong",
         "isCore":  false,
         "tags":  [
-                     "🔥 火龙/射线毕业",
-                     "⚔️ 强力巨武/附伤"
+                     "🔥 火焰/灼热联动",
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  960,
         "coords":  "X: 366, Y: 940",
@@ -13900,7 +13852,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区巴尔神殿：击败奥林（嗜血）掉落",
         "tags":  [
-                     "🩸 暴击骰-1/刺客"
+
                  ],
         "gp":  640,
         "spells":  [
@@ -14141,8 +14093,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·谋杀裁判所：回响商人「阿巴兹加尔」购买（成亵渎刺客解锁，或善良线停审判对话偷受害者幽灵）",
         "tags":  [
-                     "🩸 暴击骰-1/刺客",
-                     "🏹 弓弩/控场核心"
+                     "🩸 刺客/穿刺毕业",
+                     "🏹 弓弩/控场"
                  ],
         "gp":  192,
         "vendors":  [
@@ -14171,7 +14123,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·谋杀裁判所：回响商人「阿巴兹加尔」购买（成亵渎刺客解锁，或善良线停审判对话偷受害者幽灵）",
         "tags":  [
-                     "🩸 暴击骰-1/刺客"
+                     "🩸 暴击骰-1/暗杀"
                  ],
         "gp":  307,
         "vendors":  [
@@ -14230,8 +14182,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区「魔鬼的小费」商店：店主赫尔希克购买（解锁隐藏商店需说服或搜刮）",
         "tags":  [
-                     "✨ 飞弹/法系毕业",
-                     "🔥 火龙/射线毕业"
+                     "✨ 飞弹/法系核心"
                  ],
         "gp":  702,
         "vendors":  [
@@ -14260,7 +14211,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区会计事务所：高安 1 号金库拾取",
         "tags":  [
-                     "✨ 飞弹/法系毕业"
+
                  ],
         "gp":  126,
         "coords":  "X: -708, Y: 859",
@@ -14284,7 +14235,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区风暴海岸圣所：大厅牧师商人处购买",
         "tags":  [
-                     "🩺 辅助毕业/核心"
+                     "🩺 辅助毕业"
                  ],
         "gp":  562,
         "coords":  "X: 107, Y: -22",
@@ -14321,7 +14272,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区鬼婆幸存者任务链奖励",
         "tags":  [
-                     "✨ 飞弹/法系毕业"
+
                  ],
         "gp":  192,
         "spells":  [
@@ -14376,7 +14327,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区贾希拉家地下藏宝室架子上拾取",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  480,
         "coords":  "X: -1572, Y: 976",
@@ -14400,8 +14351,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区下水道巴尔信徒伏击战：击败勒颈者卢克掉落",
         "tags":  [
-                     "🩸 暴击骰-1/刺客",
-                     "⚔️ 强力巨武/附伤"
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  292,
         "coords":  "X: -138, Y: 993",
@@ -14425,7 +14375,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区无言忏悔者（巴尔神殿外）购买",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  731,
         "coords":  "X: -157, Y: 941",
@@ -14462,7 +14412,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区水女王神殿：击败波涛使者女祭司掉落",
         "tags":  [
-                     "❄️ 水电/冰龙术"
+
                  ],
         "gp":  192,
         "spr":  [
@@ -14485,7 +14435,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区水女王神殿「为溺水者复仇」任务奖励（击杀或交出红锤）",
         "tags":  [
-                     "❄️ 水电/冰龙术"
+                     "❄️ 水电/冰龙流"
                  ],
         "gp":  608,
         "spells":  [
@@ -14641,7 +14591,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区谋杀裁判所：击败沙洛佛克·安切夫掉落",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  960,
         "spr":  [
@@ -14693,7 +14643,7 @@ window.__BG3_CATALOG__ = [
         "tier":  "strong",
         "isCore":  false,
         "tags":  [
-                     "🔥 火龙/射线毕业"
+                     "🔥 火龙术毕业"
                  ],
         "gp":  158,
         "coords":  "X: 415, Y: 995",
@@ -14805,7 +14755,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "下城区·九号熔炉戴摩",
         "tags":  [
-                     "🏆 通用毕业"
+
                  ],
         "gp":  1280,
         "vendors":  [
@@ -14864,7 +14814,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区下水道：击败狂热火法师艾利斯掉落",
         "tags":  [
-                     "🔥 火龙/射线毕业"
+
                  ],
         "gp":  72,
         "spr":  [
@@ -14917,7 +14867,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·终局星界棱镜/主脑之战：背叛君主路线可在主脑决战击杀君主搜刮；若让君主入队参战亦可直接使用/缴械获取",
         "tags":  [
-                     "✨ 飞弹/法系毕业"
+
                  ],
         "gp":  192,
         "spr":  [
@@ -14964,7 +14914,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区「魔鬼的小费」商店：店主赫尔希克购买（解锁隐藏商店需说服或搜刮）",
         "tags":  [
-                     "✨ 飞弹/法系毕业"
+
                  ],
         "gp":  528,
         "vendors":  [
@@ -15024,8 +14974,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "下城区·巫术杂货铺",
         "tags":  [
-                     "✨ 魔爆/戏法毕业",
-                     "🔥 火龙/射线毕业"
+                     "✨ 飞弹/法系核心"
                  ],
         "gp":  1012,
         "vendors":  [
@@ -15120,8 +15069,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区会计事务所：高安 7 号金库拾取",
         "tags":  [
-                     "🪙 零元购/巧手",
-                     "⏳ 前期强力过渡"
+                     "🪙 零元购/巧手"
                  ],
         "gp":  90,
         "coords":  "X: -724, Y: 869",
@@ -15152,7 +15100,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "下城区·巫术杂货铺",
         "tags":  [
-                     "✨ 飞弹/法系毕业"
+                     "💀 召唤/死灵"
                  ],
         "gp":  1024,
         "vendors":  [
@@ -15212,8 +15160,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·飞龙岩要塞：击败恩维尔·戈塔什搜刮（携带耐色石的手套）",
         "tags":  [
-                     "🥋 武僧毕业/核心",
-                     "✨ 飞弹/法系毕业"
+                     "🥋 武僧/徒手",
+                     "✨ 飞弹/法系核心"
                  ],
         "gp":  292,
         "coords":  "X: 584, Y: -736",
@@ -15244,7 +15192,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区卡扎多尔地牢（秘道下层 X: -1928, Y: 852）：用迷踪步跳到断桥下方，过 DC15 感知挖开土堆后解锁陷阱玫瑰木棺材拾取（⚠️ 注意炸弹/伤害陷阱）",
         "tags":  [
-                     "💀 德鲁伊/死灵核心"
+
                  ],
         "gp":  960,
         "coords":  "X: -1282, Y: 991",
@@ -15298,7 +15246,7 @@ window.__BG3_CATALOG__ = [
         "tier":  "strong",
         "isCore":  false,
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  480,
         "coords":  "X: 328, Y: 1002",
@@ -15326,8 +15274,8 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区风暴海岸圣所地下室：供奉神龛宝箱内偷窃（触发诅咒与反击）",
         "tags":  [
-                     "🩺 辅助毕业/核心",
-                     "❄️ 水电/冰龙术"
+                     "🩺 辅助毕业",
+                     "✨ 法系毕业"
                  ],
         "gp":  63,
         "coords":  "X: 802, Y: 1162",
@@ -15388,7 +15336,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区解放画家任务：菲尔格雷夫宅邸卡里翁宝箱拾取「驱散火炬」",
         "tags":  [
-                     "🧰 功能实用"
+
                  ],
         "gp":  144,
         "coords":  "X: 19, Y: -163",
@@ -15458,7 +15406,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区风暴海岸圣所：大厅牧师商人处购买",
         "tags":  [
-                     "🩺 辅助毕业/核心"
+                     "🩺 辅助/治疗"
                  ],
         "gp":  624,
         "coords":  "X: 107, Y: -22",
@@ -15519,7 +15467,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区风暴海岸圣所：大厅牧师商人处购买",
         "tags":  [
-                     "☀️ 光耀/残响流"
+
                  ],
         "gp":  768,
         "coords":  "X: 107, Y: -22",
@@ -15620,8 +15568,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区「魔鬼的小费」商店：店主赫尔希克购买（解锁隐藏商店需说服或搜刮）",
         "tags":  [
-                     "✨ 魔爆/戏法毕业",
-                     "✨ 飞弹/法系毕业"
+                     "✨ 飞弹/法系核心"
                  ],
         "gp":  864,
         "vendors":  [
@@ -15704,8 +15651,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区悲痛之邸：击败维康妮亚掉落",
         "tags":  [
-                     "💀 德鲁伊/死灵核心",
-                     "🛡️ 防断专注/魔暗"
+                     "🌑 魔暗/致盲流"
                  ],
         "gp":  1600,
         "spr":  [
@@ -15728,8 +15674,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区下水道/夏芮丝爱抚：百夫长沃斯赠送或掉落",
         "tags":  [
-                     "⏳ 前期强力过渡",
-                     "⚔️ 强力巨武/附伤"
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  624,
         "spells":  [
@@ -15759,8 +15704,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区光明会据点：吉斯洋基青年普塔里斯战斗掉落（曾把吉斯蛋卖给埃斯特时出现）",
         "tags":  [
-                     "🩺 辅助毕业/核心",
-                     "🧰 功能实用"
+
                  ],
         "gp":  210,
         "coords":  "X: -1278, Y: 247",
@@ -15820,7 +15764,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "全时期（10级牧师技能）：使用10级神圣干预「武装你的仆人」召唤获得",
         "tags":  [
-                     "🩺 辅助毕业/核心"
+                     "🩺 辅助/治疗"
                  ],
         "gp":  640,
         "spells":  [
@@ -15920,7 +15864,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区「拯救凡娜/鬼婆幸存者」任务：从老妇人梅丽娜/幸存者互助会领取奖励",
         "tags":  [
-                     "🏆 通用毕业"
+
                  ],
         "gp":  210,
         "spr":  [
@@ -15943,7 +15887,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区卡扎多尔宫殿：一楼维多利亚受诅咒尸体房间内华丽宝箱（⚠️ 暗坑陷阱：房间内维多利亚尸体自带永久高伤「吸取诅咒」光环，接近开箱极易暴毙，建议先远程搬走尸体或开回合速取）",
         "tags":  [
-                     "🏆 通用毕业"
+                     "🧰 功能实用"
                  ],
         "gp":  360,
         "coords":  "X: -1296, Y: 966",
@@ -15998,7 +15942,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区：拯救被鬼婆绑架的凡娜后，由母亲洛拉奖励",
         "tags":  [
-                     "🧰 功能实用"
+
                  ],
         "gp":  210,
         "coords":  "X: -56, Y: -92",
@@ -16034,7 +15978,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·钢铁王座/营地：高公爵乌尔德·雷文伽德穿戴",
         "tags":  [
-                     "🔥 火龙/射线毕业"
+
                  ],
         "gp":  6400,
         "spells":  [
@@ -16064,7 +16008,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·希望之邸：击败拉斐尔或解救希望后获得",
         "tags":  [
-                     "❄️ 水电/冰龙术"
+
                  ],
         "gp":  63,
         "coords":  "X: -6482, Y: 2919",
@@ -16088,7 +16032,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区无言忏悔者（巴尔神殿外小贩）购买",
         "tags":  [
-                     "💀 德鲁伊/死灵核心"
+                     "💀 德鲁伊毕业"
                  ],
         "gp":  1024,
         "coords":  "X: -157, Y: 941",
@@ -16166,7 +16110,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区解放画家任务：解决神秘卡里翁危机后获得最终版真驱散火炬",
         "tags":  [
-                     "⚔️ 强力巨武/附伤"
+
                  ],
         "gp":  144,
         "spr":  [
@@ -16220,7 +16164,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区风暴海岸圣所地下室：供奉神龛宝箱内偷窃（触发诅咒与反击）",
         "tags":  [
-                     "🧰 功能实用"
+
                  ],
         "gp":  307,
         "coords":  "X: 797, Y: 1155",
@@ -16251,7 +16195,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区简娜丝庄园：「解放画家」任务线驱散亡灵救下画家奥斯卡并促成（或劝离）简娜丝后获得奖励，亦可从简娜丝夫人身上扒窃",
         "tags":  [
-                     "🩺 辅助毕业/核心"
+
                  ],
         "gp":  70,
         "coords":  "X: -251, Y: -54",
@@ -16347,8 +16291,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  true,
         "source":  "Act 3·希望之邸档案室盗取（解除魔网封印）或在莎尔丝的爱抚与拉斐尔签订契约换取",
         "tags":  [
-                     "🏆 通用毕业",
-                     "⚔️ 强力巨武/附伤"
+                     "⚔️ 近战/附伤"
                  ],
         "gp":  2200,
         "coords":  "X: -6546, Y: 2920",
@@ -16379,7 +16322,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区钢铁卫士铸造厂：在铸造厂工作台集齐「钢铁卫士手臂 + 瞄准模块 + 卫士弩蓝图」合成打造",
         "tags":  [
-                     "🏹 弓弩/控场核心"
+
                  ],
         "gp":  1200,
         "spells":  [
@@ -16414,7 +16357,7 @@ window.__BG3_CATALOG__ = [
         "isCore":  false,
         "source":  "Act 3·下城区钢铁卫士铸造厂：一楼车间桌面上直接拾取",
         "tags":  [
-                     "🛡️ 防断专注/魔暗"
+                     "🌑 魔暗/致盲流"
                  ],
         "gp":  380,
         "coords":  "X: -275, Y: -133",

@@ -1,26 +1,32 @@
 {
-    "version":  "2.6.3",
-    "tag":  "v2.6.3",
+    "version":  "2.6.4",
+    "tag":  "v2.6.4",
     "releasedAt":  "2026-12-03",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "图鉴流派标签精准重构（无滥用）、重要度分级着色及螺壳舰卡门技巧",
-    "titleEn":  "Precision Catalog Tags (No Filler Bloat), Color-Coded Tier Filtering \u0026 Nautiloid Door-Block Cheese",
+    "title":  "流派毕业与普通过渡严格分层（宁缺毋滥），重要度恢复金/紫/蓝/绿/白独立着色筛选",
+    "titleEn":  "Strict BiS vs. Synergy Tags (No Filler Bloat) \u0026 Color-Coded Gold/Purple/Blue/Green/White Rarity Filter",
     "highlights":  [
-                       "**全面清理图鉴误标与废装滥标**：参考 Gatorix 全图鉴实测定位重标 568 件装备——整蛊假戒与无实战价值的白板/收集品不再硬加「前期过渡」标签；修正「守护之盾」「狩猎短弓」错标「光耀残响 / 召唤死灵」的问题，校回为真正的「⏳ 前期强力过渡」；「迷失之声护符」「密斯特拉的优雅」等归入「🧰 功能实用」，不再错归巧手。",
-                       "**细化 18 类流派毕业与特色功能标签**：按实际构筑用途区分「🏆 通用毕业」「📊 属性固定/永久」「🔥 火龙/射线毕业」「✨ 魔爆/戏法毕业」「🪨 投掷流必备」「🥋 武僧毕业/核心」「🩺 辅助毕业/核心」「🩸 暴击骰-1/刺客」「🪙 零元购/巧手」「🛡️ 防断专注/魔暗」等，筛选更准确。",
-                       "**装备重要度筛选与卡片徽章独立着色**：图鉴「重要度」筛选下拉菜单与每张装备卡片同步启用分色标识（琥珀金「核心必拿」、蓝紫「强力装备」、青绿「实用过渡」），不再混为一色；重要度下拉同步支持按非核心强力装与实用过渡装细选。",
-                       "**螺壳舰扎尔克补充开局拿箱子封门技巧**：Boss 战术手册「指挥官扎尔克」新增「开局先捡 2 个箱子，进驾驶舱触发 CG 前摆在门口堵死通路，将两只增援飞魔彻底卡在门外」的逃课要点。"
+                       "**流派毕业与普通装严格区分，宁缺毋滥**：彻底拆开「流派毕业」与「流派联动/前期过渡」标签；「黄金雏龙法杖」「地狱法袍」等不再误标火龙术毕业，真正保留仅少数公认终局毕业装携带毕业标记，其余普通/杂项装备保持留白（全表 376 件留白，不强行凑数）。",
+                       "**移除非核心装备多余「强力装备」角标**：听取反馈去掉蓝/紫/绿装标题旁泛滥的「强力装备」「实用过渡」小标签，装备卡片标题恢复清爽，仅核心必拿装备保留金色「核心」标识。",
+                       "**重要度筛选升级「金/紫/蓝/绿/白」五色直选**：在原有「全部重要度 / 仅看核心必拿 / 核心+蓝紫金强力」基础上，新增「金装 · 传说」「紫装 · 珍奇」「蓝装 · 精良」「绿装 · 罕见」「白装 · 普通」独立筛选，下拉每项均配有对应品质圆点与文字高亮。"
                    ],
     "highlightsEn":  [
-                         "**Precision Catalog Tag Overhaul (Zero Junk Bloat)**: Recalibrated all 568 items—stripped filler tags from gag rings and plain white items, fixed bogus Radiant/Necro tags on Safeguard Shield \u0026 Hunting Shortbow back to Strong Early Gear, and categorized exploration items like Amulet of Lost Voices and Mystra\u0027s Grace cleanly under Utility Tool.",
-                         "**18 Specific BiS, Mechanic \u0026 Utility Tags**: Split generic buckets into actionable player-table roles (`General BiS`, `Fixed Stat / Perma`, `Fire Sorc BiS`, `EB / Cantrip BiS`, `Throw Core / BiS`, `Monk BiS / Core`, `Support / Heal BiS`, `Crit -1 / Assassin`, `Pickpocket / Stealth`, `Conc / Darkness`, etc.).",
-                         "**Color-Coded Tier Filter \u0026 Card Badges**: Added distinct per-tier color dots in the Importance dropdown and color-differentiated badges on item cards (`Core BiS` gold, `Strong` indigo-violet, `Utility / Early` teal) across dark \u0026 light themes.",
-                         "**Commander Zhalk 2-Chest Door-Block Trick**: Added the Prologue Nautiloid prep \u0026 execution reminder to grab 2 chests early and barricade the helm doorway before the cutscene so Cambion reinforcements stay locked outside."
+                         "**Strict BiS vs. Synergy Tags (Quality Over Quantity)**: Separated true endgame BiS tags from build-synergy and early-game staples; removed misleading Fire Sorc BiS / Early tags from filler gear like Gold Wyrmling Staff and Helldusk/Infernal filler robes, leaving 376 plain items cleanly untagged.",
+                         "**Removed Cluttered Card Tier Badges**: Stripped the noisy purple/teal Strong Gear \u0026 Utility card pills from item headers—only Core Must-Have items keep the gold Core badge.",
+                         "**Added Individual Gold / Purple / Blue / Green / White Rarity Filters**: Kept the original 3 Importance options and added dedicated color-coded options for Legendary (Gold), Very Rare (Purple), Rare (Blue), Uncommon (Green), and Common (White)."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.6.3",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.6.3/bg3-save-workbench-v2.6.3-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.6.4",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.6.4/bg3-save-workbench-v2.6.4-win.zip",
     "history":  [
+                    {
+                        "version":  "2.6.4",
+                        "date":  "2026-12-03",
+                        "title":  "流派毕业与普通过渡严格分层（宁缺毋滥），重要度恢复金/紫/蓝/绿/白独立着色筛选",
+                        "titleEn":  "Strict BiS vs. Synergy Tags (No Filler Bloat) \u0026 Color-Coded Gold/Purple/Blue/Green/White Rarity Filter",
+                        "summary":  "严格区分流派毕业与普通过渡标签并清理泛滥标注，移除卡片多余「强力装备」角标，并在重要度筛选加入金/紫/蓝/绿/白五色直选。",
+                        "summaryEn":  "Separated strict BiS tags from synergy/early gear (376 plain items kept clean), removed noisy card tier badges, and added Gold/Purple/Blue/Green/White rarity options to the Importance filter."
+                    },
                     {
                         "version":  "2.6.3",
                         "date":  "2026-12-03",
@@ -233,18 +239,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  667455,
-                      "sha256":  "8212ed658a8af75001754429c31ec95e3b31195b07882a542fbb8f4018f3c7f9"
+                      "size":  667444,
+                      "sha256":  "7322dc530337f4db8a5d2b351f6dfd6bce2607019d59772d01419a070183283a"
                   },
                   {
                       "path":  "README.md",
                       "size":  14702,
-                      "sha256":  "0689a3e6bbf6345aafbcc140367b4bef8741c0f468a3da442c07a0269dd8f295"
+                      "sha256":  "f84aaf1254eb4caadce779ecc27679ff9e719373d68858e1f474947a6ef73d83"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  13875,
-                      "sha256":  "4794a82dfa9980f40d5b8ea3b1c75905aff3e5a10e71ab9d47114891e05f079b"
+                      "sha256":  "1eebad4564a3210273aeea64a0e47b2f589d11ff37f93757adea5fad3c1fb871"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
@@ -278,8 +284,8 @@
                   },
                   {
                       "path":  "data/catalog.js",
-                      "size":  687413,
-                      "sha256":  "e62cb823e4a19487a70ffbeedf3f5a33163da2dc214082914ab848c1f670cb45"
+                      "size":  676760,
+                      "sha256":  "55f9e8568fb6a566e2bb7d53b97acfe8aa7890bdb5a8dad1fa5a908dc589e38e"
                   },
                   {
                       "path":  "data/demo_snapshot.js",
@@ -303,18 +309,18 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  1196706,
-                      "sha256":  "50606d45f21a776fc376e59719ebcf5733666b42893cd0c1fdc20f10a5837066"
+                      "size":  1198155,
+                      "sha256":  "5932d9f3c16289a04d3fb792ef8c1697bb59636cb0a08153b09fab3d51a81ce0"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  1196680,
-                      "sha256":  "e619edb767481ab620c73f19c2ae4f83f65b98706098f6ec45b203f6722e54d9"
+                      "size":  1198129,
+                      "sha256":  "3bd27cd152fb276e87b261a20aab07eb355523ddd91e94bc2eb157ad41cd3825"
                   },
                   {
                       "path":  "data/item_catalog.json",
-                      "size":  687387,
-                      "sha256":  "e58eb5d2d9be4066b1ccf5ccafa3be8bde0316261d10dfab376d4ff5eff0ed84"
+                      "size":  676734,
+                      "sha256":  "6c832837d88ed64dcc626f139f2575f9f9792dc07c874210eae97fc5c856eeb8"
                   },
                   {
                       "path":  "data/items_sprite.jpg",

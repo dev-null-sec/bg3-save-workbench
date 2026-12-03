@@ -9,16 +9,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.6.3"></script>
-  <script src="data/guide_checklist.js?v=2.6.3"></script>
-  <script src="data/builds_db.js?v=2.6.3"></script>
-  <script src="data/quest_guides.js?v=2.6.3"></script>
-  <script src="data/achievements.js?v=2.6.3"></script>
-  <script src="data/maps_meta.js?v=2.6.3"></script>
-  <script src="data/story_romance.js?v=2.6.3"></script>
-  <script src="data/i18n_en.js?v=2.6.3"></script>
-  <script src="data/version.js?v=2.6.3"></script>
-  <script src="data/demo_snapshot.js?v=2.6.3"></script>
+  <script src="data/catalog.js?v=2.6.4"></script>
+  <script src="data/guide_checklist.js?v=2.6.4"></script>
+  <script src="data/builds_db.js?v=2.6.4"></script>
+  <script src="data/quest_guides.js?v=2.6.4"></script>
+  <script src="data/achievements.js?v=2.6.4"></script>
+  <script src="data/maps_meta.js?v=2.6.4"></script>
+  <script src="data/story_romance.js?v=2.6.4"></script>
+  <script src="data/i18n_en.js?v=2.6.4"></script>
+  <script src="data/version.js?v=2.6.4"></script>
+  <script src="data/demo_snapshot.js?v=2.6.4"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -3039,7 +3039,7 @@
                             <svg width="15" height="15" viewBox="0 0 24 24" :fill="it.isCore ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                           </button>
                           <span :class="'rarity-' + (it.rarity || 'Common')" style="font-weight:700;font-size:14.5px;line-height:1.25;">{{ LItemName(it) }}</span>
-                          <span v-if="getItemTierBadge(it)" class="ui-pill" :class="getItemTierBadge(it).cls">{{ getItemTierBadge(it).label }}</span>
+                          <span v-if="it.isCore" class="ui-pill ui-pill-core">{{ t('coreTag', '核心') }}</span>
                           <span v-if="it._routeTag" class="ui-pill" :class="'ui-pill-' + (it._routeType || 'warning')">{{ LRouteTag(it._routeTag) }}</span>
                         </div>
                         <div class="item-card-right">
@@ -3154,7 +3154,7 @@
                               <svg width="15" height="15" viewBox="0 0 24 24" :fill="it.isCore ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                             </button>
                             <span :class="'rarity-' + (it.rarity || 'Common')" style="font-weight:700;font-size:14.5px;line-height:1.25;">{{ LItemName(it) }}</span>
-                            <span v-if="getItemTierBadge(it)" class="ui-pill" :class="getItemTierBadge(it).cls">{{ getItemTierBadge(it).label }}</span>
+                            <span v-if="it.isCore" class="ui-pill ui-pill-core">{{ t('coreTag', '核心') }}</span>
                           </div>
                           <div class="item-card-right">
                             <span v-if="it.gp" class="ui-pill ui-pill-gp tabular notranslate" translate="no">{{ it.gp }} gp</span>
@@ -5578,7 +5578,7 @@
                 <svg width="15" height="15" viewBox="0 0 24 24" :fill="detailModalItem.isCore ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               </button>
               <span :class="'rarity-' + (detailModalItem.rarity || 'Common')" style="font-weight:700;font-size:16px;line-height:1.25;">{{ LItemName(detailModalItem) }}</span>
-              <span v-if="getItemTierBadge(detailModalItem)" class="ui-pill" :class="getItemTierBadge(detailModalItem).cls">{{ getItemTierBadge(detailModalItem).label }}</span>
+              <span v-if="detailModalItem.isCore" class="ui-pill ui-pill-core">{{ t('coreTag', '核心') }}</span>
             </div>
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px;font-size:12px;color:var(--tx-muted);" class="notranslate" translate="no">
               <span class="ui-pill ui-pill-slot" style="padding:1px 6px;font-size:10.5px;">{{ LSlot(detailModalItem.slot) }}</span>
@@ -6335,7 +6335,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.6.3";
+  const APP_FALLBACK_VERSION = "2.6.4";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -6357,28 +6357,38 @@
     { name: "散打武僧 (点杀)", role: "散打盗僧 (8/9散打 + 3/4贼)", buildId: "tb_oh_monk", slots: {} }
   ]);
   const DEFAULT_TAGS = [
-    "🏆 通用毕业", "📊 属性固定/永久",
-    "🔥 火龙/射线毕业", "✨ 魔爆/戏法毕业", "✨ 飞弹/法系毕业",
-    "🪨 投掷流必备", "🥋 武僧毕业/核心", "☀️ 光耀/残响流", "🩺 辅助毕业/核心",
-    "❄️ 水电/冰龙术", "🩸 暴击骰-1/刺客", "🏹 弓弩/控场核心", "⚔️ 强力巨武/附伤",
-    "💀 德鲁伊/死灵核心", "🛡️ 防断专注/魔暗", "🪙 零元购/巧手", "🧰 功能实用", "⏳ 前期强力过渡"
+    "🏆 通用毕业", "🔥 火龙术毕业", "✨ 魔爆流毕业", "✨ 法系毕业",
+    "🪨 投掷流毕业", "🥋 武僧毕业", "🩺 辅助毕业", "💀 德鲁伊毕业",
+    "⚔️ 巨武毕业", "🩸 刺客/穿刺毕业",
+    "📊 属性固定/永久", "🪨 投掷流必备", "✨ 飞弹/法系核心", "🔥 火焰/灼热联动",
+    "❄️ 水电/冰龙流", "☀️ 光耀/残响流", "🥋 武僧/徒手", "🩺 辅助/治疗",
+    "🩸 暴击骰-1/暗杀", "🏹 弓弩/控场", "⚔️ 近战/附伤", "💀 召唤/死灵",
+    "🌑 魔暗/致盲流", "🪙 零元购/巧手", "🧰 功能实用", "⏳ 前期强力过渡"
   ];
   const TAG_TONE_MAP = {
     "🏆 通用毕业": "bis",
+    "🔥 火龙术毕业": "fire",
+    "✨ 魔爆流毕业": "gish",
+    "✨ 法系毕业": "arcane",
+    "🪨 投掷流毕业": "throw",
+    "🥋 武僧毕业": "monk",
+    "🩺 辅助毕业": "support",
+    "💀 德鲁伊毕业": "summon",
+    "⚔️ 巨武毕业": "melee",
+    "🩸 刺客/穿刺毕业": "crit",
     "📊 属性固定/永久": "stat",
-    "🔥 火龙/射线毕业": "fire",
-    "✨ 魔爆/戏法毕业": "gish",
-    "✨ 飞弹/法系毕业": "arcane",
     "🪨 投掷流必备": "throw",
-    "🥋 武僧毕业/核心": "monk",
+    "✨ 飞弹/法系核心": "arcane",
+    "🔥 火焰/灼热联动": "fire",
+    "❄️ 水电/冰龙流": "storm",
     "☀️ 光耀/残响流": "radiant",
-    "🩺 辅助毕业/核心": "support",
-    "❄️ 水电/冰龙术": "storm",
-    "🩸 暴击骰-1/刺客": "crit",
-    "🏹 弓弩/控场核心": "ranged",
-    "⚔️ 强力巨武/附伤": "melee",
-    "💀 德鲁伊/死灵核心": "summon",
-    "🛡️ 防断专注/魔暗": "dark",
+    "🥋 武僧/徒手": "monk",
+    "🩺 辅助/治疗": "support",
+    "🩸 暴击骰-1/暗杀": "crit",
+    "🏹 弓弩/控场": "ranged",
+    "⚔️ 近战/附伤": "melee",
+    "💀 召唤/死灵": "summon",
+    "🌑 魔暗/致盲流": "dark",
     "🪙 零元购/巧手": "stealth",
     "🧰 功能实用": "util",
     "⏳ 前期强力过渡": "early",
@@ -6400,21 +6410,21 @@
     if (!tag) return "early";
     if (TAG_TONE_MAP[tag]) return TAG_TONE_MAP[tag];
     if (/属性|永久|Fixed|Perma/i.test(tag)) return "stat";
-    if (/火|焰|射线|Fire/i.test(tag)) return "fire";
+    if (/火|焰|灼热|Fire|Heat/i.test(tag)) return "fire";
     if (/魔爆|戏法|EB|Cantrip/i.test(tag)) return "gish";
     if (/飞弹|法系|敏锐|Arcane|Caster/i.test(tag)) return "arcane";
     if (/辅助|治疗|Heal|Support/i.test(tag)) return "support";
-    if (/雷|冰|水电|Storm|Frost/i.test(tag)) return "storm";
+    if (/水电|冰|雷|Storm|Frost/i.test(tag)) return "storm";
     if (/光耀|残响|Radiant|Reverb/i.test(tag)) return "radiant";
-    if (/暴击|穿刺|刺客|Crit|Assassin/i.test(tag)) return "crit";
-    if (/巨武|附伤|近战|Melee|Rider/i.test(tag)) return "melee";
-    if (/专注|魔暗|Darkness|Conc/i.test(tag)) return "dark";
+    if (/暴击|穿刺|刺客|暗杀|Crit|Assassin|Pierc/i.test(tag)) return "crit";
+    if (/巨武|附伤|近战|Melee|GWM|Rider/i.test(tag)) return "melee";
+    if (/魔暗|致盲|专注|Darkness|Blind|Conc/i.test(tag)) return "dark";
     if (/弓|弩|控场|Ranged|Control/i.test(tag)) return "ranged";
     if (/零元购|巧手|潜行|Stealth|Pickpocket/i.test(tag)) return "stealth";
     if (/投掷|蛮|Throw/i.test(tag)) return "throw";
     if (/武僧|徒手|Monk/i.test(tag)) return "monk";
     if (/德鲁伊|死灵|召唤|Druid|Necro|Summon/i.test(tag)) return "summon";
-    if (/通用毕业|万金油|BiS/i.test(tag)) return "bis";
+    if (/通用毕业|万金油|Universal BiS/i.test(tag)) return "bis";
     if (/功能|实用|探索|Utility/i.test(tag)) return "util";
     return "early";
   }
@@ -8325,18 +8335,21 @@
       );
 
       const tierFilterOptions = computed(() => [
-        { label: t("tierAllLabel", "全部重要度"), value: "ALL", color: "#94a3b8" },
-        { label: t("tierCoreLabel", "仅看核心必拿"), value: "CORE", color: "#f59e0b" },
-        { label: t("tierStrongLabel", "核心 + 蓝/紫/金强力"), value: "STRONG", color: "#a78bfa" },
-        { label: t("tierStrongOnlyLabel", "仅看蓝/紫/金非核心强力"), value: "STRONG_ONLY", color: "#818cf8" },
-        { label: t("tierTransitionLabel", "实用/强力过渡装"), value: "TRANSITION", color: "#2dd4bf" },
-        { label: t("tierNormalLabel", "普通/收藏品"), value: "NORMAL", color: "#64748b" }
+        { label: t("tierAllLabel", "全部重要度"), value: "ALL", color: "#94a3b8", lightColor: "#64748b" },
+        { label: t("tierCoreLabel", "仅看核心必拿"), value: "CORE", color: "#f59e0b", lightColor: "#b45309" },
+        { label: t("tierStrongLabel", "核心 + 蓝/紫/金强力"), value: "STRONG", color: "#a78bfa", lightColor: "#7c3aed" },
+        { label: t("tierRarityGold", "金装 · 传说 (Legendary)"), value: "RARITY_Legendary", color: "#f0bc52", lightColor: "#b4690e" },
+        { label: t("tierRarityPurple", "紫装 · 珍奇 (VeryRare)"), value: "RARITY_VeryRare", color: "#eb74c7", lightColor: "#a21caf" },
+        { label: t("tierRarityBlue", "蓝装 · 精良 (Rare)"), value: "RARITY_Rare", color: "#60a5fa", lightColor: "#2563eb" },
+        { label: t("tierRarityGreen", "绿装 · 罕见 (Uncommon)"), value: "RARITY_Uncommon", color: "#4ade80", lightColor: "#15803d" },
+        { label: t("tierRarityWhite", "白装 · 普通 (Common)"), value: "RARITY_Common", color: "#e2e6ee", lightColor: "#475569" }
       ]);
       function renderTierLabel(option) {
-        const c = option && option.color ? option.color : "#94a3b8";
+        const c = (isLightTheme.value && option && option.lightColor) ? option.lightColor : (option && option.color ? option.color : "#94a3b8");
+        const isColored = option && option.value && option.value !== "ALL";
         return h("span", { style: "display:inline-flex;align-items:center;gap:7px;" }, [
-          h("span", { style: `width:8px;height:8px;border-radius:50%;background:${c};flex-shrink:0;` }),
-          h("span", { style: option && option.value && option.value !== "ALL" ? `color:${isLightTheme.value ? "inherit" : c};font-weight:600;` : "" }, option.label)
+          h("span", { style: `width:8px;height:8px;border-radius:50%;background:${c};flex-shrink:0;border:1px solid rgba(128,128,128,0.28);` }),
+          h("span", { style: isColored ? `color:${c};font-weight:600;` : "" }, option.label)
         ]);
       }
       function renderTagLabel(option) {
@@ -8347,22 +8360,11 @@
           h("span", null, option.label)
         ]);
       }
-      function getItemTierBadge(it) {
-        if (!it) return null;
-        if (it.isCore) return { cls: "ui-tier-core", label: t("tierPillCore", "核心必拿") };
-        if (["Legendary", "VeryRare", "Rare"].includes(it.rarity)) return { cls: "ui-tier-strong", label: t("tierPillStrong", "强力装备") };
-        if (it.rarity === "Uncommon" && Array.isArray(it.tags) && it.tags.length > 0) return { cls: "ui-tier-util", label: t("tierPillUtil", "实用过渡") };
-        return null;
-      }
       function matchesTierFilter(it, tierVal) {
         if (!tierVal || tierVal === "ALL") return true;
-        const isStrongRarity = ["Legendary", "VeryRare", "Rare"].includes(it.rarity);
-        const hasMeaningfulTag = Array.isArray(it.tags) && it.tags.length > 0;
         if (tierVal === "CORE") return !!it.isCore;
-        if (tierVal === "STRONG") return !!it.isCore || isStrongRarity;
-        if (tierVal === "STRONG_ONLY") return !it.isCore && isStrongRarity;
-        if (tierVal === "TRANSITION") return !it.isCore && it.rarity === "Uncommon" && hasMeaningfulTag;
-        if (tierVal === "NORMAL") return !it.isCore && !isStrongRarity && !(it.rarity === "Uncommon" && hasMeaningfulTag);
+        if (tierVal === "STRONG") return !!it.isCore || ["Legendary", "VeryRare", "Rare"].includes(it.rarity);
+        if (tierVal.startsWith("RARITY_")) return it.rarity === tierVal.slice(7);
         return true;
       }
 
@@ -11935,7 +11937,7 @@
         currentSaveActLabel, questStats, missedSideQuests, missedScopeLabel, filteredMissedQuests, msFilter, activeBuildIdx,
         diffPathA, diffPathB, diffLoading, diffResult, invOwner, invSearch, invScope, invSlotFilter, invTagFilter, invCoreOnly, invViewMode, invCounts, invColumns,
         modal, subHeaderText, connTagType, connPillText, saveOptions, partySubregion,
-        overviewStats, actSummaryList, regionFilterOptions, tagFilterOptions, tierFilterOptions, renderTierLabel, renderTagLabel, getItemTierBadge,
+        overviewStats, actSummaryList, regionFilterOptions, tagFilterOptions, tierFilterOptions, renderTierLabel, renderTagLabel,
         slotFilterOptions, ownFilterOptions, regionEditOptions, allAvailableTags,
         filteredCatalog, filteredStats, vendorStats, groupedCatalog, evaluatedGates, vendorGroups, filteredQuests, hasActiveFilter, resetCatalogFilters, toggleFilterBdOnly,
         milestoneData, filteredMilestones,
