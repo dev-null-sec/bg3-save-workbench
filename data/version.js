@@ -1,20 +1,28 @@
 window.__BG3_VERSION__ = {
-    "version":  "2.6.5",
-    "tag":  "v2.6.5",
+    "version":  "2.6.6",
+    "tag":  "v2.6.6",
     "releasedAt":  "2026-12-03",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "修复图鉴「按商人浏览」下地区筛选不生效的问题",
-    "titleEn":  "Fixed Region Filter Not Applying to the By-Vendor Catalog View",
+    "title":  "更新在线预览示例荣誉存档至最新进度（第一幕 · 15 小时 27 分）",
+    "titleEn":  "Updated Online Demo Honour Save to Latest Act 1 Progress (15h 27m)",
     "highlights":  [
-                       "**修复商人视图地区筛选失效**：在装备图鉴切换为「按商人浏览」后，选择「地区」筛选（如翠绿林地、散塔林会、幽暗地域、终焉光芒、月出之塔、利文顿、下城区等）现在会精准只保留对应地区的商人及其商品清单。"
+                       "**线上示例存档同步升级**：将网页在线体验默认示例荣誉存档更新至最新第一幕实战进度（全队 5 级、64 件知名装备入库、65 条任务记录及完整最新截图缩略图，同样保持只读脱敏）。"
                    ],
     "highlightsEn":  [
-                         "**Region Filter Now Applies to Vendor View**: Selecting any region filter (Emerald Grove, Zhentarim, Underdark, Last Light Inn, Moonrise Towers, Rivington, Lower City, etc.) in By-Vendor mode now accurately narrows down both merchants and their stock."
+                         "**Updated Online Demo Save**: Refreshed the static GitHub Pages demo Honour save to the latest Act 1 run snapshot (Level 5 party, 64 cataloged items, 65 tracked quests, and updated thumbnail, with local file paths stripped)."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.6.5",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.6.5/bg3-save-workbench-v2.6.5-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.6.6",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.6.6/bg3-save-workbench-v2.6.6-win.zip",
     "history":  [
+                    {
+                        "version":  "2.6.6",
+                        "date":  "2026-12-03",
+                        "title":  "更新在线预览示例荣誉存档至最新进度（第一幕 · 15 小时 27 分）",
+                        "titleEn":  "Updated Online Demo Honour Save to Latest Act 1 Progress (15h 27m)",
+                        "summary":  "同步刷新线上静态体验用的示例荣誉存档快照至最新第一幕 15 小时 27 分进度。",
+                        "summaryEn":  "Updated the online demo Honour Mode save snapshot to the latest 15h 27m Act 1 progress."
+                    },
                     {
                         "version":  "2.6.5",
                         "date":  "2026-12-03",

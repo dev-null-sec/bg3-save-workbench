@@ -1,20 +1,28 @@
 {
-    "version":  "2.6.5",
-    "tag":  "v2.6.5",
+    "version":  "2.6.6",
+    "tag":  "v2.6.6",
     "releasedAt":  "2026-12-03",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "修复图鉴「按商人浏览」下地区筛选不生效的问题",
-    "titleEn":  "Fixed Region Filter Not Applying to the By-Vendor Catalog View",
+    "title":  "更新在线预览示例荣誉存档至最新进度（第一幕 · 15 小时 27 分）",
+    "titleEn":  "Updated Online Demo Honour Save to Latest Act 1 Progress (15h 27m)",
     "highlights":  [
-                       "**修复商人视图地区筛选失效**：在装备图鉴切换为「按商人浏览」后，选择「地区」筛选（如翠绿林地、散塔林会、幽暗地域、终焉光芒、月出之塔、利文顿、下城区等）现在会精准只保留对应地区的商人及其商品清单。"
+                       "**线上示例存档同步升级**：将网页在线体验默认示例荣誉存档更新至最新第一幕实战进度（全队 5 级、64 件知名装备入库、65 条任务记录及完整最新截图缩略图，同样保持只读脱敏）。"
                    ],
     "highlightsEn":  [
-                         "**Region Filter Now Applies to Vendor View**: Selecting any region filter (Emerald Grove, Zhentarim, Underdark, Last Light Inn, Moonrise Towers, Rivington, Lower City, etc.) in By-Vendor mode now accurately narrows down both merchants and their stock."
+                         "**Updated Online Demo Save**: Refreshed the static GitHub Pages demo Honour save to the latest Act 1 run snapshot (Level 5 party, 64 cataloged items, 65 tracked quests, and updated thumbnail, with local file paths stripped)."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.6.5",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.6.5/bg3-save-workbench-v2.6.5-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.6.6",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.6.6/bg3-save-workbench-v2.6.6-win.zip",
     "history":  [
+                    {
+                        "version":  "2.6.6",
+                        "date":  "2026-12-03",
+                        "title":  "更新在线预览示例荣誉存档至最新进度（第一幕 · 15 小时 27 分）",
+                        "titleEn":  "Updated Online Demo Honour Save to Latest Act 1 Progress (15h 27m)",
+                        "summary":  "同步刷新线上静态体验用的示例荣誉存档快照至最新第一幕 15 小时 27 分进度。",
+                        "summaryEn":  "Updated the online demo Honour Mode save snapshot to the latest 15h 27m Act 1 progress."
+                    },
                     {
                         "version":  "2.6.5",
                         "date":  "2026-12-03",
@@ -244,17 +252,17 @@
                   {
                       "path":  "index.html",
                       "size":  668769,
-                      "sha256":  "63f965bc9410ee3312fedafcc3dfb1b046b24f2069320843860cb499189b9400"
+                      "sha256":  "68d1040e42bfc333213efceb71c233679182c1c89612b246f0e59c6679ccc635"
                   },
                   {
                       "path":  "README.md",
                       "size":  14702,
-                      "sha256":  "f329ca76c0cead6e14e45ad40f7f0676456e80394d483e3b2257f8e38fbeee26"
+                      "sha256":  "09d2163a93ebecc057f85f6d536df5d8b5c77979dd125cd6703e359c579133a3"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  13875,
-                      "sha256":  "0f8b73d9ac0675790f736a08153fb1ebc416b79827dd62fd05688700d3b14c25"
+                      "sha256":  "bd9b6f835ca297ce5457505c6a9d232536a9226c0e55a22270e170647b140a7e"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
@@ -289,12 +297,12 @@
                   {
                       "path":  "data/catalog.js",
                       "size":  676760,
-                      "sha256":  "55f9e8568fb6a566e2bb7d53b97acfe8aa7890bdb5a8dad1fa5a908dc589e38e"
+                      "sha256":  "ff93d2cb553c9f082f9461b9156a9316b53af95390eb2b8636dfc24cde3bce6f"
                   },
                   {
                       "path":  "data/demo_snapshot.js",
-                      "size":  354059,
-                      "sha256":  "ec67154eb84832947ae7f80f987b12c7eb4f39c46064d739e619e4dcda7aef8e"
+                      "size":  403329,
+                      "sha256":  "129f95e27c68be9c17a7956c89afbbc79984bad075621b59fd7949b4ee128261"
                   },
                   {
                       "path":  "data/game_dict.json",
