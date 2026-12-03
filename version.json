@@ -1,24 +1,32 @@
 {
-    "version":  "2.7.1",
-    "tag":  "v2.7.1",
-    "releasedAt":  "2026-12-03",
+    "version":  "2.7.2",
+    "tag":  "v2.7.2",
+    "releasedAt":  "2026-12-04",
     "requiresFullZip":  false,
-    "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "叠层与剩余回合机制词条校对及狂怒装备实测备注",
-    "titleEn":  "Corrected Turn-Stacking Condition Rules, Scaling vs Threshold Distinction \u0026 Wrath Gear Notes",
+    "minOnlineUpdateVersion":  "2.1.2",
+    "title":  "长休队列优先级与触发顺序修复、跨幕任务阶段识别及流派筛选修复",
+    "titleEn":  "Camp-night queue order fix, multi-act quest stage tracking \u0026 tag filter fix",
     "highlights":  [
-                       "**修正原版叠层与剩余回合机制误写**：对照游戏实测规则修正《手酸臂软》（任意攻击结束后清空全部层数而非未命中掉 1 层）、《精神疲劳》（实效上限 7 回合而非 5 层）以及《残响》对雷鸣免疫生效规则的自相矛盾。",
-                       "**区分等比缩放与阈值引爆类状态说明**：在机制速查核心法则条与《狂怒》《闪电充能》《导力》《亢奋》《覆霜》《灼热》浮窗内，拆清「剩余回合等比缩放」与「固定效果仅作引爆计数」两类机制，消除《狂怒》2 回合与最高 +7 的阅读歧义，并补全 0 伤不触发导力反冲及亢奋 5 回合上限。",
-                       "**补充《狂怒》装备官方文本差异标注**：在《破阵战靴》（文本写 2 回合，实测疾走给 3 回合）与《吸血服》（文本写 1 回合，实测受击给 2 回合）图鉴词条中附上实测回合备注。"
+                       "长休剧情队列排序与同夜先后修复：修复部分长休候选剧情未严格按游戏内优先级排队的问题，并按真实触发先后展示「营地傍晚（睡前先发）」在「入睡梦境（上床后发）」之前，独占夜事件准确顺延至后续长休。",
+                       "跨幕及分阶段任务动态阶段识别：为营救高公爵、死灵书、卡菈克修心、解救艺术家、解救地精萨扎、完成大师武器等 17 条跨幕与多步骤任务补充存档步骤识别，第一幕已完成环节自动移出「绝版紧迫」并切换为绿色阶段徽章与后续幕次指引。",
+                       "图鉴流派筛选与切页卡死修复：修复在点击装备卡片流派标签、下拉切换与「重置筛选」之间来回操作后，顶部流派下拉框不显示当前流派且导致切换「互动地图 / 任务进度」等页签卡死的问题。"
                    ],
     "highlightsEn":  [
-                         "**Fixed Stacking \u0026 Turn-Duration Condition Accuracy**: Corrected Reeling (clears ALL turns after the creature\u0027s next attack regardless of hit/miss rather than 1 per miss), Mental Fatigue (caps at 7 turns / -7 penalty rather than 5), and outdated Reverberation immunity notes.",
-                         "**Separated Scaling vs Threshold-Counter Rules**: Clarified in the Mechanics Compendium and tooltips which statuses scale per remaining turn (Wrath, Arcane Acuity, Radiating Orb, Reeling, Force Conduit, Mental Fatigue, Momentum, Reverberation) versus flat effects with threshold procs (Lightning Charges stays flat +1/+1 until 5+ proc; Frost freezes at 7+; Heat deals flat 1d4/turn unless Heat Convergence is toggled).",
-                         "**Added Official Tooltip-Mismatch Notes for Wrath Gear**: Clarified actual in-combat turn grants on Linebreaker Boots (grants 3 turns despite 2-turn tooltip) and Bloodguzzler Garb (grants 2 turns despite 1-turn tooltip)."
+                         "Camp-night queue priority \u0026 within-rest order: Fixed camp-night candidates not sorting strictly by game priority and ordered events within the same Long Rest so Camp Evening scenes (Fires First) appear before Sleep Dreams (On Bedroll), while Exclusive Nights defer to the next rest.",
+                         "Step-aware multi-act \u0026 staged quest tracking: Added save-step progression rules across 17 multi-act and staged quests (Grand Duke, Necromancy of Thay, Karlach\u0027s Heart, Artist, Sazza, Sussur Masterwork, etc.) so finished Act 1 stages leave Urgent Cutoff alerts and display green completion badges with next-Act guidance.",
+                         "Catalog tag-filter \u0026 tab-freeze fix: Fixed the Gear \u0026 Vendors build-tag dropdown failing to display the active tag after toggling pills and resetting filters, which previously broke top-level tab switching until hard refresh."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.7.1",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.7.1/bg3-save-workbench-v2.7.1-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.7.2",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.7.2/bg3-save-workbench-v2.7.2-win.zip",
     "history":  [
+                    {
+                        "version":  "2.7.2",
+                        "date":  "2026-12-04",
+                        "title":  "长休队列优先级与触发顺序修复、跨幕任务阶段识别及流派筛选修复",
+                        "titleEn":  "Camp-night queue order fix, multi-act quest stage tracking \u0026 tag filter fix",
+                        "summary":  "修复长休队列优先级与睡前触发先后，新增 17 条跨幕任务阶段识别，修复图鉴流派筛选切页卡死。",
+                        "summaryEn":  "Fixed camp-night queue order, added step-aware stage tracking for 17 quests, and fixed tag-filter tab freeze."
+                    },
                     {
                         "version":  "2.7.1",
                         "date":  "2026-12-03",
@@ -303,8 +311,8 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  865915,
-                      "sha256":  "087cc66aa5f5053498b06e280c6e908eb8f1a991d44231381ff1cbece607b50a"
+                      "size":  868272,
+                      "sha256":  "d35d3e87deac07a6e17dab34c7188e29024f486db446ea22fd2aed7b58cefe53"
                   },
                   {
                       "path":  "README.md",
@@ -318,8 +326,8 @@
                   },
                   {
                       "path":  "bin/parse_save.ps1",
-                      "size":  111479,
-                      "sha256":  "343c866183d7b9a851c6257a402ca232eb23443b518063759781ecc20c790b53"
+                      "size":  112217,
+                      "sha256":  "6a258534e9312320555a98a0cdb77d8d904d282ecf423981ac65d98297e946a1"
                   },
                   {
                       "path":  "bin/server.ps1",
@@ -373,13 +381,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  1373350,
-                      "sha256":  "7017e725e250fe40843a45a6c736d801c4738e36422add187fddbe17b9a6e375"
+                      "size":  1392664,
+                      "sha256":  "5d2943ea1a726b77014630ad4d0f9f0463fa605a855f57284a6613adce3c8d86"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  1373324,
-                      "sha256":  "3ed42657bd33f84414d3c29710cb0c8ac2e5ad0531dd5ac721690a13b6169183"
+                      "size":  1392638,
+                      "sha256":  "1e16ea319889a845efdcf32e3792b822ecaa7aa03d4cfe487307d0c0375c29bf"
                   },
                   {
                       "path":  "data/item_catalog.json",
@@ -403,13 +411,13 @@
                   },
                   {
                       "path":  "data/quest_guides.js",
-                      "size":  140654,
-                      "sha256":  "1bbea375447d83bf8ea759d02df9801f54ce2747bbb54769ad3b8278e606c700"
+                      "size":  151272,
+                      "sha256":  "b9531a918b40051197bd3cd1df82e54fc3a5f4dd81d07e5ae4ee9207148be4a2"
                   },
                   {
                       "path":  "data/quest_guides.json",
-                      "size":  140623,
-                      "sha256":  "b7225e222074d5c5878557f1c1d9635e84c5e679500287e1da5d8ce023b511a5"
+                      "size":  151241,
+                      "sha256":  "0be1a98b78907e2791f13bfd3d96cd160a829b68a5763d34e323fea9df1ec295"
                   },
                   {
                       "path":  "data/story_romance.js",

@@ -474,8 +474,8 @@ function Build-StoryRomanceSummary {
         if (-not $nid -or $nid -match '^NULL_') { continue }
         $pri = [int]$r[1]
         if ($r.Count -ge 3 -and $r[2] -and $avatars.ContainsKey([string]$r[2])) { $pri += 1000 }
-        if (-not $candById.ContainsKey($nid) -or $pri -gt $candById[$nid].priority) {
-            $candById[$nid] = @{ nightId = $nid; priority = $pri }
+        if (-not $candById.ContainsKey($nid) -or $pri -gt [int]$candById[$nid].priority) {
+            $candById[$nid] = [pscustomobject]@{ nightId = $nid; priority = [int]$pri }
         }
     }
 
@@ -554,7 +554,7 @@ function Build-StoryRomanceSummary {
     }
 
     # Multi-night exclusivity batching (up to 8 rests)
-    $remaining = @($readyPool | Sort-Object -Property priority -Descending)
+    $remaining = @($readyPool | Sort-Object -Property @{ Expression = { [int]$_.priority }; Descending = $true }, @{ Expression = { [string]$_.nightId }; Descending = $false })
     $queuedNights = @()
     $queuedByKey = @{}
     $restNum = 0
@@ -631,6 +631,20 @@ function Build-StoryRomanceSummary {
         }
         $remaining = $nextRemaining
         if (-not $pickedAny) { break }
+    }
+
+    if ($queuedNights.Count -gt 1) {
+        $slotPhaseRank = @{
+            "营地傍晚" = 1
+            "独占夜"   = 1
+            "傍晚+入睡" = 2
+            "入睡梦境" = 3
+            "清晨对话" = 4
+        }
+        $queuedNights = @($queuedNights | Sort-Object -Property `
+            @{ Expression = { [int]$_.restIndex }; Descending = $false }, `
+            @{ Expression = { $k = [string]$_.slotLabel; if ($slotPhaseRank.ContainsKey($k)) { [int]$slotPhaseRank[$k] } else { 9 } }; Descending = $false }, `
+            @{ Expression = { [int]$_.priority }; Descending = $true })
     }
 
     $estimatedRestsNeeded = if ($queuedNights.Count -gt 0) { ($queuedNights | ForEach-Object { [int]$_.restIndex } | Measure-Object -Maximum).Maximum } else { 0 }
@@ -1055,7 +1069,7 @@ function Parse-SingleSave {
     if ((-not $ForceParse) -and (Test-Path $parsedJsonPath)) {
         try {
             $cachedObj = [System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json
-            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 22) {
+            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 23) {
                 return $cachedObj
             }
         } catch {}
@@ -2124,7 +2138,7 @@ function Parse-SingleSave {
     $honourIntact = $isHonourRule -and (-not $disabledSingleSave) -and (-not $hasDishonor)
 
     $result = [ordered]@{
-        schemaVersion = 22
+        schemaVersion = 23
         hasEquippedDetection = $hasEquippedDetection
         cacheKey = $key
         saveName = $saveInfo."Save Name"

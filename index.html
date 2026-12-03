@@ -39,16 +39,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.7.1"></script>
-  <script src="data/guide_checklist.js?v=2.7.1"></script>
-  <script src="data/builds_db.js?v=2.7.1"></script>
-  <script src="data/quest_guides.js?v=2.7.1"></script>
-  <script src="data/achievements.js?v=2.7.1"></script>
-  <script src="data/maps_meta.js?v=2.7.1"></script>
-  <script src="data/story_romance.js?v=2.7.1"></script>
-  <script src="data/i18n_en.js?v=2.7.1"></script>
-  <script src="data/version.js?v=2.7.1"></script>
-  <script src="data/demo_snapshot.js?v=2.7.1"></script>
+  <script src="data/catalog.js?v=2.7.2"></script>
+  <script src="data/guide_checklist.js?v=2.7.2"></script>
+  <script src="data/builds_db.js?v=2.7.2"></script>
+  <script src="data/quest_guides.js?v=2.7.2"></script>
+  <script src="data/achievements.js?v=2.7.2"></script>
+  <script src="data/maps_meta.js?v=2.7.2"></script>
+  <script src="data/story_romance.js?v=2.7.2"></script>
+  <script src="data/i18n_en.js?v=2.7.2"></script>
+  <script src="data/version.js?v=2.7.2"></script>
+  <script src="data/demo_snapshot.js?v=2.7.2"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -3642,6 +3642,8 @@
                   <span class="ui-pill ui-pill-slot">{{ LQuestDisplay(q).act }}{{ LQuestDisplay(q).region ? ' · ' + LQuestDisplay(q).region : '' }}</span>
                   <strong style="color:var(--tx-title);font-size:14px;">{{ LQuestDisplay(q).title }}</strong>
                   <span v-if="q.guide && q.guide.priority === 'core'" class="ui-pill ui-pill-core">{{ t('questCoreBadge', '核心') }}</span>
+                  <span v-if="q.stageClearedHere && LQuestDisplay(q).stageLabel && (!spoilerSafeMode || peekedQuestIds[q.id])" class="ui-pill ui-pill-done">✓ {{ LQuestDisplay(q).stageLabel }}</span>
+                  <span v-else-if="q.stepStage && !q.stageClearedHere && LQuestDisplay(q).stageLabel && (!spoilerSafeMode || peekedQuestIds[q.id])" class="ui-pill ui-pill-info">{{ LQuestDisplay(q).stageLabel }}</span>
                   <span v-if="q.isUrgent && q.guide && LQuestDisplay(q).cutoff && (!spoilerSafeMode || peekedQuestIds[q.id])" class="ui-pill" style="background:rgba(248,113,113,0.16);color:var(--tx-red);">⚠️ {{ LQuestDisplay(q).cutoff }}</span>
                   <span v-else-if="q.isUrgent && q.guide && LQuestDisplay(q).cutoff" class="ui-pill" style="background:rgba(248,113,113,0.16);color:var(--tx-red);">{{ t('questUrgentBadge', '⚠️ 本幕限时节点') }}</span>
                   <span v-else-if="q.guide && LQuestDisplay(q).cutoff && q.status !== 'completed' && (!spoilerSafeMode || peekedQuestIds[q.id])" class="ui-pill ui-pill-warning">{{ t('questCutoffBanner', '节点：{cutoff}', { cutoff: LQuestDisplay(q).cutoff }) }}</span>
@@ -5002,7 +5004,7 @@
                 </div>
               </div>
               <div style="margin-top:8px;font-size:11.5px;color:var(--tx-muted);">
-                {{ t('storyQueueFootnote', '注：基于存档当前已达成的全局旗标、队友好感度与恋爱状态实时推演；若长休前继续对话或触发新剧情，会有更高优先级事件插队。') }}
+                {{ t('storyQueueFootnote', '注：基于存档当前已达成的全局旗标、队友好感度与恋爱状态实时推演；同一次长休内按「进营傍晚 → 入睡梦境 → 清晨对话」先后触发，若长休前继续对话或触发新剧情，会有更高优先级事件插队。') }}
               </div>
             </template>
             <div v-else-if="storySummary.available" style="font-size:13px;color:var(--tx-green);padding:6px 0;">
@@ -7246,7 +7248,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.7.1";
+  const APP_FALLBACK_VERSION = "2.7.2";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -9264,11 +9266,13 @@
         ]);
       }
       function renderTagLabel(option) {
-        if (!option || option.value === "ALL") return option ? option.label : "";
-        const dot = TONE_DOT_COLORS[getTagTone(option.value)] || "#94a3b8";
+        const isAll = !option || option.value === "ALL";
+        const dot = isAll
+          ? (isLightTheme.value ? "#64748b" : "#94a3b8")
+          : (TONE_DOT_COLORS[getTagTone(option.value)] || "#94a3b8");
         return h("span", { style: "display:inline-flex;align-items:center;gap:7px;" }, [
-          h("span", { style: `width:8px;height:8px;border-radius:50%;background:${dot};flex-shrink:0;` }),
-          h("span", null, option.label)
+          h("span", { style: `width:8px;height:8px;border-radius:50%;background:${dot};flex-shrink:0;${isAll ? "opacity:0.75;" : ""}` }),
+          h("span", null, option ? option.label : "")
         ]);
       }
       function matchesTierFilter(it, tierVal) {
@@ -10635,6 +10639,17 @@
         });
       }
 
+      function matchQuestStepStage(q, g) {
+        if (!q || q.status !== "active" || !g || !Array.isArray(g.stepStages) || !g.stepStages.length) return null;
+        const stepSet = new Set(Array.isArray(q.steps) ? q.steps : []);
+        for (const st of g.stepStages) {
+          if (st && Array.isArray(st.whenAnySteps) && st.whenAnySteps.some(s => stepSet.has(s))) {
+            return st;
+          }
+        }
+        return null;
+      }
+
       const enrichedQuests = computed(() => {
         const d = currentSave.value;
         if (!d || !d.quests) return [];
@@ -10645,10 +10660,13 @@
           const actZh = (g && g.act) || (cl && cl.act) || "其他";
           const regionZh = (g && g.region) || (cl && cl.region) || "";
           const isHidden = (q.id || "").startsWith("HIDDEN_");
+          const stepStage = matchQuestStepStage(q, g);
+          const clearActs = (stepStage && Array.isArray(stepStage.clearUrgentInActs)) ? stepStage.clearUrgentInActs : [];
+          const stageClearedHere = !!(stepStage && stepStage.stageCleared && clearActs.includes(currentSaveActLabel.value));
           const urgentActs = (g && Array.isArray(g.urgentActs)) ? g.urgentActs : [];
-          const isUrgent = !isHidden && q.status === "active" && urgentActs.includes(currentSaveActLabel.value);
+          const isUrgent = !isHidden && q.status === "active" && urgentActs.includes(currentSaveActLabel.value) && !stageClearedHere && !clearActs.includes(currentSaveActLabel.value);
           const rewardItems = g ? resolveQuestRewards(g.rewards) : [];
-          return { ...q, guide: g, actZh, regionZh, isHidden, isUrgent, rewardItems };
+          return { ...q, guide: g, actZh, regionZh, isHidden, isUrgent, stepStage, stageClearedHere, rewardItems };
         });
       });
 
@@ -14951,33 +14969,38 @@
       }
 
       function LQuestDisplay(q) {
-        if (!q) return { title: "", act: "", region: "", currentDesc: "", nextHint: "", trigger: "", cutoff: "", tip: "", perma: "" };
+        if (!q) return { title: "", act: "", region: "", currentDesc: "", nextHint: "", trigger: "", cutoff: "", tip: "", perma: "", stageLabel: "" };
+        const g = q.guide || {};
+        const st = q.stepStage || null;
         if (lang.value !== "en") {
-          const g = q.guide || {};
           return {
             title: q.title || q.id || "",
             act: q.actZh || g.act || "",
             region: q.regionZh || g.region || "",
             currentDesc: q.currentDesc || "",
-            nextHint: g.nextHint || "",
+            nextHint: (st && st.nextHint) || g.nextHint || "",
             trigger: g.trigger || "",
-            cutoff: g.cutoff || "",
+            cutoff: (st && Object.prototype.hasOwnProperty.call(st, "cutoff")) ? st.cutoff : (g.cutoff || ""),
             tip: g.tip || "",
-            perma: g.perma || ""
+            perma: g.perma || "",
+            stageLabel: (st && st.stageLabel) || ""
           };
         }
-        const g = q.guide || {};
         const gEn = (I18N_EN.quests && I18N_EN.quests.guides && I18N_EN.quests.guides[q.id]) || {};
+        const stEn = (st && st.id && gEn.stepStages && gEn.stepStages[st.id]) || {};
         return {
           title: q.titleEn || gEn.title || q.title || q.id || "",
           act: gEn.act || LAct(q.actZh || g.act || ""),
           region: gEn.region || LRegion(q.regionZh || g.region || "") || q.regionZh || g.region || "",
           currentDesc: q.currentDescEn || q.currentDesc || "",
-          nextHint: gEn.nextHint || g.nextHint || "",
+          nextHint: stEn.nextHint || (st && st.nextHint) || gEn.nextHint || g.nextHint || "",
           trigger: gEn.trigger || g.trigger || "",
-          cutoff: gEn.cutoff || g.cutoff || "",
+          cutoff: (stEn && Object.prototype.hasOwnProperty.call(stEn, "cutoff"))
+            ? stEn.cutoff
+            : ((st && Object.prototype.hasOwnProperty.call(st, "cutoff")) ? st.cutoff : (gEn.cutoff || g.cutoff || "")),
           tip: gEn.tip || g.tip || "",
-          perma: gEn.perma || g.perma || ""
+          perma: gEn.perma || g.perma || "",
+          stageLabel: stEn.stageLabel || (st && st.stageLabel) || ""
         };
       }
 
@@ -15122,9 +15145,16 @@
         return fallbackName || campId || "";
       }
 
+      const CAMP_SLOT_ZH_DISPLAY = {
+        "营地傍晚": "营地傍晚（睡前先发）",
+        "独占夜": "独占夜（独享当晚）",
+        "傍晚+入睡": "傍晚+入睡（全晚占位）",
+        "入睡梦境": "入睡梦境（上床后发）",
+        "清晨对话": "清晨对话（醒后触发）"
+      };
       function LCampSlot(s) {
         if (!s) return "";
-        if (lang.value !== "en") return s;
+        if (lang.value !== "en") return CAMP_SLOT_ZH_DISPLAY[s] || s;
         return (I18N_EN.enums && I18N_EN.enums.campSlotLabels && I18N_EN.enums.campSlotLabels[s]) || s;
       }
 

@@ -475,7 +475,7 @@ window.__BG3_I18N_EN__ = {
                "bdCustSkillsLbl":  "Team Skill Coverage (up to 5)",
                "bdCustomDefaultSplit":  "Custom Lv 12 Build",
                "bdBasedOnTemplate":  "Template: ",
-               "bdPureCustomSub":  "Custom build setup (exports to personal memo PNG & checks save gear)",
+               "bdPureCustomSub":  "Custom build setup (exports to personal memo PNG \u0026 checks save gear)",
                "bdPbExact":  "Point-Buy 27/27",
                "bdPbLeft":  "Point-Buy {used}/27",
                "bdPbOver":  "Exceeds standard 27-pt cap",
@@ -595,7 +595,7 @@ window.__BG3_I18N_EN__ = {
                "storyHideBtn":  "🙈 Hide",
                "storyPriority":  "Priority {n}",
                "storySpoilerQueueHint":  "🛡 Spoiler Blind-Box Mode: event titles masked; Long Rest in order to catch everything, or click Peek on the right.",
-               "storyQueueFootnote":  "Note: Simulated dynamically from current save flags, approval \u0026 active camp. Talking to NPCs or triggering new events before resting may insert higher-priority scenes.",
+               "storyQueueFootnote":  "Note: Simulated dynamically from current save flags, approval \u0026 active camp. Within the same Rest, Camp Evening fires upon entering camp BEFORE Sleep Dream triggers on the bedroll; dialogue/new events may still insert higher-priority scenes.",
                "storyQueueEmptyLive":  "✓ Based on your current flags, approvals, and camp zone, zero queued camp scenes are waiting—safe to move on!",
                "storyQueueEmptyWiki":  "Load a live local .lsv save to simulate the exact order of your next 1–8 Long Rest scenes.",
                "storyCompHeader":  "Exact Companion Approval \u0026 Next Threshold Gap",
@@ -1322,11 +1322,11 @@ window.__BG3_I18N_EN__ = {
                                         "unrecruited":  "Not Recruited"
                                     },
                   "campSlotLabels":  {
-                                         "独占夜":  "Solo Night",
-                                         "入睡梦境":  "Sleep Dream",
-                                         "清晨对话":  "Morning Scene",
+                                         "独占夜":  "Solo Night (Exclusive)",
+                                         "入睡梦境":  "Sleep Dream (On Bedroll)",
+                                         "清晨对话":  "Morning Scene (On Wake)",
                                          "傍晚+入睡":  "Evening + Sleep",
-                                         "营地傍晚":  "Camp Evening"
+                                         "营地傍晚":  "Camp Evening (Fires First)"
                                      },
                   "storyCat":  {
                                    "main":  "Main Story",
@@ -6492,7 +6492,14 @@ window.__BG3_I18N_EN__ = {
                                                             "nextHint":  "Free Volo from the Goblin Camp -\u003e buy **The Whispering Promise** via his trade button in camp FIRST -\u003e then let him perform the eye surgery for Volo\u0027s Ersatz Eye.",
                                                             "cutoff":  "Before turning the entire Goblin Camp hostile (once freed, he waits in camp)",
                                                             "tip":  "Trade with Volo (or pickpocket him) in the Grove or camp for **The Whispering Promise** ring BEFORE doing the eye operation! Once you get permanent **See Invisibility** from **Volo\u0027s Ersatz Eye**, **Volo leaves camp until Act 3 outside the Steel Watch Foundry**, so grab that ring early!",
-                                                            "perma":  "Volo\u0027s Ersatz Eye (permanent See Invisibility)"
+                                                            "perma":  "Volo\u0027s Ersatz Eye (permanent See Invisibility)",
+                                                            "stepStages":  {
+                                                                               "in_camp":  {
+                                                                                               "stageLabel":  "At Camp · Buy Ring First",
+                                                                                               "cutoff":  "Buy The Whispering Promise BEFORE eye surgery!",
+                                                                                               "nextHint":  "Volo is at your camp! Open the Trade button during dialogue FIRST to buy The Whispering Promise before letting him perform the Ersatz Eye operation."
+                                                                                           }
+                                                                           }
                                                         },
                                   "DEN_Conflict_SUB_Goblin":  {
                                                                   "title":  "Defeat the Goblins",
@@ -6522,7 +6529,14 @@ window.__BG3_I18N_EN__ = {
                                                             "nextHint":  "Grab the tome -\u003e loot the Dark Amethyst in the Whispering Depths below the well -\u003e pass three Wisdom saves (stack Guidance + Resistance/Bless).",
                                                             "cutoff":  "Before Act 3 (both the tome and Dark Amethyst are in Act 1)",
                                                             "tip":  "Grab **Bracers of Defence** from the Apothecary\u0027s Cellar chest along the way. The **Dark Amethyst** is next to the Phase Spider Matriarch in the Whispering Depths. Also check the inner sarcophagus (X: -662, Y: -346) for **Scroll of Summon Quasit**—summon **Shovel** without renaming her so a Wizard/Sorcerer/Warlock can permanently learn the spell!",
-                                                            "perma":  "Necromancy of Thay (save bonus + Act 3 Danse Macabre ghoul summon)"
+                                                            "perma":  "Necromancy of Thay (save bonus + Act 3 Danse Macabre ghoul summon)",
+                                                            "stepStages":  {
+                                                                               "act1_done":  {
+                                                                                                 "stageLabel":  "Act 1 Part Done",
+                                                                                                 "cutoff":  "Resumes in Act 3 Sorcerous Sundries",
+                                                                                                 "nextHint":  "Act 1 part complete: you\u0027ve inserted the Dark Amethyst and read all three Act 1 pages. Keep the tome until Act 3\u0027s Sorcerous Sundries to find the Tharchiate Codex."
+                                                                                             }
+                                                                           }
                                                         },
                                   "FOR_IncompleteMasterwork":  {
                                                                    "title":  "Finish the Masterwork Weapon",
@@ -6532,7 +6546,14 @@ window.__BG3_I18N_EN__ = {
                                                                    "nextHint":  "Peel Sussur Bark from the Sussur Tree in the Underdark -\u003e ignite the smithy furnace with blue Sussur fire -\u003e forge a plain non-magical Greatsword or Dagger.",
                                                                    "cutoff":  "Before entering the Shadow-Cursed Lands (Act 2)",
                                                                    "tip":  "Sussur weapons **Silence** targets on hit (amazing against casters). The **Sussur Greatsword** or **Sussur Dagger** are the best picks. Must use a plain white-rarity weapon base—magic weapons won\u0027t work!",
-                                                                   "perma":  ""
+                                                                   "perma":  "",
+                                                                   "stepStages":  {
+                                                                                      "has_bark":  {
+                                                                                                       "stageLabel":  "Bark Looted · Forge in Village",
+                                                                                                       "cutoff":  "Before Act 2 (Blighted Village Smithy)",
+                                                                                                       "nextHint":  "You already have the Sussur Bark! Return to the Blighted Village smithy cellar: ignite bellows -\u003e combine Sussur Bark -\u003e combine a mundane Greatsword, Dagger, or Sickle."
+                                                                                                   }
+                                                                                  }
                                                                },
                                   "HAG_HagSpawn":  {
                                                        "title":  "Save Mayrina",
@@ -6552,7 +6573,14 @@ window.__BG3_I18N_EN__ = {
                                                               "nextHint":  "Immediately smash open the upstairs door to save Counsellor Florrick (pick The Spellsparkler) and rescue Benryn next door for the dowry ring mini-quest.",
                                                               "cutoff":  "NEVER Long Rest or fast-travel away once near the burning inn!",
                                                               "tip":  "As soon as you trigger the Waukeen\u0027s Rest fire scene, rush upstairs and rescue Counsellor Florrick immediately—**Long Resting or teleporting away kills her on the spot!** Choose **The Spellsparkler** as your reward; it\u0027s a BIS early/mid-game caster staff.",
-                                                              "perma":  ""
+                                                              "perma":  "",
+                                                              "stepStages":  {
+                                                                                 "act1_done":  {
+                                                                                                   "stageLabel":  "Act 1 Part Done",
+                                                                                                   "cutoff":  "Act 2 Moonrise → Act 3 Iron Throne",
+                                                                                                   "nextHint":  "Act 1 Waukeen\u0027s Rest is complete (Counsellor Florrick rescued / Ravengard trail confirmed). Advance to Moonrise Towers in Act 2 and rescue the Duke in the Iron Throne in Act 3."
+                                                                                               }
+                                                                             }
                                                           },
                                   "PLA_ZhentShipment":  {
                                                             "title":  "Find the Missing Shipment",
@@ -6582,7 +6610,14 @@ window.__BG3_I18N_EN__ = {
                                                             "nextHint":  "Clear the duergar at the Decrepit Village -\u003e return to Spaw for the stash key (Shadow of Menzoberranzan) -\u003e shop Blurg and Derryth.",
                                                             "cutoff":  "Before Act 2",
                                                             "tip":  "While in the Myconid Colony, buy **Psychic Spark** (BIS Magic Missile amulet) and **Boots of Stormy Clamour** from **Blurg**, plus **Caustic Band** (top-tier martial ring) from **Derryth**!",
-                                                            "perma":  ""
+                                                            "perma":  "",
+                                                            "stepStages":  {
+                                                                               "duergar_cleared":  {
+                                                                                                       "stageLabel":  "Duergar Cleared · Talk to Spaw",
+                                                                                                       "cutoff":  "Claim Spaw\u0027s vault key before Act 2",
+                                                                                                       "nextHint":  "Lake duergar are defeated! Return to Sovereign Spaw in the Myconid Colony to claim your reward and Shadow of Menzoberranzan vault key."
+                                                                                                   }
+                                                                           }
                                                         },
                                   "UND_MushroomHunter":  {
                                                              "title":  "Find the Mushroom Picker",
@@ -6642,7 +6677,14 @@ window.__BG3_I18N_EN__ = {
                                                                   "nextHint":  "Pick Tongue of Madness \u0026 Timmask Spores in the Arcane Tower (smash the stool on the top floor for Club of Hill Giant Strength!) -\u003e report to Omeluum to unlock his shop.",
                                                                   "cutoff":  "Before Act 2",
                                                                   "tip":  "Finishing Omeluum\u0027s potion grants **Survival Instinct** and unlocks his vendor stock (**Boots of Stormy Clamour** and **Pearl of Power Amulet**)! While at the Arcane Tower top floor, read/recite poetry to skip Bernard and smash the **Stool of Hill Giant Strength** for the **Club of Hill Giant Strength** (sets STR to 19—amazing Titanstring Bow stat-stick) plus **Staff of Arcane Blessing**.",
-                                                                  "perma":  "Unlocks Omeluum\u0027s shop + extra illithid power \u0027Survival Instinct\u0027"
+                                                                  "perma":  "Unlocks Omeluum\u0027s shop + extra illithid power \u0027Survival Instinct\u0027",
+                                                                  "stepStages":  {
+                                                                                     "act1_done":  {
+                                                                                                       "stageLabel":  "Act 1 Part Done",
+                                                                                                       "cutoff":  "Shop unlocked; meets again in Act 3 Iron Throne",
+                                                                                                       "nextHint":  "Omeluum\u0027s research is complete and his special Underdark shop is unlocked! Grab any gear you need from him before leaving Act 1."
+                                                                                                   }
+                                                                                 }
                                                               },
                                   "CRE_BloodOfLathander":  {
                                                                "title":  "Find the Blood of Lathander",
@@ -6882,7 +6924,19 @@ window.__BG3_I18N_EN__ = {
                                                        "nextHint":  "Buy **Cloak of the Weave** \u0026 **Hood of the Weave** at Sorcerous Sundries -\u003e drop down the floating furniture in Ramazith\u0027s Tower for **Markoheshkir** \u0026 **Robe of the Weave** -\u003e loot the vault for **Scroll of Artistry of War**.",
                                                        "cutoff":  "Before the endgame point of no return",
                                                        "tip":  "Ramazith\u0027s Tower is caster heaven! After beating Lorroakan, hop down the floating furniture to the lower level, use **See Invisibility** to pull the weave-button levers behind the forcefields, and claim **Markoheshkir** and **Robe of the Weave**; then raid the Sorcerous Vault for **Scroll of Artistry of War** and **Annals of Karsus**.",
-                                                       "perma":  "Tharchiate Codex (unlocks final Necromancy of Thay ghoul summon)"
+                                                       "perma":  "Tharchiate Codex (unlocks final Necromancy of Thay ghoul summon)",
+                                                       "stepStages":  {
+                                                                          "act2_elminster_done":  {
+                                                                                                      "stageLabel":  "Act 1–2 Setup Done",
+                                                                                                      "cutoff":  "Act 3 Sorcerous Sundries \u0026 Vault",
+                                                                                                      "nextHint":  "Elminster has stabilized Gale\u0027s orb! In Act 3 Lower City, loot Sorcerous Sundries and Ramazith\u0027s Tower Vault for Markoheshkir \u0026 The Annals of Karsus."
+                                                                                                  },
+                                                                          "act1_fed3":  {
+                                                                                            "stageLabel":  "Act 1 Feeding Done",
+                                                                                            "cutoff":  "Talk to Elminster at Mountain Pass / Act 2 entrance",
+                                                                                            "nextHint":  "Gale has consumed 3 items and revealed his backstory. Meet Elminster at the Mountain Pass or Shadow-Cursed Lands entrance to stabilize the Orb."
+                                                                                        }
+                                                                      }
                                                    },
                                   "ORI_COM_Laezel":  {
                                                          "title":  "The Githyanki Warrior",
@@ -6892,7 +6946,14 @@ window.__BG3_I18N_EN__ = {
                                                          "nextHint":  "Meet Vlaakith at Crèche Y\u0027llek -\u003e steal the Orphic Hammer in Act 3 and show it to Voss in the sewers for **Silver Sword of the Astral Plane**.",
                                                          "cutoff":  "Before the endgame point of no return",
                                                          "tip":  "Early cheese: in Act 1 at the Mountain Pass bridge, send an invisible bear/companion in Turn-Based Mode to cast **Command: Drop** on Voss to grab **Silver Sword of the Astral Plane** in Act 1 (keep other party members far back so dialogue doesn\u0027t trigger). Otherwise, clear the Crèche in Act 1.5 (buy out Quartermaster Jeera first!) and earn the sword peacefully from Voss in Act 3 after stealing the Orphic Hammer.",
-                                                         "perma":  ""
+                                                         "perma":  "",
+                                                         "stepStages":  {
+                                                                            "creche_done":  {
+                                                                                                "stageLabel":  "Creche Node Done",
+                                                                                                "cutoff":  "Act 3: Orphic Hammer -\u003e Voss in Sewers",
+                                                                                                "nextHint":  "Creche Vlaakith encounter complete! In Act 3, obtain the Orphic Hammer (Devil\u0027s Fee / House of Hope) and show it to Voss in the Sewers for the Silver Sword of the Astral Plane."
+                                                                                            }
+                                                                        }
                                                      },
                                   "ORI_COM_Karlach_SUB_ForgingOfTheHeart":  {
                                                                                 "title":  "The Hellion\u0027s Heart",
@@ -6902,7 +6963,19 @@ window.__BG3_I18N_EN__ = {
                                                                                 "nextHint":  "Loot Infernal Iron and have Dammon upgrade Karlach\u0027s heart at the Grove (Act 1) and Last Light Inn (Act 2), plus forge the Flawed Helldusk set.",
                                                                                 "cutoff":  "Dammon MUST survive Acts 1 and 2!",
                                                                                 "tip":  "Collect extra **Infernal Iron** across Acts 1 \u0026 2—beyond fixing Karlach\u0027s engine twice, Dammon crafts the **Flawed Helldusk** set for free! Keeping Dammon alive to the Forge of the Nine in Act 3 unlocks BIS **Armour of Persistence**, **Boots of Persistence**, and **Legacy of the Masters**.",
-                                                                                "perma":  ""
+                                                                                "perma":  "",
+                                                                                "stepStages":  {
+                                                                                                   "act2_done":  {
+                                                                                                                     "stageLabel":  "Both Upgrades Done",
+                                                                                                                     "cutoff":  "Heart stabilized (extra Infernal Iron for Flawed Helldusk)",
+                                                                                                                     "nextHint":  "Both engine upgrades are done! Bring any extra Infernal Iron to Dammon to forge the Flawed Helldusk armor set."
+                                                                                                                 },
+                                                                                                   "act1_done":  {
+                                                                                                                     "stageLabel":  "Act 1 Upgrade Done",
+                                                                                                                     "cutoff":  "Act 2 Last Light Inn before Shadowfell pool",
+                                                                                                                     "nextHint":  "Act 1 upgrade complete! Keep a 2nd piece of Infernal Iron for Dammon at Last Light Inn in Act 2 (before entering the Shadowfell)."
+                                                                                                                 }
+                                                                                               }
                                                                             },
                                   "LOW_FindBhaalTemple":  {
                                                               "title":  "Get Orin\u0027s Netherstone",
@@ -6942,7 +7015,14 @@ window.__BG3_I18N_EN__ = {
                                                               "nextHint":  "Save Alfira in Act 1 while still getting the mantle -\u003e navigate Act 2 Isobel/companion save -\u003e 1v1 duel Orin in the Temple of Bhaal.",
                                                               "cutoff":  "Act 2 Long Rest / Isobel choice determines Slayer form timing",
                                                               "tip":  "Want both **The Deathstalker Mantle** (Act 1) AND **Potent Robe** (Act 2)? **Before** crossing the Blighted Village bridge that triggers Alfira\u0027s camp visit, knock Alfira out with **Non-Lethal Attacks** at the Grove—a dragonborn bard named Quil takes her place that night, keeping Alfira alive!",
-                                                              "perma":  "The Deathstalker Mantle (Act 1 kill-to-Invisibility cloak)"
+                                                              "perma":  "The Deathstalker Mantle (Act 1 kill-to-Invisibility cloak)",
+                                                              "stepStages":  {
+                                                                                 "act1_bard_done":  {
+                                                                                                        "stageLabel":  "Act 1 Bard Scene Done",
+                                                                                                        "cutoff":  "Act 2 Isobel \u0026 Companion resist save",
+                                                                                                        "nextHint":  "Act 1 Bard camp scene is resolved (Deathstalker Mantle settled). Watch for Isobel at Last Light Inn and the Act 2 companion resist save."
+                                                                                                    }
+                                                                             }
                                                           },
                                   "ORI_COM_Astarion":  {
                                                            "title":  "The Pale Elf",
@@ -6992,7 +7072,14 @@ window.__BG3_I18N_EN__ = {
                                                                 "nextHint":  "After Gortash\u0027s coronation in Act 3, talk to Mizora in camp, then submerge to the Iron Throne FIRST to rescue Duke Ravengard.",
                                                                 "cutoff":  "Do NOT attack Gortash at the coronation—clear the Iron Throne first!",
                                                                 "tip":  "Attend Gortash\u0027s coronation in Act 3, talk to Mizora in camp to trigger the Iron Throne lead, and **always rescue Duke Ravengard via submersible BEFORE touching the Steel Watch Foundry**, or he dies instantly.",
-                                                                "perma":  ""
+                                                                "perma":  "",
+                                                                "stepStages":  {
+                                                                                   "act1_done":  {
+                                                                                                     "stageLabel":  "Act 1 Lead Complete",
+                                                                                                     "cutoff":  "Act 3: Iron Throne BEFORE Steel Watch / Gortash",
+                                                                                                     "nextHint":  "Act 1 Waukeen\u0027s Rest lead complete. In Act 3 after Gortash\u0027s coronation and Mizora\u0027s camp offer, dive into the Iron Throne FIRST before attacking the Foundry."
+                                                                                                 }
+                                                                               }
                                                             },
                                   "DEN_Conflict_SUB_Halsin":  {
                                                                   "title":  "Save the First Druid",
@@ -7012,7 +7099,14 @@ window.__BG3_I18N_EN__ = {
                                                              "nextHint":  "Finish buying Brem\u0027s goods first, then decide whether to buy Oskar\u0027s freedom -\u003e finish his haunted mansion follow-up at Lady Jannath\u0027s Estate in Act 3.",
                                                              "cutoff":  "Before turning the Zhentarim hostile",
                                                              "tip":  "Buying Oskar\u0027s freedom unlocks Lady Jannath\u0027s Estate in Act 3 (the Poltergeist fight there is notoriously annoying—pack **See Invisibility** and **Remove Curse** before going in!).",
-                                                             "perma":  ""
+                                                             "perma":  "",
+                                                             "stepStages":  {
+                                                                                "act1_done":  {
+                                                                                                  "stageLabel":  "Act 1 Part Done",
+                                                                                                  "cutoff":  "Resumes in Act 3 Lady Jannath\u0027s Estate",
+                                                                                                  "nextHint":  "Act 1 Zhentarim Hideout part complete (Oskar is free and heading to Baldur\u0027s Gate). Continue at Lady Jannath\u0027s Estate in Act 3 Lower City."
+                                                                                              }
+                                                                            }
                                                          },
                                   "GLO_Tadpole":  {
                                                       "title":  "Find a Cure",
@@ -7032,7 +7126,14 @@ window.__BG3_I18N_EN__ = {
                                                                 "nextHint":  "Head to the Shattered Sanctum to rescue Halsin and eliminate all three goblin leaders.",
                                                                 "cutoff":  "Before entering the Mountain Pass or Act 2",
                                                                 "tip":  "Progresses alongside \u0027Save the Refugees\u0027 and \u0027Save the First Druid\u0027. Clearing the three leaders gets your Grove reward and reveals both routes toward Moonrise Towers.",
-                                                                "perma":  ""
+                                                                "perma":  "",
+                                                                "stepStages":  {
+                                                                                   "act1_done":  {
+                                                                                                     "stageLabel":  "Act 1 Part Done",
+                                                                                                     "cutoff":  "Act 2 Last Light Inn (Lift the Shadow Curse)",
+                                                                                                     "nextHint":  "Halsin has been rescued and the Grove conflict settled. Continue his quest at Last Light Inn in Act 2 to lift the Shadow Curse."
+                                                                                                 }
+                                                                               }
                                                             },
                                   "GLO_Tadpole_SUB_Hag":  {
                                                               "title":  "Get Help from Auntie Ethel",
@@ -7112,7 +7213,14 @@ window.__BG3_I18N_EN__ = {
                                                                         "nextHint":  "Grab the Dark Amethyst in the Whispering Depths, slot it in, and pass 3 Wisdom saves on your main carry; finish the final pages with the **Tharchiate Codex** in Act 3.",
                                                                         "cutoff":  "Book \u0026 Amethyst are in Act 1; final unlock is in Act 3 Sorcerous Sundries",
                                                                         "tip":  "Stack **Guidance**, **Bless**, **Resistance**, and Wisdom-save gear before rolling the 3 saves! Destroying the book locks you out of summoning 4 permanent free ghouls in Act 3.",
-                                                                        "perma":  "Forbidden Knowledge (+1 WIS checks/saves) + Act 3 Danse Macabre (4 ghouls)"
+                                                                        "perma":  "Forbidden Knowledge (+1 WIS checks/saves) + Act 3 Danse Macabre (4 ghouls)",
+                                                                        "stepStages":  {
+                                                                                           "act1_done":  {
+                                                                                                             "stageLabel":  "Act 1 Part Done",
+                                                                                                             "cutoff":  "Resumes in Act 3 Sorcerous Sundries",
+                                                                                                             "nextHint":  "Act 1 part complete: first 3 pages read! Bring the tome to Act 3 Sorcerous Sundries (Tharchiate Codex upstairs) to unlock the final page and Danse Macabre."
+                                                                                                         }
+                                                                                       }
                                                                     },
                                   "FOR_DangerousBook_SUB_EvilTome":  {
                                                                          "title":  "Destroy the Ancient Tome",
@@ -7132,7 +7240,19 @@ window.__BG3_I18N_EN__ = {
                                                              "nextHint":  "Stop Arka from shooting Sazza -\u003e lockpick her cage and escort her through the Underground Passage -\u003e speak up for her to Minthara at the Goblin Camp -\u003e spare her at Moonrise in Act 2.",
                                                              "cutoff":  "Killing Sazza or aggroing the Goblin Camp prematurely breaks the achievement",
                                                              "tip":  "To get both **Leave No One Behind** AND **She Cannot be Caged!**, vouch for Sazza in front of Minthara first, then toggle **Non-Lethal Attacks** to knock out both Minthara and Sazza instead of killing them or raiding the Grove.",
-                                                             "perma":  "Required for the 3-act \u0027She Cannot be Caged!\u0027 achievement"
+                                                             "perma":  "Required for the 3-act \u0027She Cannot be Caged!\u0027 achievement",
+                                                             "stepStages":  {
+                                                                                "act1_goblin_camp_done":  {
+                                                                                                              "stageLabel":  "Act 1 Part Done",
+                                                                                                              "cutoff":  "Act 2 Moonrise Hall: spare her life",
+                                                                                                              "nextHint":  "Act 1 Goblin Camp part done cleanly! In Act 2 at Moonrise Towers\u0027 main hall, choose to spare Sazza to unlock \u0027She Cannot be Caged!\u0027."
+                                                                                                          },
+                                                                                "grove_escaped":  {
+                                                                                                      "stageLabel":  "Grove Escape Done · Goblin Camp Next",
+                                                                                                      "cutoff":  "Speak to Minthara before aggroing the Goblin Camp!",
+                                                                                                      "nextHint":  "Grove escape done! Next go to Shattered Sanctum and defend Sazza in front of Minthara (do NOT aggro Dror Ragzlin first or Sazza may die in crossfire)."
+                                                                                                  }
+                                                                            }
                                                          },
                                   "DEN_Conflict_SUB_AoD":  {
                                                                "title":  "Raid the Emerald Grove",
@@ -7862,7 +7982,14 @@ window.__BG3_I18N_EN__ = {
                                                                    "nextHint":  "After Gortash\u0027s coronation, talk to Mizora in camp, **take the submersible to the Iron Throne FIRST to rescue Duke Ravengard \u0026 Omeluum**, then destroy the Foundry, then visit The Wyrmway!",
                                                                    "cutoff":  "Do NOT attack Gortash at the coronation—clear the Iron Throne before the Foundry!",
                                                                    "tip":  "Regardless of whether Wyll is your Origin or a companion, always follow: **Coronation truce -\u003e Camp Mizora -\u003e Submersible Iron Throne -\u003e Steel Watch Foundry**!",
-                                                                   "perma":  ""
+                                                                   "perma":  "",
+                                                                   "stepStages":  {
+                                                                                      "act1_done":  {
+                                                                                                        "stageLabel":  "Act 1 Lead Complete",
+                                                                                                        "cutoff":  "Act 3: Iron Throne BEFORE Steel Watch / Gortash",
+                                                                                                        "nextHint":  "Act 1 Waukeen\u0027s Rest lead complete. In Act 3 after Gortash\u0027s coronation and Mizora\u0027s camp offer, dive into the Iron Throne FIRST before attacking the Foundry."
+                                                                                                    }
+                                                                                  }
                                                                },
                                   "ORI_Avatar_Wyll":  {
                                                           "title":  "The Blade of Frontiers",
@@ -7902,7 +8029,19 @@ window.__BG3_I18N_EN__ = {
                                                                                    "nextHint":  "1) Give Dammon 1 Infernal Iron in Act 1 Grove; 2) Give him a 2nd piece in Act 2 Last Light Inn to cool her engine—**extra Infernal Iron lets Dammon forge the Flawed Helldusk Armour, Gloves, and Helmet for free!**",
                                                                                    "cutoff":  "Finish her second upgrade with Dammon at Last Light BEFORE entering the Shadowfell!",
                                                                                    "tip":  "Long Rest after each repair to trigger Karlach\u0027s camp scenes (for the **Hot Date** achievement, confess at the Act 1 Tiefling party, kiss after the Act 2 upgrade, and rest in the Lower City in Act 3!).",
-                                                                                   "perma":  ""
+                                                                                   "perma":  "",
+                                                                                   "stepStages":  {
+                                                                                                      "act2_done":  {
+                                                                                                                        "stageLabel":  "Both Upgrades Done",
+                                                                                                                        "cutoff":  "Heart stabilized (extra Infernal Iron for Flawed Helldusk)",
+                                                                                                                        "nextHint":  "Both engine upgrades are done! Bring any extra Infernal Iron to Dammon to forge the Flawed Helldusk armor set."
+                                                                                                                    },
+                                                                                                      "act1_done":  {
+                                                                                                                        "stageLabel":  "Act 1 Upgrade Done",
+                                                                                                                        "cutoff":  "Act 2 Last Light Inn before Shadowfell pool",
+                                                                                                                        "nextHint":  "Act 1 upgrade complete! Keep a 2nd piece of Infernal Iron for Dammon at Last Light Inn in Act 2 (before entering the Shadowfell)."
+                                                                                                                    }
+                                                                                                  }
                                                                                },
                                   "ORI_Avatar_ShadowHeart":  {
                                                                  "title":  "Daughter of Darkness",
