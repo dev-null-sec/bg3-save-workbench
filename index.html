@@ -9,16 +9,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.6.6"></script>
-  <script src="data/guide_checklist.js?v=2.6.6"></script>
-  <script src="data/builds_db.js?v=2.6.6"></script>
-  <script src="data/quest_guides.js?v=2.6.6"></script>
-  <script src="data/achievements.js?v=2.6.6"></script>
-  <script src="data/maps_meta.js?v=2.6.6"></script>
-  <script src="data/story_romance.js?v=2.6.6"></script>
-  <script src="data/i18n_en.js?v=2.6.6"></script>
-  <script src="data/version.js?v=2.6.6"></script>
-  <script src="data/demo_snapshot.js?v=2.6.6"></script>
+  <script src="data/catalog.js?v=2.6.7"></script>
+  <script src="data/guide_checklist.js?v=2.6.7"></script>
+  <script src="data/builds_db.js?v=2.6.7"></script>
+  <script src="data/quest_guides.js?v=2.6.7"></script>
+  <script src="data/achievements.js?v=2.6.7"></script>
+  <script src="data/maps_meta.js?v=2.6.7"></script>
+  <script src="data/story_romance.js?v=2.6.7"></script>
+  <script src="data/i18n_en.js?v=2.6.7"></script>
+  <script src="data/version.js?v=2.6.7"></script>
+  <script src="data/demo_snapshot.js?v=2.6.7"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -565,6 +565,29 @@
     .fx-num {
       color: #fef3c7;
       font-weight: 700;
+    }
+    .fx-term {
+      color: #7dd3fc;
+      border-bottom: 1px dotted rgba(125, 211, 252, 0.58);
+      cursor: help;
+      border-radius: 2px;
+      padding: 0 1px;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .fx-term.fx-passive {
+      color: #f3c96b;
+      border-bottom-color: rgba(243, 201, 107, 0.58);
+    }
+    .fx-term:hover, .fx-term:focus-visible {
+      background: rgba(56, 189, 248, 0.15);
+      border-bottom-color: #38bdf8;
+      color: #bae6fd;
+      outline: none;
+    }
+    .fx-term.fx-passive:hover, .fx-term.fx-passive:focus-visible {
+      background: rgba(243, 201, 107, 0.14);
+      border-bottom-color: #f6d57f;
+      color: #fde68a;
     }
     .item-card-ft {
       display: flex;
@@ -1307,6 +1330,24 @@
     html.theme-light .item-card-sub { color: #647185; }
     html.theme-light .fx-passive { color: #8c590c; }
     html.theme-light .fx-num { color: #7c3f06; }
+    html.theme-light .fx-term {
+      color: #0369a1;
+      border-bottom-color: rgba(3, 105, 161, 0.50);
+    }
+    html.theme-light .fx-term.fx-passive {
+      color: #8c590c;
+      border-bottom-color: rgba(140, 89, 12, 0.50);
+    }
+    html.theme-light .fx-term:hover, html.theme-light .fx-term:focus-visible {
+      background: rgba(2, 132, 199, 0.10);
+      border-bottom-color: #0284c7;
+      color: #0c4a6e;
+    }
+    html.theme-light .fx-term.fx-passive:hover, html.theme-light .fx-term.fx-passive:focus-visible {
+      background: rgba(180, 118, 20, 0.11);
+      border-bottom-color: #8c590c;
+      color: #713f12;
+    }
     html.theme-light .item-card-ft { border-top-color: rgba(15, 23, 42, 0.08); }
     html.theme-light .item-card.is-owned .item-card-ft { border-top-color: rgba(16, 150, 100, 0.18); }
 
@@ -6335,7 +6376,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.6.6";
+  const APP_FALLBACK_VERSION = "2.6.7";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -8681,6 +8722,300 @@
         };
       }
 
+      const FX_GLOSSARY = {
+        reverberation: {
+          zh: "残响", en: "Reverberation",
+          aliasesZh: ["残响"], aliasesEn: ["Reverberation"],
+          metaZh: "状态效果 · 物理豁免减益", metaEn: "Condition · Save Debuff",
+          descZh: "每层使目标的力量、敏捷、体质豁免检定 -1（最多叠加至 5 层）。当达到 5 层及以上时，目标须通过 DC 10 体质豁免，否则受 1d4 雷鸣伤害并陷入「倒伏」状态，随后清空层数。",
+          descEn: "-1 penalty to STR, DEX, and CON Saving Throws per remaining turn (max 5). At 5+ stacks, target must succeed a DC 10 CON Save or take 1d4 Thunder damage and fall Prone, ending Reverberation."
+        },
+        radiating_orb: {
+          zh: "光耀法球", en: "Radiating Orb",
+          aliasesZh: ["光耀法球"], aliasesEn: ["Radiating Orb"],
+          metaZh: "状态效果 · 命中减益", metaEn: "Condition · Attack Debuff",
+          descZh: "目标照亮周围 7.5 米（25 尺）范围，且攻击掷骰承受等同于剩余回合层数的减值（每层 -1 命中，最高可叠至 10 层），令敌方几乎无法命中且无法在阴影中隐藏。",
+          descEn: "Target sheds bright light (7.5m radius) and suffers a -1 penalty to Attack Rolls per remaining turn (stacks up to 10), causing attacks to miss consistently."
+        },
+        arcane_acuity: {
+          zh: "奥术敏锐", en: "Arcane Acuity",
+          aliasesZh: ["奥术敏锐", "奥法敏锐"], aliasesEn: ["Arcane Acuity"],
+          metaZh: "状态效果 · 法术DC增益", metaEn: "Condition · Spell DC Buff",
+          descZh: "每剩余 1 回合使你的法术攻击掷骰与法术豁免难度等级（DC）+1（上限 +10）；受到伤害时会失去 2 回合持续时间。剑舞诗弓与火龙术 100% 控场核心机制。",
+          descEn: "+1 bonus to Spell Attack Rolls and Spell Save DC per remaining turn (max +10; loses 2 turns when taking damage). Key engine for 100% control builds."
+        },
+        arcane_synergy: {
+          zh: "奥术协同", en: "Arcane Synergy",
+          aliasesZh: ["奥术协同", "法术趋同"], aliasesEn: ["Arcane Synergy", "Arcane Convergence"],
+          metaZh: "状态效果 · 武器附伤", metaEn: "Condition · Weapon Rider",
+          descZh: "武器攻击额外造成等于你「施法关键属性调整值」的伤害（邪术/圣武/术士/诗人看魅力，奥法/法拉看智力，游侠/牧师看感知）。魔剑与剑咏法拉丁核心增伤来源。",
+          descEn: "Weapon attacks deal extra damage equal to your Spellcasting Ability Modifier (CHA/INT/WIS depending on your class). Staple Gish & Paladin damage rider."
+        },
+        arcane_charge: {
+          zh: "奥术蓄能", en: "Arcane Charge",
+          aliasesZh: ["奥术蓄能"], aliasesEn: ["Arcane Charge"],
+          metaZh: "状态效果 · 法术增伤", metaEn: "Condition · Spell Buff",
+          descZh: "施展造成伤害的法术或戏法时，额外附加 +2 点对应元素的法术伤害。",
+          descEn: "Dealing damage with a spell or cantrip deals an additional +2 damage of that spell's element."
+        },
+        arcane_battery: {
+          zh: "奥术储能", en: "Arcane Battery",
+          aliasesZh: ["奥术储能"], aliasesEn: ["Arcane Battery"],
+          metaZh: "被动开关 · 免法术位", metaEn: "Toggle Passive · Free Cast",
+          descZh: "在被动栏开启后，你施放的下一发法术（含 6 环高阶法术）不消耗法术位，每次长休可使用 1 次。",
+          descEn: "When toggled on, your next spell cast (even a 6th-level spell) consumes no Spell Slot (once per Long Rest)."
+        },
+        heat: {
+          zh: "灼热", en: "Heat",
+          aliasesZh: ["灼热"], aliasesEn: ["Heat"],
+          metaZh: "状态效果 · 火系资源", metaEn: "Condition · Stackable Resource",
+          descZh: "每回合结束时自身承受 1d4 火焰伤害（受火焰抗性减免），最高叠加 7 层；可用自由动作「灼热汇聚」引爆全部层数，使下一发火焰攻击或法术额外造成等值（最高 +7）火焰伤害。",
+          descEn: "Takes 1d4 Fire damage at end of turn (reduced by Fire Resistance), up to 7 stacks. Activate Heat Convergence as a free action to add your stacks as bonus Fire damage to your next Fire attack or spell."
+        },
+        lightning_charges: {
+          zh: "闪电充能", en: "Lightning Charges",
+          aliasesZh: ["闪电充能"], aliasesEn: ["Lightning Charges", "Lightning Charge"],
+          metaZh: "状态效果 · 电系充能", metaEn: "Condition · Stackable Resource",
+          descZh: "持有充能时攻击掷骰 +1 且每次攻击/法术伤害额外 +1 闪电伤害；当充能达到 5 层及以上时，下一次攻击会消耗所有层数并额外引爆 1d8 闪电伤害。",
+          descEn: "+1 to Attack Rolls and +1 bonus Lightning damage. Reaching 5+ charges causes your next hit to consume all charges for an extra 1d8 Lightning damage."
+        },
+        encrusted_with_frost: {
+          zh: "覆霜", en: "Encrusted with Frost",
+          aliasesZh: ["覆霜术", "覆霜"], aliasesEn: ["Encrusted with Frost"],
+          metaZh: "状态效果 · 冰系控场", metaEn: "Condition · Frost Debuff",
+          descZh: "敏捷豁免检定承受劣势；当叠满 7 层及以上时，目标须通过 DC 12 体质豁免，否则陷入「冻结」1 回合（失能且对钝击、雷鸣、力场伤害易伤）或受 1d4 寒冷伤害。",
+          descEn: "Disadvantage on DEX Saving Throws. At 7+ stacks, target must pass a DC 12 CON Save or become Frozen for 1 turn (incapacitated; Vulnerable to Bludgeoning, Thunder, and Force) or take 1d4 Cold damage."
+        },
+        mental_fatigue: {
+          zh: "精神疲劳", en: "Mental Fatigue",
+          aliasesZh: ["精神疲劳"], aliasesEn: ["Mental Fatigue"],
+          metaZh: "状态效果 · 心智豁免减益", metaEn: "Condition · Mental Save Debuff",
+          descZh: "每剩余 1 层使目标的智力、感知、魅力豁免检定 -1（最多 5 层）；达到 5 层且智/感/魅豁免失败时，额外受 1d4 心灵伤害并清空层数。",
+          descEn: "-1 penalty to INT, WIS, and CHA Saving Throws per remaining turn (max 5). At 5 stacks, failing a mental save deals 1d4 Psychic damage and clears stacks."
+        },
+        reeling: {
+          zh: "手酸臂软", en: "Reeling",
+          aliasesZh: ["手酸臂软"], aliasesEn: ["Reeling"],
+          metaZh: "状态效果 · 命中减益", metaEn: "Condition · Attack Debuff",
+          descZh: "攻击掷骰承受 -1 减值/每剩余回合；每当目标发动攻击未命中时，会移除 1 层手酸臂软。",
+          descEn: "-1 penalty to Attack Rolls per remaining turn. Loses 1 turn whenever the affected creature misses an attack."
+        },
+        force_conduit: {
+          zh: "导力", en: "Force Conduit",
+          aliasesZh: ["导力"], aliasesEn: ["Force Conduit"],
+          metaZh: "状态效果 · 物理减伤反冲", metaEn: "Condition · Damage Reduction",
+          descZh: "每剩余 1 层使你受到的钝击、穿刺、挥砍伤害减少 1 点（上限 7 层）。层数达到 5+ 时若受到伤害，会对附近敌对目标释放 1d4 力场冲击波并重置。",
+          descEn: "Reduces Bludgeoning, Piercing, and Slashing damage taken by 1 per turn remaining (max 7). At 5+ stacks, taking damage triggers a 1d4 Force blast around you."
+        },
+        momentum: {
+          zh: "亢奋", en: "Momentum",
+          aliasesZh: ["亢奋"], aliasesEn: ["Momentum"],
+          metaZh: "状态效果 · 机动增益", metaEn: "Condition · Mobility Buff",
+          descZh: "每层额外提供 +1.5 米移动速度（每回合开始减少 1 层，上限 5 层共 +7.5 米）。",
+          descEn: "+1.5m Movement Speed per remaining turn (decays by 1 each turn, max 5 turns / +7.5m)."
+        },
+        wrath: {
+          zh: "狂怒", en: "Wrath",
+          aliasesZh: ["狂怒"], aliasesEn: ["Wrath"],
+          metaZh: "状态效果 · 近战增伤", metaEn: "Condition · Melee Buff",
+          descZh: "近战武器攻击伤害获得等同于剩余回合层数的加值（每层 +1，最高 +7）。",
+          descEn: "+1 bonus damage to Melee Weapon Attacks per turn remaining (up to +7)."
+        },
+        electrocuted: {
+          zh: "感电", en: "Electrocuted",
+          aliasesZh: ["感电"], aliasesEn: ["Electrocuted"],
+          metaZh: "状态效果 · 闪电减益", metaEn: "Condition · Lightning Debuff",
+          descZh: "无法使用反应动作，回合开始或立于带电地表时受到 1d4 闪电伤害。",
+          descEn: "Cannot take Reactions and takes 1d4 Lightning damage at the start of each turn."
+        },
+        chilled: {
+          zh: "冻僵", en: "Chilled",
+          aliasesZh: ["冻僵"], aliasesEn: ["Chilled"],
+          metaZh: "状态效果 · 寒冷易伤", metaEn: "Condition · Cold Vulnerability",
+          descZh: "对寒冷伤害陷入易伤（承受双倍寒冷伤害），同时获得火焰伤害抗性；若再被「濡湿」会直接转化为「冻结」1 回合。",
+          descEn: "Vulnerable to Cold damage (double damage) and Resistant to Fire damage. Applying Wet turns the target Frozen for 1 turn."
+        },
+        wet: {
+          zh: "濡湿", en: "Wet",
+          aliasesZh: ["濡湿", "潮湿"], aliasesEn: ["Wet"],
+          metaZh: "状态效果 · 水电/冰龙核心", metaEn: "Condition · Core Elemental Debuff",
+          descZh: "对闪电和寒冷伤害变成易伤（伤害翻倍！），同时获得火焰伤害抗性并免疫燃烧。水电工核弹与冰龙术翻倍输出核心状态。",
+          descEn: "Vulnerable to Lightning and Cold damage (double damage), Resistant to Fire, and immune to Burning. Core enabler for Storm & Cold builds."
+        },
+        prone: {
+          zh: "倒伏", en: "Prone",
+          aliasesZh: ["倒伏"], aliasesEn: ["Prone"],
+          metaZh: "控制状态 · 打断专注", metaEn: "Condition · Breaks Concentration",
+          descZh: "失能且无法行动/反应，起身需消耗一半移动速度；力量与敏捷豁免自动失败（或劣势），3 米内近战对其攻击获得优势，且立刻强制打断其「专注」法术。",
+          descEn: "Incapacitated; standing up costs half speed. Melee attacks within 3m gain Advantage, STR/DEX saves fail/suffer Disadvantage, and Concentration immediately breaks."
+        },
+        dazed: {
+          zh: "眩晕", en: "Dazed",
+          aliasesZh: ["眩晕"], aliasesEn: ["Dazed"],
+          metaZh: "控制状态 · 降甲封反应", metaEn: "Condition · Control Debuff",
+          descZh: "失去敏捷调整值对护甲等级（AC）的加值，无法使用反应动作，且感知豁免检定承受劣势。",
+          descEn: "Loses DEX modifier bonus to Armour Class, cannot take Reactions, and suffers Disadvantage on Wisdom Saving Throws."
+        },
+        stunned: {
+          zh: "震慑", en: "Stunned",
+          aliasesZh: ["震慑"], aliasesEn: ["Stunned"],
+          metaZh: "强控状态 · 失能", metaEn: "Hard CC · Incapacitated",
+          descZh: "无法移动、无法执行动作/附赠动作或反应；力量与敏捷豁免自动失败，所有对其发动的攻击掷骰均有优势。",
+          descEn: "Cannot move or take actions/reactions; automatically fails STR and DEX Saving Throws; Attack Rolls against it have Advantage."
+        },
+        paralysed: {
+          zh: "麻痹", en: "Paralysed",
+          aliasesZh: ["麻痹"], aliasesEn: ["Paralysed", "Paralyzed"],
+          metaZh: "顶级强控 · 3米内必暴击", metaEn: "Hard CC · Auto-Crit <=3m",
+          descZh: "无法移动或行动；力量与敏捷豁免自动失败；敌方攻击获得优势，且 3 米内任意近战/法术命中必定造成重击（必暴击！）。",
+          descEn: "Incapacitated; auto-fails STR/DEX saves; Attack Rolls have Advantage, and any hit within 3m is an automatic Critical Hit."
+        },
+        blinded: {
+          zh: "目盲", en: "Blinded",
+          aliasesZh: ["目盲"], aliasesEn: ["Blinded"],
+          metaZh: "控制减益 · 魔暗核心", metaEn: "Condition · Control Debuff",
+          descZh: "远程攻击/法术射程缩减至 3 米；自身攻击掷骰承受劣势，敌人对其攻击掷骰获得优势。",
+          descEn: "Ranged reach reduced to 3m; Attack Rolls suffer Disadvantage while attackers gain Advantage against the target."
+        },
+        frightened: {
+          zh: "恐慌", en: "Frightened",
+          aliasesZh: ["恐慌"], aliasesEn: ["Frightened"],
+          metaZh: "控制状态 · 禁足减命中", metaEn: "Condition · Control Debuff",
+          descZh: "移动速度降至 0（无法移动），且属性检定与攻击掷骰均承受劣势。",
+          descEn: "Movement speed reduced to 0, with Disadvantage on all Ability Checks and Attack Rolls."
+        },
+        restrained: {
+          zh: "束缚", en: "Restrained",
+          aliasesZh: ["束缚"], aliasesEn: ["Restrained"],
+          metaZh: "控制状态 · 禁足易伤控", metaEn: "Condition · Control Debuff",
+          descZh: "移动速度降至 0，攻击掷骰与敏捷豁免均承受劣势，且敌方对其攻击掷骰获得优势。",
+          descEn: "Speed becomes 0; Disadvantage on Attack Rolls and DEX Saving Throws; attackers gain Advantage."
+        },
+        burning: {
+          zh: "燃烧", en: "Burning",
+          aliasesZh: ["燃烧"], aliasesEn: ["Burning"],
+          metaZh: "持续伤害 · 火焰", metaEn: "Condition · Fire DoT",
+          descZh: "每回合开始时受到 1d4 火焰伤害（可通过洒水、寒冷法术或帮助动作扑灭）。",
+          descEn: "Takes 1d4 Fire damage at the start of each turn."
+        },
+        bleeding: {
+          zh: "流血", en: "Bleeding",
+          aliasesZh: ["流血"], aliasesEn: ["Bleeding"],
+          metaZh: "持续伤害 · 体质劣势", metaEn: "Condition · CON Save Debuff",
+          descZh: "每回合开始时受到 2 点挥砍伤害，且体质豁免检定承受劣势（不死生物/构装体通常免疫）。",
+          descEn: "Takes 2 Slashing damage per turn and suffers Disadvantage on Constitution Saving Throws."
+        },
+        poisoned: {
+          zh: "中毒", en: "Poisoned",
+          aliasesZh: ["中毒"], aliasesEn: ["Poisoned"],
+          metaZh: "减益状态", metaEn: "Condition · Debuff",
+          descZh: "所有攻击掷骰与属性检定均承受劣势。",
+          descEn: "Disadvantage on all Attack Rolls and Ability Checks."
+        },
+        madness: {
+          zh: "疯狂", en: "Madness",
+          aliasesZh: ["疯狂状态", "疯狂"], aliasesEn: ["Madness"],
+          metaZh: "失控状态 · 敌我不分", metaEn: "Condition · Hostile Rampage",
+          descZh: "陷入失控并攻击最近的目标，且攻击时不分敌我。",
+          descEn: "Driven mad—loses control and attacks the nearest creature regardless of allegiance."
+        },
+        blade_ward: {
+          zh: "剑刃防护", en: "Blade Ward",
+          aliasesZh: ["剑刃防护"], aliasesEn: ["Blade Ward"],
+          metaZh: "防御增益 · 物理伤害减半", metaEn: "Buff · Physical Resistance",
+          descZh: "获得对抗武器攻击造成的钝击、穿刺、挥砍伤害的抗性（物理伤害减半）。配合「轻声承诺+地狱骑士的骄傲/复苏之手」治疗即可群加半伤。",
+          descEn: "Grants Resistance (half damage) to Bludgeoning, Piercing, and Slashing damage from weapon attacks."
+        },
+        death_ward: {
+          zh: "防死结界", en: "Death Ward",
+          aliasesZh: ["防死结界"], aliasesEn: ["Death Ward"],
+          metaZh: "保命增益 · 荣誉防翻车", metaEn: "Buff · Fatal-Hit Shield",
+          descZh: "下次生命值降至 0 时不会倒地死亡，而是以 1 点生命值继续屹立（持续至长休）。",
+          descEn: "Prevents falling unconscious once upon dropping to 0 HP, leaving you standing with 1 HP (lasts until Long Rest)."
+        },
+        freedom_of_movement: {
+          zh: "行动自如", en: "Freedom of Movement",
+          aliasesZh: ["行动自如"], aliasesEn: ["Freedom of Movement"],
+          metaZh: "防控增益 · 免疫麻痹束缚", metaEn: "Buff · Anti-CC",
+          descZh: "无视劣势地形减速，移动速度不能被魔法降低，且完全免疫麻痹与束缚（持续至长休）。",
+          descEn: "Ignores Difficult Terrain and movement-slowing magic; immune to Paralysed and Restrained (lasts until Long Rest)."
+        },
+        heroism: {
+          zh: "英雄气概", en: "Heroism",
+          aliasesZh: ["英雄气概"], aliasesEn: ["Heroism"],
+          metaZh: "防护增益", metaEn: "Buff · Anti-Fear + Temp HP",
+          descZh: "免疫恐慌状态，且每回合开始时获得 5 点临时生命值。",
+          descEn: "Immune to Frightened and gains 5 Temporary Hit Points at the start of each turn."
+        },
+        patient_defence: {
+          zh: "坚强防御", en: "Patient Defence",
+          aliasesZh: ["坚强防御"], aliasesEn: ["Patient Defence"],
+          metaZh: "武僧防御增益", metaEn: "Monk Buff · Evasion",
+          descZh: "敌方对你发动的攻击掷骰承受劣势，且你在敏捷豁免检定中获得优势。",
+          descEn: "Attack Rolls against you have Disadvantage and you gain Advantage on Dexterity Saving Throws."
+        },
+        cats_grace: {
+          zh: "猫之轻灵", en: "Cat's Grace",
+          aliasesZh: ["猫之轻灵"], aliasesEn: ["Cat's Grace"],
+          metaZh: "检定增益 · 巧手神技", metaEn: "Buff · DEX Check Advantage",
+          descZh: "所有敏捷属性检定（巧手开锁/偷窃、隐匿、体操等）获得优势，且坠落伤害减半。",
+          descEn: "Advantage on all Dexterity Ability Checks (Sleight of Hand, Stealth, Acrobatics) and halved falling damage."
+        },
+        invisibility: {
+          zh: "隐形", en: "Invisibility",
+          aliasesZh: ["隐形"], aliasesEn: ["Invisibility", "Invisible"],
+          metaZh: "潜行增益", metaEn: "Stealth Buff",
+          descZh: "敌人难以察觉或直接选中你，攻击掷骰拥有优势，敌人攻击你通常为劣势；进行攻击或施法后会显形。",
+          descEn: "Hidden from sight; Attack Rolls gain Advantage while attackers suffer Disadvantage. Ends upon attacking or casting a spell."
+        },
+        vulnerable: {
+          zh: "易伤", en: "Vulnerable",
+          aliasesZh: ["易伤"], aliasesEn: ["Vulnerable"],
+          metaZh: "机制关键词 · 双倍伤害", metaEn: "Mechanic · Double Damage",
+          descZh: "受到对应伤害类型的伤害直接翻倍（×2），例如巴尔信徒护甲造成穿刺易伤、濡湿造成冰电易伤。",
+          descEn: "Target takes double damage (×2) from the specified damage type (e.g. Piercing via Bhaalist Armour or Lightning/Cold via Wet)."
+        },
+        weave_eater: {
+          zh: "魔网食客", en: "Weave Eater",
+          aliasesZh: ["魔网食客"], aliasesEn: ["Weave Eater"],
+          metaZh: "防具特效 · 回血", metaEn: "Robe Passive · Heal on Save",
+          descZh: "每当你成功通过针对敌方施法者的豁免检定时，立即恢复 1d6 生命值。",
+          descEn: "Whenever you succeed a Saving Throw against a spell, regain 1d6 Hit Points."
+        },
+        spellmight: {
+          zh: "法术威力", en: "Spellmight",
+          aliasesZh: ["法术威力"], aliasesEn: ["Spellmight"],
+          metaZh: "被动开关 · 赌命增伤", metaEn: "Toggle Passive · Spell GWM",
+          descZh: "开启后使用需要攻击掷骰的法术（如灼热射线每一束、魔能爆）时承受 -5 命中减值，但每束/每次命中额外造成 1d8 伤害（可配合奥术敏锐抵消 -5 命中）。",
+          descEn: "Toggle passive: take a -5 penalty to Spell Attack Rolls to deal an extra 1d8 damage per ray/beam (e.g. Scorching Ray or Eldritch Blast)."
+        }
+      };
+
+      const FX_ALIAS_TO_KEY = {};
+      const _fxZhAliases = [];
+      const _fxEnAliases = [];
+      Object.entries(FX_GLOSSARY).forEach(([k, entry]) => {
+        (entry.aliasesZh || []).forEach(a => { FX_ALIAS_TO_KEY[a] = k; _fxZhAliases.push(a); });
+        (entry.aliasesEn || []).forEach(a => { FX_ALIAS_TO_KEY[a.toLowerCase()] = k; _fxEnAliases.push(a); });
+      });
+      _fxZhAliases.sort((a, b) => b.length - a.length);
+      _fxEnAliases.sort((a, b) => b.length - a.length);
+      const _escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const FX_IGNORE_WORDS = ["灼热射线", "灼热金属", "灼热复仇", "隐形威胁", "隐形武器", "隐形生物", "看见隐形", "识破隐形", "燃烧之手", "Scorching Ray", "Heat Metal", "Burning Hands", "See Invisibility"];
+      const FX_EFFECT_REGEX = new RegExp(
+        `(【[^】]+】|\\[[^\\]]+\\])|(${FX_IGNORE_WORDS.map(_escRe).join("|")})|(${_fxZhAliases.map(_escRe).join("|")})|\\b(${_fxEnAliases.map(_escRe).join("|")})\\b|((?:AC|DC)\\s*\\d+|[+-]?\\d+d\\d+|[+-]\\d+%?|\\b\\d+%)`,
+        "gi"
+      );
+
+      function getFxTipInfo(key) {
+        const entry = FX_GLOSSARY[key];
+        if (!entry) return null;
+        if (lang.value === "en") {
+          return { name: entry.en, meta: entry.metaEn, desc: entry.descEn };
+        }
+        return { name: `${entry.zh} (${entry.en})`, meta: entry.metaZh, desc: entry.descZh };
+      }
+
       function formatEffectHtml(raw) {
         if (!raw) return "";
         const esc = String(raw)
@@ -8688,8 +9023,22 @@
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;");
-        return esc.replace(/(【[^】]+】|\[[^\]]+\])|((?:AC|DC)\s*\d+|[+-]?\d+d\d+|[+-]\d+%?|\b\d+%)/g, (m, passive, num) => {
-          if (passive) return `<span class="fx-passive">${passive}</span>`;
+        return esc.replace(FX_EFFECT_REGEX, (m, passive, ignoreWord, zhTerm, enTerm, num) => {
+          if (passive) {
+            const inner = passive.slice(1, -1).trim();
+            const k = FX_ALIAS_TO_KEY[inner] || FX_ALIAS_TO_KEY[inner.toLowerCase()];
+            if (k) return `<span class="fx-passive fx-term" data-fx="${k}" tabindex="0">${passive}</span>`;
+            return `<span class="fx-passive">${passive}</span>`;
+          }
+          if (ignoreWord) return m;
+          if (zhTerm) {
+            const k = FX_ALIAS_TO_KEY[zhTerm];
+            if (k) return `<span class="fx-term" data-fx="${k}" tabindex="0">${m}</span>`;
+          }
+          if (enTerm) {
+            const k = FX_ALIAS_TO_KEY[enTerm.toLowerCase()];
+            if (k) return `<span class="fx-term" data-fx="${k}" tabindex="0">${m}</span>`;
+          }
           if (num) return `<span class="fx-num">${num}</span>`;
           return m;
         });
@@ -8721,13 +9070,15 @@
           .replace(/「([^」]+)」/g, '<span class="ann-quote">「$1」</span>');
       }
 
-      function positionSpellTip(ev, sp) {
-        const rect = ev.currentTarget.getBoundingClientRect();
+      function positionSpellTip(evOrEl, sp) {
+        const targetEl = (evOrEl && evOrEl.currentTarget) ? evOrEl.currentTarget : evOrEl;
+        if (!targetEl || !targetEl.getBoundingClientRect || !sp) return;
+        const rect = targetEl.getBoundingClientRect();
         const popW = Math.min(310, window.innerWidth - 24);
         let x = rect.left;
         if (x + popW > window.innerWidth - 12) x = window.innerWidth - popW - 12;
         if (x < 12) x = 12;
-        const estH = 120;
+        const estH = Math.min(210, 72 + Math.ceil((sp.desc || "").length / 22) * 20);
         const y = (rect.bottom + estH + 12 < window.innerHeight) ? (rect.bottom + 8) : Math.max(12, rect.top - estH - 8);
         spellTip.name = sp.name || "";
         spellTip.desc = sp.desc || "";
@@ -8742,6 +9093,31 @@
       function toggleSpellTip(ev, sp) {
         if (spellTip.visible && spellTip.name === sp.name) spellTip.visible = false;
         else positionSpellTip(ev, sp);
+      }
+      function handleGlobalTipMouseOver(e) {
+        const fxEl = e && e.target && e.target.closest ? e.target.closest(".fx-term[data-fx]") : null;
+        if (!fxEl) return;
+        const info = getFxTipInfo(fxEl.getAttribute("data-fx"));
+        if (info) positionSpellTip(fxEl, info);
+      }
+      function handleGlobalTipMouseOut(e) {
+        const fxEl = e && e.target && e.target.closest ? e.target.closest(".fx-term[data-fx]") : null;
+        if (!fxEl) return;
+        if (e.relatedTarget && fxEl.contains(e.relatedTarget)) return;
+        hideSpellTip();
+      }
+      function handleGlobalTipClick(e) {
+        const fxEl = e && e.target && e.target.closest ? e.target.closest(".fx-term[data-fx]") : null;
+        if (fxEl) {
+          e.stopPropagation();
+          const info = getFxTipInfo(fxEl.getAttribute("data-fx"));
+          if (info) {
+            if (spellTip.visible && spellTip.name === info.name) hideSpellTip();
+            else positionSpellTip(fxEl, info);
+          }
+          return;
+        }
+        hideSpellTip();
       }
 
       function isGateExpanded(g) {
@@ -11559,7 +11935,9 @@
         }
         window.addEventListener("resize", onViewportResize);
         window.addEventListener("scroll", hideSpellTip, true);
-        window.addEventListener("click", hideSpellTip);
+        window.addEventListener("click", handleGlobalTipClick);
+        document.addEventListener("mouseover", handleGlobalTipMouseOver);
+        document.addEventListener("mouseout", handleGlobalTipMouseOut);
         window.addEventListener("popstate", onPopState);
         replaceCurrentNavState();
         if (loadoutParty.every(m => !m.slots || Object.keys(m.slots).length === 0)) {
@@ -11662,7 +12040,9 @@
         if (watchTimer) { clearInterval(watchTimer); watchTimer = null; }
         window.removeEventListener("resize", onViewportResize);
         window.removeEventListener("scroll", hideSpellTip, true);
-        window.removeEventListener("click", hideSpellTip);
+        window.removeEventListener("click", handleGlobalTipClick);
+        document.removeEventListener("mouseover", handleGlobalTipMouseOver);
+        document.removeEventListener("mouseout", handleGlobalTipMouseOut);
         window.removeEventListener("popstate", onPopState);
       });
 

@@ -1,20 +1,30 @@
 {
-    "version":  "2.6.6",
-    "tag":  "v2.6.6",
+    "version":  "2.6.7",
+    "tag":  "v2.6.7",
     "releasedAt":  "2026-12-03",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "更新在线预览示例荣誉存档至最新进度（第一幕 · 15 小时 27 分）",
-    "titleEn":  "Updated Online Demo Honour Save to Latest Act 1 Progress (15h 27m)",
+    "title":  "装备附加状态与原版机制新增悬停/点击浮窗详解（残响/敏锐/协同/灼热等 38 项）",
+    "titleEn":  "Interactive Vanilla Rules Tooltips for 38 Gear Status Effects (Reverberation, Arcane Acuity, Synergy, Heat, etc.)",
     "highlights":  [
-                       "**线上示例存档同步升级**：将网页在线体验默认示例荣誉存档更新至最新第一幕实战进度（全队 5 级、64 件知名装备入库、65 条任务记录及完整最新截图缩略图，同样保持只读脱敏）。"
+                       "**装备词条 38 项原版状态悬停/点击详解**：在装备图鉴、商人清单、详情弹窗、BD 选装弹窗与互动地图词条中，遇到带虚线下划线的机制状态（如「残响」「光耀法球」「奥术敏锐」「奥术协同 / 法术趋同」「灼热」「闪电充能」「覆霜」「精神疲劳」「手酸臂软」「导力」「濡湿」「麻痹」「防死结界」等），桌面端鼠标悬停或手机端点击即可弹出原版 BG3 准确数值与叠加规则说明（中英双语自适应）。",
+                       "**精准词条识别防误触**：自带法术或武器名称中的相似词（如「灼热射线」「识破隐形」「灼热复仇」）保持原有文本不误标，「【法术威力】」「【潮湿】」等词条则兼顾悬停提示。"
                    ],
     "highlightsEn":  [
-                         "**Updated Online Demo Save**: Refreshed the static GitHub Pages demo Honour save to the latest Act 1 run snapshot (Level 5 party, 64 cataloged items, 65 tracked quests, and updated thumbnail, with local file paths stripped)."
+                         "**Interactive Vanilla Rules Tooltips (38 Gear Effects)**: Status terms underlined across Item Catalog, Vendor lists, Item Detail modals, Build Slot Picker, and Map pins (including Reverberation, Radiating Orb, Arcane Acuity, Arcane Synergy, Heat, Lightning Charges, Encrusted with Frost, Mental Fatigue, Reeling, Force Conduit, Wet, Paralysed, Death Ward, etc.) now open exact BG3 mechanics tooltips on hover or tap in both EN and ZH.",
+                         "**Context-Aware Highlighting**: Avoids false triggers inside spell or weapon names such as Scorching Ray or See Invisibility while keeping toggle passives like Spellmight and Wet interactive."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.6.6",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.6.6/bg3-save-workbench-v2.6.6-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.6.7",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.6.7/bg3-save-workbench-v2.6.7-win.zip",
     "history":  [
+                    {
+                        "version":  "2.6.7",
+                        "date":  "2026-12-03",
+                        "title":  "装备附加状态与原版机制新增悬停/点击浮窗详解（残响/敏锐/协同/灼热等 38 项）",
+                        "titleEn":  "Interactive Vanilla Rules Tooltips for 38 Gear Status Effects (Reverberation, Arcane Acuity, Synergy, Heat, etc.)",
+                        "summary":  "为装备描述中的残响、光耀法球、奥术敏锐、奥术协同、灼热、闪电充能、覆霜等 38 项原版状态与机制新增悬停/点击浮窗解释（中英双语）。",
+                        "summaryEn":  "Added hover and click vanilla BG3 rules tooltips for 38 recurring gear effects and conditions across catalog cards, detail modals, build picker, and map pins."
+                    },
                     {
                         "version":  "2.6.6",
                         "date":  "2026-12-03",
@@ -251,18 +261,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  668769,
-                      "sha256":  "68d1040e42bfc333213efceb71c233679182c1c89612b246f0e59c6679ccc635"
+                      "size":  694012,
+                      "sha256":  "b42684a6d63bba0941875f64ae18f8d98c4fdd061772507b7feba1ce40ca011a"
                   },
                   {
                       "path":  "README.md",
                       "size":  14702,
-                      "sha256":  "09d2163a93ebecc057f85f6d536df5d8b5c77979dd125cd6703e359c579133a3"
+                      "sha256":  "d7c283323344c943a0b52d3f850a2a5f205d78d8894047cbdaabcedd6e71d5a0"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  13875,
-                      "sha256":  "bd9b6f835ca297ce5457505c6a9d232536a9226c0e55a22270e170647b140a7e"
+                      "sha256":  "bcdfab369203df97a0ab3d1cfe8cf75c235c4994bee006de262f999c262eb87a"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
