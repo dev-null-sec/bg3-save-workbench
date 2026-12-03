@@ -8557,7 +8557,7 @@
                                                    "tierNote":  ""
                                                },
                   "MAG_Violence_ViolenceOnDash_Boots":  {
-                                                            "effect":  "Rousing Fury: Once per turn, Dashing grants Wrath for 2 turns.",
+                                                            "effect":  "Rousing Fury: Once per turn, Dashing grants Wrath (tooltip says 2 turns, actually grants 3 turns).",
                                                             "desc":  "Lined with light fur and built to charge headlong into the fray.",
                                                             "source":  "Act 1 · Shattered Sanctum (Worg Pens): Dropped by Beastmaster Zurk",
                                                             "tierNote":  ""
@@ -8960,7 +8960,7 @@
                                                               "tierNote":  ""
                                                           },
                   "MAG_Violence_LowHP_Violence_Clothes":  {
-                                                              "effect":  "10 AC (Clothing); Eye for an Eye: Taking damage grants Wrath for 1 turn.",
+                                                              "effect":  "10 AC (Clothing); Eye for an Eye: Taking damage grants Wrath (tooltip says 1 turn, actually grants 2 turns).",
                                                               "desc":  "Arcane hums pulse through every bone stitched onto these coarse garments.",
                                                               "source":  "Act 1 · Underdark: Dropped by the Bulette",
                                                               "tierNote":  ""

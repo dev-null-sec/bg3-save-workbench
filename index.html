@@ -39,16 +39,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.7.0"></script>
-  <script src="data/guide_checklist.js?v=2.7.0"></script>
-  <script src="data/builds_db.js?v=2.7.0"></script>
-  <script src="data/quest_guides.js?v=2.7.0"></script>
-  <script src="data/achievements.js?v=2.7.0"></script>
-  <script src="data/maps_meta.js?v=2.7.0"></script>
-  <script src="data/story_romance.js?v=2.7.0"></script>
-  <script src="data/i18n_en.js?v=2.7.0"></script>
-  <script src="data/version.js?v=2.7.0"></script>
-  <script src="data/demo_snapshot.js?v=2.7.0"></script>
+  <script src="data/catalog.js?v=2.7.1"></script>
+  <script src="data/guide_checklist.js?v=2.7.1"></script>
+  <script src="data/builds_db.js?v=2.7.1"></script>
+  <script src="data/quest_guides.js?v=2.7.1"></script>
+  <script src="data/achievements.js?v=2.7.1"></script>
+  <script src="data/maps_meta.js?v=2.7.1"></script>
+  <script src="data/story_romance.js?v=2.7.1"></script>
+  <script src="data/i18n_en.js?v=2.7.1"></script>
+  <script src="data/version.js?v=2.7.1"></script>
+  <script src="data/demo_snapshot.js?v=2.7.1"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -7246,7 +7246,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.7.0";
+  const APP_FALLBACK_VERSION = "2.7.1";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -9597,22 +9597,22 @@
           zh: "残响", en: "Reverberation",
           aliasesZh: ["残响"], aliasesEn: ["Reverberation"],
           metaZh: "状态效果 · 物理豁免减益", metaEn: "Condition · Save Debuff",
-          descZh: "每剩余 1 层使目标的力量、敏捷、体质豁免检定 -1（最高 5 层）。达到 5 层及以上时立刻触发 DC 10 体质豁免（因 -5 惩罚尚未清除，实质等效 DC 15），失败受 1d4 雷鸣伤害并「倒伏」，随后清零。（注：判定时若恰巧弹出玩家反应确认框，倒伏可能被吞）",
-          descEn: "-1 penalty to STR, DEX, and CON Saving Throws per turn remaining (max 5). At 5+ stacks, forces a DC 10 CON Save (effectively DC 15 before -5 expires) or takes 1d4 Thunder damage and falls Prone, then clears."
+          descZh: "按图标显示的「剩余回合数」计层：每剩余 1 回合使目标力量、敏捷、体质豁免检定 -1。累积到 5 回合及以上时立刻造成 1d4 雷鸣伤害并强制过 DC 10 体质豁免（因 -5 惩罚尚未清除，实效等效 DC 15），失败则「倒伏」，随后状态清零。",
+          descEn: "-1 penalty to STR, DEX, and CON Saving Throws per remaining turn. Reaching 5+ turns deals 1d4 Thunder damage and forces a DC 10 CON Save (effectively DC 15 before -5 clears) or falls Prone, then clears."
         },
         radiating_orb: {
           zh: "光耀法球", en: "Radiating Orb",
           aliasesZh: ["光耀法球"], aliasesEn: ["Radiating Orb"],
           metaZh: "状态效果 · 命中减益", metaEn: "Condition · Attack Debuff",
-          descZh: "挂在敌人身上最高 10 层：照亮周围约 3 米范围，且每层使目标攻击掷骰 -1（每次该目标发动攻击后衰减 2 层），是光牧师控场防御核心。",
-          descEn: "Stacks up to 10 turns on enemies: sheds bright light (~3m) and applies -1 to Attack Rolls per remaining turn (loses 2 stacks whenever the affected target attacks)."
+          descZh: "按「剩余回合数」计层（上限 10 回合）：照亮周围约 3 米范围，且每剩余 1 回合使目标攻击掷骰 -1（最高 -10；每次该目标发动攻击后减少 2 回合），光牧师控场防御核心。",
+          descEn: "Scales by turns remaining (max 10): sheds bright light (~3m) and applies -1 to Attack Rolls per remaining turn (max -10; loses 2 turns whenever the target attacks)."
         },
         arcane_acuity: {
           zh: "奥术敏锐", en: "Arcane Acuity",
           aliasesZh: ["奥术敏锐", "奥法敏锐"], aliasesEn: ["Arcane Acuity"],
           metaZh: "状态效果 · 法术DC增益", metaEn: "Condition · Spell DC Buff",
-          descZh: "每剩余 1 层使你的法术攻击掷骰与法术豁免难度等级（DC）+1（上限 +10）；每次受到伤害掉 2 层。剑舞诗弓与火龙术 100% 控场核心机制。",
-          descEn: "+1 bonus to Spell Attack Rolls and Spell Save DC per remaining turn (max +10; loses 2 turns when hit). Key engine for 100% control builds."
+          descZh: "按「剩余回合数」计层（上限 10 回合）：当前剩余几回合，你的法术攻击掷骰与法术豁免难度（DC）就 +几（最高 +10；回合开始自然减 1，每次受到伤害减 2 回合）。剑舞诗弓与火龙术控场核心。",
+          descEn: "Scales by turns remaining (max 10): +1 bonus to Spell Attack Rolls and Spell Save DC per remaining turn (max +10; loses 1 at turn start and 2 when damaged)."
         },
         arcane_synergy: {
           zh: "奥术协同", en: "Arcane Synergy",
@@ -9639,71 +9639,71 @@
           zh: "灼热", en: "Heat",
           aliasesZh: ["灼热"], aliasesEn: ["Heat"],
           metaZh: "状态效果 · 火系资源", metaEn: "Condition · Stackable Resource",
-          descZh: "最多叠加 7 层，每回合开始时自身承受 1d4 火焰伤害（抗性+减伤可降至 0 血，但只要掉 ≥1 血会触发专注检定）；可用开关被动「灼热趋同」耗尽所有层数，下一次火伤每层额外 +1（最高 +7，多束灼热射线仅第一发吃到，火球等 AOE 可全体吃满）。",
-          descEn: "Stacks up to 7 turns; deals 1d4 Fire damage to you at the start of your turn (if >=1 damage is taken, forces a Concentration save). Toggle Heat Convergence to spend all stacks for +1 Fire damage per stack on your next fire hit/AOE."
+          descZh: "按回合累加资源（上限 7 回合）：每回合开始时自身固定承受 1d4 火焰伤害（不会随层数变成 7d4；抗性+减伤可归 0，掉 ≥1 血会检定专注）。开启主动被动「灼热趋同」后，下一次火伤会耗尽全部剩余回合，按每剩余 1 回合额外 +1 火伤（最高 +7）。",
+          descEn: "Turn-stacking resource (max 7 turns): deals a flat 1d4 Fire damage each turn start (does NOT scale with stacks; >=1 damage checks Concentration). Toggle Heat Convergence to consume all remaining turns for +1 Fire damage per turn on your next Fire hit (max +7)."
         },
         heat_convergence: {
           zh: "灼热趋同", en: "Heat Convergence",
           aliasesZh: ["灼热趋同", "灼热汇聚"], aliasesEn: ["Heat Convergence"],
           metaZh: "被动开关 · 耗层增伤", metaEn: "Toggle Passive · Spend Heat",
-          descZh: "身上带有「灼热」时解锁的主动开关被动：开启后下一次造成火焰伤害将消耗全部灼热层数，每层额外 +1 火焰伤害（最高 +7）。多段法术如灼热射线仅第一束吃满，火球术/火墙等 AOE 可对范围内所有敌人全吃加伤。",
-          descEn: "Toggle unlocked while affected by Heat: your next Fire damage hit consumes all Heat stacks to add +1 Fire damage per stack (up to +7). Multi-ray spells consume it on the first ray; AOEs apply it to every target."
+          descZh: "身上带有「灼热」时解锁的主动开关：开启后下一次造成火焰伤害将消耗全部「灼热」剩余回合数，按每回合 +1 额外造成火焰伤害（最高 +7）。多段法术如灼热射线仅第一束吃满，火球术/火墙等 AOE 可对范围内所有敌人全吃加伤。",
+          descEn: "Toggle unlocked while affected by Heat: your next Fire hit consumes all remaining turns of Heat to deal +1 extra Fire damage per turn (max +7). Multi-ray spells consume it on beam 1; AOEs apply to every target."
         },
         lightning_charges: {
           zh: "闪电充能", en: "Lightning Charges",
           aliasesZh: ["闪电充能"], aliasesEn: ["Lightning Charges", "Lightning Charge"],
           metaZh: "状态效果 · 电系充能", metaEn: "Condition · Stackable Resource",
-          descZh: "持有充能时攻击掷骰 +1 且每次攻击/法术伤害额外 +1 闪电伤害（每回合自然衰减 1 层）；当充能达到 5 层及以上时，下一次命中会消耗全部层数并额外引爆 1d8 闪电伤害。",
-          descEn: "+1 to Attack Rolls and +1 bonus Lightning damage (decays by 1 each turn). At 5+ charges, your next hit consumes all charges for an extra 1d8 Lightning damage."
+          descZh: "注意「不按层数叠加基础伤害」：只要充能 ≥1 层即固定提供攻击掷骰 +1 与每次命中 +1 闪电伤害（1~4 层都是 +1，每回合开始减 1）；达到 5 层及以上时，下一次造成伤害会耗尽全部充能并额外引爆 1d8 闪电伤害。",
+          descEn: "Does NOT scale base damage per charge: while at 1–4 charges, grants a flat +1 to Attack Rolls and +1 Lightning damage (loses 1 at turn start). Reaching 5+ charges consumes all charges on your next damage hit for an extra 1d8 Lightning damage."
         },
         encrusted_with_frost: {
           zh: "覆霜", en: "Encrusted with Frost",
           aliasesZh: ["覆霜术", "覆霜"], aliasesEn: ["Encrusted with Frost"],
           metaZh: "状态效果 · 冰系控场", metaEn: "Condition · Frost Debuff",
-          descZh: "敏捷豁免检定承受劣势（会被燃烧直接清除）；当叠满 7 层及以上时，目标须通过 DC 12 体质豁免，失败则受到 1d4 寒冷伤害并变成「冻结」（失能且对钝击、雷鸣、力场 2 倍易伤）。",
-          descEn: "Disadvantage on DEX Saving Throws (removed by Burning). At 7+ stacks, target must pass a DC 12 CON Save or take 1d4 Cold damage and become Frozen (Vulnerable to Bludgeoning, Thunder, and Force)."
+          descZh: "存在期间目标敏捷豁免检定固定承受劣势（不随层数加重；会被燃烧直接清除）。当剩余回合累积达到 7 及以上时，强制目标过 DC 12 体质豁免，失败受 1d4 寒冷伤害并「冻结」2 回合（成功减半伤），判定后该状态清除。",
+          descEn: "Inflicts flat Disadvantage on DEX Saving Throws while active (removed by Burning). At 7+ remaining turns, forces a DC 12 CON Save or deals 1d4 Cold damage and applies Frozen for 2 turns (half damage on save; clears afterward)."
         },
         frozen: {
           zh: "冻结", en: "Frozen",
           aliasesZh: ["冻结"], aliasesEn: ["Frozen"],
           metaZh: "强控状态 · 破冰双倍易伤", metaEn: "Hard CC · 2x Shatter Vulnerability",
-          descZh: "完全无法行动（跳过回合），并且对钝击、雷鸣、力场伤害变为 2 倍易伤；受到上述三种伤害后会立刻解除冻结（破冰）。常由 7 层覆霜或「冻僵 + 潮湿」触发。",
-          descEn: "Incapacitated and Vulnerable (2x damage) to Bludgeoning, Thunder, and Force damage—taking any of these ends Frozen cleanly. Triggered by 7 Frost stacks or Chilled + Wet."
+          descZh: "完全无法行动（跳过回合），并且对钝击、雷鸣、力场伤害变为 2 倍易伤；受到上述三种伤害后会立刻解除冻结（破冰）。常由 7 回合覆霜或「冻僵 + 潮湿」触发。",
+          descEn: "Incapacitated and Vulnerable (2x damage) to Bludgeoning, Thunder, and Force damage—taking any of these ends Frozen cleanly. Triggered by 7 Frost turns or Chilled + Wet."
         },
         mental_fatigue: {
           zh: "精神疲劳", en: "Mental Fatigue",
           aliasesZh: ["精神疲劳"], aliasesEn: ["Mental Fatigue"],
           metaZh: "状态效果 · 心智豁免减益", metaEn: "Condition · Mental Save Debuff",
-          descZh: "心灵版「残响」：每剩余 1 层使目标智力、感知、魅力豁免 -1（最多 5 层）；达到 5 层且智/感/魅豁免失败时，额外受 1d4 心灵伤害并清空层数。",
-          descEn: "Psychic version of Reverberation: -1 penalty to INT, WIS, and CHA saves per remaining turn (max 5). Failing a mental save at 5+ stacks deals 1d4 Psychic damage and clears stacks."
+          descZh: "心灵版残响（实效上限 7 回合）：当前剩余几回合，目标智力、感知、魅力豁免就 -几（实效最高 -7）；当目标带着 5 回合及以上精神疲劳而在智/感/魅豁免失败时，额外受 1d4 心灵伤害并清除全部层数。",
+          descEn: "Psychic counterpart to Reverberation (effective cap 7 turns): -1 penalty to INT, WIS, and CHA saves per remaining turn (max -7). Failing a mental save with 5+ turns remaining deals 1d4 Psychic damage and clears all turns."
         },
         reeling: {
           zh: "手酸臂软", en: "Reeling",
           aliasesZh: ["手酸臂软", "摇晃"], aliasesEn: ["Reeling"],
           metaZh: "状态效果 · 命中减益", metaEn: "Condition · Attack Debuff",
-          descZh: "攻击掷骰承受 -1 减值/每剩余回合；每当目标发动攻击未命中时，移除 1 层。",
-          descEn: "-1 penalty to Attack Rolls per remaining turn. Loses 1 turn whenever the affected creature misses an attack."
+          descZh: "按「剩余回合数」计层（上限 10 回合）：每剩余 1 回合使目标攻击掷骰 -1（最高 -10）。⚠️ 注意机制：只要目标下一次发动攻击（无论命中还是未命中），攻击动作结束后就会立刻清除「全部」剩余层数（多段攻击 Multiattack 期间全程承受减值，结束后一并清空）。",
+          descEn: "Scales by turns remaining (max 10): -1 penalty to Attack Rolls per remaining turn (max -10). Note: ALL remaining turns are removed immediately after the creature's next attack, whether it hits or misses (applies to an entire Multiattack before clearing)."
         },
         force_conduit: {
           zh: "导力", en: "Force Conduit",
           aliasesZh: ["导力"], aliasesEn: ["Force Conduit"],
           metaZh: "状态效果 · 物理减伤反冲", metaEn: "Condition · Damage Reduction",
-          descZh: "每剩余 1 层使你受到的钝击、穿刺、挥砍伤害减少 1 点（上限 7 层）。层数达到 5+ 时若受到伤害，会对附近敌对目标释放 1d4 力场冲击波并重置。",
-          descEn: "Reduces Bludgeoning, Piercing, and Slashing damage taken by 1 per turn remaining (max 7). At 5+ stacks, taking damage triggers a 1d4 Force blast around you."
+          descZh: "按「剩余回合数」计层（上限 7 回合）：每剩余 1 回合使受到的钝击、穿刺、挥砍伤害减少 1 点（最高 -7）。携带 5 回合及以上且受到实质扣血攻击时，向周围 6 米爆发 1d4 力场冲击波并清空（若伤害被完全抵消至 0 血则不引爆）。",
+          descEn: "Scales by turns remaining (max 7): reduces Bludgeoning, Piercing, and Slashing damage taken by 1 per turn remaining (max -7). Taking >0 damage while at 5+ turns blasts 1d4 Force damage in a 6m radius."
         },
         momentum: {
           zh: "亢奋", en: "Momentum",
           aliasesZh: ["亢奋"], aliasesEn: ["Momentum"],
           metaZh: "状态效果 · 机动增益", metaEn: "Condition · Mobility Buff",
-          descZh: "每剩余 1 回合额外提供 +1.5 米移动速度（每回合掉 1 层，被束缚、失能、倒伏或减速时移除）。",
-          descEn: "+1.5m Movement Speed per remaining turn (decays by 1 each turn; removed if Restrained, Incapacitated, Prone, or Slowed)."
+          descZh: "按「剩余回合数」计层（上限 5 回合）：当前剩余几回合，移动速度就额外 +1.5×几 米（最高 +7.5 米；每回合结束减 1，受减速时提前移除）。",
+          descEn: "Scales by turns remaining (max 5): +1.5m (5 ft) Movement Speed per remaining turn (max +7.5m; loses 1 at end of turn; removed by Slowed)."
         },
         wrath: {
           zh: "狂怒", en: "Wrath",
           aliasesZh: ["狂怒", "怒火"], aliasesEn: ["Wrath"],
           metaZh: "状态效果 · 近战增伤", metaEn: "Condition · Melee Buff",
-          descZh: "最高 7 层，每剩余 1 回合使近战武器伤害额外 +1（最高 +7）。",
-          descEn: "+1 bonus damage to Melee Weapon Attacks per turn remaining (stacks up to 7)."
+          descZh: "按图标显示的「剩余回合数」计算增伤（上限 7 回合）：当前还剩几回合，近战武器伤害就额外 +几（例如 2 回合 = +2，多次触发可累加延长，叠满 7 回合时最高 +7；每回合结束掉 1 回合）。",
+          descEn: "Scales by turns remaining (max 7): +1 bonus damage to Melee Weapon Attacks per remaining turn on the icon (e.g., 2 turns = +2; caps at 7 turns = +7; loses 1 at end of turn)."
         },
         electrocuted: {
           zh: "感电", en: "Electrocuted",
@@ -9972,10 +9972,10 @@
         },
         {
           k: "stk",
-          titleZh: "叠层读取通用法则",
-          titleEn: "Stacking = Remaining Turns",
-          bodyZh: "状态图标右下角的数字即「剩余回合/层数」，按 ±1/层结算；残响 / 精神疲劳 / 闪电充能在 5 层引爆，覆霜在 7 层检定冻结，灼热最高 7 层。",
-          bodyEn: "The number on status icons equals remaining turns/stacks (+/-1 per stack). Reverberation, Mental Fatigue & Lightning Charges proc at 5; Frost checks Freeze at 7; Heat caps at 7."
+          titleZh: "叠层与「剩余回合数」两大结算方式",
+          titleEn: "Turn Stacks: Scaling vs Threshold Counters",
+          bodyZh: "图标数字即「剩余回合数」，分两类：① 按剩几回合等比±1/回合（奥术敏锐上限10、光耀法球10、手酸臂软10、狂怒7、导力7、精神疲劳7、亢奋5上限+7.5m、残响）；② 固定效果仅作引爆计数（闪电充能固定+1/+1、5层爆1d8；覆霜固定敏劣势、7层检定冻结；灼热固定自伤1d4，仅开「灼热趋同」才按层+1）。",
+          bodyEn: "Status icon numbers = remaining turns, in 2 types: (1) Scaling ±1/turn (Acuity 10, RadOrb 10, Reeling 10, Wrath 7, Conduit 7, Mental Fatigue 7, Momentum 5/+7.5m, Reverb); (2) Flat effect until threshold (Lightning Charges stays flat +1/+1 & procs 1d8 at 5+; Frost freezes at 7+; Heat deals flat 1d4/turn unless Heat Convergence spends turns)."
         },
         {
           k: "elem",
@@ -10106,10 +10106,10 @@
         },
         {
           id: 6,
-          mythZh: "「残响」4 层倒地，且雷鸣免疫的怪完全不吃残响",
-          truthZh: "正式版一律 5 层引爆（因 -5 体质仍在身，DC 10 实效等效 DC 15）；游戏底层也未拦雷鸣免疫仍可叠层；若引爆瞬间弹出借机/反制询问框，本次倒伏判定会被吞掉。",
-          mythEn: "Reverberation procs at 4 stacks and Thunder-immune foes ignore it.",
-          truthEn: "Procs at 5 stacks (effectively DC 15 CON due to -5 still active); Thunder immunity doesn't block stacking, and popup reactions on that tick can swallow the Prone."
+          mythZh: "「残响」4 层倒地，且雷鸣免疫的怪依然能吃残响",
+          truthZh: "正式版一律 5 层引爆（因 -5 体质仍在身，DC 10 实效等效 DC 15）；现版本免疫雷鸣伤害的生物不会挂上残响；若引爆瞬间弹出借机/反制询问框，本次倒伏判定会被吞掉。",
+          mythEn: "Reverberation procs at 4 stacks and works on Thunder-immune foes.",
+          truthEn: "Procs at 5+ turns (effectively DC 15 CON due to -5 still active); creatures immune to Thunder cannot receive Reverberation, and popup reactions on that tick can swallow the Prone."
         },
         {
           id: 7,

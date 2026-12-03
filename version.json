@@ -1,26 +1,32 @@
 {
-    "version":  "2.7.0",
-    "tag":  "v2.7.0",
+    "version":  "2.7.1",
+    "tag":  "v2.7.1",
     "releasedAt":  "2026-12-03",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "4人自由BD定制、按存档库存配装、挑装分幕封顶与高清备忘长图导出",
-    "titleEn":  "Editable Custom BD Planner, Owned-Inventory Fill, Act-Capped Gear Picker \u0026 HD Reference PNG Export",
+    "title":  "叠层与剩余回合机制词条校对及狂怒装备实测备注",
+    "titleEn":  "Corrected Turn-Stacking Condition Rules, Scaling vs Threshold Distinction \u0026 Wrath Gear Notes",
     "highlights":  [
-                       "**BD 构筑全套校对与四阶段补全**：将「月亮德鲁伊」与「死亡牧/孢子德」拆分为独立流派（扩展至 24 套），新增第 1.5 幕（山隘/养育间）过渡期，修正第一幕提前出现高幕装备及双手武器与盾牌冲突等 128 处配装细节，并补齐每套流派的升级时间轴、核心法表与洗点红线说明。",
-                       "**开放单人自由定制与 6 维终值试算**：新增「完全自定义构筑」空白模板，所有预设均支持点击「改加点/专长」直接修改职业配比、6 维开卡起点、专长、灵药与团队技能，并结合鬼婆头皮、活力药水、失落之镜与专长加点实时核算 12 级终值与奇数提示。",
-                       "**按已读档库存自动配装与严格分幕封顶**：新增「用已有库存配装」，优先从当前存档或手动勾选的已拥有库存补全空槽与替补；同步修复挑装弹窗在 Act 1 等前期阶段下混入高幕装备与高幕推荐标签的问题，并从「副手/盾」列表中排除双手武器。",
-                       "**新增个人高清备忘长图导出**：4 人配装台与单人构筑指南内新增离线高清 PNG 备忘图导出与剪贴板复制，提供哑光黑金/暗夜石板/素雅纸稿配色、横竖画幅及存档已有状态勾选，同步反映玩家自定义构筑数据。"
+                       "**修正原版叠层与剩余回合机制误写**：对照游戏实测规则修正《手酸臂软》（任意攻击结束后清空全部层数而非未命中掉 1 层）、《精神疲劳》（实效上限 7 回合而非 5 层）以及《残响》对雷鸣免疫生效规则的自相矛盾。",
+                       "**区分等比缩放与阈值引爆类状态说明**：在机制速查核心法则条与《狂怒》《闪电充能》《导力》《亢奋》《覆霜》《灼热》浮窗内，拆清「剩余回合等比缩放」与「固定效果仅作引爆计数」两类机制，消除《狂怒》2 回合与最高 +7 的阅读歧义，并补全 0 伤不触发导力反冲及亢奋 5 回合上限。",
+                       "**补充《狂怒》装备官方文本差异标注**：在《破阵战靴》（文本写 2 回合，实测疾走给 3 回合）与《吸血服》（文本写 1 回合，实测受击给 2 回合）图鉴词条中附上实测回合备注。"
                    ],
     "highlightsEn":  [
-                         "**Full 24-Build Audit \u0026 Act 1.5 Expansion**: Split Moon Druid and Death/Spore into standalone builds (24 presets total), added Act 1.5 (Mountain Pass / Creche) progression, resolved 128 Act-1 gear leaks and 2H/shield conflicts, and added 1-12 leveling timelines, core spell lists, and respec redlines.",
-                         "**Editable Custom Builds \u0026 Live Lv 12 Stat Calculator**: Added a blank Full Custom Build option and per-hero customization for class splits, 6-stat point-buy steppers, feats, elixirs, and team skills with live Lv 12 final-stat and odd-number waste alerts factoring Hag\u0027s Hair, Araj\u0027s Potion, and Mirror of Loss.",
-                         "**Owned-Inventory Auto-Fill \u0026 Strict Act-Capped Gear Picker**: Added \"Fill From Owned Gear\" to upgrade missing or empty slots from your loaded save or checked inventory; enforced strict Act caps in the slot picker so higher-act items and future-stage recommendation badges no longer appear during earlier acts, and excluded two-handed weapons from offhand choices.",
-                         "**Offline HD Reference PNG Export**: Added clean matte PNG export and clipboard copy for both 4-hero lineups and single builds (Obsidian Charcoal, Slate Night, Warm Paper; Portrait/Landscape; optional owned-gear checkmarks), syncing live with custom edits."
+                         "**Fixed Stacking \u0026 Turn-Duration Condition Accuracy**: Corrected Reeling (clears ALL turns after the creature\u0027s next attack regardless of hit/miss rather than 1 per miss), Mental Fatigue (caps at 7 turns / -7 penalty rather than 5), and outdated Reverberation immunity notes.",
+                         "**Separated Scaling vs Threshold-Counter Rules**: Clarified in the Mechanics Compendium and tooltips which statuses scale per remaining turn (Wrath, Arcane Acuity, Radiating Orb, Reeling, Force Conduit, Mental Fatigue, Momentum, Reverberation) versus flat effects with threshold procs (Lightning Charges stays flat +1/+1 until 5+ proc; Frost freezes at 7+; Heat deals flat 1d4/turn unless Heat Convergence is toggled).",
+                         "**Added Official Tooltip-Mismatch Notes for Wrath Gear**: Clarified actual in-combat turn grants on Linebreaker Boots (grants 3 turns despite 2-turn tooltip) and Bloodguzzler Garb (grants 2 turns despite 1-turn tooltip)."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.7.0",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.7.0/bg3-save-workbench-v2.7.0-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.7.1",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.7.1/bg3-save-workbench-v2.7.1-win.zip",
     "history":  [
+                    {
+                        "version":  "2.7.1",
+                        "date":  "2026-12-03",
+                        "title":  "叠层与剩余回合机制词条校对及狂怒装备实测备注",
+                        "titleEn":  "Corrected Turn-Stacking Condition Rules, Scaling vs Threshold Distinction \u0026 Wrath Gear Notes",
+                        "summary":  "修正手酸臂软、精神疲劳、闪电充能与残响等叠层机制误写，补全狂怒/导力/亢奋实测细节。",
+                        "summaryEn":  "Fixed Reeling, Mental Fatigue, Lightning Charges, and Reverberation condition rules; clarified Wrath turn-scaling and gear tooltip notes."
+                    },
                     {
                         "version":  "2.7.0",
                         "date":  "2026-12-03",
@@ -297,18 +303,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  864065,
-                      "sha256":  "e15ad0839f4b048eed41f9c76ed52b5bb627e1f5bc4f64a1716ef9e002c66dad"
+                      "size":  865915,
+                      "sha256":  "087cc66aa5f5053498b06e280c6e908eb8f1a991d44231381ff1cbece607b50a"
                   },
                   {
                       "path":  "README.md",
                       "size":  14702,
-                      "sha256":  "df7ca770e3626483592f9189092d6226686b13fe2f365c2cc309366ff7de6718"
+                      "sha256":  "67b30ef46ecd2737be994a8ee020375eea09039e05e8ee8a92984639f7c58fed"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  13875,
-                      "sha256":  "593655f81852655603f41528c0a5056e7b447aec84f5ab5aab6d604805738379"
+                      "sha256":  "7e60c5c5e9c3b4b2ac87f221b267370a0993a3b96982e935a90d0bb33f53e2d6"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
@@ -342,8 +348,8 @@
                   },
                   {
                       "path":  "data/catalog.js",
-                      "size":  676760,
-                      "sha256":  "55f9e8568fb6a566e2bb7d53b97acfe8aa7890bdb5a8dad1fa5a908dc589e38e"
+                      "size":  676834,
+                      "sha256":  "3eb8bd021abb8dd0a3b9804f6a6552f5d60ebd2d73287e495a487638e2f03b5c"
                   },
                   {
                       "path":  "data/demo_snapshot.js",
@@ -367,18 +373,18 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  1373278,
-                      "sha256":  "2c18c1ec5b150e121f8bd2a4e0070f89e1087f910329932ff8e7860b605aa235"
+                      "size":  1373350,
+                      "sha256":  "7017e725e250fe40843a45a6c736d801c4738e36422add187fddbe17b9a6e375"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  1373252,
-                      "sha256":  "7878a5958b397e386dd6ba078bdcd9c2f34fff0592ebfb1daa9803a53d148e50"
+                      "size":  1373324,
+                      "sha256":  "3ed42657bd33f84414d3c29710cb0c8ac2e5ad0531dd5ac721690a13b6169183"
                   },
                   {
                       "path":  "data/item_catalog.json",
-                      "size":  676734,
-                      "sha256":  "6c832837d88ed64dcc626f139f2575f9f9792dc07c874210eae97fc5c856eeb8"
+                      "size":  676808,
+                      "sha256":  "6fd12c656660ca24ce66b495e9e920455bc4114c3a30604ee841d09efa1aee2e"
                   },
                   {
                       "path":  "data/items_sprite.jpg",
