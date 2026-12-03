@@ -9,16 +9,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.6.4"></script>
-  <script src="data/guide_checklist.js?v=2.6.4"></script>
-  <script src="data/builds_db.js?v=2.6.4"></script>
-  <script src="data/quest_guides.js?v=2.6.4"></script>
-  <script src="data/achievements.js?v=2.6.4"></script>
-  <script src="data/maps_meta.js?v=2.6.4"></script>
-  <script src="data/story_romance.js?v=2.6.4"></script>
-  <script src="data/i18n_en.js?v=2.6.4"></script>
-  <script src="data/version.js?v=2.6.4"></script>
-  <script src="data/demo_snapshot.js?v=2.6.4"></script>
+  <script src="data/catalog.js?v=2.6.5"></script>
+  <script src="data/guide_checklist.js?v=2.6.5"></script>
+  <script src="data/builds_db.js?v=2.6.5"></script>
+  <script src="data/quest_guides.js?v=2.6.5"></script>
+  <script src="data/achievements.js?v=2.6.5"></script>
+  <script src="data/maps_meta.js?v=2.6.5"></script>
+  <script src="data/story_romance.js?v=2.6.5"></script>
+  <script src="data/i18n_en.js?v=2.6.5"></script>
+  <script src="data/version.js?v=2.6.5"></script>
+  <script src="data/demo_snapshot.js?v=2.6.5"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -6335,7 +6335,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.6.4";
+  const APP_FALLBACK_VERSION = "2.6.5";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -8847,6 +8847,29 @@
         }));
       });
 
+      const VENDOR_REGION_RULES = [
+        ["林地/茶室", ["第一幕 · 阳谷湿地(鬼婆茶室)", "第一幕 · 翠绿林地 / 废墟沙滩"]],
+        ["林地", ["第一幕 · 翠绿林地 / 废墟沙滩"]],
+        ["地精", ["第一幕 · 地精营地 / 破碎圣所"]],
+        ["散塔林会", ["第一幕 · 晋升之路 / 散塔林会"]],
+        ["幽暗地域", ["第一幕 · 幽暗地域(主区)"]],
+        ["复仇之炉", ["第一幕 · 幽暗地域(复仇之炉)"]],
+        ["山隘", ["第1.5幕 · 山隘 & 养育间"]],
+        ["养育间", ["第1.5幕 · 山隘 & 养育间"]],
+        ["终焉光芒", ["第二幕 · 终焉光芒旅店"]],
+        ["月出之塔", ["第二幕 · 月出之塔 / 殖民地"]],
+        ["利文顿", ["第三幕 · 利文顿 / 飞龙关"]],
+        ["飞龙关", ["第三幕 · 利文顿 / 飞龙关"]],
+        ["下城区", ["第三幕 · 下城区 & 终章"]]
+      ];
+      function getVendorRegions(v, it) {
+        const vn = String((v && v.vendor) || "");
+        for (const [prefix, regions] of VENDOR_REGION_RULES) {
+          if (vn.startsWith(prefix)) return regions;
+        }
+        return (it && it.region) ? [it.region] : [];
+      }
+
       const vendorGroups = computed(() => {
         const actOrder = { "序章": 10, "第一幕": 20, "第1.5幕": 30, "第二幕": 40, "第三幕": 50 };
         const map = new Map();
@@ -8872,6 +8895,7 @@
           itemVendors.forEach(v => {
             if (!isActWithinSpoilerCap(v.act)) return;
             if (activeAct.value !== "ALL" && v.act !== activeAct.value) return;
+            if (filterRegion.value !== "ALL" && !getVendorRegions(v, it).includes(filterRegion.value)) return;
             if (!map.has(v.vendor)) {
               map.set(v.vendor, {
                 vendor: v.vendor,

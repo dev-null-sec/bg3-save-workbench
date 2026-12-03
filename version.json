@@ -1,24 +1,28 @@
 {
-    "version":  "2.6.4",
-    "tag":  "v2.6.4",
+    "version":  "2.6.5",
+    "tag":  "v2.6.5",
     "releasedAt":  "2026-12-03",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "流派毕业与普通过渡严格分层，重要度新增金/紫/蓝/绿/白独立着色筛选",
-    "titleEn":  "Strict BiS vs. Synergy Tags (No Filler Bloat) \u0026 Color-Coded Gold/Purple/Blue/Green/White Rarity Filter",
+    "title":  "修复图鉴「按商人浏览」下地区筛选不生效的问题",
+    "titleEn":  "Fixed Region Filter Not Applying to the By-Vendor Catalog View",
     "highlights":  [
-                       "**流派毕业与普通装严格区分**：彻底拆开「流派毕业」与「流派联动 / 前期过渡」标签；「黄金雏龙法杖」「地狱法袍」等不再误标火龙术毕业，仅少数公认终局毕业装保留毕业标记，其余普通与杂项装备保持留白（全表 568 件中 376 件留白，不强行凑数）。",
-                       "**移除非核心装备多余「强力装备」角标**：听取反馈去掉蓝/紫/绿装标题旁泛滥的「强力装备」「实用过渡」小标签，装备卡片标题恢复清爽，仅核心必拿装备保留金色「核心」标识。",
-                       "**重要度筛选升级「金/紫/蓝/绿/白」五色直选**：在原有「全部重要度 / 仅看核心必拿 / 核心+蓝紫金强力」基础上，新增「金装 · 传说」「紫装 · 珍奇」「蓝装 · 精良」「绿装 · 罕见」「白装 · 普通」独立筛选，下拉每项均配有对应品质圆点与文字高亮。"
+                       "**修复商人视图地区筛选失效**：在装备图鉴切换为「按商人浏览」后，选择「地区」筛选（如翠绿林地、散塔林会、幽暗地域、终焉光芒、月出之塔、利文顿、下城区等）现在会精准只保留对应地区的商人及其商品清单。"
                    ],
     "highlightsEn":  [
-                         "**Strict BiS vs. Synergy Tags (Quality Over Quantity)**: Separated true endgame BiS tags from build-synergy and early-game staples; removed misleading Fire Sorc BiS / Early tags from filler gear like Gold Wyrmling Staff and Helldusk/Infernal filler robes, leaving 376 plain items cleanly untagged.",
-                         "**Removed Cluttered Card Tier Badges**: Stripped the noisy purple/teal Strong Gear \u0026 Utility card pills from item headers—only Core Must-Have items keep the gold Core badge.",
-                         "**Added Individual Gold / Purple / Blue / Green / White Rarity Filters**: Kept the original 3 Importance options and added dedicated color-coded options for Legendary (Gold), Very Rare (Purple), Rare (Blue), Uncommon (Green), and Common (White)."
+                         "**Region Filter Now Applies to Vendor View**: Selecting any region filter (Emerald Grove, Zhentarim, Underdark, Last Light Inn, Moonrise Towers, Rivington, Lower City, etc.) in By-Vendor mode now accurately narrows down both merchants and their stock."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.6.4",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.6.4/bg3-save-workbench-v2.6.4-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.6.5",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.6.5/bg3-save-workbench-v2.6.5-win.zip",
     "history":  [
+                    {
+                        "version":  "2.6.5",
+                        "date":  "2026-12-03",
+                        "title":  "修复图鉴「按商人浏览」下地区筛选不生效的问题",
+                        "titleEn":  "Fixed Region Filter Not Applying to the By-Vendor Catalog View",
+                        "summary":  "修复装备图鉴「按商人浏览」模式下选择地区筛选不生效的问题，各幕各地区商人列表现已随地区筛选同步过滤。",
+                        "summaryEn":  "Fixed Region dropdown filter being ignored in By-Vendor mode so merchant groups match the selected map region."
+                    },
                     {
                         "version":  "2.6.4",
                         "date":  "2026-12-03",
@@ -239,18 +243,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  667444,
-                      "sha256":  "7322dc530337f4db8a5d2b351f6dfd6bce2607019d59772d01419a070183283a"
+                      "size":  668769,
+                      "sha256":  "63f965bc9410ee3312fedafcc3dfb1b046b24f2069320843860cb499189b9400"
                   },
                   {
                       "path":  "README.md",
                       "size":  14702,
-                      "sha256":  "f84aaf1254eb4caadce779ecc27679ff9e719373d68858e1f474947a6ef73d83"
+                      "sha256":  "f329ca76c0cead6e14e45ad40f7f0676456e80394d483e3b2257f8e38fbeee26"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  13875,
-                      "sha256":  "1eebad4564a3210273aeea64a0e47b2f589d11ff37f93757adea5fad3c1fb871"
+                      "sha256":  "0f8b73d9ac0675790f736a08153fb1ebc416b79827dd62fd05688700d3b14c25"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
