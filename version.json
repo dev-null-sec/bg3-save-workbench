@@ -1,22 +1,30 @@
 {
-    "version":  "2.6.9",
-    "tag":  "v2.6.9",
+    "version":  "2.6.10",
+    "tag":  "v2.6.10",
     "releasedAt":  "2026-12-03",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "修复「原版机制速查」弹窗无法下滑问题并升级无嵌套框维基阅读排版",
-    "titleEn":  "Fixed Mechanics Compendium Scrolling \u0026 Upgraded to Flush Editorial Docs Layout",
+    "title":  "补充搜索引擎收录元信息、分享大图卡片、sitemap.xml 与 GitHub 仓库索引标签",
+    "titleEn":  "Added SEO Metadata, Open Graph Social Cards, Sitemap \u0026 GitHub Repository Topics",
     "highlights":  [
-                       "**修复弹窗内部无法上下滚动的问题**：重构弹窗内容区与右侧正文视口高度约束，鼠标滚轮、滚动条拖拽与手机端触控滑动均可顺畅直达末尾条目，不再被底部截断；切换左侧分类时正文自动回到顶部。",
-                       "**去掉“盒子套盒子”廉价边框，升级维基文档式阅读体验**：左侧导航改为齐边贴合侧栏，右侧采用充裕留白、章节引导副标题与 1px 细线分隔条目——「7 大实战机制误区」改为带左绿线结论的问答条目，「41 条机制词典」改为开放式双栏词条流，阅读节奏更轻盈专业。"
+                       "**站内搜索与分享卡片完善**：在线主页新增中英双语简介、规范链接与社区分享大图预览，根目录同步补全 `robots.txt` 与 `sitemap.xml`，并在无脚本预览模式下展示结构化双语简介，便于 Google 等搜索引擎快速抓取与收录。",
+                       "**GitHub 仓库元数据补齐**：仓库 Homepage 正式关联 GitHub Pages 在线体验网址，并补充 `baldurs-gate-3`、`bg3`、`honour-mode`、`save-analyzer`、`game-companion` 等检索标签。"
                    ],
     "highlightsEn":  [
-                         "**Fixed Compendium Vertical Scrolling**: Constrained flex height on the modal body and reading pane so mouse wheel, scrollbar drag, and touch scroll smoothly reach all rows—and reset to top when switching chapters.",
-                         "**Eliminated Box-Inside-Box Clutter (Editorial Docs Layout)**: Replaced nested bordered panels with a flush left documentation rail, airy reading typography, section intro headers, open hairline lexicon ledgers, and verdict-bar myth-buster entries."
+                         "**On-Page SEO \u0026 Social Link Previews**: Added bilingual meta descriptions, canonical URL, Open Graph / Twitter Card large previews, `robots.txt`, `sitemap.xml`, Structured Data, and `\u003cnoscript\u003e` crawler summary for fast search engine indexing.",
+                         "**GitHub Metadata Alignment**: Linked repository Homepage to the live GitHub Pages app and added discoverable BG3 topics."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.6.9",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.6.9/bg3-save-workbench-v2.6.9-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.6.10",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.6.10/bg3-save-workbench-v2.6.10-win.zip",
     "history":  [
+                    {
+                        "version":  "2.6.10",
+                        "date":  "2026-12-03",
+                        "title":  "补充搜索引擎收录元信息、分享大图卡片、sitemap.xml 与 GitHub 仓库索引标签",
+                        "titleEn":  "Added SEO Metadata, Open Graph Social Cards, Sitemap \u0026 GitHub Repository Topics",
+                        "summary":  "新增 robots.txt、sitemap.xml、网页中英双语简介与分享大图卡片，并关联仓库 Homepage 与检索标签。",
+                        "summaryEn":  "Added robots.txt, sitemap.xml, Open Graph previews, crawler summary, and repository topics for search indexing."
+                    },
                     {
                         "version":  "2.6.9",
                         "date":  "2026-12-03",
@@ -277,18 +285,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  734786,
-                      "sha256":  "10ed011ae95d554d6dedc84b056d11010701002d9427cab9b14343f201a2f0fd"
+                      "size":  738568,
+                      "sha256":  "9b0fd6429181cc10b5198325f6e2c2027d794392ed89685a69f822e71434f7e6"
                   },
                   {
                       "path":  "README.md",
-                      "size":  14702,
-                      "sha256":  "9df1697faaca791e26cba14223c96dfba7d9ccf7941da9f45a1ea367f2e9c1d1"
+                      "size":  14704,
+                      "sha256":  "cf3b6a2e4840abf638f55fc1efc99cb744440908bda6c3e99f4d335fa8c82037"
                   },
                   {
                       "path":  "README.en.md",
-                      "size":  13875,
-                      "sha256":  "e55c00f61e24f7b123a1ac08b03f03b604f2c1a1a6040aaaa700af542eb1ca4d"
+                      "size":  13877,
+                      "sha256":  "accc595f70bdc05ea1fc795d6d3f2db81643035ee0238d0399a8d16160a071e5"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
