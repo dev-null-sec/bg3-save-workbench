@@ -1836,24 +1836,24 @@
                                                  "prep":  "Never march up the low road! Approach from the cave roof/ridge high ground or stealth-approach Flind directly."
                                              },
                                        "boss_owlbear":  {
-                                                            "tactics":  "Let summons/cultists tank turn 1, CC one Owlbear with Command/Prone, focus-fire the Matriarch first then the Mate—NEVER harm the Owlbear Cub so you can recruit it at the Goblin Camp.",
+                                                            "tactics":  "Let summons/cultists tank turn 1, CC the Matriarch with Command: Grovel / Prone, and **focus-fire the summoned Male Owlbear Mate FIRST before killing the Matriarch**—killing the Matriarch first can bug out the Owlbear Cub into staying permanently hostile even after both adults die! NEVER harm the Cub so you can recruit it at the Goblin Camp.",
                                                             "id":  "boss_owlbear",
                                                             "act":  "Act 1",
                                                             "boss":  "Owlbear Matriarch \u0026 Mate (Owlbear Cave)",
                                                             "legendary":  "【Honour Legendary: Call Consort】On turn 1 or HP drop, summons a full-HP adult Owlbear Mate from the cave mouth—two leaping bosses easily wipe a Lv.3 party!",
-                                                            "tip":  "Wait for Lv.4! She summons a full-HP Owlbear Mate in Honour Mode. Bring the two cultists outside as decoys and leave the Cub alive.",
+                                                            "tip":  "Wait for Lv.4! She summons a full-HP Owlbear Mate in Honour Mode. Bring the two cultists as decoys, **kill the summoned Mate BEFORE the Matriarch** to prevent the hostile-Cub bug, and leave the Cub alive.",
                                                             "where":  "Forest North of Blighted Village (Lv.4+ recommended)",
                                                             "dangerLevel":  "Honour Trap",
                                                             "weakness":  "Both cultists outside (Andrick \u0026 Brynna) can be convinced to enter the cave and soak the opening leaps; susceptible to Command: Grovel / Prone.",
                                                             "prep":  "Wait until Lv.4, bring the two Absolute cultists from outside as meatshields, and perch ranged DPS on the stone ledge."
                                                         },
                                        "3":  {
-                                                 "tactics":  "Let summons/cultists tank turn 1, CC one Owlbear with Command/Prone, focus-fire the Matriarch first then the Mate—NEVER harm the Owlbear Cub so you can recruit it at the Goblin Camp.",
+                                                 "tactics":  "Let summons/cultists tank turn 1, CC the Matriarch with Command: Grovel / Prone, and **focus-fire the summoned Male Owlbear Mate FIRST before killing the Matriarch**—killing the Matriarch first can bug out the Owlbear Cub into staying permanently hostile even after both adults die! NEVER harm the Cub so you can recruit it at the Goblin Camp.",
                                                  "id":  "boss_owlbear",
                                                  "act":  "Act 1",
                                                  "boss":  "Owlbear Matriarch \u0026 Mate (Owlbear Cave)",
                                                  "legendary":  "【Honour Legendary: Call Consort】On turn 1 or HP drop, summons a full-HP adult Owlbear Mate from the cave mouth—two leaping bosses easily wipe a Lv.3 party!",
-                                                 "tip":  "Wait for Lv.4! She summons a full-HP Owlbear Mate in Honour Mode. Bring the two cultists outside as decoys and leave the Cub alive.",
+                                                 "tip":  "Wait for Lv.4! She summons a full-HP Owlbear Mate in Honour Mode. Bring the two cultists as decoys, **kill the summoned Mate BEFORE the Matriarch** to prevent the hostile-Cub bug, and leave the Cub alive.",
                                                  "where":  "Forest North of Blighted Village (Lv.4+ recommended)",
                                                  "dangerLevel":  "Honour Trap",
                                                  "weakness":  "Both cultists outside (Andrick \u0026 Brynna) can be convinced to enter the cave and soak the opening leaps; susceptible to Command: Grovel / Prone.",

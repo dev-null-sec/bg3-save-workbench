@@ -1,28 +1,30 @@
 {
-    "version":  "2.6.0",
-    "tag":  "v2.6.0",
+    "version":  "2.6.1",
+    "tag":  "v2.6.1",
     "releasedAt":  "2026-12-03",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "总览仅显穿戴、背包营地汇总、21 个 Boss 战术手册、剧情必死红线及 16 类彩色标签",
-    "titleEn":  "Equipped-Only Party Cards, Backpack \u0026 Camp Summary, 21 Boss Playbooks, Fatal Redlines \u0026 16-Tag Calibration",
+    "title":  "修正荣誉模式枭熊夫妻击杀顺序提醒（防小枭熊永久敌对 Bug）",
+    "titleEn":  "Honour Mode Owlbear Mate Kill-Order Fix (Prevents Hostile-Cub Bug)",
     "highlights":  [
-                       "**存档总览仅展示身上穿戴装备**：精准识别小队每位角色护甲、主副手武器、弓弩、戒指与饰品等实际穿戴槽位，总览卡片仅按部位紧凑列出身穿装备，不再把背包闲置物品全数堆在首页；点击任意装备徽章即可直接弹出详情窗。",
-                       "**背包 \u0026 营地汇总升级为主视图**：「背包 \u0026 对比」更名为「背包 \u0026 营地汇总」，顶部汇总全队贵重总藏、背包与旅人箱闲置、当前穿戴与营地队友携带数量，并按人物与存放位置分组展示（支持部位与流派筛选）；原存档增量对比折叠收于底部。",
-                       "**高价值节点提纯扩容、21 场 Boss 战术手册与 11 处必死红线**：「永久增益 \u0026 避坑」删去凑数条目并将高价值节点扩充至 20 处；荣誉高危 Boss 由 6 场增至 21 场（覆盖序章至终战），按传奇动作机制、弱点免疫、战前准备与战时稳过打法 4 段拆解；新增「剧情必死红线」板块，收录维拉基斯愿望术、哈勒普脱光等 11 处直接团灭或卡死选项。",
-                       "**16 类彩色图标标签与全配装校准**：全面清理「法威手套」被错标为「功能/过渡」并误入魔法飞弹、风暴法牧、防护法等问题，校回「火焰射线」与对应火系流派；全图鉴 568 件装备重标为 16 类带图标与色调区分的流派标签，并同步复核全部 23 套 BD 推荐。",
-                       "**罗兰劝留实时检测与公告 GitHub 入口**：修复「无人掉队」成就与高价值节点中「劝罗兰三兄妹留下」在第一章未识别游说与驻留状态的问题（重扫存档或刷新即可自动点亮）；版本公告弹窗顶部新增 GitHub 仓库与 Releases 直达按钮。"
+                       "**修正荣誉模式「枭熊夫妻」战时击杀顺序提醒**：明确标注必须**先集火打死召唤出来的成年公枭熊（配偶），最后再打死母枭熊**——若先打死母枭熊再杀公的，两只成年枭熊死后小枭熊可能触发 Bug 保持永久敌对并持续攻击，影响后续洞外收养与脱战。",
+                       "**完整包含 v2.6.0 全部更新**：总览仅展示已穿戴装备、「背包 \u0026 营地汇总」、20 处高价值节点、21 场 4 段式 Boss 战术手册、11 处剧情必死红线、16 类彩色流派标签与全 23 套 BD 校准、罗兰 Act 1 劝留自动检测，以及版本公告 GitHub 直达按钮。"
                    ],
     "highlightsEn":  [
-                         "**Equipped-Only Overview Party Cards**: Detects each hero\u0027s actual worn equipment slots (armour, weapons, rings, cloak, boots, etc.) so Overview cards list worn gear cleanly by slot instead of flooding the home page with bag clutter. Clicking any slot opens the in-place item detail popup.",
-                         "**Backpack \u0026 Camp Summary Tab**: Upgraded the old Diff tab into **Backpack \u0026 Camp** with 4 storage KPI cards (`Total Owned`, `Bag \u0026 Camp Chest`, `Equipped`, `Camp Companions`), grouped storage cards by holder and location, slot/archetype filters, and a collapsed Save Diff panel at the bottom.",
-                         "**20 High-Value Nodes, 21 Boss Playbooks \u0026 11 Fatal Redlines**: Curated 20 non-trivial chain/missable nodes, expanded Honour Boss tips from 6 to **21 encounters** (Prologue through Finale) with 4 structured sections (Legendary Action, Weaknesses \u0026 Traps, Prep, Tactics), and added **11 Fatal Game Over Redlines** (e.g., Vlaakith\u0027s Wish, Haarlep, etc.).",
-                         "**16 Color-Coded Archetype Tags \u0026 23-Build Audit**: Removed Spellmight Gloves from incompatible builds (Magic Missile, Tempest, Abjuration) and retagged it under Flame Ray; recalibrated all 568 items across 16 icon-and-color-coded archetype tags and audited all 23 builds.",
-                         "**Act 1 Rolan Stay Detection \u0026 Changelog GitHub Links**: Fixed Act 1 persuasion/stay detection for *Leave No One Behind* and High-Value Nodes (`DEN_Prodigy_Persuaded` + `DEN_Prodigy_State_Staying`), and added direct **GitHub** and **Releases** shortcut buttons to the What\u0027s New modal."
+                         "**Owlbear Matriarch \u0026 Mate Kill-Order Fix**: Updated the Act 1 Honour Boss playbook to emphasize **killing the summoned Male Owlbear Mate FIRST before finishing off the Matriarch**—killing the Matriarch first can bug the Owlbear Cub into remaining permanently hostile after both adults die.",
+                         "**Includes All v2.6.0 Features**: Equipped-only party overview, Backpack \u0026 Camp grouped summary, 20 high-value nodes, 21 structured Boss playbooks, 11 fatal Game Over redlines, 16 color-coded archetype tags \u0026 23-build audit, Act 1 Rolan detection, and GitHub shortcut links in the What\u0027s New modal."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.6.0",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.6.0/bg3-save-workbench-v2.6.0-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.6.1",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.6.1/bg3-save-workbench-v2.6.1-win.zip",
     "history":  [
+                    {
+                        "version":  "2.6.1",
+                        "date":  "2026-12-03",
+                        "title":  "修正荣誉模式枭熊夫妻击杀顺序提醒（防小枭熊永久敌对 Bug）",
+                        "titleEn":  "Honour Mode Owlbear Mate Kill-Order Fix (Prevents Hostile-Cub Bug)",
+                        "summary":  "修正荣誉模式「枭熊夫妻」Boss 攻略，明确需先杀召唤出来的公枭熊（配偶）再杀母枭熊，避免小枭熊卡在永久敌对状态继续攻击的 Bug。",
+                        "summaryEn":  "Fixed Honour Mode Owlbear Mate Boss guide: kill the summoned Male Mate before the Matriarch to avoid the permanent hostile-Cub bug."
+                    },
                     {
                         "version":  "2.6.0",
                         "date":  "2026-12-03",
@@ -212,17 +214,17 @@
                   {
                       "path":  "index.html",
                       "size":  647235,
-                      "sha256":  "f8cc1cbeb3bab93cf6b7f5ece328670bd5268209b494c715f179129c0800e661"
+                      "sha256":  "2a66b714512c2c158b5a091ae71ae351d98cfd7033843a467a283d9b19408f38"
                   },
                   {
                       "path":  "README.md",
                       "size":  14478,
-                      "sha256":  "5a7b8e2e4b0044ddb3403ed040e9e2e67b2ac3f3f64edd40424cd66ae0950452"
+                      "sha256":  "89066a00845df6a0b63590e42633c622f1b667913606892a742950160d8329a0"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  13621,
-                      "sha256":  "f570242bec9076cf150f6676d10780651488b2605f7abf436274e7ee2f924d38"
+                      "sha256":  "7983075120f6d8ef63452f8f7b7afcc2e77f51346e10b6726758f2c5708ff931"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
@@ -261,8 +263,8 @@
                   },
                   {
                       "path":  "data/demo_snapshot.js",
-                      "size":  353424,
-                      "sha256":  "ec848c3059cfcae15901ec23c9b4a6f41f8f97e518c71e0ab75d131aed07b5e1"
+                      "size":  353677,
+                      "sha256":  "3bf169877fe5eeab1ac5a753018c82b607a20d01beebf8de7ab91968dc055d7e"
                   },
                   {
                       "path":  "data/game_dict.json",
@@ -271,23 +273,23 @@
                   },
                   {
                       "path":  "data/guide_checklist.js",
-                      "size":  167921,
-                      "sha256":  "f1f41d0955f940c2c769eb27f6336747dfc7652c9df304da425f09e92c0ff79c"
+                      "size":  168174,
+                      "sha256":  "3d4189677fcad6b9b6333338bbef283b985a686b8707d6cd7c840a1f97df4d9a"
                   },
                   {
                       "path":  "data/guide_checklist.json",
-                      "size":  167886,
-                      "sha256":  "ead422550ca20fe8b4273d0ab42422fa55f241ed94edee092572b4cd75306113"
+                      "size":  168139,
+                      "sha256":  "fa4e278d41c299c0d3b36670dbe6cd955c5f19a57af0e5bee476319ea1d2fb50"
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  1191314,
-                      "sha256":  "f4586e4878eb1a34dd221428e58cd6ecd9140928b8d879d7e77a0e83bbf14914"
+                      "size":  1191782,
+                      "sha256":  "6b1235a75cf6a2c9685f3ce74b568da32716aeabcb4bca3ca69d8fba9d803de7"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  1191288,
-                      "sha256":  "bfc4ea9f8e034d4cd8b13c887c3c97d5537035b59a66b961a47802b68dfe0a58"
+                      "size":  1191756,
+                      "sha256":  "c84d8e05d2f0ef3a51094a10a1670692d7241b3e283f5526b5f528813a81dafe"
                   },
                   {
                       "path":  "data/item_catalog.json",
