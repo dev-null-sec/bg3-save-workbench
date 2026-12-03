@@ -205,4 +205,5 @@ BG3存档工作台/
 ## 🙏 致谢 & 开源协议
 
 - 存档与剧情脚本解析基于开源项目 **[Norbyte/lslib](https://github.com/Norbyte/lslib)**；装备词条、任务分支与机制核对参考游戏解包数据及 **[bg3.wiki](https://bg3.wiki/)**。
+- 全三幕装备流派定位与收集核对部分参考了社区作者 **Gatorix（贴吧 / B站）** 整理的《博德之门3 全装备收集图鉴》表格（仅作检索核对参考，未二传/二改原表文件）。
 - 本项目基于 **[MIT License](LICENSE)** 开源，欢迎 Star ⭐、Issue 反馈与 PR 贡献。

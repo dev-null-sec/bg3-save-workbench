@@ -205,4 +205,5 @@ BG3存档工作台/
 ## 🙏 Credits & License
 
 - Save & story unpacking powered by **[Norbyte/lslib](https://github.com/Norbyte/lslib)**; item stats, quest scripts, and English localization cross-referenced directly with unpacked game files and **[bg3.wiki](https://bg3.wiki/)**.
+- Act 1–3 gear collection and archetype tag curation partially cross-referenced community creator **Gatorix**'s (Tieba / Bilibili) *BG3 Full Gear Collection Guide* (used as a verification reference only; the original spreadsheet is not redistributed).
 - Released under the **[MIT License](LICENSE)** — stars ⭐, issues, and PRs are always welcome.
