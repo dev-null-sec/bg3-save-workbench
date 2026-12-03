@@ -4,10 +4,10 @@
     "releasedAt":  "2026-12-03",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "流派毕业与普通过渡严格分层（宁缺毋滥），重要度恢复金/紫/蓝/绿/白独立着色筛选",
+    "title":  "流派毕业与普通过渡严格分层，重要度新增金/紫/蓝/绿/白独立着色筛选",
     "titleEn":  "Strict BiS vs. Synergy Tags (No Filler Bloat) \u0026 Color-Coded Gold/Purple/Blue/Green/White Rarity Filter",
     "highlights":  [
-                       "**流派毕业与普通装严格区分，宁缺毋滥**：彻底拆开「流派毕业」与「流派联动/前期过渡」标签；「黄金雏龙法杖」「地狱法袍」等不再误标火龙术毕业，真正保留仅少数公认终局毕业装携带毕业标记，其余普通/杂项装备保持留白（全表 376 件留白，不强行凑数）。",
+                       "**流派毕业与普通装严格区分**：彻底拆开「流派毕业」与「流派联动 / 前期过渡」标签；「黄金雏龙法杖」「地狱法袍」等不再误标火龙术毕业，仅少数公认终局毕业装保留毕业标记，其余普通与杂项装备保持留白（全表 568 件中 376 件留白，不强行凑数）。",
                        "**移除非核心装备多余「强力装备」角标**：听取反馈去掉蓝/紫/绿装标题旁泛滥的「强力装备」「实用过渡」小标签，装备卡片标题恢复清爽，仅核心必拿装备保留金色「核心」标识。",
                        "**重要度筛选升级「金/紫/蓝/绿/白」五色直选**：在原有「全部重要度 / 仅看核心必拿 / 核心+蓝紫金强力」基础上，新增「金装 · 传说」「紫装 · 珍奇」「蓝装 · 精良」「绿装 · 罕见」「白装 · 普通」独立筛选，下拉每项均配有对应品质圆点与文字高亮。"
                    ],
@@ -22,7 +22,7 @@
                     {
                         "version":  "2.6.4",
                         "date":  "2026-12-03",
-                        "title":  "流派毕业与普通过渡严格分层（宁缺毋滥），重要度恢复金/紫/蓝/绿/白独立着色筛选",
+                        "title":  "流派毕业与普通过渡严格分层，重要度新增金/紫/蓝/绿/白独立着色筛选",
                         "titleEn":  "Strict BiS vs. Synergy Tags (No Filler Bloat) \u0026 Color-Coded Gold/Purple/Blue/Green/White Rarity Filter",
                         "summary":  "严格区分流派毕业与普通过渡标签并清理泛滥标注，移除卡片多余「强力装备」角标，并在重要度筛选加入金/紫/蓝/绿/白五色直选。",
                         "summaryEn":  "Separated strict BiS tags from synergy/early gear (376 plain items kept clean), removed noisy card tier badges, and added Gold/Purple/Blue/Green/White rarity options to the Importance filter."
