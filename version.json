@@ -1,24 +1,34 @@
 {
-    "version":  "2.6.2",
-    "tag":  "v2.6.2",
+    "version":  "2.6.3",
+    "tag":  "v2.6.3",
     "releasedAt":  "2026-12-03",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "Boss 战术手册改为左右分栏、分步时间轴及去彩框视觉升级",
-    "titleEn":  "Boss Encounter Dossier Redesign (Master-Detail Index, Step Timeline \u0026 Visual Polish)",
+    "title":  "图鉴流派标签精准重构（无滥用）、重要度分级着色及螺壳舰卡门技巧",
+    "titleEn":  "Precision Catalog Tags (No Filler Bloat), Color-Coded Tier Filtering \u0026 Nautiloid Door-Block Cheese",
     "highlights":  [
-                       "**Boss 战术手册重构为专业分栏样式**：桌面端改为「左侧按幕次紧凑目录 + 右侧单场战术简报」，彻底拿掉此前并排堆叠的 21 条长卡与红蓝黄绿四色描边大框，支持顶部上一场/下一场快速切换。",
-                       "**战术简报聚焦重点 + 分步行动清单**：单场 Boss 卡片仅保留「传奇动作与翻车机制」一条红色主警示，弱点与战前准备合并为极简细线双栏，战时打法自动按 ① ② ③ ④ 拆分为带数字序号的纵向步骤轴，开打前扫一眼就能按步骤执行。",
-                       "**剧情必死红线、材料指引与背包分组同步统一**：必死红线卡片改用左对齐语义标签矩阵（触发红线 / 直接后果 / 安全绕行）；移除永久增益、材料协调及背包汇总卡片标题中杂乱的系统 Emoji，统一改用细线矢量图标并增强按存放位置分组的视觉层级（日夜双主题清晰可读）。"
+                       "**全面清理图鉴误标与废装滥标**：参考 Gatorix 全图鉴实测定位重标 568 件装备——整蛊假戒与无实战价值的白板/收集品不再硬加「前期过渡」标签；修正「守护之盾」「狩猎短弓」错标「光耀残响 / 召唤死灵」的问题，校回为真正的「⏳ 前期强力过渡」；「迷失之声护符」「密斯特拉的优雅」等归入「🧰 功能实用」，不再错归巧手。",
+                       "**细化 18 类流派毕业与特色功能标签**：按实际构筑用途区分「🏆 通用毕业」「📊 属性固定/永久」「🔥 火龙/射线毕业」「✨ 魔爆/戏法毕业」「🪨 投掷流必备」「🥋 武僧毕业/核心」「🩺 辅助毕业/核心」「🩸 暴击骰-1/刺客」「🪙 零元购/巧手」「🛡️ 防断专注/魔暗」等，筛选更准确。",
+                       "**装备重要度筛选与卡片徽章独立着色**：图鉴「重要度」筛选下拉菜单与每张装备卡片同步启用分色标识（琥珀金「核心必拿」、蓝紫「强力装备」、青绿「实用过渡」），不再混为一色；重要度下拉同步支持按非核心强力装与实用过渡装细选。",
+                       "**螺壳舰扎尔克补充开局拿箱子封门技巧**：Boss 战术手册「指挥官扎尔克」新增「开局先捡 2 个箱子，进驾驶舱触发 CG 前摆在门口堵死通路，将两只增援飞魔彻底卡在门外」的逃课要点。"
                    ],
     "highlightsEn":  [
-                         "**Master-Detail Boss Encounter Dossier**: Replaced the 21 stacked accordion strips and noisy 4-colored border boxes with a clean left-hand Act-grouped index rail and a focused single-encounter dossier pane with Prev/Next navigation.",
-                         "**Focused Threat Callout \u0026 Numbered Playbook Timeline**: Highlights the Legendary Wipe Trigger cleanly with a single crimson accent bar, pairs Weaknesses \u0026 Prep inside a quiet hairline two-column strip, and splits Execution Tactics into numbered step rows for 3-second pre-fight scanning.",
-                         "**Unified Visual Polish Across Redlines, Materials \u0026 Backpack**: Upgraded Fatal Redline cards into a clean Trigger / Outcome / Safe Path matrix, replaced raw header emojis with crisp Lucide vector icons across KPI ribbons and Material guides, and refined Backpack \u0026 Camp storage container framing in both dark and light themes."
+                         "**Precision Catalog Tag Overhaul (Zero Junk Bloat)**: Recalibrated all 568 items—stripped filler tags from gag rings and plain white items, fixed bogus Radiant/Necro tags on Safeguard Shield \u0026 Hunting Shortbow back to Strong Early Gear, and categorized exploration items like Amulet of Lost Voices and Mystra\u0027s Grace cleanly under Utility Tool.",
+                         "**18 Specific BiS, Mechanic \u0026 Utility Tags**: Split generic buckets into actionable player-table roles (`General BiS`, `Fixed Stat / Perma`, `Fire Sorc BiS`, `EB / Cantrip BiS`, `Throw Core / BiS`, `Monk BiS / Core`, `Support / Heal BiS`, `Crit -1 / Assassin`, `Pickpocket / Stealth`, `Conc / Darkness`, etc.).",
+                         "**Color-Coded Tier Filter \u0026 Card Badges**: Added distinct per-tier color dots in the Importance dropdown and color-differentiated badges on item cards (`Core BiS` gold, `Strong` indigo-violet, `Utility / Early` teal) across dark \u0026 light themes.",
+                         "**Commander Zhalk 2-Chest Door-Block Trick**: Added the Prologue Nautiloid prep \u0026 execution reminder to grab 2 chests early and barricade the helm doorway before the cutscene so Cambion reinforcements stay locked outside."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.6.2",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.6.2/bg3-save-workbench-v2.6.2-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.6.3",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.6.3/bg3-save-workbench-v2.6.3-win.zip",
     "history":  [
+                    {
+                        "version":  "2.6.3",
+                        "date":  "2026-12-03",
+                        "title":  "图鉴流派标签精准重构（无滥用）、重要度分级着色及螺壳舰卡门技巧",
+                        "titleEn":  "Precision Catalog Tags (No Filler Bloat), Color-Coded Tier Filtering \u0026 Nautiloid Door-Block Cheese",
+                        "summary":  "按实测图鉴重标 18 类精准流派/毕业/过渡/功能标签并移除白板废装滥标，新增重要度分级着色筛选与卡片徽章，并补齐螺壳舰两箱封门卡飞魔技巧。",
+                        "summaryEn":  "Recalibrated 568 items with 18 specific BiS/mechanic/early/utility tags (removing filler bloat), added color-coded tier filtering \u0026 badges, and added the Nautiloid 2-chest door-block tactic."
+                    },
                     {
                         "version":  "2.6.2",
                         "date":  "2026-12-03",
@@ -223,18 +233,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  661509,
-                      "sha256":  "722665c5bd1dc8bd0598dcf4404374e63783b4714f048f7333dac38d543ab837"
+                      "size":  667455,
+                      "sha256":  "8212ed658a8af75001754429c31ec95e3b31195b07882a542fbb8f4018f3c7f9"
                   },
                   {
                       "path":  "README.md",
                       "size":  14478,
-                      "sha256":  "659c44add88417c0f72276ee1c16d2288cf3d19b575af282b057a0f57dfc4504"
+                      "sha256":  "0bd760d523eac549dafa2b1413ab3f90dd483f5c92631e351c6b17d333785bdf"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  13621,
-                      "sha256":  "7778dee4dc5cddd3f046b58542f954b00d2a37301b832148d05199495eaeac59"
+                      "sha256":  "dccca87eaaa881ac9720499a489a41745e26103e6faa52d544b200039c7aaad4"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
@@ -268,13 +278,13 @@
                   },
                   {
                       "path":  "data/catalog.js",
-                      "size":  456820,
-                      "sha256":  "f92b4aca84ba4a894e9a71c04225c820884194a1b48512f732eb8834c5bba286"
+                      "size":  687413,
+                      "sha256":  "e62cb823e4a19487a70ffbeedf3f5a33163da2dc214082914ab848c1f670cb45"
                   },
                   {
                       "path":  "data/demo_snapshot.js",
-                      "size":  353677,
-                      "sha256":  "3bf169877fe5eeab1ac5a753018c82b607a20d01beebf8de7ab91968dc055d7e"
+                      "size":  354059,
+                      "sha256":  "ec67154eb84832947ae7f80f987b12c7eb4f39c46064d739e619e4dcda7aef8e"
                   },
                   {
                       "path":  "data/game_dict.json",
@@ -283,28 +293,28 @@
                   },
                   {
                       "path":  "data/guide_checklist.js",
-                      "size":  168174,
-                      "sha256":  "3d4189677fcad6b9b6333338bbef283b985a686b8707d6cd7c840a1f97df4d9a"
+                      "size":  168556,
+                      "sha256":  "fba68b046bfe24255b670338213fcacab325252213c6f084a5d744cfa0bd5378"
                   },
                   {
                       "path":  "data/guide_checklist.json",
-                      "size":  168139,
-                      "sha256":  "fa4e278d41c299c0d3b36670dbe6cd955c5f19a57af0e5bee476319ea1d2fb50"
+                      "size":  168521,
+                      "sha256":  "34f095cd12a925ac3a394675d720c31029f4b01a0b1d6e160c2b5dafc3cadcfc"
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  1194022,
-                      "sha256":  "3d357f1a1d2ef3e0cf76279dc4fc30c2b5cba3cbf82a116a452d44b92d78e3da"
+                      "size":  1196706,
+                      "sha256":  "50606d45f21a776fc376e59719ebcf5733666b42893cd0c1fdc20f10a5837066"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  1193996,
-                      "sha256":  "53c8190e25e9b65d37c1e83521ece271ea9e3cf86475c60c243834af688d3294"
+                      "size":  1196680,
+                      "sha256":  "e619edb767481ab620c73f19c2ae4f83f65b98706098f6ec45b203f6722e54d9"
                   },
                   {
                       "path":  "data/item_catalog.json",
-                      "size":  700387,
-                      "sha256":  "4db305d8ddb4d1d979b2d796531d3317a476504434e64bbbfd2f86af6fbf73e3"
+                      "size":  687387,
+                      "sha256":  "e58eb5d2d9be4066b1ccf5ccafa3be8bde0316261d10dfab376d4ff5eff0ed84"
                   },
                   {
                       "path":  "data/items_sprite.jpg",

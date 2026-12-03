@@ -993,7 +993,13 @@
                "msBossPrepClean":  "Pre-Fight Prep (Elixirs / Spells / Positioning)",
                "prevEncounter":  "Prev",
                "msPermaDangerPrefixClean":  "Missable Redline: ",
-               "msFatalConseqTag":  "Outcome"
+               "msFatalConseqTag":  "Outcome",
+               "tierPillStrong":  "Strong",
+               "tierStrongOnlyLabel":  "Strong Non-Core (Rare/VeryRare/Leg.)",
+               "tierNormalLabel":  "Common / Collector Items",
+               "tierPillUtil":  "Utility / Early",
+               "tierPillCore":  "Core BiS",
+               "tierTransitionLabel":  "Useful Early / Transitional Gear"
            },
     "enums":  {
                   "acts":  {
@@ -1293,7 +1299,25 @@
                                "功能/过渡":  "Utility / Early",
                                "近战/常规":  "Melee / Martial",
                                "法系/飞弹/敏锐":  "Caster / Magic Missile / Acuity",
-                               "武僧/徒手":  "Monk / Unarmed"
+                               "武僧/徒手":  "Monk / Unarmed",
+                               "🥋 武僧毕业/核心":  "🥋 Monk BiS / Core",
+                               "🧰 功能实用":  "🧰 Utility Tool",
+                               "🔥 火龙/射线毕业":  "🔥 Fire Sorc BiS",
+                               "💀 德鲁伊/死灵核心":  "💀 Druid / Necro Core",
+                               "✨ 飞弹/法系毕业":  "✨ Caster / Missile BiS",
+                               "🏹 弓弩/控场核心":  "🏹 Ranged / Control Core",
+                               "🪙 零元购/巧手":  "🪙 Pickpocket / Stealth",
+                               "🩺 辅助毕业/核心":  "🩺 Support / Heal BiS",
+                               "🛡️ 防断专注/魔暗":  "🛡️ Conc / Darkness",
+                               "🩸 暴击骰-1/刺客":  "🩸 Crit -1 / Assassin",
+                               "✨ 魔爆/戏法毕业":  "✨ EB / Cantrip BiS",
+                               "📊 属性固定/永久":  "📊 Fixed Stat / Perma",
+                               "⚔️ 强力巨武/附伤":  "⚔️ Melee / Rider Core",
+                               "⏳ 前期强力过渡":  "⏳ Strong Early Gear",
+                               "🏆 通用毕业":  "🏆 General BiS",
+                               "❄️ 水电/冰龙术":  "❄️ Storm / Frost Core",
+                               "☀️ 光耀/残响流":  "☀️ Radiant / Reverb",
+                               "🪨 投掷流必备":  "🪨 Throw Core / BiS"
                            }
               },
     "maps":  {
@@ -1791,28 +1815,28 @@
                                      },
                       "bossTips":  {
                                        "boss_zhalk":  {
-                                                          "tactics":  "Have Shadowheart cast Command: Drop on Zhalk, grab Everburn Blade immediately, then stack 3–4 Nautiloid Tanks when both Zhalk \u0026 the Mind Flayer are low to detonate for kill XP (\"Devil\u0027s in the Details\" achievement) and touch the transponder within 15 turns.",
                                                           "id":  "boss_zhalk",
                                                           "act":  "Prologue",
                                                           "boss":  "Commander Zhalk (Nautiloid Helm)",
-                                                          "legendary":  "Dual-wields Everburn Blade and focuses the Mind Flayer; if the Mind Flayer dies first, Zhalk one-shots Lv.1 heroes, and two Cambions arrive around turn 5–6.",
-                                                          "tip":  "Cast Shadowheart\u0027s Command: Drop for Everburn Blade; stack Nautiloid tanks on low-HP Zhalk for kill XP \u0026 rush transponder before turn 15.",
-                                                          "where":  "Prologue · Nautiloid Helm (15-Turn Timer)",
-                                                          "dangerLevel":  "High-Value Loot",
-                                                          "weakness":  "Low Wisdom save against Shadowheart\u0027s Command: Drop on turn 1.",
-                                                          "prep":  "Prepare Command on Shadowheart on the bridge; gather purple Nautiloid Tanks along the corridor."
+                                                          "where":  "Nautiloid Helm Deck (15-Turn Escape)",
+                                                          "dangerLevel":  "Bonus Loot / Cheat",
+                                                          "tip":  "Loot 2 chests early on the Nautiloid and block the helm doorway BEFORE triggering the cutscene so both Cambion reinforcements stay locked outside! Command: Drop for Everburn Blade.",
+                                                          "legendary":  "Dual-wields greatsword Everburn Blade and focuses the Mind Flayer; once the Mind Flayer dies, he switches to one-shotting Lv.1 heroes, and 2 Cambions reinforce around turn 5-6.",
+                                                          "weakness":  "Lv.1 humanoid with mediocre WIS save—Shadowheart\u0027s Command: Drop strips Everburn Blade immediately, and 2 stacked chests physically block the narrow helm entrance.",
+                                                          "prep":  "Pick up **2 cartilaginous chests** along the Nautiloid corridor early; prepare Command \u0026 Bless on Shadowheart, and carry all 3-4 purple/blue Nautiloid tanks.",
+                                                          "tactics":  "① **BEFORE stepping forward to start the Helm cutscene, stack 2 chests tightly across the entrance doorway** so the 2 Cambion reinforcements cannot walk in; ② Push protagonist \u0026 Lae\u0027zel forward while Shadowheart casts Command: Drop (~55% at Lv.1) and grab Everburn Blade; ③ To kill Zhalk for the achievement, stack the Nautiloid tanks at ~25 HP and detonate both Zhalk and the Mind Flayer before touching the transponder within 15 turns."
                                                       },
                                        "0":  {
-                                                 "tactics":  "Have Shadowheart cast Command: Drop on Zhalk, grab Everburn Blade immediately, then stack 3–4 Nautiloid Tanks when both Zhalk \u0026 the Mind Flayer are low to detonate for kill XP (\"Devil\u0027s in the Details\" achievement) and touch the transponder within 15 turns.",
                                                  "id":  "boss_zhalk",
                                                  "act":  "Prologue",
                                                  "boss":  "Commander Zhalk (Nautiloid Helm)",
-                                                 "legendary":  "Dual-wields Everburn Blade and focuses the Mind Flayer; if the Mind Flayer dies first, Zhalk one-shots Lv.1 heroes, and two Cambions arrive around turn 5–6.",
-                                                 "tip":  "Cast Shadowheart\u0027s Command: Drop for Everburn Blade; stack Nautiloid tanks on low-HP Zhalk for kill XP \u0026 rush transponder before turn 15.",
-                                                 "where":  "Prologue · Nautiloid Helm (15-Turn Timer)",
-                                                 "dangerLevel":  "High-Value Loot",
-                                                 "weakness":  "Low Wisdom save against Shadowheart\u0027s Command: Drop on turn 1.",
-                                                 "prep":  "Prepare Command on Shadowheart on the bridge; gather purple Nautiloid Tanks along the corridor."
+                                                 "where":  "Nautiloid Helm Deck (15-Turn Escape)",
+                                                 "dangerLevel":  "Bonus Loot / Cheat",
+                                                 "tip":  "Loot 2 chests early on the Nautiloid and block the helm doorway BEFORE triggering the cutscene so both Cambion reinforcements stay locked outside! Command: Drop for Everburn Blade.",
+                                                 "legendary":  "Dual-wields greatsword Everburn Blade and focuses the Mind Flayer; once the Mind Flayer dies, he switches to one-shotting Lv.1 heroes, and 2 Cambions reinforce around turn 5-6.",
+                                                 "weakness":  "Lv.1 humanoid with mediocre WIS save—Shadowheart\u0027s Command: Drop strips Everburn Blade immediately, and 2 stacked chests physically block the narrow helm entrance.",
+                                                 "prep":  "Pick up **2 cartilaginous chests** along the Nautiloid corridor early; prepare Command \u0026 Bless on Shadowheart, and carry all 3-4 purple/blue Nautiloid tanks.",
+                                                 "tactics":  "① **BEFORE stepping forward to start the Helm cutscene, stack 2 chests tightly across the entrance doorway** so the 2 Cambion reinforcements cannot walk in; ② Push protagonist \u0026 Lae\u0027zel forward while Shadowheart casts Command: Drop (~55% at Lv.1) and grab Everburn Blade; ③ To kill Zhalk for the achievement, stack the Nautiloid tanks at ~25 HP and detonate both Zhalk and the Mind Flayer before touching the transponder within 15 turns."
                                              },
                                        "boss_spider":  {
                                                            "tactics":  "Lure her onto a suspended web bridge, burn the web with Fire Bolt for massive fall damage + Prone, stay away from hatchlings to avoid Gossamer Tomb, and burst her down from ranged high ground.",

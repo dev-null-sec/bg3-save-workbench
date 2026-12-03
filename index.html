@@ -9,16 +9,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.6.2"></script>
-  <script src="data/guide_checklist.js?v=2.6.2"></script>
-  <script src="data/builds_db.js?v=2.6.2"></script>
-  <script src="data/quest_guides.js?v=2.6.2"></script>
-  <script src="data/achievements.js?v=2.6.2"></script>
-  <script src="data/maps_meta.js?v=2.6.2"></script>
-  <script src="data/story_romance.js?v=2.6.2"></script>
-  <script src="data/i18n_en.js?v=2.6.2"></script>
-  <script src="data/version.js?v=2.6.2"></script>
-  <script src="data/demo_snapshot.js?v=2.6.2"></script>
+  <script src="data/catalog.js?v=2.6.3"></script>
+  <script src="data/guide_checklist.js?v=2.6.3"></script>
+  <script src="data/builds_db.js?v=2.6.3"></script>
+  <script src="data/quest_guides.js?v=2.6.3"></script>
+  <script src="data/achievements.js?v=2.6.3"></script>
+  <script src="data/maps_meta.js?v=2.6.3"></script>
+  <script src="data/story_romance.js?v=2.6.3"></script>
+  <script src="data/i18n_en.js?v=2.6.3"></script>
+  <script src="data/version.js?v=2.6.3"></script>
+  <script src="data/demo_snapshot.js?v=2.6.3"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -890,8 +890,15 @@
     .ui-tag[data-tone="monk"]    { background: rgba(234, 179, 8, 0.15); border-color: rgba(250, 204, 21, 0.44); color: #fde68a; }
     .ui-tag[data-tone="summon"]  { background: rgba(132, 204, 22, 0.13); border-color: rgba(163, 230, 53, 0.40); color: #bef264; }
     .ui-tag[data-tone="bis"]     { background: rgba(212, 167, 84, 0.18); border-color: rgba(212, 167, 84, 0.56); color: #fae09b; font-weight: 600; }
+    .ui-tag[data-tone="stat"]    { background: rgba(34, 211, 238, 0.14); border-color: rgba(34, 211, 238, 0.44); color: #67e8f9; font-weight: 600; }
+    .ui-tag[data-tone="support"] { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.42); color: #6ee7b7; }
+    .ui-tag[data-tone="dark"]    { background: rgba(129, 140, 248, 0.14); border-color: rgba(129, 140, 248, 0.40); color: #c7d2fe; }
+    .ui-tag[data-tone="util"]    { background: rgba(56, 189, 248, 0.11); border-color: rgba(56, 189, 248, 0.34); color: #7dd3fc; }
     .ui-tag[data-tone="skill"]   { background: rgba(99, 102, 241, 0.14); border-color: rgba(129, 140, 248, 0.40); color: #a5b4fc; }
     .ui-tag[data-tone="early"]   { background: rgba(148, 163, 184, 0.10); border-color: rgba(148, 163, 184, 0.28); color: #94a3b8; }
+    .ui-tier-core   { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); font-size: 10.5px; padding: 1px 6px; font-weight: 700; }
+    .ui-tier-strong { background: rgba(139, 92, 246, 0.16); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.42); font-size: 10.5px; padding: 1px 6px; font-weight: 600; }
+    .ui-tier-util   { background: rgba(20, 184, 166, 0.14); color: #5eead4; border: 1px solid rgba(45, 212, 191, 0.38); font-size: 10.5px; padding: 1px 6px; font-weight: 600; }
     .ui-star {
       background: transparent; border: none; color: #5e6778; cursor: pointer;
       width: 28px; height: 28px; border-radius: 50%;
@@ -1490,8 +1497,15 @@
     html.theme-light .ui-tag[data-tone="monk"]    { background: #fef08a; border-color: rgba(180, 128, 36, 0.44); color: #78350f; }
     html.theme-light .ui-tag[data-tone="summon"]  { background: #ecfccb; border-color: rgba(101, 163, 13, 0.38); color: #3f6212; }
     html.theme-light .ui-tag[data-tone="bis"]     { background: #fef3d6; border-color: rgba(180, 128, 36, 0.56); color: #7a4b06; font-weight: 700; }
+    html.theme-light .ui-tag[data-tone="stat"]    { background: #cffafe; border-color: rgba(8, 145, 178, 0.42); color: #155e75; font-weight: 700; }
+    html.theme-light .ui-tag[data-tone="support"] { background: #d1fae5; border-color: rgba(5, 150, 105, 0.40); color: #065f46; }
+    html.theme-light .ui-tag[data-tone="dark"]    { background: #e0e7ff; border-color: rgba(79, 70, 229, 0.36); color: #3730a3; }
+    html.theme-light .ui-tag[data-tone="util"]    { background: #e0f2fe; border-color: rgba(2, 132, 199, 0.36); color: #0369a1; }
     html.theme-light .ui-tag[data-tone="skill"]   { background: #e0e7ff; border-color: rgba(79, 70, 229, 0.34); color: #3730a3; }
     html.theme-light .ui-tag[data-tone="early"]   { background: #e9edf3; border-color: rgba(100, 116, 139, 0.30); color: #475569; }
+    html.theme-light .ui-tier-core   { background: #fef3c7; color: #92400e; border-color: rgba(217, 119, 6, 0.48); }
+    html.theme-light .ui-tier-strong { background: #ede9fe; color: #5b21b6; border-color: rgba(124, 58, 237, 0.42); }
+    html.theme-light .ui-tier-util   { background: #ccfbf1; color: #115e59; border-color: rgba(13, 148, 136, 0.40); }
     html.theme-light .ui-star { color: #9aa5b5; }
     html.theme-light .ui-star:hover { background: rgba(180, 128, 36, 0.14); color: #b57410; }
     html.theme-light .ui-star.on { color: #c47d10; filter: drop-shadow(0 0 2px rgba(196, 125, 16, 0.22)); }
@@ -2969,8 +2983,8 @@
 
           <n-grid :x-gap="8" :y-gap="8" cols="1 s:2 m:6" responsive="screen">
             <n-gi :class="{ 'filter-engaged': filterRegion !== 'ALL' }"><n-select v-model:value="filterRegion" :options="regionFilterOptions" size="small" filterable :consistent-menu-width="false" /></n-gi>
-            <n-gi :class="{ 'filter-engaged': filterTag !== 'ALL' }"><n-select v-model:value="filterTag" :options="tagFilterOptions" size="small" filterable :consistent-menu-width="false" /></n-gi>
-            <n-gi :class="{ 'filter-engaged': filterTier !== 'ALL' }"><n-select v-model:value="filterTier" :options="tierFilterOptions" size="small" :consistent-menu-width="false" /></n-gi>
+            <n-gi :class="{ 'filter-engaged': filterTag !== 'ALL' }"><n-select v-model:value="filterTag" :options="tagFilterOptions" :render-label="renderTagLabel" size="small" filterable :consistent-menu-width="false" /></n-gi>
+            <n-gi :class="{ 'filter-engaged': filterTier !== 'ALL' }"><n-select v-model:value="filterTier" :options="tierFilterOptions" :render-label="renderTierLabel" size="small" :consistent-menu-width="false" /></n-gi>
             <n-gi :class="{ 'filter-engaged': filterSlot !== 'ALL' }"><n-select v-model:value="filterSlot" :options="slotFilterOptions" size="small" :consistent-menu-width="false" /></n-gi>
             <n-gi :class="{ 'filter-engaged': filterOwn !== 'ALL' }"><n-select v-model:value="filterOwn" :options="ownFilterOptions" size="small" :consistent-menu-width="false" /></n-gi>
             <n-gi :class="{ 'filter-engaged': !!(filterKeyword && filterKeyword.trim()) }">
@@ -3025,7 +3039,7 @@
                             <svg width="15" height="15" viewBox="0 0 24 24" :fill="it.isCore ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                           </button>
                           <span :class="'rarity-' + (it.rarity || 'Common')" style="font-weight:700;font-size:14.5px;line-height:1.25;">{{ LItemName(it) }}</span>
-                          <span v-if="it.isCore" class="ui-pill ui-pill-core">{{ t('coreTag', '核心') }}</span>
+                          <span v-if="getItemTierBadge(it)" class="ui-pill" :class="getItemTierBadge(it).cls">{{ getItemTierBadge(it).label }}</span>
                           <span v-if="it._routeTag" class="ui-pill" :class="'ui-pill-' + (it._routeType || 'warning')">{{ LRouteTag(it._routeTag) }}</span>
                         </div>
                         <div class="item-card-right">
@@ -3140,7 +3154,7 @@
                               <svg width="15" height="15" viewBox="0 0 24 24" :fill="it.isCore ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                             </button>
                             <span :class="'rarity-' + (it.rarity || 'Common')" style="font-weight:700;font-size:14.5px;line-height:1.25;">{{ LItemName(it) }}</span>
-                            <span v-if="it.isCore" class="ui-pill ui-pill-core">{{ t('coreTag', '核心') }}</span>
+                            <span v-if="getItemTierBadge(it)" class="ui-pill" :class="getItemTierBadge(it).cls">{{ getItemTierBadge(it).label }}</span>
                           </div>
                           <div class="item-card-right">
                             <span v-if="it.gp" class="ui-pill ui-pill-gp tabular notranslate" translate="no">{{ it.gp }} gp</span>
@@ -5564,7 +5578,7 @@
                 <svg width="15" height="15" viewBox="0 0 24 24" :fill="detailModalItem.isCore ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               </button>
               <span :class="'rarity-' + (detailModalItem.rarity || 'Common')" style="font-weight:700;font-size:16px;line-height:1.25;">{{ LItemName(detailModalItem) }}</span>
-              <span v-if="detailModalItem.isCore" class="ui-pill ui-pill-core">{{ t('coreTag', '核心') }}</span>
+              <span v-if="getItemTierBadge(detailModalItem)" class="ui-pill" :class="getItemTierBadge(detailModalItem).cls">{{ getItemTierBadge(detailModalItem).label }}</span>
             </div>
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px;font-size:12px;color:var(--tx-muted);" class="notranslate" translate="no">
               <span class="ui-pill ui-pill-slot" style="padding:1px 6px;font-size:10.5px;">{{ LSlot(detailModalItem.slot) }}</span>
@@ -6321,7 +6335,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.6.2";
+  const APP_FALLBACK_VERSION = "2.6.3";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -6343,56 +6357,65 @@
     { name: "散打武僧 (点杀)", role: "散打盗僧 (8/9散打 + 3/4贼)", buildId: "tb_oh_monk", slots: {} }
   ]);
   const DEFAULT_TAGS = [
-    "🌟 跨系万金油",
-    "⚔️ 近战强攻", "🩸 暴击穿刺", "🗡️ 附伤暗影", "🛡️ 重甲防卫",
-    "🏹 弓弩控场", "🕵️ 潜行刺杀", "🪨 投掷狂战", "🥋 武僧徒手",
-    "🔥 火焰射线", "❄️ 雷冰水电", "✨ 飞弹秘法", "☀️ 光耀残响", "💀 召唤死灵",
-    "🎲 巧手探索", "⏳ 前期过渡"
+    "🏆 通用毕业", "📊 属性固定/永久",
+    "🔥 火龙/射线毕业", "✨ 魔爆/戏法毕业", "✨ 飞弹/法系毕业",
+    "🪨 投掷流必备", "🥋 武僧毕业/核心", "☀️ 光耀/残响流", "🩺 辅助毕业/核心",
+    "❄️ 水电/冰龙术", "🩸 暴击骰-1/刺客", "🏹 弓弩/控场核心", "⚔️ 强力巨武/附伤",
+    "💀 德鲁伊/死灵核心", "🛡️ 防断专注/魔暗", "🪙 零元购/巧手", "🧰 功能实用", "⏳ 前期强力过渡"
   ];
   const TAG_TONE_MAP = {
-    "🔥 火焰射线": "fire",
-    "❄️ 雷冰水电": "storm",
-    "✨ 飞弹秘法": "arcane",
-    "☀️ 光耀残响": "radiant",
-    "⚔️ 近战强攻": "melee",
-    "🩸 暴击穿刺": "crit",
-    "🗡️ 附伤暗影": "gish",
-    "🛡️ 重甲防卫": "tank",
-    "🏹 弓弩控场": "ranged",
-    "🕵️ 潜行刺杀": "stealth",
-    "🪨 投掷狂战": "throw",
-    "🥋 武僧徒手": "monk",
-    "💀 召唤死灵": "summon",
-    "🌟 跨系万金油": "bis",
-    "🎲 巧手探索": "skill",
-    "⏳ 前期过渡": "early",
-    "法系/飞弹/敏锐": "arcane",
-    "光耀/回响/辅助": "radiant",
-    "近战/暴击/圣武": "crit",
-    "近战/常规": "melee",
-    "远程/潜行/刺客": "ranged",
-    "投掷流": "throw",
-    "武僧/徒手": "monk",
-    "通用强力": "bis",
-    "功能/过渡": "early"
+    "🏆 通用毕业": "bis",
+    "📊 属性固定/永久": "stat",
+    "🔥 火龙/射线毕业": "fire",
+    "✨ 魔爆/戏法毕业": "gish",
+    "✨ 飞弹/法系毕业": "arcane",
+    "🪨 投掷流必备": "throw",
+    "🥋 武僧毕业/核心": "monk",
+    "☀️ 光耀/残响流": "radiant",
+    "🩺 辅助毕业/核心": "support",
+    "❄️ 水电/冰龙术": "storm",
+    "🩸 暴击骰-1/刺客": "crit",
+    "🏹 弓弩/控场核心": "ranged",
+    "⚔️ 强力巨武/附伤": "melee",
+    "💀 德鲁伊/死灵核心": "summon",
+    "🛡️ 防断专注/魔暗": "dark",
+    "🪙 零元购/巧手": "stealth",
+    "🧰 功能实用": "util",
+    "⏳ 前期强力过渡": "early",
+    "🔥 火焰射线": "fire", "❄️ 雷冰水电": "storm", "✨ 飞弹秘法": "arcane", "☀️ 光耀残响": "radiant",
+    "⚔️ 近战强攻": "melee", "🩸 暴击穿刺": "crit", "🗡️ 附伤暗影": "gish", "🛡️ 重甲防卫": "dark",
+    "🏹 弓弩控场": "ranged", "🕵️ 潜行刺杀": "stealth", "🪨 投掷狂战": "throw", "🥋 武僧徒手": "monk",
+    "💀 召唤死灵": "summon", "🌟 跨系万金油": "bis", "🎲 巧手探索": "util", "⏳ 前期过渡": "early",
+    "法系/飞弹/敏锐": "arcane", "光耀/回响/辅助": "radiant", "近战/暴击/圣武": "crit",
+    "近战/常规": "melee", "远程/潜行/刺客": "ranged", "投掷流": "throw",
+    "武僧/徒手": "monk", "通用强力": "bis", "功能/过渡": "early"
+  };
+  const TONE_DOT_COLORS = {
+    bis: "#f59e0b", stat: "#22d3ee", fire: "#fb923c", gish: "#e879f9", arcane: "#a78bfa",
+    throw: "#fbbf24", monk: "#facc15", radiant: "#fde047", support: "#34d399", storm: "#38bdf8",
+    crit: "#fb7185", ranged: "#10b981", melee: "#f87171", summon: "#a3e635", dark: "#818cf8",
+    stealth: "#2dd4bf", util: "#38bdf8", skill: "#818cf8", early: "#94a3b8"
   };
   function getTagTone(tag) {
     if (!tag) return "early";
     if (TAG_TONE_MAP[tag]) return TAG_TONE_MAP[tag];
+    if (/属性|永久|Fixed|Perma/i.test(tag)) return "stat";
     if (/火|焰|射线|Fire/i.test(tag)) return "fire";
+    if (/魔爆|戏法|EB|Cantrip/i.test(tag)) return "gish";
+    if (/飞弹|法系|敏锐|Arcane|Caster/i.test(tag)) return "arcane";
+    if (/辅助|治疗|Heal|Support/i.test(tag)) return "support";
     if (/雷|冰|水电|Storm|Frost/i.test(tag)) return "storm";
-    if (/法|飞弹|敏锐|Arcane/i.test(tag)) return "arcane";
-    if (/光耀|残响|Radiant/i.test(tag)) return "radiant";
-    if (/暴击|穿刺|Crit/i.test(tag)) return "crit";
-    if (/附伤|暗影|咒剑|剑咏|Gish/i.test(tag)) return "gish";
-    if (/重甲|防卫|盾|Tank/i.test(tag)) return "tank";
-    if (/弓|弩|远程|Ranged/i.test(tag)) return "ranged";
-    if (/潜行|刺客|Stealth/i.test(tag)) return "stealth";
+    if (/光耀|残响|Radiant|Reverb/i.test(tag)) return "radiant";
+    if (/暴击|穿刺|刺客|Crit|Assassin/i.test(tag)) return "crit";
+    if (/巨武|附伤|近战|Melee|Rider/i.test(tag)) return "melee";
+    if (/专注|魔暗|Darkness|Conc/i.test(tag)) return "dark";
+    if (/弓|弩|控场|Ranged|Control/i.test(tag)) return "ranged";
+    if (/零元购|巧手|潜行|Stealth|Pickpocket/i.test(tag)) return "stealth";
     if (/投掷|蛮|Throw/i.test(tag)) return "throw";
     if (/武僧|徒手|Monk/i.test(tag)) return "monk";
-    if (/召唤|死灵|德鲁伊|Druid|Summon/i.test(tag)) return "summon";
-    if (/万金油|通用|BiS/i.test(tag)) return "bis";
-    if (/巧手|功能|探索|Skill/i.test(tag)) return "skill";
+    if (/德鲁伊|死灵|召唤|Druid|Necro|Summon/i.test(tag)) return "summon";
+    if (/通用毕业|万金油|BiS/i.test(tag)) return "bis";
+    if (/功能|实用|探索|Utility/i.test(tag)) return "util";
     return "early";
   }
   const REGIONS_LIST = [
@@ -8302,10 +8325,46 @@
       );
 
       const tierFilterOptions = computed(() => [
-        { label: t("tierAllLabel", "全部重要度"), value: "ALL" },
-        { label: t("tierCoreLabel", "仅看核心必拿"), value: "CORE" },
-        { label: t("tierStrongLabel", "核心 + 蓝/紫/金强力"), value: "STRONG" }
+        { label: t("tierAllLabel", "全部重要度"), value: "ALL", color: "#94a3b8" },
+        { label: t("tierCoreLabel", "仅看核心必拿"), value: "CORE", color: "#f59e0b" },
+        { label: t("tierStrongLabel", "核心 + 蓝/紫/金强力"), value: "STRONG", color: "#a78bfa" },
+        { label: t("tierStrongOnlyLabel", "仅看蓝/紫/金非核心强力"), value: "STRONG_ONLY", color: "#818cf8" },
+        { label: t("tierTransitionLabel", "实用/强力过渡装"), value: "TRANSITION", color: "#2dd4bf" },
+        { label: t("tierNormalLabel", "普通/收藏品"), value: "NORMAL", color: "#64748b" }
       ]);
+      function renderTierLabel(option) {
+        const c = option && option.color ? option.color : "#94a3b8";
+        return h("span", { style: "display:inline-flex;align-items:center;gap:7px;" }, [
+          h("span", { style: `width:8px;height:8px;border-radius:50%;background:${c};flex-shrink:0;` }),
+          h("span", { style: option && option.value && option.value !== "ALL" ? `color:${isLightTheme.value ? "inherit" : c};font-weight:600;` : "" }, option.label)
+        ]);
+      }
+      function renderTagLabel(option) {
+        if (!option || option.value === "ALL") return option ? option.label : "";
+        const dot = TONE_DOT_COLORS[getTagTone(option.value)] || "#94a3b8";
+        return h("span", { style: "display:inline-flex;align-items:center;gap:7px;" }, [
+          h("span", { style: `width:8px;height:8px;border-radius:50%;background:${dot};flex-shrink:0;` }),
+          h("span", null, option.label)
+        ]);
+      }
+      function getItemTierBadge(it) {
+        if (!it) return null;
+        if (it.isCore) return { cls: "ui-tier-core", label: t("tierPillCore", "核心必拿") };
+        if (["Legendary", "VeryRare", "Rare"].includes(it.rarity)) return { cls: "ui-tier-strong", label: t("tierPillStrong", "强力装备") };
+        if (it.rarity === "Uncommon" && Array.isArray(it.tags) && it.tags.length > 0) return { cls: "ui-tier-util", label: t("tierPillUtil", "实用过渡") };
+        return null;
+      }
+      function matchesTierFilter(it, tierVal) {
+        if (!tierVal || tierVal === "ALL") return true;
+        const isStrongRarity = ["Legendary", "VeryRare", "Rare"].includes(it.rarity);
+        const hasMeaningfulTag = Array.isArray(it.tags) && it.tags.length > 0;
+        if (tierVal === "CORE") return !!it.isCore;
+        if (tierVal === "STRONG") return !!it.isCore || isStrongRarity;
+        if (tierVal === "STRONG_ONLY") return !it.isCore && isStrongRarity;
+        if (tierVal === "TRANSITION") return !it.isCore && it.rarity === "Uncommon" && hasMeaningfulTag;
+        if (tierVal === "NORMAL") return !it.isCore && !isStrongRarity && !(it.rarity === "Uncommon" && hasMeaningfulTag);
+        return true;
+      }
 
       const slotFilterOptions = computed(() => {
         const slots = Array.from(new Set(effectiveCatalog.value.map(x => x.slot).filter(Boolean)));
@@ -8393,8 +8452,7 @@
           if (activeAct.value !== "ALL" && it.act !== activeAct.value) return false;
           if (filterRegion.value !== "ALL" && it.region !== filterRegion.value) return false;
           if (filterTag.value !== "ALL" && !it.tags.includes(filterTag.value)) return false;
-          if (filterTier.value === "CORE" && !it.isCore) return false;
-          if (filterTier.value === "STRONG" && !it.isCore && !["Legendary", "VeryRare", "Rare"].includes(it.rarity)) return false;
+          if (!matchesTierFilter(it, filterTier.value)) return false;
           if (filterSlot.value !== "ALL" && it.slot !== filterSlot.value) return false;
           const isOwned = it._own.owned || it._manualDone;
           if (filterOwn.value === "MISSING" && isOwned) return false;
@@ -8797,8 +8855,7 @@
           const itemVendors = toArr(it.vendors);
           if (itemVendors.length === 0) return;
           if (filterTag.value !== "ALL" && !it.tags.includes(filterTag.value)) return;
-          if (filterTier.value === "CORE" && !it.isCore) return;
-          if (filterTier.value === "STRONG" && !it.isCore && !["Legendary", "VeryRare", "Rare"].includes(it.rarity)) return;
+          if (!matchesTierFilter(it, filterTier.value)) return;
           if (filterSlot.value !== "ALL" && it.slot !== filterSlot.value) return;
           const isOwned = it._own.owned || it._manualDone;
           if (filterOwn.value === "MISSING" && isOwned) return;
@@ -11878,7 +11935,7 @@
         currentSaveActLabel, questStats, missedSideQuests, missedScopeLabel, filteredMissedQuests, msFilter, activeBuildIdx,
         diffPathA, diffPathB, diffLoading, diffResult, invOwner, invSearch, invScope, invSlotFilter, invTagFilter, invCoreOnly, invViewMode, invCounts, invColumns,
         modal, subHeaderText, connTagType, connPillText, saveOptions, partySubregion,
-        overviewStats, actSummaryList, regionFilterOptions, tagFilterOptions, tierFilterOptions,
+        overviewStats, actSummaryList, regionFilterOptions, tagFilterOptions, tierFilterOptions, renderTierLabel, renderTagLabel, getItemTierBadge,
         slotFilterOptions, ownFilterOptions, regionEditOptions, allAvailableTags,
         filteredCatalog, filteredStats, vendorStats, groupedCatalog, evaluatedGates, vendorGroups, filteredQuests, hasActiveFilter, resetCatalogFilters, toggleFilterBdOnly,
         milestoneData, filteredMilestones,
