@@ -1,22 +1,32 @@
 window.__BG3_VERSION__ = {
-    "version":  "2.6.7",
-    "tag":  "v2.6.7",
+    "version":  "2.6.8",
+    "tag":  "v2.6.8",
     "releasedAt":  "2026-12-03",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "装备附加状态与原版机制新增悬停/点击浮窗详解（残响/敏锐/协同/灼热等 38 项）",
-    "titleEn":  "Interactive Vanilla Rules Tooltips for 38 Gear Status Effects (Reverberation, Arcane Acuity, Synergy, Heat, etc.)",
+    "title":  "新增双栏「原版机制与词条速查」百科弹窗（3 张对比矩阵、41 条机制词典与 7 大误区）",
+    "titleEn":  "Added Two-Pane Mechanics Compendium Reader (3 Comparison Matrices, 41 Glossary Entries \u0026 7 Myths)",
     "highlights":  [
-                       "**装备词条 38 项原版状态悬停/点击详解**：在装备图鉴、商人清单、详情弹窗、BD 选装弹窗与互动地图词条中，遇到带虚线下划线的机制状态（如「残响」「光耀法球」「奥术敏锐」「奥术协同 / 法术趋同」「灼热」「闪电充能」「覆霜」「精神疲劳」「手酸臂软」「导力」「濡湿」「麻痹」「防死结界」等），桌面端鼠标悬停或手机端点击即可弹出原版 BG3 准确数值与叠加规则说明（中英双语自适应）。",
-                       "**精准词条识别防误触**：自带法术或武器名称中的相似词（如「灼热射线」「识破隐形」「灼热复仇」）保持原有文本不误标，「【法术威力】」「【潮湿】」等词条则兼顾悬停提示。"
+                       "**双栏「原版机制速查」百科弹窗（不占顶部主标签栏）**：在「装备与商人图鉴」「智能 BD 规划」「永久增益 \u0026 避坑」三处新增「机制速查」入口，采用左侧章节目录+实时全局搜索、右侧结构化对比表格与词典双栏排版的文档式阅读界面（移动端自动切换顶部横滑胶囊）。",
+                       "**三大对比矩阵与 7 大实战误区**：内含高地/低地 `±2` 命中公式、控制状态横向对比表（失衡/眩晕/倒伏/震慑/麻痹）、优势 vs 固定加值 vs 法术DC 体系对比表、冰水电火元素反应表，以及“优势不叠加”“推击不是倒伏”“灼热趋同只吃第一束灼热射线”“残响 5 层等效 DC 15 且反应询问可能吞倒伏”“兼职按最后新获取施法职业计算”等 7 大常见踩坑真相对照。",
+                       "**校对并扩展 41 项悬停/点击原版机制词条**：将「灼热汇聚」正式统一为「灼热趋同」，修正「灼热」在回合开始时触发自伤及专注检定说明，补全「冻结」「失衡」词条与「怒火」「摇晃」常见俗称映射，全弹窗与悬停提示均支持中英双语切换。"
                    ],
     "highlightsEn":  [
-                         "**Interactive Vanilla Rules Tooltips (38 Gear Effects)**: Status terms underlined across Item Catalog, Vendor lists, Item Detail modals, Build Slot Picker, and Map pins (including Reverberation, Radiating Orb, Arcane Acuity, Arcane Synergy, Heat, Lightning Charges, Encrusted with Frost, Mental Fatigue, Reeling, Force Conduit, Wet, Paralysed, Death Ward, etc.) now open exact BG3 mechanics tooltips on hover or tap in both EN and ZH.",
-                         "**Context-Aware Highlighting**: Avoids false triggers inside spell or weapon names such as Scorching Ray or See Invisibility while keeping toggle passives like Spellmight and Wet interactive."
+                         "**Two-Pane Mechanics \u0026 Status Compendium (Zero Top-Tab Clutter)**: Added quick Mechanics entry buttons in Item Catalog, Smart BD Planner, and Milestones/Pitfalls opening a wiki-style two-pane reader with instant search across all terms, tables, and pitfalls.",
+                         "**3 Comparison Matrices \u0026 Top 7 Mechanics Myths**: Covers High/Low Ground (+/-2 within 2.5m+), Control Condition matrix (Off Balance / Dazed / Prone / Stunned / Paralysed), Accuracy math (Advantage vs Flat +X vs Spell Save DC), Elemental reaction combos, and 7 launch-verified myth-vs-fact rows including multiclass casting ability order.",
+                         "**Refined \u0026 Expanded 41 Vanilla Tooltip Entries**: Renamed Heat Convergence cleanly in ZH, corrected start-of-turn Heat self-damage/concentration rules, noted Reverberation effective DC 15 \u0026 reaction-swallow quirk, and added Frozen \u0026 Off Balance with EN/ZH support."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.6.7",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.6.7/bg3-save-workbench-v2.6.7-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.6.8",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.6.8/bg3-save-workbench-v2.6.8-win.zip",
     "history":  [
+                    {
+                        "version":  "2.6.8",
+                        "date":  "2026-12-03",
+                        "title":  "新增双栏「原版机制与词条速查」百科弹窗（3 张对比矩阵、41 条机制词典与 7 大误区）",
+                        "titleEn":  "Added Two-Pane Mechanics Compendium Reader (3 Comparison Matrices, 41 Glossary Entries \u0026 7 Myths)",
+                        "summary":  "在图鉴、BD 规划与避坑页新增双栏「原版机制速查」弹窗（3 张对比表 + 41 项机制词典 + 7 大误区），并修正灼热趋同、残响等词条细节。",
+                        "summaryEn":  "Added the two-pane Vanilla Mechanics Compendium modal (3 matrices, 41 glossary entries, 7 myths) and refined Heat Convergence \u0026 Reverberation rules."
+                    },
                     {
                         "version":  "2.6.7",
                         "date":  "2026-12-03",

@@ -9,16 +9,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.6.7"></script>
-  <script src="data/guide_checklist.js?v=2.6.7"></script>
-  <script src="data/builds_db.js?v=2.6.7"></script>
-  <script src="data/quest_guides.js?v=2.6.7"></script>
-  <script src="data/achievements.js?v=2.6.7"></script>
-  <script src="data/maps_meta.js?v=2.6.7"></script>
-  <script src="data/story_romance.js?v=2.6.7"></script>
-  <script src="data/i18n_en.js?v=2.6.7"></script>
-  <script src="data/version.js?v=2.6.7"></script>
-  <script src="data/demo_snapshot.js?v=2.6.7"></script>
+  <script src="data/catalog.js?v=2.6.8"></script>
+  <script src="data/guide_checklist.js?v=2.6.8"></script>
+  <script src="data/builds_db.js?v=2.6.8"></script>
+  <script src="data/quest_guides.js?v=2.6.8"></script>
+  <script src="data/achievements.js?v=2.6.8"></script>
+  <script src="data/maps_meta.js?v=2.6.8"></script>
+  <script src="data/story_romance.js?v=2.6.8"></script>
+  <script src="data/i18n_en.js?v=2.6.8"></script>
+  <script src="data/version.js?v=2.6.8"></script>
+  <script src="data/demo_snapshot.js?v=2.6.8"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -1065,9 +1065,55 @@
     .party-eq-chip { cursor: pointer; transition: border-color 0.14s ease, transform 0.1s ease; }
     .party-eq-chip:hover { border-color: rgba(212, 167, 84, 0.65) !important; transform: translateY(-1px); }
     .party-eq-slot { font-size: 10px; opacity: 0.72; margin-right: 4px; font-weight: 600; }
+    /* Pro Reference Compendium Reader (Two-Pane Docs / Wiki Style) */
+    .mech-shell { display: grid; grid-template-columns: 222px minmax(0, 1fr); gap: 14px; height: min(74dvh, 660px); align-items: stretch; }
+    .mech-rail { background: var(--bg-deep); border: 1px solid var(--bd-soft); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
+    .mech-nav-list { display: flex; flex-direction: column; gap: 3px; }
+    .mech-nav-btn { width: 100%; text-align: left; background: transparent; border: 1px solid transparent; border-left: 3px solid transparent; border-radius: 6px; padding: 7px 10px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--tx-sub); font-size: 12.5px; font-weight: 600; font-family: inherit; transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease; }
+    .mech-nav-btn:hover { background: rgba(255, 255, 255, 0.04); color: var(--tx-title); }
+    .mech-nav-btn.is-active { background: rgba(212, 167, 84, 0.11); border-color: rgba(212, 167, 84, 0.25); border-left-color: #d4a754; color: var(--tx-gold-hi); font-weight: 700; }
+    .mech-nav-cnt { font-size: 11px; opacity: 0.72; font-variant-numeric: tabular-nums; padding: 1px 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.12); }
+    .mech-stage { min-width: 0; overflow-y: auto; padding-right: 4px; display: flex; flex-direction: column; gap: 16px; }
+    .mech-sec-title { font-size: 13.5px; font-weight: 700; color: var(--tx-title); display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
+    .mech-rule-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--bg-deep); border: 1px solid var(--bd-soft); border-radius: 9px; overflow: hidden; }
+    .mech-rule-col { padding: 11px 13px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 1.55; color: var(--tx-body); }
+    .mech-rule-col + .mech-rule-col { border-left: 1px solid var(--bd-soft); }
+    .mech-rule-k { font-size: 12px; font-weight: 700; color: var(--tx-gold-hi); display: flex; align-items: center; gap: 5px; }
+    .mech-tbl-wrap { background: var(--bg-deep); border: 1px solid var(--bd-soft); border-radius: 9px; overflow-x: auto; }
+    .mech-tbl { width: 100%; border-collapse: collapse; font-size: 12px; line-height: 1.5; text-align: left; }
+    .mech-tbl th { padding: 8px 11px; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; color: var(--tx-muted); background: rgba(255, 255, 255, 0.025); border-bottom: 1px solid var(--bd-soft); white-space: nowrap; }
+    .mech-tbl td { padding: 8px 11px; color: var(--tx-body); border-bottom: 1px solid var(--bd-soft); vertical-align: top; }
+    .mech-tbl tbody tr:last-child td { border-bottom: none; }
+    .mech-tbl tbody tr:hover td { background: rgba(255, 255, 255, 0.022); }
+    .mech-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+    .mech-badge.soft { background: rgba(56, 189, 248, 0.13); color: #7dd3fc; }
+    .mech-badge.hard { background: rgba(245, 158, 11, 0.14); color: #fcd34d; }
+    .mech-badge.crit { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
+    .mech-ledger { background: var(--bg-deep); border: 1px solid var(--bd-soft); border-radius: 9px; overflow: hidden; }
+    .mech-lex-row { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 14px; padding: 11px 14px; border-bottom: 1px solid var(--bd-soft); align-items: start; }
+    .mech-lex-row:last-child { border-bottom: none; }
+    .mech-lex-row:hover { background: rgba(255, 255, 255, 0.02); }
+    .mech-lex-term { font-size: 13px; font-weight: 700; color: var(--tx-title); line-height: 1.35; }
+    .mech-lex-en { font-size: 11px; color: var(--tx-muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: 1px; }
+    .mech-lex-meta { font-size: 10.5px; color: var(--tx-gold-hi); margin-top: 4px; opacity: 0.9; }
+    .mech-lex-alias { font-size: 11px; color: var(--tx-sub); margin-top: 3px; }
+    .mech-lex-desc { font-size: 12.5px; line-height: 1.62; color: var(--tx-body); }
+    .mech-lex-eg { font-size: 11.5px; color: var(--tx-muted); margin-top: 4px; }
+    .mech-myth-row { display: grid; grid-template-columns: 32px minmax(0, 0.85fr) minmax(0, 1.35fr); gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--bd-soft); align-items: start; }
+    .mech-myth-row:last-child { border-bottom: none; }
+    .mech-myth-idx { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; background: rgba(212, 167, 84, 0.14); color: var(--tx-gold-hi); border: 1px solid rgba(212, 167, 84, 0.34); font-variant-numeric: tabular-nums; }
+    .mech-myth-claim { font-size: 12.5px; line-height: 1.55; color: var(--tx-muted); }
+    .mech-myth-claim strong { display: block; font-size: 11px; color: #f87171; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 2px; }
+    .mech-myth-truth { font-size: 12.5px; line-height: 1.62; color: var(--tx-body); }
+    .mech-myth-truth strong { display: block; font-size: 11px; color: #34d399; letter-spacing: 0.03em; margin-bottom: 2px; }
     @media (max-width: 900px) {
       .boss-dossier-shell { grid-template-columns: 1fr; }
       .boss-rail { position: static; max-height: 220px; }
+      .mech-shell { grid-template-columns: 1fr; height: auto; max-height: 76dvh; }
+      .mech-rail { overflow-x: auto; overflow-y: visible; padding: 8px; }
+      .mech-nav-list { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-bottom: 2px; }
+      .mech-nav-btn { width: auto; white-space: nowrap; border-left-width: 1px; padding: 5px 10px; }
+      .mech-nav-btn.is-active { border-left-color: #d4a754; }
     }
     @media (max-width: 768px) {
       .boss-brief-strip { grid-template-columns: 1fr; }
@@ -1076,6 +1122,10 @@
       .fatal-matrix-row { grid-template-columns: 1fr; gap: 4px; }
       .fatal-row-k { width: fit-content; }
       .inv-group-grid { grid-template-columns: 1fr; }
+      .mech-rule-strip { grid-template-columns: 1fr; }
+      .mech-rule-col + .mech-rule-col { border-left: none; border-top: 1px solid var(--bd-soft); }
+      .mech-lex-row { grid-template-columns: 1fr; gap: 6px; padding: 10px 12px; }
+      .mech-myth-row { grid-template-columns: 1fr; gap: 6px; padding: 10px 12px; }
     }
     .sr-comp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .sr-comp-card { background: var(--bg-inset); border: 1px solid var(--bd-soft); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; transition: border-color 0.16s ease; }
@@ -1651,6 +1701,20 @@
     }
     html.theme-light .fatal-matrix-card { background: #f7f9fc; border-top-color: #dc2626; }
     html.theme-light .fatal-matrix-hd { background: #eef2f7; }
+    html.theme-light .mech-rail,
+    html.theme-light .mech-rule-strip,
+    html.theme-light .mech-tbl-wrap,
+    html.theme-light .mech-ledger { background: #f7f9fc; }
+    html.theme-light .mech-tbl th { background: #e9edf4; }
+    html.theme-light .mech-tbl tbody tr:hover td,
+    html.theme-light .mech-lex-row:hover { background: rgba(15, 23, 42, 0.03); }
+    html.theme-light .mech-nav-btn:hover { background: rgba(15, 23, 42, 0.045); }
+    html.theme-light .mech-nav-btn.is-active { background: rgba(180, 128, 36, 0.12); border-color: rgba(180, 128, 36, 0.34); border-left-color: #b58024; }
+    html.theme-light .mech-badge.soft { background: rgba(2, 132, 199, 0.11); color: #0369a1; }
+    html.theme-light .mech-badge.hard { background: rgba(217, 119, 6, 0.12); color: #b45309; }
+    html.theme-light .mech-badge.crit { background: rgba(220, 38, 38, 0.11); color: #b91c1c; }
+    html.theme-light .mech-myth-claim strong { color: #b91c1c; }
+    html.theme-light .mech-myth-truth strong { color: #047857; }
     html.theme-light .sr-comp-card {
       background: #f7f9fc;
       border-color: rgba(15, 23, 42, 0.10);
@@ -3001,6 +3065,10 @@
                 <template #icon><l-icon name="FolderOpen" :size="14" /></template>
                 {{ allExpanded ? t('catCollapseAll', '全部折叠') : t('catExpandAll', '全部展开') }}
               </n-button>
+              <n-button size="small" secondary @click="openMechanicsModal('stacks')">
+                <template #icon><l-icon name="BookOpen" :size="14" /></template>
+                {{ t('mechQuickBtn', '机制速查') }}
+              </n-button>
               <n-button size="small" quaternary @click="exportUserTags">
                 <template #icon><l-icon name="Download" :size="14" /></template>
                 {{ t('catExportTags', '导出') }}
@@ -3579,6 +3647,15 @@
               <div class="ach-kpi-val">{{ t('msKpiFatalVal', '{n} 处', { n: msAllFatalChoices.length }) }}</div>
               <div class="ach-kpi-sub">{{ t('msKpiFatalSub', '维拉基斯许愿 / 符文桶 / 哈勒普 / 君主...') }}</div>
             </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:-4px 0 12px;padding:6px 11px;border-radius:7px;background:var(--bg-deep);border:1px solid var(--bd-soft);">
+            <span style="font-size:12px;color:var(--tx-sub);">
+              {{ t('msMechHint', '高地/低地、残响/敏锐/灼热趋同叠层公式、控制对比表与兼职施法属性坑点一览：') }}
+            </span>
+            <n-button size="tiny" type="warning" secondary @click="openMechanicsModal('myths')">
+              <template #icon><l-icon name="BookOpen" :size="13" /></template>
+              {{ t('msMechBtn', '打开原版机制速查 & 7 大误区') }}
+            </n-button>
           </div>
 
           <!-- Sub-view 1: Permanent Bonuses (Compact Collapsible Rows) -->
@@ -4233,6 +4310,10 @@
               <n-button v-if="loadoutDemandIds.size > 0" size="small" type="info" secondary @click="jumpToCatalogBdMissing">
                 <template #icon><l-icon name="Crosshair" :size="14" /></template>
                 {{ t('bdMissingInCatalog', '图鉴只看本队缺口') }}
+              </n-button>
+              <n-button size="small" secondary @click="openMechanicsModal('matrices')">
+                <template #icon><l-icon name="BookOpen" :size="14" /></template>
+                {{ t('mechQuickBtn', '机制速查') }}
               </n-button>
               <n-button size="small" secondary @click="exportLoadoutJson">{{ t('bdExport', '导出配装') }}</n-button>
               <n-button size="small" secondary @click="triggerImportLoadout">{{ t('bdImport', '导入配装') }}</n-button>
@@ -5827,6 +5908,203 @@
       </div>
     </n-modal>
 
+    <!-- Vanilla Mechanics & Status Compendium Reader (Two-Pane Wiki Style) -->
+    <n-modal
+      v-model:show="mechanicsModalOpen"
+      preset="card"
+      :auto-focus="false"
+      :title="t('mechModalTitle', '原版机制与特效词条速查')"
+      style="width: min(96vw, 1080px);"
+      :content-style="{ padding: isMobile ? '10px' : '14px' }"
+    >
+      <div class="mech-shell">
+        <!-- Left Navigation Rail -->
+        <aside class="mech-rail">
+          <n-input
+            v-model:value="mechSearch"
+            size="small"
+            clearable
+            :placeholder="t('mechSearchPlaceholder', '搜词条 / 英文 / 规则...')"
+          />
+          <div class="mech-nav-list">
+            <button
+              v-for="ch in mechChapters"
+              :key="ch.id"
+              type="button"
+              class="mech-nav-btn"
+              :class="{ 'is-active': !mechSearch.trim() && mechSection === ch.id }"
+              @click="mechSearch = ''; mechSection = ch.id"
+            >
+              <span>{{ lang === 'en' ? ch.en : ch.zh }}</span>
+              <span v-if="ch.count" class="mech-nav-cnt">{{ ch.count }}</span>
+            </button>
+          </div>
+          <div style="margin-top:auto;font-size:11px;line-height:1.5;color:var(--tx-muted);padding:6px 4px 0;border-top:1px solid var(--bd-soft);">
+            {{ t('mechRailHint', '提示：在图鉴与 BD 弹窗内鼠标悬停/点击带蓝色虚线的词条，也能直接看条文解释。') }}
+          </div>
+        </aside>
+
+        <!-- Right Reading Stage -->
+        <section class="mech-stage">
+          <!-- Search Mode: Unified Cross-Section Results -->
+          <template v-if="mechSearch.trim()">
+            <div class="mech-sec-title">
+              <l-icon name="Search" :size="15" style="color:var(--tx-gold-hi);" />
+              <span>{{ t('mechSearchHeading', '匹配词条与规则 ({n})', { n: mechFilteredLexicon.length + mechFilteredMyths.length }) }}</span>
+            </div>
+            <div v-if="mechFilteredLexicon.length === 0 && mechFilteredMyths.length === 0" style="padding:28px 16px;text-align:center;font-size:12.5px;color:var(--tx-muted);">
+              {{ t('mechNoMatch', '未找到匹配词条，请尝试搜「残响」「敏锐」「趋同」「倒伏」或英文原名。') }}
+            </div>
+            <div v-if="mechFilteredLexicon.length > 0" class="mech-ledger">
+              <div v-for="item in mechFilteredLexicon" :key="item.key" class="mech-lex-row">
+                <div>
+                  <div class="mech-lex-term">{{ lang === 'en' ? item.en : item.zh }}</div>
+                  <div class="mech-lex-en">{{ lang === 'en' ? item.zh : item.en }}</div>
+                  <div class="mech-lex-meta">{{ lang === 'en' ? item.metaEn : item.metaZh }}</div>
+                  <div v-if="item.aliasNote" class="mech-lex-alias">{{ item.aliasNote }}</div>
+                </div>
+                <div>
+                  <div class="mech-lex-desc" v-html="formatEffectHtml(lang === 'en' ? item.descEn : item.descZh)"></div>
+                  <div v-if="item.eg" class="mech-lex-eg">{{ t('mechExamplePrefix', '常见出处：') }}{{ item.eg }}</div>
+                </div>
+              </div>
+            </div>
+            <div v-if="mechFilteredMyths.length > 0" class="mech-ledger">
+              <div v-for="m in mechFilteredMyths" :key="m.id" class="mech-myth-row">
+                <span class="mech-myth-idx">#{{ m.id }}</span>
+                <div class="mech-myth-claim"><strong>{{ t('mechMythClaimLbl', '常见误区') }}</strong>{{ lang === 'en' ? m.mythEn : m.mythZh }}</div>
+                <div class="mech-myth-truth"><strong>{{ t('mechMythTruthLbl', '正式版实测') }}</strong><span v-html="formatEffectHtml(lang === 'en' ? m.truthEn : m.truthZh)"></span></div>
+              </div>
+            </div>
+          </template>
+
+          <!-- Chapter 1: Overview Formula Strip & High-Density Comparison Tables -->
+          <template v-else-if="mechSection === 'matrices'">
+            <div>
+              <div class="mech-sec-title"><l-icon name="Compass" :size="15" style="color:var(--tx-gold-hi);" /><span>{{ t('mechSecFormulas', '三大核心底层法则（正式版实测）') }}</span></div>
+              <div class="mech-rule-strip">
+                <div v-for="r in mechRuleStrip" :key="r.k" class="mech-rule-col">
+                  <div class="mech-rule-k">{{ lang === 'en' ? r.titleEn : r.titleZh }}</div>
+                  <div v-html="formatEffectHtml(lang === 'en' ? r.bodyEn : r.bodyZh)"></div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="mech-sec-title"><l-icon name="ShieldAlert" :size="15" style="color:#f59e0b;" /><span>{{ t('mechSecCcTable', '控制 / 弱化状态横向对比表') }}</span></div>
+              <div class="mech-tbl-wrap">
+                <table class="mech-tbl">
+                  <thead>
+                    <tr>
+                      <th>{{ t('mechColState', '状态名称') }}</th>
+                      <th>{{ t('mechColTier', '定位') }}</th>
+                      <th>{{ t('mechColAct', '能否移动 / 出手') }}</th>
+                      <th>{{ t('mechColAtk', '攻击者打它') }}</th>
+                      <th>{{ t('mechColSave', '豁免惩罚') }}</th>
+                      <th>{{ t('mechColDiff', '核心机制与区别') }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="row in mechCcRows" :key="row.en">
+                      <td style="white-space:nowrap;"><strong>{{ lang === 'en' ? row.en : row.zh }}</strong><div class="mech-lex-en">{{ lang === 'en' ? row.zh : row.en }}</div></td>
+                      <td><span class="mech-badge" :class="row.tone">{{ lang === 'en' ? row.tierEn : row.tierZh }}</span></td>
+                      <td>{{ lang === 'en' ? row.actEn : row.actZh }}</td>
+                      <td>{{ lang === 'en' ? row.atkEn : row.atkZh }}</td>
+                      <td>{{ lang === 'en' ? row.saveEn : row.saveZh }}</td>
+                      <td v-html="formatEffectHtml(lang === 'en' ? row.diffEn : row.diffZh)"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <div class="mech-sec-title"><l-icon name="Crosshair" :size="15" style="color:#38bdf8;" /><span>{{ t('mechSecAccTable', '命中与施法成功率机制对比') }}</span></div>
+              <div class="mech-tbl-wrap">
+                <table class="mech-tbl">
+                  <thead>
+                    <tr>
+                      <th>{{ t('mechColMech', '命中维度') }}</th>
+                      <th>{{ t('mechColMath', '底层算法') }}</th>
+                      <th>{{ t('mechColStack', '叠加与抵消规则') }}</th>
+                      <th>{{ t('mechColScope', '适用范围') }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="row in mechAccRows" :key="row.en">
+                      <td style="white-space:nowrap;"><strong>{{ lang === 'en' ? row.en : row.zh }}</strong></td>
+                      <td v-html="formatEffectHtml(lang === 'en' ? row.mathEn : row.mathZh)"></td>
+                      <td v-html="formatEffectHtml(lang === 'en' ? row.stackEn : row.stackZh)"></td>
+                      <td>{{ lang === 'en' ? row.scopeEn : row.scopeZh }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <div class="mech-sec-title"><l-icon name="Flame" :size="15" style="color:#fb923c;" /><span>{{ t('mechSecElemTable', '冰 / 水 / 电 / 火元素反应矩阵') }}</span></div>
+              <div class="mech-tbl-wrap">
+                <table class="mech-tbl">
+                  <thead>
+                    <tr>
+                      <th>{{ t('mechColElem', '元素状态') }}</th>
+                      <th>{{ t('mechColVuln', '抗性 / 易伤变化') }}</th>
+                      <th>{{ t('mechColCombo', '关键连招与破冰时机') }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="row in mechElemRows" :key="row.en">
+                      <td style="white-space:nowrap;"><strong>{{ lang === 'en' ? row.en : row.zh }}</strong><div class="mech-lex-en">{{ row.en }}</div></td>
+                      <td v-html="formatEffectHtml(lang === 'en' ? row.vulnEn : row.vulnZh)"></td>
+                      <td v-html="formatEffectHtml(lang === 'en' ? row.comboEn : row.comboZh)"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </template>
+
+          <!-- Chapters 2-4: Lexicon Ledgers (Derived from FX_GLOSSARY) -->
+          <template v-else-if="mechSection === 'stacks' || mechSection === 'cc' || mechSection === 'buffs'">
+            <div class="mech-sec-title">
+              <l-icon name="BookOpen" :size="15" style="color:var(--tx-gold-hi);" />
+              <span>{{ lang === 'en' ? (mechChapters.find(c => c.id === mechSection)?.en || '') : (mechChapters.find(c => c.id === mechSection)?.zh || '') }}</span>
+            </div>
+            <div class="mech-ledger">
+              <div v-for="item in mechFilteredLexicon" :key="item.key" class="mech-lex-row">
+                <div>
+                  <div class="mech-lex-term">{{ lang === 'en' ? item.en : item.zh }}</div>
+                  <div class="mech-lex-en">{{ lang === 'en' ? item.zh : item.en }}</div>
+                  <div class="mech-lex-meta">{{ lang === 'en' ? item.metaEn : item.metaZh }}</div>
+                  <div v-if="item.aliasNote" class="mech-lex-alias">{{ item.aliasNote }}</div>
+                </div>
+                <div>
+                  <div class="mech-lex-desc" v-html="formatEffectHtml(lang === 'en' ? item.descEn : item.descZh)"></div>
+                  <div v-if="item.eg" class="mech-lex-eg">{{ t('mechExamplePrefix', '常见出处：') }}{{ item.eg }}</div>
+                </div>
+              </div>
+            </div>
+          </template>
+
+          <!-- Chapter 5: Top 7 Pitfalls & Misconceptions Audit -->
+          <template v-else-if="mechSection === 'myths'">
+            <div class="mech-sec-title">
+              <l-icon name="AlertTriangle" :size="15" style="color:#f87171;" />
+              <span>{{ t('mechSecMyths', '最常踩坑的 7 个 BG3 正式版机制误区') }}</span>
+            </div>
+            <div class="mech-ledger">
+              <div v-for="m in mechFilteredMyths" :key="m.id" class="mech-myth-row">
+                <span class="mech-myth-idx">#{{ m.id }}</span>
+                <div class="mech-myth-claim"><strong>{{ t('mechMythClaimLbl', '常见误区') }}</strong>{{ lang === 'en' ? m.mythEn : m.mythZh }}</div>
+                <div class="mech-myth-truth"><strong>{{ t('mechMythTruthLbl', '正式版实测') }}</strong><span v-html="formatEffectHtml(lang === 'en' ? m.truthEn : m.truthZh)"></span></div>
+              </div>
+            </div>
+          </template>
+        </section>
+      </div>
+    </n-modal>
+
     <n-back-top :right="isMobile ? 12 : 24" :bottom="isMobile ? 16 : 28" />
     <!-- Shared Floating Spell Detail Popover (0 per-row component overhead) -->
     <div v-if="spellTip.visible" class="spell-floating-pop" :style="{ left: spellTip.x + 'px', top: spellTip.y + 'px' }">
@@ -6376,7 +6654,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.6.7";
+  const APP_FALLBACK_VERSION = "2.6.8";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -8727,29 +9005,29 @@
           zh: "残响", en: "Reverberation",
           aliasesZh: ["残响"], aliasesEn: ["Reverberation"],
           metaZh: "状态效果 · 物理豁免减益", metaEn: "Condition · Save Debuff",
-          descZh: "每层使目标的力量、敏捷、体质豁免检定 -1（最多叠加至 5 层）。当达到 5 层及以上时，目标须通过 DC 10 体质豁免，否则受 1d4 雷鸣伤害并陷入「倒伏」状态，随后清空层数。",
-          descEn: "-1 penalty to STR, DEX, and CON Saving Throws per remaining turn (max 5). At 5+ stacks, target must succeed a DC 10 CON Save or take 1d4 Thunder damage and fall Prone, ending Reverberation."
+          descZh: "每剩余 1 层使目标的力量、敏捷、体质豁免检定 -1（最高 5 层）。达到 5 层及以上时立刻触发 DC 10 体质豁免（因 -5 惩罚尚未清除，实质等效 DC 15），失败受 1d4 雷鸣伤害并「倒伏」，随后清零。（注：判定时若恰巧弹出玩家反应确认框，倒伏可能被吞）",
+          descEn: "-1 penalty to STR, DEX, and CON Saving Throws per turn remaining (max 5). At 5+ stacks, forces a DC 10 CON Save (effectively DC 15 before -5 expires) or takes 1d4 Thunder damage and falls Prone, then clears."
         },
         radiating_orb: {
           zh: "光耀法球", en: "Radiating Orb",
           aliasesZh: ["光耀法球"], aliasesEn: ["Radiating Orb"],
           metaZh: "状态效果 · 命中减益", metaEn: "Condition · Attack Debuff",
-          descZh: "目标照亮周围 7.5 米（25 尺）范围，且攻击掷骰承受等同于剩余回合层数的减值（每层 -1 命中，最高可叠至 10 层），令敌方几乎无法命中且无法在阴影中隐藏。",
-          descEn: "Target sheds bright light (7.5m radius) and suffers a -1 penalty to Attack Rolls per remaining turn (stacks up to 10), causing attacks to miss consistently."
+          descZh: "挂在敌人身上最高 10 层：照亮周围约 3 米范围，且每层使目标攻击掷骰 -1（每次该目标发动攻击后衰减 2 层），是光牧师控场防御核心。",
+          descEn: "Stacks up to 10 turns on enemies: sheds bright light (~3m) and applies -1 to Attack Rolls per remaining turn (loses 2 stacks whenever the affected target attacks)."
         },
         arcane_acuity: {
           zh: "奥术敏锐", en: "Arcane Acuity",
           aliasesZh: ["奥术敏锐", "奥法敏锐"], aliasesEn: ["Arcane Acuity"],
           metaZh: "状态效果 · 法术DC增益", metaEn: "Condition · Spell DC Buff",
-          descZh: "每剩余 1 回合使你的法术攻击掷骰与法术豁免难度等级（DC）+1（上限 +10）；受到伤害时会失去 2 回合持续时间。剑舞诗弓与火龙术 100% 控场核心机制。",
-          descEn: "+1 bonus to Spell Attack Rolls and Spell Save DC per remaining turn (max +10; loses 2 turns when taking damage). Key engine for 100% control builds."
+          descZh: "每剩余 1 层使你的法术攻击掷骰与法术豁免难度等级（DC）+1（上限 +10）；每次受到伤害掉 2 层。剑舞诗弓与火龙术 100% 控场核心机制。",
+          descEn: "+1 bonus to Spell Attack Rolls and Spell Save DC per remaining turn (max +10; loses 2 turns when hit). Key engine for 100% control builds."
         },
         arcane_synergy: {
           zh: "奥术协同", en: "Arcane Synergy",
           aliasesZh: ["奥术协同", "法术趋同"], aliasesEn: ["Arcane Synergy", "Arcane Convergence"],
           metaZh: "状态效果 · 武器附伤", metaEn: "Condition · Weapon Rider",
-          descZh: "武器攻击额外造成等于你「施法关键属性调整值」的伤害（邪术/圣武/术士/诗人看魅力，奥法/法拉看智力，游侠/牧师看感知）。魔剑与剑咏法拉丁核心增伤来源。",
-          descEn: "Weapon attacks deal extra damage equal to your Spellcasting Ability Modifier (CHA/INT/WIS depending on your class). Staple Gish & Paladin damage rider."
+          descZh: "开关型 Buff：武器攻击额外造成等同于你「施法关键属性调整值」的伤害。注意多职业兼职时，统一按你「最后新获取施法能力的第 1 级职业」属性计算，而不是主职业。",
+          descEn: "Weapon attacks deal extra damage equal to your Spellcasting Ability Modifier. When multiclassing, uses the casting ability of the LAST new spellcasting class taken at level 1."
         },
         arcane_charge: {
           zh: "奥术蓄能", en: "Arcane Charge",
@@ -8769,35 +9047,49 @@
           zh: "灼热", en: "Heat",
           aliasesZh: ["灼热"], aliasesEn: ["Heat"],
           metaZh: "状态效果 · 火系资源", metaEn: "Condition · Stackable Resource",
-          descZh: "每回合结束时自身承受 1d4 火焰伤害（受火焰抗性减免），最高叠加 7 层；可用自由动作「灼热汇聚」引爆全部层数，使下一发火焰攻击或法术额外造成等值（最高 +7）火焰伤害。",
-          descEn: "Takes 1d4 Fire damage at end of turn (reduced by Fire Resistance), up to 7 stacks. Activate Heat Convergence as a free action to add your stacks as bonus Fire damage to your next Fire attack or spell."
+          descZh: "最多叠加 7 层，每回合开始时自身承受 1d4 火焰伤害（抗性+减伤可降至 0 血，但只要掉 ≥1 血会触发专注检定）；可用开关被动「灼热趋同」耗尽所有层数，下一次火伤每层额外 +1（最高 +7，多束灼热射线仅第一发吃到，火球等 AOE 可全体吃满）。",
+          descEn: "Stacks up to 7 turns; deals 1d4 Fire damage to you at the start of your turn (if >=1 damage is taken, forces a Concentration save). Toggle Heat Convergence to spend all stacks for +1 Fire damage per stack on your next fire hit/AOE."
+        },
+        heat_convergence: {
+          zh: "灼热趋同", en: "Heat Convergence",
+          aliasesZh: ["灼热趋同", "灼热汇聚"], aliasesEn: ["Heat Convergence"],
+          metaZh: "被动开关 · 耗层增伤", metaEn: "Toggle Passive · Spend Heat",
+          descZh: "身上带有「灼热」时解锁的主动开关被动：开启后下一次造成火焰伤害将消耗全部灼热层数，每层额外 +1 火焰伤害（最高 +7）。多段法术如灼热射线仅第一束吃满，火球术/火墙等 AOE 可对范围内所有敌人全吃加伤。",
+          descEn: "Toggle unlocked while affected by Heat: your next Fire damage hit consumes all Heat stacks to add +1 Fire damage per stack (up to +7). Multi-ray spells consume it on the first ray; AOEs apply it to every target."
         },
         lightning_charges: {
           zh: "闪电充能", en: "Lightning Charges",
           aliasesZh: ["闪电充能"], aliasesEn: ["Lightning Charges", "Lightning Charge"],
           metaZh: "状态效果 · 电系充能", metaEn: "Condition · Stackable Resource",
-          descZh: "持有充能时攻击掷骰 +1 且每次攻击/法术伤害额外 +1 闪电伤害；当充能达到 5 层及以上时，下一次攻击会消耗所有层数并额外引爆 1d8 闪电伤害。",
-          descEn: "+1 to Attack Rolls and +1 bonus Lightning damage. Reaching 5+ charges causes your next hit to consume all charges for an extra 1d8 Lightning damage."
+          descZh: "持有充能时攻击掷骰 +1 且每次攻击/法术伤害额外 +1 闪电伤害（每回合自然衰减 1 层）；当充能达到 5 层及以上时，下一次命中会消耗全部层数并额外引爆 1d8 闪电伤害。",
+          descEn: "+1 to Attack Rolls and +1 bonus Lightning damage (decays by 1 each turn). At 5+ charges, your next hit consumes all charges for an extra 1d8 Lightning damage."
         },
         encrusted_with_frost: {
           zh: "覆霜", en: "Encrusted with Frost",
           aliasesZh: ["覆霜术", "覆霜"], aliasesEn: ["Encrusted with Frost"],
           metaZh: "状态效果 · 冰系控场", metaEn: "Condition · Frost Debuff",
-          descZh: "敏捷豁免检定承受劣势；当叠满 7 层及以上时，目标须通过 DC 12 体质豁免，否则陷入「冻结」1 回合（失能且对钝击、雷鸣、力场伤害易伤）或受 1d4 寒冷伤害。",
-          descEn: "Disadvantage on DEX Saving Throws. At 7+ stacks, target must pass a DC 12 CON Save or become Frozen for 1 turn (incapacitated; Vulnerable to Bludgeoning, Thunder, and Force) or take 1d4 Cold damage."
+          descZh: "敏捷豁免检定承受劣势（会被燃烧直接清除）；当叠满 7 层及以上时，目标须通过 DC 12 体质豁免，失败则受到 1d4 寒冷伤害并变成「冻结」（失能且对钝击、雷鸣、力场 2 倍易伤）。",
+          descEn: "Disadvantage on DEX Saving Throws (removed by Burning). At 7+ stacks, target must pass a DC 12 CON Save or take 1d4 Cold damage and become Frozen (Vulnerable to Bludgeoning, Thunder, and Force)."
+        },
+        frozen: {
+          zh: "冻结", en: "Frozen",
+          aliasesZh: ["冻结"], aliasesEn: ["Frozen"],
+          metaZh: "强控状态 · 破冰双倍易伤", metaEn: "Hard CC · 2x Shatter Vulnerability",
+          descZh: "完全无法行动（跳过回合），并且对钝击、雷鸣、力场伤害变为 2 倍易伤；受到上述三种伤害后会立刻解除冻结（破冰）。常由 7 层覆霜或「冻僵 + 潮湿」触发。",
+          descEn: "Incapacitated and Vulnerable (2x damage) to Bludgeoning, Thunder, and Force damage—taking any of these ends Frozen cleanly. Triggered by 7 Frost stacks or Chilled + Wet."
         },
         mental_fatigue: {
           zh: "精神疲劳", en: "Mental Fatigue",
           aliasesZh: ["精神疲劳"], aliasesEn: ["Mental Fatigue"],
           metaZh: "状态效果 · 心智豁免减益", metaEn: "Condition · Mental Save Debuff",
-          descZh: "每剩余 1 层使目标的智力、感知、魅力豁免检定 -1（最多 5 层）；达到 5 层且智/感/魅豁免失败时，额外受 1d4 心灵伤害并清空层数。",
-          descEn: "-1 penalty to INT, WIS, and CHA Saving Throws per remaining turn (max 5). At 5 stacks, failing a mental save deals 1d4 Psychic damage and clears stacks."
+          descZh: "心灵版「残响」：每剩余 1 层使目标智力、感知、魅力豁免 -1（最多 5 层）；达到 5 层且智/感/魅豁免失败时，额外受 1d4 心灵伤害并清空层数。",
+          descEn: "Psychic version of Reverberation: -1 penalty to INT, WIS, and CHA saves per remaining turn (max 5). Failing a mental save at 5+ stacks deals 1d4 Psychic damage and clears stacks."
         },
         reeling: {
           zh: "手酸臂软", en: "Reeling",
-          aliasesZh: ["手酸臂软"], aliasesEn: ["Reeling"],
+          aliasesZh: ["手酸臂软", "摇晃"], aliasesEn: ["Reeling"],
           metaZh: "状态效果 · 命中减益", metaEn: "Condition · Attack Debuff",
-          descZh: "攻击掷骰承受 -1 减值/每剩余回合；每当目标发动攻击未命中时，会移除 1 层手酸臂软。",
+          descZh: "攻击掷骰承受 -1 减值/每剩余回合；每当目标发动攻击未命中时，移除 1 层。",
           descEn: "-1 penalty to Attack Rolls per remaining turn. Loses 1 turn whenever the affected creature misses an attack."
         },
         force_conduit: {
@@ -8811,15 +9103,15 @@
           zh: "亢奋", en: "Momentum",
           aliasesZh: ["亢奋"], aliasesEn: ["Momentum"],
           metaZh: "状态效果 · 机动增益", metaEn: "Condition · Mobility Buff",
-          descZh: "每层额外提供 +1.5 米移动速度（每回合开始减少 1 层，上限 5 层共 +7.5 米）。",
-          descEn: "+1.5m Movement Speed per remaining turn (decays by 1 each turn, max 5 turns / +7.5m)."
+          descZh: "每剩余 1 回合额外提供 +1.5 米移动速度（每回合掉 1 层，被束缚、失能、倒伏或减速时移除）。",
+          descEn: "+1.5m Movement Speed per remaining turn (decays by 1 each turn; removed if Restrained, Incapacitated, Prone, or Slowed)."
         },
         wrath: {
           zh: "狂怒", en: "Wrath",
-          aliasesZh: ["狂怒"], aliasesEn: ["Wrath"],
+          aliasesZh: ["狂怒", "怒火"], aliasesEn: ["Wrath"],
           metaZh: "状态效果 · 近战增伤", metaEn: "Condition · Melee Buff",
-          descZh: "近战武器攻击伤害获得等同于剩余回合层数的加值（每层 +1，最高 +7）。",
-          descEn: "+1 bonus damage to Melee Weapon Attacks per turn remaining (up to +7)."
+          descZh: "最高 7 层，每剩余 1 回合使近战武器伤害额外 +1（最高 +7）。",
+          descEn: "+1 bonus damage to Melee Weapon Attacks per turn remaining (stacks up to 7)."
         },
         electrocuted: {
           zh: "感电", en: "Electrocuted",
@@ -8832,29 +9124,36 @@
           zh: "冻僵", en: "Chilled",
           aliasesZh: ["冻僵"], aliasesEn: ["Chilled"],
           metaZh: "状态效果 · 寒冷易伤", metaEn: "Condition · Cold Vulnerability",
-          descZh: "对寒冷伤害陷入易伤（承受双倍寒冷伤害），同时获得火焰伤害抗性；若再被「濡湿」会直接转化为「冻结」1 回合。",
+          descZh: "对寒冷伤害变为 2 倍易伤，同时获得火焰抗性；若再触发「濡湿 / 潮湿」会直接变成「冻结」1 回合。",
           descEn: "Vulnerable to Cold damage (double damage) and Resistant to Fire damage. Applying Wet turns the target Frozen for 1 turn."
         },
         wet: {
           zh: "濡湿", en: "Wet",
           aliasesZh: ["濡湿", "潮湿"], aliasesEn: ["Wet"],
           metaZh: "状态效果 · 水电/冰龙核心", metaEn: "Condition · Core Elemental Debuff",
-          descZh: "对闪电和寒冷伤害变成易伤（伤害翻倍！），同时获得火焰伤害抗性并免疫燃烧。水电工核弹与冰龙术翻倍输出核心状态。",
-          descEn: "Vulnerable to Lightning and Cold damage (double damage), Resistant to Fire, and immune to Burning. Core enabler for Storm & Cold builds."
+          descZh: "对闪电和寒冷伤害变为 2 倍易伤，同时获得火焰抗性并扑灭燃烧；遇「冻僵」直接变冻结。",
+          descEn: "Vulnerable to Lightning and Cold (2x damage), Resistant to Fire, extinguishes Burning, and turns Chilled targets Frozen."
         },
         prone: {
           zh: "倒伏", en: "Prone",
           aliasesZh: ["倒伏"], aliasesEn: ["Prone"],
           metaZh: "控制状态 · 打断专注", metaEn: "Condition · Breaks Concentration",
-          descZh: "失能且无法行动/反应，起身需消耗一半移动速度；力量与敏捷豁免自动失败（或劣势），3 米内近战对其攻击获得优势，且立刻强制打断其「专注」法术。",
-          descEn: "Incapacitated; standing up costs half speed. Melee attacks within 3m gain Advantage, STR/DEX saves fail/suffer Disadvantage, and Concentration immediately breaks."
+          descZh: "无法移动/行动/反应，力敏豁免劣势，且立刻打断专注；3 米内近战打它有优势（非必重击，3 米外远程仅平骰）。若在自己回合内倒下（如踩冰滑倒）回合直接强制结束；下回合需消耗半数移速起身，若移速为 0（如被恐慌/束缚）则起不来直接跳过整回合。",
+          descEn: "Incapacitated and breaks Concentration; melee <=3m gains Advantage (no auto-crit; ranged >3m rolls flat). Falling Prone on your own turn ends it; standing up costs half speed (if speed is 0, skips whole turn)."
         },
         dazed: {
           zh: "眩晕", en: "Dazed",
           aliasesZh: ["眩晕"], aliasesEn: ["Dazed"],
-          metaZh: "控制状态 · 降甲封反应", metaEn: "Condition · Control Debuff",
-          descZh: "失去敏捷调整值对护甲等级（AC）的加值，无法使用反应动作，且感知豁免检定承受劣势。",
-          descEn: "Loses DEX modifier bonus to Armour Class, cannot take Reactions, and suffers Disadvantage on Wisdom Saving Throws."
+          metaZh: "软控状态 · 降甲封反应", metaEn: "Condition · Soft Control",
+          descZh: "仍可正常移动和攻击，但失去敏捷加值对 AC 的加成、无法使用反应（剥夺借机攻击/法术反制），且感知豁免承受劣势（适合铺垫控场法术）。",
+          descEn: "Can still move and attack, but loses DEX bonus to Armour Class, cannot take Reactions, and has Disadvantage on Wisdom saves."
+        },
+        off_balance: {
+          zh: "失衡", en: "Off Balance",
+          aliasesZh: ["失衡"], aliasesEn: ["Off Balance"],
+          metaZh: "软控状态 · 敌方有优势", metaEn: "Condition · Soft Control",
+          descZh: "可正常行动且豁免无惩罚（仅力/敏属性检定劣势），但敌人对其发动的攻击掷骰获得优势；可用「协助」动作解除。",
+          descEn: "Can still act normally (only STR/DEX Ability Checks have Disadvantage), but Attack Rolls against the target gain Advantage. Removable via Help."
         },
         stunned: {
           zh: "震慑", en: "Stunned",
@@ -9015,6 +9314,232 @@
         }
         return { name: `${entry.zh} (${entry.en})`, meta: entry.metaZh, desc: entry.descZh };
       }
+
+      // Vanilla Mechanics Reference Compendium (reuses FX_GLOSSARY + Matrices + Top 7 Pitfalls)
+      const mechanicsModalOpen = ref(false);
+      const mechSection = ref("matrices");
+      const mechSearch = ref("");
+      function openMechanicsModal(section = "matrices") {
+        mechSearch.value = "";
+        mechSection.value = section || "matrices";
+        mechanicsModalOpen.value = true;
+      }
+
+      const MECH_CATEGORY_MAP = {
+        stacks: ["arcane_acuity", "reverberation", "heat", "heat_convergence", "lightning_charges", "radiating_orb", "encrusted_with_frost", "mental_fatigue", "reeling", "force_conduit", "momentum", "wrath"],
+        cc: ["prone", "dazed", "off_balance", "stunned", "paralysed", "frozen", "chilled", "wet", "electrocuted", "blinded", "frightened", "restrained", "burning", "bleeding", "poisoned", "madness", "vulnerable"],
+        buffs: ["arcane_synergy", "arcane_charge", "arcane_battery", "spellmight", "weave_eater", "blade_ward", "death_ward", "freedom_of_movement", "heroism", "patient_defence", "cats_grace", "invisibility"]
+      };
+      const FX_LEXICON_EXAMPLES = {
+        arcane_acuity: "奥术敏锐头盔 / 火焰敏锐之帽 / 风暴后裔之帽",
+        reverberation: "喧嚣风暴之靴 / 天崩手套 / 颤脊护符",
+        heat: "奥术热能手套 / 燃烬靴 / 热力之斧",
+        heat_convergence: "任意「灼热」装备自动解锁开关",
+        lightning_charges: "法术火花 / 闪电飞靴 / 闪电射手",
+        radiating_orb: "发光护甲 / 发光手套 / 闪光戒指",
+        encrusted_with_frost: "寒冬之握 / 寒意之帽 / 悼霜",
+        mental_fatigue: "脑力汲取手套 / 精神抑制之戒",
+        reeling: "精金板条甲 / 精金鳞甲 / 精金盾牌",
+        force_conduit: "涟漪之力锁甲 / 斯怀尔斯的滑板 / 剥皮者",
+        momentum: "迅捷头盔 / 跨步之靴",
+        wrath: "破阵战靴 / 狂战士系列",
+        arcane_synergy: "奥术协同王冠 / 奥术协同戒指",
+        arcane_battery: "玛科赫什基 / 法术威能法杖",
+        spellmight: "法威手套",
+        weave_eater: "魔网长袍",
+        blade_ward: "地狱骑士的骄傲 / 复苏之手 + 轻声承诺",
+        wet: "造水术 / 掷水瓶 / 波涛三叉戟"
+      };
+      const mechChapters = computed(() => [
+        { id: "matrices", zh: "核心法则与对比矩阵", en: "Matrices & Core Rules", count: 3 },
+        { id: "stacks", zh: "叠层与流派资源", en: "Stackable Engines", count: MECH_CATEGORY_MAP.stacks.length },
+        { id: "cc", zh: "控场与元素反应", en: "CC & Elemental States", count: MECH_CATEGORY_MAP.cc.length },
+        { id: "buffs", zh: "核心增益与开关", en: "Buffs & Passive Toggles", count: MECH_CATEGORY_MAP.buffs.length },
+        { id: "myths", zh: "7 大实战机制误区", en: "7 Mechanics Myths", count: 7 }
+      ]);
+
+      const mechRuleStrip = [
+        {
+          k: "hg",
+          titleZh: "高地 / 低地差 >= 2.5m",
+          titleEn: "High / Low Ground (>= 2.5m)",
+          bodyZh: "攻击掷骰 +2（命中率+10%）或 -2（-10%），并增减远程抛物线射程；仅对「攻击掷骰」生效，过豁免法术无效。「神射手」专长可免远程低地 -2（法术不免）。",
+          bodyEn: "+2 / -2 to Attack Rolls (+/-10% hit chance) plus extended range; applies only to Attack Rolls (not save spells). Sharpshooter ignores Low Ground -2 for ranged weapons (not spells)."
+        },
+        {
+          k: "stk",
+          titleZh: "叠层读取通用法则",
+          titleEn: "Stacking = Remaining Turns",
+          bodyZh: "状态图标右下角的数字即「剩余回合/层数」，按 ±1/层结算；残响 / 精神疲劳 / 闪电充能在 5 层引爆，覆霜在 7 层检定冻结，灼热最高 7 层。",
+          bodyEn: "The number on status icons equals remaining turns/stacks (+/-1 per stack). Reverberation, Mental Fatigue & Lightning Charges proc at 5; Frost checks Freeze at 7; Heat caps at 7."
+        },
+        {
+          k: "elem",
+          titleZh: "冰水电破冰连招",
+          titleEn: "Chilled + Wet -> Frozen",
+          bodyZh: "冻僵 + 濡湿(潮湿) 会立刻合成「冻结 (1回合失能)」；冻结目标对钝击、雷鸣、力场 2倍易伤，但命中即刻破冰，建议回合末压轴收割。",
+          bodyEn: "Chilled + Wet immediately becomes Frozen (1 turn incapacitated), granting 2x Vulnerability to Bludgeoning, Thunder & Force—first hit shatters the ice."
+        }
+      ];
+
+      const mechCcRows = [
+        {
+          zh: "失衡", en: "Off Balance", tone: "soft", tierZh: "软控", tierEn: "Soft CC",
+          actZh: "正常行动", actEn: "Acts normally",
+          atkZh: "攻击者有优势", atkEn: "Attackers have Advantage",
+          saveZh: "无豁免惩罚（仅力敏检定劣势）", saveEn: "No save penalty (STR/DEX checks only)",
+          diffZh: "只是站不稳，可被队友「协助」扶稳解除", diffEn: "Merely stumbling; allies can clear it using Help."
+        },
+        {
+          zh: "眩晕", en: "Dazed", tone: "soft", tierZh: "软控", tierEn: "Soft CC",
+          actZh: "能动可攻，禁用反应", actEn: "Acts; NO Reactions",
+          atkZh: "无优势，目标失去敏捷AC加值", atkEn: "No Advantage; loses DEX AC bonus",
+          saveZh: "感知豁免劣势", saveEn: "Disadvantage on WIS saves",
+          diffZh: "绝佳软控：剥夺借机/反制，顺接定身/命令术等感知控场", diffEn: "Strips Opportunity Attacks/Counterspell & sets up WIS control spells."
+        },
+        {
+          zh: "倒伏", en: "Prone", tone: "hard", tierZh: "中强控", tierEn: "Medium CC",
+          actZh: "自己回合倒下立刻结束；下回合花半速起身（0移速则跳过整回合）", actEn: "Own-turn fall ends turn; half speed to stand (0 speed = skips turn)",
+          atkZh: "3m内近战有优势（非必重击；3m外远程平骰）", atkEn: "Advantage <=3m melee (no auto-crit; >3m ranged is flat)",
+          saveZh: "力 / 敏豁免劣势", saveEn: "Disadvantage on STR / DEX saves",
+          diffZh: "必定直接打断「专注」；惊恐/束缚使移速为0则永远起不来", diffEn: "Immediately breaks Concentration; permanent skip if speed = 0."
+        },
+        {
+          zh: "震慑", en: "Stunned", tone: "hard", tierZh: "硬控", tierEn: "Hard CC",
+          actZh: "完全不能动 / 不能出手", actEn: "Incapacitated",
+          atkZh: "有优势（非必重击）", atkEn: "Advantage (no auto-crit)",
+          saveZh: "力 / 敏豁免自动失败", saveEn: "Auto-fails STR / DEX saves",
+          diffZh: "稳定跳过敌方回合，不会像倒伏一样自动消耗移速站起", diffEn: "Full turn skip; target cannot spend movement to recover."
+        },
+        {
+          zh: "麻痹", en: "Paralysed", tone: "crit", tierZh: "顶级必暴", tierEn: "Auto-Crit CC",
+          actZh: "完全不能动 / 不能出手", actEn: "Incapacitated",
+          atkZh: "有优势，且 3m 内任意命中必定重击", atkEn: "Advantage + Auto-Crit within 3m",
+          saveZh: "力 / 敏豁免自动失败", saveEn: "Auto-fails STR / DEX saves",
+          diffZh: "人类/怪物定身术、卡拉波恩毒药效果，菜刀/圣武核爆之爹", diffEn: "Hold Person/Monster & Karabasan poison; guarantees 3m crits."
+        }
+      ];
+
+      const mechAccRows = [
+        {
+          zh: "优势 (Advantage)", en: "Advantage",
+          mathZh: "投两颗 d20 取高值（暴击率从 5% 升至 9.75%）", mathEn: "Roll 2d20 keep highest (crit jumps 5% -> 9.75%)",
+          stackZh: "不按数量叠加；任意 1 个劣势直接将所有优势抵消为平骰", stackEn: "Never stacks; any 1 Disadvantage cancels all Advantage to flat",
+          scopeZh: "攻击掷骰（含需要命中的法术），不加成豁免法术", scopeEn: "Attack Rolls only (not Save spells)"
+        },
+        {
+          zh: "固定加值 (Flat +X)", en: "Flat Bonuses (+X)",
+          mathZh: "高地 +2 / 祝福 +1d4 / 闪电充能 +1 / 武器附魔 +1~3 直接加点数", mathEn: "High Ground +2, Bless +1d4, Charges +1, Enchantment +1~3",
+          stackZh: "来自不同来源可无限相加，且可与「优势」同时生效", stackEn: "Stacks additively across sources & combines with Advantage",
+          scopeZh: "武器与法术攻击掷骰", scopeEn: "Weapon & Spell Attack Rolls"
+        },
+        {
+          zh: "法术豁免难度 (DC)", en: "Spell Save DC",
+          mathZh: "8 + 熟练项 + 施法属性调整值 + 装备+DC + 奥术敏锐(最高+10)", mathEn: "8 + Prof + Casting Mod + Gear DC + Arcane Acuity (max +10)",
+          stackZh: "与优势无关，直接抬高敌人逃脱控制/AOE 的门槛", stackEn: "Separate formula; makes Control & AOE spells unavoidable",
+          scopeZh: "定身术、命令术、火球术等所有过豁免法术", scopeEn: "Hold/Command/Fireball & all Save spells"
+        }
+      ];
+
+      const mechElemRows = [
+        {
+          zh: "濡湿 (潮湿)", en: "Wet",
+          vulnZh: "闪电 / 寒冷 2倍易伤；火焰 50% 抗性并扑灭燃烧", vulnEn: "2x Vulnerable to Lightning & Cold; Resistant to Fire; clears Burning",
+          comboZh: "造水术 / 掷水瓶铺垫；遇「冻僵」直接变为冻结", comboEn: "Core Storm/Frost setup; +Chilled = Frozen"
+        },
+        {
+          zh: "冻僵", en: "Chilled",
+          vulnZh: "寒冷 2倍易伤；火焰 50% 抗性", vulnEn: "2x Vulnerable to Cold; Resistant to Fire",
+          comboZh: "冻僵 + 潮湿 => 立即合成为「冻结」1回合", comboEn: "Chilled + Wet => immediate Frozen (1 turn)"
+        },
+        {
+          zh: "冻结", en: "Frozen",
+          vulnZh: "失能跳过回合；钝击 / 雷鸣 / 力场 2倍易伤", vulnEn: "Incapacitated; 2x Vulnerable to Bludgeoning, Thunder & Force",
+          comboZh: "上述三系命中会立刻破冰，留到回合末重锤/魔能爆/轰鸣剑压轴打", comboEn: "First B/T/F hit shatters ice—save for late-turn burst"
+        },
+        {
+          zh: "灼热 + 灼热趋同", en: "Heat + Heat Convergence",
+          vulnZh: "最高 7层，每回合开始自伤 1d4 火（抗性+减伤可归0；掉血检定专注）", vulnEn: "Max 7 stacks; 1d4 self Fire at start of turn (Concentration check if >=1 dmg)",
+          comboZh: "开开关耗尽全层：AOE（火球/火墙）全吃 +7，灼热射线仅第一束吃到", comboEn: "AOEs apply bonus to all targets; multi-beam rays consume on beam 1"
+        }
+      ];
+
+      const MECH_MYTHS = [
+        {
+          id: 1,
+          mythZh: "高地给「优势」，绕后背刺（夹击）也给优势",
+          truthZh: "正式版高地只给攻击掷骰 +2（约+10% 命中）；绕后或队友贴身完全不给优势，只是为了满足游荡者「偷袭」前置条件。",
+          mythEn: "High ground gives Advantage, and flanking behind enemies gives Advantage.",
+          truthEn: "At launch, High Ground grants a flat +2 bonus; flanking gives zero Advantage (adjacent allies only enable Rogue Sneak Attack)."
+        },
+        {
+          id: 2,
+          mythZh: "堆了好几个优势来源，命中率和暴击率能叠加",
+          truthZh: "优势与劣势永远不按数量叠加：100 个优势依然只投 2d20 取高；且只要同时存在任意 1 个劣势，所有优势当场全部抵消成「平骰」。",
+          mythEn: "Multiple sources of Advantage stack to raise hit and crit chance further.",
+          truthEn: "Advantage/Disadvantage never stack by count (max 2d20); even 1 Disadvantage cancels any number of Advantages into a flat roll."
+        },
+        {
+          id: 3,
+          mythZh: "远程射「倒伏」目标有劣势 / 近战打倒伏必重击",
+          truthZh: "这是混用了 DND 5e 桌游规则：博德3里 3m 外远程打倒伏是「平骰」（无劣势）；3m 内近战打倒伏只有「优势」而非必重击（必暴击的是麻痹/定身/睡眠）。",
+          mythEn: "Ranged attacks vs Prone suffer Disadvantage; melee vs Prone auto-crits.",
+          truthEn: "Ranged (>3m) vs Prone rolls normally; melee (<=3m) gains Advantage (not auto-crit—Paralysed/Sleep auto-crit)."
+        },
+        {
+          id: 4,
+          mythZh: "用「推击 (Shove)」把怪推得仰面朝天就是倒伏了",
+          truthZh: "普通推击/击退箭仰倒纯属演出动画，怪落地会立刻自己爬起且不会挂「倒伏」状态；只有高处摔落扣除 >25% 最大生命或技能写明施加倒伏才算数。",
+          mythEn: "Pushing an enemy onto their back with Shove inflicts Prone.",
+          truthEn: "Basic Shove animations stand right back up with no Prone debuff unless fall damage exceeds 25% Max HP or the skill explicitly applies Prone."
+        },
+        {
+          id: 5,
+          mythZh: "「灼热趋同」能给《灼热射线》每一束都加上火焰伤",
+          truthZh: "多段攻击开启「灼热趋同」时，第一束击中就会耗光全部灼热层数，后续射线吃不到；相比之下火球术、火墙等 AOE 可让范围内所有敌人都吃满这笔加伤。",
+          mythEn: "Heat Convergence empowers every ray of Scorching Ray.",
+          truthEn: "Beam 1 consumes all Heat stacks immediately; AOE spells (Fireball/Wall of Fire) apply the bonus damage to every target caught inside."
+        },
+        {
+          id: 6,
+          mythZh: "「残响」4 层倒地，且雷鸣免疫的怪完全不吃残响",
+          truthZh: "正式版一律 5 层引爆（因 -5 体质仍在身，DC 10 实效等效 DC 15）；游戏底层也未拦雷鸣免疫仍可叠层；若引爆瞬间弹出借机/反制询问框，本次倒伏判定会被吞掉。",
+          mythEn: "Reverberation procs at 4 stacks and Thunder-immune foes ignore it.",
+          truthEn: "Procs at 5 stacks (effectively DC 15 CON due to -5 still active); Thunder immunity doesn't block stacking, and popup reactions on that tick can swallow the Prone."
+        },
+        {
+          id: 7,
+          mythZh: "兼职之后，「奥术协同」或卷轴看的是主职业（或最高等级职业）属性",
+          truthZh: "装备特效、卷轴、风暴/冰面 DC 统一看你「最后 1 个新兼职获取施法能力（1级）」的职业属性。1 邪术 -> 2 级兼法师 -> 后续全升邪术，整套装备依然按法师的智力结算！",
+          mythEn: "After multiclassing, Arcane Synergy / scrolls use your highest-level class ability.",
+          truthEn: "Gear DC, Arcane Synergy & scrolls always use the LAST new spellcasting class added at level 1 (e.g., Warlock 1 -> Wizard 2 -> Warlock X still casts off INT!)."
+        }
+      ];
+
+      const mechFilteredLexicon = computed(() => {
+        const kw = (mechSearch.value || "").trim().toLowerCase();
+        const keys = kw ? Object.keys(FX_GLOSSARY) : (MECH_CATEGORY_MAP[mechSection.value] || []);
+        return keys.map(k => {
+          const e = FX_GLOSSARY[k];
+          if (!e) return null;
+          const extraAliases = [];
+          if ((e.aliasesZh || []).length > 1) extraAliases.push(e.aliasesZh.slice(1).join(" / "));
+          if ((e.aliasesEn || []).length > 1) extraAliases.push(e.aliasesEn.slice(1).join(" / "));
+          const aliasNote = extraAliases.length ? ((lang.value === "en" ? "Also: " : "俗称/别名：") + extraAliases.join(", ")) : "";
+          return { key: k, ...e, aliasNote, eg: FX_LEXICON_EXAMPLES[k] || "" };
+        }).filter(it => {
+          if (!it) return false;
+          if (!kw) return true;
+          const hay = `${it.zh} ${it.en} ${(it.aliasesZh || []).join(" ")} ${(it.aliasesEn || []).join(" ")} ${it.metaZh} ${it.metaEn} ${it.descZh} ${it.descEn} ${it.eg}`.toLowerCase();
+          return hay.includes(kw);
+        });
+      });
+
+      const mechFilteredMyths = computed(() => {
+        const kw = (mechSearch.value || "").trim().toLowerCase();
+        if (!kw) return MECH_MYTHS;
+        return MECH_MYTHS.filter(m => `${m.mythZh} ${m.truthZh} ${m.mythEn} ${m.truthEn}`.toLowerCase().includes(kw));
+      });
 
       function formatEffectHtml(raw) {
         if (!raw) return "";
@@ -12347,7 +12872,7 @@
         milestoneData, filteredMilestones,
         invOwnerOptions, filteredInvItems, groupedInvItems,
         getXpPercent, getXpLabel,
-        getWikiUrl, copyCoord, openCoordMap, mapsMeta, spoilerMapsMeta, mapAllPins, mapRemainingCount, mapPartyInfo, tabMapFocus, mapModal, toggleTagQuickFilter, getIconStyle, formatEffectHtml, formatTipHtml, formatAnnouncementHtml, showSpellTip, hideSpellTip, toggleSpellTip, isGateExpanded, toggleGate, jumpToItem, isVendorExpanded, toggleSingleVendor,
+        getWikiUrl, copyCoord, openCoordMap, mapsMeta, spoilerMapsMeta, mapAllPins, mapRemainingCount, mapPartyInfo, tabMapFocus, mapModal, toggleTagQuickFilter, getIconStyle, formatEffectHtml, formatTipHtml, formatAnnouncementHtml, showSpellTip, hideSpellTip, toggleSpellTip, mechanicsModalOpen, mechSection, mechSearch, mechChapters, mechRuleStrip, mechCcRows, mechAccRows, mechElemRows, mechFilteredLexicon, mechFilteredMyths, openMechanicsModal, isGateExpanded, toggleGate, jumpToItem, isVendorExpanded, toggleSingleVendor,
         getPartyNotableItems, jumpToAct, onActChange, isRegionExpanded, toggleSingleRegion, toggleAllRegions, toggleCoreStar,
         setManualCheck, openTagModal, addCustomTag, saveModal, resetModalOverride,
         exportUserTags, triggerImportTags, onImportTagsFile,
