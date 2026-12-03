@@ -186,6 +186,7 @@ function Build-StoryRomanceSummary {
             queuedNights = @()
             completedNights = @()
             milestones = @()
+            storyFlags = @()
         }
     }
 
@@ -669,6 +670,12 @@ function Build-StoryRomanceSummary {
         }
     }
 
+    $strippedStoryFlags = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+    foreach ($fk in $globalFlags.Keys) {
+        $sf = Strip-OsirisUuid $fk
+        if ($sf) { [void]$strippedStoryFlags.Add($sf) }
+    }
+
     return [ordered]@{
         available = $true
         reason = ""
@@ -685,6 +692,7 @@ function Build-StoryRomanceSummary {
         queuedNights = @($queuedNights)
         completedNights = @($completedNights)
         milestones = @($milestones)
+        storyFlags = @($strippedStoryFlags)
     }
 }
 
@@ -875,6 +883,167 @@ $WaypointEnMap = @{
     "WAYP_LOW_MorphicPoolDock" = "Morphic Pool"
 }
 
+function Read-LsmfGuidStr {
+    param([byte[]]$Bytes, [int]$Offset)
+    if ($Offset -lt 0 -or ($Offset + 16) -gt $Bytes.Length) { return "" }
+    $d = [byte[]]::new(16)
+    [Array]::Copy($Bytes, $Offset, $d, 0, 8)
+    for ($k = 8; $k -lt 16; $k += 2) {
+        $d[$k] = $Bytes[$Offset + $k + 1]
+        $d[$k + 1] = $Bytes[$Offset + $k]
+    }
+    return ([Guid]::new($d)).ToString()
+}
+
+function Get-NewAgeEquippedMap {
+    param([string]$Base64NewAge)
+    if (-not $Base64NewAge) { return $null }
+    try {
+        $b = [Convert]::FromBase64String($Base64NewAge)
+        if ($b.Length -lt 64) { return $null }
+        if ($b[0] -ne 0x4C -or $b[1] -ne 0x53 -or $b[2] -ne 0x4D -or $b[3] -ne 0x46) { return $null } # "LSMF"
+        $BASE = 48
+        $blockOff = [BitConverter]::ToUInt64($b, 16)
+        $nameSz   = [BitConverter]::ToUInt32($b, 32)
+        $cnt      = [int][BitConverter]::ToUInt16($b, 36)
+        if ($cnt -le 0) { return $null }
+        $nameBase = $BASE + [int]$blockOff
+        $compBase = $nameBase + [int]$nameSz
+
+        $wantedNames = @{
+            "core.v0.Level" = $true
+            "core.v0.EntityId" = $true
+            "game.templates.v0.TemplateComponent" = $true
+            "game.inventory.v0.WieldingComponent" = $true
+            "game.inventory.v0.MemberComponent" = $true
+        }
+        $compByName = @{}
+        $wantedIdxSet = @{}
+        for ($i = 0; $i -lt $cnt; $i++) {
+            $off = $compBase + $i * 48
+            if (($off + 48) -gt $b.Length) { break }
+            $nOff = [int][BitConverter]::ToUInt64($b, $off)
+            $nLen = [int][BitConverter]::ToUInt32($b, $off + 8)
+            if ($nLen -le 0 -or ($nameBase + $nOff + $nLen) -gt $b.Length) { continue }
+            $name = [System.Text.Encoding]::ASCII.GetString($b, $nameBase + $nOff, [Math]::Min($nLen, 200))
+            if ($wantedNames.ContainsKey($name)) {
+                $esz  = [int][BitConverter]::ToUInt32($b, $off + 24)
+                $ecnt = [int][BitConverter]::ToUInt64($b, $off + 32)
+                $doff = [int][BitConverter]::ToUInt64($b, $off + 40)
+                $compByName[$name] = [pscustomobject]@{ Idx = $i; ElementSize = $esz; Count = $ecnt; DataOff = ($BASE + $doff) }
+                $wantedIdxSet[$i] = $true
+            }
+        }
+        $lvl = $compByName["core.v0.Level"]
+        $eidComp = $compByName["core.v0.EntityId"]
+        $tc = $compByName["game.templates.v0.TemplateComponent"]
+        $wgc = $compByName["game.inventory.v0.WieldingComponent"]
+        $mc = $compByName["game.inventory.v0.MemberComponent"]
+        if (-not $lvl -or -not $eidComp -or -not $tc -or -not $wgc -or -not $mc) { return $null }
+
+        $omStart = $BASE + [int][BitConverter]::ToUInt64($b, $lvl.DataOff + 16)
+        $omEnd   = $BASE + [int][BitConverter]::ToUInt64($b, $lvl.DataOff + 24)
+        $omCount = [int](($omEnd - $omStart) / 32)
+        $compEntities = @{}
+        for ($j = 0; $j -lt $omCount; $j++) {
+            $p = $omStart + $j * 32
+            $idxStart = [BitConverter]::ToUInt64($b, $p)
+            $cIdxU64 = [BitConverter]::ToUInt64($b, $p + 16)
+            $eCntU64 = [BitConverter]::ToUInt64($b, $p + 24)
+            if ($idxStart -ne [UInt64]::MaxValue -and $cIdxU64 -ne [UInt64]::MaxValue -and $eCntU64 -gt 0 -and $cIdxU64 -lt [UInt64]$cnt) {
+                $cIdx = [int]$cIdxU64
+                if ($wantedIdxSet.ContainsKey($cIdx)) {
+                    $eCnt = [int]$eCntU64
+                    $arr = [int[]]::new($eCnt)
+                    $baseP = $BASE + [int]$idxStart
+                    for ($k = 0; $k -lt $eCnt; $k++) { $arr[$k] = [BitConverter]::ToInt32($b, $baseP + $k * 4) }
+                    $compEntities[$cIdx] = $arr
+                }
+            }
+        }
+
+        $tcOwners = $compEntities[$tc.Idx]
+        if (-not $tcOwners) { return $null }
+        $entToTpl = @{}
+        for ($k = 0; $k -lt $tc.Count; $k++) {
+            $eIdx = $tcOwners[$k]
+            $p = $tc.DataOff + $k * $tc.ElementSize
+            $strOff = $BASE + [int][BitConverter]::ToUInt64($b, $p)
+            $strLen = [int][BitConverter]::ToUInt32($b, $p + 8)
+            if ($strLen -gt 0 -and ($strOff + $strLen) -le $b.Length) {
+                $entToTpl[$eIdx] = ([System.Text.Encoding]::ASCII.GetString($b, $strOff, $strLen)).ToLowerInvariant()
+            }
+        }
+
+        $guidToEnt = @{}
+        for ($k = 0; $k -lt $eidComp.Count; $k++) {
+            $g = Read-LsmfGuidStr $b ($eidComp.DataOff + $k * 16)
+            if ($g) {
+                if (-not $guidToEnt.ContainsKey($g)) {
+                    $guidToEnt[$g] = $k
+                } elseif (-not $entToTpl.ContainsKey($guidToEnt[$g]) -and $entToTpl.ContainsKey($k)) {
+                    $guidToEnt[$g] = $k
+                }
+            }
+        }
+
+        $mcOwners = $compEntities[$mc.Idx]
+        $entToSlot = @{}
+        if ($mcOwners) {
+            for ($k = 0; $k -lt $mc.Count; $k++) {
+                $eIdx = $mcOwners[$k]
+                $mdRelOff = [int][BitConverter]::ToUInt64($b, $mc.DataOff + $k * 8)
+                $mdAbs = $BASE + $mdRelOff
+                if (($mdAbs + 10) -le $b.Length) {
+                    $entToSlot[$eIdx] = [int][BitConverter]::ToInt16($b, $mdAbs + 8)
+                }
+            }
+        }
+
+        # Combat equipment slots (exclude 8=underwear, 13-15=wings/horns/overhead, 17-18=camp clothes)
+        $slotMetaMap = @{
+            0  = @{ zh = "头盔"; en = "Helmet"; key = "head"; order = 1 }
+            2  = @{ zh = "披风"; en = "Cloak"; key = "cloak"; order = 2 }
+            1  = @{ zh = "护甲"; en = "Armor"; key = "armor"; order = 3 }
+            10 = @{ zh = "手套"; en = "Gloves"; key = "gloves"; order = 4 }
+            9  = @{ zh = "鞋子"; en = "Boots"; key = "boots"; order = 5 }
+            11 = @{ zh = "项链"; en = "Amulet"; key = "amulet"; order = 6 }
+            7  = @{ zh = "戒指 1"; en = "Ring 1"; key = "ring1"; order = 7 }
+            12 = @{ zh = "戒指 2"; en = "Ring 2"; key = "ring2"; order = 8 }
+            3  = @{ zh = "主手"; en = "Main Hand"; key = "main"; order = 9 }
+            4  = @{ zh = "副手"; en = "Off Hand"; key = "off"; order = 10 }
+            5  = @{ zh = "远程"; en = "Ranged"; key = "ranged"; order = 11 }
+            6  = @{ zh = "远程副手"; en = "Ranged Off-Hand"; key = "rangedOff"; order = 12 }
+            16 = @{ zh = "乐器"; en = "Instrument"; key = "instrument"; order = 13 }
+        }
+
+        $wgcOwners = $compEntities[$wgc.Idx]
+        if (-not $wgcOwners) { return $null }
+        $byOwnerAndItemTpl = @{}
+        for ($k = 0; $k -lt $wgc.Count; $k++) {
+            $itemEnt = $wgcOwners[$k]
+            $wRef = [int][BitConverter]::ToUInt64($b, $wgc.DataOff + $k * 8)
+            $wGuid = Read-LsmfGuidStr $b ($BASE + $wRef)
+            if (-not $wGuid -or -not $guidToEnt.ContainsKey($wGuid)) { continue }
+            $wEnt = $guidToEnt[$wGuid]
+            $wTpl = $entToTpl[$wEnt]
+            $iTpl = $entToTpl[$itemEnt]
+            if (-not $wTpl -or -not $iTpl) { continue }
+            if (-not $entToSlot.ContainsKey($itemEnt)) { continue }
+            $slotNum = $entToSlot[$itemEnt]
+            if (-not $slotMetaMap.ContainsKey($slotNum)) { continue }
+            $pairKey = "$wTpl|$iTpl"
+            if (-not $byOwnerAndItemTpl.ContainsKey($pairKey)) {
+                $byOwnerAndItemTpl[$pairKey] = New-Object System.Collections.Generic.Queue[object]
+            }
+            $byOwnerAndItemTpl[$pairKey].Enqueue($slotMetaMap[$slotNum])
+        }
+        return $byOwnerAndItemTpl
+    } catch {
+        return $null
+    }
+}
+
 function Parse-SingleSave {
     param([string]$LsvFile, [switch]$ForceParse)
     if (-not (Test-Path $LsvFile)) { throw "Save file not found: $LsvFile" }
@@ -886,7 +1055,7 @@ function Parse-SingleSave {
     if ((-not $ForceParse) -and (Test-Path $parsedJsonPath)) {
         try {
             $cachedObj = [System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json
-            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 20) {
+            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 22) {
                 return $cachedObj
             }
         } catch {}
@@ -1034,6 +1203,7 @@ function Parse-SingleSave {
     $inRegWp = $false; $rwName = ""; $rwGuid = ""
     $anubisTreeIdx = -1; $inWpState = $false; $inAnubisComp = $false; $acHandle = ""; $acTree = -1; $acCfg = ""
     $capJournal = $false
+    $newAgeB64 = ""
 
     while ($null -ne ($line = $sr.ReadLine())) {
         $t = $line.Trim()
@@ -1056,6 +1226,12 @@ function Parse-SingleSave {
 
         if ($capJournal) {
             $jLines.Add($line)
+            continue
+        }
+        if ($region -eq "NewAge") {
+            if (-not $newAgeB64 -and $t -match 'id="NewAge"[^>]*value="([^"]+)"') {
+                $newAgeB64 = $Matches[1]
+            }
             continue
         }
 
@@ -1284,10 +1460,17 @@ function Parse-SingleSave {
     }
 
     $anchors = New-Object System.Collections.ArrayList
-    foreach ($pa in $partyAnchors) { [void]$anchors.Add($pa) }
+    foreach ($pa in $partyAnchors) {
+        $paTpl = ""
+        foreach ($rc in $rawChars) {
+            if ((Get-Dist3 $rc.pos $pa.pos) -lt 0.2 -and $rc.tpl) { $paTpl = ([string]$rc.tpl).ToLowerInvariant(); break }
+        }
+        $pa["tpl"] = $paTpl
+        [void]$anchors.Add($pa)
+    }
     $ccIdx = 1
     foreach ($cc in $campChests) {
-        [void]$anchors.Add(@{ label = "营地旅人箱"; labelEn = "Traveller's Chest (Camp)"; kind = "camp_chest"; pos = $cc.pos })
+        [void]$anchors.Add(@{ label = "营地旅人箱"; labelEn = "Traveller's Chest (Camp)"; kind = "camp_chest"; pos = $cc.pos; tpl = "" })
         $ccIdx++
     }
     foreach ($rc in $rawChars) {
@@ -1313,10 +1496,13 @@ function Parse-SingleSave {
                 $lblEn = "$enBase (Camp)"
             }
             if ($lbl) {
-                [void]$anchors.Add(@{ label = $lbl; labelEn = $lblEn; kind = "camp_companion"; pos = $rc.pos })
+                [void]$anchors.Add(@{ label = $lbl; labelEn = $lblEn; kind = "camp_companion"; pos = $rc.pos; tpl = ([string]$rc.tpl).ToLowerInvariant() })
             }
         }
     }
+
+    $newAgeEquippedMap = Get-NewAgeEquippedMap -Base64NewAge $newAgeB64
+    $hasEquippedDetection = ($null -ne $newAgeEquippedMap)
 
     # Attribute items to Party / Camp vs World
     $ownedItems = New-Object System.Collections.ArrayList
@@ -1331,6 +1517,7 @@ function Parse-SingleSave {
         $ownerLabel = $null
         $ownerLabelEn = $null
         $ownerKind = "world"
+        $ownerTpl = ""
         if ($null -ne $it.pos) {
             $bestDist = 0.25
             foreach ($anc in $anchors) {
@@ -1340,6 +1527,7 @@ function Parse-SingleSave {
                     $ownerLabel = $anc.label
                     $ownerLabelEn = if ($anc.labelEn) { $anc.labelEn } else { $anc.label }
                     $ownerKind = $anc.kind
+                    $ownerTpl = if ($anc.tpl) { $anc.tpl } else { "" }
                 }
             }
         }
@@ -1365,6 +1553,23 @@ function Parse-SingleSave {
             # Filter out clutter like generic keys/junk unless magic/unique/notable
             $isNotable = ($it.type -eq "Unique") -or ($rarity -in @("Uncommon","Rare","VeryRare","Legendary")) -or ($it.stats -match "^(MAG_|UNI_|ORI_|DEN_|GOB_|PLA_|FOR_|UND_|CRE_|SHA_|WYR_|LOW_|SCL_|TWN_|HAV_|MOO_|ACT1_|QUEST_|HAG_)")
             if ($isNotable -and $it.stats -notmatch "^(OBJ_|CONS_|FOOD_|ALCH_|LOOT_|ARM_Camp_|ARM_Underwear_)") {
+                $isEq = $false
+                $eqSlot = ""
+                $eqSlotEn = ""
+                $eqKey = ""
+                $eqOrder = 99
+                if ($hasEquippedDetection -and $ownerTpl -and $it.tpl) {
+                    $pairKey = "$ownerTpl|$(([string]$it.tpl).ToLowerInvariant())"
+                    if ($newAgeEquippedMap.ContainsKey($pairKey) -and $newAgeEquippedMap[$pairKey].Count -gt 0) {
+                        $sm = $newAgeEquippedMap[$pairKey].Dequeue()
+                        $isEq = $true
+                        $eqSlot = $sm.zh
+                        $eqSlotEn = $sm.en
+                        $eqKey = $sm.key
+                        $eqOrder = $sm.order
+                    }
+                }
+                $containerKind = if ($isEq) { "equipped" } elseif ($ownerKind -eq "camp_chest") { "camp_chest" } elseif ($ownerKind -eq "camp_companion") { "camp_companion" } else { "bag" }
                 [void]$ownedItems.Add([ordered]@{
                     stats = $it.stats
                     zh = $zhName
@@ -1374,6 +1579,12 @@ function Parse-SingleSave {
                     ownerEn = $ownerLabelEn
                     ownerKind = $ownerKind
                     tpl = $it.tpl
+                    equipped = $isEq
+                    equipSlot = $eqSlot
+                    equipSlotEn = $eqSlotEn
+                    equipSlotKey = $eqKey
+                    equipOrder = $eqOrder
+                    container = $containerKind
                 })
             }
         } else {
@@ -1386,6 +1597,12 @@ function Parse-SingleSave {
     # Quest quick lookup map
     $qMap = @{}
     foreach ($q in $questsList) { $qMap[$q.id] = $q }
+
+    $storyRomanceSummary = Build-StoryRomanceSummary -WorkDir $workDir -LevelId $lvlId
+    $storyFlagsSet = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+    if ($storyRomanceSummary -and $storyRomanceSummary.storyFlags) {
+        foreach ($sf in $storyRomanceSummary.storyFlags) { if ($sf) { [void]$storyFlagsSet.Add([string]$sf) } }
+    }
 
     # 4. Evaluate Guide Checklists (PermaBonuses, Milestones, 4 Builds Gear)
     $evalPerma = @()
@@ -1439,6 +1656,28 @@ function Parse-SingleSave {
                 } else {
                     $state = "active"
                     $evidence += "进行中 ($($mq.currentStep))"
+                }
+            }
+        }
+        if ($ms.okFlags) {
+            foreach ($of in $ms.okFlags) {
+                if ($storyFlagsSet.Contains([string]$of)) {
+                    $state = "completed"
+                    $evidence += "Flag:$of"
+                }
+            }
+        }
+        if ($ms.extraQuests) {
+            foreach ($eq in $ms.extraQuests) {
+                if ($eq -and $eq.questId -and $qMap.ContainsKey($eq.questId)) {
+                    $emq = $qMap[$eq.questId]
+                    if ($eq.doneSteps -and $eq.doneSteps.Count -gt 0) {
+                        foreach ($eds in $eq.doneSteps) {
+                            if ($emq.steps -contains $eds) { $state = "completed"; $evidence += "$($eq.questId):$eds" }
+                        }
+                    } else {
+                        $state = "completed"; $evidence += "任务:$($eq.questId)"
+                    }
                 }
             }
         }
@@ -1884,10 +2123,9 @@ function Parse-SingleSave {
     $isHonourRule = ($saveInfo.Difficulty -contains "RulesetHonour")
     $honourIntact = $isHonourRule -and (-not $disabledSingleSave) -and (-not $hasDishonor)
 
-    $storyRomanceSummary = Build-StoryRomanceSummary -WorkDir $workDir -LevelId $lvlId
-
     $result = [ordered]@{
-        schemaVersion = 20
+        schemaVersion = 22
+        hasEquippedDetection = $hasEquippedDetection
         cacheKey = $key
         saveName = $saveInfo."Save Name"
         folderName = $fi.Directory.Name
@@ -1954,6 +2192,7 @@ function Parse-SingleSave {
         storyRomance = $storyRomanceSummary
         builds = $evalBuilds
         bossTips = $guide.bossTips
+        fatalChoices = $guide.fatalChoices
     }
 
     $jsonOut = $result | ConvertTo-Json -Depth 10

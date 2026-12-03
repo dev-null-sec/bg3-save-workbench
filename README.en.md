@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v2.4.3-C9A45C?style=flat-square" alt="Release v2.4.3" />
+    <img src="https://img.shields.io/badge/Release-v2.6.0-C9A45C?style=flat-square" alt="Release v2.6.0" />
   </a>
   <img src="https://img.shields.io/badge/Baldur's%20Gate%203-Patch%208%20Ready-6B46C1?style=flat-square" alt="Patch 8 Ready" />
   <img src="https://img.shields.io/badge/Save%20Safety-100%25%20Read--Only%20%C2%B7%20Honour%20Safe-2F855A?style=flat-square" alt="100% Read-Only & Honour Safe" />
@@ -61,7 +61,7 @@ Wikis and community guides are invaluable for looking up full game mechanics; du
 
 | Common Playthrough Challenge | How BG3 Save Companion Helps |
 | :--- | :--- |
-| 🔍 **Tracking what gear or quests remain in the current Act** | Scans party equipment, bags, camp reserves, and Camp Chest from your `.lsv` save, highlighting missing BiS gear and unstarted high-value side quests automatically |
+| 🔍 **Tracking equipped gear, camp storage & missing quests** | Shows equipped slot gear cleanly on party cards, groups bag & Traveller's Chest items in **Backpack & Camp**, and highlights uncollected BiS gear and missable side quests |
 | 🗺️ **Locating exact spots from coordinates alone** | Renders **47 unpacked official full-color Act 1–3 maps** (`371` pins for gear, Infernal Iron, Mithral Ore, and Parasites) — click any `(X, Y)` coordinate badge anywhere in the app to jump straight to the pin |
 | 💕 **Managing camp scene priority & approval thresholds** | Natively parses Patch 8 `StorySave.bin` (`LSLib v1.20.4` / Osiris `v1.15`) for exact `-50 to +100` approval across all 10 companions, romance lock-ins, and the live **1–8 Long Rest queue** |
 | 🛡️ **Avoiding spoilers on a first playthrough** | Built-in **Spoiler-Safe Mode** locks future acts, hides unrecruited companions, and masks pending camp scene titles while keeping missables tracking intact |
@@ -76,7 +76,7 @@ Wikis and community guides are invaluable for looking up full game mechanics; du
 - **Portable Backup & HTML Export**: Export a sanitized bilingual HTML run report, or test everything zero-install on desktop/mobile using the hosted [Online Companion](https://dev-null-sec.github.io/bg3-save-workbench/) (includes an anonymized Honour Mode preview save + blank planning mode).
 
 ### 2. ⚔️ 568-Item Catalog · 47 Official Maps · 38 Merchants
-- **568 Obtainable Items**: Cut content pruned, paired with official sprite-sheet icons, verified rarities, **198** hoverable spell/skill tooltips, **335** unpacked coordinates, and custom build-tag JSON import/export.
+- **568 Obtainable Items**: Cut content pruned, paired with official sprite-sheet icons, **16 color-coded build archetype tags**, verified rarities, **198** hoverable spell/skill tooltips, **335** unpacked coordinates, and custom build-tag JSON import/export.
 - **47 Interactive Act 1–3 Maps**: Pan & zoom across all 47 official maps (**371 pins**: 335 gear + 8 Infernal Iron + 2 Mithral Ore + 26 Parasite Specimens), with clustering, auto-hide owned gear, and a live party position pin.
 - **38 Key Merchants**: Scannable dual-column vendor cards (*Araj Oblodra*, *Roah Moonglow*, *Dammon*, *Quartermaster Talli*, *Sorcerous Sundries*, etc.) with remaining `gp` totals.
 
@@ -90,7 +90,7 @@ Wikis and community guides are invaluable for looking up full game mechanics; du
   - **Leave No One Behind**: Live survival scan of all **15** tracked Tieflings (`Alive` / `Knocked Out` / `Dead`) + **11** key rescue milestones;
   - **She Cannot Be Caged!**: Sazza 3-rescue route tracker (including Minthara coexistence);
   - **BOOOAL's Benediction** (companion-free sickle steal route), **Foehammer** gold dice eligibility, **Jack-of-all-Trades**, Shovel permanent summon, Karlach's engine, and 12 unpacked Boss/cumulative checks.
-- **158 Quest Guides & Cutoff Red-Lines**: Links reward gear chips directly, surfaces unstarted high-value side quests, evaluates 5 major point-of-no-return gates, and tracks Act-split progress for *Auntie Ethel's Hair*, *Potion of Everlasting Vigour*, *Mirror of Loss*, and *Necromancy of Thay*.
+- **158 Quest Guides, 21 Boss Playbooks & 11 Fatal Redlines**: Links reward gear chips directly, highlights **20 curated high-value story nodes**, **11 instant Game Over dialogue traps**, **21 structured Honour Boss playbooks** (Legendary Actions / Weaknesses / Prep / Tactics), and Act-split tracking for permanent stat buffs.
 
 ### 5. 🧠 23 Patch 8 Honour Builds (`0`-Conflict Full Party)
 - Covers Patch 8 subclasses (*Bladesinging Wizard*, *Hexblade*, *Giant Barbarian*, *Arcane Archer*, *Death Cleric*, *Oathbreaker*, etc.) with armour proficiency & two-handed weapon checks.

@@ -56,7 +56,6 @@
                "navMap":  "Interactive Map",
                "navQuests":  "Quests",
                "navMilestones":  "Perma Buffs \u0026 Tips",
-               "navInventory":  "Inventory \u0026 Diff",
                "navLoadout":  "Build Planner",
                "navBackShort":  "Back",
                "navBackTitle":  "Back to {tab}",
@@ -365,7 +364,6 @@
                "msKpiMatsSub":  "8 Infernal Iron · 2 Mithral · {n} Parasite Specimens",
                "msKpiBoss":  "☠️ Honour Boss Threats",
                "msKpiBossBadge":  "Anti-Wipe",
-               "msKpiBossVal":  "{n} Fights",
                "msKpiBossSub":  "Act-by-act Legendary Actions \u0026 counters",
                "msSectionPerma":  "Permanent Stat Events \u0026 Run-Wide Buffs ({done} / {total})",
                "msExpandAll":  "Expand All",
@@ -397,7 +395,6 @@
                "msMatsIronHeader":  "🔥 Infernal Iron / Alloy (Click coords to locate on World Map)",
                "msMatsMithralHeader":  "⚒️ Mithral Veins (Ancient Forge in Grymforge — only 2 in entire game)",
                "msMatsTadpoleHeader":  "🧠 Illithid Parasite Specimen Locations ({n} Spots · 29–30+ Parasites incl. Astral/Corridor)",
-               "msSectionBoss":  "Honour Mode Boss Mechanics \u0026 Counterplay ({n} Fights)",
                "msEmptyPermaSpoiler":  "🛡 Spoiler Shield active (up to Act {act}): visible permanent buffs all collected, or future acts locked.",
                "msEmptyPerma":  "All permanent bonuses are checked!",
                "msEmptyNodesSpoiler":  "🛡 Spoiler Shield active (up to Act {act}): later acts locked or no matching nodes.",
@@ -407,7 +404,6 @@
                "msPermaThayPartial1":  "Act 1 Complete (Forbidden Knowledge; Act 3 Codex pending)",
                "msPermaThayPartial2":  "Partial: Act 1 done; read Tharchiate Codex in Act 3",
                "msPermaThayPartialKey":  "Partial: Tome/Key acquired; complete Act 1 saving throws",
-               "tabInventory":  "Inventory \u0026 Diff",
                "diffHeader":  "Incremental Save Diff (Compare Save A → Save B Progress)",
                "diffLabelA":  "Baseline Save A",
                "diffLabelB":  "Target Save B",
@@ -418,7 +414,6 @@
                "diffProgressed":  "Advanced / New Quests ({n})",
                "diffNewItems":  "Newly Acquired Key Items ({n})",
                "diffNone":  "None",
-               "invHeader":  "Party \u0026 Camp Chest Valuable Inventory",
                "invAllOwners":  "All Holders ({n})",
                "invSearchPlaceholder":  "Filter item name / Stats ID...",
                "invEmpty":  "Load a save to inspect party and Traveller\u0027s Chest inventory",
@@ -941,7 +936,37 @@
                "updStageApplying":  "Applying files safely...",
                "updateDescLive":  "Local mode supports one-click online updates (incremental sync or automatic full-ZIP self-upgrade) while preserving your profile \u0026 cache.",
                "updStageChecking":  "Checking update manifest...",
-               "updStageDownloading":  "Downloading update package..."
+               "updStageDownloading":  "Downloading update package...",
+               "invKpiEquipped":  "Equipped Gear",
+               "navInventory":  "Backpack \u0026 Camp",
+               "invKpiBag":  "Party Bags (Unequipped)",
+               "msFatalConseqLabel":  "Consequence:",
+               "msKpiFatalBadge":  "Instant Wipe",
+               "invGroupEquippedAll":  "🛡 Currently Equipped Gear",
+               "msBossLegendary":  "⚡ Legendary \u0026 Mechanics",
+               "msFatalIntro":  "Choices, timers, or traps below bypass combat and trigger an immediate Game Over (ending Honour Mode runs) or block Golden Dice.",
+               "tabInventory":  "Backpack \u0026 Camp",
+               "invKpiCampComp":  "Camp Companions",
+               "msBossPrep":  "🎒 Pre-Fight Prep",
+               "invDiffCollapseTitle":  "Save Incremental Diff (Advanced · Local Service Only)",
+               "msBossWeakness":  "🛡 Weaknesses \u0026 Traps",
+               "invHeader":  "Party Backpack \u0026 Camp Storage Overview",
+               "msFatalSafeLabel":  "Safe Play:",
+               "msKpiFatalSub":  "Vlaakith Wish / Runepowder / Haarlep / Emperor...",
+               "invGroupCampChest":  "🏕 Traveller\u0027s Chest (Camp)",
+               "msSectionBoss":  "Honour Mode Boss Tactics \u0026 Counters ({n} Fights)",
+               "invKpiCampChest":  "Traveller\u0027s Chest",
+               "invViewCoreOnly":  "Core BiS Only",
+               "msKpiFatalVal":  "{n} Traps",
+               "msKpiFatal":  "☠️ Fatal Game Over Redlines",
+               "invViewIdleOnly":  "Backpack \u0026 Camp Only (Hide Equipped)",
+               "msSectionFatal":  "Instant Game Over \u0026 Softlock Story Redlines ({n} Traps)",
+               "msKpiBossVal":  "{n} Fights",
+               "msBossTactics":  "⚔️ Safe Winning Playbook",
+               "partyEquippedOnlyNote":  "Showing Equipped Gear Only (Backpack moved to Backpack \u0026 Camp tab)",
+               "msFatalDangerLabel":  "Fatal Trigger:",
+               "githubRepoBtn":  "GitHub",
+               "githubReleasesBtn":  "Releases"
            },
     "enums":  {
                   "acts":  {
@@ -961,7 +986,8 @@
                                "Act 1.5":  "Act 1.5",
                                "Act 2":  "Act 2",
                                "Act 3":  "Act 3",
-                               "Act 1 + Act 3":  "Act 1 + Act 3"
+                               "Act 1 + Act 3":  "Act 1 + Act 3",
+                               "终战":  "Finale"
                            },
                   "slots":  {
                                 "头盔/饰环":  "Helmet / Circlet",
@@ -1009,17 +1035,6 @@
                                   "第三幕 · 利文顿 / 飞龙关":  "Act 3 · Rivington \u0026 Wyrm\u0027s Crossing",
                                   "第三幕 · 下城区 \u0026 终章":  "Act 3 · Lower City \u0026 Endgame"
                               },
-                  "tags":  {
-                               "近战/暴击/圣武":  "Melee / Crit / Paladin",
-                               "光耀/回响/辅助":  "Radiating Orb / Reverb / Support",
-                               "通用强力":  "BiS Staple",
-                               "远程/潜行/刺客":  "Ranged / Stealth / Assassin",
-                               "投掷流":  "Thrower",
-                               "功能/过渡":  "Utility / Early",
-                               "近战/常规":  "Melee / Martial",
-                               "法系/飞弹/敏锐":  "Caster / Magic Missile / Acuity",
-                               "武僧/徒手":  "Monk / Unarmed"
-                           },
                   "tiers":  {
                                 "core":  "Core BiS",
                                 "strong":  "Strong Pick",
@@ -1225,7 +1240,34 @@
                                     "第二幕可补买":  "Act 2 Fallback Trader",
                                     "Act 1 邪道提前拿 · 非正常流程":  "Act 1 Exploit (Early Grab)",
                                     "其他获取途径":  "Alternate Source"
-                                }
+                                },
+                  "tags":  {
+                               "⚔️ 近战强攻":  "⚔️ Melee Power",
+                               "🩸 暴击穿刺":  "🩸 Crit \u0026 Piercing",
+                               "🗡️ 附伤暗影":  "🗡️ Gish \u0026 Shadow",
+                               "🛡️ 重甲防卫":  "🛡️ Tank \u0026 Armor",
+                               "🏹 弓弩控场":  "🏹 Ranged \u0026 Acuity",
+                               "🕵️ 潜行刺杀":  "🕵️ Stealth \u0026 Assassin",
+                               "🪨 投掷狂战":  "🪨 Throw \u0026 Barb",
+                               "🥋 武僧徒手":  "🥋 Monk Unarmed",
+                               "🔥 火焰射线":  "🔥 Fire \u0026 Spell Attack",
+                               "❄️ 雷冰水电":  "❄️ Storm \u0026 Frost",
+                               "✨ 飞弹秘法":  "✨ Arcane DC \u0026 Missile",
+                               "☀️ 光耀残响":  "☀️ Radiant \u0026 Reverb",
+                               "💀 召唤死灵":  "💀 Summon \u0026 Druid",
+                               "🌟 跨系万金油":  "🌟 Universal BiS",
+                               "🎲 巧手探索":  "🎲 Skill \u0026 Utility",
+                               "⏳ 前期过渡":  "⏳ Early Game",
+                               "近战/暴击/圣武":  "Melee / Crit / Paladin",
+                               "光耀/回响/辅助":  "Radiating Orb / Reverb / Support",
+                               "通用强力":  "BiS Staple",
+                               "远程/潜行/刺客":  "Ranged / Stealth / Assassin",
+                               "投掷流":  "Thrower",
+                               "功能/过渡":  "Utility / Early",
+                               "近战/常规":  "Melee / Martial",
+                               "法系/飞弹/敏锐":  "Caster / Magic Missile / Acuity",
+                               "武僧/徒手":  "Monk / Unarmed"
+                           }
               },
     "maps":  {
                  "wld_main":  {
@@ -1551,124 +1593,6 @@
                                                                       "warning":  "**Zero-Cost Trick:** After donating, sneak into the Tabernacle Cellar, open the offering chest, and **drop your donated gold/gear on the ground before picking it back up**—zero curse triggered, and the blessing stays active!"
                                                                   }
                                        },
-                      "milestones":  {
-                                         "ms_grove_idol":  {
-                                                               "act":  "Act 1",
-                                                               "name":  "Emerald Grove: Steal Idol for Mol (Ring of Protection)",
-                                                               "where":  "Emerald Grove -\u003e Mol\u0027s Hideout",
-                                                               "reward":  "Ring of Protection (+1 AC, +1 All Saves)",
-                                                               "warn":  "Must expose Kagha to halt the rite (or steal unseen via Stealth/Fog Cloud) and hand the Idol to Mol before the Tieflings depart."
-                                                           },
-                                         "ms_zhent_shipment":  {
-                                                                   "act":  "Act 1",
-                                                                   "name":  "Risen Road: Zhentarim Missing Shipment",
-                                                                   "where":  "Risen Road Cave -\u003e Zhentarim Hideout",
-                                                                   "reward":  "Harold Heavy Crossbow + Unlocks Titanstring Bow from Brem",
-                                                                   "warn":  "Do NOT open the chest or take the Iron Flask—deliver the unopened chest to Zarys to unlock Harold and Brem\u0027s Titanstring Bow."
-                                                               },
-                                         "ms_alfira_bard":  {
-                                                                "act":  "Act 1",
-                                                                "name":  "Dark Urge: Spare Alfira (Knock Out for Quil Backup)",
-                                                                "where":  "Emerald Grove Overlook -\u003e Camp Long Rest",
-                                                                "reward":  "The Deathstalker Mantle + Keeps Alfira Alive for Act 2 Potent Robe",
-                                                                "warn":  "Crossing the Blighted Village bridge or entering the Goblin Camp/caves triggers the bard camp scene on the next Long Rest—knock Alfira out (Non-Lethal) beforehand!"
-                                                            },
-                                         "ms_gith_silversword":  {
-                                                                     "act":  "Act 1",
-                                                                     "name":  "Mountain Pass Gate: Voss\u0027s Silver Sword of the Astral Plane",
-                                                                     "where":  "Risen Road NW Bridge (Invisibility + Command: Drop)",
-                                                                     "reward":  "Silver Sword of the Astral Plane (Act 1 BiS Legendary Greatsword!)",
-                                                                     "warn":  "Do not approach closely enough to trigger the cutscene. Have an invisible caster use **Command: Drop**, grab the sword, and flee or Long Rest immediately."
-                                                                 },
-                                         "ms_windmill_barcus":  {
-                                                                    "act":  "Act 1",
-                                                                    "name":  "Blighted Village Windmill: Rescue Barcus Wroot",
-                                                                    "where":  "Blighted Village Windmill",
-                                                                    "reward":  "Rescue again at Grymforge -\u003e Unlocks Gloves of the Automaton in Act 2",
-                                                                    "warn":  "Pull the **Brake** lever, NOT \u0027Release Brake\u0027 (unless you want to launch Barcus into orbit)!"
-                                                                },
-                                         "ms_goblin_merchants":  {
-                                                                     "act":  "Act 1",
-                                                                     "name":  "Goblin Camp: Clear Grat/Roah Stock + Crusher\u0027s Ring + Abdirak",
-                                                                     "where":  "Goblin Camp Courtyard \u0026 Shattered Sanctum",
-                                                                     "reward":  "Returning Pike, Gloves of Archery, Bow of Awareness, Crusher\u0027s Ring, Loviatar\u0027s Love, Amulet of Misty Step",
-                                                                     "warn":  "Turning the Goblin Camp hostile or freeing Halsin makes Grat and Roah hostile/leave—buy everything, grab Crusher\u0027s Ring, and do Abdirak\u0027s penance first!"
-                                                                 },
-                                         "ms_underdark_baelen":  {
-                                                                     "act":  "Act 1",
-                                                                     "name":  "Underdark: Rescue Baelen (Don\u0027t Detonate Bibberbang)",
-                                                                     "where":  "Myconid Colony -\u003e Bibberbang Field",
-                                                                     "reward":  "Gloves of Uninhibited Kushigo (+1d4 Throw Damage, Throwzerker BiS) + Noblestalk",
-                                                                     "warn":  "Open flames/torches detonate the Bibberbang and kill Baelen! Use Mage Hand to toss his pack or Misty Step in to grab it safely."
-                                                                 },
-                                         "ms_underdark_tower":  {
-                                                                    "act":  "Act 1",
-                                                                    "name":  "Underdark: Arcane Tower Club of Hill Giant Strength",
-                                                                    "where":  "Top Floor of the Arcane Tower (SW Underdark)",
-                                                                    "reward":  "Club of Hill Giant Strength (Sets STR to 19; Ranger offhand for Titanstring)",
-                                                                    "warn":  "Sit on the Stool of Hill Giant Strength in the top-floor corner, then smash it and loot the broken leg."
-                                                                },
-                                         "ms_grymforge_forge":  {
-                                                                    "act":  "Act 1",
-                                                                    "name":  "Grymforge: Forge 2 Adamantine Armours + Grymskull Helm",
-                                                                    "where":  "Underdark Grymforge -\u003e Ancient Forge",
-                                                                    "reward":  "Adamantine Splint Armour (Paladin) + Adamantine Scale Mail (Throwzerker) + Grymskull Helm (Crit Immunity) + The Protecty Sparkswall",
-                                                                    "warn":  "Only 2 Mithral Ores exist in the entire game—spend both on Armours, never weapons/shields. Also defeat Nere for Disintegrating Night Walkers and free Barcus \u0026 the gnomes."
-                                                                },
-                                         "ms_creche_loot":  {
-                                                                "act":  "Act 1.5",
-                                                                "name":  "Mountain Pass / Crèche: Buy Dex Gloves \u0026 Graceful Cloth + Synergy Diadem + Blood of Lathander",
-                                                                "where":  "Rosymorn Trail (Lady Esther) -\u003e Crèche Y\u0027llek (Quartermaster / Inquisitor)",
-                                                                "reward":  "Gloves of Dexterity, The Graceful Cloth, Periapt of Wound Closure, Knife of the Undermountain King, Diadem of Arcane Synergy, Strange Conduit Ring, Blood of Lathander",
-                                                                "warn":  "Entering the Mountain Pass auto-resolves open Emerald Grove/Goblin Camp quests! Finish Act 1 first, and buy out Quartermaster A\u0027jak\u0027nir Jeera before confronting the Inquisitor."
-                                                            },
-                                         "ms_act2_moonrise_vendors":  {
-                                                                          "act":  "Act 2",
-                                                                          "name":  "Act 2: Buy Out Last Light \u0026 Moonrise Vendors Before Shadowfell",
-                                                                          "where":  "Last Light Inn (Dammon/Talli/Mattis/Barcus) \u0026 Moonrise Towers (Roah/Lann Tarv/Araj)",
-                                                                          "reward":  "Darkfire Shortbow, Cloak of Protection, Yuan-Ti Scale Mail, Gloves of the Automaton, Ne\u0027er Misser, Risky Ring, Potion of Everlasting Vigour",
-                                                                          "warn":  "Entering the Shadowfell pool at the end of Gauntlet of Shar permanently locks all Act 1 waypoints, Last Light/Moonrise vendors, and prison rescues! Clear all shopping and rescues first."
-                                                                      },
-                                         "ms_act3_rivington_city":  {
-                                                                        "act":  "Act 3",
-                                                                        "name":  "Act 3: Rivington \u0026 Lower City Endgame BiS Sweep",
-                                                                        "where":  "Circus Djinn / Philgrave\u0027s Mansion / Sorcerous Sundries / House of Grief / Murder Tribunal / House of Hope",
-                                                                        "reward":  "Nyrulna, Band of the Mystic Scoundrel, Bhaalist Armour, Weave Set, Markoheshkir, Artistry of War, Crimson Mischief, Rhapsody, Amulet of Greater Health",
-                                                                        "warn":  "Buy the Hellrider Longbow from Ferg Drogher in Rivington BEFORE bringing Shadowheart to him! Grab Artistry of War in Sorcerous Sundries; at Mirror of Loss, always farm +1 Patriar CHA BEFORE praying for +2."
-                                                                    }
-                                     },
-                      "bossTips":  {
-                                       "0":  {
-                                                 "act":  "Act 1.5",
-                                                 "boss":  "Ch\u0027r\u0027ai W\u0027wargaz (Githyanki Inquisitor)",
-                                                 "tip":  "His Legendary Action summons Mind-Claw of Tu\u0027narath every turn on attack/cast. Snipe adds from stealth on high ground with Ranger, or Prone him via Throwzerker\u0027s Enraged Throw to strip his reactions."
-                                             },
-                                       "1":  {
-                                                 "act":  "Act 1",
-                                                 "boss":  "Grym (Adamantine Forge)",
-                                                 "tip":  "Needs Superheated from lava for vulnerability. Keep your Throwzerker safely on the upper stairs and drop light weapons/hammers for massive gravity bludgeoning damage—zero-risk cheese."
-                                             },
-                                       "2":  {
-                                                 "act":  "Act 2",
-                                                 "boss":  "Apostle of Myrkul",
-                                                 "tip":  "Keep melee out of the Bone Chill anti-heal aura on the central platform. Invisible-free Dame Aylin first, then rain fire from the high ledges with Ranger + Throwzerker."
-                                             },
-                                       "3":  {
-                                                 "act":  "Act 3",
-                                                 "boss":  "Ansur",
-                                                 "tip":  "Ansur is IMMUNE to Lightning! Never cast Chain Lightning—use Artistry of War + upcast Magic Missile instead. Pre-pot Lightning Resistance Elixirs and fight behind the ice crystals under Globe of Invulnerability."
-                                             },
-                                       "4":  {
-                                                 "act":  "Act 3",
-                                                 "boss":  "Raphael (House of Hope)",
-                                                 "tip":  "Lock him down with Wizard\u0027s Otto\u0027s Irresistible Dance (no initial save for 1 turn) or Prone him with Throwzerker. Raphael has a lethal once-per-turn Radiant Retort—cast Globe of Invulnerability before using Divine Smite."
-                                             },
-                                       "5":  {
-                                                 "act":  "Finale",
-                                                 "boss":  "Netherbrain",
-                                                 "tip":  "Shelter the squad inside Globe of Invulnerability. A balanced comp covers Piercing (Ranger/Paladin), Bludgeoning (Throwzerker), Force (Magic Missile), Radiant (Smite), and Lightning (Wizard/Sorcerer)—effortlessly bypassing Honour Mode\u0027s rotating Aegis of the Absolute immunity."
-                                             }
-                                   },
                       "missableGates":  {
                                             "gate_act1_goblin_grove":  {
                                                                            "act":  "Act 1",
@@ -1695,7 +1619,745 @@
                                                                            "title":  "Final Point of No Return · Boarding the Skiff to Morphic Pool",
                                                                            "warning":  "**One-Way Finale:** Boarding the skiff to the Morphic Pool commits you to the Netherbrain endgame—no returning to the Lower City!\n**Pre-Flight Check:** House of Hope, Ramazith\u0027s Tower, Circus (Nyrulna / Mystic Scoundrel / Statue Bless), Stormshore Tabernacle (Anointed in Splendour), Cazador\u0027s Rhapsody, and House of Grief (Mirror of Loss \u0026 Viconia\u0027s Walking Fortress)."
                                                                        }
-                                        }
+                                        },
+                      "milestones":  {
+                                         "ms_rolan_act1":  {
+                                                               "where":  "Emerald Grove Central Area (Rolan arguing with Cal \u0026 Lia)",
+                                                               "reward":  "Saves Cal/Lia \u0026 Tieflings at Last Light (Act 2) -\u003e Rolan takes over Sorcerous Sundries as top ally/vendor in Act 3",
+                                                               "name":  "Emerald Grove: Convince Rolan \u0026 Siblings to Stay (All 3 Acts!)",
+                                                               "act":  "Act 1",
+                                                               "warn":  "If you agree they should leave, Rolan dies on the road—crippling Last Light defences in Act 2 and cutting off Sorcerous Sundries ally line in Act 3!"
+                                                           },
+                                         "ms_grove_kagha_idol":  {
+                                                                     "where":  "Grove Inner Chamber Letter -\u003e SW Swamp Stump -\u003e Mol",
+                                                                     "reward":  "Ring of Protection (+1 AC \u0026 +1 All Saves, BiS all game) + prevents Druid/Tiefling slaughter",
+                                                                     "name":  "Grove Chain: Expose Kagha First, Then Steal Idol for Mol",
+                                                                     "act":  "Act 1",
+                                                                     "warn":  "NEVER steal the Idol while the Rite of Thorns is active! Expose Kagha via the Shadow Druid note in the swamp first, then steal using Fog Cloud/Stealth before the Tiefling party."
+                                                                 },
+                                         "ms_alfira_bard":  {
+                                                                "where":  "Emerald Grove Overlook -\u003e Before crossing Blighted Village Bridge",
+                                                                "reward":  "The Deathstalker Mantle + keeps Alfira alive to award Potent Robe in Act 2",
+                                                                "name":  "Dark Urge Safety: Non-Lethal KO Alfira to Save Potent Robe",
+                                                                "act":  "Act 1",
+                                                                "warn":  "Crossing the Blighted Village stone bridge/Goblin Camp queues the Dark Urge bard night! Toggle Non-Lethal Attacks and knock Alfira out BEFORE long resting so Quil replaces her."
+                                                            },
+                                         "ms_goblin_pre_aggro":  {
+                                                                     "where":  "Goblin Courtyard \u0026 Shattered Sanctum (BEFORE attacking Dror Ragzlin)",
+                                                                     "reward":  "Loviatar\u0027s Love + Volo (buy Whispering Promise first, then Ersatz Eye) + Returning Pike / Gloves of Archery / Bow of Awareness + Owlbear Cub",
+                                                                     "name":  "Goblin Camp Pre-Aggro Checklist: Buy 2 Vendors + Loviatar + Volo + Owlbear",
+                                                                     "act":  "Act 1",
+                                                                     "warn":  "Aggroing Dror Ragzlin turns the entire camp permanently hostile! Finish Grat \u0026 Roah shopping, Abdirak\u0027s Loviatar penance, freeing Volo, and recruiting the Owlbear Cub beforehand."
+                                                                 },
+                                         "ms_zhent_shipment":  {
+                                                                   "where":  "Gnoll Cave -\u003e Waukeen\u0027s Rest Zhentarim Basement",
+                                                                   "reward":  "Harold Heavy Crossbow + unlocks Brem\u0027s Titanstring Bow \u0026 Gloves of Thievery",
+                                                                   "name":  "Risen Road: Return Unopened Zhentarim Chest (Unlock Secret Stock)",
+                                                                   "act":  "Act 1",
+                                                                   "warn":  "Do NOT lockpick the shipment or take the Iron Flask inside! Hand the sealed chest to Zarys to unlock Brem\u0027s special inventory before clearing the hideout."
+                                                               },
+                                         "ms_windmill_barcus":  {
+                                                                    "where":  "Blighted Village Windmill (Brake!) -\u003e Grymforge Slaves",
+                                                                    "reward":  "Barcus opens shop in Last Light Inn (Gloves of the Automaton, Glowing Shield/Ring) -\u003e Act 3 Ironhand Runepowder Bomb",
+                                                                    "name":  "Windmill \u0026 Grymforge Two-Part Rescue: Save Barcus (Mechanical Gloves)",
+                                                                    "act":  "Act 1",
+                                                                    "warn":  "① Pull the BRAKE lever—NOT Release Brake—or Barcus flies to his death! ② After killing Nere, speak to Barcus and invite him to your camp before leaving Grymforge!"
+                                                                },
+                                         "ms_underdark_baelen":  {
+                                                                     "where":  "Myconid Colony NW -\u003e Bibberbang Cavern",
+                                                                     "reward":  "Gloves of Uninhibited Kushigo (Thrower BiS) + Noblestalk (Shadowheart memory or infinite Act 3 elixir ingredients)",
+                                                                     "name":  "Underdark: Torch-Free Rescue of Baelen (Preserves Act 3 Herb Shop)",
+                                                                     "act":  "Act 1",
+                                                                     "warn":  "Un-equip torches and fire weapons before entering! Drag Baelen\u0027s pack to him with Mage Hand or Misty Step in—never ignite the bibberbang."
+                                                                 },
+                                         "ms_underdark_omellum_tower":  {
+                                                                            "where":  "Ebonlake Grotto (Omeluum) + SW Arcane Tower + Selunite Sword",
+                                                                            "reward":  "Phalar Aluve + Club of Hill Giant Strength (19 STR) + Staff of Arcane Blessing + Ring of Mind-Shielding + Survival Instinct",
+                                                                            "name":  "Myconid \u0026 Omeluum: Grab Phalar Aluve + Arcane Tower Twin Relics",
+                                                                            "act":  "Act 1",
+                                                                            "warn":  "Hand Hag/Tower fungi to Omeluum for his shop; smash the Stool of Hill Giant Strength on the Arcane Tower rooftop for the 19 STR Club; don\u0027t miss the Staff of Arcane Blessing in the basement!"
+                                                                        },
+                                         "ms_grymforge_mithral_nere":  {
+                                                                           "where":  "Grymforge Cave-In Hall \u0026 Adamantine Forge",
+                                                                           "reward":  "Disintegrating Night Walkers + Adamantine Splint \u0026 Scale Mail + Grymskull Helm",
+                                                                           "name":  "Grymforge: 2-Rest Timer on Nere + 2 Mithral Ore Armour",
+                                                                           "act":  "Act 1",
+                                                                           "warn":  "Leaving Grymforge or taking 2 Long Rests after discovering the cave-in kills Nere by poison! Only 2 Mithral Ores exist in the entire game—forge 2 armours (or 1 armour + shield)."
+                                                                       },
+                                         "ms_gith_silversword":  {
+                                                                     "where":  "Waukeen\u0027s Rest NW Overpass (Before Crèche cutscene)",
+                                                                     "reward":  "Legendary Silver Sword of the Astral Plane (two acts early!)",
+                                                                     "name":  "Mountain Pass Overpass Cheese: Disarm Voss for Astral Silver Sword",
+                                                                     "act":  "Act 1",
+                                                                     "warn":  "Keep the party back! Approach invisibly with a Cleric/Ranger Bear and cast Command: Drop. Loot the sword immediately and flee/long rest."
+                                                                 },
+                                         "ms_creche_order":  {
+                                                                 "where":  "Mountain Pass (Esther) -\u003e Quartermaster -\u003e Infirmary -\u003e Inquisitor -\u003e Lathander",
+                                                                 "reward":  "Gloves of Dexterity, Graceful Cloth, Knife of the Undermountain King, Awakened Buff, Diadem of Arcane Synergy, Blood of Lathander",
+                                                                 "name":  "Crèche Sequence: Clear Grove First -\u003e Buy Out Quartermaster -\u003e Inquisitor",
+                                                                 "act":  "Act 1.5",
+                                                                 "warn":  "① Entering Mountain Pass auto-resolves the Grove conflict! ② Confronting the Inquisitor turns the entire Crèche hostile—buy out A\u0027jak\u0027nir Jeera \u0026 get Awakened at the Zaith\u0027isk first! ③ Grab the Dawnmaster\u0027s Crest before pulling the mace."
+                                                             },
+                                         "ms_act2_moonrise_vendors":  {
+                                                                          "where":  "Last Light Inn (Dammon/Talli/Barcus) \u0026 Moonrise Towers (Roah/Lann Tarv/Araj)",
+                                                                          "reward":  "Risky Ring, Ne\u0027er Misser, Darkfire Shortbow, Drakethroat Glaive, Gloves of the Automaton, +2 STR Potion, all Tieflings/Gnomes saved",
+                                                                          "name":  "Shadowfell Point of No Return: Save Prisoners + Clear 7 Act 2 Shops",
+                                                                          "act":  "Act 2",
+                                                                          "warn":  "Entering the Shadowfell Pool at the bottom of the Gauntlet permanently turns Moonrise hostile, executes unrescued prisoners, and locks out Act 1 \u0026 Act 2 vendors!"
+                                                                      },
+                                         "ms_act2_curse_isobel":  {
+                                                                      "where":  "Last Light Terrace + Stables + Lakeshore + House of Healing",
+                                                                      "reward":  "Lifts Shadow Curse + Halsin joins permanently + zero Tiefling casualties for Act 3",
+                                                                      "name":  "Last Light \u0026 Shadow Curse: Keep Isobel Alive + Defend Portal for Halsin",
+                                                                      "act":  "Act 2",
+                                                                      "warn":  "Safest Honour Mode trick: skip talking to Isobel altogether (ambush Drider or loot Moonrise lantern) to avoid the Marcus ambush! If fighting, Sanctuary Isobel pre-fight and burst Marcus turn 1."
+                                                                  },
+                                         "ms_act2_colony_checklist":  {
+                                                                          "where":  "Underneath Moonrise Towers (BEFORE descending to Myrkul)",
+                                                                          "reward":  "Infernal Rapier (persuade Mizora with Wyll) + Waking Mind permanent psychic advantage + Zevlor ally + Mol\u0027s Contract clue",
+                                                                          "name":  "Mind Flayer Colony One-Way Checklist: Bring Wyll + Zevlor + Brain Puzzle",
+                                                                          "act":  "Act 2",
+                                                                          "warn":  "You CANNOT return once you ride the elevator down to Myrkul! Free Zevlor, bring Wyll to free Mizora for Infernal Rapier, solve the Brain Puzzle for Waking Mind, and check Balthazar\u0027s circle with Gale."
+                                                                      },
+                                         "ms_act3_rivington_ferg_tara":  {
+                                                                             "where":  "Requisitioned Barn Vendor Ferg + Open Hand / Wyrm\u0027s Crossing / Devil\u0027s Fee Roofs",
+                                                                             "reward":  "Hellrider Longbow (+3 Initiative) + Slinging Shoes + Blink Ring + Hat of the Sharp Caster",
+                                                                             "name":  "Rivington Missables: Buy Hellrider Bow Without Shadowheart + Tara\u0027s 3 Rooftops",
+                                                                             "act":  "Act 3",
+                                                                             "warn":  "① Leave Shadowheart at camp before approaching Ferg Drogher—seeing her makes him flee forever with Hellrider Longbow! ② Meet Tara on Open Hand Temple roof (don\u0027t open the letter), then trade junk on Wyrm\u0027s Crossing \u0026 Devil\u0027s Fee roofs!"
+                                                                         },
+                                         "ms_act3_circus_jungle":  {
+                                                                       "where":  "Rivington Circus Akabi Wheel -\u003e Chult Jungle Teleport",
+                                                                       "reward":  "Nyrulna (Legendary Throwing Trident) + Band of the Mystic Scoundrel (Swords Bard/Sorcadin BiS)",
+                                                                       "name":  "Circus Jackpot Jungle: Grab BOTH Nyrulna AND Band of the Mystic Scoundrel",
+                                                                       "act":  "Act 3",
+                                                                       "warn":  "Pickpocket Akabi\u0027s Djinn Ring first to win the jackpot! Inside the one-time jungle, loot Nyrulna by the portal AND fly/jump across to the cliffside skeleton backpack for Band of the Mystic Scoundrel before leaving!"
+                                                                   },
+                                         "ms_act3_gortash_iron_foundry":  {
+                                                                              "where":  "Wyrm\u0027s Rock Audience Hall -\u003e Grey Harbour Submersible -\u003e Steel Watch Foundry",
+                                                                              "reward":  "Duke Ravengard \u0026 Omeluum survive + Gontr Mael Legendary Bow + All Steel Watchers disabled",
+                                                                              "name":  "Lower City Strict Order: Coronation -\u003e Iron Throne Rescue -\u003e Steel Watch Foundry",
+                                                                              "act":  "Act 3",
+                                                                              "warn":  "NEVER reverse this order! ① Attend Gortash\u0027s coronation and agree to his truce temporarily; ② Long rest for Mizora, take the submarine to rescue Ravengard \u0026 Omeluum first; ③ Destroy the Foundry LAST (blowing the Foundry early detonates the Iron Throne!)."
+                                                                          },
+                                         "ms_act3_tribunal_free_bhaal_gear":  {
+                                                                                  "where":  "Candulhallow\u0027s Tombstones Basement (Before fighting Sarevok)",
+                                                                                  "reward":  "Bhaalist Armour, Craterflesh Gloves, Vicious Shortbow, 2nd Dolor Amarus + saves Inspector Valeria",
+                                                                                  "name":  "Murder Tribunal Good-Run Exploit: Steal Full Bhaalist Shop Without Killing Valeria",
+                                                                                  "act":  "Act 3",
+                                                                                  "warn":  "Wait until Sarevok summons the temporary Victim Ghost (\"I am ready to be judged\") with a non-Durge companion, pause dialogue, sneak a thief in Fog Cloud to pickpocket the Ghost (holds Abazigal\u0027s entire stock, DC up to 29!), then kill Sarevok and free Valeria!"
+                                                                              },
+                                         "ms_act3_house_of_hope":  {
+                                                                       "where":  "Devil\u0027s Fee Portal -\u003e House of Hope -\u003e Lower City Sewers (Voss)",
+                                                                       "reward":  "Amulet of Greater Health, Gauntlets of Hill Giant Strength, Gloves of Soul Catching, Armour of Persistence/Helldusk, Orphic Hammer + Silver Sword",
+                                                                       "name":  "House of Hope Rules: Endless Faucets + Bring Orphic Hammer to Voss \u0026 Morphic Pool",
+                                                                       "act":  "Act 3",
+                                                                       "warn":  "① Boudoir restoration faucets restore full HP/slots endlessly before Raphael; ② Stealing the Hammer/Contract triggers full-house alarm; ③ Show the Hammer to Voss in the Sewers for the Silver Sword, and keep the Hammer IN YOUR INVENTORY (not camp chest)!"
+                                                                   },
+                                         "ms_act3_mirror_voss_final":  {
+                                                                           "where":  "Lower City House of Grief / Morphic Pool Dock",
+                                                                           "reward":  "+2 Permanent Stat (+1 extra CHA) + zero-regret endgame prep",
+                                                                           "name":  "House of Grief Mirror of Loss \u0026 Morphic Pool Final Boarding Check",
+                                                                           "act":  "Act 3",
+                                                                           "warn":  "① Mirror of Loss: fish for +1 CHA (Patriar\u0027s Memory) BEFORE claiming +2 primary stat (remove Curse afterwards with Remove Curse); ② Morphic Pool boat is completely irreversible: verify Orphic Hammer, Resonance Stone, Globe of Invulnerability scrolls, and multi-damage coverage!"
+                                                                       }
+                                     },
+                      "bossTips":  {
+                                       "boss_zhalk":  {
+                                                          "tactics":  "Have Shadowheart cast Command: Drop on Zhalk, grab Everburn Blade immediately, then stack 3–4 Nautiloid Tanks when both Zhalk \u0026 the Mind Flayer are low to detonate for kill XP (\"Devil\u0027s in the Details\" achievement) and touch the transponder within 15 turns.",
+                                                          "id":  "boss_zhalk",
+                                                          "act":  "Prologue",
+                                                          "boss":  "Commander Zhalk (Nautiloid Helm)",
+                                                          "legendary":  "Dual-wields Everburn Blade and focuses the Mind Flayer; if the Mind Flayer dies first, Zhalk one-shots Lv.1 heroes, and two Cambions arrive around turn 5–6.",
+                                                          "tip":  "Cast Shadowheart\u0027s Command: Drop for Everburn Blade; stack Nautiloid tanks on low-HP Zhalk for kill XP \u0026 rush transponder before turn 15.",
+                                                          "where":  "Prologue · Nautiloid Helm (15-Turn Timer)",
+                                                          "dangerLevel":  "High-Value Loot",
+                                                          "weakness":  "Low Wisdom save against Shadowheart\u0027s Command: Drop on turn 1.",
+                                                          "prep":  "Prepare Command on Shadowheart on the bridge; gather purple Nautiloid Tanks along the corridor."
+                                                      },
+                                       "0":  {
+                                                 "tactics":  "Have Shadowheart cast Command: Drop on Zhalk, grab Everburn Blade immediately, then stack 3–4 Nautiloid Tanks when both Zhalk \u0026 the Mind Flayer are low to detonate for kill XP (\"Devil\u0027s in the Details\" achievement) and touch the transponder within 15 turns.",
+                                                 "id":  "boss_zhalk",
+                                                 "act":  "Prologue",
+                                                 "boss":  "Commander Zhalk (Nautiloid Helm)",
+                                                 "legendary":  "Dual-wields Everburn Blade and focuses the Mind Flayer; if the Mind Flayer dies first, Zhalk one-shots Lv.1 heroes, and two Cambions arrive around turn 5–6.",
+                                                 "tip":  "Cast Shadowheart\u0027s Command: Drop for Everburn Blade; stack Nautiloid tanks on low-HP Zhalk for kill XP \u0026 rush transponder before turn 15.",
+                                                 "where":  "Prologue · Nautiloid Helm (15-Turn Timer)",
+                                                 "dangerLevel":  "High-Value Loot",
+                                                 "weakness":  "Low Wisdom save against Shadowheart\u0027s Command: Drop on turn 1.",
+                                                 "prep":  "Prepare Command on Shadowheart on the bridge; gather purple Nautiloid Tanks along the corridor."
+                                             },
+                                       "boss_spider":  {
+                                                           "tactics":  "Lure her onto a suspended web bridge, burn the web with Fire Bolt for massive fall damage + Prone, stay away from hatchlings to avoid Gossamer Tomb, and burst her down from ranged high ground.",
+                                                           "id":  "boss_spider",
+                                                           "act":  "Act 1",
+                                                           "boss":  "Phase Spider Matriarch (Whispering Depths)",
+                                                           "legendary":  "【Honour Legendary: Gossamer Tomb】Once per round on damaging hatchlings/allies, encases the attacker in a high-HP venom cocoon dealing heavy poison damage.",
+                                                           "tip":  "Stealth-destroy all 3 egg clutches pre-fight, burn web bridges under her for huge fall damage, and avoid hitting hatchlings to prevent Gossamer Tomb.",
+                                                           "where":  "Blighted Village Well -\u003e Whispering Depths (Lv.4–5 recommended)",
+                                                           "dangerLevel":  "High Wipe Risk",
+                                                           "weakness":  "Severe fall damage when standing on web bridges! Shooting/burning the web drops her for 40–60 damage + Prone (do NOT knock her into the Underdark chasm or loot/body vanishes in Honour!).",
+                                                           "prep":  "Use Stealth/Mage Hand to destroy all 3 egg clutches before combat; drink Poison Resistance elixirs."
+                                                       },
+                                       "1":  {
+                                                 "tactics":  "Lure her onto a suspended web bridge, burn the web with Fire Bolt for massive fall damage + Prone, stay away from hatchlings to avoid Gossamer Tomb, and burst her down from ranged high ground.",
+                                                 "id":  "boss_spider",
+                                                 "act":  "Act 1",
+                                                 "boss":  "Phase Spider Matriarch (Whispering Depths)",
+                                                 "legendary":  "【Honour Legendary: Gossamer Tomb】Once per round on damaging hatchlings/allies, encases the attacker in a high-HP venom cocoon dealing heavy poison damage.",
+                                                 "tip":  "Stealth-destroy all 3 egg clutches pre-fight, burn web bridges under her for huge fall damage, and avoid hitting hatchlings to prevent Gossamer Tomb.",
+                                                 "where":  "Blighted Village Well -\u003e Whispering Depths (Lv.4–5 recommended)",
+                                                 "dangerLevel":  "High Wipe Risk",
+                                                 "weakness":  "Severe fall damage when standing on web bridges! Shooting/burning the web drops her for 40–60 damage + Prone (do NOT knock her into the Underdark chasm or loot/body vanishes in Honour!).",
+                                                 "prep":  "Use Stealth/Mage Hand to destroy all 3 egg clutches before combat; drink Poison Resistance elixirs."
+                                             },
+                                       "boss_flind":  {
+                                                          "tactics":  "Keep squishy allies on the ridge, send your face to mind-control Flind into killing all Gnolls and finally eating herself for zero-resource Shattered Flail loot.",
+                                                          "id":  "boss_flind",
+                                                          "act":  "Act 1",
+                                                          "boss":  "Flind, Gnoll Warlord",
+                                                          "legendary":  "Frenzied 3-hit multi-bite attacks shred Lv.3–4 characters in one turn, backed by multi-shot Gnoll Hunters on the ridge.",
+                                                          "tip":  "Avoid the low-ground killzone—trigger Flind\u0027s Tadpole dialogue to turn her against her own Gnolls and devour herself.",
+                                                          "where":  "Risen Road Cave Entrance (Zhentarim Ambush)",
+                                                          "dangerLevel":  "Mid-High Risk",
+                                                          "weakness":  "Illithid Tadpole link! Approaching with your main character triggers low-DC Tadpole persuasion to make Flind eat her own pack and then devour herself.",
+                                                          "prep":  "Never march up the low road! Approach from the cave roof/ridge high ground or stealth-approach Flind directly."
+                                                      },
+                                       "2":  {
+                                                 "tactics":  "Keep squishy allies on the ridge, send your face to mind-control Flind into killing all Gnolls and finally eating herself for zero-resource Shattered Flail loot.",
+                                                 "id":  "boss_flind",
+                                                 "act":  "Act 1",
+                                                 "boss":  "Flind, Gnoll Warlord",
+                                                 "legendary":  "Frenzied 3-hit multi-bite attacks shred Lv.3–4 characters in one turn, backed by multi-shot Gnoll Hunters on the ridge.",
+                                                 "tip":  "Avoid the low-ground killzone—trigger Flind\u0027s Tadpole dialogue to turn her against her own Gnolls and devour herself.",
+                                                 "where":  "Risen Road Cave Entrance (Zhentarim Ambush)",
+                                                 "dangerLevel":  "Mid-High Risk",
+                                                 "weakness":  "Illithid Tadpole link! Approaching with your main character triggers low-DC Tadpole persuasion to make Flind eat her own pack and then devour herself.",
+                                                 "prep":  "Never march up the low road! Approach from the cave roof/ridge high ground or stealth-approach Flind directly."
+                                             },
+                                       "boss_owlbear":  {
+                                                            "tactics":  "Let summons/cultists tank turn 1, CC one Owlbear with Command/Prone, focus-fire the Matriarch first then the Mate—NEVER harm the Owlbear Cub so you can recruit it at the Goblin Camp.",
+                                                            "id":  "boss_owlbear",
+                                                            "act":  "Act 1",
+                                                            "boss":  "Owlbear Matriarch \u0026 Mate (Owlbear Cave)",
+                                                            "legendary":  "【Honour Legendary: Call Consort】On turn 1 or HP drop, summons a full-HP adult Owlbear Mate from the cave mouth—two leaping bosses easily wipe a Lv.3 party!",
+                                                            "tip":  "Wait for Lv.4! She summons a full-HP Owlbear Mate in Honour Mode. Bring the two cultists outside as decoys and leave the Cub alive.",
+                                                            "where":  "Forest North of Blighted Village (Lv.4+ recommended)",
+                                                            "dangerLevel":  "Honour Trap",
+                                                            "weakness":  "Both cultists outside (Andrick \u0026 Brynna) can be convinced to enter the cave and soak the opening leaps; susceptible to Command: Grovel / Prone.",
+                                                            "prep":  "Wait until Lv.4, bring the two Absolute cultists from outside as meatshields, and perch ranged DPS on the stone ledge."
+                                                        },
+                                       "3":  {
+                                                 "tactics":  "Let summons/cultists tank turn 1, CC one Owlbear with Command/Prone, focus-fire the Matriarch first then the Mate—NEVER harm the Owlbear Cub so you can recruit it at the Goblin Camp.",
+                                                 "id":  "boss_owlbear",
+                                                 "act":  "Act 1",
+                                                 "boss":  "Owlbear Matriarch \u0026 Mate (Owlbear Cave)",
+                                                 "legendary":  "【Honour Legendary: Call Consort】On turn 1 or HP drop, summons a full-HP adult Owlbear Mate from the cave mouth—two leaping bosses easily wipe a Lv.3 party!",
+                                                 "tip":  "Wait for Lv.4! She summons a full-HP Owlbear Mate in Honour Mode. Bring the two cultists outside as decoys and leave the Cub alive.",
+                                                 "where":  "Forest North of Blighted Village (Lv.4+ recommended)",
+                                                 "dangerLevel":  "Honour Trap",
+                                                 "weakness":  "Both cultists outside (Andrick \u0026 Brynna) can be convinced to enter the cave and soak the opening leaps; susceptible to Command: Grovel / Prone.",
+                                                 "prep":  "Wait until Lv.4, bring the two Absolute cultists from outside as meatshields, and perch ranged DPS on the stone ledge."
+                                             },
+                                       "boss_hag":  {
+                                                        "tactics":  "① Throw Water to mark the real Ethel; ② Stick to weapon/Throw/Magic Missile bursts without triggering Surge on filler spells; ③ Stop attacking \u003c20% HP so she offers Hag\u0027s Hair; ④ CRITICAL: DO NOT cast Guidance or Bardic spells during the negotiation roll—in Honour Mode it triggers Surge and restarts combat!",
+                                                        "id":  "boss_hag",
+                                                        "act":  "Act 1",
+                                                        "boss":  "Auntie Ethel (Teahouse Lair)",
+                                                        "legendary":  "【Honour Legendary: Weird Magic Surge】Every spell cast (even Guidance/cantrips!) spawns 4–5 illusion clones firing Hold Person \u0026 Ray of Sickness! Surrenders only below 20% HP on her turn.",
+                                                        "tip":  "CRITICAL: Never cast Guidance during her surrender dialogue roll (triggers Legendary Surge)! Use Water to spot the real Ethel and Magic Missile to clear clones.",
+                                                        "where":  "Sunlit Wetlands Basement (Lv.5 strongly recommended)",
+                                                        "dangerLevel":  "Extreme Wipe Risk",
+                                                        "weakness":  "Clones have 1 HP (Magic Missile clears all of them); Water bottles mark the real Ethel with Wet and reveal her invisibility!",
+                                                        "prep":  "Hit Lv.5 first; bring Create Water / Water Bottles + Magic Missile scrolls; un-Silence her before her turn below 20% HP so she can negotiate."
+                                                    },
+                                       "4":  {
+                                                 "tactics":  "① Throw Water to mark the real Ethel; ② Stick to weapon/Throw/Magic Missile bursts without triggering Surge on filler spells; ③ Stop attacking \u003c20% HP so she offers Hag\u0027s Hair; ④ CRITICAL: DO NOT cast Guidance or Bardic spells during the negotiation roll—in Honour Mode it triggers Surge and restarts combat!",
+                                                 "id":  "boss_hag",
+                                                 "act":  "Act 1",
+                                                 "boss":  "Auntie Ethel (Teahouse Lair)",
+                                                 "legendary":  "【Honour Legendary: Weird Magic Surge】Every spell cast (even Guidance/cantrips!) spawns 4–5 illusion clones firing Hold Person \u0026 Ray of Sickness! Surrenders only below 20% HP on her turn.",
+                                                 "tip":  "CRITICAL: Never cast Guidance during her surrender dialogue roll (triggers Legendary Surge)! Use Water to spot the real Ethel and Magic Missile to clear clones.",
+                                                 "where":  "Sunlit Wetlands Basement (Lv.5 strongly recommended)",
+                                                 "dangerLevel":  "Extreme Wipe Risk",
+                                                 "weakness":  "Clones have 1 HP (Magic Missile clears all of them); Water bottles mark the real Ethel with Wet and reveal her invisibility!",
+                                                 "prep":  "Hit Lv.5 first; bring Create Water / Water Bottles + Magic Missile scrolls; un-Silence her before her turn below 20% HP so she can negotiate."
+                                             },
+                                       "boss_goblin_leaders":  {
+                                                                   "tactics":  "Perch ranged/casters on the overhead wooden rafters (break ladders or stack Smokepowder barrels around Ragzlin\u0027s throne), smash war drums first, detonate barrels, and burn him from high ground.",
+                                                                   "id":  "boss_goblin_leaders",
+                                                                   "act":  "Act 1",
+                                                                   "boss":  "Dror Ragzlin \u0026 Goblin Camp Leaders",
+                                                                   "legendary":  "Heavy knockback Repulsing Blows and Inspiring Shout; engaging Ragzlin permanently turns the entire Goblin Camp (including Grat \u0026 Roah!) hostile.",
+                                                                   "tip":  "Always fight Ragzlin dead last after buying out vendors and getting Loviatar\u0027s Love; snipe from the rafters and destroy war drums/pop barrels.",
+                                                                   "where":  "Shattered Sanctum (ALWAYS fight Ragzlin last!)",
+                                                                   "dangerLevel":  "Chain Aggro Risk",
+                                                                   "weakness":  "Huge vertical rafters above the throne room + plenty of Smokepowder barrels nearby; Priestess Gut \u0026 Minthara can be isolated silently.",
+                                                                   "prep":  "Finish ALL Goblin Camp shopping (Grat \u0026 Roah), Abdirak\u0027s Loviatar buff, Volo rescue, and Owlbear Cub chase first; silently kill Gut \u0026 KO Minthara."
+                                                               },
+                                       "5":  {
+                                                 "tactics":  "Perch ranged/casters on the overhead wooden rafters (break ladders or stack Smokepowder barrels around Ragzlin\u0027s throne), smash war drums first, detonate barrels, and burn him from high ground.",
+                                                 "id":  "boss_goblin_leaders",
+                                                 "act":  "Act 1",
+                                                 "boss":  "Dror Ragzlin \u0026 Goblin Camp Leaders",
+                                                 "legendary":  "Heavy knockback Repulsing Blows and Inspiring Shout; engaging Ragzlin permanently turns the entire Goblin Camp (including Grat \u0026 Roah!) hostile.",
+                                                 "tip":  "Always fight Ragzlin dead last after buying out vendors and getting Loviatar\u0027s Love; snipe from the rafters and destroy war drums/pop barrels.",
+                                                 "where":  "Shattered Sanctum (ALWAYS fight Ragzlin last!)",
+                                                 "dangerLevel":  "Chain Aggro Risk",
+                                                 "weakness":  "Huge vertical rafters above the throne room + plenty of Smokepowder barrels nearby; Priestess Gut \u0026 Minthara can be isolated silently.",
+                                                 "prep":  "Finish ALL Goblin Camp shopping (Grat \u0026 Roah), Abdirak\u0027s Loviatar buff, Volo rescue, and Owlbear Cub chase first; silently kill Gut \u0026 KO Minthara."
+                                             },
+                                       "boss_spectator":  {
+                                                              "tactics":  "Never walk down into the middle! Open from stealth/high ground to negate Surprise, cut line-of-sight or drop Darkness around your perch, and burst the Spectator first while Drow fight nearby.",
+                                                              "id":  "boss_spectator",
+                                                              "act":  "Act 1",
+                                                              "boss":  "Underdark Spectator (Petrified Drow)",
+                                                              "legendary":  "【Honour Legendary: Overwhelming Gaze】Retaliates on hits with Fear/Paralysis rays; starts combat by surprising your party and unpetrifying Drow allies every turn.",
+                                                              "tip":  "Avoid the middle killzone! Open from the high Selunite cliffs in stealth to deny its Surprise turn and drop Darkness against its Gaze.",
+                                                              "where":  "West of Selunite Outpost",
+                                                              "dangerLevel":  "Extreme Ambush",
+                                                              "weakness":  "Weak to Blindness/Darkness and stealth high-ground openers that steal its Surprise round.",
+                                                              "prep":  "Keep the squad on the Selunite Outpost upper ledge/window and send only 1 Alert or invisible scout to break Surprise."
+                                                          },
+                                       "6":  {
+                                                 "tactics":  "Never walk down into the middle! Open from stealth/high ground to negate Surprise, cut line-of-sight or drop Darkness around your perch, and burst the Spectator first while Drow fight nearby.",
+                                                 "id":  "boss_spectator",
+                                                 "act":  "Act 1",
+                                                 "boss":  "Underdark Spectator (Petrified Drow)",
+                                                 "legendary":  "【Honour Legendary: Overwhelming Gaze】Retaliates on hits with Fear/Paralysis rays; starts combat by surprising your party and unpetrifying Drow allies every turn.",
+                                                 "tip":  "Avoid the middle killzone! Open from the high Selunite cliffs in stealth to deny its Surprise turn and drop Darkness against its Gaze.",
+                                                 "where":  "West of Selunite Outpost",
+                                                 "dangerLevel":  "Extreme Ambush",
+                                                 "weakness":  "Weak to Blindness/Darkness and stealth high-ground openers that steal its Surprise round.",
+                                                 "prep":  "Keep the squad on the Selunite Outpost upper ledge/window and send only 1 Alert or invisible scout to break Surprise."
+                                             },
+                                       "boss_nere":  {
+                                                         "tactics":  "Let Brithvar\u0027s rebels soak the front line, focus Mind Masters from the west high ground so nobody gets tossed into lava, and strip Nere\u0027s psychic shield safely at range.",
+                                                         "id":  "boss_nere",
+                                                         "act":  "Act 1",
+                                                         "boss":  "True Soul Nere \u0026 Grymforge Duergar",
+                                                         "legendary":  "【Honour Legendary: Coerced Regret】Retaliates with heavy Psychic damage \u0026 knockback shields while Duergar Mind Masters dominate party members and shove them into lava.",
+                                                         "tip":  "Kill the Scrying Eye secretly and ally with Elder Brithvar to cut enemies in half! Fight from the west ladder catwalk and beware Nere\u0027s psychic retaliation.",
+                                                         "where":  "Grymforge Cave-In Hall",
+                                                         "dangerLevel":  "High Wipe Risk",
+                                                         "weakness":  "Recruit Elder Brithvar beforehand (after silently killing the Scrying Eye) so half the Duergar rebel and fight WITH you! Strip Nere\u0027s shield with Magic Missile or CC him prone.",
+                                                         "prep":  "Silently shatter/drop the Scrying Eye first, ally with Elder Brithvar, use 2 regular Smokepowder Satchels on the rubble (save Runepowder!), and place casters on the west catwalk."
+                                                     },
+                                       "7":  {
+                                                 "tactics":  "Let Brithvar\u0027s rebels soak the front line, focus Mind Masters from the west high ground so nobody gets tossed into lava, and strip Nere\u0027s psychic shield safely at range.",
+                                                 "id":  "boss_nere",
+                                                 "act":  "Act 1",
+                                                 "boss":  "True Soul Nere \u0026 Grymforge Duergar",
+                                                 "legendary":  "【Honour Legendary: Coerced Regret】Retaliates with heavy Psychic damage \u0026 knockback shields while Duergar Mind Masters dominate party members and shove them into lava.",
+                                                 "tip":  "Kill the Scrying Eye secretly and ally with Elder Brithvar to cut enemies in half! Fight from the west ladder catwalk and beware Nere\u0027s psychic retaliation.",
+                                                 "where":  "Grymforge Cave-In Hall",
+                                                 "dangerLevel":  "High Wipe Risk",
+                                                 "weakness":  "Recruit Elder Brithvar beforehand (after silently killing the Scrying Eye) so half the Duergar rebel and fight WITH you! Strip Nere\u0027s shield with Magic Missile or CC him prone.",
+                                                 "prep":  "Silently shatter/drop the Scrying Eye first, ally with Elder Brithvar, use 2 regular Smokepowder Satchels on the rubble (save Runepowder!), and place casters on the west catwalk."
+                                             },
+                                       "boss_grym":  {
+                                                         "tactics":  "Open the lava valve and pull back/upstairs so Grym walks into lava -\u003e Superheated; have your Throwzerker/Warrior rain light hammers/weapons from the upper cliff for massive gravity bludgeoning damage and zero risk (also earns \"A Grym Fate\" achievement).",
+                                                         "id":  "boss_grym",
+                                                         "act":  "Act 1",
+                                                         "boss":  "Grym (Adamantine Forge)",
+                                                         "legendary":  "Completely IMMUNE to all damage unless Superheated in lava (turns Vulnerable to Bludgeoning)! In Honour Mode, gains double movement \u0026 AoE Reverberation knockback on hit; chases the last attacker (Prime Target).",
+                                                         "tip":  "Requires Superheated lava status to lose immunity! Keep 3 heroes safely on the upper stairs raining thrown hammers or Owlbear jumps for a zero-damage Honour kill.",
+                                                         "where":  "Grymforge -\u003e Ancient Forge",
+                                                         "dangerLevel":  "Mechanic Check",
+                                                         "weakness":  "Extreme weakness to high-ground thrown light hammers/junk gravity bludgeoning damage, Owlbear Crushing Flight, or the 150-dmg Forge Hammer.",
+                                                         "prep":  "Keep 3 characters safely on the upper broken stairs; only 1 mobile/Misty Step hero triggers the lava valve \u0026 central anvil lever."
+                                                     },
+                                       "8":  {
+                                                 "tactics":  "Open the lava valve and pull back/upstairs so Grym walks into lava -\u003e Superheated; have your Throwzerker/Warrior rain light hammers/weapons from the upper cliff for massive gravity bludgeoning damage and zero risk (also earns \"A Grym Fate\" achievement).",
+                                                 "id":  "boss_grym",
+                                                 "act":  "Act 1",
+                                                 "boss":  "Grym (Adamantine Forge)",
+                                                 "legendary":  "Completely IMMUNE to all damage unless Superheated in lava (turns Vulnerable to Bludgeoning)! In Honour Mode, gains double movement \u0026 AoE Reverberation knockback on hit; chases the last attacker (Prime Target).",
+                                                 "tip":  "Requires Superheated lava status to lose immunity! Keep 3 heroes safely on the upper stairs raining thrown hammers or Owlbear jumps for a zero-damage Honour kill.",
+                                                 "where":  "Grymforge -\u003e Ancient Forge",
+                                                 "dangerLevel":  "Mechanic Check",
+                                                 "weakness":  "Extreme weakness to high-ground thrown light hammers/junk gravity bludgeoning damage, Owlbear Crushing Flight, or the 150-dmg Forge Hammer.",
+                                                 "prep":  "Keep 3 characters safely on the upper broken stairs; only 1 mobile/Misty Step hero triggers the lava valve \u0026 central anvil lever."
+                                             },
+                                       "boss_inquisitor":  {
+                                                               "tactics":  "Open turn 1 with Throwzerker\u0027s Enraged Throw (auto-Prone) or Monk\u0027s Stunning Strike / Hold Person to strip his legendary reaction, delete the crossbows/adds first, then burst him down.",
+                                                               "id":  "boss_inquisitor",
+                                                               "act":  "Act 1.5",
+                                                               "boss":  "Ch\u0027r\u0027ai W\u0027wargaz (Githyanki Inquisitor)",
+                                                               "legendary":  "【Honour Legendary: Mind-Claw of Tu\u0027narath】Free reaction every round on attack/cast to summon a high-damage psychic sword and stack Mental Fatigue.",
+                                                               "tip":  "Clear the Quartermaster vendor first! Open turn 1 by Proning/Stunning the Inquisitor to cancel his Mind-Claw reactions, then focus him down.",
+                                                               "where":  "Crèche Y\u0027llek Inner Chamber",
+                                                               "dangerLevel":  "Midgame Wall",
+                                                               "weakness":  "Zero immunity to Prone / Stun / Hold Person! Knocking him Prone or Stunning him immediately strips his reaction and shuts down Mind-Claw!",
+                                                               "prep":  "Buy EVERYTHING from Quartermaster Jeera and grab Awakened from the Zaith\u0027isk BEFORE entering! Buff Bless/Elixirs outside."
+                                                           },
+                                       "9":  {
+                                                 "tactics":  "Open turn 1 with Throwzerker\u0027s Enraged Throw (auto-Prone) or Monk\u0027s Stunning Strike / Hold Person to strip his legendary reaction, delete the crossbows/adds first, then burst him down.",
+                                                 "id":  "boss_inquisitor",
+                                                 "act":  "Act 1.5",
+                                                 "boss":  "Ch\u0027r\u0027ai W\u0027wargaz (Githyanki Inquisitor)",
+                                                 "legendary":  "【Honour Legendary: Mind-Claw of Tu\u0027narath】Free reaction every round on attack/cast to summon a high-damage psychic sword and stack Mental Fatigue.",
+                                                 "tip":  "Clear the Quartermaster vendor first! Open turn 1 by Proning/Stunning the Inquisitor to cancel his Mind-Claw reactions, then focus him down.",
+                                                 "where":  "Crèche Y\u0027llek Inner Chamber",
+                                                 "dangerLevel":  "Midgame Wall",
+                                                 "weakness":  "Zero immunity to Prone / Stun / Hold Person! Knocking him Prone or Stunning him immediately strips his reaction and shuts down Mind-Claw!",
+                                                 "prep":  "Buy EVERYTHING from Quartermaster Jeera and grab Awakened from the Zaith\u0027isk BEFORE entering! Buff Bless/Elixirs outside."
+                                             },
+                                       "boss_marcus":  {
+                                                           "tactics":  "Ignore outside horrors on turn 1—pour 100% of burst (Smites, Flurry, Special Arrows) into killing Marcus on turn 1 while keeping Sanctuary/heals on Isobel.",
+                                                           "id":  "boss_marcus",
+                                                           "act":  "Act 2",
+                                                           "boss":  "Flaming Fist Marcus (Last Light Inn)",
+                                                           "legendary":  "Winged Horrors swarm low-AC Isobel—if she drops to 0 HP and is abducted, Last Light\u0027s ward shatters and every Tiefling (Dammon/Rolan/Alfira) dies instantly!",
+                                                           "tip":  "Safest move: skip talking to Isobel completely! If fighting, Sanctuary Isobel before talking and one-turn Marcus.",
+                                                           "where":  "Last Light Inn Upper Balcony",
+                                                           "dangerLevel":  "Campaign Ruiner",
+                                                           "weakness":  "① ULTIMATE SKIP: Never talk to Isobel at all (ambush the Drider or take Moonrise lantern) and this ambush NEVER triggers! ② Weak to high initiative + Sanctuary on Isobel.",
+                                                           "prep":  "If fighting, cast Sanctuary + Mage Armour on Isobel pre-dialogue, barricade doors, and pop Alertness Elixirs."
+                                                       },
+                                       "10":  {
+                                                  "tactics":  "Ignore outside horrors on turn 1—pour 100% of burst (Smites, Flurry, Special Arrows) into killing Marcus on turn 1 while keeping Sanctuary/heals on Isobel.",
+                                                  "id":  "boss_marcus",
+                                                  "act":  "Act 2",
+                                                  "boss":  "Flaming Fist Marcus (Last Light Inn)",
+                                                  "legendary":  "Winged Horrors swarm low-AC Isobel—if she drops to 0 HP and is abducted, Last Light\u0027s ward shatters and every Tiefling (Dammon/Rolan/Alfira) dies instantly!",
+                                                  "tip":  "Safest move: skip talking to Isobel completely! If fighting, Sanctuary Isobel before talking and one-turn Marcus.",
+                                                  "where":  "Last Light Inn Upper Balcony",
+                                                  "dangerLevel":  "Campaign Ruiner",
+                                                  "weakness":  "① ULTIMATE SKIP: Never talk to Isobel at all (ambush the Drider or take Moonrise lantern) and this ambush NEVER triggers! ② Weak to high initiative + Sanctuary on Isobel.",
+                                                  "prep":  "If fighting, cast Sanctuary + Mage Armour on Isobel pre-dialogue, barricade doors, and pop Alertness Elixirs."
+                                              },
+                                       "boss_thorms_trio":  {
+                                                                "tactics":  "Persuade Gerringothe to surrender her gold \u0026 self-destruct (or toss her off the roof), out-drink/boast Thisobald until he bursts, and convince Malus\u0027s nurses \u0026 Malus himself to demonstrate surgery on themselves.",
+                                                                "id":  "boss_thorms_trio",
+                                                                "act":  "Act 2",
+                                                                "boss":  "Reithwin Thorm Trio (Gerringothe / Thisobald / Malus)",
+                                                                "legendary":  "Gerringothe scales lethal damage off your carried gold; Thisobald resists nearly all physical hits; Malus has 4 blinding nurses.",
+                                                                "tip":  "Stash your gold in camp before Tollhouse! Use Guidance + Eagle\u0027s Splendour on your Face to dialogue-kill all three zero-combat.",
+                                                                "where":  "Tollhouse / Waning Moon / House of Healing",
+                                                                "dangerLevel":  "Dialogue Kills",
+                                                                "weakness":  "All three explode instantly if you pass 3 consecutive Charisma/Dialogue checks!",
+                                                                "prep":  "Send ALL party gold to Camp Chest before approaching Gerringothe; stack Guidance + Enhance Ability (Eagle\u0027s Splendour) + Inspiration on your party face."
+                                                            },
+                                       "11":  {
+                                                  "tactics":  "Persuade Gerringothe to surrender her gold \u0026 self-destruct (or toss her off the roof), out-drink/boast Thisobald until he bursts, and convince Malus\u0027s nurses \u0026 Malus himself to demonstrate surgery on themselves.",
+                                                  "id":  "boss_thorms_trio",
+                                                  "act":  "Act 2",
+                                                  "boss":  "Reithwin Thorm Trio (Gerringothe / Thisobald / Malus)",
+                                                  "legendary":  "Gerringothe scales lethal damage off your carried gold; Thisobald resists nearly all physical hits; Malus has 4 blinding nurses.",
+                                                  "tip":  "Stash your gold in camp before Tollhouse! Use Guidance + Eagle\u0027s Splendour on your Face to dialogue-kill all three zero-combat.",
+                                                  "where":  "Tollhouse / Waning Moon / House of Healing",
+                                                  "dangerLevel":  "Dialogue Kills",
+                                                  "weakness":  "All three explode instantly if you pass 3 consecutive Charisma/Dialogue checks!",
+                                                  "prep":  "Send ALL party gold to Camp Chest before approaching Gerringothe; stack Guidance + Enhance Ability (Eagle\u0027s Splendour) + Inspiration on your party face."
+                                              },
+                                       "boss_balthazar":  {
+                                                              "tactics":  "Drop Silence directly on Balthazar inside his vault and burst him down turn 1–2 so the Shadowfell Pool is 100% empty later.",
+                                                              "id":  "boss_balthazar",
+                                                              "act":  "Act 2",
+                                                              "boss":  "Balthazar (Gauntlet Vault vs Shadowfell)",
+                                                              "legendary":  "Waiting until the Shadowfell Pit spawns 20+ skeletons and big Hulks that easily shove casters into the void.",
+                                                              "tip":  "Kill him in his Gauntlet study BEFORE entering the Shadowfell! Drop Silence on him (and waste Flesh\u0027s Bell earlier) to skip the 20-skeleton shove fest.",
+                                                              "where":  "Kill inside his Gauntlet Vault! NEVER wait for Shadowfell!",
+                                                              "dangerLevel":  "Extreme Wipe Risk",
+                                                              "weakness":  "Inside his Gauntlet Vault office, he hasn\u0027t raised the horde yet—and Silence / Counterspell cripples his Cloudkill \u0026 Necromancy.",
+                                                              "prep":  "First persuade him to lend you Flesh\u0027s Bell (get Flesh killed outside!), then lock/choke his vault door and prepare Silence + Counterspell."
+                                                          },
+                                       "12":  {
+                                                  "tactics":  "Drop Silence directly on Balthazar inside his vault and burst him down turn 1–2 so the Shadowfell Pool is 100% empty later.",
+                                                  "id":  "boss_balthazar",
+                                                  "act":  "Act 2",
+                                                  "boss":  "Balthazar (Gauntlet Vault vs Shadowfell)",
+                                                  "legendary":  "Waiting until the Shadowfell Pit spawns 20+ skeletons and big Hulks that easily shove casters into the void.",
+                                                  "tip":  "Kill him in his Gauntlet study BEFORE entering the Shadowfell! Drop Silence on him (and waste Flesh\u0027s Bell earlier) to skip the 20-skeleton shove fest.",
+                                                  "where":  "Kill inside his Gauntlet Vault! NEVER wait for Shadowfell!",
+                                                  "dangerLevel":  "Extreme Wipe Risk",
+                                                  "weakness":  "Inside his Gauntlet Vault office, he hasn\u0027t raised the horde yet—and Silence / Counterspell cripples his Cloudkill \u0026 Necromancy.",
+                                                  "prep":  "First persuade him to lend you Flesh\u0027s Bell (get Flesh killed outside!), then lock/choke his vault door and prepare Silence + Counterspell."
+                                              },
+                                       "boss_myrkul":  {
+                                                           "tactics":  "Turn 1: Invisible hero frees Aylin immediately -\u003e drop Darkness/Hunger of Hadar onto Myrkul -\u003e burst down the Mind Flayer on the right ledge first (prevents Mind Control!) -\u003e keep adds/eggs cleared and burst Myrkul from outside the Bone Chill pit.",
+                                                           "id":  "boss_myrkul",
+                                                           "act":  "Act 2",
+                                                           "boss":  "Ketheric Thorm \u0026 Apostle of Myrkul",
+                                                           "legendary":  "【Honour Legendary: Gaze of the Dead】Retaliates on first hit per turn with massive necrotic damage \u0026 Frighten; permanent Bone Chill anti-heal aura on platform; eats Necromite eggs to heal!",
+                                                           "tip":  "Invisible-park beside Dame Aylin to free her Turn 1, drop Darkness/Hunger of Hadar on Myrkul to blind him, nuke the Mind Flayer first, and stay out of the Bone Chill pit.",
+                                                           "where":  "Moonrise Roof -\u003e Mind Flayer Colony Pit",
+                                                           "dangerLevel":  "Act 2 Gatekeeper",
+                                                           "weakness":  "MUST free Dame Aylin first to break invulnerability! Very weak to Darkness / Hunger of Hadar (blinds Myrkul, stopping melee sweeps and crippling retaliation!) and Disarming (Heat Metal / Command: Drop).",
+                                                           "prep":  "Do NOT dialogue-skip Phase 1 Ketheric (it makes cleaning adds harder!). Before talking, sneak/invisible-park a fast hero beside Dame Aylin; pack Darkness, Hunger of Hadar, Wet + Lightning/Cold, and Doom Hammer/Bone Chill."
+                                                       },
+                                       "13":  {
+                                                  "tactics":  "Turn 1: Invisible hero frees Aylin immediately -\u003e drop Darkness/Hunger of Hadar onto Myrkul -\u003e burst down the Mind Flayer on the right ledge first (prevents Mind Control!) -\u003e keep adds/eggs cleared and burst Myrkul from outside the Bone Chill pit.",
+                                                  "id":  "boss_myrkul",
+                                                  "act":  "Act 2",
+                                                  "boss":  "Ketheric Thorm \u0026 Apostle of Myrkul",
+                                                  "legendary":  "【Honour Legendary: Gaze of the Dead】Retaliates on first hit per turn with massive necrotic damage \u0026 Frighten; permanent Bone Chill anti-heal aura on platform; eats Necromite eggs to heal!",
+                                                  "tip":  "Invisible-park beside Dame Aylin to free her Turn 1, drop Darkness/Hunger of Hadar on Myrkul to blind him, nuke the Mind Flayer first, and stay out of the Bone Chill pit.",
+                                                  "where":  "Moonrise Roof -\u003e Mind Flayer Colony Pit",
+                                                  "dangerLevel":  "Act 2 Gatekeeper",
+                                                  "weakness":  "MUST free Dame Aylin first to break invulnerability! Very weak to Darkness / Hunger of Hadar (blinds Myrkul, stopping melee sweeps and crippling retaliation!) and Disarming (Heat Metal / Command: Drop).",
+                                                  "prep":  "Do NOT dialogue-skip Phase 1 Ketheric (it makes cleaning adds harder!). Before talking, sneak/invisible-park a fast hero beside Dame Aylin; pack Darkness, Hunger of Hadar, Wet + Lightning/Cold, and Doom Hammer/Bone Chill."
+                                              },
+                                       "boss_cazador":  {
+                                                            "tactics":  "Open from range by casting Daylight on the center weapon/Cazador, choke the narrow stone stairs with Wall of Blades/Ice Storm/Hadar, park summons on ritual circles, and melt him down safely.",
+                                                            "id":  "boss_cazador",
+                                                            "act":  "Act 3",
+                                                            "boss":  "Cazador Szarr (Ritual Chamber)",
+                                                            "legendary":  "【Honour Legendary: Swarming Bats】Punishes close approach with piercing/lightning bursts + knockback; bringing Astarion onto the stairs auto-captures him into the 3-turn Ascension ritual!",
+                                                            "tip":  "Park Astarion far up the stairs before initiating! Cast Daylight from afar to strip mist/regen, choke the stairs, and occupy ritual runes.",
+                                                            "where":  "Lower City Szarr Palace Dungeon",
+                                                            "dangerLevel":  "Extreme Wipe Risk",
+                                                            "weakness":  "Trivialized by Daylight (cancels mist form/regeneration and burns 20 radiant/turn) + standing characters/summons on the glowing ritual runes to strip his buffs.",
+                                                            "prep":  "Prepare Daylight; leave Astarion ungrouped far up the top stairs outside cutscene vision (he can still walk down after Cazador enters his coffin!)."
+                                                        },
+                                       "14":  {
+                                                  "tactics":  "Open from range by casting Daylight on the center weapon/Cazador, choke the narrow stone stairs with Wall of Blades/Ice Storm/Hadar, park summons on ritual circles, and melt him down safely.",
+                                                  "id":  "boss_cazador",
+                                                  "act":  "Act 3",
+                                                  "boss":  "Cazador Szarr (Ritual Chamber)",
+                                                  "legendary":  "【Honour Legendary: Swarming Bats】Punishes close approach with piercing/lightning bursts + knockback; bringing Astarion onto the stairs auto-captures him into the 3-turn Ascension ritual!",
+                                                  "tip":  "Park Astarion far up the stairs before initiating! Cast Daylight from afar to strip mist/regen, choke the stairs, and occupy ritual runes.",
+                                                  "where":  "Lower City Szarr Palace Dungeon",
+                                                  "dangerLevel":  "Extreme Wipe Risk",
+                                                  "weakness":  "Trivialized by Daylight (cancels mist form/regeneration and burns 20 radiant/turn) + standing characters/summons on the glowing ritual runes to strip his buffs.",
+                                                  "prep":  "Prepare Daylight; leave Astarion ungrouped far up the top stairs outside cutscene vision (he can still walk down after Cazador enters his coffin!)."
+                                              },
+                                       "boss_gortash":  {
+                                                            "tactics":  "Aggro from the doorway and pull Gortash outside onto the open-air terrace/ramparts so you never eat room wall-traps or grenades—or Globe of Invulnerability + burn him down turn 1.",
+                                                            "id":  "boss_gortash",
+                                                            "act":  "Act 3",
+                                                            "boss":  "Enver Gortash (Wyrm\u0027s Rock Top Floor)",
+                                                            "legendary":  "Wall-mounted Incinerator/Grenade traps + Bane\u0027s Avatar shield; fighting before destroying the Steel Watch Foundry brings multiple Steel Watchers into the hall!",
+                                                            "tip":  "Disable the Steel Watch Foundry first! Never fight inside his trap-lined room—pull him outside onto the open terrace and focus him down.",
+                                                            "where":  "Wyrm\u0027s Rock Audience Hall Top Floor",
+                                                            "dangerLevel":  "Trap Ambush",
+                                                            "weakness":  "Once the Foundry is destroyed, his guard is tiny; walking back onto the outdoor balcony pulls him completely away from all wall traps!",
+                                                            "prep":  "STRICT ORDER: Save Iron Throne first -\u003e Destroy Steel Watch Foundry -\u003e THEN climb Wyrm\u0027s Rock!"
+                                                        },
+                                       "15":  {
+                                                  "tactics":  "Aggro from the doorway and pull Gortash outside onto the open-air terrace/ramparts so you never eat room wall-traps or grenades—or Globe of Invulnerability + burn him down turn 1.",
+                                                  "id":  "boss_gortash",
+                                                  "act":  "Act 3",
+                                                  "boss":  "Enver Gortash (Wyrm\u0027s Rock Top Floor)",
+                                                  "legendary":  "Wall-mounted Incinerator/Grenade traps + Bane\u0027s Avatar shield; fighting before destroying the Steel Watch Foundry brings multiple Steel Watchers into the hall!",
+                                                  "tip":  "Disable the Steel Watch Foundry first! Never fight inside his trap-lined room—pull him outside onto the open terrace and focus him down.",
+                                                  "where":  "Wyrm\u0027s Rock Audience Hall Top Floor",
+                                                  "dangerLevel":  "Trap Ambush",
+                                                  "weakness":  "Once the Foundry is destroyed, his guard is tiny; walking back onto the outdoor balcony pulls him completely away from all wall traps!",
+                                                  "prep":  "STRICT ORDER: Save Iron Throne first -\u003e Destroy Steel Watch Foundry -\u003e THEN climb Wyrm\u0027s Rock!"
+                                              },
+                                       "boss_orin":  {
+                                                         "tactics":  "Standard party: pass Persuasion to save hostage -\u003e peel all 12 Unstoppable stacks immediately with upcast Magic Missile -\u003e one-round her with Bhaalist/Smite/Flurry burst before stacks refresh.",
+                                                         "id":  "boss_orin",
+                                                         "act":  "Act 3",
+                                                         "boss":  "Orin the Red (Bhaal\u0027s Temple)",
+                                                         "legendary":  "Standard run refreshes **12 stacks of Unstoppable every turn** (reducing every hit to 1 damage until 12 hits peel it!) + Sanguine Lash retaliation; Dark Urge gets a **pure 1v1 duel with ZERO Unstoppable stacks**!",
+                                                         "tip":  "Standard run has 12 Unstoppable stacks every turn—peel immediately with upcast Magic Missile (or knock chanting cultists off edges), never push Orin into the chasm! Dark Urge gets an easy 1v1.",
+                                                         "where":  "Undercity Temple of Bhaal",
+                                                         "dangerLevel":  "12-Stack Shield",
+                                                         "weakness":  "Upcast Magic Missile / Artistry of War / Scorching Ray strips all 12 stacks in one action, OR Thunderwave/Roaring Thunder arrows knock chanting Sanctuary cultists into the chasm (do NOT push Orin into the chasm or you lose her Netherstone/weapons!).",
+                                                         "prep":  "Pack upcast Magic Missile / Scorching Ray scrolls; Dark Urge prepares Hold Monster/crit gear for clean 1v1; persuade Orin to spare the altar victim first."
+                                                     },
+                                       "16":  {
+                                                  "tactics":  "Standard party: pass Persuasion to save hostage -\u003e peel all 12 Unstoppable stacks immediately with upcast Magic Missile -\u003e one-round her with Bhaalist/Smite/Flurry burst before stacks refresh.",
+                                                  "id":  "boss_orin",
+                                                  "act":  "Act 3",
+                                                  "boss":  "Orin the Red (Bhaal\u0027s Temple)",
+                                                  "legendary":  "Standard run refreshes **12 stacks of Unstoppable every turn** (reducing every hit to 1 damage until 12 hits peel it!) + Sanguine Lash retaliation; Dark Urge gets a **pure 1v1 duel with ZERO Unstoppable stacks**!",
+                                                  "tip":  "Standard run has 12 Unstoppable stacks every turn—peel immediately with upcast Magic Missile (or knock chanting cultists off edges), never push Orin into the chasm! Dark Urge gets an easy 1v1.",
+                                                  "where":  "Undercity Temple of Bhaal",
+                                                  "dangerLevel":  "12-Stack Shield",
+                                                  "weakness":  "Upcast Magic Missile / Artistry of War / Scorching Ray strips all 12 stacks in one action, OR Thunderwave/Roaring Thunder arrows knock chanting Sanctuary cultists into the chasm (do NOT push Orin into the chasm or you lose her Netherstone/weapons!).",
+                                                  "prep":  "Pack upcast Magic Missile / Scorching Ray scrolls; Dark Urge prepares Hold Monster/crit gear for clean 1v1; persuade Orin to spare the altar victim first."
+                                              },
+                                       "boss_viconia_titan":  {
+                                                                  "tactics":  "House of Grief: pull enemies back up the entrance stairs through overlapping Hadar + Wall of Fire + Ice Storm. Titan: nuke little Watchers first, shelter the squad inside Globe of Invulnerability, and melt the Wet Titan with Lightning.",
+                                                                  "id":  "boss_viconia_titan",
+                                                                  "act":  "Act 3",
+                                                                  "boss":  "Viconia (House of Grief) \u0026 Steel Watch Titan",
+                                                                  "legendary":  "House of Grief swarms 20+ Sharrans spamming Darkness \u0026 Radiant Retort shields; Steel Watch Titan uses Hellfire Missiles + defensive barrier.",
+                                                                  "tip":  "Never stand in the middle of House of Grief—funnel all 20 Sharrans up the stairs through AoE hazards! Fight the Steel Watch Titan inside Globe of Invulnerability with Wet + Lightning.",
+                                                                  "where":  "House of Grief Cloister / Steel Watch Foundry Basement",
+                                                                  "dangerLevel":  "Double AoE Gauntlet",
+                                                                  "weakness":  "House of Grief enemies funnel up ONE long narrow staircase perfect for layered AoE choke points; Titan is weak to Wet + Lightning inside a Globe of Invulnerability!",
+                                                                  "prep":  "Equip Eversight Ring / Blindness immunity for Sharrans; bring Create Water + Chain Lightning + Globe of Invulnerability scrolls for the Titan."
+                                                              },
+                                       "17":  {
+                                                  "tactics":  "House of Grief: pull enemies back up the entrance stairs through overlapping Hadar + Wall of Fire + Ice Storm. Titan: nuke little Watchers first, shelter the squad inside Globe of Invulnerability, and melt the Wet Titan with Lightning.",
+                                                  "id":  "boss_viconia_titan",
+                                                  "act":  "Act 3",
+                                                  "boss":  "Viconia (House of Grief) \u0026 Steel Watch Titan",
+                                                  "legendary":  "House of Grief swarms 20+ Sharrans spamming Darkness \u0026 Radiant Retort shields; Steel Watch Titan uses Hellfire Missiles + defensive barrier.",
+                                                  "tip":  "Never stand in the middle of House of Grief—funnel all 20 Sharrans up the stairs through AoE hazards! Fight the Steel Watch Titan inside Globe of Invulnerability with Wet + Lightning.",
+                                                  "where":  "House of Grief Cloister / Steel Watch Foundry Basement",
+                                                  "dangerLevel":  "Double AoE Gauntlet",
+                                                  "weakness":  "House of Grief enemies funnel up ONE long narrow staircase perfect for layered AoE choke points; Titan is weak to Wet + Lightning inside a Globe of Invulnerability!",
+                                                  "prep":  "Equip Eversight Ring / Blindness immunity for Sharrans; bring Create Water + Chain Lightning + Globe of Invulnerability scrolls for the Titan."
+                                              },
+                                       "boss_ansur":  {
+                                                          "tactics":  "Spread out for breath attacks; whenever Ansur flies up to charge Stormheart Nova (or hits his 1 HP survival lock), drop Globe of Invulnerability and stack the entire party inside—shoot him mid-air for the \"Crash Landing\" achievement!",
+                                                          "id":  "boss_ansur",
+                                                          "act":  "Act 3",
+                                                          "boss":  "Ansur (The Wyrmway)",
+                                                          "legendary":  "COMPLETELY IMMUNE to Lightning \u0026 Poison! Flies up at half HP and 1 HP (survives lethal damage once!) charging a 2-turn full-arena 100+ damage **Stormheart Nova** that often hits right through crystal pillars!",
+                                                          "tip":  "Ansur is IMMUNE to Lightning! Bring 2–3 Globe of Invulnerability scrolls + Lightning Resist Elixirs; stand inside Globe whenever he flies up to charge Stormheart Nova.",
+                                                          "where":  "Wyrm\u0027s Rock Prison Dragon Sanctum",
+                                                          "dangerLevel":  "Total Wipe Nova",
+                                                          "weakness":  "Vulnerable to Force (Artistry of War/Magic Missile), Radiant, Piercing, and Cold; **Globe of Invulnerability completely negates Stormheart Nova (0 damage)!**",
+                                                          "prep":  "Drink Lightning Resistance Elixirs on everyone; pack 2–3 Globe of Invulnerability scrolls; bench Chain Lightning on Storm Sorcerers and prep Artistry of War / Disintegrate / Cold."
+                                                      },
+                                       "18":  {
+                                                  "tactics":  "Spread out for breath attacks; whenever Ansur flies up to charge Stormheart Nova (or hits his 1 HP survival lock), drop Globe of Invulnerability and stack the entire party inside—shoot him mid-air for the \"Crash Landing\" achievement!",
+                                                  "id":  "boss_ansur",
+                                                  "act":  "Act 3",
+                                                  "boss":  "Ansur (The Wyrmway)",
+                                                  "legendary":  "COMPLETELY IMMUNE to Lightning \u0026 Poison! Flies up at half HP and 1 HP (survives lethal damage once!) charging a 2-turn full-arena 100+ damage **Stormheart Nova** that often hits right through crystal pillars!",
+                                                  "tip":  "Ansur is IMMUNE to Lightning! Bring 2–3 Globe of Invulnerability scrolls + Lightning Resist Elixirs; stand inside Globe whenever he flies up to charge Stormheart Nova.",
+                                                  "where":  "Wyrm\u0027s Rock Prison Dragon Sanctum",
+                                                  "dangerLevel":  "Total Wipe Nova",
+                                                  "weakness":  "Vulnerable to Force (Artistry of War/Magic Missile), Radiant, Piercing, and Cold; **Globe of Invulnerability completely negates Stormheart Nova (0 damage)!**",
+                                                  "prep":  "Drink Lightning Resistance Elixirs on everyone; pack 2–3 Globe of Invulnerability scrolls; bench Chain Lightning on Storm Sorcerers and prep Artistry of War / Disintegrate / Cold."
+                                              },
+                                       "boss_raphael":  {
+                                                            "tactics":  "Put a Globe of Invulnerability up turn 1, keep Hope inside Globe to cast her healing Divine Intervention (NEVER offensive Radiant Divine Intervention!), lock Raphael with Otto\u0027s/Hold Monster, shatter the 4 pillars, and burn him without triggering Radiant Retort.",
+                                                            "id":  "boss_raphael",
+                                                            "act":  "Act 3",
+                                                            "boss":  "Raphael (House of Hope)",
+                                                            "legendary":  "Four Soul Pillars power up Raphael while Cambions \u0026 Raphael carry **Fleeting Protection (Radiant Retort)**—dealing Radiant damage (even Divine Smite or Hope\u0027s offensive Divine Intervention!) rebounds **double Fire damage** that instantly one-shots Paladins \u0026 Hope!",
+                                                            "tip":  "DEADLY TRAP: Raphael \u0026 Cambions reflect double Fire damage on ANY Radiant hit! Never cast Hope\u0027s offensive Radiant Divine Intervention, use Boudoir faucets pre-fight, and lock Raphael with Otto\u0027s/Hold Monster inside Globe.",
+                                                            "where":  "House of Hope Main Foyer",
+                                                            "dangerLevel":  "Radiant Retort Trap",
+                                                            "weakness":  "Zero initial save against Otto\u0027s Irresistible Dance (locks him dancing turn 1!) and vulnerable to 10-stack Acuity Hold Monster / Prone / Stun; Pillars die fast to Force/Bludgeoning/Runepowder barrels.",
+                                                            "prep":  "Use the Boudoir Restoration Faucet right before entering the foyer! Carry Runepowder/Smokepowder barrels for pillars, Otto\u0027s Irresistible Dance, and 2+ Globe of Invulnerability scrolls."
+                                                        },
+                                       "19":  {
+                                                  "tactics":  "Put a Globe of Invulnerability up turn 1, keep Hope inside Globe to cast her healing Divine Intervention (NEVER offensive Radiant Divine Intervention!), lock Raphael with Otto\u0027s/Hold Monster, shatter the 4 pillars, and burn him without triggering Radiant Retort.",
+                                                  "id":  "boss_raphael",
+                                                  "act":  "Act 3",
+                                                  "boss":  "Raphael (House of Hope)",
+                                                  "legendary":  "Four Soul Pillars power up Raphael while Cambions \u0026 Raphael carry **Fleeting Protection (Radiant Retort)**—dealing Radiant damage (even Divine Smite or Hope\u0027s offensive Divine Intervention!) rebounds **double Fire damage** that instantly one-shots Paladins \u0026 Hope!",
+                                                  "tip":  "DEADLY TRAP: Raphael \u0026 Cambions reflect double Fire damage on ANY Radiant hit! Never cast Hope\u0027s offensive Radiant Divine Intervention, use Boudoir faucets pre-fight, and lock Raphael with Otto\u0027s/Hold Monster inside Globe.",
+                                                  "where":  "House of Hope Main Foyer",
+                                                  "dangerLevel":  "Radiant Retort Trap",
+                                                  "weakness":  "Zero initial save against Otto\u0027s Irresistible Dance (locks him dancing turn 1!) and vulnerable to 10-stack Acuity Hold Monster / Prone / Stun; Pillars die fast to Force/Bludgeoning/Runepowder barrels.",
+                                                  "prep":  "Use the Boudoir Restoration Faucet right before entering the foyer! Carry Runepowder/Smokepowder barrels for pillars, Otto\u0027s Irresistible Dance, and 2+ Globe of Invulnerability scrolls."
+                                              },
+                                       "boss_netherbrain":  {
+                                                                "tactics":  "Don\u0027t slug it out in the courtyard center! Pop Speed/Fly/Invisibility + summon ALL allies as decoys, rush a side walkway to the Crown, drop Globe of Invulnerability around the Netherstone wielder to safely channel Karsus\u0027 Compulsion -\u003e enter portal together, shelter inside Globe, and 1-round the Brain with mixed damage types!",
+                                                                "id":  "boss_netherbrain",
+                                                                "act":  "Finale",
+                                                                "boss":  "The Netherbrain (High Hall \u0026 Crown)",
+                                                                "legendary":  "Artillery bombardments, Red Dragon, Mind Flayer Arcanists spamming Stun/Dominate outside; inside, platforms shatter on countdown AND Honour Mode grants **Aegis of the Absolute**—making the Brain IMMUNE next turn to every damage type it took this turn!",
+                                                                "tip":  "Skip mid-field slugfests—flood decoys, fly/dash to the Crown, shield the channeler inside Globe of Invulnerability; inside the Brain, carry 3–4 damage types to beat Aegis immunity and stand on Globe-protected platforms.",
+                                                                "where":  "High Hall Courtyard -\u003e Brain Stem -\u003e Netherbrain Arena",
+                                                                "dangerLevel":  "Final Honour Test",
+                                                                "weakness":  "Globe of Invulnerability protects the Karsus\u0027 Compulsion channeler outside AND prevents inside platforms from shattering underneath you! Bring 3–4 distinct damage types to burst it down in 1 turn.",
+                                                                "prep":  "Before boarding Morphic Pool boat: pack 4+ Globe of Invulnerability scrolls, Haste/Speed Potions, Longstrider, Orphic Hammer in bag, and ensure your party covers Piercing, Bludgeoning, Force, Lightning/Cold, and Radiant/Fire."
+                                                            },
+                                       "20":  {
+                                                  "tactics":  "Don\u0027t slug it out in the courtyard center! Pop Speed/Fly/Invisibility + summon ALL allies as decoys, rush a side walkway to the Crown, drop Globe of Invulnerability around the Netherstone wielder to safely channel Karsus\u0027 Compulsion -\u003e enter portal together, shelter inside Globe, and 1-round the Brain with mixed damage types!",
+                                                  "id":  "boss_netherbrain",
+                                                  "act":  "Finale",
+                                                  "boss":  "The Netherbrain (High Hall \u0026 Crown)",
+                                                  "legendary":  "Artillery bombardments, Red Dragon, Mind Flayer Arcanists spamming Stun/Dominate outside; inside, platforms shatter on countdown AND Honour Mode grants **Aegis of the Absolute**—making the Brain IMMUNE next turn to every damage type it took this turn!",
+                                                  "tip":  "Skip mid-field slugfests—flood decoys, fly/dash to the Crown, shield the channeler inside Globe of Invulnerability; inside the Brain, carry 3–4 damage types to beat Aegis immunity and stand on Globe-protected platforms.",
+                                                  "where":  "High Hall Courtyard -\u003e Brain Stem -\u003e Netherbrain Arena",
+                                                  "dangerLevel":  "Final Honour Test",
+                                                  "weakness":  "Globe of Invulnerability protects the Karsus\u0027 Compulsion channeler outside AND prevents inside platforms from shattering underneath you! Bring 3–4 distinct damage types to burst it down in 1 turn.",
+                                                  "prep":  "Before boarding Morphic Pool boat: pack 4+ Globe of Invulnerability scrolls, Haste/Speed Potions, Longstrider, Orphic Hammer in bag, and ensure your party covers Piercing, Bludgeoning, Force, Lightning/Cold, and Radiant/Fire."
+                                              }
+                                   },
+                      "fatalChoices":  {
+                                           "fatal_mindflayer_beach":  {
+                                                                          "consequence":  "The Mind Flayer wakes up and devours your brain -\u003e instant Game Over (ends Honour run!).",
+                                                                          "act":  "Act 1",
+                                                                          "danger":  "Leaning in to kiss it (\"Submit to the feeling - lean in...\") or failing the Wisdom saves.",
+                                                                          "where":  "Crash Site Beach (X: 258, Y: 315)",
+                                                                          "safeWay":  "Resist the compulsion and execute it from safe distance.",
+                                                                          "who":  "Ravaged Beach · Dying Mind Flayer"
+                                                                      },
+                                           "fatal_laezel_knife":  {
+                                                                      "consequence":  "She kills you and herself -\u003e instant party-wipe Game Over.",
+                                                                      "act":  "Act 1",
+                                                                      "danger":  "Surrendering your throat or failing checks when ONLY you and Lae\u0027zel are in the party.",
+                                                                      "where":  "Early Camp Long Rest cutscene",
+                                                                      "safeWay":  "Recruit more companions first and persuade her to stand down.",
+                                                                      "who":  "Early Wilderness Camp · Lae\u0027zel Knife Night"
+                                                                  },
+                                           "fatal_philomeen_barrel":  {
+                                                                          "consequence":  "Detonates the 10d8+40 Runepowder Barrel (18m radius) -\u003e instant party wipe / Game Over!",
+                                                                          "act":  "Act 1",
+                                                                          "danger":  "Provoking her with \"I don\u0027t care. Go on, blow us up\" or walking in with open flame/torches.",
+                                                                          "where":  "Upper West Chamber in Grymforge",
+                                                                          "safeWay":  "Calmly persuade her for the small vial (stealth-steal the barrel from behind with another companion) and extinguish torches.",
+                                                                          "who":  "Grymforge · Philomeen (Runepowder Barrel)"
+                                                                      },
+                                           "fatal_lathander_trap":  {
+                                                                        "consequence":  "Solar Lance annihilates the monastery on turn 4 -\u003e unrecoverable Game Over.",
+                                                                        "act":  "Act 1.5",
+                                                                        "danger":  "Pulling the mace WITHOUT inserting the Dawnmaster\u0027s Crest and failing to break the crystals or flee within 4 turns.",
+                                                                        "where":  "Secret Vault behind Crèche Inquisitor Room",
+                                                                        "safeWay":  "Fetch the Dawnmaster\u0027s Crest from the monastery roof puzzle first (or smash all 4 power crystals / Misty Step out within 4 turns).",
+                                                                        "who":  "Rosymorn Monastery · Pulling Blood of Lathander Unarmed"
+                                                                    },
+                                           "fatal_vlaakith_wish":  {
+                                                                       "consequence":  "Vlaakith casts 9th-level WISH (\"I wish you to end\") -\u003e ignores HP \u0026 saves, instant whole-party Game Over!",
+                                                                       "act":  "Act 1.5",
+                                                                       "danger":  "Repeatedly mocking/challenging her godhood (\"If you\u0027re so powerful, why don\u0027t you do it yourself?\" / failed Shadowheart Detect Thoughts).",
+                                                                       "where":  "Crèche Inquisitor\u0027s Chamber",
+                                                                       "safeWay":  "Comply verbally and enter the Astral Prism peacefully—you can still spare the Guardian once inside.",
+                                                                       "who":  "Queen Vlaakith Projection (Crèche Y\u0027llek) — #1 Dialogue Wipe"
+                                                                   },
+                                           "fatal_act2_backtrack":  {
+                                                                        "consequence":  "The Emperor drops protection -\u003e instant ceremorphosis Game Over.",
+                                                                        "act":  "Act 2",
+                                                                        "danger":  "Repeatedly ignoring the Guardian\u0027s warnings to return to Act 1 regions or losing Shadow Curse protection.",
+                                                                        "where":  "Act 2 Shadow-Cursed Lands -\u003e Act 1 Transitions",
+                                                                        "safeWay":  "Heed the Guardian\u0027s warnings (you can safely revisit Act 1/Crèche before entering the Shadowfell Pool, just not after hard-locks).",
+                                                                        "who":  "Forcing Backtrack to Act 1 / Losing Shadow Protection"
+                                                                    },
+                                           "fatal_gale_orb":  {
+                                                                  "consequence":  "①② Instant catastrophic Game Over; ③ Act 2 Colony detonation counts only as an early ending and DOES NOT award Honour Mode Golden Dice!",
+                                                                  "act":  "Act 2",
+                                                                  "danger":  "① Leaving Gale dead across 2+ consecutive Long Rests; ② Using Orb Blast outside Act 3; ③ Detonating Gale in Act 2 Colony.",
+                                                                  "where":  "Any Camp / Mind Flayer Colony (Act 2)",
+                                                                  "safeWay":  "Revive Gale promptly (his pouch grants a True Resurrection scroll). For Honour Mode, save Gale\u0027s sacrifice strictly for climbing the Act 3 Brain Stem!",
+                                                                  "who":  "Gale\u0027s Netherese Orb (Early Detonation \u0026 Unrevived Rests)"
+                                                              },
+                                           "fatal_mizora_wyll_origin":  {
+                                                                            "consequence":  "Pact backlash drags Wyll\u0027s soul to Avernus -\u003e instant Game Over!",
+                                                                            "act":  "Act 2",
+                                                                            "danger":  "Playing as Origin Wyll and choosing to annihilate Mizora inside her pod.",
+                                                                            "where":  "Act 2 Mind Flayer Colony",
+                                                                            "safeWay":  "Release Mizora to survive (and persuade her for the Infernal Rapier).",
+                                                                            "who":  "Mind Flayer Colony · Mizora Pod (Wyll Origin Only)"
+                                                                        },
+                                           "fatal_intermezzo_emperor":  {
+                                                                            "consequence":  "Netherbrain regains control -\u003e instant ceremorphosis Game Over!",
+                                                                            "act":  "Act 2",
+                                                                            "danger":  "① Failing to enter the Astral Portal within 3 turns; ② Attacking the Emperor out of dialogue inside the Prism; ③ Letting Gith monks kill the Emperor.",
+                                                                            "where":  "Wyrm\u0027s Lookout Camp Ambush",
+                                                                            "safeWay":  "Dash/Misty Step into the portal within 3 turns and help the Emperor defeat the monks (wait until Act 3 Morphic Pool with the Orphic Hammer if freeing Orpheus).",
+                                                                            "who":  "Act 2-\u003e3 Transition · 3-Turn Astral Portal \u0026 Prematurely Attacking Emperor"
+                                                                        },
+                                           "fatal_haarlep_soul":  {
+                                                                      "consequence":  "Haarlep permanently consumes your soul -\u003e irreversible Game Over!",
+                                                                      "act":  "Act 3",
+                                                                      "danger":  "Surrendering BOTH your body AND your mind/soul to Haarlep.",
+                                                                      "where":  "House of Hope Boudoir",
+                                                                      "safeWay":  "Never surrender your mind/soul (only body if fooling around, or just fight Haarlep for Helldusk Gloves).",
+                                                                      "who":  "House of Hope · Haarlep\u0027s Game"
+                                                                  },
+                                           "fatal_netherbrain_checkmate":  {
+                                                                               "consequence":  "Checkmate softlock -\u003e instant Absolute thrall Game Over!",
+                                                                               "act":  "Act 3",
+                                                                               "danger":  "① Forcing the Emperor out / refusing Raphael without carrying the Orphic Hammer in your inventory; ② Losing/destroying any Netherstone; ③ Running out of turns inside the Netherbrain.",
+                                                                               "where":  "Morphic Pool -\u003e Final Astral Prism \u0026 Brain Platform",
+                                                                               "safeWay":  "Triple-check that the Orphic Hammer and all 3 Netherstones are in your party\u0027s active inventory before boarding the Morphic Pool boat!",
+                                                                               "who":  "Final Astral Prism · Driving Off Emperor Without Orphic Hammer / Losing Netherstones"
+                                                                           }
+                                       }
                   },
     "builds":  {
                    "permaMeta":  {

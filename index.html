@@ -9,16 +9,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.5.0"></script>
-  <script src="data/guide_checklist.js?v=2.5.0"></script>
-  <script src="data/builds_db.js?v=2.5.0"></script>
-  <script src="data/quest_guides.js?v=2.5.0"></script>
-  <script src="data/achievements.js?v=2.5.0"></script>
-  <script src="data/maps_meta.js?v=2.5.0"></script>
-  <script src="data/story_romance.js?v=2.5.0"></script>
-  <script src="data/i18n_en.js?v=2.5.0"></script>
-  <script src="data/version.js?v=2.5.0"></script>
-  <script src="data/demo_snapshot.js?v=2.5.0"></script>
+  <script src="data/catalog.js?v=2.6.0"></script>
+  <script src="data/guide_checklist.js?v=2.6.0"></script>
+  <script src="data/builds_db.js?v=2.6.0"></script>
+  <script src="data/quest_guides.js?v=2.6.0"></script>
+  <script src="data/achievements.js?v=2.6.0"></script>
+  <script src="data/maps_meta.js?v=2.6.0"></script>
+  <script src="data/story_romance.js?v=2.6.0"></script>
+  <script src="data/i18n_en.js?v=2.6.0"></script>
+  <script src="data/version.js?v=2.6.0"></script>
+  <script src="data/demo_snapshot.js?v=2.6.0"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -869,18 +869,29 @@
       background: rgba(59, 130, 246, 0.10); border: 1px solid rgba(96, 165, 250, 0.28); color: #bfdbfe;
     }
     .ui-tag {
-      display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px;
-      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex; align-items: center; gap: 3px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 500;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14);
       color: #c5cddc; margin: 0 4px 4px 0; cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
     }
-    .ui-tag:hover {
-      border-color: rgba(212, 167, 84, 0.55);
-      background: rgba(212, 167, 84, 0.12);
-      color: #f6e7c8;
-      transform: translateY(-1px);
-    }
-    .ui-tag.hl { border-color: rgba(212, 167, 84, 0.7); color: #f6d58b; background: rgba(212, 167, 84, 0.16); }
+    .ui-tag:hover { filter: brightness(1.14); transform: translateY(-1px); }
+    .ui-tag.hl { box-shadow: 0 0 0 1px rgba(212, 167, 84, 0.72); border-color: #d4a754 !important; }
+    .ui-tag[data-tone="fire"]    { background: rgba(249, 115, 22, 0.14); border-color: rgba(251, 146, 60, 0.42); color: #fdba74; }
+    .ui-tag[data-tone="storm"]   { background: rgba(56, 189, 248, 0.13); border-color: rgba(56, 189, 248, 0.40); color: #7dd3fc; }
+    .ui-tag[data-tone="arcane"]  { background: rgba(167, 139, 250, 0.14); border-color: rgba(167, 139, 250, 0.42); color: #c4b5fd; }
+    .ui-tag[data-tone="radiant"] { background: rgba(250, 204, 21, 0.13); border-color: rgba(250, 204, 21, 0.42); color: #fde047; }
+    .ui-tag[data-tone="melee"]   { background: rgba(239, 68, 68, 0.14); border-color: rgba(248, 113, 113, 0.40); color: #fca5a5; }
+    .ui-tag[data-tone="crit"]    { background: rgba(244, 63, 94, 0.15); border-color: rgba(251, 113, 133, 0.44); color: #fda4af; }
+    .ui-tag[data-tone="gish"]    { background: rgba(217, 70, 239, 0.13); border-color: rgba(232, 121, 249, 0.40); color: #f0abfc; }
+    .ui-tag[data-tone="tank"]    { background: rgba(59, 130, 246, 0.14); border-color: rgba(96, 165, 250, 0.42); color: #93c5fd; }
+    .ui-tag[data-tone="ranged"]  { background: rgba(16, 185, 129, 0.13); border-color: rgba(52, 211, 153, 0.40); color: #6ee7b7; }
+    .ui-tag[data-tone="stealth"] { background: rgba(20, 184, 166, 0.14); border-color: rgba(45, 212, 191, 0.40); color: #5eead4; }
+    .ui-tag[data-tone="throw"]   { background: rgba(245, 158, 11, 0.15); border-color: rgba(251, 191, 36, 0.42); color: #fcd34d; }
+    .ui-tag[data-tone="monk"]    { background: rgba(234, 179, 8, 0.15); border-color: rgba(250, 204, 21, 0.44); color: #fde68a; }
+    .ui-tag[data-tone="summon"]  { background: rgba(132, 204, 22, 0.13); border-color: rgba(163, 230, 53, 0.40); color: #bef264; }
+    .ui-tag[data-tone="bis"]     { background: rgba(212, 167, 84, 0.18); border-color: rgba(212, 167, 84, 0.56); color: #fae09b; font-weight: 600; }
+    .ui-tag[data-tone="skill"]   { background: rgba(99, 102, 241, 0.14); border-color: rgba(129, 140, 248, 0.40); color: #a5b4fc; }
+    .ui-tag[data-tone="early"]   { background: rgba(148, 163, 184, 0.10); border-color: rgba(148, 163, 184, 0.28); color: #94a3b8; }
     .ui-star {
       background: transparent; border: none; color: #5e6778; cursor: pointer;
       width: 28px; height: 28px; border-radius: 50%;
@@ -974,6 +985,30 @@
     .ver-new-btn:hover { background: rgba(52,211,153,0.3); }
     .update-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; padding: 9px 14px; border-radius: 8px; background: linear-gradient(90deg, rgba(212,167,84,0.12), rgba(16,21,32,0.92)); border: 1px solid rgba(212,167,84,0.38); font-size: 12.5px; color: #f5e6c4; }
     .update-banner.is-available { background: linear-gradient(90deg, rgba(52,211,153,0.14), rgba(16,21,32,0.94)); border-color: rgba(52,211,153,0.48); color: #d1fae5; }
+    .boss-tactic-card { background: var(--bg-inset); border: 1px solid var(--bd-soft); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .boss-tactic-hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; }
+    .boss-sec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .boss-sec { border-radius: 7px; padding: 8px 10px; font-size: 12px; line-height: 1.55; border: 1px solid var(--bd-soft); background: var(--bg-deep); }
+    .boss-sec-k { font-weight: 700; font-size: 11.5px; margin-bottom: 3px; display: block; }
+    .boss-sec.is-leg { border-color: rgba(248, 113, 113, 0.34); background: rgba(248, 113, 113, 0.06); }
+    .boss-sec.is-leg .boss-sec-k { color: var(--tx-red); }
+    .boss-sec.is-weak { border-color: rgba(56, 189, 248, 0.32); background: rgba(56, 189, 248, 0.06); }
+    .boss-sec.is-weak .boss-sec-k { color: var(--tx-blue); }
+    .boss-sec.is-prep { border-color: rgba(212, 167, 84, 0.32); background: rgba(212, 167, 84, 0.06); }
+    .boss-sec.is-prep .boss-sec-k { color: var(--tx-gold-hi); }
+    .boss-sec.is-tac { border-color: rgba(52, 211, 153, 0.32); background: rgba(52, 211, 153, 0.06); }
+    .boss-sec.is-tac .boss-sec-k { color: var(--tx-green); }
+    .fatal-card { background: var(--bg-inset); border: 1px solid rgba(248, 113, 113, 0.32); border-left: 3px solid #ef4444; border-radius: 8px; padding: 11px 13px; display: flex; flex-direction: column; gap: 6px; }
+    .inv-group-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+    .inv-item-card { display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 8px; background: var(--bg-inset); border: 1px solid var(--bd-soft); cursor: pointer; transition: border-color 0.14s ease, transform 0.12s ease; }
+    .inv-item-card:hover { border-color: rgba(212, 167, 84, 0.5); transform: translateY(-1px); }
+    .party-eq-chip { cursor: pointer; transition: border-color 0.14s ease, transform 0.1s ease; }
+    .party-eq-chip:hover { border-color: rgba(212, 167, 84, 0.65) !important; transform: translateY(-1px); }
+    .party-eq-slot { font-size: 10px; opacity: 0.72; margin-right: 4px; font-weight: 600; }
+    @media (max-width: 768px) {
+      .boss-sec-grid { grid-template-columns: 1fr; }
+      .inv-group-grid { grid-template-columns: 1fr; }
+    }
     .sr-comp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .sr-comp-card { background: var(--bg-inset); border: 1px solid var(--bd-soft); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; transition: border-color 0.16s ease; }
     .sr-comp-card:hover { border-color: rgba(212, 167, 84, 0.42); }
@@ -1401,16 +1436,24 @@
       border-color: rgba(15, 23, 42, 0.14);
       color: #3c4657;
     }
-    html.theme-light .ui-tag:hover {
-      border-color: rgba(180, 128, 36, 0.60);
-      background: rgba(180, 128, 36, 0.12);
-      color: #7a4b06;
-    }
-    html.theme-light .ui-tag.hl {
-      border-color: rgba(180, 128, 36, 0.70);
-      color: #7a4b06;
-      background: rgba(180, 128, 36, 0.16);
-    }
+    html.theme-light .ui-tag:hover { filter: brightness(0.95); }
+    html.theme-light .ui-tag.hl { box-shadow: 0 0 0 1px rgba(180, 128, 36, 0.65); border-color: #b58024 !important; }
+    html.theme-light .ui-tag[data-tone="fire"]    { background: #fff1e6; border-color: rgba(234, 88, 12, 0.38); color: #9a3412; }
+    html.theme-light .ui-tag[data-tone="storm"]   { background: #e8f5fe; border-color: rgba(2, 132, 199, 0.36); color: #075985; }
+    html.theme-light .ui-tag[data-tone="arcane"]  { background: #f3ecfe; border-color: rgba(124, 58, 237, 0.36); color: #5b21b6; }
+    html.theme-light .ui-tag[data-tone="radiant"] { background: #fef9c3; border-color: rgba(202, 138, 4, 0.42); color: #854d0e; }
+    html.theme-light .ui-tag[data-tone="melee"]   { background: #fee2e2; border-color: rgba(220, 38, 38, 0.34); color: #991b1b; }
+    html.theme-light .ui-tag[data-tone="crit"]    { background: #ffe4e6; border-color: rgba(225, 29, 72, 0.38); color: #9f1239; }
+    html.theme-light .ui-tag[data-tone="gish"]    { background: #fae8ff; border-color: rgba(192, 38, 211, 0.36); color: #86198f; }
+    html.theme-light .ui-tag[data-tone="tank"]    { background: #dbeafe; border-color: rgba(37, 99, 235, 0.36); color: #1e40af; }
+    html.theme-light .ui-tag[data-tone="ranged"]  { background: #d1fae5; border-color: rgba(5, 150, 105, 0.36); color: #065f46; }
+    html.theme-light .ui-tag[data-tone="stealth"] { background: #ccfbf1; border-color: rgba(13, 148, 136, 0.38); color: #115e59; }
+    html.theme-light .ui-tag[data-tone="throw"]   { background: #fef3c7; border-color: rgba(217, 119, 6, 0.40); color: #92400e; }
+    html.theme-light .ui-tag[data-tone="monk"]    { background: #fef08a; border-color: rgba(180, 128, 36, 0.44); color: #78350f; }
+    html.theme-light .ui-tag[data-tone="summon"]  { background: #ecfccb; border-color: rgba(101, 163, 13, 0.38); color: #3f6212; }
+    html.theme-light .ui-tag[data-tone="bis"]     { background: #fef3d6; border-color: rgba(180, 128, 36, 0.56); color: #7a4b06; font-weight: 700; }
+    html.theme-light .ui-tag[data-tone="skill"]   { background: #e0e7ff; border-color: rgba(79, 70, 229, 0.34); color: #3730a3; }
+    html.theme-light .ui-tag[data-tone="early"]   { background: #e9edf3; border-color: rgba(100, 116, 139, 0.30); color: #475569; }
     html.theme-light .ui-star { color: #9aa5b5; }
     html.theme-light .ui-star:hover { background: rgba(180, 128, 36, 0.14); color: #b57410; }
     html.theme-light .ui-star.on { color: #c47d10; filter: drop-shadow(0 0 2px rgba(196, 125, 16, 0.22)); }
@@ -2528,7 +2571,7 @@
       </button>
       <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'inventory' }" @click="switchTab('inventory')">
         <l-icon name="Backpack" :size="15" />
-        <span>{{ t('navInventory', '背包 & 对比') }}</span>
+        <span>{{ t('navInventory', '背包 & 营地汇总') }}</span>
       </button>
       <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'loadout' }" @click="switchTab('loadout')">
         <l-icon name="Users" :size="15" />
@@ -2704,17 +2747,22 @@
                     <span v-if="p.campBuffs && p.campBuffs.hexBind" class="ui-pill ui-pill-core">{{ t('buffHexBind', '咒剑已绑定') }}</span>
                     <span v-for="(ps, pIdx) in (p.permaStatuses || [])" :key="ps" class="ui-pill ui-pill-core">✦ {{ LPermaStatus(ps, p.permaStatusesEn && p.permaStatusesEn[pIdx]) }}</span>
                   </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;">
+                    <span style="font-size:11px;color:var(--tx-muted);">{{ t('partyEquippedOnlyNote', '当前穿戴装备（背包装备请至「背包 & 营地汇总」）') }}</span>
+                  </div>
                   <n-space :size="[4,4]" wrap>
                     <n-tag
                       v-for="it in getPartyNotableItems(p.name)"
-                      :key="it.stats + it.zh"
+                      :key="(it.equipSlotKey || '') + it.stats + it.zh"
                       size="small"
-                      :class="'chip-' + (it.rarity || 'Common')"
+                      :class="['party-eq-chip', 'chip-' + (it.rarity || 'Common')]"
                       style="background:var(--bg-card);"
+                      @click="openItemDetail(it.stats || it.zh)"
                     >
+                      <span v-if="it.equipSlot" class="party-eq-slot">{{ lang === 'en' && it.equipSlotEn ? it.equipSlotEn : it.equipSlot }}</span>
                       <span :class="'rarity-' + (it.rarity || 'Common')">{{ LItemName(it) }}</span>
                     </n-tag>
-                    <n-text v-if="getPartyNotableItems(p.name).length === 0" depth="3" style="font-size:12px;">{{ t('noNotableGear', '暂无特殊魔法装备') }}</n-text>
+                    <n-text v-if="getPartyNotableItems(p.name).length === 0" depth="3" style="font-size:12px;">{{ t('noNotableGear', '暂未穿戴特殊魔法装备') }}</n-text>
                   </n-space>
                 </n-card>
               </n-gi>
@@ -2969,7 +3017,7 @@
 
                   <div class="item-card-ft">
                     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
-                      <span v-for="tg in it.tags" :key="tg" class="ui-tag" :class="{ hl: filterTag === tg || tg === '通用强力' }" style="margin:0;" :title="t('tagFilterTitle', '点击按该流派筛选')" @click="toggleTagQuickFilter(tg)">{{ LTag(tg) }}</span>
+                      <span v-for="tg in it.tags" :key="tg" class="ui-tag" :data-tone="getTagTone(tg)" :class="{ hl: filterTag === tg || getTagTone(tg) === 'bis' }" style="margin:0;" :title="t('tagFilterTitle', '点击按该流派筛选')" @click="toggleTagQuickFilter(tg)">{{ LTag(tg) }}</span>
                       <button class="ui-edit-btn" style="margin-left:4px;" @click="openTagModal(it)">
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
                         {{ t('catEditTags', '编辑标注') }}
@@ -3079,7 +3127,7 @@
                     </div>
                     <div class="item-card-ft">
                       <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
-                        <span v-for="tg in it.tags" :key="tg" class="ui-tag" :class="{ hl: filterTag === tg || tg === '通用强力' }" style="margin:0;" :title="t('tagFilterTitle', '点击按该流派筛选')" @click="toggleTagQuickFilter(tg)">{{ LTag(tg) }}</span>
+                        <span v-for="tg in it.tags" :key="tg" class="ui-tag" :data-tone="getTagTone(tg)" :class="{ hl: filterTag === tg || getTagTone(tg) === 'bis' }" style="margin:0;" :title="t('tagFilterTitle', '点击按该流派筛选')" @click="toggleTagQuickFilter(tg)">{{ LTag(tg) }}</span>
                         <button class="ui-edit-btn" style="margin-left:4px;" @click="openTagModal(it)">
                           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
                           {{ t('catEditTags', '编辑标注') }}
@@ -3349,8 +3397,8 @@
         </template>
 
         <template v-if="milestoneData">
-          <!-- Interactive 4-Card Sub-View Switcher -->
-          <div class="ms-kpi-grid">
+          <!-- Interactive 5-Card Sub-View Switcher -->
+          <div class="ach-kpi-grid">
             <div
               class="ach-kpi-box"
               :class="{ 'is-active': msSubView === 'perma', 'is-ok': msPermaStats.total > 0 && msPermaStats.done === msPermaStats.total }"
@@ -3398,10 +3446,23 @@
             >
               <div class="ach-kpi-label">
                 <span>{{ t('msKpiBoss', '☠️ 荣誉高危 Boss') }}</span>
-                <n-tag size="tiny" type="error" :bordered="false">{{ t('msKpiBossBadge', '防翻车') }}</n-tag>
+                <n-tag size="tiny" type="error" :bordered="false">{{ t('msKpiBossBadge', '全机制解析') }}</n-tag>
               </div>
               <div class="ach-kpi-val">{{ t('msKpiBossVal', '{n} 场', { n: msAllBossTips.length }) }}</div>
-              <div class="ach-kpi-sub">{{ t('msKpiBossSub', '按幕查阅传奇动作与反制要点') }}</div>
+              <div class="ach-kpi-sub">{{ t('msKpiBossSub', '传奇动作 / 弱点避雷 / 战前准备 / 稳过打法') }}</div>
+            </div>
+
+            <div
+              class="ach-kpi-box is-warn"
+              :class="{ 'is-active': msSubView === 'fatal' }"
+              @click="msSubView = 'fatal'"
+            >
+              <div class="ach-kpi-label">
+                <span>{{ t('msKpiFatal', '⛔ 剧情必死红线') }}</span>
+                <n-tag size="tiny" type="error" :bordered="false">{{ t('msKpiFatalBadge', '秒灭团') }}</n-tag>
+              </div>
+              <div class="ach-kpi-val">{{ t('msKpiFatalVal', '{n} 处', { n: msAllFatalChoices.length }) }}</div>
+              <div class="ach-kpi-sub">{{ t('msKpiFatalSub', '维拉基斯许愿 / 符文桶 / 哈勒普 / 君主...') }}</div>
             </div>
           </div>
 
@@ -3660,108 +3721,264 @@
             <n-empty v-if="filteredMaterialsIron.length === 0 && !(msMatAct === 'ALL' || msMatAct === '第一幕') && filteredMaterialsTadpole.length === 0" :description="spoilerSafeMode ? t('msEmptyNodesSpoiler', '🛡 防剧透已开启（当前上限 Act {act}）：后续幕次已锁定', { act: spoilerCapAct }) : t('msEmptyMats', '当前幕次暂无关键材料记录')" style="padding:18px 0;" />
           </n-card>
 
-          <!-- Sub-view 4: Honour Mode High-Risk Boss Mechanics -->
+          <!-- Sub-view 4: Honour Mode High-Risk Boss Mechanics (Structured Playbooks) -->
           <n-card v-else-if="msSubView === 'boss'" size="small" style="border-top:2px solid #f87171;">
             <template #header>
               <n-space align="center" :size="8" wrap>
                 <l-icon name="Skull" :size="15" style="color:var(--tx-red);" />
-                <span>{{ t('msSectionBoss', '荣誉模式高危 Boss 机制与反制提醒（{n} 场）', { n: filteredBossTips.length }) }}</span>
+                <span>{{ t('msSectionBoss', '荣誉模式高危 Boss 全机制解析与稳过打法（{n} 场）', { n: filteredBossTips.length }) }}</span>
               </n-space>
             </template>
             <template #header-extra>
               <n-space :size="6" wrap>
-                <n-button v-for="a in ['ALL','Act 1','Act 1.5','Act 2','Act 3']" :key="a" size="tiny" :type="msBossAct === a ? 'primary' : 'default'" secondary :disabled="a !== 'ALL' && spoilerSafeMode && !isActWithinSpoilerCap(a)" @click="msBossAct = a">
+                <n-button size="tiny" secondary @click="setAllAchExpanded(filteredBossTips.map(b => 'boss_' + (b.id || b.boss)), true)">{{ t('msExpandAll', '全部展开') }}</n-button>
+                <n-button size="tiny" secondary @click="setAllAchExpanded(filteredBossTips.map(b => 'boss_' + (b.id || b.boss)), false)">{{ t('msCollapseAll', '全部收起') }}</n-button>
+              </n-space>
+            </template>
+
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <n-space :size="6" wrap>
+                <n-button v-for="a in ['ALL','序章','Act 1','Act 1.5','Act 2','Act 3','终战']" :key="a" size="tiny" :type="msBossAct === a ? 'primary' : 'default'" secondary :disabled="a !== 'ALL' && spoilerSafeMode && !isActWithinSpoilerCap(a)" @click="msBossAct = a">
+                  {{ a === 'ALL' ? t('actAllLabel', '全部幕次') : (spoilerSafeMode && !isActWithinSpoilerCap(a) ? '🔒 ' + LAct(a) : LAct(a)) }}
+                </n-button>
+              </n-space>
+            </div>
+
+            <n-empty v-if="filteredBossTips.length === 0" :description="spoilerSafeMode ? t('msEmptyBoss', '🛡 防剧透已开启（当前上限 Act {act}）：后续幕次 Boss 情报已锁定', { act: spoilerCapAct }) : t('msEmptyMats', '当前幕次暂无高危 Boss 记录')" style="padding:18px 0;" />
+            <div v-else style="display:flex;flex-direction:column;gap:9px;">
+              <div v-for="(bt, bIdx) in filteredBossTips" :key="bt.id || bt.boss" class="boss-tactic-card">
+                <div class="boss-tactic-hd" @click="toggleAchRow('boss_' + (bt.id || bt.boss), bIdx < 2)">
+                  <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                    <n-tag type="error" size="tiny" :bordered="false">{{ LBossTip(bt).act }}</n-tag>
+                    <n-tag v-if="LBossTip(bt).dangerLevel" type="warning" size="tiny" :bordered="false">{{ LBossTip(bt).dangerLevel }}</n-tag>
+                    <strong style="color:var(--tx-title);font-size:14px;">{{ LBossTip(bt).boss }}</strong>
+                    <span v-if="LBossTip(bt).where" style="font-size:11.5px;color:var(--tx-muted);">{{ LBossTip(bt).where }}</span>
+                  </div>
+                  <span style="font-size:11.5px;color:var(--tx-muted);flex-shrink:0;">{{ isAchRowExpanded('boss_' + (bt.id || bt.boss), bIdx < 2) ? t('detailsCollapse', '收起 ▴') : t('detailsExpand', '战术详情 ▾') }}</span>
+                </div>
+                <div v-if="!isAchRowExpanded('boss_' + (bt.id || bt.boss), bIdx < 2)" style="font-size:12px;color:var(--tx-body);line-height:1.5;">
+                  {{ LBossTip(bt).tip }}
+                </div>
+                <div v-else class="boss-sec-grid">
+                  <div v-if="LBossTip(bt).legendary" class="boss-sec is-leg">
+                    <span class="boss-sec-k">{{ t('msBossLegendary', '⚡ 传奇动作与核心机制') }}</span>
+                    <div v-html="formatTipHtml(LBossTip(bt).legendary)"></div>
+                  </div>
+                  <div v-if="LBossTip(bt).weakness" class="boss-sec is-weak">
+                    <span class="boss-sec-k">{{ t('msBossWeakness', '🛡 弱点与免疫避雷') }}</span>
+                    <div v-html="formatTipHtml(LBossTip(bt).weakness)"></div>
+                  </div>
+                  <div v-if="LBossTip(bt).prep" class="boss-sec is-prep">
+                    <span class="boss-sec-k">{{ t('msBossPrep', '🎒 战前准备（药水/法术/站位）') }}</span>
+                    <div v-html="formatTipHtml(LBossTip(bt).prep)"></div>
+                  </div>
+                  <div v-if="LBossTip(bt).tactics" class="boss-sec is-tac">
+                    <span class="boss-sec-k">{{ t('msBossTactics', '⚔️ 战时稳过打法') }}</span>
+                    <div v-html="formatTipHtml(LBossTip(bt).tactics)"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </n-card>
+
+          <!-- Sub-view 5: Instant Game Over & Softlock Story Redlines -->
+          <n-card v-else-if="msSubView === 'fatal'" size="small" style="border-top:2px solid #ef4444;">
+            <template #header>
+              <n-space align="center" :size="8" wrap>
+                <l-icon name="ShieldAlert" :size="15" style="color:var(--tx-red);" />
+                <span>{{ t('msSectionFatal', '剧情必死 / 直接弹出 Game Over 红线预警（{n} 处）', { n: filteredFatalChoices.length }) }}</span>
+              </n-space>
+            </template>
+            <template #header-extra>
+              <n-space :size="6" wrap>
+                <n-button v-for="a in ['ALL','Act 1','Act 1.5','Act 2','Act 3']" :key="a" size="tiny" :type="msFatalAct === a ? 'primary' : 'default'" secondary :disabled="a !== 'ALL' && spoilerSafeMode && !isActWithinSpoilerCap(a)" @click="msFatalAct = a">
                   {{ a === 'ALL' ? t('actAllLabel', '全部幕次') : (spoilerSafeMode && !isActWithinSpoilerCap(a) ? '🔒 ' + LAct(a) : LAct(a)) }}
                 </n-button>
               </n-space>
             </template>
 
-            <n-empty v-if="filteredBossTips.length === 0" :description="spoilerSafeMode ? t('msEmptyBoss', '🛡 防剧透已开启（当前上限 Act {act}）：后续幕次 Boss 情报已锁定', { act: spoilerCapAct }) : t('msEmptyMats', '当前幕次暂无高危 Boss 记录')" style="padding:18px 0;" />
+            <n-alert type="error" size="small" :show-icon="false" style="margin-bottom:10px;">
+              {{ t('msFatalIntro', '以下剧情对话、计时或误操作不走常规战斗流程——踩中即当场全灭强制结算 Game Over（荣誉模式直接毁档）或无法领取通关金骰子，进每个区域前务必扫一眼！') }}
+            </n-alert>
+
+            <n-empty v-if="filteredFatalChoices.length === 0" :description="spoilerSafeMode ? t('msEmptyNodesSpoiler', '🛡 防剧透已开启（当前上限 Act {act}）：后续幕次已锁定', { act: spoilerCapAct }) : t('msEmptyMats', '当前筛选暂无记录')" style="padding:18px 0;" />
             <div v-else class="ach-card-grid">
-              <div v-for="bt in filteredBossTips" :key="bt.boss" class="ach-audit-card">
+              <div v-for="fc in filteredFatalChoices" :key="fc.id" class="fatal-card">
                 <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-                  <n-tag type="error" size="tiny" :bordered="false">{{ LBossTip(bt).act }}</n-tag>
-                  <strong style="color:var(--tx-title);font-size:13.5px;">{{ LBossTip(bt).boss }}</strong>
+                  <n-tag type="error" size="tiny" :bordered="false">{{ LFatalChoice(fc).act }}</n-tag>
+                  <strong style="color:var(--tx-title);font-size:13.5px;">{{ LFatalChoice(fc).who }}</strong>
+                  <span style="font-size:11.5px;color:var(--tx-muted);">{{ LFatalChoice(fc).where }}</span>
                 </div>
-                <div class="ach-danger-line" style="margin-top:2px;color:var(--tx-body);background:rgba(248,113,113,0.06);">{{ LBossTip(bt).tip }}</div>
+                <div style="font-size:12px;color:var(--tx-body);line-height:1.5;">
+                  <b style="color:var(--tx-red);">{{ t('msFatalDangerLabel', '⛔ 必死红线：') }}</b><span v-html="formatTipHtml(LFatalChoice(fc).danger)"></span>
+                </div>
+                <div style="font-size:12px;color:var(--tx-red);line-height:1.5;">
+                  <b>{{ t('msFatalConseqLabel', '💥 后果：') }}</b><span v-html="formatTipHtml(LFatalChoice(fc).consequence)"></span>
+                </div>
+                <div style="font-size:12px;color:var(--tx-green);line-height:1.5;">
+                  <b>{{ t('msFatalSafeLabel', '✅ 安全做法：') }}</b><span v-html="formatTipHtml(LFatalChoice(fc).safeWay)"></span>
+                </div>
               </div>
             </div>
           </n-card>
         </template>
       </n-tab-pane>
-      <!-- Tab 5: Inventory & Diff -->
-      <n-tab-pane name="inventory" :tab="t('tabInventory', '背包 & 对比')">
+      <!-- Tab 5: Backpack & Camp Storage Overview (+ Collapsible Save Diff) -->
+      <n-tab-pane name="inventory" :tab="t('tabInventory', '背包 & 营地汇总')">
         <template #tab>
-          <n-space align="center" :size="6"><l-icon name="Backpack" :size="15" /><span>{{ t('tabInventory', '背包 & 对比') }}</span></n-space>
+          <n-space align="center" :size="6"><l-icon name="Backpack" :size="15" /><span>{{ t('tabInventory', '背包 & 营地汇总') }}</span></n-space>
         </template>
 
-        <n-card size="small" style="margin-bottom: 14px;">
-          <template #header>{{ t('diffHeader', '存档增量对比（对比存档 A → 存档 B 新增进展）') }}</template>
-          <n-space align="center" :size="10" wrap style="margin-bottom: 10px;">
-            <n-text depth="3" style="font-size:12.5px;">{{ t('diffLabelA', '基准存档 A') }}</n-text>
-            <n-select v-model:value="diffPathA" :options="saveOptions" filterable size="small" class="diff-sel" />
-            <l-icon name="ArrowRight" :size="15" />
-            <n-text depth="3" style="font-size:12.5px;">{{ t('diffLabelB', '目标存档 B') }}</n-text>
-            <n-select v-model:value="diffPathB" :options="saveOptions" filterable size="small" class="diff-sel" />
-            <n-button type="primary" size="small" :loading="diffLoading" @click="runDiff">
-              <template #icon><l-icon name="GitCompare" :size="14" /></template>
-              {{ t('diffBtn', '对比变更') }}
-            </n-button>
-          </n-space>
-          <div v-if="!diffResult"><n-text depth="3" style="font-size:12.5px;">{{ t('diffPlaceholder', '选择两个存档并点击「对比变更」（需本地服务运行中）。') }}</n-text></div>
-          <div v-else>
-            <div style="font-size:12.5px;margin-bottom:10px;">
-              {{ t('diffSummaryLabel', '对比：') }}<b>{{ diffResult.aName }}</b> ({{ diffResult.aTime }}) → <b>{{ diffResult.bName }}</b> ({{ diffResult.bTime }})
+        <template v-if="currentSave">
+          <div class="ms-kpi-grid" style="margin-bottom:12px;">
+            <div class="ach-kpi-box" :class="{ 'is-active': invScope === 'ALL' }" @click="invScope = 'ALL'">
+              <div class="ach-kpi-label"><span>{{ t('invKpiAll', '📦 全队贵重总藏') }}</span></div>
+              <div class="ach-kpi-val">{{ invCounts.total }}</div>
+              <div class="ach-kpi-sub">{{ t('invKpiAllSub', '穿戴 + 背包 + 旅人箱全部魔法物品') }}</div>
             </div>
-            <n-grid :x-gap="12" :y-gap="12" cols="1 m:3" responsive="screen">
-              <n-gi>
-                <n-card size="small" :title="t('diffNewCompleted', '新完成任务 ({n})', { n: diffResult.newCompletedQuests.length })" style="background:var(--bg-inset);">
-                  <div v-for="q in diffResult.newCompletedQuests" :key="q.id" style="font-size:12px;padding:2px 0;">
-                    • {{ LQuestDisplay(q).title }} <span class="mono" style="color:var(--tx-dim);">{{ q.id }}</span>
-                  </div>
-                  <n-text v-if="diffResult.newCompletedQuests.length === 0" depth="3" style="font-size:12px;">{{ t('diffNone', '无') }}</n-text>
-                </n-card>
-              </n-gi>
-              <n-gi>
-                <n-card size="small" :title="t('diffProgressed', '推进/新增任务 ({n})', { n: diffResult.progressedQuests.length })" style="background:var(--bg-inset);">
-                  <div v-for="q in diffResult.progressedQuests" :key="q.id" style="font-size:12px;padding:2px 0;">
-                    • <b>{{ LQuestDisplay(q).title }}</b> → {{ q.step }}
-                  </div>
-                  <n-text v-if="diffResult.progressedQuests.length === 0" depth="3" style="font-size:12px;">{{ t('diffNone', '无') }}</n-text>
-                </n-card>
-              </n-gi>
-              <n-gi>
-                <n-card size="small" :title="t('diffNewItems', '新获得关键物品 ({n})', { n: diffResult.newItems.length })" style="background:var(--bg-inset);">
-                  <div v-for="(it, idx) in diffResult.newItems" :key="idx" style="font-size:12px;padding:2px 0;">
-                    • [{{ LOwner(it.owner, it.ownerEn) }}] <b :class="'rarity-' + (it.rarity || 'Common')">{{ LItemName(it) }}</b>
-                  </div>
-                  <n-text v-if="diffResult.newItems.length === 0" depth="3" style="font-size:12px;">{{ t('diffNone', '无') }}</n-text>
-                </n-card>
-              </n-gi>
-            </n-grid>
+            <div class="ach-kpi-box" :class="{ 'is-active': invScope === 'IDLE' }" @click="invScope = 'IDLE'">
+              <div class="ach-kpi-label">
+                <span>{{ t('invKpiIdle', '🎒 背包 & 旅人箱闲置') }}</span>
+                <n-tag size="tiny" type="info" :bordered="false">{{ t('invKpiIdleBadge', '备选库') }}</n-tag>
+              </div>
+              <div class="ach-kpi-val">{{ invCounts.bag + invCounts.campChest }}</div>
+              <div class="ach-kpi-sub">{{ t('invKpiIdleSub', '背包 {bag} · 旅人箱 {chest}', { bag: invCounts.bag, chest: invCounts.campChest }) }}</div>
+            </div>
+            <div class="ach-kpi-box" :class="{ 'is-active': invScope === 'EQUIPPED' }" @click="invScope = 'EQUIPPED'">
+              <div class="ach-kpi-label"><span>{{ t('invKpiEquipped', '🛡 当前穿戴在身') }}</span></div>
+              <div class="ach-kpi-val">{{ invCounts.equipped }}</div>
+              <div class="ach-kpi-sub">{{ t('invKpiEquippedSub', '出战/营地角色实际佩戴中') }}</div>
+            </div>
+            <div class="ach-kpi-box" :class="{ 'is-active': invScope === 'CAMP_COMP' }" @click="invScope = 'CAMP_COMP'">
+              <div class="ach-kpi-label"><span>{{ t('invKpiCampComp', '👥 营地同伴携带') }}</span></div>
+              <div class="ach-kpi-val">{{ invCounts.campComp }}</div>
+              <div class="ach-kpi-sub">{{ t('invKpiCampCompSub', '留守营地的同伴所持物品') }}</div>
+            </div>
           </div>
+
+          <n-card size="small" style="margin-bottom: 14px;">
+            <template #header>{{ t('invHeader', '背包 & 营地装备一览汇总') }}</template>
+            <template #header-extra>
+              <n-space :size="6" wrap>
+                <n-button size="tiny" :type="invViewMode === 'cards' ? 'primary' : 'default'" secondary @click="invViewMode = 'cards'">{{ t('invModeCards', '分组卡片总览') }}</n-button>
+                <n-button size="tiny" :type="invViewMode === 'table' ? 'primary' : 'default'" secondary @click="invViewMode = 'table'">{{ t('invModeTable', '精简列表') }}</n-button>
+              </n-space>
+            </template>
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px;">
+              <n-select v-model:value="invOwner" :options="invOwnerOptions" size="small" class="inv-owner-sel" />
+              <n-select v-model:value="invSlotFilter" :options="slotFilterOptions" size="small" style="width:140px;max-width:100%;" />
+              <n-select v-model:value="invTagFilter" :options="tagFilterOptions" size="small" style="width:165px;max-width:100%;" />
+              <n-input v-model:value="invSearch" size="small" clearable :placeholder="t('invSearchPlaceholder', '搜物品名 / 流派 / Stats ID...')" class="inv-search-in" />
+              <label class="ui-chk">
+                <input type="checkbox" v-model="invCoreOnly" />
+                <span>{{ t('invViewCoreOnly', '仅看核心装备') }}</span>
+              </label>
+            </div>
+
+            <n-empty v-if="filteredInvItems.length === 0" :description="t('invFilterEmpty', '当前筛选下没有匹配的背包或营地装备')" style="padding:18px 0;" />
+
+            <div v-else-if="invViewMode === 'cards'" style="display:flex;flex-direction:column;gap:12px;">
+              <div v-for="grp in groupedInvItems" :key="grp.key" style="border:1px solid var(--bd-soft);border-radius:9px;padding:10px 12px;background:var(--bg-deep);">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                  <div style="display:flex;align-items:center;gap:7px;">
+                    <strong style="color:var(--tx-title);font-size:13.5px;">{{ grp.title }}</strong>
+                    <n-tag size="tiny" :type="grp.tagType" :bordered="false" class="tabular">{{ grp.items.length }} {{ t('invUnitCount', '件') }}</n-tag>
+                  </div>
+                  <span style="font-size:11.5px;color:var(--tx-muted);">{{ grp.subtitle }}</span>
+                </div>
+                <div class="inv-group-grid">
+                  <div
+                    v-for="(it, idx) in grp.items"
+                    :key="(it.stats || '') + idx + (it.equipSlotKey || '')"
+                    class="inv-item-card"
+                    @click="openItemDetail((it._cat && it._cat.id) || it.stats || it.zh)"
+                  >
+                    <div class="mini-icon-box" :class="'rarity-box-' + ((it._cat && it._cat.rarity) || it.rarity || 'Common')" style="width:32px;height:32px;border-radius:6px;flex-shrink:0;">
+                      <span v-if="it._cat && it._cat.spr" class="mini-icon-img" :style="{ ...(getIconStyle(it._cat, 28) || {}), width: '28px', height: '28px' }"></span>
+                      <span v-else style="font-size:10px;color:var(--tx-dim);">{{ (LSlot((it._cat && it._cat.slot) || '') || 'BG3').slice(0,2) }}</span>
+                    </div>
+                    <div style="flex:1;min-width:0;">
+                      <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                        <span :class="'rarity-' + ((it._cat && it._cat.rarity) || it.rarity || 'Common')" style="font-weight:700;font-size:12.5px;line-height:1.3;">{{ it._cat ? LItemName(it._cat) : LItemName(it) }}</span>
+                        <span v-if="it._cat && it._cat.isCore" class="ui-pill ui-pill-core" style="font-size:10px;padding:0 5px;">{{ t('coreTag', '核心') }}</span>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:3px;">
+                        <span v-if="it.equipped && it.equipSlot" class="ui-pill ui-pill-done" style="font-size:10px;padding:0 5px;">{{ lang === 'en' && it.equipSlotEn ? it.equipSlotEn : it.equipSlot }}</span>
+                        <span v-else-if="it._cat && it._cat.slot" class="ui-pill ui-pill-slot" style="font-size:10px;padding:0 5px;">{{ LSlot(it._cat.slot) }}</span>
+                        <span v-for="tg in ((it._cat && it._cat.tags) || []).slice(0, 2)" :key="tg" class="ui-tag" :data-tone="getTagTone(tg)" style="margin:0;font-size:10px;padding:0 6px;" @click.stop="invTagFilter = (invTagFilter === tg ? 'ALL' : tg)">{{ LTag(tg) }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div v-else class="mobile-scroll-x">
+              <n-data-table
+                :columns="invColumns"
+                :data="filteredInvItems"
+                :pagination="{ pageSize: 40 }"
+                size="small"
+                :bordered="false"
+                style="min-width:540px;"
+              />
+            </div>
+          </n-card>
+        </template>
+        <n-card v-else size="small" style="margin-bottom: 14px;">
+          <n-empty :description="t('invEmpty', '加载存档后可查看全队与旅人箱物品清单')" />
         </n-card>
 
-        <n-card size="small">
-          <template #header>{{ t('invHeader', '队伍与营地持有贵重物品总览') }}</template>
-          <template #header-extra>
-            <n-space :size="8" wrap>
-              <n-select v-model:value="invOwner" :options="invOwnerOptions" size="small" class="inv-owner-sel" />
-              <n-input v-model:value="invSearch" size="small" clearable :placeholder="t('invSearchPlaceholder', '筛选物品名 / Stats ID...')" class="inv-search-in" />
-            </n-space>
-          </template>
-          <div v-if="currentSave" class="mobile-scroll-x">
-            <n-data-table
-              :columns="invColumns"
-              :data="filteredInvItems"
-              :pagination="{ pageSize: 40 }"
-              size="small"
-              :bordered="false"
-              style="min-width:540px;"
-            />
-          </div>
-          <n-empty v-else :description="t('invEmpty', '加载存档后可查看全队与旅人箱物品清单')" />
-        </n-card>
+        <n-collapse>
+          <n-collapse-item name="diff" :title="t('invDiffCollapseTitle', '存档增量对比（高级功能 · 仅本地服务可用）')">
+            <n-card size="small" :bordered="false" style="background:var(--bg-inset);">
+              <n-space align="center" :size="10" wrap style="margin-bottom: 10px;">
+                <n-text depth="3" style="font-size:12.5px;">{{ t('diffLabelA', '基准存档 A') }}</n-text>
+                <n-select v-model:value="diffPathA" :options="saveOptions" filterable size="small" class="diff-sel" />
+                <l-icon name="ArrowRight" :size="15" />
+                <n-text depth="3" style="font-size:12.5px;">{{ t('diffLabelB', '目标存档 B') }}</n-text>
+                <n-select v-model:value="diffPathB" :options="saveOptions" filterable size="small" class="diff-sel" />
+                <n-button type="primary" size="small" :loading="diffLoading" @click="runDiff">
+                  <template #icon><l-icon name="GitCompare" :size="14" /></template>
+                  {{ t('diffBtn', '对比变更') }}
+                </n-button>
+              </n-space>
+              <div v-if="!diffResult"><n-text depth="3" style="font-size:12.5px;">{{ t('diffPlaceholder', '选择两个存档并点击「对比变更」（需本地服务运行中）。') }}</n-text></div>
+              <div v-else>
+                <div style="font-size:12.5px;margin-bottom:10px;">
+                  {{ t('diffSummaryLabel', '对比：') }}<b>{{ diffResult.aName }}</b> ({{ diffResult.aTime }}) → <b>{{ diffResult.bName }}</b> ({{ diffResult.bTime }})
+                </div>
+                <n-grid :x-gap="12" :y-gap="12" cols="1 m:3" responsive="screen">
+                  <n-gi>
+                    <n-card size="small" :title="t('diffNewCompleted', '新完成任务 ({n})', { n: diffResult.newCompletedQuests.length })" style="background:var(--bg-deep);">
+                      <div v-for="q in diffResult.newCompletedQuests" :key="q.id" style="font-size:12px;padding:2px 0;">
+                        • {{ LQuestDisplay(q).title }} <span class="mono" style="color:var(--tx-dim);">{{ q.id }}</span>
+                      </div>
+                      <n-text v-if="diffResult.newCompletedQuests.length === 0" depth="3" style="font-size:12px;">{{ t('diffNone', '无') }}</n-text>
+                    </n-card>
+                  </n-gi>
+                  <n-gi>
+                    <n-card size="small" :title="t('diffProgressed', '推进/新增任务 ({n})', { n: diffResult.progressedQuests.length })" style="background:var(--bg-deep);">
+                      <div v-for="q in diffResult.progressedQuests" :key="q.id" style="font-size:12px;padding:2px 0;">
+                        • <b>{{ LQuestDisplay(q).title }}</b> → {{ q.step }}
+                      </div>
+                      <n-text v-if="diffResult.progressedQuests.length === 0" depth="3" style="font-size:12px;">{{ t('diffNone', '无') }}</n-text>
+                    </n-card>
+                  </n-gi>
+                  <n-gi>
+                    <n-card size="small" :title="t('diffNewItems', '新获得关键物品 ({n})', { n: diffResult.newItems.length })" style="background:var(--bg-deep);">
+                      <div v-for="(it, idx) in diffResult.newItems" :key="idx" style="font-size:12px;padding:2px 0;">
+                        • [{{ LOwner(it.owner, it.ownerEn) }}] <b :class="'rarity-' + (it.rarity || 'Common')">{{ LItemName(it) }}</b>
+                      </div>
+                      <n-text v-if="diffResult.newItems.length === 0" depth="3" style="font-size:12px;">{{ t('diffNone', '无') }}</n-text>
+                    </n-card>
+                  </n-gi>
+                </n-grid>
+              </div>
+            </n-card>
+          </n-collapse-item>
+        </n-collapse>
       </n-tab-pane>
 
       <!-- Tab 6: Smart 4-Player BD Planner & Conflict Resolver -->
@@ -4950,10 +5167,26 @@
             </template>
           </div>
         </div>
-        <n-button v-if="isLive" size="small" secondary :loading="updateState.checking" @click="checkForUpdates(true)">
-          <template #icon><l-icon name="RefreshCw" :size="13" /></template>
-          {{ t('updateCheckBtn', '检查更新') }}
-        </n-button>
+        <n-space :size="6" align="center" wrap>
+          <a :href="githubRepoUrl" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+            <n-button size="small" secondary>
+              <template #icon>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" style="display:inline-block;vertical-align:-0.125em;"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              </template>
+              {{ t('githubRepoBtn', 'GitHub 仓库') }}
+            </n-button>
+          </a>
+          <a :href="githubReleasesUrl" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+            <n-button size="small" secondary>
+              <template #icon><l-icon name="ExternalLink" :size="13" /></template>
+              {{ t('githubReleasesBtn', 'Releases') }}
+            </n-button>
+          </a>
+          <n-button v-if="isLive" size="small" secondary :loading="updateState.checking" @click="checkForUpdates(true)">
+            <template #icon><l-icon name="RefreshCw" :size="13" /></template>
+            {{ t('updateCheckBtn', '检查更新') }}
+          </n-button>
+        </n-space>
       </div>
 
       <!-- Live Download & Apply Progress Bar -->
@@ -5235,7 +5468,7 @@
 
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px solid var(--bd-soft);">
           <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
-            <span v-for="tg in detailModalItem.tags" :key="tg" class="ui-tag" style="margin:0;">{{ LTag(tg) }}</span>
+            <span v-for="tg in detailModalItem.tags" :key="tg" class="ui-tag" :data-tone="getTagTone(tg)" style="margin:0;">{{ LTag(tg) }}</span>
             <button class="ui-edit-btn" style="margin-left:4px;" @click="openTagModal(detailModalItem)">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
               {{ t('catEditTags', '编辑标注') }}
@@ -5930,7 +6163,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.5.0";
+  const APP_FALLBACK_VERSION = "2.6.0";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -5952,9 +6185,58 @@
     { name: "散打武僧 (点杀)", role: "散打盗僧 (8/9散打 + 3/4贼)", buildId: "tb_oh_monk", slots: {} }
   ]);
   const DEFAULT_TAGS = [
-    "通用强力", "近战/暴击/圣武", "远程/潜行/刺客", "投掷流",
-    "法系/飞弹/敏锐", "光耀/回响/辅助", "武僧/徒手", "近战/常规", "功能/过渡"
+    "🌟 跨系万金油",
+    "⚔️ 近战强攻", "🩸 暴击穿刺", "🗡️ 附伤暗影", "🛡️ 重甲防卫",
+    "🏹 弓弩控场", "🕵️ 潜行刺杀", "🪨 投掷狂战", "🥋 武僧徒手",
+    "🔥 火焰射线", "❄️ 雷冰水电", "✨ 飞弹秘法", "☀️ 光耀残响", "💀 召唤死灵",
+    "🎲 巧手探索", "⏳ 前期过渡"
   ];
+  const TAG_TONE_MAP = {
+    "🔥 火焰射线": "fire",
+    "❄️ 雷冰水电": "storm",
+    "✨ 飞弹秘法": "arcane",
+    "☀️ 光耀残响": "radiant",
+    "⚔️ 近战强攻": "melee",
+    "🩸 暴击穿刺": "crit",
+    "🗡️ 附伤暗影": "gish",
+    "🛡️ 重甲防卫": "tank",
+    "🏹 弓弩控场": "ranged",
+    "🕵️ 潜行刺杀": "stealth",
+    "🪨 投掷狂战": "throw",
+    "🥋 武僧徒手": "monk",
+    "💀 召唤死灵": "summon",
+    "🌟 跨系万金油": "bis",
+    "🎲 巧手探索": "skill",
+    "⏳ 前期过渡": "early",
+    "法系/飞弹/敏锐": "arcane",
+    "光耀/回响/辅助": "radiant",
+    "近战/暴击/圣武": "crit",
+    "近战/常规": "melee",
+    "远程/潜行/刺客": "ranged",
+    "投掷流": "throw",
+    "武僧/徒手": "monk",
+    "通用强力": "bis",
+    "功能/过渡": "early"
+  };
+  function getTagTone(tag) {
+    if (!tag) return "early";
+    if (TAG_TONE_MAP[tag]) return TAG_TONE_MAP[tag];
+    if (/火|焰|射线|Fire/i.test(tag)) return "fire";
+    if (/雷|冰|水电|Storm|Frost/i.test(tag)) return "storm";
+    if (/法|飞弹|敏锐|Arcane/i.test(tag)) return "arcane";
+    if (/光耀|残响|Radiant/i.test(tag)) return "radiant";
+    if (/暴击|穿刺|Crit/i.test(tag)) return "crit";
+    if (/附伤|暗影|咒剑|剑咏|Gish/i.test(tag)) return "gish";
+    if (/重甲|防卫|盾|Tank/i.test(tag)) return "tank";
+    if (/弓|弩|远程|Ranged/i.test(tag)) return "ranged";
+    if (/潜行|刺客|Stealth/i.test(tag)) return "stealth";
+    if (/投掷|蛮|Throw/i.test(tag)) return "throw";
+    if (/武僧|徒手|Monk/i.test(tag)) return "monk";
+    if (/召唤|死灵|德鲁伊|Druid|Summon/i.test(tag)) return "summon";
+    if (/万金油|通用|BiS/i.test(tag)) return "bis";
+    if (/巧手|功能|探索|Skill/i.test(tag)) return "skill";
+    return "early";
+  }
   const REGIONS_LIST = [
     { act: "序章", region: "序章 · 螺壳舰", order: 10 },
     { act: "第一幕", region: "第一幕 · 翠绿林地 / 废墟沙滩", order: 21 },
@@ -6836,7 +7118,7 @@
         if (s.includes("1.5")) return 1.5;
         if (s.includes("第一幕") || s === "1" || s === "Act 1") return 1;
         if (s.includes("第二幕") || s === "2" || s === "Act 2") return 2;
-        if (s.includes("第三幕") || s.includes("终章") || s === "3" || s === "Act 3") return 3;
+        if (s.includes("第三幕") || s.includes("终章") || s.includes("终战") || s === "3" || s === "Act 3" || s === "Finale") return 3;
         return 1;
       }
 
@@ -6881,6 +7163,7 @@
         if (msPermaAct.value !== "ALL" && !isActWithinSpoilerCap(msPermaAct.value)) msPermaAct.value = "ALL";
         if (msNodeAct.value !== "ALL" && !isActWithinSpoilerCap(msNodeAct.value)) msNodeAct.value = "ALL";
         if (msBossAct.value !== "ALL" && !isActWithinSpoilerCap(msBossAct.value)) msBossAct.value = "ALL";
+        if (msFatalAct.value !== "ALL" && !isActWithinSpoilerCap(msFatalAct.value)) msFatalAct.value = "ALL";
         if (msMatAct.value !== "ALL" && !isActWithinSpoilerCap(msMatAct.value)) msMatAct.value = "ALL";
         if (achTieflingAct.value !== "ALL" && !isActWithinSpoilerCap(achTieflingAct.value)) achTieflingAct.value = "ALL";
       }
@@ -6945,7 +7228,7 @@
       }
       const watchBusy = ref(false);
       let watchTimer = null;
-      const checklistFallback = ref(window.__BG3_CHECKLIST__ || null);
+      const checklistFallback = ref(window.__BG3_GUIDE_CHECKLIST__ || window.__BG3_CHECKLIST__ || null);
       const achDb = ref(window.__BG3_ACHIEVEMENTS__ || null);
       const storyRomanceDb = ref(window.__BG3_STORY_ROMANCE__ || null);
       const storySubView = ref("overview");
@@ -7009,6 +7292,17 @@
       const activeAnnouncement = computed(() => {
         if (updateState.hasUpdate && updateState.remote) return updateState.remote;
         return localVersionMeta.value || updateState.remote || null;
+      });
+      const githubRepoUrl = computed(() => {
+        const ann = activeAnnouncement.value;
+        const raw = (ann && (ann.repoUrl || ann.releaseUrl)) || "";
+        const m = raw.match(/^(https:\/\/github\.com\/[^\/]+\/[^\/#?]+)/i);
+        return m ? m[1] : "https://github.com/dev-null-sec/bg3-save-workbench";
+      });
+      const githubReleasesUrl = computed(() => {
+        const ann = activeAnnouncement.value;
+        if (ann && ann.releaseUrl && /^https:\/\/github\.com\//i.test(ann.releaseUrl)) return ann.releaseUrl;
+        return githubRepoUrl.value + "/releases";
       });
       function markCurrentVersionSeen() {
         seenVersion.value = localVersion.value;
@@ -7158,11 +7452,12 @@
       const achChecks = reactive(loadJsonLS(LS_ACH_KEY, {}));
       const achPins = reactive(loadJsonLS(LS_ACH_PINS_KEY, {}));
       const achSubView = ref("tiefling"); // 'tiefling' | 'sazza' | 'audit' | 'challenges' | 'pinned'
-      const msSubView = ref("perma"); // 'perma' | 'milestones' | 'materials' | 'boss'
+      const msSubView = ref("perma"); // 'perma' | 'milestones' | 'materials' | 'boss' | 'fatal'
       const msPermaAct = ref("ALL");
       const msPermaOnlyTodo = ref(false);
       const msNodeAct = ref("ALL");
       const msBossAct = ref("ALL");
+      const msFatalAct = ref("ALL");
       const msMatAct = ref("ALL");
       const achExpanded = reactive({});
       const showMaterialsPanel = ref(false);
@@ -7449,6 +7744,11 @@
       const diffResult = ref(null);
       const invOwner = ref("ALL");
       const invSearch = ref("");
+      const invScope = ref("IDLE"); // 'ALL' | 'IDLE' | 'EQUIPPED' | 'CAMP_COMP'
+      const invSlotFilter = ref("ALL");
+      const invTagFilter = ref("ALL");
+      const invCoreOnly = ref(false);
+      const invViewMode = ref("cards"); // 'cards' | 'table'
 
       const modal = reactive({
         open: false,
@@ -7804,9 +8104,14 @@
       function getPartyNotableItems(ownerName) {
         const d = currentSave.value;
         if (!d || !d.ownedItems) return [];
-        return d.ownedItems
-          .filter(x => x.owner === ownerName && (x.rarity || /^(MAG_|PLA_|CHA_|UND_|CRE_|SCL_|SHA_|WYR_|LOW_)/.test(x.stats || "")))
-          .slice(0, 12);
+        const list = d.ownedItems.filter(x => x.owner === ownerName && (x.rarity || /^(MAG_|PLA_|CHA_|UND_|CRE_|SCL_|SHA_|WYR_|LOW_)/.test(x.stats || "")));
+        const hasEquipFlag = !!d.hasEquippedDetection || list.some(x => x.equipped === true || x.equipped === false);
+        if (hasEquipFlag) {
+          return list
+            .filter(x => x.equipped === true && (x.equipOrder === undefined || Number(x.equipOrder) < 16))
+            .sort((a, b) => (Number(a.equipOrder) || 99) - (Number(b.equipOrder) || 99));
+        }
+        return list.slice(0, 11);
       }
 
       function jumpToAct(actName) {
@@ -8644,7 +8949,8 @@
 
       function buildMissedQuestList(targetAct) {
         const seen = saveQuestIdSet.value;
-        const gdQuests = (window.__BG3_CHECKLIST__ && window.__BG3_CHECKLIST__.questTitles) || {};
+        const gdObj = window.__BG3_GUIDE_CHECKLIST__ || window.__BG3_CHECKLIST__;
+        const gdQuests = (gdObj && gdObj.questTitles) || {};
         return (questGuidesDb.guides || [])
           .filter(g => !seen.has(g.id) && (targetAct === "ALL_ACTS" || g.act === targetAct) && isQuestGuideWithinSpoilerCap(g))
           .map(g => {
@@ -8716,15 +9022,76 @@
 
       const milestoneData = computed(() => currentSave.value || checklistFallback.value);
 
+      const mergedMilestonesList = computed(() => {
+        const fbList = (checklistFallback.value && Array.isArray(checklistFallback.value.milestones)) ? checklistFallback.value.milestones : [];
+        const liveList = (currentSave.value && Array.isArray(currentSave.value.milestones)) ? currentSave.value.milestones : [];
+        const baseList = fbList.length > 0
+          ? fbList.map(fm => {
+              const lm = liveList.find(m => m && m.id === fm.id);
+              return lm ? { ...fm, state: lm.state, evidence: toArr(lm.evidence) } : { ...fm, state: "pending", evidence: [] };
+            })
+          : liveList.map(m => ({ ...m, evidence: toArr(m.evidence) }));
+        if (!currentSave.value) return baseList;
+        return baseList.map(m => {
+          let state = m.state || "pending";
+          const ev = [...toArr(m.evidence)];
+          const addEv = (lbl) => { if (lbl && !ev.includes(lbl)) ev.push(lbl); };
+          if (m.questId && saveQuestMap.value.has(m.questId)) {
+            const mq = saveQuestMap.value.get(m.questId);
+            const steps = getQuestStepSet(mq);
+            const doneHits = toArr(m.doneSteps).filter(ds => steps.has(ds));
+            if (doneHits.length > 0 || (m.completeOnCategory && mq.category === m.completeOnCategory)) {
+              state = "completed";
+              doneHits.forEach(addEv);
+            } else if (state === "pending" && !toArr(m.doneSteps).length) {
+              state = "active";
+            }
+          }
+          for (const oflag of toArr(m.okFlags)) {
+            if (oflag && saveStoryFlagSet.value.has(String(oflag).toLowerCase())) {
+              state = "completed";
+              addEv(`Flag:${oflag}`);
+            }
+          }
+          for (const eq of toArr(m.extraQuests)) {
+            if (eq && eq.questId && saveQuestMap.value.has(eq.questId)) {
+              const emq = saveQuestMap.value.get(eq.questId);
+              const esteps = getQuestStepSet(emq);
+              const eDone = toArr(eq.doneSteps);
+              const hits = eDone.filter(ds => esteps.has(ds));
+              if (hits.length > 0 || eDone.length === 0) {
+                state = "completed";
+                (hits.length > 0 ? hits : [eq.questId]).forEach(h => addEv(`${eq.questId}:${h}`));
+              }
+            }
+          }
+          return { ...m, state, evidence: ev };
+        });
+      });
+
       const filteredMilestones = computed(() => {
-        const md = milestoneData.value;
-        if (!md || !md.milestones) return [];
-        return md.milestones.filter(m => {
+        return mergedMilestonesList.value.filter(m => {
           const done = m.state === "completed" || !!manualChecks["ms:" + m.id];
           if (msFilter.value === "PENDING") return !done;
           if (msFilter.value === "DONE") return done;
           return true;
         });
+      });
+
+      const invCounts = computed(() => {
+        const d = currentSave.value;
+        const list = (d && d.ownedItems) ? d.ownedItems : [];
+        let equipped = 0, bag = 0, campChest = 0, campComp = 0;
+        list.forEach(it => {
+          const catIt = catalogById.value.get(it.stats);
+          const isNotable = !!catIt || !!it.rarity || /^(MAG_|PLA_|CHA_|UND_|CRE_|SCL_|SHA_|WYR_|LOW_)/.test(it.stats || "");
+          if (!isNotable) return;
+          if (it.equipped === true) equipped++;
+          if (it.container === "camp_chest" || it.ownerKind === "camp_chest") campChest++;
+          else if (it.container === "camp_companion" || (it.ownerKind === "camp_companion" && it.equipped !== true)) campComp++;
+          else if (it.equipped !== true) bag++;
+        });
+        return { total: equipped + bag + campChest + campComp, equipped, bag, campChest, campComp };
       });
 
       const invOwnerOptions = computed(() => {
@@ -8734,7 +9101,7 @@
         list.forEach(i => {
           if (i.owner && !map.has(i.owner)) map.set(i.owner, i.ownerEn || "");
         });
-        return [{ label: t("invAllOwners", `全部持有者 (${list.length})`, { n: list.length }), value: "ALL" }].concat(
+        return [{ label: t("invAllOwners", `全部持有者 (${map.size})`, { n: map.size }), value: "ALL" }].concat(
           Array.from(map.entries()).map(([o, en]) => ({ label: LOwner(o, en), value: o }))
         );
       });
@@ -8743,21 +9110,93 @@
         const d = currentSave.value;
         if (!d || !d.ownedItems) return [];
         const kw = (invSearch.value || "").trim().toLowerCase();
-        return d.ownedItems.filter(it => {
-          if (invOwner.value !== "ALL" && it.owner !== invOwner.value) return false;
-          if (kw) {
-            const catIt = catalogById.value.get(it.stats);
-            const raw = `${it.zh} ${it.en || ""} ${(catIt && catIt.en) || ""} ${it.stats} ${it.owner} ${LOwner(it.owner, it.ownerEn)}`;
-            if (!matchesKeyword(kw, raw, [it.zh, it.en || "", (catIt && catIt.en) || "", it.owner, LOwner(it.owner, it.ownerEn)])) return false;
+        return d.ownedItems
+          .map(it => ({ ...it, _cat: catalogById.value.get(it.stats) || null }))
+          .filter(it => {
+            if (!it._cat && !it.rarity && !/^(MAG_|PLA_|CHA_|UND_|CRE_|SCL_|SHA_|WYR_|LOW_)/.test(it.stats || "")) return false;
+            if (invScope.value === "EQUIPPED" && it.equipped !== true) return false;
+            if (invScope.value === "IDLE" && (it.equipped === true || it.ownerKind === "camp_companion")) return false;
+            if (invScope.value === "CAMP_COMP" && it.ownerKind !== "camp_companion") return false;
+            if (invOwner.value !== "ALL" && it.owner !== invOwner.value) return false;
+            if (invSlotFilter.value !== "ALL" && (!it._cat || it._cat.slot !== invSlotFilter.value)) return false;
+            if (invTagFilter.value !== "ALL" && (!it._cat || !Array.isArray(it._cat.tags) || !it._cat.tags.includes(invTagFilter.value))) return false;
+            if (invCoreOnly.value && (!it._cat || !it._cat.isCore)) return false;
+            if (kw) {
+              const catIt = it._cat;
+              const tagsStr = (catIt && Array.isArray(catIt.tags)) ? catIt.tags.join(" ") : "";
+              const raw = `${it.zh} ${it.en || ""} ${(catIt && catIt.en) || ""} ${it.stats} ${it.owner} ${LOwner(it.owner, it.ownerEn)} ${tagsStr}`;
+              if (!matchesKeyword(kw, raw, [it.zh, it.en || "", (catIt && catIt.en) || "", it.owner, LOwner(it.owner, it.ownerEn), tagsStr])) return false;
+            }
+            return true;
+          });
+      });
+
+      const rarityRankMap = { Legendary: 5, VeryRare: 4, Rare: 3, Uncommon: 2, Common: 1 };
+      const groupedInvItems = computed(() => {
+        const list = filteredInvItems.value;
+        const groups = new Map();
+        const sortByRarityDesc = (a, b) => {
+          const ra = rarityRankMap[(a._cat && a._cat.rarity) || a.rarity] || 0;
+          const rb = rarityRankMap[(b._cat && b._cat.rarity) || b.rarity] || 0;
+          if (rb !== ra) return rb - ra;
+          return (Number(a.equipOrder) || 99) - (Number(b.equipOrder) || 99);
+        };
+        list.forEach(it => {
+          const isChest = it.container === "camp_chest" || it.ownerKind === "camp_chest";
+          const isEq = it.equipped === true;
+          const isCampComp = it.ownerKind === "camp_companion";
+          let gKey, gTitle, gSub, gOrder, gTagType;
+          if (isChest) {
+            gKey = "camp_chest";
+            gTitle = t("invGroupCampChest", "🏕 营地旅人箱");
+            gSub = t("invGroupCampChestSub", "随时可右键调取，不占角色负重");
+            gOrder = 1;
+            gTagType = "warning";
+          } else if (isEq && invScope.value === "EQUIPPED") {
+            gKey = "eq:" + it.owner;
+            gTitle = "🛡 " + LOwner(it.owner, it.ownerEn) + " · " + t("invBadgeEquipped", "穿戴中");
+            gSub = t("invGroupEqSub", "当前装备槽位直读");
+            gOrder = 2;
+            gTagType = "success";
+          } else if (isCampComp) {
+            gKey = "comp:" + it.owner;
+            gTitle = "👥 " + LOwner(it.owner, it.ownerEn);
+            gSub = t("invGroupCompSub", "留守营地同伴携带/穿戴");
+            gOrder = 3;
+            gTagType = "info";
+          } else {
+            gKey = (isEq ? "eq:" : "bag:") + it.owner;
+            gTitle = (isEq ? "🛡 " : "🎒 ") + LOwner(it.owner, it.ownerEn) + (isEq ? " · " + t("invBadgeEquipped", "穿戴中") : " · " + t("invBadgeBag", "背包闲置"));
+            gSub = isEq ? t("invGroupEqSub", "当前装备槽位直读") : t("invGroupBagSub", "个人背包未穿戴备选");
+            gOrder = isEq ? 4 : 2;
+            gTagType = isEq ? "success" : "default";
           }
-          return true;
+          if (!groups.has(gKey)) groups.set(gKey, { key: gKey, title: gTitle, subtitle: gSub, order: gOrder, tagType: gTagType, items: [] });
+          groups.get(gKey).items.push(it);
         });
+        return Array.from(groups.values())
+          .sort((a, b) => a.order - b.order || b.items.length - a.items.length)
+          .map(g => ({ ...g, items: g.items.slice().sort(sortByRarityDesc) }));
       });
 
       const invColumns = computed(() => {
         const _lang = lang.value;
         return [
-          { title: t("invColOwner", "持有者"), key: "owner", width: 140, render: row => h("strong", LOwner(row.owner, row.ownerEn)) },
+          { title: t("invColOwner", "持有者"), key: "owner", width: 130, render: row => h("strong", LOwner(row.owner, row.ownerEn)) },
+          {
+            title: t("invColWhere", "状态 / 槽位"),
+            key: "container",
+            width: 115,
+            render: row => {
+              if (row.equipped && row.equipSlot) {
+                return h("span", { class: "ui-pill ui-pill-done", style: "font-size:11px;" }, _lang === "en" && row.equipSlotEn ? row.equipSlotEn : row.equipSlot);
+              }
+              if (row.container === "camp_chest" || row.ownerKind === "camp_chest") {
+                return h("span", { class: "ui-pill ui-pill-warning", style: "font-size:11px;" }, t("invCellChest", "旅人箱"));
+              }
+              return h("span", { class: "ui-pill ui-pill-slot", style: "font-size:11px;" }, t("invCellBag", "背包"));
+            }
+          },
           {
             title: t("invColName", "物品名称 (官中)"),
             key: "zh",
@@ -8784,7 +9223,7 @@
           {
             title: t("invColRarity", "品阶"),
             key: "rarity",
-            width: 110,
+            width: 100,
             render: row => {
               const catIt = catalogById.value.get(row.stats);
               const r = (catIt && catIt.rarity) || row.rarity || "";
@@ -10091,6 +10530,15 @@
         }
         return m;
       });
+      const saveStoryFlagSet = computed(() => {
+        const s = new Set();
+        const fl = (currentSave.value && currentSave.value.storyRomance && Array.isArray(currentSave.value.storyRomance.storyFlags))
+          ? currentSave.value.storyRomance.storyFlags : [];
+        for (const f of fl) {
+          if (f) s.add(String(f).toLowerCase());
+        }
+        return s;
+      });
 
       const isDarkUrgeSave = computed(() => {
         const party = (currentSave.value && Array.isArray(currentSave.value.party)) ? currentSave.value.party : [];
@@ -10125,6 +10573,16 @@
         }
         if (failHit) return { state: "fail", detail: failHit };
         if (okHit) return { state: "ok", detail: okHit };
+        for (const ff of toArr(autoCheck.failFlags)) {
+          if (ff && saveStoryFlagSet.value.has(String(ff).toLowerCase())) {
+            return { state: "fail", detail: `Flag:${ff}` };
+          }
+        }
+        for (const oflag of toArr(autoCheck.okFlags)) {
+          if (oflag && saveStoryFlagSet.value.has(String(oflag).toLowerCase())) {
+            return { state: "ok", detail: `Flag:${oflag}` };
+          }
+        }
         if (autoCheck.primaryQuestId && autoCheck.tieflingKey) {
           const pq = saveQuestMap.value.get(autoCheck.primaryQuestId);
           if (pq && pq.status === "completed") {
@@ -10499,7 +10957,7 @@
         });
       });
 
-      const msAllNodes = computed(() => (milestoneData.value && Array.isArray(milestoneData.value.milestones)) ? milestoneData.value.milestones : []);
+      const msAllNodes = computed(() => mergedMilestonesList.value);
       const msNodeStats = computed(() => {
         const list = msAllNodes.value;
         const done = list.filter(m => m.state === "completed" || !!manualChecks["ms:" + m.id]).length;
@@ -10550,12 +11008,29 @@
         return { ironTotal: iron.length, oreTotal: ore.length, tadpoleLocTotal: tadpoles.length, tadpoleUnitTotal, total: all.length, checked };
       });
 
-      const msAllBossTips = computed(() => (milestoneData.value && Array.isArray(milestoneData.value.bossTips)) ? milestoneData.value.bossTips : []);
+      const msAllBossTips = computed(() => {
+        const fb = checklistFallback.value && Array.isArray(checklistFallback.value.bossTips) ? checklistFallback.value.bossTips : [];
+        if (fb.length > 0) return fb;
+        return (milestoneData.value && Array.isArray(milestoneData.value.bossTips)) ? milestoneData.value.bossTips : [];
+      });
       const filteredBossTips = computed(() => {
         return msAllBossTips.value.filter(bt => {
           if (!isActWithinSpoilerCap(bt.act)) return false;
           if (msBossAct.value === "ALL") return true;
-          return String(bt.act || "").includes(msBossAct.value);
+          return String(bt.act || "") === msBossAct.value;
+        });
+      });
+
+      const msAllFatalChoices = computed(() => {
+        const fb = checklistFallback.value && Array.isArray(checklistFallback.value.fatalChoices) ? checklistFallback.value.fatalChoices : [];
+        if (fb.length > 0) return fb;
+        return (milestoneData.value && Array.isArray(milestoneData.value.fatalChoices)) ? milestoneData.value.fatalChoices : [];
+      });
+      const filteredFatalChoices = computed(() => {
+        return msAllFatalChoices.value.filter(fc => {
+          if (!isActWithinSpoilerCap(fc.act)) return false;
+          if (msFatalAct.value === "ALL") return true;
+          return String(fc.act || "") === msFatalAct.value;
         });
       });
 
@@ -10952,15 +11427,23 @@
       }
 
       function LBossTip(bt) {
-        if (!bt) return { act: "", boss: "", tip: "" };
+        if (!bt) return { act: "", boss: "", where: "", dangerLevel: "", legendary: "", weakness: "", prep: "", tactics: "", tip: "" };
         if (lang.value !== "en") return bt;
         const tipsMap = I18N_EN.checklist && I18N_EN.checklist.bossTips;
         if (!tipsMap) return bt;
+        if (bt.id && tipsMap[bt.id]) return { ...bt, ...tipsMap[bt.id] };
         const list = msAllBossTips.value || [];
         let idx = list.indexOf(bt);
         if (idx < 0) idx = list.findIndex(x => x && x.boss === bt.boss);
         const tr = idx >= 0 ? tipsMap[String(idx)] : null;
         return tr ? { ...bt, ...tr } : bt;
+      }
+
+      function LFatalChoice(fc) {
+        if (!fc) return { act: "", who: "", where: "", danger: "", consequence: "", safeWay: "" };
+        if (lang.value !== "en") return fc;
+        const map = I18N_EN.checklist && I18N_EN.checklist.fatalChoices;
+        return (map && fc.id && map[fc.id]) ? { ...fc, ...map[fc.id] } : fc;
       }
 
       function LGate(g) {
@@ -11146,8 +11629,8 @@
       }
 
       return {
-        lang, setLang, toggleLang, langDropdownOptions, onSelectLang, t, LAct, LSlot, LRarity, LRegion, LTag, LVendor, LClass, LClassCombo, LOwner, LElixir, LPermaStatus, LItemName, LItemMeta, LSpell, LMap, LRouteTag, LSaveType, LMemberName, DEFAULT_MEMBER_EN,
-        LQuestGuide, LQuestDisplay, LPermaBonus, LMilestone, LBossTip, LGate, LTeamPreset, LPermaMeta, LBuild, LStoryComp, LStoryNight, LCompThresh, LApprovalTier, LRomanceLabel, LActiveCamp, LCampSlot, LAchTrack, LAchStep, LAchAudit, LAchChall, LMat, LTieflingRow, LEvidence,
+        lang, setLang, toggleLang, langDropdownOptions, onSelectLang, t, LAct, LSlot, LRarity, LRegion, LTag, getTagTone, LVendor, LClass, LClassCombo, LOwner, LElixir, LPermaStatus, LItemName, LItemMeta, LSpell, LMap, LRouteTag, LSaveType, LMemberName, DEFAULT_MEMBER_EN,
+        LQuestGuide, LQuestDisplay, LPermaBonus, LMilestone, LBossTip, LFatalChoice, LGate, LTeamPreset, LPermaMeta, LBuild, LStoryComp, LStoryNight, LCompThresh, LApprovalTier, LRomanceLabel, LActiveCamp, LCampSlot, LAchTrack, LAchStep, LAchAudit, LAchChall, LMat, LTieflingRow, LEvidence,
         isLightTheme, toggleTheme,
         isMobile, isDemoMode, hasStaticDemo, toggleStaticSaveMode,
         isDiagReplay, diagReplayMeta, lastDiagError, importDiagFileRef,
@@ -11169,13 +11652,13 @@
         persistLoadout, syncPartyNamesToLoadout, applyBuildPresetToLoadout, clearLoadout, exportLoadoutJson, triggerImportLoadout, onImportLoadoutFile, exportCleanHtmlReport,
         questGuidesDb, questFilter, questActFilter, questActOptions, questSearch, showQuestTech, expandedQuestSteps, toggleQuestSteps,
         currentSaveActLabel, questStats, missedSideQuests, missedScopeLabel, filteredMissedQuests, msFilter, activeBuildIdx,
-        diffPathA, diffPathB, diffLoading, diffResult, invOwner, invSearch, invColumns,
+        diffPathA, diffPathB, diffLoading, diffResult, invOwner, invSearch, invScope, invSlotFilter, invTagFilter, invCoreOnly, invViewMode, invCounts, invColumns,
         modal, subHeaderText, connTagType, connPillText, saveOptions, partySubregion,
         overviewStats, actSummaryList, regionFilterOptions, tagFilterOptions, tierFilterOptions,
         slotFilterOptions, ownFilterOptions, regionEditOptions, allAvailableTags,
         filteredCatalog, filteredStats, vendorStats, groupedCatalog, evaluatedGates, vendorGroups, filteredQuests, hasActiveFilter, resetCatalogFilters, toggleFilterBdOnly,
         milestoneData, filteredMilestones,
-        invOwnerOptions, filteredInvItems,
+        invOwnerOptions, filteredInvItems, groupedInvItems,
         getXpPercent, getXpLabel,
         getWikiUrl, copyCoord, openCoordMap, mapsMeta, spoilerMapsMeta, mapAllPins, mapRemainingCount, mapPartyInfo, tabMapFocus, mapModal, toggleTagQuickFilter, getIconStyle, formatEffectHtml, formatTipHtml, formatAnnouncementHtml, showSpellTip, hideSpellTip, toggleSpellTip, isGateExpanded, toggleGate, jumpToItem, isVendorExpanded, toggleSingleVendor,
         getPartyNotableItems, jumpToAct, onActChange, isRegionExpanded, toggleSingleRegion, toggleAllRegions, toggleCoreStar,
@@ -11183,10 +11666,10 @@
         exportUserTags, triggerImportTags, onImportTagsFile,
         importBackupFileRef, exportAllUserBackupJson, triggerImportAllBackup, onImportAllBackupFile,
         achDb, achChecks, achPins, achSubView, showMaterialsPanel, showKarlachIron,
-        msSubView, msPermaAct, msPermaOnlyTodo, msNodeAct, msBossAct, msMatAct,
+        msSubView, msPermaAct, msPermaOnlyTodo, msNodeAct, msBossAct, msFatalAct, msMatAct,
         msPermaStats, filteredPermaBonuses, msNodeStats, filteredMilestonesByAct,
-        filteredMaterialsIron, filteredMaterialsTadpole, isTadpoleWorldMatch, msMatStats, msAllBossTips, filteredBossTips,
-        localVersion, localVersionMeta, updateState, showWhatsNewBanner, activeAnnouncement,
+        filteredMaterialsIron, filteredMaterialsTadpole, isTadpoleWorldMatch, msMatStats, msAllBossTips, filteredBossTips, msAllFatalChoices, filteredFatalChoices,
+        localVersion, localVersionMeta, updateState, showWhatsNewBanner, activeAnnouncement, githubRepoUrl, githubReleasesUrl,
         updateProgressLabel, updateProgressSizeText,
         openUpdateModal, closeUpdateModal, dismissUpdateBanner, markCurrentVersionSeen,
         checkForUpdates, applyOnlineUpdate, reloadAfterUpdate,

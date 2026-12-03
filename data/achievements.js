@@ -155,14 +155,19 @@ window.__BG3_ACHIEVEMENTS__ = {
                                             "danger":  "若放任罗兰提前去博德之门，第二幕路上没有他保护，大批提夫林孩子与难民会在途中直接死亡，成就立刻作废！",
                                             "autoCheck":  {
                                                               "questIds":  [
+                                                                               "HIDDEN_WLD_Boosters",
                                                                                "HAV_FindRolan"
                                                                            ],
                                                               "okSteps":  [
+                                                                              "DEN_Prodigy_Persuaded",
                                                                               "IntroFindRolan",
                                                                               "RolanFound",
                                                                               "RolanToHaven",
                                                                               "RolanAndCal",
                                                                               "RolanAndLia"
+                                                                          ],
+                                                              "okFlags":  [
+                                                                              "DEN_Prodigy_State_Staying"
                                                                           ],
                                                               "failSteps":  [
 
