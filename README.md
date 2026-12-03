@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v2.6.10-C9A45C?style=flat-square" alt="Release v2.6.10" />
+    <img src="https://img.shields.io/badge/Release-v2.7.0-C9A45C?style=flat-square" alt="Release v2.7.0" />
   </a>
   <img src="https://img.shields.io/badge/Baldur's%20Gate%203-Patch%208%20Ready-6B46C1?style=flat-square" alt="Patch 8 Ready" />
   <img src="https://img.shields.io/badge/Save%20Safety-100%25%20Read--Only%20%C2%B7%20Honour%20Safe-2F855A?style=flat-square" alt="100% Read-Only & Honour Safe" />
@@ -47,7 +47,7 @@
 
 <div align="center">
 
-| **568 件** | **47 张** | **38 位** | **23 套** | **158 条** | **116 项** |
+| **568 件** | **47 张** | **38 位** | **24 套** | **158 条** | **116 项** |
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | 原版图标实装装备 | 高清原版大地图<br>(`371` 处解包标点) | 全幕关键商人<br>聚合采购清单 | Patch 8 流派 BD<br>全队 `0` 装备冲突 | 主支线任务攻略<br>与绝版红线预警 | 营地长休防顶替<br>队列推演事件 |
 
@@ -92,7 +92,7 @@
   - **「波尔的恩惠」**：标注无牺牲队友窃取镰刀路线，同步校验 **荣誉模式金骰子资格**、万金油 12 职业、小趴铲永久契约、卡菈克引擎及 12 项解包核验的 Boss/累计成就。
 - **158 条主支线、21 场高危 Boss 战术与 11 处必死红线**：关联带图标的奖励装备芯片，提示本幕未触发的 **20 处高价值节点**、**11 处直接团灭对话陷阱**、鬼婆头皮 / 力量药 / 失落之镜 / 塞尔死灵书等永久增益，以及 **21 场荣誉高危 Boss**（传奇动作 / 弱点 / 战前准备 / 战时打法）。
 
-### 5. 🧠 23 套 Patch 8 智能 BD 规划（全队 `0` 冲突）
+### 5. 🧠 24 套 Patch 8 智能 BD 规划（全队 `0` 冲突）
 - 覆盖吟游诗人/剑咏法师/咒剑士/巨人野蛮人/奥术射手/死亡牧师/破誓者等 Patch 8 新子职与经典荣誉强力流派，对照游戏本体完成**护甲熟练度与双手武器校验**。
 - 支持可视化槽位选装弹窗、一键消解唯一装备撞车、按当前存档职业智能匹配、三幕过渡替换及 **12 项永久增益动态属性算点**。
 
@@ -190,7 +190,7 @@ BG3存档工作台/
     ├── maps/                    # 47 张官方解包第 1~3 幕小地图底图 (~8.6 MB)
     ├── maps_meta.json / .js     # 47 张地图世界坐标投影边界元数据
     ├── item_catalog.json / .js  # 568 件实装装备全量图鉴数据
-    ├── builds_db.json / .js     # 23 套实机校验 BD、顺位替补与整队组合库
+    ├── builds_db.json / .js     # 24 套实机校验 BD、顺位替补与整队组合库
     ├── quest_guides.json / .js  # 158 条全量主支线攻略与奖励装备关联库
     ├── achievements.json / .js  # 成就防漏库（无人掉队 / 萨扎三救 / 金骰子体检 / Boss 挑战）
     ├── story_romance.json / .js # 队友恋爱阈值、17 处营地与 116 条长休事件防漏库

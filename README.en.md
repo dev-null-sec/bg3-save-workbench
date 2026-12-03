@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v2.6.10-C9A45C?style=flat-square" alt="Release v2.6.10" />
+    <img src="https://img.shields.io/badge/Release-v2.7.0-C9A45C?style=flat-square" alt="Release v2.7.0" />
   </a>
   <img src="https://img.shields.io/badge/Baldur's%20Gate%203-Patch%208%20Ready-6B46C1?style=flat-square" alt="Patch 8 Ready" />
   <img src="https://img.shields.io/badge/Save%20Safety-100%25%20Read--Only%20%C2%B7%20Honour%20Safe-2F855A?style=flat-square" alt="100% Read-Only & Honour Safe" />
@@ -92,7 +92,7 @@ Wikis and community guides are invaluable for looking up full game mechanics; du
   - **BOOOAL's Benediction** (companion-free sickle steal route), **Foehammer** gold dice eligibility, **Jack-of-all-Trades**, Shovel permanent summon, Karlach's engine, and 12 unpacked Boss/cumulative checks.
 - **158 Quest Guides, 21 Boss Playbooks & 11 Fatal Redlines**: Links reward gear chips directly, highlights **20 curated high-value story nodes**, **11 instant Game Over dialogue traps**, **21 structured Honour Boss playbooks** (Legendary Actions / Weaknesses / Prep / Tactics), and Act-split tracking for permanent stat buffs.
 
-### 5. 🧠 23 Patch 8 Honour Builds (`0`-Conflict Full Party)
+### 5. 🧠 24 Patch 8 Honour Builds (`0`-Conflict Full Party)
 - Covers Patch 8 subclasses (*Bladesinging Wizard*, *Hexblade*, *Giant Barbarian*, *Arcane Archer*, *Death Cleric*, *Oathbreaker*, etc.) with armour proficiency & two-handed weapon checks.
 - Includes visual slot picker, one-click unique-item conflict resolution, save-class auto-matching, 3-Act gear progression, and **12 dynamic permanent-stat calculations**.
 

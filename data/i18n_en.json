@@ -422,11 +422,10 @@
                "invColRarity":  "Rarity",
                "invRarityCommon":  "Common / Story",
                "tabLoadout":  "Party Builds",
-               "bdHeroTitle":  "4-Hero Party Planner · {n} Patch 8 Honour Builds \u0026 Dynamic Perma-Stat Scaling",
-               "bdHeroSub":  "Auto-filters Quasits \u0026 familiars · Dynamically recalculates starting stats \u0026 feat order based on Auntie Ethel\u0027s Hair, Araj\u0027s Potion, Mirror of Loss, and BOOOAL assignments.",
-               "bdStage1":  "Act 1 Early",
-               "bdStage2":  "Act 2 Online",
-               "bdStage3":  "Act 3 Endgame",
+               "bdHeroTitle":  "4-Hero Custom BD Planner · Templates, DIY Builds \u0026 Save Gap Tracking",
+               "bdHeroSub":  "Use the 24 presets as starting templates or build from scratch: tweak class splits, 6-stat point buy, feats \u0026 elixirs per hero, and auto-fill from owned save gear.",
+               "bdFillOwnedBtn":  "Fill From Owned Gear",
+               "bdFillOwnedTip":  "Keep owned recommended slots and replace empty or missing slots from items already owned in your save / catalog",
                "bdAutoMatch":  "Auto-Match Save Classes",
                "bdSyncNames":  "Sync Names Only",
                "bdSyncNamesTip":  "Sync party member names from save without overwriting equipped gear",
@@ -452,7 +451,40 @@
                "bdConflictBtn":  "Keep on [{keep}] | Swap [{swap}] → {alt}",
                "bdConflictKeepOwned":  " (Owned)",
                "bdHealthyBanner":  "✓ Zero gear conflicts across all 4 heroes ({assigned} / 44 slots assigned · {owned} owned · {missing} still needed)",
-               "bdBuildPlaceholder":  "Select a build ({n} Patch 8 presets)...",
+               "bdBuildPlaceholder":  "Pick template or DIY build ({n} presets)...",
+               "bdCustomGrpLbl":  "🛠️ Custom Build",
+               "bdCustomOptLbl":  "🛠️ Full Custom Build (DIY Split / Stats / Feats)",
+               "bdCustomizeBtn":  "Edit Stats / Feats",
+               "bdExportMemoSingle":  "Export Memo PNG",
+               "bdCustomBadge":  "Custom",
+               "bdCardFeatsLbl":  "Feats:",
+               "bdCustTitle":  "Customize Hero Build (syncs live to PNG memo \u0026 stat checks)",
+               "bdCustResetBtn":  "Reset to Template",
+               "bdCustClose":  "Done",
+               "bdCustNameLbl":  "Build Name / Class Split",
+               "bdCustNamePh":  "e.g. 6 BS / 4 Sorc / 2 Pal",
+               "bdCustPrimaryLbl":  "Primary Stat (Hair/Mirror) \u0026 ASI",
+               "bdAsiWord":  "Stat",
+               "bdCustStatsHint":  "Starting 6 Stats (click stat name to mark Primary · Final total includes Hair/Potion/Mirror/ASI)",
+               "bdSetPrimaryTip":  "Click to set as Primary Stat",
+               "bdFinalWord":  "End",
+               "bdCustFeatsLbl":  "Feats Path (click chips or type freely)",
+               "bdCustFeatsPh":  "e.g. Lv4 Alert → Lv8 Savage Attacker → Lv12 +2 Stat",
+               "bdCustElixirLbl":  "Elixir",
+               "bdCustElixirPh":  "e.g. Elixir of Bloodlust / Hill Giant",
+               "bdCustSkillsLbl":  "Team Skill Coverage (up to 5)",
+               "bdCustomDefaultSplit":  "Custom Lv 12 Build",
+               "bdBasedOnTemplate":  "Template: ",
+               "bdPureCustomSub":  "Custom build setup (exports to personal memo PNG & checks save gear)",
+               "bdPbExact":  "Point-Buy 27/27",
+               "bdPbLeft":  "Point-Buy {used}/27",
+               "bdPbOver":  "Exceeds standard 27-pt cap",
+               "bdOddWaste":  "{stat} ends at {val} (odd)",
+               "toastCustomModeOn":  "Switched to Full Custom Build mode",
+               "toastCustomResetDone":  "Reset build edits back to template defaults",
+               "toastNoOwnedForFill":  "No owned items found yet—load a save or check owned items in Catalog first",
+               "toastFilledFromOwned":  "Filled / swapped {n} slot(s) using your owned inventory",
+               "toastAlreadyOwnedOrNoMatch":  "All slots already use owned items or no unused owned slot upgrade found",
                "bdSheetOpen":  "Hide Guide",
                "bdSheetClosed":  "Stat \u0026 Feat Guide",
                "bdNoPermaTag":  "No Permas (16 Even)",
@@ -502,6 +534,14 @@
                "bdPickerMiss":  "Missing",
                "bdPickerUsedWarn":  "⚠️ {holders}",
                "bdPickerAltSkipName":  "Leave Empty (Act Later)",
+               "bdPickerStageAct1":  "Act 1 Only (Prologue + Act 1)",
+               "bdPickerStageAct15":  "Up to Act 1.5 (Creche)",
+               "bdPickerStageAct2":  "Up to Act 2 (Acts 1–2)",
+               "bdPickerStageAll":  "Full Run (Acts 1–3)",
+               "bdPickerStageAct1Only":  "Act 1 Only",
+               "bdPickerStageOnly15":  "Act 1.5 Only (Mountain Pass)",
+               "bdPickerStageOnly2":  "Act 2 Only (Shadow-Cursed)",
+               "bdPickerStageOnly3":  "Act 3 Only (Baldur\u0027s Gate)",
                "modalTagTitle":  "Edit Gear Notes: {name}",
                "modalTagCoreLabel":  "Priority Rating",
                "modalTagCoreCheck":  "Mark as Core Must-Have (T0 / Build-Defining)",
@@ -1030,7 +1070,71 @@
                "mechSecMyths":  "Top 7 BG3 Mechanics Misconceptions",
                "mechMatricesSub":  "At-a-glance hit chance, saving throw penalty \u0026 elemental reaction multipliers—built for fast build checking.",
                "mechMythsSub":  "Launch-verified vs. Early Access rumors, D\u0026D 5e tabletop differences, and multiclass casting order.",
-               "mechLexiconSub":  "Synchronized directly with hover/click tooltips across Catalog \u0026 Build views ({n} entries)."
+               "mechLexiconSub":  "Synchronized directly with hover/click tooltips across Catalog \u0026 Build views ({n} entries).",
+               "toastPartyPngExported":  "Exported 4-Player Party PNG ({stage})",
+               "bdOpPicks":  "Core Choices: ",
+               "bdOpEmpty2H":  "2H Grip / Empty",
+               "toastBdPngExported":  "Exported {name} One-Pager PNG",
+               "toastBdGuideCopied":  "Copied full build guide text",
+               "bdOpMatrixTitle":  "4-Stage × 11-Slot Progression Chart (Click Any Item for Details)",
+               "bdOpEmptyMonk":  "Unarmed (no weapons)",
+               "bdOpElixir":  "Elixir: ",
+               "bdStage2":  "Act 2 Online",
+               "bdOpFeats":  "Feats: ",
+               "bdStage15":  "Act 1.5 Crèche",
+               "bdOpStyle":  "Style / Stance: ",
+               "bdOpRaceBg":  "Race / Background: ",
+               "bdOpSecIntro":  "Role \u0026 Starting Stats",
+               "bdOpSecEngine":  "Combat Engine, Pitfalls \u0026 Fallbacks",
+               "bdOpIllithid":  "Illithid Powers",
+               "bdCopyGuideBtn":  "Copy Text Guide",
+               "bdOpEngine":  "Loop: ",
+               "bdOpColSlot":  "Slot",
+               "bdOnePagerBtn":  "Build One-Pager",
+               "bdStage3":  "Act 3 Endgame",
+               "bdOpPitfall":  "Multiclass / Respec Pitfall: ",
+               "bdOpAltPrefix":  "Alt: ",
+               "bdOpSecSkills":  "Recommended Skills \u0026 Expertise",
+               "bdOpDowngrade":  "Missing-Gear Fallback: ",
+               "toastCopyFailed":  "Clipboard blocked; copy manually",
+               "bdOpCoreSpells":  "Core Spells / Actions",
+               "bdOpCantrips":  "Key Cantrips",
+               "bdOpEmptyCloakAct1":  "No generic Act 1 cloak",
+               "bdOpStartStat":  "Starting Stats: ",
+               "bdOpenOnePagerMore":  "Leveling / Spells / 4-Stage Chart ↗",
+               "bdStage1":  "Act 1 (Lv 1–4)",
+               "bdOpMatrixSub":  "Green border = Owned in Save / Manual · Top card = Rank #1 BiS, alts below",
+               "bdOpSecrets":  "Magical Secrets",
+               "bdOpSecSpells":  "Style / Metamagic / Core Spells",
+               "bdOpCapTarget":  "Stat Cap: ",
+               "bdQuickSkillsLbl":  "Skills:",
+               "bdOpSecTimeline":  "Lv 1–12 Leveling \u0026 Respec Timeline",
+               "psThemeMindflayer":  "Slate Night",
+               "bdExportPartyPng":  "Export 4P Memo PNG",
+               "psModeSingle":  "Single Reference",
+               "psPreviewHint":  "Local HD Preview (Download PNG or Ctrl+V)",
+               "psBtnDownload":  "Download HD PNG",
+               "bdExportOnePagerPng":  "Export Reference PNG",
+               "psModeParty":  "4-Hero Reference",
+               "toastPosterCopyFallback":  "Clipboard image write blocked here; click Download HD PNG instead",
+               "psBtnCopyImg":  "Copy Image (Ctrl+V)",
+               "psTitle":  "Export HD Reference PNG",
+               "psThemeObsidian":  "Matte Charcoal",
+               "toastPosterDownloaded":  "Reference PNG downloaded",
+               "toastPosterFileProtoTip":  "file:// origin restricted sprite sheet export; exported crisp vector icon badges instead",
+               "toastPosterCopiedImg":  "Reference PNG copied to clipboard! Paste with Ctrl+V",
+               "psThemeParchment":  "Warm Paper",
+               "psChkPitfalls":  "Pitfalls",
+               "psLblTitle":  "Sheet Title (Optional)",
+               "psPhTitle":  "Auto build/squad name if blank",
+               "psLayPortrait":  "Portrait (1080)",
+               "psSecStyle":  "1. Palette \u0026 Layout",
+               "psLayLandscape":  "Landscape (1600)",
+               "psOwnGuide":  "Clean Reference",
+               "psChkSpells":  "Spells",
+               "psChkStats":  "Stats",
+               "psSecModules":  "2. Export Options",
+               "psOwnSave":  "Save Owned (✓)"
            },
     "enums":  {
                   "acts":  {
@@ -2568,7 +2672,66 @@
                                                                                               "feats":  "Lv 4 Savage Attacker -\u003e Lv 12 Alert (18 DEX via Mirror) or DEX +2 for 20 DEX",
                                                                                               "route":  "Skipping Hag\u0027s Hair while taking Mirror of Loss: start 16 DEX and hit 18/20 cleanly in Act 3 with zero wasted points."
                                                                                           }
-                                                                       }
+                                                                       },
+                                                          "buildGuide":  {
+                                                                             "raceBackground":  "Half High-Elf / High Elf (Booming/Shield) or Githyanki · Noble / Sage",
+                                                                             "levelTimeline":  [
+                                                                                                   {
+                                                                                                       "pick":  "Bladesinger lacks Extra Attack until Lv6; level as Hexblade (Lv3 2d8 Shadow Blade) first.",
+                                                                                                       "cls":  "Level as Hexblade or Battle Master",
+                                                                                                       "lv":  "Lv1–5 (Leveling)"
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "pick":  "Respec at Withers at Lv6+: 6 Bladesinger gives Extra Attack + 3rd-lvl slots, then 2 Paladin unlocks Divine Smite.",
+                                                                                                       "cls":  "6 Bladesinger -\u003e 2 Paladin",
+                                                                                                       "lv":  "Lv6–8 (Core Respec)"
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "pick":  "Reaches full 6th-lvl caster slots! Upcast 5th-lvl Shadow Blade (4d8 Psychic) and Quicken Booming Blade.",
+                                                                                                       "cls":  "4 Sorcerer (Draconic/Storm)",
+                                                                                                       "lv":  "Lv9–12 (Endgame)"
+                                                                                                   }
+                                                                                               ],
+                                                                             "skills":  [
+                                                                                            "Arcana",
+                                                                                            "Perception",
+                                                                                            "Sleight of Hand",
+                                                                                            "Acrobatics"
+                                                                                        ],
+                                                                             "keyChoices":  {
+                                                                                                "fightingStyle":  "Defence (+1 AC from Paladin 2)",
+                                                                                                "secrets":  [
+
+                                                                                                            ],
+                                                                                                "coreSpells":  [
+                                                                                                                   "Shadow Blade (5th-lvl 4d8)",
+                                                                                                                   "Shield",
+                                                                                                                   "Misty Step",
+                                                                                                                   "Haste",
+                                                                                                                   "Counterspell",
+                                                                                                                   "Mirror Image"
+                                                                                                               ],
+                                                                                                "illithid":  [
+                                                                                                                 "Psionic Overload",
+                                                                                                                 "Cull the Weak",
+                                                                                                                 "Luck of the Far Realms (auto-crit Smite)",
+                                                                                                                 "Mind Blast"
+                                                                                                             ],
+                                                                                                "buildPicks":  "Metamagic: Twinned Spell, Quickened Spell, Distant Spell",
+                                                                                                "cantrips":  [
+                                                                                                                 "Booming Blade (Core)",
+                                                                                                                 "Fire Bolt",
+                                                                                                                 "Mage Hand",
+                                                                                                                 "Minor Illusion"
+                                                                                                             ]
+                                                                                            },
+                                                                             "gearSynergy":  {
+                                                                                                 "respecPitfall":  "Remember items/scrolls use your LAST newly multiclassed class casting stat. If leveling Pal/Sorc last without INT, only spend slots on Smites/buffs rather than offensive Wizard DCs.",
+                                                                                                 "downgradeRule":  "Against Psychic-immune Constructs, swap to physical Piercing/Bludgeoning weapons or Knife of the Undermountain King + Sword of Life Stealing.",
+                                                                                                 "virtualSlotNote":  "Combat mainhand is the summoned Shadow Blade! Physical weapons listed in Mainhand are early Act 1 transitions; in Act 3 hold Belm offhand for an extra bonus-action Shadow Blade mainhand strike.",
+                                                                                                 "coreEngine":  "Cast 5th-level Shadow Blade (4d8 Psychic, no concentration) after Long Rest and carry Resonance Stone from Act 2 Colony for double Psychic damage. Savage Attacker rerolls every Shadow Blade + Smite die."
+                                                                                             }
+                                                                         }
                                                       },
                                   "swords_bard_archer":  {
                                                              "category":  "Ranged Physical",
@@ -2623,7 +2786,66 @@
                                                                                                  "feats":  "Lv 4 Sharpshooter -\u003e Lv 10 DEX +2",
                                                                                                  "route":  "No Hair + Act 3 Mirror: 16 DEX hits 20 in Act 3 while keeping +2 CON over the Hair template."
                                                                                              }
-                                                                          }
+                                                                          },
+                                                             "buildGuide":  {
+                                                                                "raceBackground":  "Wood Elf / Half-Wood Elf (Shield prof + Move speed) · Urchin / Entertainer",
+                                                                                "levelTimeline":  [
+                                                                                                      {
+                                                                                                          "pick":  "Lv3 Swords + Two-Weapon; Lv4 Sharpshooter; Lv6 Extra Attack (Slashing Flourish shoots twice per attack).",
+                                                                                                          "cls":  "1-6 College of Swords Bard",
+                                                                                                          "lv":  "Lv1–6 (Bard Core)"
+                                                                                                      },
+                                                                                                      {
+                                                                                                          "pick":  "Respec at Lv7! Start 1 Fighter for CON save prof + Archery (+2) + Shields, dip 1 Wizard to scribe Haste/Shield/Water Elemental.",
+                                                                                                          "cls":  "1 Fighter -\u003e 2 Wizard -\u003e Swords Bard",
+                                                                                                          "lv":  "Lv7–8 (Critical Respec)"
+                                                                                                      },
+                                                                                                      {
+                                                                                                          "pick":  "Lv10 Magical Secrets: grab Command (non-concentration AoE lockdown) and Counterspell.",
+                                                                                                          "cls":  "Finish 10 Swords Bard",
+                                                                                                          "lv":  "Lv9–12 (10/1/1 Peak)"
+                                                                                                      }
+                                                                                                  ],
+                                                                                "skills":  [
+                                                                                               "Persuasion (Expertise)",
+                                                                                               "Sleight of Hand (Expertise)",
+                                                                                               "Perception",
+                                                                                               "Stealth"
+                                                                                           ],
+                                                                                "keyChoices":  {
+                                                                                                   "fightingStyle":  "Bard: Two-Weapon Fighting · Fighter 1: Archery (+2 Hit)",
+                                                                                                   "secrets":  [
+                                                                                                                   "Command (key non-conc control)",
+                                                                                                                   "Counterspell"
+                                                                                                               ],
+                                                                                                   "coreSpells":  [
+                                                                                                                      "Shield (scribed)",
+                                                                                                                      "Longstrider",
+                                                                                                                      "Hold Person",
+                                                                                                                      "Hold Monster",
+                                                                                                                      "Confusion",
+                                                                                                                      "Misty Step"
+                                                                                                                  ],
+                                                                                                   "illithid":  [
+                                                                                                                    "Cull the Weak",
+                                                                                                                    "Luck of the Far Realms",
+                                                                                                                    "Black Hole",
+                                                                                                                    "Psionic Backlash"
+                                                                                                                ],
+                                                                                                   "buildPicks":  "Flourishes: Ranged Slashing Flourish (double arrow), Defensive Flourish (+4 AC)",
+                                                                                                   "cantrips":  [
+                                                                                                                    "Vicious Mockery",
+                                                                                                                    "Mage Hand",
+                                                                                                                    "Minor Illusion"
+                                                                                                                ]
+                                                                                               },
+                                                                                "gearSynergy":  {
+                                                                                                    "respecPitfall":  "Order matters! Respec strictly as 1 Fighter -\u003e 2 Wizard -\u003e 3-12 Swords Bard so Bard (CHA) is the final new class for items \u0026 Arcane Synergy.",
+                                                                                                    "downgradeRule":  "Skip STR Elixir farming by keeping Club of Hill Giant Strength offhand; or pass Titanstring to Fighter and run Hellfire + Ne\u0027er Misser dual hand crossbows.",
+                                                                                                    "virtualSlotNote":  "Pure Bard Lv1-6 lacks Shield proficiency (unless Human/Half-Elf); equip Club + Dagger in Act 1, then switch to Sentinel Shield after Lv7 Fighter respec.",
+                                                                                                    "coreEngine":  "Fuel Titanstring Bow with offhand Club of Hill Giant Strength (or STR Elixir), stack 8-10 Arcane Acuity via Slashing Flourish, then cast 100% irresistible Hold Person / Command as a Bonus Action via Band of the Mystic Scoundrel."
+                                                                                                }
+                                                                            }
                                                          },
                                   "archer_fighter":  {
                                                          "category":  "Ranged Physical",
@@ -2679,7 +2901,57 @@
                                                                                              "feats":  "Lv 4 Sharpshooter -\u003e Lv 6 DEX +2 -\u003e Lv 8 Alert",
                                                                                              "route":  "Sweet-spot Mirror-only route: 14 WIS for save safety, 18 DEX at Lv 6, Alert at Lv 8, 20 DEX in Act 3."
                                                                                          }
-                                                                      }
+                                                                      },
+                                                         "buildGuide":  {
+                                                                            "raceBackground":  "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+                                                                            "levelTimeline":  [
+                                                                                                  {
+                                                                                                      "pick":  "Core early setup prioritizing Act 1 key feats \u0026 survival.",
+                                                                                                      "cls":  "11/1 巴尔甲特种箭弓战 (战师/冠军)",
+                                                                                                      "lv":  "Lv1–5 (Early)"
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "pick":  "Unlock Extra Attack, Level 3/4 spells, or key multiclass respec.",
+                                                                                                      "cls":  "Main Subclass / Dip",
+                                                                                                      "lv":  "Lv6–8 (Power Spike)"
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "pick":  "Lock in endgame feats, final dips, and Act 3 gear synergies.",
+                                                                                                      "cls":  "Final 12 Cap",
+                                                                                                      "lv":  "Lv9–12 (Endgame)"
+                                                                                                  }
+                                                                                              ],
+                                                                            "skills":  [
+                                                                                           "Athletics",
+                                                                                           "Perception",
+                                                                                           "Survival",
+                                                                                           "Intimidation"
+                                                                                       ],
+                                                                            "keyChoices":  {
+                                                                                               "fightingStyle":  "Core Optimal Style / Proficiencies",
+                                                                                               "secrets":  [
+
+                                                                                                           ],
+                                                                                               "coreSpells":  [
+                                                                                                                  "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+                                                                                                              ],
+                                                                                               "illithid":  [
+                                                                                                                "Cull the Weak",
+                                                                                                                "Luck of the Far Realms",
+                                                                                                                "Black Hole / Fly"
+                                                                                                            ],
+                                                                                               "buildPicks":  "Signature Patch 8 Honour Mode mechanics \u0026 turn economy",
+                                                                                               "cantrips":  [
+                                                                                                                "Booming Blade / Utility Cantrips"
+                                                                                                            ]
+                                                                                           },
+                                                                            "gearSynergy":  {
+                                                                                                "respecPitfall":  "战争牧师 1 级必须留在 12 级再兼，切忌 5 级前提前兼职拖慢 5 级二打和 11 级三打；若喝云巨人药就别拿《山丘短棒》，直接拿《狂想曲》+《地脉迷城之王》。",
+                                                                                                "downgradeRule":  "懒得在商店刷《多靶箭》《屠戮箭》时，直接转去玩《12奥术射手》用自带魔法箭；没有《泰坦弦弓》时，第三幕改用《恶毒短弓》或《致命一击》。",
+                                                                                                "virtualSlotNote":  "Act 3 如选《恶毒短弓》走双持多洛短剑（《多洛的凄凉》×2 + 巴尔甲）配《屠夫的甜心》可实现一箭稳定+42穿刺真伤。",
+                                                                                                "coreEngine":  "前排穿《巴尔信徒护甲》贴脸（或自己穿《敏捷之铠》让近战队友带巴尔甲）提供 2 倍穿刺易伤，射《多靶箭》在敌阵弹射4次+《嗜血灵药》+《泰坦弦弓》力量加伤，暴击套配合《屠戮箭》单回合蒸发千血 Boss。"
+                                                                                            }
+                                                                        }
                                                      },
                                   "ek_hex_melee":  {
                                                        "category":  "Frontline Burst",
@@ -2734,7 +3006,57 @@
                                                                                            "feats":  "Lv 4 Savage Attacker -\u003e Lv 6 CHA +2 -\u003e Lv 8 Alert",
                                                                                            "route":  "No Hair + Mirror: 18 CHA at Lv 6, Alert at Lv 8, 20 CHA in Act 3."
                                                                                        }
-                                                                    }
+                                                                    },
+                                                       "buildGuide":  {
+                                                                          "raceBackground":  "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+                                                                          "levelTimeline":  [
+                                                                                                {
+                                                                                                    "pick":  "Core early setup prioritizing Act 1 key feats \u0026 survival.",
+                                                                                                    "cls":  "11奥法骑/1咒剑 (轰雷暗影刃战)",
+                                                                                                    "lv":  "Lv1–5 (Early)"
+                                                                                                },
+                                                                                                {
+                                                                                                    "pick":  "Unlock Extra Attack, Level 3/4 spells, or key multiclass respec.",
+                                                                                                    "cls":  "Main Subclass / Dip",
+                                                                                                    "lv":  "Lv6–8 (Power Spike)"
+                                                                                                },
+                                                                                                {
+                                                                                                    "pick":  "Lock in endgame feats, final dips, and Act 3 gear synergies.",
+                                                                                                    "cls":  "Final 12 Cap",
+                                                                                                    "lv":  "Lv9–12 (Endgame)"
+                                                                                                }
+                                                                                            ],
+                                                                          "skills":  [
+                                                                                         "Athletics",
+                                                                                         "Arcana",
+                                                                                         "Perception",
+                                                                                         "Persuasion/Intimidation"
+                                                                                     ],
+                                                                          "keyChoices":  {
+                                                                                             "fightingStyle":  "Core Optimal Style / Proficiencies",
+                                                                                             "secrets":  [
+
+                                                                                                         ],
+                                                                                             "coreSpells":  [
+                                                                                                                "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+                                                                                                            ],
+                                                                                             "illithid":  [
+                                                                                                              "Cull the Weak",
+                                                                                                              "Luck of the Far Realms",
+                                                                                                              "Black Hole / Fly"
+                                                                                                          ],
+                                                                                             "buildPicks":  "Signature Patch 8 Honour Mode mechanics \u0026 turn economy",
+                                                                                             "cantrips":  [
+                                                                                                              "Booming Blade / Utility Cantrips"
+                                                                                                          ]
+                                                                                         },
+                                                                          "gearSynergy":  {
+                                                                                              "respecPitfall":  "⚠️ 兼职顺序铁律：先 1–7 战士再兼 1 咒剑，最后 8–11 级继续升级战士不会改变「最后新兼职职业」——只要确保战士与咒剑都走好对应属性，通常 1战士→1咒剑→全战士即可稳吃魅力判定。",
+                                                                                              "downgradeRule":  "未拿《暗影刃》前(1-6级)或面对机械免疫怪：切单手《生离死别》/《闪电压附魔》配盾牌打稳健奥法近战。",
+                                                                                              "virtualSlotNote":  "走双手长矛穿刺路线（《莎尔的黄昏短矛》+《巴尔甲》+《巨武器大师》）时，需腾空副手不带盾牌；走《暗影刃》路线则稳稳单手举盾拿满生存。",
+                                                                                              "coreEngine":  "长休先招2环《暗影刃》并做咒剑契约绑定，再带《共鸣石》进场；主动作三打里用《轰雷剑》起手触发奥法7级《战争魔法》再追一刀，配合《奥术协同王冠/戒指》把魅力二次叠到每刀面板上。"
+                                                                                          }
+                                                                      }
                                                    },
                                   "storm_sorc_cleric":  {
                                                             "category":  "Caster / Nuker",
@@ -2790,7 +3112,57 @@
                                                                                                 "feats":  "Lv 6 Dual Wielder -\u003e Lv 10 Primary Stat +2",
                                                                                                 "route":  "Easily hits 20 in Act 3 via Mirror, leaving Hag\u0027s Hair for Swords Bard or Fire Sorlock."
                                                                                             }
-                                                                         }
+                                                                         },
+                                                            "buildGuide":  {
+                                                                               "raceBackground":  "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+                                                                               "levelTimeline":  [
+                                                                                                     {
+                                                                                                         "pick":  "Core early setup prioritizing Act 1 key feats \u0026 survival.",
+                                                                                                         "cls":  "水电工核弹 (2风暴牧/10术)",
+                                                                                                         "lv":  "Lv1–5 (Early)"
+                                                                                                     },
+                                                                                                     {
+                                                                                                         "pick":  "Unlock Extra Attack, Level 3/4 spells, or key multiclass respec.",
+                                                                                                         "cls":  "Main Subclass / Dip",
+                                                                                                         "lv":  "Lv6–8 (Power Spike)"
+                                                                                                     },
+                                                                                                     {
+                                                                                                         "pick":  "Lock in endgame feats, final dips, and Act 3 gear synergies.",
+                                                                                                         "cls":  "Final 12 Cap",
+                                                                                                         "lv":  "Lv9–12 (Endgame)"
+                                                                                                     }
+                                                                                                 ],
+                                                                               "skills":  [
+                                                                                              "Persuasion",
+                                                                                              "Arcana",
+                                                                                              "Perception",
+                                                                                              "Religion"
+                                                                                          ],
+                                                                               "keyChoices":  {
+                                                                                                  "fightingStyle":  "Core Optimal Style / Proficiencies",
+                                                                                                  "secrets":  [
+
+                                                                                                              ],
+                                                                                                  "coreSpells":  [
+                                                                                                                     "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+                                                                                                                 ],
+                                                                                                  "illithid":  [
+                                                                                                                   "Cull the Weak",
+                                                                                                                   "Luck of the Far Realms",
+                                                                                                                   "Black Hole / Fly"
+                                                                                                               ],
+                                                                                                  "buildPicks":  "Signature Patch 8 Honour Mode mechanics \u0026 turn economy",
+                                                                                                  "cantrips":  [
+                                                                                                                   "Booming Blade / Utility Cantrips"
+                                                                                                               ]
+                                                                                              },
+                                                                               "gearSynergy":  {
+                                                                                                   "respecPitfall":  "⚠️ 若兼 1 级法师抄《闪电链》，必须走「1术 → 2牧 → 1法(智最后)」主堆智力、洗掉魅力（牧师只带不吃感知的造水/庇护/祝福）！如果不会洗点控属性，老老实实 2牧10术纯魅力+买《闪电链》卷轴更强（卷轴吃自身最高属性魅力）。",
+                                                                                                   "downgradeRule":  "未集齐《玛科赫什基》前，第三幕可先用《法术火花》+《虔诚护符》(白嫖第2次引导神力满伤！) 照样单回合炸穿全场。",
+                                                                                                   "virtualSlotNote":  "1级风暴术/牧师拿重甲+盾，因此 Act 1~2 主手《法术火花》副手拿《精金/凯瑟里克盾牌》最稳，到第三幕拿齐双传奇法杖后再点《双持客》。",
+                                                                                                   "coreEngine":  "自己或队友用《造水术》给全场挂上「潮湿」(电/冷2倍易伤)，随后术士《成双》或《瞬发》打出《闪电束》/玛科赫什基自带《闪电链》，开引导神力强制取满骰，直接清屏秒 Boss。"
+                                                                                               }
+                                                                           }
                                                         },
                                   "fire_sorlock":  {
                                                        "category":  "Caster / Nuker",
@@ -2845,7 +3217,57 @@
                                                                                            "feats":  "Lv 4 Dual Wielder -\u003e Lv 9 CHA +2",
                                                                                            "route":  "Hits 20 CHA in Act 3 without Hag\u0027s Hair while keeping 16 CON for Haste."
                                                                                        }
-                                                                    }
+                                                                    },
+                                                       "buildGuide":  {
+                                                                          "raceBackground":  "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+                                                                          "levelTimeline":  [
+                                                                                                {
+                                                                                                    "pick":  "Core early setup prioritizing Act 1 key feats \u0026 survival.",
+                                                                                                    "cls":  "11火龙术/1邪魔锁 (火焰敏锐)",
+                                                                                                    "lv":  "Lv1–5 (Early)"
+                                                                                                },
+                                                                                                {
+                                                                                                    "pick":  "Unlock Extra Attack, Level 3/4 spells, or key multiclass respec.",
+                                                                                                    "cls":  "Main Subclass / Dip",
+                                                                                                    "lv":  "Lv6–8 (Power Spike)"
+                                                                                                },
+                                                                                                {
+                                                                                                    "pick":  "Lock in endgame feats, final dips, and Act 3 gear synergies.",
+                                                                                                    "cls":  "Final 12 Cap",
+                                                                                                    "lv":  "Lv9–12 (Endgame)"
+                                                                                                }
+                                                                                            ],
+                                                                          "skills":  [
+                                                                                         "Persuasion(Party Face)",
+                                                                                         "Deception",
+                                                                                         "Intimidation",
+                                                                                         "Perception"
+                                                                                     ],
+                                                                          "keyChoices":  {
+                                                                                             "fightingStyle":  "Core Optimal Style / Proficiencies",
+                                                                                             "secrets":  [
+
+                                                                                                         ],
+                                                                                             "coreSpells":  [
+                                                                                                                "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+                                                                                                            ],
+                                                                                             "illithid":  [
+                                                                                                              "Cull the Weak",
+                                                                                                              "Luck of the Far Realms",
+                                                                                                              "Black Hole / Fly"
+                                                                                                          ],
+                                                                                             "buildPicks":  "Signature Patch 8 Honour Mode mechanics \u0026 turn economy",
+                                                                                             "cantrips":  [
+                                                                                                              "Booming Blade / Utility Cantrips"
+                                                                                                          ]
+                                                                                         },
+                                                                          "gearSynergy":  {
+                                                                                              "respecPitfall":  "务必先点 1-6 龙术士再兼 1 邪魔锁（最后兼的是邪术师也吃魅力，不冲突）。Act 2 打月出之塔一定要救下铁匠戴摩并保证终焉光芒旅店存活，否则买不到《火焰敏锐之帽》的关键前置道具与火抗联动。",
+                                                                                              "downgradeRule":  "遇到《火焰免疫》的恶魔/熔炉/拉斐尔 Boss 时：用《元素宗师(火)》专长穿透火抗，或直接切副法术打双倍《加速》+《命令术》当控场辅助位。",
+                                                                                              "virtualSlotNote":  "⚠️ 注意《灼热趋同》(Heat) 与《灼热射线》机制：只有灼热射线第一束吃全额灼热层数，后面几束不吃，所以火龙术核心靠《威能长袍》+《法术火花》+《灼热射线》白嫖加伤，而非硬堆灼热。",
+                                                                                              "coreEngine":  "第二幕拿到终极神装《火焰敏锐之帽》后彻底质变：先手一发升环《灼热射线》5-7束命中敌人，瞬间叠满 10 层《奥术敏锐》(+10 法术DC)，接着开启《瞬发超魔》用附赠动作对全图 Boss 放 100% 必中的群体《命令术·跪下/丢武器》。"
+                                                                                          }
+                                                                      }
                                                    },
                                   "tb_oh_monk":  {
                                                      "category":  "Frontline Burst",
@@ -2900,7 +3322,57 @@
                                                                                          "feats":  "Lv 4 Tavern Brawler (CON +1) -\u003e Lv 12 (8/4) WIS +2",
                                                                                          "route":  "Most common no-Hair setup: 16 WIS / 15 CON (+1 TB = 16) / 16 DEX hits 20 WIS cleanly in Act 3."
                                                                                      }
-                                                                  }
+                                                                  },
+                                                     "buildGuide":  {
+                                                                        "raceBackground":  "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+                                                                        "levelTimeline":  [
+                                                                                              {
+                                                                                                  "pick":  "Core early setup prioritizing Act 1 key feats \u0026 survival.",
+                                                                                                  "cls":  "散打盗僧 (8/9散打 + 3/4贼)",
+                                                                                                  "lv":  "Lv1–5 (Early)"
+                                                                                              },
+                                                                                              {
+                                                                                                  "pick":  "Unlock Extra Attack, Level 3/4 spells, or key multiclass respec.",
+                                                                                                  "cls":  "Main Subclass / Dip",
+                                                                                                  "lv":  "Lv6–8 (Power Spike)"
+                                                                                              },
+                                                                                              {
+                                                                                                  "pick":  "Lock in endgame feats, final dips, and Act 3 gear synergies.",
+                                                                                                  "cls":  "Final 12 Cap",
+                                                                                                  "lv":  "Lv9–12 (Endgame)"
+                                                                                              }
+                                                                                          ],
+                                                                        "skills":  [
+                                                                                       "Acrobatics/Athletics",
+                                                                                       "Perception",
+                                                                                       "Stealth",
+                                                                                       "Sleight of Hand"
+                                                                                   ],
+                                                                        "keyChoices":  {
+                                                                                           "fightingStyle":  "Core Optimal Style / Proficiencies",
+                                                                                           "secrets":  [
+
+                                                                                                       ],
+                                                                                           "coreSpells":  [
+                                                                                                              "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+                                                                                                          ],
+                                                                                           "illithid":  [
+                                                                                                            "Cull the Weak",
+                                                                                                            "Luck of the Far Realms",
+                                                                                                            "Black Hole / Fly"
+                                                                                                        ],
+                                                                                           "buildPicks":  "Signature Patch 8 Honour Mode mechanics \u0026 turn economy",
+                                                                                           "cantrips":  [
+                                                                                                            "Booming Blade / Utility Cantrips"
+                                                                                                        ]
+                                                                                       },
+                                                                        "gearSynergy":  {
+                                                                                            "respecPitfall":  "不刷药流玩家在 Act 1 幽暗地域拿到《山丘巨人力量短棒》后，可放进副手把主手空出来（先副手装短棒、主手拿任意轻武器再卸下主手武器，或直接洗高敏走传统敏僧），无需强刷巨人药。",
+                                                                                            "downgradeRule":  "懒得刷巨人药时，力量药流自动切为「力8 敏17 感16」，4级不点酒馆、改点敏捷+2与机动性打流血拳；不过体验会比喝药酒馆流低两档。",
+                                                                                            "virtualSlotNote":  "主手与副手必须全程【空手】！千万别误点任何剑杖；远程弓槽位只插《狩猎短弓》(优势)或《警觉短弓》(+1先攻)，绝不拿来射箭。",
+                                                                                            "coreEngine":  "喝《山丘/云巨人力量药》(21/27力)配《酒馆殴斗者》白拿 +10~+16 命中与徒手伤害，再穿《不羁库席戈之靴》把「感知调整值」加到每一拳上，配上《灵魂捕捉手套》每拳回血兼加 1d10 力场，短休一次就能无限满血打穿全程。"
+                                                                                        }
+                                                                    }
                                                  },
                                   "gloom_assassin":  {
                                                          "category":  "Ranged Physical",
@@ -2956,7 +3428,57 @@
                                                                                              "feats":  "Lv 4 Sharpshooter -\u003e Lv 9 (Assassin 4) DEX +2",
                                                                                              "route":  "Reaches 20 DEX in Act 3 via Mirror without needing Hag\u0027s Hair."
                                                                                          }
-                                                                      }
+                                                                      },
+                                                         "buildGuide":  {
+                                                                            "raceBackground":  "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+                                                                            "levelTimeline":  [
+                                                                                                  {
+                                                                                                      "pick":  "Core early setup prioritizing Act 1 key feats \u0026 survival.",
+                                                                                                      "cls":  "幽影刺客 (5幽追/4刺客/3战)",
+                                                                                                      "lv":  "Lv1–5 (Early)"
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "pick":  "Unlock Extra Attack, Level 3/4 spells, or key multiclass respec.",
+                                                                                                      "cls":  "Main Subclass / Dip",
+                                                                                                      "lv":  "Lv6–8 (Power Spike)"
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "pick":  "Lock in endgame feats, final dips, and Act 3 gear synergies.",
+                                                                                                      "cls":  "Final 12 Cap",
+                                                                                                      "lv":  "Lv9–12 (Endgame)"
+                                                                                                  }
+                                                                                              ],
+                                                                            "skills":  [
+                                                                                           "Stealth(Expertise)",
+                                                                                           "Sleight of Hand(Expertise·Lockpicking)",
+                                                                                           "Perception",
+                                                                                           "Acrobatics"
+                                                                                       ],
+                                                                            "keyChoices":  {
+                                                                                               "fightingStyle":  "Class / Subclass Core Style",
+                                                                                               "secrets":  [
+
+                                                                                                           ],
+                                                                                               "coreSpells":  [
+                                                                                                                  "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+                                                                                                              ],
+                                                                                               "illithid":  [
+                                                                                                                "Cull the Weak",
+                                                                                                                "Luck of the Far Realms",
+                                                                                                                "Black Hole / Fly"
+                                                                                                            ],
+                                                                                               "buildPicks":  "Signature Patch 8 Honour Mode mechanics \u0026 turn economy",
+                                                                                               "cantrips":  [
+                                                                                                                "Booming Blade / Utility Cantrips"
+                                                                                                            ]
+                                                                                           },
+                                                                            "gearSynergy":  {
+                                                                                                "respecPitfall":  "与【11猎人游侠】定位完全不同！刺客千万别等到11级才洗点，1-5幽追本身就是第一幕最强的T0开荒杀手之一，单挑鬼婆/地精营地无伤点名。",
+                                                                                                "downgradeRule":  "如果没有拿《泰坦弦弓》也不想喝力量药，第三幕用《恶毒短弓》比任何普通长弓都契合刺客（双多洛+恶毒弓每发必暴额外+21穿刺伤）。",
+                                                                                                "virtualSlotNote":  "⚠️ 必须战前「潜行开战」触发受惊(Surprise)才能发挥刺客 100% 实力；对于免疫受惊的个别剧情强制对话 Boss（如拉斐尔/奥林单挑），记得开战前把《屠夫的甜心》戒指叠好保底必暴。",
+                                                                                                "coreEngine":  "刺客核心不靠持续站桩，靠的是「隐身偷袭受惊 = 100% 必暴」。第三幕拿《恶毒短弓》+ 双持《多洛的凄凉》+《沙洛佛克角盔》，在必定暴击的受惊回合里每发特种箭暴击附带双倍多洛固定增伤与穿刺易伤。"
+                                                                                            }
+                                                                        }
                                                      },
                                   "abjuration_tank":  {
                                                           "category":  "Caster / Nuker",
@@ -3017,7 +3539,57 @@
                                                                                               "feats":  "Lv 6 INT +2 -\u003e Lv 10 Dual Wielder / Alert",
                                                                                               "route":  "Hits 20 INT cleanly in Act 3 via Mirror alone."
                                                                                           }
-                                                                       }
+                                                                       },
+                                                          "buildGuide":  {
+                                                                             "raceBackground":  "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+                                                                             "levelTimeline":  [
+                                                                                                   {
+                                                                                                       "pick":  "Core early setup prioritizing Act 1 key feats \u0026 survival.",
+                                                                                                       "cls":  "碰瓷白龙防护法 (1术/1牧/10防护)",
+                                                                                                       "lv":  "Lv1–5 (Early)"
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "pick":  "Unlock Extra Attack, Level 3/4 spells, or key multiclass respec.",
+                                                                                                       "cls":  "Main Subclass / Dip",
+                                                                                                       "lv":  "Lv6–8 (Power Spike)"
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "pick":  "Lock in endgame feats, final dips, and Act 3 gear synergies.",
+                                                                                                       "cls":  "Final 12 Cap",
+                                                                                                       "lv":  "Lv9–12 (Endgame)"
+                                                                                                   }
+                                                                                               ],
+                                                                             "skills":  [
+                                                                                            "Arcana",
+                                                                                            "History",
+                                                                                            "Investigation",
+                                                                                            "Perception"
+                                                                                        ],
+                                                                             "keyChoices":  {
+                                                                                                "fightingStyle":  "Class / Subclass Core Style",
+                                                                                                "secrets":  [
+
+                                                                                                            ],
+                                                                                                "coreSpells":  [
+                                                                                                                   "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+                                                                                                               ],
+                                                                                                "illithid":  [
+                                                                                                                 "Cull the Weak",
+                                                                                                                 "Luck of the Far Realms",
+                                                                                                                 "Black Hole / Fly"
+                                                                                                             ],
+                                                                                                "buildPicks":  "Signature Patch 8 Honour Mode mechanics \u0026 turn economy",
+                                                                                                "cantrips":  [
+                                                                                                                 "Booming Blade / Utility Cantrips"
+                                                                                                             ]
+                                                                                            },
+                                                                             "gearSynergy":  {
+                                                                                                 "respecPitfall":  "⚠️ 兼职顺序不可乱：1白龙术 → 2风暴牧 → 3-12防护法（最终新兼职停在法师，完美吃满高智力）。每日长休后对《艾嘉西斯之铠》升环施放即可顺带回满守御层数。",
+                                                                                                 "downgradeRule":  "多人开黑或队友脆时，6级起多用「投影守御」反应帮队友把伤害吃成0；《造水术》可交给队里水电工/光牧代放。",
+                                                                                                 "virtualSlotNote":  "⚠️ 极其反直觉的一点：不要把 AC 堆到 24+！AC 太高游戏 AI 会判定「命中率太低」转而绕开去打你脆皮队友。16-18 AC 配固定减伤才是最完美诱饵。",
+                                                                                                 "coreEngine":  "20层《奥术守御》减免前20点全额伤害 +《精金板条甲》/《护卫纽带》再减2点，配合5环《艾嘉西斯之铠》(25点寒冰反弹)与牧师《造水术》湿润翻倍，只要怪敢A你一下自己就反扣 50 点冰伤，盾纹丝不动。"
+                                                                                             }
+                                                                         }
                                                       },
                                   "radorb_cleric":  {
                                                         "category":  "Support / Utility",
@@ -3073,7 +3645,57 @@
                                                                                             "feats":  "Lv 4 Alert -\u003e Lv 10 WIS +2",
                                                                                             "route":  "Everyone can grab Act 3 Mirror +2 for free to hit 20 WIS effortlessly."
                                                                                         }
-                                                                     }
+                                                                     },
+                                                        "buildGuide":  {
+                                                                           "raceBackground":  "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+                                                                           "levelTimeline":  [
+                                                                                                 {
+                                                                                                     "pick":  "Core early setup prioritizing Act 1 key feats \u0026 survival.",
+                                                                                                     "cls":  "星辰光辉法球牧 (2星辰德/10光明牧)",
+                                                                                                     "lv":  "Lv1–5 (Early)"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "pick":  "Unlock Extra Attack, Level 3/4 spells, or key multiclass respec.",
+                                                                                                     "cls":  "Main Subclass / Dip",
+                                                                                                     "lv":  "Lv6–8 (Power Spike)"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "pick":  "Lock in endgame feats, final dips, and Act 3 gear synergies.",
+                                                                                                     "cls":  "Final 12 Cap",
+                                                                                                     "lv":  "Lv9–12 (Endgame)"
+                                                                                                 }
+                                                                                             ],
+                                                                           "skills":  [
+                                                                                          "Perception",
+                                                                                          "Medicine",
+                                                                                          "Religion",
+                                                                                          "Insight"
+                                                                                      ],
+                                                                           "keyChoices":  {
+                                                                                              "fightingStyle":  "Class / Subclass Core Style",
+                                                                                              "secrets":  [
+
+                                                                                                          ],
+                                                                                              "coreSpells":  [
+                                                                                                                 "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+                                                                                                             ],
+                                                                                              "illithid":  [
+                                                                                                               "Cull the Weak",
+                                                                                                               "Luck of the Far Realms",
+                                                                                                               "Black Hole / Fly"
+                                                                                                           ],
+                                                                                              "buildPicks":  "Signature Patch 8 Honour Mode mechanics \u0026 turn economy",
+                                                                                              "cantrips":  [
+                                                                                                               "Booming Blade / Utility Cantrips"
+                                                                                                           ]
+                                                                                          },
+                                                                           "gearSynergy":  {
+                                                                                               "respecPitfall":  "⚠️ 巨龙形态虽保底10点专注，但别忘记「倒伏/震慑/麻痹」状态仍会强制打断专注！所以第三幕或第二幕强烈建议带一枚《自由动作戒指》防定身滑倒。",
+                                                                                               "downgradeRule":  "如果不想兼2级星辰德鲁伊，也可以走「1风暴术+11光明牧」靠1级术士体质豁免+重甲稳专注，但会少一个附赠动作白嫖的光耀吐息。",
+                                                                                               "virtualSlotNote":  "Act 1 幽暗地域(塞伦涅哨站旁隐藏墙)即可直接捡到毕业胸甲《发光护甲》，无需等后期！",
+                                                                                               "coreEngine":  "《发光护甲》+《发光手套》+《光明戒指》+《喧嚣风暴之靴》+《圣枪头盔》构成光耀法球+残响双减速防线：开着《灵体卫士》用大步奔行跑遍战场一圈，全场小怪身上挂满 10 层光耀法球(-10命中)与 5 层残响(直接震倒伏)，全队躺赢。"
+                                                                                           }
+                                                                       }
                                                     },
                                   "hex_paladin":  {
                                                       "category":  "Frontline Burst",
@@ -3131,7 +3753,57 @@
                                                                                           "feats":  "Lv 4 Savage Attacker / GWM -\u003e Lv 10 CHA +2",
                                                                                           "route":  "Cleanest no-Hair route: 16 CHA hits 20 in Act 3 for full +5 Aura (+1 Patriar is a nice bonus)."
                                                                                       }
-                                                                   }
+                                                                   },
+                                                      "buildGuide":  {
+                                                                         "raceBackground":  "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+                                                                         "levelTimeline":  [
+                                                                                               {
+                                                                                                   "pick":  "Core early setup prioritizing Act 1 key feats \u0026 survival.",
+                                                                                                   "cls":  "传统光环术帕 / 咒剑术帕 (6复仇帕/6术)",
+                                                                                                   "lv":  "Lv1–5 (Early)"
+                                                                                               },
+                                                                                               {
+                                                                                                   "pick":  "Unlock Extra Attack, Level 3/4 spells, or key multiclass respec.",
+                                                                                                   "cls":  "Main Subclass / Dip",
+                                                                                                   "lv":  "Lv6–8 (Power Spike)"
+                                                                                               },
+                                                                                               {
+                                                                                                   "pick":  "Lock in endgame feats, final dips, and Act 3 gear synergies.",
+                                                                                                   "cls":  "Final 12 Cap",
+                                                                                                   "lv":  "Lv9–12 (Endgame)"
+                                                                                               }
+                                                                                           ],
+                                                                         "skills":  [
+                                                                                        "Persuasion(Party Face)",
+                                                                                        "Intimidation",
+                                                                                        "Athletics",
+                                                                                        "Insight"
+                                                                                    ],
+                                                                         "keyChoices":  {
+                                                                                            "fightingStyle":  "Class / Subclass Core Style",
+                                                                                            "secrets":  [
+
+                                                                                                        ],
+                                                                                            "coreSpells":  [
+                                                                                                               "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+                                                                                                           ],
+                                                                                            "illithid":  [
+                                                                                                             "Cull the Weak",
+                                                                                                             "Luck of the Far Realms",
+                                                                                                             "Black Hole / Fly"
+                                                                                                         ],
+                                                                                            "buildPicks":  "Signature Patch 8 Honour Mode mechanics \u0026 turn economy",
+                                                                                            "cantrips":  [
+                                                                                                             "Booming Blade / Utility Cantrips"
+                                                                                                         ]
+                                                                                        },
+                                                                         "gearSynergy":  {
+                                                                                             "respecPitfall":  "复仇圣武士自带《仇敌誓言》对自己放可实现 bug 级全目标 10 回合攻击优势（完美抵消巨武器大师 -5 命中惩罚），开 Boss 前记得给自己来一口。",
+                                                                                             "downgradeRule":  "如果不想喝力量药又想穿高敏轻甲/巴尔甲，7级挂1级咒剑邪术师绑定双手长矛直接全吃魅力！",
+                                                                                             "virtualSlotNote":  "⚠️ 本流派核心专长是《巨武器大师》，请全程双手挥舞武器，【副手保持腾空】切勿强行拿盾牌，否则吃不到 +10 伤害加成！",
+                                                                                             "coreEngine":  "吃满《巨武器大师》+10 固定伤配双手武器（如Act 2《警觉长戟》→ Act 3《反抗尖矛》/《巨人杀手》或配合巴尔甲拿《莎尔的黄昏短矛》双手握持），再把 3/4/5 环法术位全灌进反应《至圣斩》，单刀暴击瞬间破 200+。"
+                                                                                         }
+                                                                     }
                                                   },
                                   "hexblade_pure":  {
                                                         "category":  "Frontline Burst",
@@ -3185,7 +3857,57 @@
                                                                                             "feats":  "Lv 4 CHA +2 -\u003e Lv 8 Savage Attacker -\u003e Lv 12 Alert",
                                                                                             "route":  "Hits 20+ CHA cleanly in Act 3 via Mirror without needing Hag\u0027s Hair."
                                                                                         }
-                                                                     }
+                                                                     },
+                                                        "buildGuide":  {
+                                                                           "raceBackground":  "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+                                                                           "levelTimeline":  [
+                                                                                                 {
+                                                                                                     "pick":  "Core early setup prioritizing Act 1 key feats \u0026 survival.",
+                                                                                                     "cls":  "纯职/混伤咒剑士 (12咒剑 / 6咒3术3贼)",
+                                                                                                     "lv":  "Lv1–5 (Early)"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "pick":  "Unlock Extra Attack, Level 3/4 spells, or key multiclass respec.",
+                                                                                                     "cls":  "Main Subclass / Dip",
+                                                                                                     "lv":  "Lv6–8 (Power Spike)"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "pick":  "Lock in endgame feats, final dips, and Act 3 gear synergies.",
+                                                                                                     "cls":  "Final 12 Cap",
+                                                                                                     "lv":  "Lv9–12 (Endgame)"
+                                                                                                 }
+                                                                                             ],
+                                                                           "skills":  [
+                                                                                          "Deception",
+                                                                                          "Persuasion",
+                                                                                          "Intimidation",
+                                                                                          "Perception"
+                                                                                      ],
+                                                                           "keyChoices":  {
+                                                                                              "fightingStyle":  "Class / Subclass Core Style",
+                                                                                              "secrets":  [
+
+                                                                                                          ],
+                                                                                              "coreSpells":  [
+                                                                                                                 "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+                                                                                                             ],
+                                                                                              "illithid":  [
+                                                                                                               "Cull the Weak",
+                                                                                                               "Luck of the Far Realms",
+                                                                                                               "Black Hole / Fly"
+                                                                                                           ],
+                                                                                              "buildPicks":  "Signature Patch 8 Honour Mode mechanics \u0026 turn economy",
+                                                                                              "cantrips":  [
+                                                                                                               "Booming Blade / Utility Cantrips"
+                                                                                                           ]
+                                                                                          },
+                                                                           "gearSynergy":  {
+                                                                                               "respecPitfall":  "⚠️ 务必每天长休完第一步先对当前武器施展【绑定邪契武器】！忘记绑定会导致用8点力量空挥，命中率瞬间暴跌到20%。",
+                                                                                               "downgradeRule":  "在第二幕拿到《共鸣石》后《暗影刃》伤害翻倍；打机械/免疫心灵怪时改绑定《威能战锤》或《决斗者的特权》(+2反应偷刺)。",
+                                                                                               "virtualSlotNote":  "⚠️ 相比上面的【光环术帕】，本 BD 主打单手(或召唤暗影刃)+《哨兵盾牌》高先攻高生存，短休恢复法术位，最适合低长休队伍。",
+                                                                                               "coreEngine":  "邪术师自带中甲盾牌熟练度且武器只看魅力，完全不吃力量药！3 级起每天长休用邪术师升环槽召出《暗影刃》(3/5环4d8)，配《魔鬼视界》站进《黑暗术》单向屠杀，12级《食命魔剑》再给每刀额外叠+5~+7暗蚀真伤。"
+                                                                                           }
+                                                                       }
                                                     },
                                   "bhaal_assassin":  {
                                                          "category":  "Frontline Burst",
@@ -3245,7 +3967,57 @@
                                                                                              "feats":  "Lv 4 Savage Attacker -\u003e Lv 9 DEX +2",
                                                                                              "route":  "Reaches 20 DEX in Act 3 via Mirror without needing Hag\u0027s Hair."
                                                                                          }
-                                                                      }
+                                                                      },
+                                                         "buildGuide":  {
+                                                                            "raceBackground":  "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+                                                                            "levelTimeline":  [
+                                                                                                  {
+                                                                                                      "pick":  "Core early setup prioritizing Act 1 key feats \u0026 survival.",
+                                                                                                      "cls":  "邪念·巴尔双持刺客 (穿刺近战变体)",
+                                                                                                      "lv":  "Lv1–5 (Early)"
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "pick":  "Unlock Extra Attack, Level 3/4 spells, or key multiclass respec.",
+                                                                                                      "cls":  "Main Subclass / Dip",
+                                                                                                      "lv":  "Lv6–8 (Power Spike)"
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "pick":  "Lock in endgame feats, final dips, and Act 3 gear synergies.",
+                                                                                                      "cls":  "Final 12 Cap",
+                                                                                                      "lv":  "Lv9–12 (Endgame)"
+                                                                                                  }
+                                                                                              ],
+                                                                            "skills":  [
+                                                                                           "Stealth(Expertise)",
+                                                                                           "Sleight of Hand(Expertise)",
+                                                                                           "Perception",
+                                                                                           "Acrobatics"
+                                                                                       ],
+                                                                            "keyChoices":  {
+                                                                                               "fightingStyle":  "Class / Subclass Core Style",
+                                                                                               "secrets":  [
+
+                                                                                                           ],
+                                                                                               "coreSpells":  [
+                                                                                                                  "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+                                                                                                              ],
+                                                                                               "illithid":  [
+                                                                                                                "Cull the Weak",
+                                                                                                                "Luck of the Far Realms",
+                                                                                                                "Black Hole / Fly"
+                                                                                                            ],
+                                                                                               "buildPicks":  "Signature Patch 8 Honour Mode mechanics \u0026 turn economy",
+                                                                                               "cantrips":  [
+                                                                                                                "Booming Blade / Utility Cantrips"
+                                                                                                            ]
+                                                                                           },
+                                                                            "gearSynergy":  {
+                                                                                                "respecPitfall":  "⚠️ 务必走「邪恶巴尔线（或第三幕偷扒守墓人前的瓦莱里娅/阿斯卡洛）」拿到《巴尔信徒护甲》才质变！善良线拒杀警长会导致第三幕完全买不到巴尔甲，少整整一半伤害。",
+                                                                                                "downgradeRule":  "如果走善良线拿不到巴尔甲，建议第三幕穿《敏捷之铠》+《移位斗篷》，武器维持高附伤单挑暴击流或直接洗回《10/1/1诗弓》。",
+                                                                                                "virtualSlotNote":  "邪念玩家在第一幕林地/营地剧情即可白拿神级隐身披风《死亡追踪者斗篷》，每次杀怪自动隐身换目标连斩。",
+                                                                                                "coreEngine":  "第三幕穿上核心《巴尔信徒护甲》(2米内敌人穿刺2倍易伤)，主手《猩红诡计》+副手《多洛的凄凉》，先手隐身背刺触发受惊必暴，每一刀不仅基伤×2，连《凶蛮打手》重骰的多洛暴击真伤与《偷袭》骰子也统统翻倍！"
+                                                                                            }
+                                                                        }
                                                      },
                                   "berserker_throw":  {
                                                           "category":  "Ranged Physical",
@@ -3301,7 +4073,57 @@
                                                                                               "feats":  "Lv 4 Tavern Brawler (STR +1) -\u003e Lv 12 STR +2",
                                                                                               "route":  "No Vigour Potion + Mirror hits 22 native STR while still drinking Bloodlust."
                                                                                           }
-                                                                       }
+                                                                       },
+                                                          "buildGuide":  {
+                                                                             "raceBackground":  "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+                                                                             "levelTimeline":  [
+                                                                                                   {
+                                                                                                       "pick":  "Core early setup prioritizing Act 1 key feats \u0026 survival.",
+                                                                                                       "cls":  "狂战投掷蛮 (5狂战/3贼/4战)",
+                                                                                                       "lv":  "Lv1–5 (Early)"
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "pick":  "Unlock Extra Attack, Level 3/4 spells, or key multiclass respec.",
+                                                                                                       "cls":  "Main Subclass / Dip",
+                                                                                                       "lv":  "Lv6–8 (Power Spike)"
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "pick":  "Lock in endgame feats, final dips, and Act 3 gear synergies.",
+                                                                                                       "cls":  "Final 12 Cap",
+                                                                                                       "lv":  "Lv9–12 (Endgame)"
+                                                                                                   }
+                                                                                               ],
+                                                                             "skills":  [
+                                                                                            "Athletics(Jump/Shove)",
+                                                                                            "Perception",
+                                                                                            "Intimidation",
+                                                                                            "Survival"
+                                                                                        ],
+                                                                             "keyChoices":  {
+                                                                                                "fightingStyle":  "Class / Subclass Core Style",
+                                                                                                "secrets":  [
+
+                                                                                                            ],
+                                                                                                "coreSpells":  [
+                                                                                                                   "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+                                                                                                               ],
+                                                                                                "illithid":  [
+                                                                                                                 "Cull the Weak",
+                                                                                                                 "Luck of the Far Realms",
+                                                                                                                 "Black Hole / Fly"
+                                                                                                             ],
+                                                                                                "buildPicks":  "Signature Patch 8 Honour Mode mechanics \u0026 turn economy",
+                                                                                                "cantrips":  [
+                                                                                                                 "Booming Blade / Utility Cantrips"
+                                                                                                             ]
+                                                                                            },
+                                                                             "gearSynergy":  {
+                                                                                                 "respecPitfall":  "⚠️ 室内低天花板大坑！《回旋长矛》《尼鲁纳》在低矮室内高抛弧线常被顶棚挡住「路径受阻」，包里务必常备一两把普通标枪/轻锤应急，且《尼鲁纳》爆炸会误伤队友，贴脸近距离改丢《矮人投手》！",
+                                                                                                 "downgradeRule":  "全队《永恒活力药水》+2力量优先喂给原生力量流狂战；如果嫌长休补药麻烦可直接喝云巨人药把点数省下来加敏体。",
+                                                                                                 "virtualSlotNote":  "⚠️ Act 1–2 主手拿双手《回旋长矛》时【副手必须空着】，千万别强装备盾牌；若想举盾只能拿单手《闪电混语》(需奥法绑定)或第三幕换单手《尼鲁纳》/《矮人投手》。",
+                                                                                                 "coreEngine":  "《酒馆殴斗者》让投掷命中与伤害吃「双倍力量调整值」，配上 Act 1 哥布林营地买的《回旋长矛》+《不羁库席戈的手套》+《投掷之戒》，高地投掷不仅自带重力坠落追加伤，还享受附赠动作无限免费必中击倒。"
+                                                                                             }
+                                                                         }
                                                       },
                                   "giant_throw_barb":  {
                                                            "category":  "Ranged Physical",
@@ -3354,7 +4176,57 @@
                                                                                                "feats":  "Lv 4 Tavern Brawler (STR +1) -\u003e Lv 10 STR +2",
                                                                                                "route":  "Hits 22 STR via Mirror alone without needing Giant Elixirs."
                                                                                            }
-                                                                        }
+                                                                        },
+                                                           "buildGuide":  {
+                                                                              "raceBackground":  "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+                                                                              "levelTimeline":  [
+                                                                                                    {
+                                                                                                        "pick":  "Core early setup prioritizing Act 1 key feats \u0026 survival.",
+                                                                                                        "cls":  "巨人投掷蛮 (6巨人蛮/2战/4贼)",
+                                                                                                        "lv":  "Lv1–5 (Early)"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "pick":  "Unlock Extra Attack, Level 3/4 spells, or key multiclass respec.",
+                                                                                                        "cls":  "Main Subclass / Dip",
+                                                                                                        "lv":  "Lv6–8 (Power Spike)"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "pick":  "Lock in endgame feats, final dips, and Act 3 gear synergies.",
+                                                                                                        "cls":  "Final 12 Cap",
+                                                                                                        "lv":  "Lv9–12 (Endgame)"
+                                                                                                    }
+                                                                                                ],
+                                                                              "skills":  [
+                                                                                             "Athletics",
+                                                                                             "Perception",
+                                                                                             "Intimidation",
+                                                                                             "Survival"
+                                                                                         ],
+                                                                              "keyChoices":  {
+                                                                                                 "fightingStyle":  "Class / Subclass Core Style",
+                                                                                                 "secrets":  [
+
+                                                                                                             ],
+                                                                                                 "coreSpells":  [
+                                                                                                                    "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+                                                                                                                ],
+                                                                                                 "illithid":  [
+                                                                                                                  "Cull the Weak",
+                                                                                                                  "Luck of the Far Realms",
+                                                                                                                  "Black Hole / Fly"
+                                                                                                              ],
+                                                                                                 "buildPicks":  "Signature Patch 8 Honour Mode mechanics \u0026 turn economy",
+                                                                                                 "cantrips":  [
+                                                                                                                  "Booming Blade / Utility Cantrips"
+                                                                                                              ]
+                                                                                             },
+                                                                              "gearSynergy":  {
+                                                                                                  "respecPitfall":  "⚠️ 巨人蛮狂暴后体型变大，某些极其狭窄的山洞/门框可能会卡位，或者大体型丢出去的武器更容易碰到天花板，包里备几把备用轻锤/匕首。",
+                                                                                                  "downgradeRule":  "4-5级阶段没有元素战刃前，先用《回旋长矛》照抄传统投掷蛮过渡即可。",
+                                                                                                  "virtualSlotNote":  "Act 1-2 拿《回旋长矛》时同样不要装盾牌；直到用上单手武器开《元素战刃》或第三幕拿《尼鲁纳》后副手再举盾。",
+                                                                                                  "coreEngine":  "比狂战晚2级成型但后期玩法极花：6级起不局限于《回旋长矛》与《尼鲁纳》，拿上高面板长戟/巨剑（如《闪电混语》《塞伦涅短矛》《冰晶武器》）开《元素战刃》同样自动飞回手里，配合队里《造水术》挂潮湿丢寒冰/闪电附魔伤害直接翻倍！"
+                                                                                              }
+                                                                          }
                                                        },
                                   "eb_sorlock":  {
                                                      "category":  "Caster / Nuker",
@@ -3410,7 +4282,57 @@
                                                                                          "feats":  "Lv 6 CHA +2 -\u003e Lv 12 Spell Sniper",
                                                                                          "route":  "Hits 20-22 CHA in Act 3 via Mirror without needing Hag\u0027s Hair."
                                                                                      }
-                                                                  }
+                                                                  },
+                                                     "buildGuide":  {
+                                                                        "raceBackground":  "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+                                                                        "levelTimeline":  [
+                                                                                              {
+                                                                                                  "pick":  "Core early setup prioritizing Act 1 key feats \u0026 survival.",
+                                                                                                  "cls":  "魔能爆机枪 (2旧日锁/6术/4冠军)",
+                                                                                                  "lv":  "Lv1–5 (Early)"
+                                                                                              },
+                                                                                              {
+                                                                                                  "pick":  "Unlock Extra Attack, Level 3/4 spells, or key multiclass respec.",
+                                                                                                  "cls":  "Main Subclass / Dip",
+                                                                                                  "lv":  "Lv6–8 (Power Spike)"
+                                                                                              },
+                                                                                              {
+                                                                                                  "pick":  "Lock in endgame feats, final dips, and Act 3 gear synergies.",
+                                                                                                  "cls":  "Final 12 Cap",
+                                                                                                  "lv":  "Lv9–12 (Endgame)"
+                                                                                              }
+                                                                                          ],
+                                                                        "skills":  [
+                                                                                       "Persuasion(Expertise口才)",
+                                                                                       "Intimidation",
+                                                                                       "Deception",
+                                                                                       "Arcana"
+                                                                                   ],
+                                                                        "keyChoices":  {
+                                                                                           "fightingStyle":  "Class / Subclass Core Style",
+                                                                                           "secrets":  [
+
+                                                                                                       ],
+                                                                                           "coreSpells":  [
+                                                                                                              "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+                                                                                                          ],
+                                                                                           "illithid":  [
+                                                                                                            "Cull the Weak",
+                                                                                                            "Luck of the Far Realms",
+                                                                                                            "Black Hole / Fly"
+                                                                                                        ],
+                                                                                           "buildPicks":  "Signature Patch 8 Honour Mode mechanics \u0026 turn economy",
+                                                                                           "cantrips":  [
+                                                                                                            "Booming Blade / Utility Cantrips"
+                                                                                                        ]
+                                                                                       },
+                                                                        "gearSynergy":  {
+                                                                                            "respecPitfall":  "⚠️ 若要救下月出之塔提夫林并从阿尔菲拉手里拿到最关键胸甲《威能长袍》，Act 1 千万别屠杀提夫林难民！邪念玩家记得第一幕长休阿尔菲拉来营地前用【非致命击晕】换NPC替死！",
+                                                                                            "downgradeRule":  "如果邪念误杀了阿尔菲拉痛失《威能长袍》，魔能爆伤害直接少 40%，强烈建议改走其他法师 BD。",
+                                                                                            "virtualSlotNote":  "⚠️ 远程弓槽在第三幕务必放《致命一击》(哪怕不用来射箭，它被动减全系攻击/法术暴击门槛 -1！)。",
+                                                                                            "coreEngine":  "零法术位消耗的永动机炮台：把低环术士法术位全揉成《术法点》来放《瞬发魔能爆》。《威能长袍》+《苦痛魔爆》给每束光波附带两次魅力(+12~+14)保底固伤，叠满暴击门槛后每束魔爆都在触发《旧日恐吓》控场。"
+                                                                                        }
+                                                                    }
                                                  },
                                   "tank_paladin":  {
                                                        "category":  "Support / Utility",
@@ -3463,7 +4385,57 @@
                                                                                            "feats":  "Lv 4 Savage Attacker -\u003e Lv 11 CHA +2",
                                                                                            "route":  "Hits 20 CHA cleanly via Mirror for a full +5 save aura!"
                                                                                        }
-                                                                    }
+                                                                    },
+                                                       "buildGuide":  {
+                                                                          "raceBackground":  "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+                                                                          "levelTimeline":  [
+                                                                                                {
+                                                                                                    "pick":  "Core early setup prioritizing Act 1 key feats \u0026 survival.",
+                                                                                                    "cls":  "古贤守护圣卫帕 (7古贤/5剑舞)",
+                                                                                                    "lv":  "Lv1–5 (Early)"
+                                                                                                },
+                                                                                                {
+                                                                                                    "pick":  "Unlock Extra Attack, Level 3/4 spells, or key multiclass respec.",
+                                                                                                    "cls":  "Main Subclass / Dip",
+                                                                                                    "lv":  "Lv6–8 (Power Spike)"
+                                                                                                },
+                                                                                                {
+                                                                                                    "pick":  "Lock in endgame feats, final dips, and Act 3 gear synergies.",
+                                                                                                    "cls":  "Final 12 Cap",
+                                                                                                    "lv":  "Lv9–12 (Endgame)"
+                                                                                                }
+                                                                                            ],
+                                                                          "skills":  [
+                                                                                         "Persuasion",
+                                                                                         "Religion",
+                                                                                         "Athletics",
+                                                                                         "Medicine"
+                                                                                     ],
+                                                                          "keyChoices":  {
+                                                                                             "fightingStyle":  "Class / Subclass Core Style",
+                                                                                             "secrets":  [
+
+                                                                                                         ],
+                                                                                             "coreSpells":  [
+                                                                                                                "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+                                                                                                            ],
+                                                                                             "illithid":  [
+                                                                                                              "Cull the Weak",
+                                                                                                              "Luck of the Far Realms",
+                                                                                                              "Black Hole / Fly"
+                                                                                                          ],
+                                                                                             "buildPicks":  "Signature Patch 8 Honour Mode mechanics \u0026 turn economy",
+                                                                                             "cantrips":  [
+                                                                                                              "Booming Blade / Utility Cantrips"
+                                                                                                          ]
+                                                                                         },
+                                                                          "gearSynergy":  {
+                                                                                              "respecPitfall":  "古贤圣武士极易因为杀非敌对NPC(如未进入战斗状态直接偷袭暗杀)导致【破誓】！一旦破誓就会立刻失去7级《守卫光环》，需要找营地破誓骑士花1000金币赎罪。",
+                                                                                              "downgradeRule":  "第二幕即可穿《精金板条甲》配《凯瑟里克盾牌》稳吃暴击免疫与摇晃减益。",
+                                                                                              "virtualSlotNote":  "定位偏全队保命+前排扛压；如想要自己输出也爆炸，推荐转去玩上方的【复仇术帕】或【11奥法1咒剑】。",
+                                                                                              "coreEngine":  "真正的铁桶救命神位：7级双光环让队友豁免+5且法术直伤减半，配《地狱骑士的骄傲/复苏之手》+《轻声承诺》用群体小治疗白嫖全队「剑伤/钝伤/穿刺物理全抗性 + 祝福术」！"
+                                                                                          }
+                                                                      }
                                                    },
                                   "arcane_archer":  {
                                                         "category":  "Ranged Physical",
@@ -3516,7 +4488,57 @@
                                                                                             "feats":  "Lv 4 Sharpshooter -\u003e Lv 6 DEX +2 -\u003e Lv 8 Alert -\u003e Lv 12 INT +2",
                                                                                             "route":  "No Hair + Mirror hits 20 DEX + 18 INT + Alert."
                                                                                         }
-                                                                     }
+                                                                     },
+                                                        "buildGuide":  {
+                                                                           "raceBackground":  "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+                                                                           "levelTimeline":  [
+                                                                                                 {
+                                                                                                     "pick":  "Core early setup prioritizing Act 1 key feats \u0026 survival.",
+                                                                                                     "cls":  "纯职奥术射手 (12奥术射手)",
+                                                                                                     "lv":  "Lv1–5 (Early)"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "pick":  "Unlock Extra Attack, Level 3/4 spells, or key multiclass respec.",
+                                                                                                     "cls":  "Main Subclass / Dip",
+                                                                                                     "lv":  "Lv6–8 (Power Spike)"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "pick":  "Lock in endgame feats, final dips, and Act 3 gear synergies.",
+                                                                                                     "cls":  "Final 12 Cap",
+                                                                                                     "lv":  "Lv9–12 (Endgame)"
+                                                                                                 }
+                                                                                             ],
+                                                                           "skills":  [
+                                                                                          "Arcana",
+                                                                                          "Perception",
+                                                                                          "Athletics",
+                                                                                          "Investigation"
+                                                                                      ],
+                                                                           "keyChoices":  {
+                                                                                              "fightingStyle":  "Class / Subclass Core Style",
+                                                                                              "secrets":  [
+
+                                                                                                          ],
+                                                                                              "coreSpells":  [
+                                                                                                                 "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+                                                                                                             ],
+                                                                                              "illithid":  [
+                                                                                                               "Cull the Weak",
+                                                                                                               "Luck of the Far Realms",
+                                                                                                               "Black Hole / Fly"
+                                                                                                           ],
+                                                                                              "buildPicks":  "Signature Patch 8 Honour Mode mechanics \u0026 turn economy",
+                                                                                              "cantrips":  [
+                                                                                                               "Booming Blade / Utility Cantrips"
+                                                                                                           ]
+                                                                                          },
+                                                                           "gearSynergy":  {
+                                                                                               "respecPitfall":  "上限不如吃满商店特种箭的【11/1巴尔甲弓战】和【10/1/1诗弓】，但前期开荒爽度、低长休续航和放逐控场完全对得起懒人玩家。",
+                                                                                               "downgradeRule":  "若懒得拿副手《山丘力量棒》喂《泰坦弦弓》，Act 1 用《哈罗德》(挂灾祸降豁免帮放逐箭更稳)、Act 3 用《锻神旋涡》效果极佳。",
+                                                                                               "virtualSlotNote":  "⚠️ 奥术射手的魔法箭 DC 吃【智力】！因此 Act 1 推荐先戴《弯曲的智力头带》(锁定17智)，到中后期再用自身 16 智或敏锐头叠满 DC。",
+                                                                                               "coreEngine":  "极度舒适的懒人纯弓手：不用蹲商人刷《多靶箭》！靠 11 级三打配《奥术敏锐头盔》2箭叠高《奥术敏锐》直接把魔法箭的 DC 拉到敌人绝望（100%《放逐箭》直接清走大怪！）。"
+                                                                                           }
+                                                                       }
                                                     },
                                   "hunter_ranger":  {
                                                         "category":  "Ranged Physical",
@@ -3570,7 +4592,57 @@
                                                                                             "feats":  "Lv 4 Sharpshooter -\u003e Lv 8 DEX +2",
                                                                                             "route":  "Reaches 20 DEX via Mirror without Hair."
                                                                                         }
-                                                                     }
+                                                                     },
+                                                        "buildGuide":  {
+                                                                           "raceBackground":  "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+                                                                           "levelTimeline":  [
+                                                                                                 {
+                                                                                                     "pick":  "Core early setup prioritizing Act 1 key feats \u0026 survival.",
+                                                                                                     "cls":  "11级猎人游侠 (11猎人/1战争牧)",
+                                                                                                     "lv":  "Lv1–5 (Early)"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "pick":  "Unlock Extra Attack, Level 3/4 spells, or key multiclass respec.",
+                                                                                                     "cls":  "Main Subclass / Dip",
+                                                                                                     "lv":  "Lv6–8 (Power Spike)"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "pick":  "Lock in endgame feats, final dips, and Act 3 gear synergies.",
+                                                                                                     "cls":  "Final 12 Cap",
+                                                                                                     "lv":  "Lv9–12 (Endgame)"
+                                                                                                 }
+                                                                                             ],
+                                                                           "skills":  [
+                                                                                          "Perception",
+                                                                                          "Stealth",
+                                                                                          "Survival",
+                                                                                          "Athletics"
+                                                                                      ],
+                                                                           "keyChoices":  {
+                                                                                              "fightingStyle":  "Class / Subclass Core Style",
+                                                                                              "secrets":  [
+
+                                                                                                          ],
+                                                                                              "coreSpells":  [
+                                                                                                                 "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+                                                                                                             ],
+                                                                                              "illithid":  [
+                                                                                                               "Cull the Weak",
+                                                                                                               "Luck of the Far Realms",
+                                                                                                               "Black Hole / Fly"
+                                                                                                           ],
+                                                                                              "buildPicks":  "Signature Patch 8 Honour Mode mechanics \u0026 turn economy",
+                                                                                              "cantrips":  [
+                                                                                                               "Booming Blade / Utility Cantrips"
+                                                                                                           ]
+                                                                                          },
+                                                                           "gearSynergy":  {
+                                                                                               "respecPitfall":  "与刺客玩法截然不同：刺客赌首回合受惊，11猎人赌「黑洞聚怪+无限齐射清屏」，千万别傻乎乎1级直接用猎人坐牢十级！",
+                                                                                               "downgradeRule":  "如果队里已有《10/1/1诗弓》抢走了《泰坦弦弓》，猎人全程稳握《女妖之弓》打群体恐慌或第三幕拿《锻神旋涡》照样爽打。",
+                                                                                               "virtualSlotNote":  "⚠️ 《齐射》完美触发武器自带全屏特效：如《女妖之弓》让被炸中的一群怪统统过恐慌豁免；配《巴尔甲》+《锻神旋涡》直接集体双倍穿刺蒸发。",
+                                                                                               "coreEngine":  "队友或自己先手用《黑洞》聚怪，猎人主动作连放两发无消耗《齐射》——只要圈内站了5只怪，一轮就相当于免费打出 10~15 发普攻！配上《女妖之弓》(全团群体恐慌！)或《闪电/光耀戒指》直接把整场战斗变成割草。"
+                                                                                           }
+                                                                       }
                                                     },
                                   "bm_fighter":  {
                                                      "category":  "Frontline Burst",
@@ -3625,7 +4697,57 @@
                                                                                          "feats":  "Lv 4 GWM -\u003e Lv 6 STR +2 -\u003e Lv 8 Savage Attacker -\u003e Lv 12 Alert",
                                                                                          "route":  "Mirror hits 20 STR with 1 ASI, leaving room for both Savage Attacker and Alert."
                                                                                      }
-                                                                  }
+                                                                  },
+                                                     "buildGuide":  {
+                                                                        "raceBackground":  "Githyanki (+1d6 Psychic with Silver Sword) / Half-Orc · Soldier",
+                                                                        "levelTimeline":  [
+                                                                                              {
+                                                                                                  "pick":  "Core early setup prioritizing Act 1 key feats \u0026 survival.",
+                                                                                                  "cls":  "纯战师 / 风流剑客 (12战师 或 8战4风流)",
+                                                                                                  "lv":  "Lv1–5 (Early)"
+                                                                                              },
+                                                                                              {
+                                                                                                  "pick":  "Unlock Extra Attack, Level 3/4 spells, or key multiclass respec.",
+                                                                                                  "cls":  "Main Subclass / Dip",
+                                                                                                  "lv":  "Lv6–8 (Power Spike)"
+                                                                                              },
+                                                                                              {
+                                                                                                  "pick":  "Lock in endgame feats, final dips, and Act 3 gear synergies.",
+                                                                                                  "cls":  "Final 12 Cap",
+                                                                                                  "lv":  "Lv9–12 (Endgame)"
+                                                                                              }
+                                                                                          ],
+                                                                        "skills":  [
+                                                                                       "Athletics",
+                                                                                       "Perception",
+                                                                                       "Intimidation",
+                                                                                       "Insight"
+                                                                                   ],
+                                                                        "keyChoices":  {
+                                                                                           "fightingStyle":  "Class / Subclass Core Style",
+                                                                                           "secrets":  [
+
+                                                                                                       ],
+                                                                                           "coreSpells":  [
+                                                                                                              "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+                                                                                                          ],
+                                                                                           "illithid":  [
+                                                                                                            "Cull the Weak",
+                                                                                                            "Luck of the Far Realms",
+                                                                                                            "Black Hole / Fly"
+                                                                                                        ],
+                                                                                           "buildPicks":  "Signature Patch 8 Honour Mode mechanics \u0026 turn economy",
+                                                                                           "cantrips":  [
+                                                                                                            "Booming Blade / Utility Cantrips"
+                                                                                                        ]
+                                                                                       },
+                                                                        "gearSynergy":  {
+                                                                                            "respecPitfall":  "吃掉《永恒活力药水》+2力与第三幕《失落之镜》+2力的原生力量战士无需喝巨人药，药水槽可以直接喝《嗜血灵药》(杀敌多一动作=变相9刀！)。",
+                                                                                            "downgradeRule":  "若走【8战师+4风流剑客】变体，需要换用灵巧武器（如《生死离别》长剑或《决斗者特权》/《舞蹈微风长刀》）才能触发偷袭与甩腕。",
+                                                                                            "virtualSlotNote":  "⚠️ 第1.5幕山隘桥头对百夫长沃斯放《命令术·丢弃》(或熊蜜爪拍掉)可提前白嫖第三幕橙装《星界银剑》；不打算逃课走正常流程时，Act 1 老老实实用《正义神剑》或《碎魂者巨剑》。",
+                                                                                            "coreEngine":  "最简单粗暴的物理天花板：拿全游戏最高白字大剑《博德安的巨人杀手》(+双倍力量伤！喝云巨人27力额外每刀+16)或《星界银剑》(吉斯人专属1d6)，先手《摔绊攻击》击倒再开《巨武器大师》+《凶蛮打手》砍完6刀。"
+                                                                                        }
+                                                                    }
                                                  },
                                   "missile_wizard":  {
                                                          "category":  "Caster / Nuker",
@@ -3683,7 +4805,57 @@
                                                                                              "feats":  "Lv 4 Dual Wielder -\u003e Lv 8 INT +2 -\u003e Lv 12 Alert",
                                                                                              "route":  "Hits 20 INT + Alert cleanly via Act 3 Mirror without needing Hag\u0027s Hair."
                                                                                          }
-                                                                      }
+                                                                      },
+                                                         "buildGuide":  {
+                                                                            "raceBackground":  "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+                                                                            "levelTimeline":  [
+                                                                                                  {
+                                                                                                      "pick":  "Core early setup prioritizing Act 1 key feats \u0026 survival.",
+                                                                                                      "cls":  "飞弹塑能法 (12塑能/10法)",
+                                                                                                      "lv":  "Lv1–5 (Early)"
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "pick":  "Unlock Extra Attack, Level 3/4 spells, or key multiclass respec.",
+                                                                                                      "cls":  "Main Subclass / Dip",
+                                                                                                      "lv":  "Lv6–8 (Power Spike)"
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "pick":  "Lock in endgame feats, final dips, and Act 3 gear synergies.",
+                                                                                                      "cls":  "Final 12 Cap",
+                                                                                                      "lv":  "Lv9–12 (Endgame)"
+                                                                                                  }
+                                                                                              ],
+                                                                            "skills":  [
+                                                                                           "Arcana",
+                                                                                           "History",
+                                                                                           "Investigation",
+                                                                                           "Religion"
+                                                                                       ],
+                                                                            "keyChoices":  {
+                                                                                               "fightingStyle":  "Class / Subclass Core Style",
+                                                                                               "secrets":  [
+
+                                                                                                           ],
+                                                                                               "coreSpells":  [
+                                                                                                                  "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+                                                                                                              ],
+                                                                                               "illithid":  [
+                                                                                                                "Cull the Weak",
+                                                                                                                "Luck of the Far Realms",
+                                                                                                                "Black Hole / Fly"
+                                                                                                            ],
+                                                                                               "buildPicks":  "Signature Patch 8 Honour Mode mechanics \u0026 turn economy",
+                                                                                               "cantrips":  [
+                                                                                                                "Booming Blade / Utility Cantrips"
+                                                                                                            ]
+                                                                                           },
+                                                                            "gearSynergy":  {
+                                                                                                "respecPitfall":  "⚠️ 千万别被误导去点双持在 1-3 级！法师本身需要等 4/8 级点完《双持客》才能双拿双法杖（高精灵/半精灵可先持盾过渡）。",
+                                                                                                "downgradeRule":  "也可混「1风暴牧+1术+10塑能法」或「2旧日+10塑能法」拿重甲、反制、或是高爆发；不混兼职则12塑能稳拿3个专长(双持客+智+2+警觉)。",
+                                                                                                "virtualSlotNote":  "⚠️ 必须警惕会放《护盾术》免疫魔法飞弹的敌方施法者（如幽影之主/法师怪）——可以先让队友用反制或先打掉反应后再倾泻飞弹！",
+                                                                                                "coreEngine":  "《魔法飞弹》天生 100% 必中、无视一切高 AC 与高闪避！靠《心灵火花》(多1发飞弹) + 《强效塑能》(每发+6) + 《法威手套/狂想曲》(+3伤) + 《无情光芒之戒》(+2光耀伤+叠光球) + 《生离死别·尖啸》(+1d4)，6环一发打出8颗导弹稳稳 200+ 零失误斩杀 Boss。"
+                                                                                            }
+                                                                        }
                                                      },
                                   "frost_sorc":  {
                                                      "category":  "Caster / Nuker",
@@ -3736,64 +4908,260 @@
                                                                                          "feats":  "Lv 4 Dual Wielder -\u003e Lv 8 CHA +2 -\u003e Lv 12 Alert",
                                                                                          "route":  "Hits 20 CHA in Act 3 via Mirror without needing Hag\u0027s Hair."
                                                                                      }
-                                                                  }
+                                                                  },
+                                                     "buildGuide":  {
+                                                                        "raceBackground":  "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+                                                                        "levelTimeline":  [
+                                                                                              {
+                                                                                                  "pick":  "Core early setup prioritizing Act 1 key feats \u0026 survival.",
+                                                                                                  "cls":  "冰冻易伤白龙术 (12白龙术)",
+                                                                                                  "lv":  "Lv1–5 (Early)"
+                                                                                              },
+                                                                                              {
+                                                                                                  "pick":  "Unlock Extra Attack, Level 3/4 spells, or key multiclass respec.",
+                                                                                                  "cls":  "Main Subclass / Dip",
+                                                                                                  "lv":  "Lv6–8 (Power Spike)"
+                                                                                              },
+                                                                                              {
+                                                                                                  "pick":  "Lock in endgame feats, final dips, and Act 3 gear synergies.",
+                                                                                                  "cls":  "Final 12 Cap",
+                                                                                                  "lv":  "Lv9–12 (Endgame)"
+                                                                                              }
+                                                                                          ],
+                                                                        "skills":  [
+                                                                                       "Persuasion",
+                                                                                       "Arcana",
+                                                                                       "Perception",
+                                                                                       "Intimidation"
+                                                                                   ],
+                                                                        "keyChoices":  {
+                                                                                           "fightingStyle":  "Class / Subclass Core Style",
+                                                                                           "secrets":  [
+
+                                                                                                       ],
+                                                                                           "coreSpells":  [
+                                                                                                              "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+                                                                                                          ],
+                                                                                           "illithid":  [
+                                                                                                            "Cull the Weak",
+                                                                                                            "Luck of the Far Realms",
+                                                                                                            "Black Hole / Fly"
+                                                                                                        ],
+                                                                                           "buildPicks":  "Signature Patch 8 Honour Mode mechanics \u0026 turn economy",
+                                                                                           "cantrips":  [
+                                                                                                            "Booming Blade / Utility Cantrips"
+                                                                                                        ]
+                                                                                       },
+                                                                        "gearSynergy":  {
+                                                                                            "respecPitfall":  "与【水电工】是绝配双核，共享《造水术》提供的潮湿 2 倍易伤，但注意别带火系《灼热》装备以免把《覆霜》提前融化解除冻结！",
+                                                                                            "downgradeRule":  "第二幕没拿到《威能长袍》时伤害会少约 35%，可暂时先用《冰噬长袍》+高环《冰风暴》过渡。",
+                                                                                            "virtualSlotNote":  "⚠️ 全队记得穿好防滑倒鞋（《分崩离析的伏形夜影》或《白霜之靴》），防止自己家前排踩在冰面上尴尬滑倒打断专注！",
+                                                                                            "coreEngine":  "造水挂「潮湿」(冰系 2 倍易伤) → 佩戴《威能长袍》+《元素强化项链》+ 6级白龙亲和 +《悼霜》，让 0 消耗的戏法《冷冻射线》一束射出 60~80 冰伤，靠《成双超魔》一回合炸两只，并用《雪花迸射》+《寒冬之握》铺满全图冰面把冲过来的近战怪全部滑倒强制跳过回合！"
+                                                                                        }
+                                                                    }
                                                  },
-                                  "moon_spore_druid":  {
-                                                           "category":  "Support / Utility",
-                                                           "name":  "12 Moon Druid / Death Cleric Summoner",
-                                                           "classHints":  [
-                                                                              "Druid",
-                                                                              "Cleric"
-                                                                          ],
-                                                           "subHints":  [
-                                                                            "Circle of the Moon",
-                                                                            "Circle of Spores",
-                                                                            "Death Domain"
-                                                                        ],
-                                                           "role":  "Zero gear competition safety net: 3 health bars + Tavern Brawler Elemental Myrmidons; after Honour Mode\u0027s TB damage-rider fix, output sits below T0/T1 weapon carries",
-                                                           "progression":  "1-12 Circle of the Moon Druid (Lv 10 Elemental Myrmidons); or 12 Death Cleric / 6 Necro 6 Spore Druid for Water-vuln summon swarms",
-                                                           "abilityStats":  "Wild Shape overrides physical stats! Start STR 8 / DEX 14 / CON 16 / INT 8 / WIS 17 / CHA 10 (mental stats only)",
-                                                           "feats":  "Tavern Brawler / Alert / WIS +2",
-                                                           "elixir":  "Elixir of Vigilance / Elixir of Bloodlust",
-                                                           "permaNeeds":  [
-                                                                              {
-                                                                                  "id":  "hag_hair",
-                                                                                  "stat":  "WIS +1"
-                                                                              },
-                                                                              {
-                                                                                  "id":  "mirror_of_loss",
-                                                                                  "stat":  "WIS +2"
-                                                                              }
-                                                                          ],
-                                                           "scenarios":  {
-                                                                             "endgameTier":  "T2",
-                                                                             "act1Tier":  "T1 (Lv 2 Bear Wild Shape makes Lv 2-3 ultra-tanky)",
-                                                                             "soloTier":  "T2",
-                                                                             "lazyTier":  "T0 (Owlbear steamrolls fights without wanting any contested gear)",
-                                                                             "tacticianNote":  "On Tactician or below, Earth Myrmidon + Tavern Brawler double-dips riders for much higher damage"
-                                                                         },
-                                                           "permCalc":  {
-                                                                            "primaryStat":  "WIS",
-                                                                            "withPerma":  {
-                                                                                              "startStats":  "STR 8 / DEX 14 / CON 16 / INT 8 / WIS 17 / CHA 10",
-                                                                                              "capTarget":  "WIS 22 (mainly for out-of-form casting)",
-                                                                                              "feats":  "Lv 4 Tavern Brawler (CON +1) -\u003e Lv 8 Alert -\u003e Lv 12 WIS +2",
-                                                                                              "route":  "Don\u0027t spend Hag\u0027s Hair on Moon Druid—give it to your main carries!"
-                                                                                          },
-                                                                            "withoutPerma":  {
-                                                                                                 "startStats":  "STR 8 / DEX 14 / CON 16 / INT 8 / WIS 16 / CHA 10",
-                                                                                                 "capTarget":  "WIS 18 (16 + 2 ASI); TB Owlbear needs zero stats",
-                                                                                                 "feats":  "Lv 4 Tavern Brawler (CON +1) -\u003e Lv 8 Alert -\u003e Lv 12 WIS +2",
-                                                                                                 "route":  "Least perma-hungry build in the game: start 16 WIS and rely on 3 HP bars."
-                                                                                             },
-                                                                            "mirrorOnly":  {
-                                                                                               "startStats":  "STR 8 / DEX 14 / CON 16 / INT 8 / WIS 16 / CHA 10",
-                                                                                               "capTarget":  "WIS 20 (16 + 2 ASI + 2 Mirror)",
-                                                                                               "feats":  "Lv 4 Tavern Brawler (CON +1) -\u003e Lv 8 Alert -\u003e Lv 12 WIS +2",
-                                                                                               "route":  "Skip Hair and casually grab Mirror +2 in Act 3 for 20 WIS."
-                                                                                           }
+                                  "moon_druid":  {
+                                                     "category":  "Wild Shape Tank",
+                                                     "name":  "12 Moon Druid (Owlbear / Earth Myrmidon)",
+                                                     "classHints":  [
+                                                                        "Druid"
+                                                                    ],
+                                                     "subHints":  [
+                                                                      "Circle of the Moon"
+                                                                  ],
+                                                     "role":  "Ultra-forgiving 3-health-bar tank: Lv4 Tavern Brawler doubles Wild Shape STR; Lv6 Owlbear Crushing Flight prone; Lv10 Earth Myrmidon 3x punch + teleport",
+                                                     "progression":  "1-12 Pure Moon Druid: Lv4 Tavern Brawler (mandatory), Lv6 Owlbear, Lv8 Alert, Lv10 Myrmidon Wild Shapes, Lv12 WIS +2.",
+                                                     "abilityStats":  "Wild Shape overrides physical stats! Start STR 8 / DEX 14 / CON 16 / INT 8 / WIS 17 / CHA 10 (or 16 WIS without Hair)",
+                                                     "feats":  "Tavern Brawler (+1 CON) / Alert / WIS +2",
+                                                     "elixir":  "Elixir of Bloodlust / Elixir of Vigilance",
+                                                     "permaNeeds":  [
+                                                                        {
+                                                                            "id":  "hag_hair",
+                                                                            "stat":  "WIS +1 (17 -\u003e 18)"
+                                                                        },
+                                                                        {
+                                                                            "id":  "mirror_of_loss",
+                                                                            "stat":  "WIS +2 (to 20)"
                                                                         }
-                                                       }
+                                                                    ],
+                                                     "scenarios":  {
+                                                                       "soloTier":  "T1",
+                                                                       "act1Tier":  "T1 (Bear/Spider/Rothé carry early)",
+                                                                       "endgameTier":  "T1",
+                                                                       "tacticianNote":  "Avoid Abyss Beckoner gloves unless running pure Madness-immune summons; normal armor/rings disable in Wild Shape except Shapeshifter/Moonbasking!",
+                                                                       "lazyTier":  "Ultra Lazy (Bonus Action Wild Shape, huge HP pool)"
+                                                                   },
+                                                     "permCalc":  {
+                                                                      "primaryStat":  "WIS",
+                                                                      "withPerma":  {
+                                                                                        "startStats":  "STR 8 / DEX 14 / CON 16 / INT 8 / WIS 17 / CHA 10",
+                                                                                        "route":  "Hag\u0027s Hair + Mirror push WIS to 20 while Tavern Brawler doubles unarmed Wild Shape attack/damage.",
+                                                                                        "feats":  "Lv4 Tavern Brawler (CON +1) -\u003e Lv8 Alert -\u003e Lv12 WIS +2",
+                                                                                        "capTarget":  "WIS 20 (Wild Shape STR up to 22/Earth Myrmidon)"
+                                                                                    },
+                                                                      "withoutPerma":  {
+                                                                                           "startStats":  "STR 8 / DEX 14 / CON 16 / INT 8 / WIS 16 / CHA 10",
+                                                                                           "route":  "Wild Shape overrides STR/DEX/CON—still an Honour Mode powerhouse with zero permanent bonuses.",
+                                                                                           "feats":  "Lv4 Tavern Brawler (CON +1) -\u003e Lv8 Alert -\u003e Lv12 WIS +2",
+                                                                                           "capTarget":  "WIS 18-20"
+                                                                                       }
+                                                                  },
+                                                     "buildGuide":  {
+                                                                        "raceBackground":  "Wood Elf (+1.5m speed persists in Wild Shape!) / Half-Elf · Outlander",
+                                                                        "levelTimeline":  [
+                                                                                              {
+                                                                                                  "pick":  "Lv2 Bonus Action Wild Shape; Lv4 Tavern Brawler (CON +1); Lv5 Wild Strike Extra Attack.",
+                                                                                                  "cls":  "1-5 Circle of the Moon Druid",
+                                                                                                  "lv":  "Lv1–5 (Early Wild Shape)"
+                                                                                              },
+                                                                                              {
+                                                                                                  "pick":  "Lv6 Owlbear form crushes groups with Crushing Flight prone + Tavern Brawler; Lv8 Alert.",
+                                                                                                  "cls":  "6-9 Moon Druid",
+                                                                                                  "lv":  "Lv6–9 (Owlbear Smash)"
+                                                                                              },
+                                                                                              {
+                                                                                                  "pick":  "Lv10 Earth Myrmidon unlocks 3 unarmed strikes + bonus teleport (benefits fully from Tavern Brawler!).",
+                                                                                                  "cls":  "10-12 Moon Druid",
+                                                                                                  "lv":  "Lv10–12 (Myrmidon)"
+                                                                                              }
+                                                                                          ],
+                                                                        "skills":  [
+                                                                                       "Perception",
+                                                                                       "Insight",
+                                                                                       "Nature",
+                                                                                       "Survival"
+                                                                                   ],
+                                                                        "keyChoices":  {
+                                                                                           "fightingStyle":  "95% of normal gear disables while Wild Shaped — equip Shapeshifter\u0027s Boon / Armour of Moonbasking / Shapeshifter Hat",
+                                                                                           "secrets":  [
+
+                                                                                                       ],
+                                                                                           "coreSpells":  [
+                                                                                                              "Spike Growth",
+                                                                                                              "Conjure Woodland Being",
+                                                                                                              "Conjure Elemental",
+                                                                                                              "Heroes\u0027 Feast"
+                                                                                                          ],
+                                                                                           "illithid":  [
+                                                                                                            "Cull the Weak (procs in Wild Shape!)",
+                                                                                                            "Psionic Overload"
+                                                                                                        ],
+                                                                                           "buildPicks":  "Pre-cast summons (Dryad/Elementals) + Spike Growth/Call Lightning, then Bonus Action Wild Shape",
+                                                                                           "cantrips":  [
+                                                                                                            "Shillelagh",
+                                                                                                            "Guidance",
+                                                                                                            "Thorn Whip"
+                                                                                                        ]
+                                                                                       },
+                                                                        "gearSynergy":  {
+                                                                                            "respecPitfall":  "Only Earth Myrmidon uses unarmed strikes (full Tavern Brawler damage+hit); Water/Air/Fire Myrmidons use weapons (TB adds hit accuracy only).",
+                                                                                            "downgradeRule":  "If Armour of Moonbasking is missed in Act 3, Barkskin/Yuan-Ti helps human form while Tavern Brawler Owlbear carries combat.",
+                                                                                            "virtualSlotNote":  "Never wear Abyss Beckoner gloves with Dryads/Elementals — they are not Madness-immune and will turn hostile!",
+                                                                                            "coreEngine":  "Cast concentration terrain + summons before transforming, then Wild Shape into Owlbear or Earth Myrmidon with Tavern Brawler + Armour of Moonbasking (+2 AC \u0026 temp HP). Dying in Wild Shape simply reverts you to full-HP caster form."
+                                                                                        }
+                                                                    }
+                                                 },
+                                  "death_spore_druid":  {
+                                                            "category":  "Summoner \u0026 Necro",
+                                                            "name":  "6 Spore Druid / 6 Necromancer · or 12 Death Cleric",
+                                                            "classHints":  [
+                                                                               "Cleric",
+                                                                               "Druid",
+                                                                               "Wizard"
+                                                                           ],
+                                                            "subHints":  [
+                                                                             "Death Domain",
+                                                                             "Circle of Spores",
+                                                                             "Necromancy School"
+                                                                         ],
+                                                            "role":  "Patch 8 Death/Necro caster: Staff of Cherished Necromancy free casts + Haste Spores army, or 12 Death Cleric twinning Toll the Dead \u0026 ignoring Necrotic resistance",
+                                                            "progression":  "[6 Necro / 6 Spore] 1-6 Necromancer -\u003e 7-12 Spore Druid; or [12 Death Cleric] pure 1-12 twin-cantrip Necro blaster.",
+                                                            "abilityStats":  "STR 8 / DEX 14 / CON 16 / INT 17 (6/6) or WIS 17 (Death Cleric) / CHA 8",
+                                                            "feats":  "Dual Wielder / INT or WIS +2 / Alert",
+                                                            "elixir":  "Elixir of Vigilance / Elixir of Bloodlust",
+                                                            "permaNeeds":  [
+                                                                               {
+                                                                                   "id":  "necromancy_thay",
+                                                                                   "stat":  "Danse Macabre (+4 Ghouls)"
+                                                                               },
+                                                                               {
+                                                                                   "id":  "mirror_of_loss",
+                                                                                   "stat":  "Primary +2"
+                                                                               }
+                                                                           ],
+                                                            "scenarios":  {
+                                                                              "soloTier":  "T2",
+                                                                              "act1Tier":  "T2 (Ramps once Animate Dead unlocks at Lv5)",
+                                                                              "endgameTier":  "T2",
+                                                                              "tacticianNote":  "6/6 gets full 6th-level spell slots (scribe high-tier Wizard scrolls) + Undead Thralls; 12 Death Cleric ignores Necrotic resistance at Lv6.",
+                                                                              "lazyTier":  "High micro if running full 10+ summons; Fast \u0026 snappy as 12 Death Cleric"
+                                                                          },
+                                                            "permCalc":  {
+                                                                             "primaryStat":  "INT/WIS",
+                                                                             "withPerma":  {
+                                                                                               "startStats":  "STR 8 / DEX 14 / CON 16 / INT 17 / WIS 10 / CHA 8",
+                                                                                               "route":  "Necromancy of Thay gives 4 free Ghouls; Mirror pushes casting stat to 20+.",
+                                                                                               "feats":  "Dual Wielder -\u003e Primary +2 -\u003e Alert",
+                                                                                               "capTarget":  "INT/WIS 20-22"
+                                                                                           },
+                                                                             "withoutPerma":  {
+                                                                                                  "startStats":  "STR 8 / DEX 14 / CON 16 / INT 16 / WIS 10 / CHA 8",
+                                                                                                  "route":  "Relies cleanly on Staff of Cherished Necromancy free high-level Blight/Inflict Wounds casts.",
+                                                                                                  "feats":  "Primary +2 -\u003e Dual Wielder -\u003e Alert",
+                                                                                                  "capTarget":  "INT/WIS 18-20"
+                                                                                              }
+                                                                         },
+                                                            "buildGuide":  {
+                                                                               "raceBackground":  "High Elf (Shield/Cantrip) / Wood Elf · Sage / Acolyte",
+                                                                               "levelTimeline":  [
+                                                                                                     {
+                                                                                                         "pick":  "Lv5 Animate Dead + Lv6 Undead Thralls (buffs HP \u0026 damage of all undead) or Death Cleric Inescapable Destruction.",
+                                                                                                         "cls":  "6 Necromancer or Death Cleric",
+                                                                                                         "lv":  "Lv1–6 (Necro / Death Core)"
+                                                                                                     },
+                                                                                                     {
+                                                                                                         "pick":  "Symbiotic Entity temp HP + Fungal Infestation zombies; or stay pure 12 Death Cleric for 6th-lvl spells.",
+                                                                                                         "cls":  "6 Spore Druid (or finish 12 Death Cleric)",
+                                                                                                         "lv":  "Lv7–12 (Spore Army / Cap)"
+                                                                                                     }
+                                                                                                 ],
+                                                                               "skills":  [
+                                                                                              "Arcana",
+                                                                                              "Religion",
+                                                                                              "Perception",
+                                                                                              "Medicine"
+                                                                                          ],
+                                                                               "keyChoices":  {
+                                                                                                  "fightingStyle":  "Medium Armor + Shield caster commander",
+                                                                                                  "secrets":  [
+
+                                                                                                              ],
+                                                                                                  "coreSpells":  [
+                                                                                                                     "Animate Dead",
+                                                                                                                     "Blight (free w/ Life Essence)",
+                                                                                                                     "Danse Macabre",
+                                                                                                                     "Cloudkill (undead immune!)",
+                                                                                                                     "Heroes\u0027 Feast"
+                                                                                                                 ],
+                                                                                                  "illithid":  [
+                                                                                                                   "Black Hole (clump enemies for Haste Spores + Ghouls)",
+                                                                                                                   "Cull the Weak"
+                                                                                                               ],
+                                                                                                  "buildPicks":  "Staff of Cherished Necromancy: Harvest Life Essence on kill -\u003e next Necromancy spell costs ZERO spell slot!",
+                                                                                                  "cantrips":  [
+                                                                                                                   "Toll the Dead (Patch 8, twinned via Reaper!)",
+                                                                                                                   "Bone Chill",
+                                                                                                                   "Guidance"
+                                                                                                               ]
+                                                                                              },
+                                                                               "gearSynergy":  {
+                                                                                                   "respecPitfall":  "Mind final new class casting stat on 6 Wizard / 6 Spore Druid: scribe Wizard attack spells only if Wizard is your higher/final new class.",
+                                                                                                   "downgradeRule":  "If managing 10+ summons slows down combat too much, pure 12 Death Cleric delivers crisp double-target Toll the Dead + Inflict Wounds burst.",
+                                                                                                   "virtualSlotNote":  "Abyss Beckoner gloves are ONLY safe on Madness-immune Ghouls/Mummies—normal Zombies/Skeletons will go Mad and attack allies!",
+                                                                                                   "coreEngine":  "Act 3 Armour of the Sporekeeper + Staff of Cherished Necromancy lets your bonus action deploy Haste Spores for your entire party + undead army inside Poison-immune Cloudkill while spamming zero-slot upcast Blights."
+                                                                                               }
+                                                                           }
+                                                        }
                               }
                },
     "achievements":  {

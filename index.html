@@ -39,16 +39,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.6.10"></script>
-  <script src="data/guide_checklist.js?v=2.6.10"></script>
-  <script src="data/builds_db.js?v=2.6.10"></script>
-  <script src="data/quest_guides.js?v=2.6.10"></script>
-  <script src="data/achievements.js?v=2.6.10"></script>
-  <script src="data/maps_meta.js?v=2.6.10"></script>
-  <script src="data/story_romance.js?v=2.6.10"></script>
-  <script src="data/i18n_en.js?v=2.6.10"></script>
-  <script src="data/version.js?v=2.6.10"></script>
-  <script src="data/demo_snapshot.js?v=2.6.10"></script>
+  <script src="data/catalog.js?v=2.7.0"></script>
+  <script src="data/guide_checklist.js?v=2.7.0"></script>
+  <script src="data/builds_db.js?v=2.7.0"></script>
+  <script src="data/quest_guides.js?v=2.7.0"></script>
+  <script src="data/achievements.js?v=2.7.0"></script>
+  <script src="data/maps_meta.js?v=2.7.0"></script>
+  <script src="data/story_romance.js?v=2.7.0"></script>
+  <script src="data/i18n_en.js?v=2.7.0"></script>
+  <script src="data/version.js?v=2.7.0"></script>
+  <script src="data/demo_snapshot.js?v=2.7.0"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -1145,7 +1145,96 @@
     .mech-myth-pill { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: rgba(239, 68, 68, 0.13); color: #f87171; flex-shrink: 0; }
     .mech-myth-verdict { margin-left: 20px; padding-left: 12px; border-left: 2px solid rgba(52, 211, 153, 0.58); font-size: 12.5px; line-height: 1.65; color: var(--tx-body); }
     .mech-myth-verdict-tag { font-size: 11px; font-weight: 700; color: #34d399; margin-right: 6px; }
+    /* Interactive BD One-Pager Infographic Modal (Bounded 2-Column Editorial Layout) */
+    .bd-op-shell { display: grid; grid-template-columns: minmax(340px, 415px) minmax(0, 1fr); width: 100%; height: min(76vh, 660px); max-height: 76vh; overflow: hidden; border-top: 1px solid var(--bd-soft); }
+    .bd-op-left { height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--bg-deep); border-right: 1px solid var(--bd-soft); padding: 14px 16px 24px; display: flex; flex-direction: column; gap: 12px; }
+    .bd-op-right { height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 18px 24px; display: flex; flex-direction: column; gap: 10px; }
+    .bd-op-left::-webkit-scrollbar, .bd-op-right::-webkit-scrollbar { width: 6px; }
+    .bd-op-left::-webkit-scrollbar-thumb, .bd-op-right::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
+    .bd-op-card { background: var(--bg-inset); border: 1px solid var(--bd-soft); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .bd-op-sec-hd { font-size: 11.5px; font-weight: 700; letter-spacing: 0.03em; color: var(--tx-gold-hi); display: flex; align-items: center; gap: 6px; }
+    .bd-op-kv { font-size: 12px; line-height: 1.58; color: var(--tx-body); }
+    .bd-op-kv b { color: var(--tx-title); font-weight: 600; }
+    .bd-op-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .bd-op-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(212, 167, 84, 0.12); border: 1px solid rgba(212, 167, 84, 0.28); color: var(--tx-gold-hi); }
+    .bd-op-pill.is-blue { background: rgba(56, 189, 248, 0.11); border-color: rgba(56, 189, 248, 0.28); color: #7dd3fc; }
+    .bd-op-pill.is-purple { background: rgba(192, 132, 252, 0.12); border-color: rgba(192, 132, 252, 0.28); color: #d8b4fe; }
+    .bd-op-pill.is-green { background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.28); color: #6ee7b7; }
+    .bd-op-timeline { display: flex; flex-direction: column; gap: 7px; border-left: 2px solid rgba(212, 167, 84, 0.35); margin-left: 6px; padding-left: 11px; }
+    .bd-op-step { position: relative; display: flex; flex-direction: column; gap: 2px; }
+    .bd-op-step::before { content: ""; position: absolute; left: -16px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: #d4a754; border: 2px solid var(--bg-deep); }
+    .bd-op-step-hd { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .bd-op-lv { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: rgba(212, 167, 84, 0.18); color: var(--tx-gold-hi); }
+    .bd-op-cls { font-size: 12px; font-weight: 700; color: var(--tx-title); }
+    .bd-op-pick { font-size: 11.5px; line-height: 1.5; color: var(--tx-sub); }
+    .bd-op-warn { background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.28); border-left: 3px solid #f59e0b; border-radius: 0 7px 7px 0; padding: 8px 10px; font-size: 11.5px; line-height: 1.55; color: var(--tx-body); }
+    .bd-op-stage-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 11.5px; }
+    .bd-op-stage-tbl th { position: sticky; top: 0; z-index: 2; background: var(--bg-card); padding: 8px 8px; text-align: left; font-size: 11.5px; font-weight: 700; color: var(--tx-gold-hi); border-bottom: 2px solid var(--bd-soft); }
+    .bd-op-stage-tbl td { padding: 6px 6px; border-bottom: 1px solid var(--bd-soft); vertical-align: top; }
+    .bd-op-stage-tbl tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .bd-op-slot-k { font-weight: 700; color: var(--tx-sub); font-size: 11.5px; white-space: nowrap; }
+    .bd-op-item-btn { width: 100%; display: flex; align-items: center; gap: 6px; padding: 4px 6px; border-radius: 6px; background: var(--bg-inset); border: 1px solid var(--bd-soft); cursor: pointer; text-align: left; transition: border-color 0.14s ease, transform 0.1s ease; }
+    .bd-op-item-btn:hover { border-color: rgba(212, 167, 84, 0.65); transform: translateY(-1px); }
+    .bd-op-item-btn.is-owned { border-color: rgba(52, 211, 153, 0.42); background: rgba(52, 211, 153, 0.06); }
+    .bd-op-item-txt { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 1px; }
+    .bd-op-item-nm { font-size: 11.5px; font-weight: 600; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bd-op-item-alt { font-size: 10px; color: var(--tx-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 3px; padding-left: 2px; }
+    .bd-onepager-modal > .n-card__content { padding: 0 !important; }
+    .bd-op-empty { font-size: 11px; color: var(--tx-dim); font-style: italic; padding: 4px 2px; }
+    /* Personal Reference Sheet Export Modal (Clean Inspector + Matte PNG Canvas) */
+    .poster-studio-shell { display: grid; grid-template-columns: minmax(270px, 305px) minmax(0, 1fr); width: 100%; height: min(80vh, 710px); max-height: 80vh; overflow: hidden; border-top: 1px solid var(--bd-soft); }
+    .poster-studio-ctrl { height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--bg-deep); border-right: 1px solid var(--bd-soft); padding: 12px 14px 22px; display: flex; flex-direction: column; gap: 10px; }
+    .poster-studio-ctrl::-webkit-scrollbar, .poster-studio-stage::-webkit-scrollbar { width: 6px; }
+    .poster-studio-ctrl::-webkit-scrollbar-thumb, .poster-studio-stage::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
+    .poster-studio-sec { background: var(--bg-inset); border: 1px solid var(--bd-soft); border-radius: 8px; padding: 10px 11px; display: flex; flex-direction: column; gap: 8px; }
+    .poster-studio-lbl { font-size: 11.5px; font-weight: 700; color: var(--tx-gold-hi); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .ps-field-lbl { font-size: 10.5px; font-weight: 600; color: var(--tx-muted); margin-bottom: 3px; display: block; }
+    .ps-seg-grid { display: grid; gap: 4px; padding: 3px; background: var(--bg-deep); border: 1px solid var(--bd-soft); border-radius: 7px; }
+    .ps-seg-grid.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ps-seg-grid.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ps-seg-btn { border: 1px solid transparent; border-radius: 5px; padding: 5px 6px; font-size: 11px; font-weight: 600; color: var(--tx-sub); background: transparent; cursor: pointer; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: all 0.14s ease; font-family: inherit; }
+    .ps-seg-btn:hover { color: var(--tx-title); background: rgba(255, 255, 255, 0.04); }
+    .ps-seg-btn.is-active { background: rgba(212, 167, 84, 0.16); border-color: rgba(212, 167, 84, 0.45); color: var(--tx-gold-hi); }
+    .ps-chk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; font-size: 11.5px; color: var(--tx-sub); }
+    .ps-chk-item { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; white-space: nowrap; }
+    .poster-theme-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .poster-theme-btn { border: 1px solid var(--bd-soft); border-radius: 7px; padding: 7px 6px; cursor: pointer; background: var(--bg-card); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: var(--tx-sub); transition: all 0.14s ease; font-family: inherit; }
+    .poster-theme-btn:hover { border-color: rgba(212, 167, 84, 0.55); }
+    .poster-theme-btn.is-active { border-color: #d4a754; background: rgba(212, 167, 84, 0.13); color: var(--tx-gold-hi); }
+    .poster-theme-swatch { width: 28px; height: 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); }
+    /* Per-Member Editable BD Customizer */
+    .bd-cust-panel { background: var(--bg-inset); border: 1px solid var(--bd-soft); border-radius: 8px; padding: 10px 11px; margin-bottom: 9px; display: flex; flex-direction: column; gap: 8px; }
+    .bd-cust-hd { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: 11.5px; font-weight: 700; color: var(--tx-gold-hi); }
+    .bd-stat-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+    .bd-stat-cell { background: var(--bg-deep); border: 1px solid var(--bd-soft); border-radius: 6px; padding: 4px 3px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .bd-stat-cell.is-primary { border-color: rgba(212, 167, 84, 0.55); background: rgba(212, 167, 84, 0.08); }
+    .bd-stat-lbl { font-size: 10px; font-weight: 700; color: var(--tx-muted); cursor: pointer; }
+    .bd-stat-cell.is-primary .bd-stat-lbl { color: var(--tx-gold-hi); }
+    .bd-stat-step { display: flex; align-items: center; gap: 3px; }
+    .bd-stat-btn { width: 17px; height: 17px; border-radius: 4px; border: 1px solid var(--bd-soft); background: var(--bg-card); color: var(--tx-sub); cursor: pointer; font-size: 12px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; padding: 0; font-family: inherit; }
+    .bd-stat-btn:hover:not(:disabled) { border-color: rgba(212, 167, 84, 0.65); color: var(--tx-title); }
+    .bd-stat-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .bd-stat-val { font-size: 13px; font-weight: 700; color: var(--tx-title); min-width: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+    .bd-stat-fin { font-size: 9.5px; color: var(--tx-sub); font-variant-numeric: tabular-nums; }
+    .bd-stat-fin.is-odd { color: #f59e0b; font-weight: 700; }
+    .bd-chip-row { display: flex; flex-wrap: wrap; gap: 4px; }
+    .bd-pick-chip { font-size: 10.5px; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--bd-soft); background: var(--bg-card); color: var(--tx-sub); cursor: pointer; transition: all 0.12s ease; font-family: inherit; }
+    .bd-pick-chip:hover { border-color: rgba(212, 167, 84, 0.55); color: var(--tx-title); }
+    .bd-pick-chip.is-on { border-color: rgba(212, 167, 84, 0.72); background: rgba(212, 167, 84, 0.16); color: var(--tx-gold-hi); font-weight: 600; }
+    @media (max-width: 560px) { .bd-stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .poster-studio-stage { height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 18px 24px; background: radial-gradient(circle at 50% 0%, rgba(212,167,84,0.05), transparent 65%), #07090f; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    html.theme-light .poster-studio-stage { background: #dce2ec; }
+    html.theme-light .ps-seg-btn:hover { background: rgba(15, 23, 42, 0.05); }
+    .poster-canvas-frame { width: 100%; display: flex; justify-content: center; }
+    .poster-canvas-frame canvas { max-width: 100%; height: auto !important; border-radius: 8px; box-shadow: 0 12px 38px rgba(0, 0, 0, 0.55); }
     @media (max-width: 900px) {
+      .poster-studio-shell { grid-template-columns: 1fr; height: min(80dvh, 720px); max-height: 80dvh; overflow-y: auto; }
+      .poster-studio-ctrl, .poster-studio-stage { height: auto; overflow: visible; border-right: none; }
+      .poster-studio-ctrl { border-bottom: 1px solid var(--bd-soft); }
+      .bd-op-shell { grid-template-columns: 1fr; height: min(78dvh, 660px); max-height: 78dvh; overflow-y: auto; }
+      .bd-op-left, .bd-op-right { height: auto; overflow: visible; border-right: none; }
+      .bd-op-left { border-bottom: 1px solid var(--bd-soft); }
+      .bd-op-stage-tbl th { position: static; }
       .boss-dossier-shell { grid-template-columns: 1fr; }
       .boss-rail { position: static; max-height: 220px; }
       .mech-shell { flex-direction: column; height: min(76dvh, 580px); max-height: 76dvh; }
@@ -1543,6 +1632,12 @@
       color: #384354;
     }
     html.theme-light .bd-sheet b { color: #80530a; }
+    html.theme-light .bd-op-pill { background: rgba(180, 128, 36, 0.12); border-color: rgba(180, 128, 36, 0.32); color: #80530a; }
+    html.theme-light .bd-op-pill.is-blue { background: rgba(2, 132, 199, 0.10); border-color: rgba(2, 132, 199, 0.28); color: #0369a1; }
+    html.theme-light .bd-op-pill.is-purple { background: rgba(126, 34, 206, 0.10); border-color: rgba(126, 34, 206, 0.28); color: #7e22ce; }
+    html.theme-light .bd-op-pill.is-green { background: rgba(21, 128, 61, 0.10); border-color: rgba(21, 128, 61, 0.28); color: #15803d; }
+    html.theme-light .bd-op-item-btn.is-owned { background: rgba(21, 128, 61, 0.08); border-color: rgba(21, 128, 61, 0.35); }
+    html.theme-light .bd-op-stage-tbl tr:hover td { background: rgba(15, 23, 42, 0.025); }
     html.theme-light .bd-swap-btn {
       background: rgba(180, 128, 36, 0.13);
       color: #7c4d08;
@@ -4331,20 +4426,25 @@
         <n-card size="small" style="margin-bottom: 12px;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;">
             <div>
-              <strong style="font-size:15px;color:var(--tx-title);">{{ t('bdHeroTitle', '4人智能 BD 规划 · {n} 套 Patch 8 荣誉流派 & 永久增益动态加点', { n: (buildsDb.builds || []).length }) }}</strong>
+              <strong style="font-size:15px;color:var(--tx-title);">{{ t('bdHeroTitle', '4人自由 BD 配装台 · 模板/自定义构筑 & 存档实时查漏') }}</strong>
               <div style="font-size:12.5px;color:var(--tx-muted);margin-top:2px;">
-                {{ t('bdHeroSub', '自动过滤夸塞魔/魔宠等召唤物 · 围绕「鬼婆头皮 / 活力药 / 失落之镜 / 鱼人祝福」有无与归属实时计算属性加点与专长路线。') }}
+                {{ t('bdHeroSub', '预设流派仅作模板起点：每名队友均可自由微调职业配比、6 维加点、专长与灵药，并直接结合当前存档库存换装。') }}
               </div>
             </div>
             <n-space :size="8" wrap align="center">
               <n-radio-group v-model:value="loadoutStage" size="small" @update:value="onLoadoutStageChange">
-                <n-radio-button value="Act 1">{{ t('bdStage1', 'Act 1 过渡') }}</n-radio-button>
+                <n-radio-button value="Act 1">{{ t('bdStage1', 'Act 1 (1–4级)') }}</n-radio-button>
+                <n-radio-button value="Act 1.5">{{ t('bdStage15', 'Act 1.5 山隘') }}</n-radio-button>
                 <n-radio-button value="Act 2">{{ t('bdStage2', 'Act 2 成型') }}</n-radio-button>
                 <n-radio-button value="Act 3">{{ t('bdStage3', 'Act 3 毕业') }}</n-radio-button>
               </n-radio-group>
               <n-button v-if="currentSave" size="small" type="primary" @click="autoMatchPartyBuilds">
                 <template #icon><l-icon name="Sparkles" :size="14" /></template>
                 {{ t('bdAutoMatch', '按当前存档职业自动匹配') }}
+              </n-button>
+              <n-button size="small" type="info" secondary :title="t('bdFillOwnedTip', '保留已有推荐装，并将空槽或未拿到的槽位优先替换为当前存档/手动已拥有的可用装备')" @click="fillPartyFromOwnedInventory">
+                <template #icon><l-icon name="Backpack" :size="14" /></template>
+                {{ t('bdFillOwnedBtn', '用已有库存配装') }}
               </n-button>
               <n-button v-if="currentSave" size="small" secondary :title="t('bdSyncNamesTip', '只同步小队角色名，不改动你已配好的装备')" @click="syncPartyNamesToLoadout">
                 {{ t('bdSyncNames', '仅同步角色名') }}
@@ -4360,6 +4460,10 @@
               <n-button size="small" secondary @click="openMechanicsModal('matrices')">
                 <template #icon><l-icon name="BookOpen" :size="14" /></template>
                 {{ t('mechQuickBtn', '机制速查') }}
+              </n-button>
+              <n-button size="small" type="primary" secondary @click="openPosterStudio('party')">
+                <template #icon><l-icon name="Download" :size="14" /></template>
+                {{ t('bdExportPartyPng', '导出 4 人备忘图') }}
               </n-button>
               <n-button size="small" secondary @click="exportLoadoutJson">{{ t('bdExport', '导出配装') }}</n-button>
               <n-button size="small" secondary @click="triggerImportLoadout">{{ t('bdImport', '导入配装') }}</n-button>
@@ -4433,59 +4537,200 @@
             <n-card size="small" style="height:100%;background:var(--bg-card);">
               <template #header>
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                  <n-input :value="LMemberName(member.name)" size="small" style="width:126px;font-weight:700;" @update:value="val => { member.name = val; persistLoadout(); }" />
+                  <n-input :value="LMemberName(member.name)" size="small" style="width:118px;font-weight:700;" @update:value="val => { member.name = val; persistLoadout(); }" />
                   <n-select
                     :value="member.buildId || null"
                     :options="buildSelectOptions"
                     filterable
                     clearable
                     size="small"
-                    :placeholder="t('bdBuildPlaceholder', '选择流派 BD ({n}套Patch 8)...', { n: (buildsDb.builds || []).length })"
-                    style="flex:1;min-width:165px;"
+                    :placeholder="t('bdBuildPlaceholder', '选择模板或自定义构筑 ({n}套)...', { n: (buildsDb.builds || []).length })"
+                    style="flex:1;min-width:155px;"
                     @update:value="val => selectMemberBuild(mIdx, val)"
                   />
                   <n-button
-                    v-if="getBuildById(member.buildId)"
                     size="tiny"
-                    :type="bdSheetOpen[mIdx] ? 'primary' : 'default'"
+                    :type="bdCustOpen[mIdx] ? 'warning' : 'default'"
                     secondary
-                    @click="bdSheetOpen[mIdx] = !bdSheetOpen[mIdx]"
+                    @click="toggleMemberCustomDrawer(mIdx)"
                   >
-                    {{ bdSheetOpen[mIdx] ? t('bdSheetOpen', '收起攻略') : t('bdSheetClosed', '加点攻略') }}
+                    <template #icon><l-icon name="SlidersHorizontal" :size="12" /></template>
+                    {{ t('bdCustomizeBtn', '改加点/专长') }}
+                  </n-button>
+                  <n-button
+                    v-if="getBuildById(member.buildId) || member.buildId === '__custom__'"
+                    size="tiny"
+                    type="primary"
+                    secondary
+                    @click="getBuildById(member.buildId) ? openBdGuideModal(mIdx) : openPosterStudio('single', mIdx, '__custom__')"
+                  >
+                    <template #icon><l-icon name="LayoutList" :size="12" /></template>
+                    {{ getBuildById(member.buildId) ? t('bdOnePagerBtn', '参考流派') : t('bdExportMemoSingle', '导出备忘图') }}
                   </n-button>
                 </div>
               </template>
 
-              <!-- Dynamic Perma-Aware Summary & Collapsible Build Sheet -->
-              <template v-if="getBuildById(member.buildId)">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+              <!-- Dynamic Summary Strip (Reflects BOTH Presets & Player Customizations) -->
+              <template v-if="getMemberDisplaySpec(mIdx)">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
                   <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
-                    <span class="ui-pill" :class="getBuildById(member.buildId).tier === 'T0' ? 'ui-pill-warning' : (getBuildById(member.buildId).tier === 'T1' ? 'ui-pill-info' : 'ui-pill-miss')">
-                      {{ getBuildById(member.buildId).tier }}
+                    <span v-if="getMemberDisplaySpec(mIdx).isCustom" class="ui-pill ui-pill-warning" style="font-size:10.5px;">
+                      {{ t('bdCustomBadge', '已自定义') }}
                     </span>
-                    <span v-for="pt in getMemberPermSpec(mIdx).tags" :key="pt" class="ui-pill ui-pill-done" style="font-size:10.5px;">
+                    <span v-else class="ui-pill" :class="getMemberDisplaySpec(mIdx).tier === 'T0' ? 'ui-pill-warning' : (getMemberDisplaySpec(mIdx).tier === 'T1' ? 'ui-pill-info' : 'ui-pill-miss')">
+                      {{ getMemberDisplaySpec(mIdx).tier }}
+                    </span>
+                    <span v-if="getMemberDisplaySpec(mIdx).classSplit" class="ui-pill ui-pill-slot" style="font-size:10.5px;">
+                      {{ getMemberDisplaySpec(mIdx).classSplit }}
+                    </span>
+                    <span v-for="pt in getMemberDisplaySpec(mIdx).tags" :key="pt" class="ui-pill ui-pill-done" style="font-size:10.5px;">
                       {{ pt }}
                     </span>
-                    <span v-if="getMemberPermSpec(mIdx).tags.length === 0" class="ui-pill ui-pill-miss" style="font-size:10.5px;">
-                      {{ t('bdNoPermaTag', '无永久增益(16偶起手)') }}
+                    <span v-if="getMemberDisplaySpec(mIdx).tags.length === 0" class="ui-pill ui-pill-miss" style="font-size:10.5px;">
+                      {{ t('bdNoPermaTag', '无永久增益') }}
                     </span>
                   </div>
-                  <span style="font-size:11px;color:var(--tx-gold);font-weight:600;">{{ getMemberPermSpec(mIdx).startStats }}</span>
+                  <span style="font-size:11px;color:var(--tx-gold);font-weight:600;">{{ getMemberDisplaySpec(mIdx).startStats }}</span>
                 </div>
-                <div v-if="bdSheetOpen[mIdx]" class="bd-sheet">
-                  <div><b>{{ t('bdRoleLabel', '定位：') }}</b>{{ LBuild(getBuildById(member.buildId)).role }}</div>
-                  <div><b>{{ t('bdProgLabel', '1-12升级：') }}</b>{{ LBuild(getBuildById(member.buildId)).progression }}</div>
-                  <div><b>{{ t('bdStartStatLabel', '当前开局属性：') }}</b>{{ getMemberPermSpec(mIdx).startStats }} <span style="color:var(--tx-gold);">{{ t('bdCapLabel', '（上限：{cap}）', { cap: getMemberPermSpec(mIdx).capTarget }) }}</span></div>
-                  <div><b>{{ t('bdFeatLabel', '动态专长路线：') }}</b>{{ getMemberPermSpec(mIdx).feats }} · <b>{{ t('bdElixirLabel', '推荐灵药：') }}</b>{{ LBuild(getBuildById(member.buildId)).elixir }}</div>
-                  <div><b>{{ t('bdRouteLabel', '永久增益方案解析：') }}</b>{{ getMemberPermSpec(mIdx).route }}</div>
-                  <div v-if="LBuild(getBuildById(member.buildId)).scenarios" style="color:var(--tx-muted);margin-top:2px;">
-                    <b>{{ t('bdScenariosLabel', '分情景：') }}</b>Act 1: {{ LBuild(getBuildById(member.buildId)).scenarios.act1Tier }} ｜ Solo: {{ LBuild(getBuildById(member.buildId)).scenarios.soloTier }} ｜ Micro: {{ LBuild(getBuildById(member.buildId)).scenarios.lazyTier }}
-                  </div>
+                <div v-if="getMemberDisplaySpec(mIdx).subDesc" style="font-size:11.5px;color:var(--tx-muted);margin-bottom:5px;line-height:1.45;">
+                  {{ getMemberDisplaySpec(mIdx).subDesc }}
                 </div>
-                <div v-else style="font-size:11.5px;color:var(--tx-muted);margin-bottom:8px;">
-                  {{ LBuild(getBuildById(member.buildId)).role }}
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:8px;font-size:11px;color:var(--tx-sub);">
+                  <span v-if="getMemberDisplaySpec(mIdx).feats"><b>{{ t('bdCardFeatsLbl', '专长:') }}</b> {{ getMemberDisplaySpec(mIdx).feats }}</span>
+                  <span v-if="getMemberDisplaySpec(mIdx).elixir" style="color:var(--tx-muted);">· {{ getMemberDisplaySpec(mIdx).elixir }}</span>
+                  <span v-if="getMemberDisplaySpec(mIdx).oddTip" style="color:#f59e0b;font-weight:600;">· ⚠ {{ getMemberDisplaySpec(mIdx).oddTip }}</span>
+                </div>
+                <div v-if="getMemberDisplaySpec(mIdx).skills.length > 0 || getBuildById(member.buildId)" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:8px;">
+                  <span v-if="getMemberDisplaySpec(mIdx).skills.length > 0" style="font-size:10.5px;color:var(--tx-gold-hi);font-weight:600;">{{ t('bdQuickSkillsLbl', '技能:') }}</span>
+                  <span v-for="sk in getMemberDisplaySpec(mIdx).skills.slice(0, 4)" :key="sk" class="ui-pill ui-pill-slot" style="font-size:10px;padding:0 5px;">{{ sk }}</span>
+                  <button v-if="getBuildById(member.buildId)" type="button" class="bd-swap-btn" style="margin-left:auto;" @click="openBdGuideModal(mIdx)">
+                    {{ t('bdOpenOnePagerMore', '模板参考 / 四幕一图流 ↗') }}
+                  </button>
                 </div>
               </template>
+
+              <!-- Interactive Per-Member Customizer Drawer (True DIY Stats, Class Split, Feats, Elixir, Skills) -->
+              <div v-if="bdCustOpen[mIdx] && member.custom" class="bd-cust-panel">
+                <div class="bd-cust-hd">
+                  <span>{{ t('bdCustTitle', '自由定制角色构筑（修改后实时同步备忘图与加点检查）') }}</span>
+                  <n-space :size="6" align="center">
+                    <button v-if="getBuildById(member.buildId)" type="button" class="bd-swap-btn" @click="resetMemberCustom(mIdx)">
+                      {{ t('bdCustResetBtn', '恢复模板默认') }}
+                    </button>
+                    <button type="button" class="bd-swap-btn" @click="bdCustOpen[mIdx] = false">{{ t('bdCustClose', '收起') }}</button>
+                  </n-space>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                  <div>
+                    <span class="ps-field-lbl">{{ t('bdCustNameLbl', '构筑名称 / 职业路线') }}</span>
+                    <n-input v-model:value="member.custom.classSplit" size="tiny" :placeholder="t('bdCustNamePh', '例如：6剑咏 / 4术 / 2帕')" @update:value="persistLoadout()" />
+                  </div>
+                  <div>
+                    <span class="ps-field-lbl">{{ t('bdCustPrimaryLbl', '头皮/镜子/专长主属性 & 专长加点') }}</span>
+                    <div style="display:flex;gap:4px;">
+                      <select
+                        :value="member.custom.primaryStat"
+                        style="flex:1;height:24px;border-radius:4px;border:1px solid var(--bd-soft);background:var(--bg-deep);color:var(--tx-title);font-size:11px;padding:0 5px;"
+                        @change="e => { member.custom.primaryStat = e.target.value; persistLoadout(); }"
+                      >
+                        <option v-for="sk in BD_STAT_KEYS" :key="sk.key" :value="sk.zh">{{ LStatLabel(sk) }}</option>
+                      </select>
+                      <select
+                        :value="member.custom.asiBonus"
+                        style="width:86px;height:24px;border-radius:4px;border:1px solid var(--bd-soft);background:var(--bg-deep);color:var(--tx-title);font-size:11px;padding:0 5px;"
+                        @change="e => { member.custom.asiBonus = Number(e.target.value) || 0; persistLoadout(); }"
+                      >
+                        <option :value="0">+0 {{ t('bdAsiWord', '属性') }}</option>
+                        <option :value="1">+1 {{ t('bdAsiWord', '属性') }}</option>
+                        <option :value="2">+2 {{ t('bdAsiWord', '属性') }}</option>
+                        <option :value="3">+3 {{ t('bdAsiWord', '属性') }}</option>
+                        <option :value="4">+4 {{ t('bdAsiWord', '属性') }}</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 6-Stat Point-Buy Editor + Live Lv12 Endgame Total -->
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                    <span class="ps-field-lbl" style="margin-bottom:0;">{{ t('bdCustStatsHint', '开卡 6 维起点 (点击属性名设为主属性 · 终值自动含头皮/药水/镜子/专长)') }}</span>
+                    <span style="font-size:10.5px;font-weight:600;" :style="getMemberStatMeta(mIdx).pbOk ? 'color:var(--tx-green);' : 'color:#f59e0b;'">
+                      {{ getMemberStatMeta(mIdx).pbLabel }}
+                    </span>
+                  </div>
+                  <div class="bd-stat-grid">
+                    <div
+                      v-for="sk in BD_STAT_KEYS"
+                      :key="sk.key"
+                      class="bd-stat-cell"
+                      :class="{ 'is-primary': member.custom.primaryStat === sk.zh }"
+                    >
+                      <span class="bd-stat-lbl" :title="t('bdSetPrimaryTip', '点击设为主属性')" @click="member.custom.primaryStat = sk.zh; persistLoadout()">
+                        {{ LStatLabel(sk) }}{{ member.custom.primaryStat === sk.zh ? '★' : '' }}
+                      </span>
+                      <div class="bd-stat-step">
+                        <button type="button" class="bd-stat-btn" :disabled="(member.custom.stats[sk.key] || 8) <= 8" @click="nudgeMemberStat(mIdx, sk.key, -1)">−</button>
+                        <span class="bd-stat-val">{{ member.custom.stats[sk.key] }}</span>
+                        <button type="button" class="bd-stat-btn" :disabled="(member.custom.stats[sk.key] || 8) >= 17" @click="nudgeMemberStat(mIdx, sk.key, 1)">+</button>
+                      </div>
+                      <span
+                        class="bd-stat-fin"
+                        :class="{ 'is-odd': member.custom.primaryStat === sk.zh && getMemberStatMeta(mIdx).finals[sk.key] >= 13 && getMemberStatMeta(mIdx).finals[sk.key] % 2 === 1 }"
+                      >
+                        {{ t('bdFinalWord', '终') }} {{ getMemberStatMeta(mIdx).finals[sk.key] }}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Editable Feats -->
+                <div>
+                  <span class="ps-field-lbl">{{ t('bdCustFeatsLbl', '专长方案（点击快捷增删或直接手改）') }}</span>
+                  <n-input v-model:value="member.custom.feats" size="tiny" :placeholder="t('bdCustFeatsPh', '如：4级警觉 → 8级凶蛮打手 → 12级主属性+2')" @update:value="persistLoadout()" style="margin-bottom:4px;" />
+                  <div class="bd-chip-row">
+                    <button
+                      v-for="ft in BD_QUICK_FEATS"
+                      :key="ft"
+                      type="button"
+                      class="bd-pick-chip"
+                      :class="{ 'is-on': (member.custom.feats || '').includes(ft) }"
+                      @click="toggleMemberCustomFeat(mIdx, ft)"
+                    >{{ ft }}</button>
+                  </div>
+                </div>
+
+                <!-- Editable Elixir -->
+                <div>
+                  <span class="ps-field-lbl">{{ t('bdCustElixirLbl', '常驻灵药') }}</span>
+                  <n-input v-model:value="member.custom.elixir" size="tiny" :placeholder="t('bdCustElixirPh', '例如：嗜血灵药 / 山丘巨人力量灵药')" @update:value="persistLoadout()" style="margin-bottom:4px;" />
+                  <div class="bd-chip-row">
+                    <button
+                      v-for="elx in BD_QUICK_ELIXIRS"
+                      :key="elx"
+                      type="button"
+                      class="bd-pick-chip"
+                      :class="{ 'is-on': (member.custom.elixir || '').includes(elx) }"
+                      @click="member.custom.elixir = elx; persistLoadout()"
+                    >{{ elx }}</button>
+                  </div>
+                </div>
+
+                <!-- Editable Core Skills -->
+                <div>
+                  <span class="ps-field-lbl">{{ t('bdCustSkillsLbl', '团队技能分工（点选最多 5 项）') }}</span>
+                  <div class="bd-chip-row">
+                    <button
+                      v-for="sk in BD_QUICK_SKILLS"
+                      :key="sk"
+                      type="button"
+                      class="bd-pick-chip"
+                      :class="{ 'is-on': (member.custom.skills || []).includes(sk) }"
+                      @click="toggleMemberCustomSkill(mIdx, sk)"
+                    >{{ sk }}</button>
+                  </div>
+                </div>
+              </div>
 
               <!-- 11 Equipment Slots with Real BG3 Icons + Visual Picker Trigger -->
               <div v-for="sl in LOADOUT_SLOTS" :key="sl.key" class="sandbox-slot-row" :class="{ conflict: isLoadoutSlotConflicted(member.slots[sl.key]) }">
@@ -5656,13 +5901,8 @@
         <n-select
           v-model:value="slotPicker.actFilter"
           size="small"
-          style="width:125px;"
-          :options="[
-            { label: t('actAllLabel', '全部阶段'), value: 'ALL' },
-            { label: LAct('第一幕'), value: 'ACT1' },
-            { label: 'Act 1–2', value: 'ACT2' },
-            { label: LAct('第三幕'), value: 'ACT3' }
-          ]"
+          style="width:175px;"
+          :options="slotPickerActOptions"
         />
       </div>
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
@@ -6168,6 +6408,291 @@
               </div>
             </div>
           </template>
+        </section>
+      </div>
+    </n-modal>
+
+    <!-- Interactive Build One-Pager Infographic Modal (Blueprint + 4-Stage Gear Matrix + PNG Export) -->
+    <n-modal
+      v-model:show="bdGuideModal.open"
+      preset="card"
+      class="bd-onepager-modal"
+      style="width: min(1120px, calc(100vw - 24px));"
+      :bordered="true"
+    >
+      <template #header>
+        <div v-if="activeBdGuideBuild" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-right:8px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
+            <span class="ui-pill" :class="activeBdGuideBuild.tier === 'T0' ? 'ui-pill-warning' : (activeBdGuideBuild.tier === 'T1' ? 'ui-pill-info' : 'ui-pill-miss')">
+              {{ activeBdGuideBuild.tier }}
+            </span>
+            <span style="font-size:15.5px;font-weight:700;color:var(--tx-title);">{{ activeBdGuideBuild.name }}</span>
+            <span v-if="bdGuideModal.memberName" class="ui-pill ui-pill-slot">{{ bdGuideModal.memberName }}</span>
+            <span v-for="pt in activeBdGuidePerm.tags" :key="pt" class="ui-pill ui-pill-done" style="font-size:10.5px;">{{ pt }}</span>
+          </div>
+          <n-space :size="6" align="center" wrap>
+            <n-button size="small" type="primary" @click="openPosterStudio('single', bdGuideModal.mIdx, bdGuideModal.buildId)">
+              <template #icon><l-icon name="Image" :size="14" /></template>
+              {{ t('bdExportOnePagerPng', '定制并导出单人海报 PNG') }}
+            </n-button>
+            <n-button size="small" secondary @click="copyBuildGuideText(bdGuideModal.mIdx, bdGuideModal.buildId)">
+              <template #icon><l-icon name="Copy" :size="13" /></template>
+              {{ t('bdCopyGuideBtn', '复制构筑文本') }}
+            </n-button>
+          </n-space>
+        </div>
+      </template>
+
+      <div v-if="activeBdGuideBuild" class="bd-op-shell">
+        <!-- Left Pane: Character Blueprint (Stats, Skills, Level Timeline, Spells & Choices, Pitfalls) -->
+        <aside class="bd-op-left">
+          <div class="bd-op-card">
+            <div class="bd-op-sec-hd"><l-icon name="UserCheck" :size="13" /><span>{{ t('bdOpSecIntro', '构筑定位与开卡属性') }}</span></div>
+            <div class="bd-op-kv">{{ activeBdGuideBuild.role }}</div>
+            <div v-if="activeBdGuideBuild.buildGuide && activeBdGuideBuild.buildGuide.raceBackground" class="bd-op-kv">
+              <b>{{ t('bdOpRaceBg', '推荐种族/背景：') }}</b>{{ activeBdGuideBuild.buildGuide.raceBackground }}
+            </div>
+            <div class="bd-op-kv">
+              <b>{{ t('bdOpStartStat', '当前开局六维：') }}</b>
+              <span style="color:var(--tx-gold-hi);font-weight:600;">{{ activeBdGuidePerm.startStats }}</span>
+            </div>
+            <div v-if="activeBdGuidePerm.capTarget && activeBdGuidePerm.capTarget !== '-'" class="bd-op-kv">
+              <b>{{ t('bdOpCapTarget', '毕业上限：') }}</b>{{ activeBdGuidePerm.capTarget }}
+            </div>
+            <div class="bd-op-kv"><b>{{ t('bdOpFeats', '专长路线：') }}</b>{{ activeBdGuidePerm.feats }}</div>
+            <div class="bd-op-kv"><b>{{ t('bdOpElixir', '核心灵药：') }}</b>{{ activeBdGuideBuild.elixir }}</div>
+            <div v-if="activeBdGuidePerm.route" class="bd-op-kv" style="color:var(--tx-sub);">{{ activeBdGuidePerm.route }}</div>
+          </div>
+
+          <div v-if="activeBdGuideBuild.buildGuide" class="bd-op-card">
+            <div class="bd-op-sec-hd"><l-icon name="Sparkles" :size="13" /><span>{{ t('bdOpSecSkills', '推荐技能熟练与分工') }}</span></div>
+            <div class="bd-op-pills">
+              <span v-for="sk in (activeBdGuideBuild.buildGuide.skills || [])" :key="sk" class="bd-op-pill">{{ sk }}</span>
+            </div>
+          </div>
+
+          <div v-if="activeBdGuideBuild.buildGuide && (activeBdGuideBuild.buildGuide.levelTimeline || []).length > 0" class="bd-op-card">
+            <div class="bd-op-sec-hd"><l-icon name="TrendingUp" :size="13" /><span>{{ t('bdOpSecTimeline', '1–12 级升级与洗点时间轴') }}</span></div>
+            <div class="bd-op-timeline">
+              <div v-for="(step, sIdx) in activeBdGuideBuild.buildGuide.levelTimeline" :key="sIdx" class="bd-op-step">
+                <div class="bd-op-step-hd">
+                  <span class="bd-op-lv">{{ step.lv }}</span>
+                  <span class="bd-op-cls">{{ step.cls }}</span>
+                </div>
+                <div class="bd-op-pick">{{ step.pick }}</div>
+              </div>
+            </div>
+          </div>
+
+          <div v-if="activeBdGuideBuild.buildGuide && activeBdGuideBuild.buildGuide.keyChoices" class="bd-op-card">
+            <div class="bd-op-sec-hd"><l-icon name="Wand2" :size="13" /><span>{{ t('bdOpSecSpells', '战斗风格 / 超魔 / 核心法表') }}</span></div>
+            <div v-if="activeBdGuideBuild.buildGuide.keyChoices.fightingStyle" class="bd-op-kv">
+              <b>{{ t('bdOpStyle', '战斗风格/架势：') }}</b>{{ activeBdGuideBuild.buildGuide.keyChoices.fightingStyle }}
+            </div>
+            <div v-if="activeBdGuideBuild.buildGuide.keyChoices.buildPicks" class="bd-op-kv">
+              <b>{{ t('bdOpPicks', '核心机制抉择：') }}</b>{{ activeBdGuideBuild.buildGuide.keyChoices.buildPicks }}
+            </div>
+            <div v-if="(activeBdGuideBuild.buildGuide.keyChoices.cantrips || []).length > 0">
+              <div style="font-size:11px;color:var(--tx-muted);margin-bottom:4px;">{{ t('bdOpCantrips', '核心戏法') }}</div>
+              <div class="bd-op-pills">
+                <span v-for="c in activeBdGuideBuild.buildGuide.keyChoices.cantrips" :key="c" class="bd-op-pill is-blue">{{ c }}</span>
+              </div>
+            </div>
+            <div v-if="(activeBdGuideBuild.buildGuide.keyChoices.coreSpells || []).length > 0">
+              <div style="font-size:11px;color:var(--tx-muted);margin-bottom:4px;">{{ t('bdOpCoreSpells', '必带法术 / 动作') }}</div>
+              <div class="bd-op-pills">
+                <span v-for="sp in activeBdGuideBuild.buildGuide.keyChoices.coreSpells" :key="sp" class="bd-op-pill is-purple">{{ sp }}</span>
+              </div>
+            </div>
+            <div v-if="(activeBdGuideBuild.buildGuide.keyChoices.secrets || []).length > 0">
+              <div style="font-size:11px;color:var(--tx-muted);margin-bottom:4px;">{{ t('bdOpSecrets', '魔法秘密') }}</div>
+              <div class="bd-op-pills">
+                <span v-for="sec in activeBdGuideBuild.buildGuide.keyChoices.secrets" :key="sec" class="bd-op-pill is-green">{{ sec }}</span>
+              </div>
+            </div>
+            <div v-if="(activeBdGuideBuild.buildGuide.keyChoices.illithid || []).length > 0">
+              <div style="font-size:11px;color:var(--tx-muted);margin-bottom:4px;">{{ t('bdOpIllithid', '灵吸怪蝌蚪能力') }}</div>
+              <div class="bd-op-pills">
+                <span v-for="il in activeBdGuideBuild.buildGuide.keyChoices.illithid" :key="il" class="bd-op-pill">{{ il }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div v-if="activeBdGuideBuild.buildGuide && activeBdGuideBuild.buildGuide.gearSynergy" class="bd-op-card">
+            <div class="bd-op-sec-hd"><l-icon name="Zap" :size="13" /><span>{{ t('bdOpSecEngine', '实战循环与避坑预案') }}</span></div>
+            <div class="bd-op-kv"><b>{{ t('bdOpEngine', '输出/控场循环：') }}</b>{{ activeBdGuideBuild.buildGuide.gearSynergy.coreEngine }}</div>
+            <div v-if="activeBdGuideBuild.buildGuide.gearSynergy.virtualSlotNote" class="bd-op-warn">
+              {{ activeBdGuideBuild.buildGuide.gearSynergy.virtualSlotNote }}
+            </div>
+            <div v-if="activeBdGuideBuild.buildGuide.gearSynergy.respecPitfall" class="bd-op-kv">
+              <b>{{ t('bdOpPitfall', '兼职与洗点红线：') }}</b>{{ activeBdGuideBuild.buildGuide.gearSynergy.respecPitfall }}
+            </div>
+            <div v-if="activeBdGuideBuild.buildGuide.gearSynergy.downgradeRule" class="bd-op-kv">
+              <b>{{ t('bdOpDowngrade', '缺装降级预案：') }}</b>{{ activeBdGuideBuild.buildGuide.gearSynergy.downgradeRule }}
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Pane: 4-Stage x 11-Slot Visual Progression Matrix -->
+        <section class="bd-op-right">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:14px;">
+            <div>
+              <div style="font-size:13.5px;font-weight:700;color:var(--tx-title);">{{ t('bdOpMatrixTitle', '四阶段 11 槽配装路线一图总览（点击任意装备可查图鉴详情与拿法）') }}</div>
+              <div style="font-size:11.5px;color:var(--tx-muted);margin-top:2px;">{{ t('bdOpMatrixSub', '绿色边框 = 当前存档/手动已拥有 · 第1顺位为毕业推荐，下方列出顺位替补') }}</div>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="bd-op-stage-tbl">
+              <thead>
+                <tr>
+                  <th style="width:62px;">{{ t('bdOpColSlot', '槽位') }}</th>
+                  <th>{{ t('bdStage1', 'Act 1 (1–4级)') }}</th>
+                  <th>{{ t('bdStage15', 'Act 1.5 山隘') }}</th>
+                  <th>{{ t('bdStage2', 'Act 2 成型') }}</th>
+                  <th>{{ t('bdStage3', 'Act 3 毕业') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="sl in LOADOUT_SLOTS" :key="sl.key">
+                  <td class="bd-op-slot-k">{{ LSlot(sl.label) }}</td>
+                  <td v-for="stName in ['Act 1', 'Act 1.5', 'Act 2', 'Act 3']" :key="stName">
+                    <template v-if="getBuildStageSlotItems(activeBdGuideBuild, stName, sl.key).length > 0">
+                      <button
+                        type="button"
+                        class="bd-op-item-btn"
+                        :class="{ 'is-owned': getBuildStageSlotItems(activeBdGuideBuild, stName, sl.key)[0].owned }"
+                        :title="getBuildStageSlotItems(activeBdGuideBuild, stName, sl.key)[0].effect"
+                        @click="openItemDetail(getBuildStageSlotItems(activeBdGuideBuild, stName, sl.key)[0].id)"
+                      >
+                        <span
+                          v-if="getBuildStageSlotItems(activeBdGuideBuild, stName, sl.key)[0].spr"
+                          class="mini-icon-img"
+                          style="flex-shrink:0;"
+                          :style="getIconStyle(getBuildStageSlotItems(activeBdGuideBuild, stName, sl.key)[0], 22)"
+                        ></span>
+                        <span class="bd-op-item-txt">
+                          <span class="bd-op-item-nm" :class="'rarity-' + (getBuildStageSlotItems(activeBdGuideBuild, stName, sl.key)[0].rarity || 'Common')">
+                            {{ getBuildStageSlotItems(activeBdGuideBuild, stName, sl.key)[0].displayName }}
+                          </span>
+                        </span>
+                        <span v-if="getBuildStageSlotItems(activeBdGuideBuild, stName, sl.key)[0].owned" style="color:var(--tx-green);font-size:10px;font-weight:700;flex-shrink:0;">✓</span>
+                      </button>
+                      <div v-if="getBuildStageSlotItems(activeBdGuideBuild, stName, sl.key).length > 1" class="bd-op-item-alt">
+                        {{ t('bdOpAltPrefix', '替: ') }}{{ getBuildStageSlotItems(activeBdGuideBuild, stName, sl.key).slice(1, 3).map(x => x.displayName).join(' / ') }}
+                      </div>
+                    </template>
+                    <div v-else class="bd-op-empty">
+                      {{ getEmptySlotReason(activeBdGuideBuild.id, stName, sl.key) }}
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </n-modal>
+
+    <!-- Personal Reference Sheet Export Modal (Clean Local PNG Export, Zero Promo Bloat) -->
+    <n-modal
+      v-model:show="posterStudio.open"
+      preset="card"
+      class="bd-onepager-modal"
+      style="width: min(1140px, calc(100vw - 20px));"
+      :bordered="true"
+    >
+      <template #header>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-right:8px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <l-icon name="Image" :size="16" style="color:var(--tx-gold-hi);" />
+            <span style="font-size:15.5px;font-weight:700;color:var(--tx-title);">{{ t('psTitle', '导出高清配装备忘图') }}</span>
+            <n-radio-group v-model:value="posterStudio.mode" size="tiny" @update:value="onPosterModeSwitch">
+              <n-radio-button value="single" :disabled="!posterStudio.buildId">{{ t('psModeSingle', '单人配装图') }}</n-radio-button>
+              <n-radio-button value="party">{{ t('psModeParty', '4人全队配装图') }}</n-radio-button>
+            </n-radio-group>
+          </div>
+          <n-space :size="6" align="center" wrap>
+            <n-button size="small" type="primary" @click="downloadPosterPng">
+              <template #icon><l-icon name="Download" :size="14" /></template>
+              {{ t('psBtnDownload', '下载高清 PNG') }}
+            </n-button>
+            <n-button size="small" type="info" secondary @click="copyPosterPng">
+              <template #icon><l-icon name="Copy" :size="13" /></template>
+              {{ t('psBtnCopyImg', '复制图片 (Ctrl+V)') }}
+            </n-button>
+          </n-space>
+        </div>
+      </template>
+
+      <div class="poster-studio-shell">
+        <aside class="poster-studio-ctrl">
+          <!-- 1. Theme & Aspect Ratio -->
+          <div class="poster-studio-sec">
+            <div class="poster-studio-lbl"><span>{{ t('psSecStyle', '1. 配色与画幅') }}</span></div>
+            <div class="poster-theme-grid">
+              <button type="button" class="poster-theme-btn" :class="{ 'is-active': posterStudio.theme === 'obsidian' }" @click="posterStudio.theme = 'obsidian'; schedulePosterPreview(true)">
+                <span class="poster-theme-swatch" style="background:linear-gradient(90deg,#18191e,#d6b87a);"></span>
+                <span>{{ t('psThemeObsidian', '哑光黑金') }}</span>
+              </button>
+              <button type="button" class="poster-theme-btn" :class="{ 'is-active': posterStudio.theme === 'mindflayer' }" @click="posterStudio.theme = 'mindflayer'; schedulePosterPreview(true)">
+                <span class="poster-theme-swatch" style="background:linear-gradient(90deg,#141821,#8bb4e6);"></span>
+                <span>{{ t('psThemeMindflayer', '暗夜石板') }}</span>
+              </button>
+              <button type="button" class="poster-theme-btn" :class="{ 'is-active': posterStudio.theme === 'parchment' }" @click="posterStudio.theme = 'parchment'; schedulePosterPreview(true)">
+                <span class="poster-theme-swatch" style="background:linear-gradient(90deg,#f4f1ea,#8c5e34);"></span>
+                <span>{{ t('psThemeParchment', '素雅纸稿') }}</span>
+              </button>
+            </div>
+            <div class="ps-seg-grid c2">
+              <button type="button" class="ps-seg-btn" :class="{ 'is-active': posterStudio.layout === 'portrait' }" @click="posterStudio.layout = 'portrait'; schedulePosterPreview(true)">
+                {{ t('psLayPortrait', '竖版长图 (1080)') }}
+              </button>
+              <button type="button" class="ps-seg-btn" :class="{ 'is-active': posterStudio.layout === 'landscape' }" @click="posterStudio.layout = 'landscape'; schedulePosterPreview(true)">
+                {{ t('psLayLandscape', '桌面横屏 (1600)') }}
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Practical Display Options -->
+          <div class="poster-studio-sec">
+            <div class="poster-studio-lbl"><span>{{ t('psSecModules', '2. 导出内容选项') }}</span></div>
+            <div>
+              <span class="ps-field-lbl">{{ t('psLblTitle', '标题名称 (选填)') }}</span>
+              <n-input v-model:value="posterStudio.customTitle" size="small" :placeholder="t('psPhTitle', '留空自动带入当前流派 / 队伍名')" @update:value="schedulePosterPreview()" />
+            </div>
+            <div class="ps-seg-grid c2">
+              <button type="button" class="ps-seg-btn" :class="{ 'is-active': posterStudio.ownMode === 'guide' }" @click="posterStudio.ownMode = 'guide'; schedulePosterPreview(true)">
+                {{ t('psOwnGuide', '纯配装参考') }}
+              </button>
+              <button type="button" class="ps-seg-btn" :class="{ 'is-active': posterStudio.ownMode === 'save' }" @click="posterStudio.ownMode = 'save'; schedulePosterPreview(true)">
+                {{ t('psOwnSave', '标出存档已有 (✓)') }}
+              </button>
+            </div>
+            <div class="ps-chk-grid">
+              <label class="ps-chk-item">
+                <input type="checkbox" v-model="posterStudio.showStatsPills" style="accent-color:#d4a754;" @change="schedulePosterPreview(true)" />
+                <span>{{ t('psChkStats', '六维卡') }}</span>
+              </label>
+              <label class="ps-chk-item">
+                <input type="checkbox" v-model="posterStudio.showSpells" style="accent-color:#d4a754;" @change="schedulePosterPreview(true)" />
+                <span>{{ t('psChkSpells', '法表技') }}</span>
+              </label>
+              <label class="ps-chk-item">
+                <input type="checkbox" v-model="posterStudio.showPitfalls" style="accent-color:#d4a754;" @change="schedulePosterPreview(true)" />
+                <span>{{ t('psChkPitfalls', '避坑录') }}</span>
+              </label>
+            </div>
+          </div>
+        </aside>
+
+        <section class="poster-studio-stage">
+          <div style="width:100%;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--tx-muted);">
+            <span>{{ t('psPreviewHint', '本地高清预览（可直接下载或 Ctrl+V 复制贴图）') }}</span>
+            <span class="tabular">{{ posterStudio.lastSizeLabel }}</span>
+          </div>
+          <div class="poster-canvas-frame">
+            <canvas ref="posterPreviewCanvasRef"></canvas>
+          </div>
         </section>
       </div>
     </n-modal>
@@ -6721,7 +7246,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.6.10";
+  const APP_FALLBACK_VERSION = "2.7.0";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -8131,7 +8656,7 @@
         if (itemDetailModal && itemDetailModal.open) itemDetailModal.open = false;
         if (snap.msSubView) msSubView.value = snap.msSubView;
         if (snap.achSubView) achSubView.value = snap.achSubView;
-        if (snap.loadoutStage && ["Act 1", "Act 2", "Act 3"].includes(snap.loadoutStage)) {
+        if (snap.loadoutStage && ["Act 1", "Act 1.5", "Act 2", "Act 3"].includes(snap.loadoutStage)) {
           loadoutStage.value = snap.loadoutStage;
         }
         if (snap.catalog) {
@@ -8283,7 +8808,7 @@
       });
       const loadoutParty = reactive(initLoadout);
       const savedStage = localStorage.getItem(LS_LOADOUT_STAGE_KEY);
-      const loadoutStage = ref(["Act 1", "Act 2", "Act 3"].includes(savedStage) ? savedStage : "Act 1");
+      const loadoutStage = ref(["Act 1", "Act 1.5", "Act 2", "Act 3"].includes(savedStage) ? savedStage : "Act 1");
       const bdSheetOpen = reactive({ 0: false, 1: false, 2: false, 3: false });
       const tierGuideOpen = ref(false);
       const savedPermaPlan = loadJsonLS(LS_PERMA_PLAN_KEY, null);
@@ -8462,7 +8987,7 @@
         replaceDict(achChecks, src.achChecks, LS_ACH_KEY);
         replaceDict(achPins, src.achPins, LS_ACH_PINS_KEY);
 
-        if (typeof src.loadoutStage === "string" && ["Act 1", "Act 2", "Act 3"].includes(src.loadoutStage)) {
+        if (typeof src.loadoutStage === "string" && ["Act 1", "Act 1.5", "Act 2", "Act 3"].includes(src.loadoutStage)) {
           let hasLS = false;
           try { hasLS = localStorage.getItem(LS_LOADOUT_STAGE_KEY) !== null; } catch {}
           if (!mergeMissing || !hasLS) {
@@ -10730,8 +11255,32 @@
         const raw = (currentSave.value && Array.isArray(currentSave.value.party)) ? currentSave.value.party : [];
         return raw.filter(isPlayableHero);
       });
+      const CUSTOM_BUILD_ID = "__custom__";
+      const BD_STAT_KEYS = [
+        { key: "str", zh: "力", en: "STR" },
+        { key: "dex", zh: "敏", en: "DEX" },
+        { key: "con", zh: "体", en: "CON" },
+        { key: "int", zh: "智", en: "INT" },
+        { key: "wis", zh: "感", en: "WIS" },
+        { key: "cha", zh: "魅", en: "CHA" }
+      ];
+      const BD_QUICK_FEATS = ["警觉", "凶蛮打手", "神射手", "巨武器大师", "酒馆殴斗者", "双持客", "战地施法者", "幸运", "元素大师", "重甲大师", "主属性+2"];
+      const BD_QUICK_ELIXIRS = ["嗜血灵药", "山丘巨人力量灵药 (21力)", "云巨人力量灵药 (27力)", "警觉灵药 (+5先攻)", "恶毒灵药 (暴击-1)", "无灵药/自由搭配"];
+      const BD_QUICK_SKILLS = ["游说(队长)", "巧手(开锁)", "察觉", "隐匿", "奥秘", "运动", "体操", "威吓", "洞悉", "宗教"];
+      const bdCustOpen = reactive({ 0: false, 1: false, 2: false, 3: false });
+
+      function LStatLabel(sk) {
+        return lang.value === "en" ? sk.en : sk.zh;
+      }
+
       const buildSelectOptions = computed(() => {
         const _lang = lang.value;
+        const customGrp = {
+          type: "group",
+          label: t("bdCustomGrpLbl", "🛠️ 自由构筑"),
+          key: "custom",
+          children: [{ label: t("bdCustomOptLbl", "🛠️ 完全自定义构筑（从零自定职业/加点/专长）"), value: CUSTOM_BUILD_ID }]
+        };
         const tierOrder = [
           { key: "T0", label: t("bdTierT0Header", "🌟 T0 版本答案") },
           { key: "T1", label: t("bdTierT1Header", "🔥 T1 一线主力") },
@@ -10746,9 +11295,12 @@
             value: b.id
           });
         });
-        return tierOrder
-          .filter(x => groups.get(x.key).length > 0)
-          .map(x => ({ type: "group", label: x.label, key: x.key, children: groups.get(x.key) }));
+        return [
+          customGrp,
+          ...tierOrder
+            .filter(x => groups.get(x.key).length > 0)
+            .map(x => ({ type: "group", label: x.label, key: x.key, children: groups.get(x.key) }))
+        ];
       });
 
       function getBuildById(id) {
@@ -10947,6 +11499,57 @@
         hasBdRec: false
       });
 
+      const STAGE_LIMIT_MAP = { "Act 1": 1, "Act 1.5": 2, "Act 2": 3, "Act 3": 4 };
+      const ACT_NAME_LEVEL = { "序章": 1, "第一幕": 1, "第1.5幕": 2, "第二幕": 3, "第三幕": 4 };
+
+      function getCatalogActLevels(it) {
+        if (!it) return [99];
+        const acts = [it.act].concat(toArr(it.alsoIn).map(a => a && a.act).filter(Boolean));
+        const lvls = acts.map(a => ACT_NAME_LEVEL[a] || 99);
+        return lvls.length > 0 ? lvls : [99];
+      }
+
+      function getCatalogMinActLevel(it) {
+        return Math.min(...getCatalogActLevels(it));
+      }
+
+      function getDefaultActFilterForStage(stage) {
+        if (stage === "Act 1") return "ACT1";
+        if (stage === "Act 1.5") return "ACT15";
+        if (stage === "Act 2") return "ACT2";
+        return "ALL";
+      }
+
+      const slotPickerActOptions = computed(() => {
+        const _lang = lang.value;
+        const limit = STAGE_LIMIT_MAP[loadoutStage.value] || 4;
+        if (limit === 1) {
+          return [{ label: t("bdPickerStageAct1", "仅第一幕 (含序章)"), value: "ACT1" }];
+        }
+        if (limit === 2) {
+          return [
+            { label: t("bdPickerStageAct15", "≤ 第 1.5 幕 (一至山隘)"), value: "ACT15" },
+            { label: t("bdPickerStageAct1Only", "仅第一幕 (含序章)"), value: "ACT1" },
+            { label: t("bdPickerStageOnly15", "仅第 1.5 幕 (山隘)"), value: "ONLY_15" }
+          ];
+        }
+        if (limit === 3) {
+          return [
+            { label: t("bdPickerStageAct2", "≤ 第二幕 (第一至二幕)"), value: "ACT2" },
+            { label: t("bdPickerStageAct1Only", "仅第一幕 (含序章)"), value: "ACT1" },
+            { label: t("bdPickerStageOnly15", "仅第 1.5 幕 (山隘)"), value: "ONLY_15" },
+            { label: t("bdPickerStageOnly2", "仅第二幕 (幽暗/影诅)"), value: "ONLY_2" }
+          ];
+        }
+        return [
+          { label: t("bdPickerStageAll", "全周目 (第一至三幕)"), value: "ALL" },
+          { label: t("bdPickerStageAct1Only", "仅第一幕 (含序章)"), value: "ACT1" },
+          { label: t("bdPickerStageOnly15", "仅第 1.5 幕 (山隘)"), value: "ONLY_15" },
+          { label: t("bdPickerStageOnly2", "仅第二幕 (幽暗/影诅)"), value: "ONLY_2" },
+          { label: t("bdPickerStageOnly3", "仅第三幕 (博德之门)"), value: "ONLY_3" }
+        ];
+      });
+
       function openSlotPicker(mIdx, sl) {
         const m = loadoutParty[mIdx];
         if (!m || !sl) return;
@@ -10957,13 +11560,21 @@
         slotPicker.catSlot = sl.catSlot;
         slotPicker.currentId = (m.slots && m.slots[sl.key]) || "";
         slotPicker.keyword = "";
-        slotPicker.actFilter = "ALL";
+        slotPicker.actFilter = getDefaultActFilterForStage(loadoutStage.value);
         slotPicker.onlyOwned = false;
         slotPicker.hideUsed = false;
         slotPicker.onlyRec = false;
         const b = getBuildById(m.buildId);
         const bKey = BUILD_SLOT_MAP[sl.key];
-        const recs = b && b.stages ? toArr((b.stages[loadoutStage.value] || b.stages["Act 3"] || {})[bKey]) : [];
+        const stageLimit = STAGE_LIMIT_MAP[loadoutStage.value] || 4;
+        const recs = [];
+        if (b && b.stages) {
+          ["Act 1", "Act 1.5", "Act 2", "Act 3"].forEach(st => {
+            if ((STAGE_LIMIT_MAP[st] || 99) <= stageLimit) {
+              toArr((b.stages[st] || {})[bKey]).forEach(id => recs.push(id));
+            }
+          });
+        }
         slotPicker.hasBdRec = recs.length > 0;
         slotPicker.open = true;
         nextTick(() => {
@@ -10998,13 +11609,19 @@
         const m = loadoutParty[slotPicker.mIdx];
         const b = m ? getBuildById(m.buildId) : null;
         const bKey = BUILD_SLOT_MAP[slotPicker.slotKey];
+        const stageLimit = STAGE_LIMIT_MAP[loadoutStage.value] || 4;
         const recMap = new Map();
         if (b && b.stages) {
           const curRecs = toArr((b.stages[loadoutStage.value] || {})[bKey]);
-          curRecs.forEach((id, idx) => { if (!recMap.has(id)) recMap.set(id, idx + 1); });
-          ["Act 1", "Act 2", "Act 3"].forEach(st => {
+          curRecs.forEach((id, idx) => {
+            const it = catalogById.value.get(id);
+            if (it && getCatalogMinActLevel(it) <= stageLimit && !recMap.has(id)) recMap.set(id, idx + 1);
+          });
+          ["Act 1", "Act 1.5", "Act 2", "Act 3"].forEach(st => {
+            if ((STAGE_LIMIT_MAP[st] || 99) > stageLimit) return;
             toArr((b.stages[st] || {})[bKey]).forEach(id => {
-              if (!recMap.has(id)) recMap.set(id, 5);
+              const it = catalogById.value.get(id);
+              if (it && getCatalogMinActLevel(it) <= stageLimit && !recMap.has(id)) recMap.set(id, 5);
             });
           });
         }
@@ -11021,7 +11638,7 @@
         });
 
         const slotMatchFn = (it) => {
-          if (slotPicker.catSlot === "副手综合") return it.slot === "盾牌" || it.slot === "近战武器";
+          if (slotPicker.catSlot === "副手综合") return it.slot === "盾牌" || (it.slot === "近战武器" && !twoHandedSet.has(it.id));
           return it.slot === slotPicker.catSlot;
         };
         const rarityRank = { Legendary: 5, VeryRare: 4, Rare: 3, Uncommon: 2, Common: 1 };
@@ -11041,10 +11658,17 @@
             if (slotPicker.onlyOwned && !row.owned) return false;
             if (slotPicker.hideUsed && row.usedBy.length > 0 && !row.isCurrent) return false;
             if (slotPicker.onlyRec && !row.recRank) return false;
-            const rowActs = [row.act].concat(toArr(row.alsoIn).map(a => a && a.act).filter(Boolean));
-            if (slotPicker.actFilter === "ACT1" && !rowActs.some(a => ["序章", "第一幕", "第1.5幕"].includes(a))) return false;
-            if (slotPicker.actFilter === "ACT2" && !rowActs.some(a => ["序章", "第一幕", "第1.5幕", "第二幕"].includes(a))) return false;
-            if (slotPicker.actFilter === "ACT3" && !rowActs.includes("第三幕")) return false;
+            const actLvls = getCatalogActLevels(row);
+            const minLvl = Math.min(...actLvls);
+            // Hard stage ceiling: never show items above the active loadoutStage (unless it's the currently equipped item)
+            if (minLvl > stageLimit && !row.isCurrent) return false;
+            const af = slotPicker.actFilter;
+            if (af === "ACT1" && minLvl > 1) return false;
+            if (af === "ACT15" && minLvl > 2) return false;
+            if (af === "ACT2" && minLvl > 3) return false;
+            if (af === "ONLY_15" && !actLvls.includes(2)) return false;
+            if (af === "ONLY_2" && !actLvls.includes(3)) return false;
+            if (af === "ONLY_3" && !actLvls.includes(4)) return false;
             if (kw) {
               const tr = (I18N_EN.items && I18N_EN.items[row.id]) || {};
               const enTags = (row.tags || []).map(tg => (I18N_EN.enums && I18N_EN.enums.tags && I18N_EN.enums.tags[tg]) || "").join(" ");
@@ -11119,6 +11743,15 @@
       function selectMemberBuild(mIdx, buildId) {
         if (!loadoutParty[mIdx]) return;
         loadoutParty[mIdx].buildId = buildId || "";
+        loadoutParty[mIdx].custom = null;
+        if (buildId === CUSTOM_BUILD_ID) {
+          bdCustOpen[mIdx] = true;
+          ensureMemberCustom(mIdx);
+          persistLoadout();
+          message.info(t("toastCustomModeOn", "已切换为完全自定义构筑，可自由调整加点、专长与装备"));
+          return;
+        }
+        bdCustOpen[mIdx] = false;
         const b = getBuildById(buildId);
         if (!b) {
           persistLoadout();
@@ -11137,7 +11770,90 @@
         message.success(t("toastBuildApplied", `已为 ${memName} 载入「${lb.name}」(${loadoutStage.value})`, { name: memName, build: lb.name, stage: loadoutStage.value }));
       }
 
+      function fillPartyFromOwnedInventory() {
+        const rarityRank = { Legendary: 5, VeryRare: 4, Rare: 3, Uncommon: 2, Common: 1 };
+        const stageLimit = STAGE_LIMIT_MAP[loadoutStage.value] || 4;
+        const ownedList = effectiveCatalog.value
+          .filter(it => !!(it._own && (it._own.owned || it._manualDone)) && getCatalogMinActLevel(it) <= stageLimit)
+          .slice()
+          .sort((a, b) => (b.isCore ? 1 : 0) - (a.isCore ? 1 : 0) || (rarityRank[b.rarity] || 0) - (rarityRank[a.rarity] || 0) || (a.regionOrder || 99) - (b.regionOrder || 99));
+
+        if (ownedList.length === 0) {
+          message.warning(t("toastNoOwnedForFill", "当前阶段（≤ {stage}）在存档中暂无可用已拥有装备，请检查阶段选择或先在图鉴勾选", { stage: loadoutStage.value }));
+          return;
+        }
+
+        const used = new Set();
+        // Reserve already-owned equipped slots within current stage ceiling
+        loadoutParty.forEach(m => {
+          LOADOUT_SLOTS.forEach(sl => {
+            const curId = m.slots && m.slots[sl.key];
+            if (!curId) return;
+            const c = catalogById.value.get(curId);
+            if (c && (c._own.owned || c._manualDone) && getCatalogMinActLevel(c) <= stageLimit && !used.has(curId)) {
+              used.add(curId);
+            }
+          });
+        });
+
+        let updated = 0;
+        const isOwnedUnused = (id) => {
+          if (!id || used.has(id)) return false;
+          const c = catalogById.value.get(id);
+          return !!(c && (c._own.owned || c._manualDone) && getCatalogMinActLevel(c) <= stageLimit);
+        };
+
+        loadoutParty.forEach(m => {
+          if (!m.slots) m.slots = {};
+          const b = getBuildById(m.buildId);
+          const isUnarmedMonk = m.buildId === "tb_oh_monk";
+          const stOrder = [loadoutStage.value, "Act 3", "Act 2", "Act 1.5", "Act 1"]
+            .filter((v, i, a) => a.indexOf(v) === i && (STAGE_LIMIT_MAP[v] || 99) <= stageLimit);
+
+          LOADOUT_SLOTS.forEach(sl => {
+            if (isUnarmedMonk && (sl.key === "main" || sl.key === "off")) return;
+            if (sl.key === "off" && m.slots.main && twoHandedSet.has(m.slots.main)) return;
+            const curId = m.slots[sl.key];
+            if (curId) {
+              const curItem = catalogById.value.get(curId);
+              if (curItem && (curItem._own.owned || curItem._manualDone) && getCatalogMinActLevel(curItem) <= stageLimit) return;
+            }
+
+            let pickId = "";
+            // 1) Prefer template-recommended items across acts that the player already owns
+            if (b && b.stages) {
+              const bKey = BUILD_SLOT_MAP[sl.key];
+              for (const stName of stOrder) {
+                const cands = toArr((b.stages[stName] || {})[bKey]);
+                const hit = cands.find(id => isOwnedUnused(id));
+                if (hit) { pickId = hit; break; }
+              }
+            }
+            // 2) Fallback: pick best unused owned item matching slot in catalog
+            if (!pickId) {
+              const fallback = ownedList.find(it => {
+                if (used.has(it.id)) return false;
+                if (sl.key === "off") return it.slot === "盾牌" || (it.slot === "近战武器" && !twoHandedSet.has(it.id));
+                return it.slot === sl.catSlot;
+              });
+              if (fallback) pickId = fallback.id;
+            }
+            if (pickId) {
+              m.slots[sl.key] = pickId;
+              used.add(pickId);
+              if (sl.key === "main" && twoHandedSet.has(pickId) && m.slots.off) delete m.slots.off;
+              updated++;
+            }
+          });
+        });
+
+        persistLoadout();
+        if (updated > 0) message.success(t("toastFilledFromOwned", `已从当前已拥有装备库存中智能补全/替换 ${updated} 个槽位`, { n: updated }));
+        else message.info(t("toastAlreadyOwnedOrNoMatch", "当前 4 人配装已全部由现有库存覆盖（或暂无更多可替换的同槽位已拥有装备）"));
+      }
+
       function onLoadoutStageChange(stage) {
+        if (slotPicker.open) slotPicker.open = false;
         localStorage.setItem(LS_LOADOUT_STAGE_KEY, stage);
         const used = new Set();
         let filled = 0;
@@ -11161,6 +11877,8 @@
           const b = getBuildById(bid);
           if (!b) return;
           loadoutParty[idx].buildId = bid;
+          loadoutParty[idx].custom = null;
+          bdCustOpen[idx] = false;
           if (!currentSave.value) loadoutParty[idx].name = b.name.split(" ")[0];
           loadoutParty[idx].role = b.role;
           fillMemberSlotsFromBuild(idx, bid, loadoutStage.value, used);
@@ -11177,7 +11895,7 @@
           return;
         }
         const lvl = currentSave.value.level || "";
-        loadoutStage.value = lvl === "SCL_Main_A" ? "Act 2" : (["BGO_Main_A", "CTY_Main_A", "IRN_Main_A", "END_Main"].includes(lvl) ? "Act 3" : "Act 1");
+        loadoutStage.value = lvl === "CRE_Main_A" ? "Act 1.5" : (lvl === "SCL_Main_A" ? "Act 2" : (["BGO_Main_A", "CTY_Main_A", "IRN_Main_A", "END_Main"].includes(lvl) ? "Act 3" : "Act 1"));
         localStorage.setItem(LS_LOADOUT_STAGE_KEY, loadoutStage.value);
         const pickedBuilds = new Set();
         const usedItems = new Set();
@@ -11189,11 +11907,15 @@
             loadoutParty[i].name = defs[i].name;
             loadoutParty[i].role = "";
             loadoutParty[i].buildId = "";
+            loadoutParty[i].custom = null;
+            bdCustOpen[i] = false;
             loadoutParty[i].slots = {};
             continue;
           }
           const clsTxt = String(pm.classes || "");
           loadoutParty[i].name = pm.name;
+          loadoutParty[i].custom = null;
+          bdCustOpen[i] = false;
           let best = null, bestScore = -1;
           allBuilds.forEach(b => {
             let sc = 0;
@@ -11316,6 +12038,220 @@
         };
       }
 
+      function parseStatStringToMap(str) {
+        const s = String(str || "");
+        const res = { str: 8, dex: 16, con: 14, int: 8, wis: 12, cha: 14 };
+        const patterns = [
+          ["str", /(?:力|STR)\s*(\d+)/i],
+          ["dex", /(?:敏|DEX)\s*(\d+)/i],
+          ["con", /(?:体|CON)\s*(\d+)/i],
+          ["int", /(?:智|INT)\s*(\d+)/i],
+          ["wis", /(?:感|WIS)\s*(\d+)/i],
+          ["cha", /(?:魅|CHA)\s*(\d+)/i]
+        ];
+        patterns.forEach(([k, re]) => {
+          const m = s.match(re);
+          if (m) res[k] = Math.max(8, Math.min(17, Number(m[1]) || 8));
+        });
+        return res;
+      }
+
+      function formatStatMap(stMap) {
+        return BD_STAT_KEYS.map(sk => `${lang.value === "en" ? sk.en + " " : sk.zh}${(stMap && stMap[sk.key]) || 8}`).join(" ");
+      }
+
+      function inferPrimaryZhFromStats(rawB, statsMap) {
+        const pc = rawB && rawB.permCalc && rawB.permCalc.primaryStat;
+        if (pc && BD_STAT_KEYS.some(s => s.zh === pc)) return pc;
+        let bestZh = "敏", bestVal = -1;
+        BD_STAT_KEYS.forEach(s => {
+          const v = (statsMap && statsMap[s.key]) || 8;
+          if (v > bestVal) { bestVal = v; bestZh = s.zh; }
+        });
+        return bestZh;
+      }
+
+      function ensureMemberCustom(mIdx) {
+        const m = loadoutParty[mIdx];
+        if (!m) return null;
+        if (m.custom && m.custom.stats) return m.custom;
+        const rawB = getBuildById(m.buildId);
+        const lb = rawB ? LBuild(rawB) : null;
+        const perm = getMemberPermSpec(mIdx);
+        const stats = lb ? parseStatStringToMap(perm.startStats || lb.abilityStats) : { str: 8, dex: 16, con: 14, int: 10, wis: 12, cha: 14 };
+        const primaryStat = inferPrimaryZhFromStats(rawB, stats);
+        const baseFeats = (perm && perm.feats) || (lb && lb.feats) || "";
+        const hasAsi = /\+2|主属性/.test(baseFeats);
+        m.custom = {
+          classSplit: lb ? lb.name : t("bdCustomDefaultSplit", "自定义 12 级构筑"),
+          primaryStat,
+          asiBonus: hasAsi ? 2 : 0,
+          stats,
+          feats: baseFeats,
+          elixir: lb ? (lb.elixir || "") : "",
+          skills: (lb && lb.buildGuide && Array.isArray(lb.buildGuide.skills)) ? lb.buildGuide.skills.slice(0, 4) : []
+        };
+        return m.custom;
+      }
+
+      function toggleMemberCustomDrawer(mIdx) {
+        const m = loadoutParty[mIdx];
+        if (!m) return;
+        if (!m.buildId) m.buildId = CUSTOM_BUILD_ID;
+        ensureMemberCustom(mIdx);
+        bdCustOpen[mIdx] = !bdCustOpen[mIdx];
+        persistLoadout();
+      }
+
+      function resetMemberCustom(mIdx) {
+        const m = loadoutParty[mIdx];
+        if (!m) return;
+        m.custom = null;
+        bdCustOpen[mIdx] = false;
+        persistLoadout();
+        message.info(t("toastCustomResetDone", "已还原为当前模板默认构筑参数"));
+      }
+
+      function nudgeMemberStat(mIdx, key, delta) {
+        const c = ensureMemberCustom(mIdx);
+        if (!c || !c.stats) return;
+        const next = Math.max(8, Math.min(17, (Number(c.stats[key]) || 8) + delta));
+        c.stats[key] = next;
+        persistLoadout();
+      }
+
+      function toggleMemberCustomFeat(mIdx, featName) {
+        const c = ensureMemberCustom(mIdx);
+        if (!c) return;
+        const cur = String(c.feats || "").trim();
+        if (!cur) {
+          c.feats = featName;
+        } else if (cur.includes(featName)) {
+          const parts = cur.split(/[→·,，/]+/).map(x => x.trim()).filter(x => x && !x.includes(featName));
+          c.feats = parts.join(" · ");
+        } else {
+          c.feats = `${cur} · ${featName}`;
+        }
+        persistLoadout();
+      }
+
+      function toggleMemberCustomSkill(mIdx, skillName) {
+        const c = ensureMemberCustom(mIdx);
+        if (!c) return;
+        if (!Array.isArray(c.skills)) c.skills = [];
+        const idx = c.skills.indexOf(skillName);
+        if (idx >= 0) c.skills.splice(idx, 1);
+        else if (c.skills.length < 5) c.skills.push(skillName);
+        persistLoadout();
+      }
+
+      function getMemberStatMeta(mIdx) {
+        const m = loadoutParty[mIdx];
+        const rawB = m ? getBuildById(m.buildId) : null;
+        const stMap = (m && m.custom && m.custom.stats)
+          ? m.custom.stats
+          : parseStatStringToMap(getMemberPermSpec(mIdx).startStats);
+        const primaryZh = (m && m.custom && m.custom.primaryStat)
+          ? m.custom.primaryStat
+          : inferPrimaryZhFromStats(rawB, stMap);
+        const pKeyObj = BD_STAT_KEYS.find(s => s.zh === primaryZh) || BD_STAT_KEYS[1];
+        const asi = (m && m.custom && typeof m.custom.asiBonus === "number")
+          ? m.custom.asiBonus
+          : ((/\+2|主属性/.test((m && m.custom && m.custom.feats) || getMemberPermSpec(mIdx).feats || "")) ? 2 : 0);
+
+        // Compute BG3 27-point-buy validity (+2 / +1 racial split check)
+        const costTbl = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 };
+        let minCost = 999;
+        for (let p2 = 0; p2 < 6; p2++) {
+          for (let p1 = 0; p1 < 6; p1++) {
+            if (p2 === p1) continue;
+            let ok = true, sum = 0;
+            for (let i = 0; i < 6; i++) {
+              const raw = Number(stMap[BD_STAT_KEYS[i].key]) || 8;
+              const base = raw - (i === p2 ? 2 : (i === p1 ? 1 : 0));
+              if (base < 8 || base > 15 || costTbl[base] === undefined) { ok = false; break; }
+              sum += costTbl[base];
+            }
+            if (ok && sum < minCost) minCost = sum;
+          }
+        }
+        const pbOk = minCost <= 27;
+        const pbLabel = pbOk
+          ? (minCost === 27 ? t("bdPbExact", "开卡点购 27/27") : t("bdPbLeft", `开卡已用 ${minCost}/27 点`, { used: minCost }))
+          : t("bdPbOver", "当前数值超出常规27点上限");
+
+        // Compute 12-level final stats incorporating assigned permanent buffs + ASI
+        const st = resolvedPermaState.value;
+        const wants = (rawB && rawB.permCalc && rawB.permCalc.wants) || {};
+        const explicitMode = !(m && m.custom);
+        const hasHag = explicitMode ? (!!wants.hagHair && (st.owners.hag_hair === "all" || st.owners.hag_hair === mIdx)) : (st.owners.hag_hair === "all" || st.owners.hag_hair === mIdx);
+        const hasAraj = explicitMode ? (!!wants.astarionStr && (st.owners.astarion_str === "all" || st.owners.astarion_str === mIdx)) : (st.owners.astarion_str === "all" || st.owners.astarion_str === mIdx);
+        const hasMirror = explicitMode ? (!!wants.mirror && !!st.mirrors[mIdx]) : !!st.mirrors[mIdx];
+
+        const finals = {};
+        BD_STAT_KEYS.forEach(sk => {
+          let v = Number(stMap[sk.key]) || 8;
+          if (sk.key === pKeyObj.key) {
+            if (hasHag) v += 1;
+            if (hasMirror) v += 2;
+            v += asi;
+          }
+          if (sk.key === "str" && hasAraj) v += 2;
+          finals[sk.key] = Math.min(24, v);
+        });
+        const primFinal = finals[pKeyObj.key];
+        const oddTip = (primFinal >= 13 && primFinal % 2 === 1)
+          ? t("bdOddWaste", `${LStatLabel(pKeyObj)}终值 ${primFinal} 为单数`, { stat: LStatLabel(pKeyObj), val: primFinal })
+          : "";
+        return { pbOk, pbLabel, finals, primKey: pKeyObj.key, primZh: pKeyObj.zh, primFinal, oddTip, hasHag, hasAraj, hasMirror, hasBoooal: !!st.boooal };
+      }
+
+      function getMemberDisplaySpec(mIdx) {
+        const m = loadoutParty[mIdx];
+        if (!m) return null;
+        const rawB = getBuildById(m.buildId);
+        const lb = rawB ? LBuild(rawB) : null;
+        const isCustomBuild = m.buildId === CUSTOM_BUILD_ID;
+        if (!lb && !isCustomBuild && !m.custom) return null;
+
+        const perm = lb ? getMemberPermSpec(mIdx) : { tags: [], startStats: "", capTarget: "-", feats: "", route: "" };
+        const hasCust = isCustomBuild || !!m.custom;
+        const sm = getMemberStatMeta(mIdx);
+
+        const tags = [];
+        if (sm.hasHag) tags.push(t("permaTagHair", `鬼婆头皮 +1${sm.primZh}`, { stat: sm.primZh }));
+        if (sm.hasAraj) tags.push(t("permaTagAraj", "活力药水 +2力"));
+        if (sm.hasMirror) tags.push(t("permaTagMirror", `失落之镜 +2${sm.primZh}`, { stat: sm.primZh }));
+        if (sm.hasBoooal) tags.push(t("permaTagBoooal", "布阿尔祝福(对流血优势)"));
+        if (resolvedPermaState.value.owners.necromancy_thay === "all" || resolvedPermaState.value.owners.necromancy_thay === mIdx) {
+          if (rawB && (rawB.permaNeeds || []).some(n => n.id === "necromancy_thay")) tags.push(t("permaTagThay", "塞尔死灵书"));
+        }
+
+        const c = m.custom;
+        const startStats = (c && c.stats) ? formatStatMap(c.stats) : (perm.startStats || "力8 敏16 体14 智10 感12 魅14");
+        const classSplit = (c && c.classSplit) ? c.classSplit.trim() : (lb ? lb.name : t("bdCustomBadge", "自定义构筑"));
+        const feats = (c && c.feats !== undefined) ? c.feats : (perm.feats || "");
+        const elixir = (c && c.elixir !== undefined) ? c.elixir : (lb ? lb.elixir : "");
+        const skills = (c && Array.isArray(c.skills)) ? c.skills : ((lb && lb.buildGuide && lb.buildGuide.skills) || []);
+
+        return {
+          isCustom: hasCust,
+          isPureCustom: isCustomBuild,
+          tier: lb ? lb.tier : "DIY",
+          displayName: classSplit || (lb ? lb.name : LMemberName(m.name)),
+          classSplit: (c && c.classSplit) ? c.classSplit : "",
+          subDesc: (!hasCust && lb) ? lb.role : (lb ? `${t("bdBasedOnTemplate", "基于模板：")}${lb.name}` : t("bdPureCustomSub", "自由配装方案（支持导出个人备忘图与存档查漏）")),
+          tags: hasCust ? tags : perm.tags,
+          startStats,
+          finalSummary: `${LStatLabel(BD_STAT_KEYS.find(s => s.key === sm.primKey) || BD_STAT_KEYS[1])}终值 ${sm.primFinal}`,
+          oddTip: hasCust ? sm.oddTip : "",
+          feats,
+          elixir,
+          skills,
+          capTarget: hasCust ? `${LStatLabel(BD_STAT_KEYS.find(s => s.key === sm.primKey) || BD_STAT_KEYS[1])} ${sm.primFinal}` : perm.capTarget
+        };
+      }
+
       const permaAllocationList = computed(() => {
         const _lang = lang.value;
         const metas = buildsDb.permaMeta || [];
@@ -11415,7 +12351,7 @@
       }
 
       function clearLoadout() {
-        loadoutParty.forEach(m => { m.buildId = ""; m.slots = {}; });
+        loadoutParty.forEach((m, idx) => { m.buildId = ""; m.custom = null; bdCustOpen[idx] = false; m.slots = {}; });
         persistLoadout();
         message.info(t("toastLoadoutCleared", "已清空配装沙盘槽位"));
       }
@@ -11444,7 +12380,7 @@
             const parsed = JSON.parse(r.result);
             const arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.party) ? parsed.party : null);
             if (!arr || arr.length === 0) throw new Error(t("errLoadoutArray", "文件缺少有效的 4 人配装数组"));
-            if (parsed && typeof parsed.stage === "string" && ["Act 1", "Act 2", "Act 3"].includes(parsed.stage)) {
+            if (parsed && typeof parsed.stage === "string" && ["Act 1", "Act 1.5", "Act 2", "Act 3"].includes(parsed.stage)) {
               loadoutStage.value = parsed.stage;
               localStorage.setItem(LS_LOADOUT_STAGE_KEY, parsed.stage);
             }
@@ -11454,6 +12390,8 @@
               loadoutParty[i].name = String(src.name || loadoutParty[i].name);
               loadoutParty[i].role = String(src.role || "");
               loadoutParty[i].buildId = String(src.buildId || "");
+              loadoutParty[i].custom = (src.custom && typeof src.custom === "object") ? src.custom : null;
+              bdCustOpen[i] = false;
               const cleanSlots = {};
               if (src.slots && typeof src.slots === "object") {
                 LOADOUT_SLOTS.forEach(sl => {
@@ -11472,6 +12410,1346 @@
         };
         r.readAsText(f);
         e.target.value = "";
+      }
+
+      // === Interactive BD One-Pager Modal & Pure Canvas PNG Infographic Exporter ===
+      const bdGuideModal = reactive({ open: false, mIdx: -1, buildId: "", memberName: "" });
+
+      function openBdGuideModal(mIdx) {
+        const m = loadoutParty[mIdx];
+        if (!m || !m.buildId || !getBuildById(m.buildId)) return;
+        bdGuideModal.mIdx = mIdx;
+        bdGuideModal.buildId = m.buildId;
+        bdGuideModal.memberName = LMemberName(m.name);
+        bdGuideModal.open = true;
+      }
+
+      const activeBdGuideBuild = computed(() => {
+        const raw = getBuildById(bdGuideModal.buildId);
+        return raw ? LBuild(raw) : null;
+      });
+
+      const activeBdGuidePerm = computed(() => {
+        if (bdGuideModal.mIdx >= 0 && loadoutParty[bdGuideModal.mIdx] && loadoutParty[bdGuideModal.mIdx].buildId === bdGuideModal.buildId) {
+          return getMemberPermSpec(bdGuideModal.mIdx);
+        }
+        const b = activeBdGuideBuild.value;
+        return {
+          tags: [],
+          startStats: b ? b.abilityStats : "",
+          capTarget: "-",
+          feats: b ? b.feats : "",
+          route: ""
+        };
+      });
+
+      function getBuildStageSlotItems(buildObj, stageName, slotKey) {
+        if (!buildObj || !buildObj.stages) return [];
+        const bKey = BUILD_SLOT_MAP[slotKey] || slotKey;
+        const st = buildObj.stages[stageName] || {};
+        return toArr(st[bKey]).map(id => {
+          const it = catalogById.value.get(id);
+          if (!it) return null;
+          const lm = LItemMeta(it);
+          return {
+            id,
+            spr: it.spr,
+            rarity: it.rarity || "Common",
+            displayName: LItemName(it),
+            effect: lm.effect || it.effect || "",
+            owned: !!(it._own && (it._own.owned || it._manualDone))
+          };
+        }).filter(Boolean);
+      }
+
+      function getEmptySlotReason(buildId, stageName, slotKey) {
+        if (slotKey === "cloak" && (stageName === "Act 1" || stageName === "Act 1.5")) {
+          return t("bdOpEmptyCloakAct1", "第一幕无通用披风");
+        }
+        if (buildId === "tb_oh_monk" && (slotKey === "main" || slotKey === "off")) {
+          return t("bdOpEmptyMonk", "空手徒手 (禁装备武器)");
+        }
+        if (slotKey === "off") {
+          return t("bdOpEmpty2H", "双手持握 / 腾空");
+        }
+        return "-";
+      }
+
+      function copyBuildGuideText(mIdx, buildId) {
+        const raw = getBuildById(buildId || (loadoutParty[mIdx] && loadoutParty[mIdx].buildId));
+        const b = raw ? LBuild(raw) : null;
+        if (!b) return;
+        const spec = (mIdx >= 0 && loadoutParty[mIdx]) ? getMemberPermSpec(mIdx) : { startStats: b.abilityStats, capTarget: "-", feats: b.feats, route: "" };
+        const bg = b.buildGuide || {};
+        const lines = [
+          `【${b.tier}】${b.name}`,
+          `${b.role}`,
+          bg.raceBackground ? `种族/背景: ${bg.raceBackground}` : "",
+          `开局属性: ${spec.startStats}${spec.capTarget && spec.capTarget !== "-" ? " (上限: " + spec.capTarget + ")" : ""}`,
+          `专长路线: ${spec.feats}`,
+          `推荐灵药: ${b.elixir}`,
+          (bg.skills && bg.skills.length) ? `技能熟练: ${bg.skills.join(" / ")}` : "",
+          ...(bg.levelTimeline || []).map(st => `• [${st.lv}] ${st.cls}: ${st.pick}`),
+          (bg.gearSynergy && bg.gearSynergy.coreEngine) ? `实战引擎: ${bg.gearSynergy.coreEngine}` : ""
+        ].filter(Boolean);
+        navigator.clipboard.writeText(lines.join("\n")).then(() => {
+          message.success(t("toastBdGuideCopied", "已复制该流派构筑全套文本攻略"));
+        }).catch(() => {
+          message.warning(t("toastCopyFailed", "剪贴板权限受限，请手动选中复制"));
+        });
+      }
+
+      // Pure Canvas 2D Offline PNG Infographic Renderer (no external DOM-to-canvas dependency)
+      let _spriteImgPromise = null;
+      function loadSpriteImgForCanvas() {
+        if (!_spriteImgPromise) {
+          _spriteImgPromise = new Promise((resolve) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => resolve(null);
+            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=2.1.0";
+          });
+        }
+        return _spriteImgPromise;
+      }
+
+      function canvasRoundRect(ctx, x, y, w, h, r) {
+        const rr = Math.max(0, Math.min(r || 0, Math.max(0, w / 2), Math.max(0, h / 2)));
+        ctx.beginPath();
+        ctx.moveTo(x + rr, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rr);
+        ctx.arcTo(x + w, y + h, x, y + h, rr);
+        ctx.arcTo(x, y + h, x, y, rr);
+        ctx.arcTo(x, y, x + w, y, rr);
+        ctx.closePath();
+      }
+
+      function wrapCanvasLines(ctx, text, maxW, maxLines = 10) {
+        const s = String(text || "").replace(/\r?\n/g, " ");
+        if (!s) return [];
+        const lines = [];
+        let cur = "";
+        for (let i = 0; i < s.length; i++) {
+          const ch = s[i];
+          const test = cur + ch;
+          const isClosingPunct = /^[。，、；：！？.,;:!?）)\]]$/.test(ch);
+          if (ctx.measureText(test).width > maxW && cur.length > 0 && !isClosingPunct) {
+            lines.push(cur.trimEnd());
+            cur = ch === " " ? "" : ch;
+            if (maxLines && lines.length >= maxLines) {
+              const last = lines[lines.length - 1];
+              lines[lines.length - 1] = last.slice(0, Math.max(0, last.length - 1)) + "…";
+              return lines;
+            }
+          } else {
+            cur = test;
+          }
+        }
+        if (cur) lines.push(cur);
+        return lines;
+      }
+
+      function getRarityCanvasPalette(rarity) {
+        const map = {
+          Legendary: { fg: "#fbbf24", bd: "rgba(251, 191, 36, 0.72)", bg: "rgba(251, 191, 36, 0.10)" },
+          VeryRare:  { fg: "#e879f9", bd: "rgba(232, 121, 249, 0.65)", bg: "rgba(232, 121, 249, 0.08)" },
+          Rare:      { fg: "#60a5fa", bd: "rgba(96, 165, 250, 0.62)", bg: "rgba(96, 165, 250, 0.08)" },
+          Uncommon:  { fg: "#4ade80", bd: "rgba(74, 222, 128, 0.55)", bg: "rgba(74, 222, 128, 0.07)" },
+          Common:    { fg: "#cbd5e1", bd: "rgba(148, 163, 184, 0.36)", bg: "rgba(148, 163, 184, 0.05)" }
+        };
+        return map[rarity] || map.Common;
+      }
+
+      function drawCanvasItemIcon(ctx, spriteImg, item, x, y, size, iconBg = "#14161b", iconBd = "rgba(255,255,255,0.10)") {
+        const pal = getRarityCanvasPalette(item ? item.rarity : "Common");
+        canvasRoundRect(ctx, x, y, size, size, 5);
+        ctx.fillStyle = iconBg;
+        ctx.fill();
+        ctx.strokeStyle = iconBd;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        if (spriteImg && item && Array.isArray(item.spr)) {
+          const cell = SPRITE_META.cell || 64;
+          const sx = (item.spr[0] || 0) * cell;
+          const sy = (item.spr[1] || 0) * cell;
+          try {
+            ctx.drawImage(spriteImg, sx, sy, cell, cell, x + 2, y + 2, size - 4, size - 4);
+            return;
+          } catch {}
+        }
+        ctx.fillStyle = pal.fg;
+        ctx.font = `700 ${Math.round(size * 0.45)}px "Microsoft YaHei", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const ch = (item && item.displayName) ? item.displayName.slice(0, 1) : "·";
+        ctx.fillText(ch, x + size / 2, y + size / 2 + 1);
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
+      }
+
+      function saveCanvasAsPng(canvas, filename, fallbackRedrawFn) {
+        const trigger = (blob) => {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+        };
+        try {
+          canvas.toBlob((blob) => {
+            if (blob) {
+              trigger(blob);
+            } else if (fallbackRedrawFn) {
+              const fbCanvas = fallbackRedrawFn();
+              fbCanvas.toBlob(b2 => { if (b2) trigger(b2); }, "image/png");
+            }
+          }, "image/png");
+        } catch {
+          if (fallbackRedrawFn) {
+            const fbCanvas = fallbackRedrawFn();
+            fbCanvas.toBlob(b2 => { if (b2) trigger(b2); }, "image/png");
+          }
+        }
+      }
+
+      // === Pure-JS ISO 18004 QR Code Matrix Generator (ECC-L V1..V5 Single-Block ASCII/UTF-8) ===
+      function buildQrMatrix(text) {
+        const bytes = Array.from(new TextEncoder().encode(String(text || "")));
+        // Single-block ECC-L specs [version, dataCodewords, ecCodewords]
+        const specs = [
+          [1, 19, 7], [2, 34, 10], [3, 55, 15], [4, 80, 20], [5, 108, 26]
+        ];
+        const capNeed = Math.ceil((4 + 8 + bytes.length * 8 + 4) / 8);
+        const spec = specs.find(s => s[1] >= capNeed) || specs[specs.length - 1];
+        const ver = spec[0], dataCap = spec[1], ecCap = spec[2];
+        const maxPayload = Math.max(0, dataCap - 2);
+        const payload = bytes.slice(0, maxPayload);
+
+        // Bit stream: mode=0100 (byte), count(8 bits), bytes, terminator 0000, pad 0xEC/0x11
+        const bits = [0, 1, 0, 0];
+        const pushBits = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+        pushBits(payload.length, 8);
+        payload.forEach(b => pushBits(b, 8));
+        for (let i = 0; i < 4 && bits.length < dataCap * 8; i++) bits.push(0);
+        while (bits.length % 8 !== 0) bits.push(0);
+        const dataBytes = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let v = 0;
+          for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+          dataBytes.push(v);
+        }
+        let padToggle = 0;
+        while (dataBytes.length < dataCap) {
+          dataBytes.push(padToggle ? 0x11 : 0xec);
+          padToggle ^= 1;
+        }
+
+        // GF(256) with 0x11d primitive polynomial
+        const gfExp = new Uint8Array(512), gfLog = new Uint8Array(256);
+        let x = 1;
+        for (let i = 0; i < 255; i++) {
+          gfExp[i] = x;
+          gfLog[x] = i;
+          x <<= 1;
+          if (x & 0x100) x ^= 0x11d;
+        }
+        for (let i = 255; i < 512; i++) gfExp[i] = gfExp[i - 255];
+        const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : gfExp[gfLog[a] + gfLog[b]];
+
+        // Generator polynomial for ecCap EC codewords
+        let gen = [1];
+        for (let i = 0; i < ecCap; i++) {
+          const factor = [1, gfExp[i]];
+          const next = new Array(gen.length + 1).fill(0);
+          for (let a = 0; a < gen.length; a++) {
+            for (let b = 0; b < 2; b++) next[a + b] ^= gfMul(gen[a], factor[b]);
+          }
+          gen = next;
+        }
+        const msg = dataBytes.concat(new Array(ecCap).fill(0));
+        for (let i = 0; i < dataCap; i++) {
+          const coef = msg[i];
+          if (coef !== 0) {
+            for (let j = 0; j < gen.length; j++) msg[i + j] ^= gfMul(gen[j], coef);
+          }
+        }
+        const allCodewords = dataBytes.concat(msg.slice(dataCap));
+        const stream = [];
+        allCodewords.forEach(cw => { for (let i = 7; i >= 0; i--) stream.push((cw >> i) & 1); });
+
+        // Build N x N module matrix
+        const N = 17 + 4 * ver;
+        const mod = Array.from({ length: N }, () => new Uint8Array(N));
+        const res = Array.from({ length: N }, () => new Uint8Array(N));
+        const setFn = (r, c, v) => { if (r >= 0 && r < N && c >= 0 && c < N) { mod[r][c] = v ? 1 : 0; res[r][c] = 1; } };
+
+        const placeFinder = (r0, c0) => {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const r = r0 + dr, c = c0 + dc;
+              if (r < 0 || r >= N || c < 0 || c >= N) continue;
+              const in7 = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const dark = in7 && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+              setFn(r, c, dark ? 1 : 0);
+            }
+          }
+        };
+        placeFinder(0, 0);
+        placeFinder(0, N - 7);
+        placeFinder(N - 7, 0);
+
+        if (ver >= 2) {
+          const ar = N - 7, ac = N - 7;
+          for (let dr = -2; dr <= 2; dr++) {
+            for (let dc = -2; dc <= 2; dc++) {
+              const dark = Math.max(Math.abs(dr), Math.abs(dc)) === 2 || (dr === 0 && dc === 0);
+              setFn(ar + dr, ac + dc, dark ? 1 : 0);
+            }
+          }
+        }
+        for (let i = 8; i <= N - 9; i++) {
+          setFn(6, i, (i % 2 === 0) ? 1 : 0);
+          setFn(i, 6, (i % 2 === 0) ? 1 : 0);
+        }
+        setFn(4 * ver + 9, 8, 1);
+
+        // Reserve format info zones
+        for (let i = 0; i <= 8; i++) {
+          if (i !== 6) { res[8][i] = 1; res[i][8] = 1; }
+        }
+        for (let i = 0; i < 8; i++) {
+          res[8][N - 1 - i] = 1;
+          if (i < 7) res[N - 1 - i][8] = 1;
+        }
+
+        // Place data bits in zigzag order
+        let bitIdx = 0, dir = -1;
+        for (let col = N - 1; col >= 1; col -= 2) {
+          if (col === 6) col--;
+          for (let step = 0; step < N; step++) {
+            const r = dir === -1 ? (N - 1 - step) : step;
+            for (let dx = 0; dx < 2; dx++) {
+              const c = col - dx;
+              if (!res[r][c]) {
+                mod[r][c] = bitIdx < stream.length ? stream[bitIdx++] : 0;
+              }
+            }
+          }
+          dir = -dir;
+        }
+
+        // Evaluate 8 standard masks & pick best
+        const maskFn = [
+          (r, c) => (r + c) % 2 === 0,
+          (r, c) => r % 2 === 0,
+          (r, c) => c % 3 === 0,
+          (r, c) => (r + c) % 3 === 0,
+          (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+          (r, c) => ((r * c) % 2 + (r * c) % 3) === 0,
+          (r, c) => (((r * c) % 2 + (r * c) % 3) % 2) === 0,
+          (r, c) => (((r + c) % 2 + (r * c) % 3) % 2) === 0
+        ];
+        const writeFormat = (grid, mId) => {
+          const data5 = (0b01 << 3) | mId; // ECC L = 01
+          let rem = data5 << 10;
+          for (let b = 14; b >= 10; b--) {
+            if ((rem >> b) & 1) rem ^= (0x537 << (b - 10));
+          }
+          const fmt = ((data5 << 10) | rem) ^ 0x5412;
+          const bAt = (k) => (fmt >> k) & 1;
+          for (let i = 0; i <= 5; i++) grid[8][i] = bAt(14 - i);
+          grid[8][7] = bAt(8);
+          grid[8][8] = bAt(7);
+          grid[7][8] = bAt(6);
+          for (let i = 0; i <= 5; i++) grid[5 - i][8] = bAt(5 - i);
+          for (let i = 0; i < 7; i++) grid[N - 1 - i][8] = bAt(14 - i);
+          for (let i = 0; i < 8; i++) grid[8][N - 8 + i] = bAt(7 - i);
+        };
+        const penalty = (grid) => {
+          let p = 0;
+          for (let r = 0; r < N; r++) {
+            let run = 1;
+            for (let c = 1; c < N; c++) {
+              if (grid[r][c] === grid[r][c - 1]) { run++; if (run === 5) p += 3; else if (run > 5) p++; }
+              else run = 1;
+            }
+          }
+          for (let c = 0; c < N; c++) {
+            let run = 1;
+            for (let r = 1; r < N; r++) {
+              if (grid[r][c] === grid[r - 1][c]) { run++; if (run === 5) p += 3; else if (run > 5) p++; }
+              else run = 1;
+            }
+          }
+          for (let r = 0; r < N - 1; r++) {
+            for (let c = 0; c < N - 1; c++) {
+              const s = grid[r][c] + grid[r][c + 1] + grid[r + 1][c] + grid[r + 1][c + 1];
+              if (s === 0 || s === 4) p += 3;
+            }
+          }
+          return p;
+        };
+
+        let bestGrid = null, bestScore = 1e9;
+        for (let mId = 0; mId < 8; mId++) {
+          const g = mod.map((row, r) => row.map((v, c) => (!res[r][c] && maskFn[mId](r, c)) ? (v ^ 1) : v));
+          writeFormat(g, mId);
+          const sc = penalty(g);
+          if (sc < bestScore) { bestScore = sc; bestGrid = g; }
+        }
+        return bestGrid;
+      }
+
+      // === Personal Reference Sheet PNG Exporter ===
+      const LS_POSTER_PREFS_KEY = "bg3_poster_studio_prefs_v4";
+      const savedPosterPrefs = loadJsonLS(LS_POSTER_PREFS_KEY, {}) || {};
+
+      const posterPreviewCanvasRef = ref(null);
+      const posterStudio = reactive({
+        open: false,
+        mode: "single", // "single" | "party"
+        mIdx: 0,
+        buildId: "",
+        theme: ["obsidian", "mindflayer", "parchment"].includes(savedPosterPrefs.theme) ? savedPosterPrefs.theme : "obsidian",
+        layout: ["portrait", "landscape"].includes(savedPosterPrefs.layout) ? savedPosterPrefs.layout : "portrait",
+        customTitle: "",
+        ownMode: ["guide", "save"].includes(savedPosterPrefs.ownMode) ? savedPosterPrefs.ownMode : "guide",
+        showStatsPills: savedPosterPrefs.showStatsPills !== false,
+        showSpells: savedPosterPrefs.showSpells !== false,
+        showPitfalls: savedPosterPrefs.showPitfalls !== false,
+        lastSizeLabel: ""
+      });
+
+      const POSTER_THEMES = {
+        obsidian: {
+          bg: "#111215",
+          card: "#17181d",
+          inset: "#1c1e24",
+          border: "rgba(255, 255, 255, 0.08)",
+          hairline: "rgba(255, 255, 255, 0.06)",
+          frameOuter: "rgba(214, 184, 122, 0.55)",
+          frameInner: "rgba(255, 255, 255, 0.08)",
+          accent: "#d6b87a",
+          accentSoft: "rgba(214, 184, 122, 0.11)",
+          title: "#f4f4f5",
+          body: "#d4d4d8",
+          muted: "#71717a",
+          warnBg: "rgba(214, 184, 122, 0.08)",
+          warnBorder: "#c49b52",
+          warnText: "#e5cfa0",
+          noteBg: "#1a1b20",
+          noteBorder: "#d6b87a",
+          ownedBg: "rgba(74, 222, 128, 0.07)",
+          ownedBorder: "rgba(74, 222, 128, 0.32)",
+          ownedText: "#6ee7b7",
+          chipBg: "rgba(255, 255, 255, 0.04)",
+          rarity: {
+            Legendary: { fg: "#ecc266" },
+            VeryRare:  { fg: "#d69ae8" },
+            Rare:      { fg: "#7db3f5" },
+            Uncommon:  { fg: "#6dd194" },
+            Common:    { fg: "#d4d4d8" }
+          }
+        },
+        mindflayer: {
+          bg: "#0f1218",
+          card: "#151922",
+          inset: "#1a202b",
+          border: "rgba(255, 255, 255, 0.08)",
+          hairline: "rgba(255, 255, 255, 0.06)",
+          frameOuter: "rgba(139, 180, 230, 0.55)",
+          frameInner: "rgba(255, 255, 255, 0.08)",
+          accent: "#9cc2f0",
+          accentSoft: "rgba(139, 180, 230, 0.11)",
+          title: "#f1f5f9",
+          body: "#cbd5e1",
+          muted: "#64748b",
+          warnBg: "rgba(139, 180, 230, 0.08)",
+          warnBorder: "#7aa7dc",
+          warnText: "#bfdbfe",
+          noteBg: "#181d27",
+          noteBorder: "#9cc2f0",
+          ownedBg: "rgba(74, 222, 128, 0.07)",
+          ownedBorder: "rgba(74, 222, 128, 0.32)",
+          ownedText: "#6ee7b7",
+          chipBg: "rgba(255, 255, 255, 0.04)",
+          rarity: {
+            Legendary: { fg: "#ecc266" },
+            VeryRare:  { fg: "#d69ae8" },
+            Rare:      { fg: "#7db3f5" },
+            Uncommon:  { fg: "#6dd194" },
+            Common:    { fg: "#cbd5e1" }
+          }
+        },
+        parchment: {
+          bg: "#f3efe6",
+          card: "#faf8f3",
+          inset: "#efe9dc",
+          border: "rgba(35, 28, 20, 0.10)",
+          hairline: "rgba(35, 28, 20, 0.07)",
+          frameOuter: "rgba(140, 94, 52, 0.55)",
+          frameInner: "rgba(35, 28, 20, 0.10)",
+          accent: "#8c5228",
+          accentSoft: "rgba(140, 82, 40, 0.09)",
+          title: "#1c1917",
+          body: "#44403c",
+          muted: "#78716c",
+          warnBg: "rgba(140, 82, 40, 0.07)",
+          warnBorder: "#8c5228",
+          warnText: "#6b3e1d",
+          noteBg: "#f5f0e4",
+          noteBorder: "#8c5228",
+          ownedBg: "rgba(21, 128, 61, 0.07)",
+          ownedBorder: "rgba(21, 128, 61, 0.35)",
+          ownedText: "#15803d",
+          chipBg: "rgba(35, 28, 20, 0.04)",
+          rarity: {
+            Legendary: { fg: "#9a5400" },
+            VeryRare:  { fg: "#7e22ce" },
+            Rare:      { fg: "#1d4ed8" },
+            Uncommon:  { fg: "#15803d" },
+            Common:    { fg: "#44403c" }
+          }
+        }
+      };
+
+      function persistPosterPrefs() {
+        try {
+          localStorage.setItem(LS_POSTER_PREFS_KEY, JSON.stringify({
+            theme: posterStudio.theme,
+            layout: posterStudio.layout,
+            ownMode: posterStudio.ownMode,
+            showStatsPills: posterStudio.showStatsPills,
+            showSpells: posterStudio.showSpells,
+            showPitfalls: posterStudio.showPitfalls
+          }));
+        } catch {}
+      }
+
+      function parseStatBadges(startStatsStr) {
+        const s = String(startStatsStr || "");
+        const pairs = [
+          { re: /(?:力|STR)\s*(\d+)/i, zh: "力", en: "STR" },
+          { re: /(?:敏|DEX)\s*(\d+)/i, zh: "敏", en: "DEX" },
+          { re: /(?:体|CON)\s*(\d+)/i, zh: "体", en: "CON" },
+          { re: /(?:智|INT)\s*(\d+)/i, zh: "智", en: "INT" },
+          { re: /(?:感|WIS)\s*(\d+)/i, zh: "感", en: "WIS" },
+          { re: /(?:魅|CHA)\s*(\d+)/i, zh: "魅", en: "CHA" }
+        ];
+        const out = [];
+        pairs.forEach(p => {
+          const m = s.match(p.re);
+          if (m) out.push({ label: lang.value === "en" ? p.en : p.zh, val: Number(m[1]) });
+        });
+        return out;
+      }
+
+      function onPosterModeSwitch() {
+        if (posterStudio.mode === "single" && !posterStudio.buildId) {
+          const mIdx = loadoutParty.findIndex(m => m && (m.buildId === CUSTOM_BUILD_ID || getBuildById(m.buildId) || m.custom));
+          if (mIdx >= 0) {
+            posterStudio.mIdx = mIdx;
+            posterStudio.buildId = loadoutParty[mIdx].buildId || CUSTOM_BUILD_ID;
+          }
+        }
+        schedulePosterPreview(true);
+      }
+
+      let _posterPreviewTimer = null;
+      function schedulePosterPreview(immediate = false) {
+        persistPosterPrefs();
+        if (_posterPreviewTimer) { clearTimeout(_posterPreviewTimer); _posterPreviewTimer = null; }
+        const run = () => {
+          nextTick(async () => {
+            if (!posterStudio.open || !posterPreviewCanvasRef.value) return;
+            await renderPosterIntoCanvas(posterPreviewCanvasRef.value, true);
+          });
+        };
+        if (immediate) run();
+        else _posterPreviewTimer = setTimeout(run, 140);
+      }
+
+      function openPosterStudio(mode = "party", mIdx = -1, buildId = "") {
+        posterStudio.mode = mode === "single" ? "single" : "party";
+        let targetIdx = mIdx;
+        let targetBid = buildId;
+        if (!targetBid) {
+          const foundIdx = loadoutParty.findIndex(m => m && (m.buildId === CUSTOM_BUILD_ID || getBuildById(m.buildId) || m.custom));
+          if (foundIdx >= 0) { targetIdx = foundIdx; targetBid = loadoutParty[foundIdx].buildId || CUSTOM_BUILD_ID; }
+        }
+        posterStudio.mIdx = targetIdx;
+        posterStudio.buildId = targetBid || (buildsDb.builds && buildsDb.builds[0] ? buildsDb.builds[0].id : "");
+        posterStudio.open = true;
+        schedulePosterPreview(true);
+      }
+
+      function drawPosterFrame(ctx, W, H, th) {
+        ctx.fillStyle = th.bg;
+        ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = th.frameInner;
+        ctx.lineWidth = 1;
+        canvasRoundRect(ctx, 14, 14, W - 28, H - 28, 8);
+        ctx.stroke();
+      }
+
+      async function renderPosterIntoCanvas(targetCanvas, useSprites = true) {
+        const th = POSTER_THEMES[posterStudio.theme] || POSTER_THEMES.obsidian;
+        const isEn = lang.value === "en";
+        const fontSans = `"Microsoft YaHei", "PingFang SC", system-ui, sans-serif`;
+        const spriteImg = useSprites ? await loadSpriteImgForCanvas() : null;
+        const showSave = posterStudio.ownMode === "save";
+        const isPortrait = posterStudio.layout === "portrait";
+
+        const drawSlotPill = (ctx, x, y, w, h, item, fallbackTxt, altTxt) => {
+          const pal = item ? (th.rarity[item.rarity] || th.rarity.Common) : th.rarity.Common;
+          const ownedMark = showSave && item && item.owned;
+          canvasRoundRect(ctx, x, y, w, h, 6);
+          ctx.fillStyle = item ? th.inset : th.chipBg;
+          ctx.fill();
+          ctx.strokeStyle = th.border;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          if (item) {
+            // Subtle 3px left rarity accent bar on neutral matte card
+            ctx.fillStyle = pal.fg;
+            canvasRoundRect(ctx, x + 2, y + 7, 3, h - 14, 1.5);
+            ctx.fill();
+
+            const icSize = Math.min(30, h - 12);
+            drawCanvasItemIcon(ctx, spriteImg, item, x + 10, y + Math.floor((h - icSize) / 2), icSize, th.bg, th.hairline);
+            ctx.fillStyle = pal.fg;
+            ctx.font = `600 12px ${fontSans}`;
+            const rightReserve = ownedMark ? 32 : 12;
+            const nmMaxW = w - icSize - 16 - rightReserve;
+            const nmLines = wrapCanvasLines(ctx, item.displayName, nmMaxW, 2);
+            const startTy = nmLines.length > 1 ? (y + 17) : (y + h / 2 + 4);
+            nmLines.forEach((ln, ni) => ctx.fillText(ln, x + icSize + 18, startTy + ni * 14));
+            if (ownedMark) {
+              canvasRoundRect(ctx, x + w - 26, y + Math.floor((h - 18) / 2), 19, 18, 4);
+              ctx.fillStyle = th.ownedBg;
+              ctx.fill();
+              ctx.strokeStyle = th.ownedBorder;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+              ctx.fillStyle = th.ownedText;
+              ctx.font = `700 11px ${fontSans}`;
+              ctx.textAlign = "center";
+              ctx.fillText("✓", x + w - 16.5, y + h / 2 + 4);
+              ctx.textAlign = "left";
+            }
+          } else {
+            ctx.fillStyle = th.muted;
+            ctx.font = `400 11px ${fontSans}`;
+            const fbLines = wrapCanvasLines(ctx, fallbackTxt || "-", w - 18, 1);
+            ctx.fillText(fbLines[0] || "-", x + 10, y + h / 2 + 4);
+          }
+          if (altTxt) {
+            ctx.fillStyle = th.muted;
+            ctx.font = `400 10.5px ${fontSans}`;
+            const al = wrapCanvasLines(ctx, altTxt, w - 4, 1);
+            if (al[0]) ctx.fillText(al[0], x + 2, y + h + 13);
+          }
+        };
+
+        // Structured Card Drawer supporting fixed height (`forcedH`) for perfect grid alignment
+        const drawStyledCard = (ctx, x, y, w, title, items, dryRun, forcedH = 0) => {
+          const innerPad = 14;
+          const contentW = w - innerPad * 2;
+          let calcH = 38;
+          const rendered = [];
+
+          items.forEach(item => {
+            if (!item) return;
+            if (item.kind === "kv") {
+              ctx.font = `700 12px ${fontSans}`;
+              const kTxt = item.k ? (item.k + " ") : "";
+              const kw = item.k ? ctx.measureText(kTxt).width : 0;
+              ctx.font = `400 12px ${fontSans}`;
+              const ls = wrapCanvasLines(ctx, item.v, contentW - Math.min(kw, 95), item.maxLines || 5);
+              rendered.push({ ...item, kTxt, kw: Math.min(kw, 95), lines: ls, yOff: calcH });
+              calcH += Math.max(1, ls.length) * 18 + 5;
+            } else if (item.kind === "step") {
+              ctx.font = `700 10.5px ${fontSans}`;
+              const badgeW = Math.min(115, ctx.measureText(item.lv).width + 12);
+              ctx.font = `700 12px ${fontSans}`;
+              const clsLines = wrapCanvasLines(ctx, item.cls, contentW - badgeW - 8, 1);
+              ctx.font = `400 11.5px ${fontSans}`;
+              const pickLines = wrapCanvasLines(ctx, item.pick, contentW, 4);
+              rendered.push({ ...item, badgeW, clsLine: clsLines[0] || item.cls, pickLines, yOff: calcH });
+              calcH += 20 + pickLines.length * 16 + 7;
+            } else if (item.kind === "pills") {
+              let px = 0, py = 18;
+              ctx.font = `600 11px ${fontSans}`;
+              const pos = [];
+              (item.list || []).forEach(txt => {
+                const pw = Math.min(contentW, ctx.measureText(txt).width + 14);
+                if (px + pw > contentW && px > 0) { px = 0; py += 23; }
+                pos.push({ txt, px, py });
+                px += pw + 5;
+              });
+              rendered.push({ ...item, pos, yOff: calcH });
+              calcH += py + 24;
+            } else if (item.kind === "warn") {
+              ctx.font = `400 11.5px ${fontSans}`;
+              const ls = wrapCanvasLines(ctx, item.v, contentW - 18, 4);
+              const wh = 12 + ls.length * 16;
+              rendered.push({ ...item, lines: ls, wh, yOff: calcH });
+              calcH += wh + 8;
+            }
+          });
+
+          const naturalH = calcH + 10;
+          const finalH = Math.max(naturalH, forcedH || 0);
+          if (!dryRun) {
+            canvasRoundRect(ctx, x, y, w, finalH, 10);
+            ctx.fillStyle = th.card;
+            ctx.fill();
+            ctx.strokeStyle = th.border;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            // Header strip inside card
+            ctx.fillStyle = th.accent;
+            ctx.font = `700 12.5px ${fontSans}`;
+            ctx.fillText(title, x + innerPad, y + 22);
+            ctx.strokeStyle = th.hairline;
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(x + innerPad, y + 30); ctx.lineTo(x + w - innerPad, y + 30); ctx.stroke();
+
+            rendered.forEach(it => {
+              const iy = y + it.yOff;
+              if (it.kind === "kv") {
+                if (it.kTxt) {
+                  ctx.fillStyle = th.muted;
+                  ctx.font = `700 12px ${fontSans}`;
+                  ctx.fillText(it.kTxt, x + innerPad, iy + 13);
+                }
+                ctx.fillStyle = it.color || th.body;
+                ctx.font = `400 12px ${fontSans}`;
+                it.lines.forEach((ln, li) => ctx.fillText(ln, x + innerPad + (li === 0 ? it.kw : 0), iy + 13 + li * 18));
+              } else if (it.kind === "step") {
+                canvasRoundRect(ctx, x + innerPad, iy, it.badgeW, 18, 4);
+                ctx.fillStyle = th.accentSoft;
+                ctx.fill();
+                ctx.fillStyle = th.accent;
+                ctx.font = `700 10.5px ${fontSans}`;
+                ctx.fillText(it.lv, x + innerPad + 6, iy + 13);
+                ctx.fillStyle = th.title;
+                ctx.font = `700 12px ${fontSans}`;
+                ctx.fillText(it.clsLine, x + innerPad + it.badgeW + 8, iy + 13);
+                ctx.fillStyle = th.body;
+                ctx.font = `400 11.5px ${fontSans}`;
+                it.pickLines.forEach((ln, li) => ctx.fillText(ln, x + innerPad, iy + 32 + li * 16));
+              } else if (it.kind === "pills") {
+                ctx.fillStyle = th.muted;
+                ctx.font = `700 11px ${fontSans}`;
+                ctx.fillText(it.label, x + innerPad, iy + 12);
+                ctx.font = `600 11px ${fontSans}`;
+                it.pos.forEach(p => {
+                  const pw = Math.min(contentW, ctx.measureText(p.txt).width + 14);
+                  canvasRoundRect(ctx, x + innerPad + p.px, iy + p.py, pw, 19, 999);
+                  ctx.fillStyle = it.pillBg || th.chipBg;
+                  ctx.fill();
+                  ctx.strokeStyle = it.pillBd || th.border;
+                  ctx.lineWidth = 0.8;
+                  ctx.stroke();
+                  ctx.fillStyle = it.pillFg || th.title;
+                  ctx.fillText(p.txt, x + innerPad + p.px + 7, iy + p.py + 13);
+                });
+              } else if (it.kind === "warn") {
+                canvasRoundRect(ctx, x + innerPad, iy, contentW, it.wh, 6);
+                ctx.fillStyle = th.warnBg;
+                ctx.fill();
+                ctx.fillStyle = th.warnBorder;
+                ctx.fillRect(x + innerPad, iy + 3, 3, it.wh - 6);
+                ctx.fillStyle = th.warnText;
+                ctx.font = `400 11.5px ${fontSans}`;
+                it.lines.forEach((ln, li) => ctx.fillText(ln, x + innerPad + 10, iy + 15 + li * 16));
+              }
+            });
+          }
+          return naturalH;
+        };
+
+        const executeDraw = (canvasEl, dryRun = false) => {
+          const W = posterStudio.mode === "single" ? (isPortrait ? 1080 : 1600) : (isPortrait ? 1080 : 1680);
+          const ctx = canvasEl.getContext("2d");
+          const padX = 36;
+          const innerW = W - padX * 2;
+          if (!dryRun) drawPosterFrame(ctx, W, canvasEl.height, th);
+
+          const isSingle = posterStudio.mode === "single";
+          const rawB = isSingle ? getBuildById(posterStudio.buildId) : null;
+          const b = rawB ? LBuild(rawB) : null;
+          const memberMatch = isSingle && posterStudio.mIdx >= 0 && loadoutParty[posterStudio.mIdx] && (loadoutParty[posterStudio.mIdx].buildId === posterStudio.buildId || posterStudio.buildId === CUSTOM_BUILD_ID);
+          const spec = isSingle
+            ? (memberMatch ? getMemberDisplaySpec(posterStudio.mIdx) : (b ? {
+                isCustom: false, isPureCustom: false, tier: b.tier, displayName: b.name, subDesc: b.role,
+                tags: [], startStats: b.abilityStats, capTarget: "-", feats: b.feats, elixir: b.elixir,
+                skills: (b.buildGuide && b.buildGuide.skills) || []
+              } : null))
+            : null;
+
+          let curY = 34;
+
+          // 1) Clean Hero Banner (Build/Squad Name + Sub-role + Optional Perma Buffs + Six-Stat Tiles)
+          const defaultTitle = isSingle
+            ? (spec ? spec.displayName : (b ? b.name : "BG3 Build"))
+            : (isEn ? `4-Player Squad Reference (${loadoutStage.value})` : `4人成队配装备忘图 · ${loadoutStage.value}`);
+          const mainTitle = (posterStudio.customTitle || "").trim() || defaultTitle;
+          const hasStatsInHero = isSingle && spec && posterStudio.showStatsPills && parseStatBadges(spec.startStats).length === 6;
+          const heroRightW = hasStatsInHero ? 404 : 0;
+          const heroLeftW = heroRightW > 0 ? (innerW - heroRightW - 24) : (innerW - 28);
+
+          const kicker = isSingle && spec
+            ? `${spec.isCustom ? (isEn ? "CUSTOM" : "自定义构筑") : spec.tier}${(b && b.category) ? " · " + b.category : ""}`
+            : (isEn ? `SQUAD LOADOUT · ${loadoutStage.value}` : `全队配装 · ${loadoutStage.value}`);
+          ctx.font = `700 26px ${fontSans}`;
+          const titleLines = wrapCanvasLines(ctx, mainTitle, heroLeftW - 12, 2);
+          const subText = isSingle && spec ? (spec.subDesc || "") : (loadoutConflicts.value.length === 0
+            ? (isEn ? `0 Conflicts · ${loadoutSummary.value.assigned}/44 Slots` : `全队 0 撞车 · 已分配 ${loadoutSummary.value.assigned}/44 槽位`)
+            : (isEn ? `${loadoutConflicts.value.length} Conflicts` : `存在 ${loadoutConflicts.value.length} 处冲突`));
+          ctx.font = `400 13px ${fontSans}`;
+          const subLines = wrapCanvasLines(ctx, subText, heroLeftW - 12, 2);
+
+          const allPills = (spec && spec.tags ? spec.tags.map(t => ({ txt: t, kind: "owned" })) : []);
+          let pillsRowsH = 0;
+          const pillLayouts = [];
+          if (allPills.length > 0) {
+            let px = 0, py = 0;
+            ctx.font = `600 11px ${fontSans}`;
+            allPills.forEach(p => {
+              const pw = ctx.measureText(p.txt).width + 16;
+              if (px + pw > heroLeftW && px > 0) { px = 0; py += 24; }
+              pillLayouts.push({ ...p, px, py, pw });
+              px += pw + 6;
+            });
+            pillsRowsH = py + 24;
+          }
+
+          const leftHeroContentH = 26 + titleLines.length * 33 + 4 + subLines.length * 18 + (pillsRowsH > 0 ? pillsRowsH + 8 : 0);
+          const rightHeroContentH = hasStatsInHero ? 54 : 24;
+          const heroH = Math.max(leftHeroContentH, rightHeroContentH) + 26;
+
+          if (!dryRun) {
+            canvasRoundRect(ctx, padX, curY, innerW, heroH, 10);
+            ctx.fillStyle = th.card;
+            ctx.fill();
+            ctx.strokeStyle = th.border;
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+
+            // Hero Left
+            let hy = curY + 26;
+            ctx.fillStyle = th.accent;
+            ctx.font = `700 12px ${fontSans}`;
+            ctx.fillText(kicker, padX + 18, hy);
+            hy += 30;
+
+            ctx.fillStyle = th.title;
+            ctx.font = `700 26px ${fontSans}`;
+            titleLines.forEach((ln, i) => ctx.fillText(ln, padX + 18, hy + i * 33));
+            hy += titleLines.length * 33 - 2;
+
+            ctx.fillStyle = th.muted;
+            ctx.font = `400 13px ${fontSans}`;
+            subLines.forEach((ln, i) => ctx.fillText(ln, padX + 18, hy + i * 18));
+            hy += subLines.length * 18 + 8;
+
+            ctx.font = `600 11px ${fontSans}`;
+            pillLayouts.forEach(p => {
+              canvasRoundRect(ctx, padX + 18 + p.px, hy + p.py, p.pw, 20, 999);
+              ctx.fillStyle = th.chipBg;
+              ctx.fill();
+              ctx.strokeStyle = th.border;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+              ctx.fillStyle = th.body;
+              ctx.fillText(p.txt, padX + 18 + p.px + 8, hy + p.py + 14);
+            });
+
+            // Hero Right: Crisp 6-Stat Tiles
+            const rxRight = padX + innerW - 18;
+            if (hasStatsInHero) {
+              const stats = parseStatBadges(spec.startStats);
+              const tileW = 60, tileGap = 6, tileH = 52;
+              const startX = rxRight - (6 * tileW + 5 * tileGap);
+              const tileY = curY + Math.floor((heroH - tileH) / 2);
+              stats.forEach((st, idx) => {
+                const tx = startX + idx * (tileW + tileGap);
+                const isHigh = st.val >= 16;
+                canvasRoundRect(ctx, tx, tileY, tileW, tileH, 7);
+                ctx.fillStyle = isHigh ? th.accentSoft : th.inset;
+                ctx.fill();
+                ctx.strokeStyle = isHigh ? th.accent : th.border;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+                ctx.textAlign = "center";
+                ctx.fillStyle = th.muted;
+                ctx.font = `600 10.5px ${fontSans}`;
+                ctx.fillText(st.label, tx + tileW / 2, tileY + 17);
+                ctx.fillStyle = isHigh ? th.accent : th.title;
+                ctx.font = `700 18px ${fontSans}`;
+                ctx.fillText(String(st.val), tx + tileW / 2, tileY + 41);
+                ctx.textAlign = "left";
+              });
+            }
+          }
+          curY += heroH + 12;
+
+          // 3) Body Sections
+          if (isSingle && (b || spec)) {
+            const bg = (b && b.buildGuide) || {};
+            const c1Items = [
+              bg.raceBackground ? { kind: "kv", k: isEn ? "Race/BG" : "种族背景", v: bg.raceBackground, color: th.title } : null,
+              spec.capTarget && spec.capTarget !== "-" ? { kind: "kv", k: isEn ? "Stat Cap" : "毕业终值", v: spec.capTarget, color: th.body } : null,
+              spec.feats ? { kind: "kv", k: isEn ? "Feats" : "专长路线", v: spec.feats, color: th.title } : null,
+              spec.elixir ? { kind: "kv", k: isEn ? "Elixir" : "常驻灵药", v: spec.elixir, color: th.body } : null,
+              (spec.skills && spec.skills.length) ? { kind: "pills", label: isEn ? "Skills & Expertise" : "技能熟练与分工", list: spec.skills, pillBg: th.accentSoft, pillBd: th.border, pillFg: th.accent } : null
+            ].filter(Boolean);
+
+            const c2Items = (bg.levelTimeline || []).map(st => ({
+              kind: "step", lv: st.lv, cls: st.cls, pick: st.pick
+            }));
+
+            const c3Items = (posterStudio.showSpells && bg.keyChoices) ? [
+              bg.keyChoices.fightingStyle ? { kind: "kv", k: isEn ? "Style" : "战斗风格", v: bg.keyChoices.fightingStyle, color: th.title } : null,
+              bg.keyChoices.buildPicks ? { kind: "kv", k: isEn ? "Picks" : "关键抉择", v: bg.keyChoices.buildPicks, color: th.body } : null,
+              (bg.keyChoices.cantrips && bg.keyChoices.cantrips.length) ? { kind: "pills", label: isEn ? "Cantrips" : "核心戏法", list: bg.keyChoices.cantrips, pillBg: th.chipBg, pillBd: th.border, pillFg: th.title } : null,
+              (bg.keyChoices.coreSpells && bg.keyChoices.coreSpells.length) ? { kind: "pills", label: isEn ? "Core Spells" : "必带法术", list: bg.keyChoices.coreSpells, pillBg: th.accentSoft, pillBd: th.border, pillFg: th.accent } : null,
+              (bg.keyChoices.secrets && bg.keyChoices.secrets.length) ? { kind: "pills", label: isEn ? "Magical Secrets" : "魔法秘密", list: bg.keyChoices.secrets, pillBg: th.accentSoft, pillBd: th.border, pillFg: th.accent } : null,
+              (bg.keyChoices.illithid && bg.keyChoices.illithid.length) ? { kind: "pills", label: isEn ? "Illithid" : "蝌蚪能力", list: bg.keyChoices.illithid, pillBg: th.chipBg, pillBd: th.border, pillFg: th.muted } : null
+            ].filter(Boolean) : [];
+
+            const c4Items = (posterStudio.showPitfalls && bg.gearSynergy) ? [
+              bg.gearSynergy.coreEngine ? { kind: "kv", k: isEn ? "Loop" : "实战循环", v: bg.gearSynergy.coreEngine, color: th.title, maxLines: 5 } : null,
+              bg.gearSynergy.virtualSlotNote ? { kind: "warn", v: bg.gearSynergy.virtualSlotNote } : null,
+              bg.gearSynergy.respecPitfall ? { kind: "kv", k: isEn ? "Redline" : "洗点红线", v: bg.gearSynergy.respecPitfall, color: th.warnText, maxLines: 4 } : null,
+              bg.gearSynergy.downgradeRule ? { kind: "kv", k: isEn ? "Fallback" : "降级预案", v: bg.gearSynergy.downgradeRule, color: th.muted, maxLines: 4 } : null
+            ].filter(Boolean) : [];
+
+            const drawGearMatrix = (mx, my, mw, forcedMH = 0) => {
+              if (!b) {
+                // Pure custom single build -> render clean 11-slot current equipped gear card
+                const slotW = 70;
+                const naturalMH = 54 + LOADOUT_SLOTS.length * 54 + 12;
+                const mh = Math.max(naturalMH, forcedMH || 0);
+                const curMem = (posterStudio.mIdx >= 0 && loadoutParty[posterStudio.mIdx]) ? loadoutParty[posterStudio.mIdx] : null;
+                if (!dryRun) {
+                  canvasRoundRect(ctx, mx, my, mw, mh, 10);
+                  ctx.fillStyle = th.card;
+                  ctx.fill();
+                  ctx.strokeStyle = th.border;
+                  ctx.lineWidth = 1;
+                  ctx.stroke();
+
+                  ctx.fillStyle = th.accent;
+                  ctx.font = `700 12.5px ${fontSans}`;
+                  ctx.fillText(isEn ? `Equipped Gear (${loadoutStage.value})` : `当前配装槽位清单 (${loadoutStage.value})`, mx + 14, my + 27);
+                  ctx.strokeStyle = th.hairline;
+                  ctx.beginPath(); ctx.moveTo(mx + 10, my + 38); ctx.lineTo(mx + mw - 10, my + 38); ctx.stroke();
+
+                  LOADOUT_SLOTS.forEach((sl, rIdx) => {
+                    const ry = my + 48 + rIdx * 54;
+                    ctx.fillStyle = th.muted;
+                    ctx.font = `600 11.5px ${fontSans}`;
+                    ctx.fillText(LSlot(sl.label), mx + 14, ry + 26);
+                    const itemId = curMem && curMem.slots ? curMem.slots[sl.key] : "";
+                    const it = itemId ? getCatalogItem(itemId) : null;
+                    const itemObj = it ? { id: itemId, spr: it.spr, rarity: it.rarity || "Common", displayName: LItemName(it), owned: !!(it._own && (it._own.owned || it._manualDone)) } : null;
+                    drawSlotPill(ctx, mx + slotW + 10, ry, mw - slotW - 24, 44, itemObj, isEn ? "Empty" : "空槽", "");
+                  });
+                }
+                return mh;
+              }
+              const slotW = isPortrait ? 64 : 68;
+              const stageCols = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
+              const stageHdrs = isEn
+                ? ["Act 1 (Lv 1–4)", "Act 1.5 (Crèche)", "Act 2 (Online)", "Act 3 (Endgame)"]
+                : ["Act 1 (1–4级)", "Act 1.5 (山隘)", "Act 2 (成型)", "Act 3 (毕业)"];
+              const colW = (mw - slotW - 14) / 4;
+              const naturalMH = 54 + LOADOUT_SLOTS.length * 72 + 10;
+              const mh = Math.max(naturalMH, forcedMH || 0);
+              const rowH = Math.floor((mh - 62) / LOADOUT_SLOTS.length);
+              if (!dryRun) {
+                canvasRoundRect(ctx, mx, my, mw, mh, 10);
+                ctx.fillStyle = th.card;
+                ctx.fill();
+                ctx.strokeStyle = th.border;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                ctx.fillStyle = th.muted;
+                ctx.font = `700 12.5px ${fontSans}`;
+                ctx.fillText(isEn ? "Slot" : "槽位", mx + 14, my + 27);
+                stageHdrs.forEach((sh, cIdx) => {
+                  ctx.fillStyle = th.accent;
+                  ctx.font = `700 12.5px ${fontSans}`;
+                  ctx.fillText(sh, mx + slotW + cIdx * colW + 8, my + 27);
+                });
+                ctx.strokeStyle = th.border;
+                ctx.beginPath(); ctx.moveTo(mx + 10, my + 38); ctx.lineTo(mx + mw - 10, my + 38); ctx.stroke();
+
+                LOADOUT_SLOTS.forEach((sl, rIdx) => {
+                  const ry = my + 48 + rIdx * rowH;
+                  if (rIdx > 0) {
+                    ctx.strokeStyle = th.chipBg;
+                    ctx.beginPath(); ctx.moveTo(mx + 10, ry - 5); ctx.lineTo(mx + mw - 10, ry - 5); ctx.stroke();
+                  }
+                  ctx.fillStyle = th.body;
+                  ctx.font = `700 12px ${fontSans}`;
+                  ctx.fillText(LSlot(sl.label), mx + 14, ry + 26);
+                  stageCols.forEach((stName, cIdx) => {
+                    const cx = mx + slotW + cIdx * colW + 6;
+                    const cw = colW - 12;
+                    const list = getBuildStageSlotItems(b, stName, sl.key);
+                    const top = list[0] || null;
+                    const altTxt = list.length > 1 ? ((isEn ? "Alt: " : "替: ") + list.slice(1, 3).map(x => x.displayName).join(" / ")) : "";
+                    drawSlotPill(ctx, cx, ry, cw, 44, top, getEmptySlotReason(b.id, stName, sl.key), altTxt);
+                  });
+                });
+              }
+              return mh;
+            };
+
+            if (isPortrait) {
+              // Paired equal-height rows -> ZERO jagged holes!
+              const halfW = (innerW - 12) / 2;
+              if (c2Items.length > 0) {
+                const r1H1 = drawStyledCard(ctx, padX, curY, halfW, isEn ? "1. Build Blueprint & Skills" : "1. 开卡定位 · 专长与技能", c1Items, true);
+                const r1H2 = drawStyledCard(ctx, padX + halfW + 12, curY, halfW, isEn ? "2. Lv 1–12 Leveling & Respec" : "2. 1–12 级升级与洗点路线", c2Items, true);
+                const r1Max = Math.max(r1H1, r1H2);
+                if (!dryRun) {
+                  drawStyledCard(ctx, padX, curY, halfW, isEn ? "1. Build Blueprint & Skills" : "1. 开卡定位 · 专长与技能", c1Items, false, r1Max);
+                  drawStyledCard(ctx, padX + halfW + 12, curY, halfW, isEn ? "2. Lv 1–12 Leveling & Respec" : "2. 1–12 级升级与洗点路线", c2Items, false, r1Max);
+                }
+                curY += r1Max + 12;
+              } else {
+                curY += drawStyledCard(ctx, padX, curY, innerW, isEn ? "1. Build Blueprint & Skills" : "1. 构筑参数 · 专长与灵药", c1Items, dryRun) + 12;
+              }
+
+              if (c3Items.length > 0 && c4Items.length > 0) {
+                const r2H1 = drawStyledCard(ctx, padX, curY, halfW, isEn ? "3. Styles & Core Spells" : "3. 战斗风格 · 核心法表", c3Items, true);
+                const r2H2 = drawStyledCard(ctx, padX + halfW + 12, curY, halfW, isEn ? "4. Combat Loop & Pitfalls" : "4. 实战循环 · 避坑与降级", c4Items, true);
+                const r2Max = Math.max(r2H1, r2H2);
+                if (!dryRun) {
+                  drawStyledCard(ctx, padX, curY, halfW, isEn ? "3. Styles & Core Spells" : "3. 战斗风格 · 核心法表", c3Items, false, r2Max);
+                  drawStyledCard(ctx, padX + halfW + 12, curY, halfW, isEn ? "4. Combat Loop & Pitfalls" : "4. 实战循环 · 避坑与降级", c4Items, false, r2Max);
+                }
+                curY += r2Max + 12;
+              } else if (c3Items.length > 0) {
+                curY += drawStyledCard(ctx, padX, curY, innerW, isEn ? "3. Styles & Core Spells" : "3. 战斗风格 · 核心法表", c3Items, dryRun) + 12;
+              } else if (c4Items.length > 0) {
+                curY += drawStyledCard(ctx, padX, curY, innerW, isEn ? "4. Combat Loop & Pitfalls" : "4. 实战循环 · 避坑与降级", c4Items, dryRun) + 12;
+              }
+              curY += drawGearMatrix(padX, curY, innerW) + 8;
+            } else {
+              // Landscape: Left column & Right Matrix bottom-aligned cleanly
+              const LW = 490;
+              let ly = 0;
+              const h1 = drawStyledCard(ctx, padX, curY, LW, isEn ? "1. Build Blueprint & Skills" : "1. 开卡定位 · 专长与技能", c1Items, true);
+              const h2 = c2Items.length ? drawStyledCard(ctx, padX, curY, LW, isEn ? "2. Lv 1–12 Leveling & Respec" : "2. 1–12 级升级与洗点路线", c2Items, true) : 0;
+              ly = h1 + (h2 ? (12 + h2) : 0);
+              const h3 = c3Items.length ? drawStyledCard(ctx, padX, curY, LW, isEn ? "3. Styles & Core Spells" : "3. 战斗风格 · 核心法表", c3Items, true) : 0;
+              if (h3) ly += 12 + h3;
+              const h4 = c4Items.length ? drawStyledCard(ctx, padX, curY, LW, isEn ? "4. Combat Loop & Pitfalls" : "4. 实战循环 · 避坑与降级", c4Items, true) : 0;
+              if (h4) ly += 12 + h4;
+
+              const rx = padX + LW + 14, rw = innerW - LW - 14;
+              const natMH = drawGearMatrix(rx, curY, rw, 0);
+              const targetColH = Math.max(ly, natMH);
+              if (!dryRun) {
+                let py = curY;
+                const drawTail = !h2 && !h3 && !h4;
+                py += drawStyledCard(ctx, padX, py, LW, isEn ? "1. Build Blueprint & Skills" : "1. 开卡定位 · 专长与技能", c1Items, false, drawTail ? targetColH : 0) + 12;
+                if (h2) py += drawStyledCard(ctx, padX, py, LW, isEn ? "2. Lv 1–12 Leveling & Respec" : "2. 1–12 级升级与洗点路线", c2Items, false, (!h3 && !h4) ? Math.max(h2, targetColH - (py - curY)) : 0) + 12;
+                if (h3) py += drawStyledCard(ctx, padX, py, LW, isEn ? "3. Styles & Core Spells" : "3. 战斗风格 · 核心法表", c3Items, false, !h4 ? Math.max(h3, targetColH - (py - curY)) : 0) + 12;
+                if (h4) drawStyledCard(ctx, padX, py, LW, isEn ? "4. Combat Loop & Pitfalls" : "4. 实战循环 · 避坑与降级", c4Items, false, Math.max(h4, targetColH - (py - curY)));
+                drawGearMatrix(rx, curY, rw, targetColH);
+              }
+              curY += targetColH + 8;
+            }
+          } else {
+            // 4-Player Party Editorial Sheet (Row-locked alignment across 6-stats, Spec Table, and all 11 Gear Rows)
+            const cols = isPortrait ? 2 : 4;
+            const gap = 14;
+            const cardW = (innerW - gap * (cols - 1)) / cols;
+            const innerPad = 14;
+            const contentW = cardW - innerPad * 2;
+            const keyColW = isEn ? 46 : 38;
+            const rowsCount = Math.ceil(loadoutParty.length / cols);
+
+            for (let row = 0; row < rowsCount; row++) {
+              let maxMetaH = 88;
+              let maxSpecBoxH = 0;
+              const rowCards = [];
+              for (let col = 0; col < cols; col++) {
+                const mIdx = row * cols + col;
+                const m = loadoutParty[mIdx];
+                if (!m) continue;
+                const rawM = getBuildById(m.buildId);
+                const mb = rawM ? LBuild(rawM) : null;
+                const dSpec = getMemberDisplaySpec(mIdx);
+
+                let bnLines = [], stats = [], specRows = [], specBoxH = 0, filledCount = 0;
+                LOADOUT_SLOTS.forEach(sl => { if (m.slots && m.slots[sl.key]) filledCount++; });
+
+                // Calculate card metadata height cleanly
+                let metaH = 44; // Header title top + bottom padding
+                if (dSpec) {
+                  ctx.font = `600 12.5px ${fontSans}`;
+                  bnLines = wrapCanvasLines(ctx, dSpec.displayName, contentW, 2);
+                  metaH += bnLines.length * 17 + 10; // Build name + rule gap
+
+                  stats = posterStudio.showStatsPills ? parseStatBadges(dSpec.startStats) : [];
+                  if (stats.length === 6) metaH += 46; // 36px stats + 10px gap
+
+                  const sks = (dSpec.skills && dSpec.skills.length) ? dSpec.skills.slice(0, 4).join(" · ") : "";
+                  const rawSpecs = [
+                    dSpec.feats ? { k: isEn ? "Feats" : "专长", v: dSpec.feats } : null,
+                    (posterStudio.showSpells && sks) ? { k: isEn ? "Skills" : "技能", v: sks } : null,
+                    dSpec.elixir ? { k: isEn ? "Elixir" : "灵药", v: dSpec.elixir } : null,
+                    (dSpec.tags && dSpec.tags.length) ? { k: isEn ? "Buffs" : "增益", v: dSpec.tags.join(" · ") } : null
+                  ].filter(it => it && it.v);
+
+                  ctx.font = `400 11px ${fontSans}`;
+                  const valMaxW = contentW - 20 - keyColW;
+                  let totalSpecH = 8;
+                  rawSpecs.forEach((sp, sIdx) => {
+                    const ls = wrapCanvasLines(ctx, sp.v, valMaxW, 2);
+                    const rh = Math.max(1, ls.length) * 15 + (sIdx < rawSpecs.length - 1 ? 8 : 4);
+                    specRows.push({ k: sp.k, lines: ls, rh, yOff: totalSpecH });
+                    totalSpecH += rh;
+                  });
+                  specBoxH = rawSpecs.length ? totalSpecH + 4 : 0;
+                  maxSpecBoxH = Math.max(maxSpecBoxH, specBoxH);
+                  metaH += specBoxH;
+                } else {
+                  metaH += 26;
+                }
+                metaH += 34; // Space for "配装清单" divider bar above slots
+
+                maxMetaH = Math.max(maxMetaH, metaH);
+                rowCards.push({ col, mIdx, m, mb, dSpec, bnLines, stats, specRows, specBoxH, filledCount });
+              }
+
+              const slotH = 48;
+              const rowCardH = maxMetaH + LOADOUT_SLOTS.length * slotH + 14;
+
+              if (!dryRun) {
+                rowCards.forEach(rc => {
+                  const mx = padX + rc.col * (cardW + gap);
+                  const my = curY;
+                  canvasRoundRect(ctx, mx, my, cardW, rowCardH, 10);
+                  ctx.fillStyle = th.card;
+                  ctx.fill();
+                  ctx.strokeStyle = th.border;
+                  ctx.lineWidth = 1;
+                  ctx.stroke();
+
+                  // 1) Header Row: Member Name left + Clean Tier/Custom Pill right
+                  ctx.fillStyle = th.title;
+                  ctx.font = `700 16.5px ${fontSans}`;
+                  ctx.fillText(LMemberName(rc.m.name), mx + innerPad, my + 28);
+
+                  const pillLabel = rc.dSpec ? (rc.dSpec.isCustom ? "DIY" : rc.dSpec.tier) : "";
+                  if (pillLabel) {
+                    ctx.font = `700 10.5px ${fontSans}`;
+                    const tw = Math.max(28, ctx.measureText(pillLabel).width + 14);
+                    canvasRoundRect(ctx, mx + cardW - innerPad - tw, my + 12, tw, 20, 5);
+                    ctx.fillStyle = th.accentSoft;
+                    ctx.fill();
+                    ctx.strokeStyle = th.border;
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                    ctx.fillStyle = th.accent;
+                    ctx.textAlign = "center";
+                    ctx.fillText(pillLabel, mx + cardW - innerPad - tw / 2, my + 26);
+                    ctx.textAlign = "left";
+                  }
+
+                  let ty = my + 47;
+                  if (rc.dSpec) {
+                    ctx.fillStyle = th.accent;
+                    ctx.font = `600 12.5px ${fontSans}`;
+                    rc.bnLines.forEach((ln, li) => ctx.fillText(ln, mx + innerPad, ty + li * 17));
+                    ty += rc.bnLines.length * 17 + 4;
+
+                    // Subtle rule separating header from stats/spec
+                    ctx.strokeStyle = th.hairline;
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(mx + innerPad, ty - 2);
+                    ctx.lineTo(mx + cardW - innerPad, ty - 2);
+                    ctx.stroke();
+                    ty += 6;
+
+                    // 2) 6-Stat Grid
+                    if (rc.stats.length === 6) {
+                      const bw = (contentW - 25) / 6;
+                      rc.stats.forEach((st, idx) => {
+                        const bx = mx + innerPad + idx * (bw + 5);
+                        const isHigh = st.val >= 16;
+                        canvasRoundRect(ctx, bx, ty, bw, 36, 5);
+                        ctx.fillStyle = isHigh ? th.accentSoft : th.inset;
+                        ctx.fill();
+                        ctx.strokeStyle = isHigh ? th.accent : th.border;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                        ctx.textAlign = "center";
+                        ctx.fillStyle = th.muted;
+                        ctx.font = `600 9.5px ${fontSans}`;
+                        ctx.fillText(st.label, bx + bw / 2, ty + 13);
+                        ctx.fillStyle = isHigh ? th.accent : th.title;
+                        ctx.font = `700 14px ${fontSans}`;
+                        ctx.fillText(String(st.val), bx + bw / 2, ty + 30);
+                        ctx.textAlign = "left";
+                      });
+                      ty += 44;
+                    }
+
+                    // 3) Structured Matte Key-Value Spec Table (row-locked bottom alignment)
+                    if (rc.specRows.length > 0) {
+                      const boxH = Math.max(rc.specBoxH, maxSpecBoxH, my + maxMetaH - 34 - ty);
+                      canvasRoundRect(ctx, mx + innerPad, ty, contentW, boxH, 7);
+                      ctx.fillStyle = th.chipBg;
+                      ctx.fill();
+                      ctx.strokeStyle = th.hairline;
+                      ctx.lineWidth = 1;
+                      ctx.stroke();
+
+                      rc.specRows.forEach((sp, rIdx) => {
+                        const syRow = ty + sp.yOff;
+                        ctx.fillStyle = th.muted;
+                        ctx.font = `600 11px ${fontSans}`;
+                        ctx.fillText(sp.k, mx + innerPad + 10, syRow + 12);
+
+                        ctx.fillStyle = th.body;
+                        ctx.font = `400 11px ${fontSans}`;
+                        sp.lines.forEach((ln, li) => ctx.fillText(ln, mx + innerPad + 10 + keyColW, syRow + 12 + li * 15));
+
+                        if (rIdx < rc.specRows.length - 1) {
+                          const divY = syRow + sp.rh - 3;
+                          ctx.strokeStyle = th.hairline;
+                          ctx.beginPath();
+                          ctx.moveTo(mx + innerPad + 10, divY);
+                          ctx.lineTo(mx + cardW - innerPad - 10, divY);
+                          ctx.stroke();
+                        }
+                      });
+                    }
+                  } else {
+                    ctx.fillStyle = th.muted;
+                    ctx.font = `400 12.5px ${fontSans}`;
+                    ctx.fillText(isEn ? "No build selected" : "未选择流派 BD", mx + innerPad, ty);
+                  }
+
+                  // 4) Row-locked Gear Section Header & Divider
+                  const slotsY = my + maxMetaH;
+                  ctx.strokeStyle = th.hairline;
+                  ctx.lineWidth = 1;
+                  ctx.beginPath();
+                  ctx.moveTo(mx + innerPad, slotsY - 24);
+                  ctx.lineTo(mx + cardW - innerPad, slotsY - 24);
+                  ctx.stroke();
+
+                  ctx.fillStyle = th.muted;
+                  ctx.font = `600 10.5px ${fontSans}`;
+                  ctx.fillText(isEn ? `GEAR · ${loadoutStage.value}` : `配装清单 · ${loadoutStage.value}`, mx + innerPad, slotsY - 9);
+                  ctx.textAlign = "right";
+                  ctx.fillText(`${rc.filledCount}/11`, mx + cardW - innerPad, slotsY - 9);
+                  ctx.textAlign = "left";
+
+                  // 5) 11 Matte Equipment Rows
+                  LOADOUT_SLOTS.forEach((sl, sIdx) => {
+                    const sy = slotsY + sIdx * slotH;
+                    const itemId = rc.m.slots ? rc.m.slots[sl.key] : "";
+                    const it = itemId ? getCatalogItem(itemId) : null;
+                    const itemObj = it ? {
+                      id: itemId, spr: it.spr, rarity: it.rarity || "Common",
+                      displayName: LItemName(it),
+                      owned: !!(it._own && (it._own.owned || it._manualDone))
+                    } : null;
+                    ctx.fillStyle = th.muted;
+                    ctx.font = `600 10.5px ${fontSans}`;
+                    ctx.fillText(LSlot(sl.label), mx + innerPad, sy + 25);
+                    drawSlotPill(ctx, mx + innerPad + 46, sy + 1, contentW - 46, 42, itemObj, rc.mb ? getEmptySlotReason(rc.mb.id, loadoutStage.value, sl.key) : (isEn ? "Empty" : "空槽"), "");
+                  });
+                });
+              }
+              curY += rowCardH + 14;
+            }
+          }
+
+          return curY + 14;
+        };
+
+        // Pass 1: Measure exact total height dynamically
+        const mCanvas = document.createElement("canvas");
+        mCanvas.width = 1680;
+        mCanvas.height = 100;
+        const finalH = Math.ceil(executeDraw(mCanvas, true));
+        const finalW = posterStudio.mode === "single" ? (isPortrait ? 1080 : 1600) : (isPortrait ? 1080 : 1680);
+
+        targetCanvas.width = finalW;
+        targetCanvas.height = finalH;
+        executeDraw(targetCanvas, false);
+        posterStudio.lastSizeLabel = `${finalW} × ${finalH} px`;
+        return targetCanvas;
+      }
+
+      async function downloadPosterPng() {
+        const off = document.createElement("canvas");
+        await renderPosterIntoCanvas(off, true);
+        const fname = posterStudio.mode === "single"
+          ? `BG3-${posterStudio.buildId || "build"}-${posterStudio.layout}.png`
+          : `BG3-4人成队-${loadoutStage.value.replace(/\s+/g, "")}-${posterStudio.layout}.png`;
+        try {
+          off.toBlob((blob) => {
+            if (blob) {
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement("a"); a.href = url; a.download = fname; a.click();
+              setTimeout(() => URL.revokeObjectURL(url), 5000);
+            }
+          }, "image/png");
+          message.success(t("toastPosterDownloaded", "已生成并下载高清一图流海报 PNG"));
+        } catch {
+          const fb = document.createElement("canvas");
+          await renderPosterIntoCanvas(fb, false);
+          fb.toBlob((blob) => {
+            if (blob) {
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement("a"); a.href = url; a.download = fname; a.click();
+              setTimeout(() => URL.revokeObjectURL(url), 5000);
+            }
+          }, "image/png");
+          message.info(t("toastPosterFileProtoTip", "本地 file:// 安全策略下已自动切换纯矢量徽章导出 PNG（启动本地服务可带真实装备图标）"));
+        }
+      }
+
+      async function copyPosterPng() {
+        try {
+          if (!navigator.clipboard || typeof ClipboardItem === "undefined") {
+            throw new Error("ClipboardItem unsupported");
+          }
+          const off = document.createElement("canvas");
+          await renderPosterIntoCanvas(off, true);
+          const blob = await new Promise(res => off.toBlob(res, "image/png"));
+          if (!blob) throw new Error("Blob failed");
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          message.success(t("toastPosterCopiedImg", "已复制高清海报图片！可直接 Ctrl+V 粘贴到小黑盒 / QQ / 微信"));
+        } catch (err) {
+          message.warning(t("toastPosterCopyFallback", "当前环境剪贴板写图受限，请直接点击「下载高清 PNG」分享"));
+        }
+      }
+
+      async function exportBuildInfographicPng(mIdx, buildId) {
+        openPosterStudio("single", mIdx, buildId);
+      }
+
+      async function exportPartyInfographicPng() {
+        openPosterStudio("party");
       }
 
       // === Sanitized Static HTML Progress Report Exporter ===
@@ -12933,12 +15211,16 @@
         activeAct, filterRegion, filterTag, filterTier, filterSlot,
         filterOwn, filterKeyword, expandedRegions, expandedVendors, allExpanded, importFileRef, importLoadoutFileRef,
         loadoutParty, loadoutStage, bdSheetOpen, tierGuideOpen, permaCalcMode, permaPlan,
+        bdGuideModal, openBdGuideModal, activeBdGuideBuild, activeBdGuidePerm, getBuildStageSlotItems, getEmptySlotReason, copyBuildGuideText, exportBuildInfographicPng, exportPartyInfographicPng,
+        posterPreviewCanvasRef, posterStudio, openPosterStudio, onPosterModeSwitch, schedulePosterPreview, downloadPosterPng, copyPosterPng,
+        CUSTOM_BUILD_ID, BD_STAT_KEYS, BD_QUICK_FEATS, BD_QUICK_ELIXIRS, BD_QUICK_SKILLS, bdCustOpen, LStatLabel,
+        toggleMemberCustomDrawer, resetMemberCustom, nudgeMemberStat, toggleMemberCustomFeat, toggleMemberCustomSkill, getMemberStatMeta, getMemberDisplaySpec, fillPartyFromOwnedInventory,
         buildsDb, teamPresetsList, buildSelectOptions, playableParty, getBuildById, getCatalogItem, getMemberPermSpec,
         setPermaSingleOwner, togglePermaMirror, togglePermaBoooal, persistPermaPlan,
         selectMemberBuild, onLoadoutStageChange, applyTeamPreset, autoMatchPartyBuilds,
         loadoutConflicts, loadoutSummary,
         isLoadoutSlotConflicted, loadoutItemStatus, getSlotFallbackOption, swapMemberSlot, clearMemberSlot, applyConflictSuggestion, autoResolveAllConflicts,
-        pickerSearchRef, slotPicker, openSlotPicker, pickSlotItem, pickerFilteredItems,
+        pickerSearchRef, slotPicker, slotPickerActOptions, openSlotPicker, pickSlotItem, pickerFilteredItems,
         permaAllocationList, bdMissingChecklist, jumpToCatalogBdMissing,
         persistLoadout, syncPartyNamesToLoadout, applyBuildPresetToLoadout, clearLoadout, exportLoadoutJson, triggerImportLoadout, onImportLoadoutFile, exportCleanHtmlReport,
         questGuidesDb, questFilter, questActFilter, questActOptions, questSearch, showQuestTech, expandedQuestSteps, toggleQuestSteps,
