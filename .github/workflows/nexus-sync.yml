@@ -1,0 +1,126 @@
+name: Sync Release to Nexus Mods
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to sync (e.g. v2.7.4; leave blank for latest release)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexus-sync-${{ github.event.release.tag_name || inputs.tag || 'latest' }}
+  cancel-in-progress: false
+
+jobs:
+  sync-nexus:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Nexus Mods configuration
+        env:
+          NEXUS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+          NEXUS_FILE_ID: ${{ vars.NEXUSMODS_FILE_ID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$NEXUS_API_KEY" ]; then
+            echo "::error::Missing repository secret NEXUSMODS_API_KEY (create at https://www.nexusmods.com/settings/api-keys)."
+            exit 1
+          fi
+          if [ -z "$NEXUS_FILE_ID" ]; then
+            echo "::error::Missing repository variable NEXUSMODS_FILE_ID (Numeric File ID from Nexus Mods -> Files -> Advanced / Manage Files)."
+            exit 1
+          fi
+
+      - name: Wait for Release zip asset and prepare metadata
+        id: prep
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${EVENT_TAG:-$INPUT_TAG}"
+          if [ -z "$TAG" ]; then
+            TAG="$(gh release list --repo "${{ github.repository }}" --limit 1 --json tagName --jq '.[0].tagName')"
+          fi
+          if [ -z "$TAG" ]; then
+            echo "::error::Could not determine release tag to sync."
+            exit 1
+          fi
+
+          ASSET_NAME=""
+          for i in $(seq 1 12); do
+            ASSET_NAME="$(gh release view "$TAG" --repo "${{ github.repository }}" --json assets --jq '[.assets[] | select((.name | endswith(".zip")) and (.state // "uploaded") == "uploaded")][0].name // ""')"
+            if [ -n "$ASSET_NAME" ]; then
+              break
+            fi
+            echo "Waiting for uploaded .zip asset on $TAG (attempt $i/12)..."
+            sleep 10
+          done
+
+          if [ -z "$ASSET_NAME" ]; then
+            echo "::error::No uploaded .zip asset found on GitHub Release $TAG after waiting 120s."
+            exit 1
+          fi
+
+          mkdir -p ./dist-zip
+          gh release download "$TAG" --repo "${{ github.repository }}" --pattern "$ASSET_NAME" --dir ./dist-zip --clobber
+          ZIP_PATH="./dist-zip/${ASSET_NAME}"
+          if [ ! -f "$ZIP_PATH" ]; then
+            echo "::error::Downloaded asset not found at $ZIP_PATH"
+            exit 1
+          fi
+
+          gh release view "$TAG" --repo "${{ github.repository }}" --json body --jq '.body // ""' > ./release_body.md
+
+          TAG="$TAG" ZIP_PATH="$ZIP_PATH" python3 - <<'PY'
+          import os, re, uuid
+
+          tag = os.environ["TAG"].strip()
+          version = tag.lstrip("vV")
+          zip_path = os.environ["ZIP_PATH"]
+
+          with open("./release_body.md", "r", encoding="utf-8") as f:
+              body = f.read().strip()
+
+          # Prefer the English Highlights block for Nexus Mods if present
+          m = re.search(r"(?:^|\n)###\s+Highlights\s*\(English\)\s*\n+(.+)$", body, flags=re.S)
+          changelog = m.group(1).strip() if m else body
+          if not changelog:
+              changelog = f"Synced release {tag} from GitHub."
+
+          def write_output(name: str, value: str) -> None:
+              delim = f"EOF_{uuid.uuid4().hex}"
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                  out.write(f"{name}<<{delim}\n{value}\n{delim}\n")
+
+          write_output("tag", tag)
+          write_output("version", version)
+          write_output("zip_path", zip_path)
+          write_output("changelog", changelog)
+          PY
+
+      - name: Upload Release Zip to Nexus Mods
+        uses: Nexus-Mods/upload-action@v1.0.0-beta.11
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          mod_id: ${{ vars.NEXUSMODS_MOD_ID || '27175' }}
+          file_id: ${{ vars.NEXUSMODS_FILE_ID }}
+          filename: ${{ steps.prep.outputs.zip_path }}
+          version: ${{ steps.prep.outputs.version }}
+          display_name: 'BG3 Save Companion (Windows)'
+          description: 'All-in-one offline Windows package (Web UI + local LSLib save parser + EN/ZH launchers). Unzip and run Launch_BG3_Save_Companion.bat.'
+          category: 'main'
+          archive_existing_version: 'true'
+          primary_mod_manager_download: 'false'
+          allow_mod_manager_download: 'false'
+          show_requirements_pop_up: 'false'
+          update_mod_version: 'true'
+          changelog: ${{ steps.prep.outputs.changelog }}
