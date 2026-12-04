@@ -240,6 +240,8 @@ Write-Host "============================================================" -Foreg
 Write-Host " BG3 读档查漏助手 / BG3 Save Companion 已启动" -ForegroundColor Green
 Write-Host " 访问地址: $prefix" -ForegroundColor Cyan
 Write-Host " 只读模式: 绝不修改任何游戏存档 (.lsv) 或游戏文件" -ForegroundColor Gray
+Write-Host " 游戏内浮窗: 不想切屏可在游戏内按 Shift+Tab 打开 Steam 浏览器访问上述地址并点图钉 Pin" -ForegroundColor DarkGray
+Write-Host " In-Game Pin: Press Shift+Tab in Steam, open the URL above, and click Pin (no Alt-Tab needed)" -ForegroundColor DarkGray
 Write-Host " 按 Ctrl+C 或关闭此窗口即可停止服务" -ForegroundColor Gray
 Write-Host "============================================================" -ForegroundColor Yellow
 

@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v2.7.6-C9A45C?style=flat-square" alt="Release v2.7.6" />
+    <img src="https://img.shields.io/badge/Release-v2.7.7-C9A45C?style=flat-square" alt="Release v2.7.7" />
   </a>
   <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
@@ -174,6 +174,13 @@ Wikis and community guides are invaluable for looking up full game mechanics; du
 <summary><strong>3. I pressed F5 in-game, why didn't the page switch automatically?</strong></summary>
 
 Make sure the top badge says `Local Server Connected` and you have the **newest** save selected. By design, `F5` auto-follow stays silent when you're inspecting an older historical save so it never interrupts your comparison — switch back to the latest save or click **`Reparse`** to refresh manually.
+
+</details>
+
+<details>
+<summary><strong>4. Can I view the companion in-game without Alt-Tabbing?</strong></summary>
+
+Yes — for Steam players, press **`Shift + Tab`** in-game, open Steam's built-in **Web Browser**, enter the local URL printed in the launcher console (e.g., `http://127.0.0.1:18333/` or the online demo), click the **Pin** icon in the top-right corner, and adjust the opacity slider. Closing `Shift + Tab` keeps the live interactive workbench pinned semi-transparently over BG3 (even on Vulkan / fullscreen, with zero game-process injection and live `F5` auto-refresh). Non-Steam players can use **Windowed** mode side-by-side or a second monitor.
 
 </details>
 

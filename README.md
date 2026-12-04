@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v2.7.6-C9A45C?style=flat-square" alt="Release v2.7.6" />
+    <img src="https://img.shields.io/badge/Release-v2.7.7-C9A45C?style=flat-square" alt="Release v2.7.7" />
   </a>
   <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
@@ -174,6 +174,13 @@
 <summary><strong>3. 游戏内按了 F5 快速保存，但是页面没刷新？</strong></summary>
 
 请先确认顶部状态栏显示绿色 `本地服务已连接`（Local Server Connected），且当前选中的是列表里**最新的一份存档**。为了避免你在查看历史旧档对比差异时被打断，当选中的不是最新档时，`F5 自动跟进` 会暂停切换，你可切回最新档或点击 `⚡ 重解析`。
+
+</details>
+
+<details>
+<summary><strong>4. 不想来回切屏，如何在游戏内直接悬浮查看？</strong></summary>
+
+Steam 玩家无需安装任何第三方注入工具：进游戏后按 **`Shift + Tab`** 打开 Steam 内置网页浏览器，直接访问工作台地址（如本地启动黑框里显示的 `http://127.0.0.1:18333/` 或线上演示版），点击浏览器窗口右上角的 **图钉（Pin）** 并拖动透明度滑块，再按 `Shift + Tab` 关掉覆盖层即可半透明钉在游戏画面里边打边看（按 `F5` 保存同样实时刷新）。非 Steam 玩家建议游戏内开启「窗口化」并留出侧边栏，或搭配副屏对照。
 
 </details>
 

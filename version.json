@@ -1,20 +1,28 @@
 {
-    "version":  "2.7.6",
-    "tag":  "v2.7.6",
+    "version":  "2.7.7",
+    "tag":  "v2.7.7",
     "releasedAt":  "2026-12-04",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "中英文 README 文档全面同步 \u0026 Nexus Mods 入口上线",
-    "titleEn":  "Synced ZH/EN READMEs with latest features and Nexus Mods links",
+    "title":  "补充游戏内悬浮查看指南（Steam 图钉用法）",
+    "titleEn":  "Added Steam Overlay Pin tip to launcher console and FAQ",
     "highlights":  [
-                       "更新中英文项目首页 README.md 与 README.en.md：同步补充 Nexus Mods (#27175) 徽章与直达下载链接、英文一键启动脚本说明，补齐原版机制百科弹窗、38 项词条浮窗、跨幕任务阶段识别、Boss 战术档案及 2x HD 高清一图流海报导出等近期功能介绍，并统一英文端 BD 数量与徽章版本为最新状态。"
+                       "在双语 README 常见问题 FAQ 与本地服务启动终端提示中新增「Steam 内置浏览器图钉（Shift + Tab）」游戏内悬浮查看说明（非 Steam 玩家推荐使用窗口化或副屏对照），前端界面保持极简无弹窗。"
                    ],
     "highlightsEn":  [
-                         "Updated README.md and README.en.md: added the Nexus Mods (#27175) badge and direct download links, documented Launch_BG3_Save_Companion.bat alongside the Chinese launcher, highlighted recent v2.6–v2.7 features (Mechanics Compendium, 38 interactive condition tooltips, step-aware quest tracking, Encounter Dossiers, editable 6-stat/feat planner, and 2x HD poster export), and aligned the English BD count (24 builds) and release badges."
+                         "Added a lightweight in-game overlay tip in the launcher console banner and FAQ #4 of both README.md and README.en.md explaining how Steam players can pin the workbench via Shift + Tab (plus windowed/dual-monitor guidance for non-Steam players) without altering the clean web UI."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.7.6",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.7.6/bg3-save-workbench-v2.7.6-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.7.7",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.7.7/bg3-save-workbench-v2.7.7-win.zip",
     "history":  [
+                    {
+                        "version":  "2.7.7",
+                        "date":  "2026-12-04",
+                        "title":  "补充游戏内悬浮查看指南（Steam 图钉用法）",
+                        "titleEn":  "Added Steam Overlay Pin tip to launcher console and FAQ",
+                        "summary":  "在双语 README FAQ 与启动黑框中补充 Steam Shift+Tab 图钉悬浮查看说明，前端保持零弹窗改动。",
+                        "summaryEn":  "Added Steam Shift+Tab browser Pin tip to README FAQ and launcher console without adding web UI clutter."
+                    },
                     {
                         "version":  "2.7.6",
                         "date":  "2026-12-04",
@@ -340,17 +348,17 @@
                   {
                       "path":  "index.html",
                       "size":  872312,
-                      "sha256":  "12b44d95f76c431837047574f80e4b2a034ccf4401a01262466d48ccac8b79f4"
+                      "sha256":  "cbb483f0f67e7078ba78917bf8efd4edae232567a0c77d837eea1d437face2e9"
                   },
                   {
                       "path":  "README.md",
-                      "size":  16412,
-                      "sha256":  "f3c44f76d8eef500c5d101e9ac2b537952654cafc0065ccf410af769e528f074"
+                      "size":  17080,
+                      "sha256":  "82eb4f78124ef7d0e6dfd4456bd983096e86b4deb13126b6a752f26c420b347d"
                   },
                   {
                       "path":  "README.en.md",
-                      "size":  15584,
-                      "sha256":  "6d4cbbd42f451e21f179699184a5007e0959fd4a7b0653ac0d01015f8884791a"
+                      "size":  16249,
+                      "sha256":  "6b6969b79fd016b1c8f011b036957a633cd3608d238e6bbcd6570cbce549c238"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
@@ -359,8 +367,8 @@
                   },
                   {
                       "path":  "bin/server.ps1",
-                      "size":  52943,
-                      "sha256":  "f0f46776a5440136957cd225095a74bb619cfb37d41568279d04cc95a24743a9"
+                      "size":  53231,
+                      "sha256":  "f82a2bd1a57810ef3ef74e5cb384183eb4a29c4423deb4bf35af9fea2685b13b"
                   },
                   {
                       "path":  "data/achievements.js",
