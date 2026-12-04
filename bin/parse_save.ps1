@@ -458,13 +458,46 @@ function Build-StoryRomanceSummary {
     $exclSet = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_ExclusiveMoment")) { if ($r -and $r[0]) { $exclSet[[string]$r[0]] = $true } }
     $crdByNight = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_CRD")) { if ($r -and $r.Count -ge 2) { $n = [string]$r[0]; if (-not $crdByNight.ContainsKey($n)) { $crdByNight[$n] = @() }; $crdByNight[$n] += [string]$r[1] } }
     $romSpkByNight = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_RomanceNight")) { if ($r -and $r.Count -ge 2) { $n = [string]$r[0]; if (-not $romSpkByNight.ContainsKey($n)) { $romSpkByNight[$n] = @() }; $romSpkByNight[$n] += [string]$r[1] } }
+    $sleepIndivByNight = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_SleepIndividualDialogs")) { if ($r -and $r.Count -ge 2) { $n = [string]$r[0]; if (-not $sleepIndivByNight.ContainsKey($n)) { $sleepIndivByNight[$n] = @() }; $sleepIndivByNight[$n] += [string]$r[1] } }
     $cfmSet = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_CFM")) { if ($r -and $r[0]) { $cfmSet[[string]$r[0]] = $true } }
     $ivbSet = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_IVB")) { if ($r -and $r[0]) { $ivbSet[[string]$r[0]] = $true } }
     $scoSet = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_SCO")) { if ($r -and $r[0]) { $scoSet[[string]$r[0]] = $true } }
+    $cachedSleepExclSet = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_CachedSleepExclusiveDialogs")) { if ($r -and $r[0]) { $cachedSleepExclSet[[string]$r[0]] = $true } }
     $mCfmSet = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_MorningCFM")) { if ($r -and $r[0]) { $mCfmSet[[string]$r[0]] = $true } }
     $mIvbSet = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_MorningIVB")) { if ($r -and $r[0]) { $mIvbSet[[string]$r[0]] = $true } }
     $avDreamSet = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_AvatarDream")) { if ($r -and $r[0]) { $avDreamSet[[string]$r[0]] = $true } }
     $soloDreamMap = @{}; foreach ($r in (Get-DbRows $dbs "DB_CampNight_SoloDream")) { if ($r -and $r.Count -ge 2) { $soloDreamMap[[string]$r[0]] = [string]$r[1] } }
+
+    # Dynamic Origin/Role pseudo-flags are populated lazily by GLO_CampNights when entering camp; evaluate from live state too
+    $originGuidByPrefix = @{
+        "SHADOWHEART" = "S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679"
+        "LAEZEL"      = "S_Player_Laezel_58a69333-40bf-8358-1d17-fff240d7fb12"
+        "ASTARION"    = "S_Player_Astarion_c7c13742-bacd-460a-8f65-f864fe41f255"
+        "GALE"        = "S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604"
+        "WYLL"        = "S_Player_Wyll_c774d764-4a17-48dc-b470-32ace9ce447d"
+        "KARLACH"     = "S_Player_Karlach_2c76687d-93a2-477b-8b18-8a14b549304c"
+        "HALSIN"      = "S_GLO_Halsin_7628bc0e-52b8-42a7-856a-13a6fd413323"
+        "MINTHARA"    = "S_GOB_DrowCommander_25721313-0c15-4935-8176-9f134385451b"
+        "JAHEIRA"     = "S_Player_Jaheira_91b6b200-7d00-4d62-8dc9-99e8339dfa1a"
+        "MINSC"       = "S_Player_Minsc_0de603c5-42e2-4811-9dad-f652de080eba"
+    }
+    $evalCampFlag = {
+        param([string]$fl)
+        if ($globalFlags.ContainsKey($fl)) { return $true }
+        if ($fl -match '^DARKURGE_[0-9a-f-]+$') { return [bool]$isDarkUrge }
+        if ($fl -match '^(SHADOWHEART|LAEZEL|ASTARION|GALE|WYLL|KARLACH|HALSIN|MINTHARA|JAHEIRA|MINSC)(COMPANION|AVATAR|CAMP|PARTY)?_[0-9a-f-]+$') {
+            $og = $originGuidByPrefix[$Matches[1]]
+            $sfx = if ($Matches[2]) { $Matches[2] } else { "" }
+            switch ($sfx) {
+                "COMPANION" { return ($campTonight.ContainsKey($og) -and (-not $avatars.ContainsKey($og))) }
+                "AVATAR"    { return ($avatars.ContainsKey($og) -and (-not $deadSet.ContainsKey($og))) }
+                "PARTY"     { return ($partySet.ContainsKey($og) -and (-not $deadSet.ContainsKey($og))) }
+                "CAMP"      { return ($inCampSet.ContainsKey($og) -and (-not $partySet.ContainsKey($og)) -and (-not $deadSet.ContainsKey($og))) }
+                default     { return $campTonight.ContainsKey($og) }
+            }
+        }
+        return $false
+    }
 
     # Deduplicate DB_CampNight keeping highest priority
     $candById = @{}
@@ -499,7 +532,7 @@ function Build-StoryRomanceSummary {
             $anyRowOk = $false
             foreach ($flist in $reqsByNight[$nid]) {
                 $rowOk = $true
-                foreach ($fl in $flist) { if (-not $globalFlags.ContainsKey($fl)) { $rowOk = $false; break } }
+                foreach ($fl in $flist) { if (-not (& $evalCampFlag $fl)) { $rowOk = $false; break } }
                 if ($rowOk) { $anyRowOk = $true; break }
             }
             if (-not $anyRowOk) { continue }
@@ -583,13 +616,23 @@ function Build-StoryRomanceSummary {
             if ($crdByNight.ContainsKey($nid)) { foreach ($s in $crdByNight[$nid]) { if ($campTonight.ContainsKey($s)) { $needEvening += $s } } }
             if ($cfmSet.ContainsKey($nid) -or $ivbSet.ContainsKey($nid)) { $needEvening += "__CAMPFIRE__" }
             if ($romSpkByNight.ContainsKey($nid)) { foreach ($s in $romSpkByNight[$nid]) { if ($campTonight.ContainsKey($s)) { $needSleep += $s } } }
+            if ($sleepIndivByNight.ContainsKey($nid)) { foreach ($s in $sleepIndivByNight[$nid]) { if ($campTonight.ContainsKey($s)) { $needSleep += $s } } }
             if ($soloDreamMap.ContainsKey($nid)) { $needSleep += $soloDreamMap[$nid] }
-            if ($scoSet.ContainsKey($nid) -or $avDreamSet.ContainsKey($nid)) { $needSleep += "__SLEEP_GLOBAL__" }
+            $isSleepGlobalExcl = $scoSet.ContainsKey($nid) -or $avDreamSet.ContainsKey($nid) -or $cachedSleepExclSet.ContainsKey($nid)
+            if ($isSleepGlobalExcl) { $needSleep += "__SLEEP_GLOBAL__" }
             if ($mCfmSet.ContainsKey($nid) -or $mIvbSet.ContainsKey($nid)) { $needMorning += "__MORNING_GLOBAL__" }
 
             $conflict = $false
             foreach ($s in $needEvening) { if ($resEvening.ContainsKey($s)) { $conflict = $true; break } }
-            if (-not $conflict) { foreach ($s in $needSleep) { if ($resSleep.ContainsKey($s)) { $conflict = $true; break } } }
+            if (-not $conflict) {
+                if ($isSleepGlobalExcl -and $resSleep.Count -gt 0) {
+                    $conflict = $true
+                } elseif ($needSleep.Count -gt 0 -and $resSleep.ContainsKey("__SLEEP_GLOBAL__")) {
+                    $conflict = $true
+                } else {
+                    foreach ($s in $needSleep) { if ($resSleep.ContainsKey($s)) { $conflict = $true; break } }
+                }
+            }
             if (-not $conflict) { foreach ($s in $needMorning) { if ($resMorning.ContainsKey($s)) { $conflict = $true; break } } }
 
             if ($conflict) {
@@ -1069,7 +1112,7 @@ function Parse-SingleSave {
     if ((-not $ForceParse) -and (Test-Path $parsedJsonPath)) {
         try {
             $cachedObj = [System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json
-            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 23) {
+            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 24) {
                 return $cachedObj
             }
         } catch {}
@@ -2138,7 +2181,7 @@ function Parse-SingleSave {
     $honourIntact = $isHonourRule -and (-not $disabledSingleSave) -and (-not $hasDishonor)
 
     $result = [ordered]@{
-        schemaVersion = 23
+        schemaVersion = 24
         hasEquippedDetection = $hasEquippedDetection
         cacheKey = $key
         saveName = $saveInfo."Save Name"

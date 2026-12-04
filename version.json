@@ -1,20 +1,28 @@
 {
-    "version":  "2.7.7",
-    "tag":  "v2.7.7",
-    "releasedAt":  "2026-12-04",
+    "version":  "2.7.8",
+    "tag":  "v2.7.8",
+    "releasedAt":  "2026-12-05",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "补充游戏内悬浮查看指南（Steam 图钉用法）",
-    "titleEn":  "Added Steam Overlay Pin tip to launcher console and FAQ",
+    "title":  "修复邪念管家等长休队列预测偏差 \u0026 补充神像窃取技巧",
+    "titleEn":  "Fix Dark Urge Butler Camp-Night Queue \u0026 Update Idol Theft Tip",
     "highlights":  [
-                       "在双语 README 常见问题 FAQ 与本地服务启动终端提示中新增「Steam 内置浏览器图钉（Shift + Tab）」游戏内悬浮查看说明（非 Steam 玩家推荐使用窗口化或副屏对照），前端界面保持极简无弹窗。"
+                       "修复长休队列预测在野外存档时漏判邪念管家及夜间入睡阶段冲突判定不准的问题，并补充「偷走神像」先触发一次警告再隐身窃取的实操技巧。"
                    ],
     "highlightsEn":  [
-                         "Added a lightweight in-game overlay tip in the launcher console banner and FAQ #4 of both README.md and README.en.md explaining how Steam players can pin the workbench via Shift + Tab (plus windowed/dual-monitor guidance for non-Steam players) without altering the clean web UI."
+                         "Fixed camp-night queue prediction missing the Dark Urge butler scene on out-of-camp saves and refined sleep-phase conflict checks (e.g. butler vs. companion romance/owlbear scenes), plus added the touch-once-before-stealth tip for stealing the Idol of Silvanus."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.7.7",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.7.7/bg3-save-workbench-v2.7.7-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.7.8",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.7.8/bg3-save-workbench-v2.7.8-win.zip",
     "history":  [
+                    {
+                        "version":  "2.7.8",
+                        "date":  "2026-12-05",
+                        "title":  "修复邪念管家等长休队列预测偏差 \u0026 补充神像窃取技巧",
+                        "titleEn":  "Fix Dark Urge Butler Camp-Night Queue \u0026 Update Idol Theft Tip",
+                        "summary":  "修复邪念管家等长休队列预测偏差 \u0026 补充神像窃取技巧",
+                        "summaryEn":  "Fix Dark Urge Butler Camp-Night Queue \u0026 Update Idol Theft Tip"
+                    },
                     {
                         "version":  "2.7.7",
                         "date":  "2026-12-04",
@@ -348,27 +356,27 @@
                   {
                       "path":  "index.html",
                       "size":  872312,
-                      "sha256":  "cbb483f0f67e7078ba78917bf8efd4edae232567a0c77d837eea1d437face2e9"
+                      "sha256":  "d237145cf7e131425cb17d1d73b93fca9b725cf890d9b7629d01529820870887"
                   },
                   {
                       "path":  "README.md",
                       "size":  17080,
-                      "sha256":  "82eb4f78124ef7d0e6dfd4456bd983096e86b4deb13126b6a752f26c420b347d"
+                      "sha256":  "8ca7ea2bf550d369fcd99300ef68cd67dd617975d27629e19aa51c1bf5873399"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  16249,
-                      "sha256":  "6b6969b79fd016b1c8f011b036957a633cd3608d238e6bbcd6570cbce549c238"
+                      "sha256":  "eba6d145d1cac82fb971be984755ed3b292c1ccb9d1a6a36e2fabb8d8e6cdc51"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
-                      "size":  112217,
-                      "sha256":  "6a258534e9312320555a98a0cdb77d8d904d282ecf423981ac65d98297e946a1"
+                      "size":  115258,
+                      "sha256":  "3a050f12201615afd0ccb83502f5ca94350fa5ffe4792abb76203450225b0922"
                   },
                   {
                       "path":  "bin/server.ps1",
                       "size":  53231,
-                      "sha256":  "f82a2bd1a57810ef3ef74e5cb384183eb4a29c4423deb4bf35af9fea2685b13b"
+                      "sha256":  "b25ac6920948f9e76b6c4ca387a09f2c0e13b0b088a69b3214654181640b9f3a"
                   },
                   {
                       "path":  "data/achievements.js",
@@ -392,8 +400,8 @@
                   },
                   {
                       "path":  "data/catalog.js",
-                      "size":  459049,
-                      "sha256":  "8326aeb86b766e1b5fd8e8c1910367bf5763595532c386c714fa1728e7c27ee6"
+                      "size":  459079,
+                      "sha256":  "051577cc23537532c7646ef243d42892bef8a772661b4bbcc2e3d125ea908527"
                   },
                   {
                       "path":  "data/demo_snapshot.js",
@@ -407,28 +415,28 @@
                   },
                   {
                       "path":  "data/guide_checklist.js",
-                      "size":  168556,
-                      "sha256":  "fba68b046bfe24255b670338213fcacab325252213c6f084a5d744cfa0bd5378"
+                      "size":  168613,
+                      "sha256":  "56fe7db028a923a5ab07257a2cd4c9983bbf7fd378c5045d155b6a9896eca58a"
                   },
                   {
                       "path":  "data/guide_checklist.json",
-                      "size":  168522,
-                      "sha256":  "9a44adc041598f9d06c27f7f5e9797f4f19447d3afe2c2062bbedab2d6b9555c"
+                      "size":  168579,
+                      "sha256":  "72468434d4b89e682460210044d9c10cadc9ec0d2392d6944eb7e81acc3f57e9"
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  780882,
-                      "sha256":  "7e775b9fdc648ba436d2ac63417063a8b1c6f3e9693798811ffd92ebafa44349"
+                      "size":  781140,
+                      "sha256":  "bca145b29c02130b64e78aebe6e73fe1a13ddf2c72d4767c39302288627845e3"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  780856,
-                      "sha256":  "139ffe5b4307203570d55c58b106a5a9d21ac479d9051e00dabcad22d86e9526"
+                      "size":  781114,
+                      "sha256":  "7c56750e7905a2c727e41888596ff1101e22485de83ecdac749e5a07191f89e4"
                   },
                   {
                       "path":  "data/item_catalog.json",
-                      "size":  459023,
-                      "sha256":  "1eb495d91faf563f0c56ce8277f47d09198e29e6569c3db4ae7fbba2f2960904"
+                      "size":  459053,
+                      "sha256":  "61fd0679885b36ef35f75f75cfee69bfda8e4f9ebd145f3ce88b686830059d6f"
                   },
                   {
                       "path":  "data/items_sprite.jpg",
@@ -447,13 +455,13 @@
                   },
                   {
                       "path":  "data/quest_guides.js",
-                      "size":  151272,
-                      "sha256":  "b9531a918b40051197bd3cd1df82e54fc3a5f4dd81d07e5ae4ee9207148be4a2"
+                      "size":  151422,
+                      "sha256":  "641536c7e0d2419e729f13c3c0f81cdf688d71ab3177c187aa1aaed2919bb12c"
                   },
                   {
                       "path":  "data/quest_guides.json",
-                      "size":  151241,
-                      "sha256":  "0be1a98b78907e2791f13bfd3d96cd160a829b68a5763d34e323fea9df1ec295"
+                      "size":  151391,
+                      "sha256":  "f197b4240116f3d22740ecada5c1f156a231907de025d8917767ab6a6ecc5ea5"
                   },
                   {
                       "path":  "data/story_romance.js",

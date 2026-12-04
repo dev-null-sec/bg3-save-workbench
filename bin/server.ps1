@@ -188,7 +188,7 @@ function Get-LatestSaveWatchState {
                         $buf = New-Object char[] 512
                         $nRead = $sr.Read($buf, 0, 512)
                         $head = -join $buf[0..([Math]::Max(0, $nRead - 1))]
-                        if ($head -match '"schemaVersion"\s*:\s*(\d+)' -and [int]$Matches[1] -ge 22) {
+                        if ($head -match '"schemaVersion"\s*:\s*(\d+)' -and [int]$Matches[1] -ge 24) {
                             $cached = $true
                         }
                     } finally { $sr.Dispose() }

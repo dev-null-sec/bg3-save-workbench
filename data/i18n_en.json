@@ -1840,7 +1840,7 @@
         "reward": "Ring of Protection (+1 AC & +1 All Saves, BiS all game) + prevents Druid/Tiefling slaughter",
         "name": "Grove Chain: Expose Kagha First, Then Steal Idol for Mol",
         "act": "Act 1",
-        "warn": "NEVER steal the Idol while the Rite of Thorns is active! Expose Kagha via the Shadow Druid note in the swamp first, then steal using Fog Cloud/Stealth before the Tiefling party."
+        "warn": "NEVER steal the Idol while the Rite of Thorns is active! Expose Kagha via the Shadow Druid note in the swamp first; before stealing, touch the Idol once to trigger the warning, then cast Invisibility/Stealth to steal it cleanly before the Tiefling party."
       },
       "ms_alfira_bard": {
         "where": "Emerald Grove Overlook -> Before crossing Blighted Village Bridge",
@@ -6410,9 +6410,9 @@
         "act": "Act 1",
         "region": "Emerald Grove",
         "trigger": "Talk to Mol in the Tiefling Hideout (must first save Mirkon on the beach or Arabella from Kagha)",
-        "nextHint": "Complete 'Investigate Kagha' first to stop the ritual -> steal the Idol with Invisibility or Fog Cloud -> turn it in to Mol for the Ring of Protection.",
+        "nextHint": "Complete 'Investigate Kagha' first to stop the ritual -> touch the Idol once to trigger the warning, then steal with Invisibility/Stealth -> turn it in to Mol for the Ring of Protection.",
         "cutoff": "Before the Tiefling party and departure",
-        "tip": "NEVER steal the Idol while the Rite of Thorns is still active, or the Druids will immediately slaughter the tieflings! Finish 'Investigate Kagha' first (and turn it in before killing the goblin leaders), then snatch the Idol under Fog Cloud/Invisibility and fast-travel away to deliver it to Mol for **Ring of Protection**.",
+        "tip": "NEVER steal the Idol while the Rite of Thorns is still active, or the Druids will immediately slaughter the tieflings! Finish 'Investigate Kagha' first (and turn it in before killing the goblin leaders); before stealing the Idol, touch it once to trigger the warning dialogue, then cast Invisibility or Fog Cloud to steal it cleanly and fast-travel away to deliver it to Mol for **Ring of Protection**.",
         "perma": ""
       },
       "DEN_HarpyMeal": {
@@ -8128,7 +8128,7 @@
     "MAG_PHB_Ring_Of_Protection": {
       "effect": "+1 Armour Class; +1 to all Saving Throws.",
       "desc": "Delicate ward motifs—bucklers, wards, crests, roundels, targes, and buffers—are finely etched into the band.",
-      "source": "Act 1 · Emerald Grove: Reward from Mol for \"Steal the Sacred Idol\" (⚠️ Sequence Trap: expose Kagha to stop the rite BEFORE stealing the idol, and turn it in BEFORE the tiefling party)",
+      "source": "Act 1 · Emerald Grove: Reward from Mol for \"Steal the Sacred Idol\" (⚠️ Sequence Trap: expose Kagha to stop the rite first; touch the idol once to trigger the warning, then use Invisibility to steal it safely, and turn it in BEFORE the tiefling party)",
       "tierNote": ""
     },
     "UNI_DarkUrge_Bhaal_Cloak": {
