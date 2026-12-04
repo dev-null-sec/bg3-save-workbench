@@ -39,16 +39,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.7.2"></script>
-  <script src="data/guide_checklist.js?v=2.7.2"></script>
-  <script src="data/builds_db.js?v=2.7.2"></script>
-  <script src="data/quest_guides.js?v=2.7.2"></script>
-  <script src="data/achievements.js?v=2.7.2"></script>
-  <script src="data/maps_meta.js?v=2.7.2"></script>
-  <script src="data/story_romance.js?v=2.7.2"></script>
-  <script src="data/i18n_en.js?v=2.7.2"></script>
-  <script src="data/version.js?v=2.7.2"></script>
-  <script src="data/demo_snapshot.js?v=2.7.2"></script>
+  <script src="data/catalog.js?v=2.7.3"></script>
+  <script src="data/guide_checklist.js?v=2.7.3"></script>
+  <script src="data/builds_db.js?v=2.7.3"></script>
+  <script src="data/quest_guides.js?v=2.7.3"></script>
+  <script src="data/achievements.js?v=2.7.3"></script>
+  <script src="data/maps_meta.js?v=2.7.3"></script>
+  <script src="data/story_romance.js?v=2.7.3"></script>
+  <script src="data/i18n_en.js?v=2.7.3"></script>
+  <script src="data/version.js?v=2.7.3"></script>
+  <script src="data/demo_snapshot.js?v=2.7.3"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -718,7 +718,7 @@
     .spell-floating-pop {
       position: fixed;
       z-index: 3000;
-      width: 310px;
+      width: 330px;
       max-width: calc(100vw - 24px);
       background: #141827;
       border: 1px solid rgba(167, 139, 250, 0.58);
@@ -729,7 +729,7 @@
       animation: panelFadeIn 0.13s ease-out;
     }
     .spell-pop-hd {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px 8px; flex-wrap: wrap;
       margin-bottom: 5px; padding-bottom: 5px;
       border-bottom: 1px solid rgba(167, 139, 250, 0.2);
     }
@@ -771,7 +771,7 @@
     }
     .gate-miss-btn:active { transform: translateY(0) scale(0.97); }
     .sandbox-slot-row {
-      display: grid; grid-template-columns: 62px 28px 1fr; gap: 7px; align-items: center;
+      display: grid; grid-template-columns: 62px 28px minmax(0, 1fr); gap: 7px; align-items: center;
       padding: 5px 7px; border-radius: 6px; margin-bottom: 5px;
       background: rgba(255, 255, 255, 0.022);
       border: 1px solid rgba(255, 255, 255, 0.055);
@@ -798,11 +798,15 @@
     .mini-icon-box.rarity-box-Rare { border-color: rgba(96, 165, 250, 0.78); }
     .mini-icon-box.rarity-box-Uncommon { border-color: rgba(74, 222, 128, 0.72); }
     .mini-icon-img { width: 24px; height: 24px; display: block; background-repeat: no-repeat; }
+    .bd-toolbar-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; width: 100%; min-width: 0; }
+    .bd-stage-rg { display: inline-flex !important; max-width: 100%; }
+    .bd-perma-rg { display: inline-flex !important; max-width: 100%; }
+    .bd-preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 8px; }
     .bd-preset-chip {
       display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px;
       padding: 7px 11px; border-radius: 7px; cursor: pointer; text-align: left;
       background: #141925; border: 1px solid rgba(255, 255, 255, 0.09);
-      color: #e2e8f0; transition: all 0.16s ease; min-width: 175px; flex: 1;
+      color: #e2e8f0; transition: all 0.16s ease; min-width: 0; width: 100%;
     }
     .bd-preset-chip:hover {
       border-color: rgba(212, 167, 84, 0.65);
@@ -1168,7 +1172,7 @@
     .bd-op-cls { font-size: 12px; font-weight: 700; color: var(--tx-title); }
     .bd-op-pick { font-size: 11.5px; line-height: 1.5; color: var(--tx-sub); }
     .bd-op-warn { background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.28); border-left: 3px solid #f59e0b; border-radius: 0 7px 7px 0; padding: 8px 10px; font-size: 11.5px; line-height: 1.55; color: var(--tx-body); }
-    .bd-op-stage-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 11.5px; }
+    .bd-op-stage-tbl { width: 100%; min-width: 620px; border-collapse: collapse; table-layout: fixed; font-size: 11.5px; }
     .bd-op-stage-tbl th { position: sticky; top: 0; z-index: 2; background: var(--bg-card); padding: 8px 8px; text-align: left; font-size: 11.5px; font-weight: 700; color: var(--tx-gold-hi); border-bottom: 2px solid var(--bd-soft); }
     .bd-op-stage-tbl td { padding: 6px 6px; border-bottom: 1px solid var(--bd-soft); vertical-align: top; }
     .bd-op-stage-tbl tr:hover td { background: rgba(255, 255, 255, 0.02); }
@@ -1228,11 +1232,11 @@
     .poster-canvas-frame { width: 100%; display: flex; justify-content: center; }
     .poster-canvas-frame canvas { max-width: 100%; height: auto !important; border-radius: 8px; box-shadow: 0 12px 38px rgba(0, 0, 0, 0.55); }
     @media (max-width: 900px) {
-      .poster-studio-shell { grid-template-columns: 1fr; height: min(80dvh, 720px); max-height: 80dvh; overflow-y: auto; }
-      .poster-studio-ctrl, .poster-studio-stage { height: auto; overflow: visible; border-right: none; }
+      .poster-studio-shell { display: flex; flex-direction: column; height: min(82dvh, 740px); max-height: 82dvh; overflow-y: auto; }
+      .poster-studio-ctrl, .poster-studio-stage { flex: 0 0 auto; height: auto; min-width: 0; overflow: visible; border-right: none; }
       .poster-studio-ctrl { border-bottom: 1px solid var(--bd-soft); }
-      .bd-op-shell { grid-template-columns: 1fr; height: min(78dvh, 660px); max-height: 78dvh; overflow-y: auto; }
-      .bd-op-left, .bd-op-right { height: auto; overflow: visible; border-right: none; }
+      .bd-op-shell { display: flex; flex-direction: column; height: min(78dvh, 660px); max-height: 78dvh; overflow-y: auto; }
+      .bd-op-left, .bd-op-right { flex: 0 0 auto; height: auto; min-width: 0; overflow: visible; border-right: none; }
       .bd-op-left { border-bottom: 1px solid var(--bd-soft); }
       .bd-op-stage-tbl th { position: static; }
       .boss-dossier-shell { grid-template-columns: 1fr; }
@@ -1243,6 +1247,34 @@
       .mech-nav-list { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-bottom: 2px; }
       .mech-nav-btn { width: auto; white-space: nowrap; border-left: 1px solid var(--bd-soft); border-radius: 999px; padding: 4px 11px; font-size: 12px; }
       .mech-nav-btn.is-active { border-color: #d4a754; }
+    }
+    @media (max-width: 640px) {
+      .bd-stage-rg { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100% !important; height: auto !important; gap: 4px; }
+      .bd-stage-rg .n-radio-button { border-radius: 6px !important; border-left-width: 1px !important; justify-content: center; text-align: center; padding: 0 6px !important; font-size: 12px !important; height: 30px !important; line-height: 30px !important; }
+      .bd-stage-rg .n-radio-button__state-border { border-radius: 6px !important; }
+      .bd-stage-rg .n-radio-group__splitor, .bd-perma-rg .n-radio-group__splitor, .ps-mode-rg .n-radio-group__splitor { display: none !important; }
+      .bd-toolbar-wrap { gap: 6px; }
+      .bd-toolbar-wrap > .n-button { flex: 1 1 auto; max-width: 100%; }
+      .bd-perma-rg { display: flex !important; flex-wrap: wrap; width: 100%; height: auto !important; gap: 4px; }
+      .bd-perma-rg .n-radio-button { flex: 1 1 auto; border-radius: 5px !important; border-left-width: 1px !important; justify-content: center; }
+      .bd-perma-rg .n-radio-button__state-border { border-radius: 5px !important; }
+      .bd-member-hd { gap: 6px !important; }
+      .bd-member-name-inp { flex: 1 1 100px !important; width: auto !important; }
+      .bd-member-build-sel { flex: 1 1 100% !important; min-width: 0 !important; order: 10; }
+      .bd-cust-two-col { grid-template-columns: 1fr !important; }
+      .sandbox-slot-row { grid-template-columns: 46px 26px minmax(0, 1fr); gap: 5px; padding: 5px 6px; }
+      .bd-slot-act-tag, .bd-slot-swap-txt { display: none; }
+      .bd-picker-act-sel { width: 100% !important; }
+      .ps-modal-hd { flex-direction: column; align-items: stretch !important; gap: 8px !important; padding-right: 0 !important; }
+      .ps-hd-actions { width: 100%; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .ps-hd-actions .n-button { width: 100%; }
+      .ps-mode-rg { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; height: auto !important; }
+      .ps-mode-rg .n-radio-button { justify-content: center; text-align: center; }
+      .poster-studio-ctrl { padding: 10px; gap: 8px; }
+      .poster-studio-sec { padding: 8px 9px; gap: 6px; }
+      .poster-studio-stage { padding: 10px 10px 16px; }
+      .ps-seg-btn { white-space: normal; line-height: 1.25; padding: 6px 5px; }
+    }
       .mech-stage { padding: 14px 16px 24px; gap: 16px; }
     }
     @media (max-width: 768px) {
@@ -4433,8 +4465,8 @@
                 {{ t('bdHeroSub', '预设流派仅作模板起点：每名队友均可自由微调职业配比、6 维加点、专长与灵药，并直接结合当前存档库存换装。') }}
               </div>
             </div>
-            <n-space :size="8" wrap align="center">
-              <n-radio-group v-model:value="loadoutStage" size="small" @update:value="onLoadoutStageChange">
+            <div class="bd-toolbar-wrap">
+              <n-radio-group v-model:value="loadoutStage" size="small" class="bd-stage-rg" @update:value="onLoadoutStageChange">
                 <n-radio-button value="Act 1">{{ t('bdStage1', 'Act 1 (1–4级)') }}</n-radio-button>
                 <n-radio-button value="Act 1.5">{{ t('bdStage15', 'Act 1.5 山隘') }}</n-radio-button>
                 <n-radio-button value="Act 2">{{ t('bdStage2', 'Act 2 成型') }}</n-radio-button>
@@ -4471,13 +4503,13 @@
               <n-button size="small" secondary @click="triggerImportLoadout">{{ t('bdImport', '导入配装') }}</n-button>
               <input ref="importLoadoutFileRef" type="file" accept=".json" style="display:none;" @change="onImportLoadoutFile" />
               <n-button size="small" type="error" secondary @click="clearLoadout">{{ t('bdClear', '清空') }}</n-button>
-            </n-space>
+            </div>
           </div>
 
           <!-- 4 Curated Team Presets -->
           <div style="margin-bottom:10px;">
             <div style="font-size:11.5px;color:var(--tx-muted);margin-bottom:6px;">{{ t('bdPresetHint', '整队快捷推荐组合（点击一键套用至 4 人 · 也可下方单人自由混搭）：') }}</div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <div class="bd-preset-grid">
               <button
                 v-for="tp in teamPresetsList"
                 :key="tp.id"
@@ -4492,9 +4524,9 @@
 
           <!-- Permanent Bonus Calculation Mode + Patch 8 Tier Guide Trigger -->
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:var(--bg-inset);border:1px solid var(--bd-soft);border-radius:7px;margin-bottom:8px;">
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;">
               <span style="font-size:12px;font-weight:700;color:var(--tx-gold);">{{ t('bdPermaModeTitle', '⚖️ 永久增益算力模式：') }}</span>
-              <n-radio-group v-model:value="permaCalcMode" size="tiny" @update:value="persistPermaPlan">
+              <n-radio-group v-model:value="permaCalcMode" size="tiny" class="bd-perma-rg" @update:value="persistPermaPlan">
                 <n-radio-button value="linked">{{ t('bdPermaModeLinked', '按全队分配联动') }}</n-radio-button>
                 <n-radio-button value="none">{{ t('bdPermaModeNone', '纯裸无增益') }}</n-radio-button>
                 <n-radio-button value="full">{{ t('bdPermaModeFull', '全员满配毕业') }}</n-radio-button>
@@ -4538,11 +4570,12 @@
           <n-gi v-for="(member, mIdx) in loadoutParty" :key="mIdx">
             <n-card size="small" style="height:100%;background:var(--bg-card);">
               <template #header>
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                  <n-input :value="LMemberName(member.name)" size="small" style="width:118px;font-weight:700;" @update:value="val => { member.name = val; persistLoadout(); }" />
+                <div class="bd-member-hd" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <n-input :value="LMemberName(member.name)" size="small" class="bd-member-name-inp" style="width:118px;font-weight:700;" @update:value="val => { member.name = val; persistLoadout(); }" />
                   <n-select
                     :value="member.buildId || null"
                     :options="buildSelectOptions"
+                    class="bd-member-build-sel"
                     filterable
                     clearable
                     size="small"
@@ -4623,7 +4656,7 @@
                   </n-space>
                 </div>
 
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <div class="bd-cust-two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
                   <div>
                     <span class="ps-field-lbl">{{ t('bdCustNameLbl', '构筑名称 / 职业路线') }}</span>
                     <n-input v-model:value="member.custom.classSplit" size="tiny" :placeholder="t('bdCustNamePh', '例如：6剑咏 / 4术 / 2帕')" @update:value="persistLoadout()" />
@@ -4759,10 +4792,10 @@
                   >
                     <span v-if="member.slots[sl.key]" class="bd-slot-name" :class="'rarity-' + (getCatalogItem(member.slots[sl.key])?.rarity || 'Common')">
                       {{ LItemName(getCatalogItem(member.slots[sl.key])) || member.slots[sl.key] }}
-                      <span style="font-size:10.5px;font-weight:400;color:var(--tx-muted);margin-left:3px;">· {{ LAct(getCatalogItem(member.slots[sl.key])?.act || '') }}</span>
+                      <span class="bd-slot-act-tag" style="font-size:10.5px;font-weight:400;color:var(--tx-muted);margin-left:3px;">· {{ LAct(getCatalogItem(member.slots[sl.key])?.act || '') }}</span>
                     </span>
                     <span v-else class="bd-slot-name" style="color:var(--tx-dim);font-weight:400;">{{ t('bdSlotPickPrefix', '点击挑选 {slot}...', { slot: LSlot(sl.label) }) }}</span>
-                    <span style="font-size:10.5px;color:var(--tx-dim);flex-shrink:0;">{{ t('bdSlotSwapHint', '换装 ▾') }}</span>
+                    <span style="font-size:10.5px;color:var(--tx-dim);flex-shrink:0;"><span class="bd-slot-swap-txt">{{ t('bdSlotSwapWord', '换装') }} </span>▾</span>
                   </button>
                   <button
                     v-if="member.slots[sl.key]"
@@ -5338,11 +5371,14 @@
               </n-space>
             </template>
 
-            <div style="font-size:12px;color:var(--tx-sub);line-height:1.55;margin-bottom:10px;padding:7px 10px;border-radius:6px;background:var(--bg-deep);border:1px solid var(--bd-soft);">
-              <div><span v-html="formatTipHtml(LAchTrack('tieflingTrack', achDb.tieflingTrack).summary)"></span>{{ t('achTieflingHint', '（点击任意条目可展开/收起详细攻略与翻车红线；已完成项默认收起保持清爽）') }}</div>
-              <ul v-if="LAchTrack('tieflingTrack', achDb.tieflingTrack).globalRules && LAchTrack('tieflingTrack', achDb.tieflingTrack).globalRules.length" style="margin:6px 0 0 16px;padding:0;display:flex;flex-direction:column;gap:2px;color:var(--tx-muted);">
-                <li v-for="(gr, gi) in LAchTrack('tieflingTrack', achDb.tieflingTrack).globalRules" :key="gi" v-html="formatTipHtml(gr)"></li>
-              </ul>
+            <div style="font-size:12px;color:var(--tx-sub);line-height:1.55;margin-bottom:10px;padding:8px 10px;border-radius:6px;background:var(--bg-deep);border:1px solid var(--bd-soft);">
+              <div v-html="formatTipHtml(LAchTrack('tieflingTrack', achDb.tieflingTrack).summary)"></div>
+              <details v-if="LAchTrack('tieflingTrack', achDb.tieflingTrack).globalRules && LAchTrack('tieflingTrack', achDb.tieflingTrack).globalRules.length" style="margin-top:5px;">
+                <summary style="cursor:pointer;color:var(--tx-gold);font-size:11.5px;user-select:none;">{{ t('achTieflingRulesToggle', '判定边界与必避翻车点 ({n} 条)', { n: LAchTrack('tieflingTrack', achDb.tieflingTrack).globalRules.length }) }}</summary>
+                <ul style="margin:5px 0 0 16px;padding:0;display:flex;flex-direction:column;gap:3px;color:var(--tx-muted);">
+                  <li v-for="(gr, gi) in LAchTrack('tieflingTrack', achDb.tieflingTrack).globalRules" :key="gi" v-html="formatTipHtml(gr)"></li>
+                </ul>
+              </details>
             </div>
 
             <n-progress
@@ -5903,6 +5939,7 @@
         <n-select
           v-model:value="slotPicker.actFilter"
           size="small"
+          class="bd-picker-act-sel"
           style="width:175px;"
           :options="slotPickerActOptions"
         />
@@ -6604,16 +6641,16 @@
       :bordered="true"
     >
       <template #header>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-right:8px;">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div class="ps-modal-hd" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-right:8px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1;">
             <l-icon name="Image" :size="16" style="color:var(--tx-gold-hi);" />
             <span style="font-size:15.5px;font-weight:700;color:var(--tx-title);">{{ t('psTitle', '导出高清配装备忘图') }}</span>
-            <n-radio-group v-model:value="posterStudio.mode" size="tiny" @update:value="onPosterModeSwitch">
+            <n-radio-group v-model:value="posterStudio.mode" size="tiny" class="ps-mode-rg" @update:value="onPosterModeSwitch">
               <n-radio-button value="single" :disabled="!posterStudio.buildId">{{ t('psModeSingle', '单人配装图') }}</n-radio-button>
               <n-radio-button value="party">{{ t('psModeParty', '4人全队配装图') }}</n-radio-button>
             </n-radio-group>
           </div>
-          <n-space :size="6" align="center" wrap>
+          <n-space :size="6" align="center" wrap class="ps-hd-actions">
             <n-button size="small" type="primary" @click="downloadPosterPng">
               <template #icon><l-icon name="Download" :size="14" /></template>
               {{ t('psBtnDownload', '下载高清 PNG') }}
@@ -7248,7 +7285,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.7.2";
+  const APP_FALLBACK_VERSION = "2.7.3";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -10207,11 +10244,11 @@
         const targetEl = (evOrEl && evOrEl.currentTarget) ? evOrEl.currentTarget : evOrEl;
         if (!targetEl || !targetEl.getBoundingClientRect || !sp) return;
         const rect = targetEl.getBoundingClientRect();
-        const popW = Math.min(310, window.innerWidth - 24);
+        const popW = Math.min(330, window.innerWidth - 24);
         let x = rect.left;
         if (x + popW > window.innerWidth - 12) x = window.innerWidth - popW - 12;
         if (x < 12) x = 12;
-        const estH = Math.min(210, 72 + Math.ceil((sp.desc || "").length / 22) * 20);
+        const estH = Math.min(260, 76 + Math.ceil((sp.desc || "").length / 22) * 20);
         const y = (rect.bottom + estH + 12 < window.innerHeight) ? (rect.bottom + 8) : Math.max(12, rect.top - estH - 8);
         spellTip.name = sp.name || "";
         spellTip.desc = sp.desc || "";

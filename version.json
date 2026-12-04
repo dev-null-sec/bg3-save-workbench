@@ -1,24 +1,34 @@
 {
-    "version":  "2.7.2",
-    "tag":  "v2.7.2",
+    "version":  "2.7.3",
+    "tag":  "v2.7.3",
     "releasedAt":  "2026-12-04",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "长休队列优先级与触发顺序修复、跨幕任务阶段识别及流派筛选修复",
-    "titleEn":  "Camp-night queue order fix, multi-act quest stage tracking \u0026 tag filter fix",
+    "title":  "全量装备数值与法术效果校对、盾牌 AC 校准、BD 手机端适配及演示存档更新",
+    "titleEn":  "Full 568-item stat \u0026 spell calibration, shield AC fix, mobile BD layout \u0026 demo snapshot update",
     "highlights":  [
-                       "长休剧情队列排序与同夜先后修复：修复部分长休候选剧情未严格按游戏内优先级排队的问题，并按真实触发先后展示「营地傍晚（睡前先发）」在「入睡梦境（上床后发）」之前，独占夜事件准确顺延至后续长休。",
-                       "跨幕及分阶段任务动态阶段识别：为营救高公爵、死灵书、卡菈克修心、解救艺术家、解救地精萨扎、完成大师武器等 17 条跨幕与多步骤任务补充存档步骤识别，第一幕已完成环节自动移出「绝版紧迫」并切换为绿色阶段徽章与后续幕次指引。",
-                       "图鉴流派筛选与切页卡死修复：修复在点击装备卡片流派标签、下拉切换与「重置筛选」之间来回操作后，顶部流派下拉框不显示当前流派且导致切换「互动地图 / 任务进度」等页签卡死的问题。"
+                       "全量 568 件装备数值与词条校准：校准 8 面盾牌与幽狱/树肤护甲等 AC 数值，移除 33 把无附魔(+0)武器虚假 (+1)/(+2) 标注（同时保留投掷之戒、腐蚀指环等 5 件荣誉模式升阶稀有度），补齐猩红诡计/嗜血/决斗者的特权主副手特性、龃龉护符钝击易伤及防具基础豁免与隐匿劣势。",
+                       "装备自带法术参数与弹窗详情补全：为 160 余项装备自带法术补全精确骰数、射程、豁免与冷却信息，修正高环法术与判定偏差（如致伤术 6d10、哈达之臂 4d6、雷鸣波 4d8、曳光弹 7d6、月华之光 3d10、焚寂凝视 9 米 2d8 智力豁免、绞杀术 3 回合等）。",
+                       "「智能 BD 规划」手机端适配与「无人掉队」精简：适配窄屏手机下 4 人配装台、参考流派弹窗与高清 PNG 一图流导出预览排版；精简提夫林防漏说明并支持折叠。",
+                       "在线示例演示存档更新：刷新 GitHub Pages 演示站示例存档快照并清理本机路径，完整呈现最新长休队列顺序与阶段进度。"
                    ],
     "highlightsEn":  [
-                         "Camp-night queue priority \u0026 within-rest order: Fixed camp-night candidates not sorting strictly by game priority and ordered events within the same Long Rest so Camp Evening scenes (Fires First) appear before Sleep Dreams (On Bedroll), while Exclusive Nights defer to the next rest.",
-                         "Step-aware multi-act \u0026 staged quest tracking: Added save-step progression rules across 17 multi-act and staged quests (Grand Duke, Necromancy of Thay, Karlach\u0027s Heart, Artist, Sazza, Sussur Masterwork, etc.) so finished Act 1 stages leave Urgent Cutoff alerts and display green completion badges with next-Act guidance.",
-                         "Catalog tag-filter \u0026 tab-freeze fix: Fixed the Gear \u0026 Vendors build-tag dropdown failing to display the active tag after toggling pills and resetting filters, which previously broke top-level tab switching until hard refresh."
+                         "Full 568-item stat \u0026 passive calibration: Calibrated AC across 8 shields, Flawed Helldusk Armour (18 AC), and Barkskin Armour (base 12, sets min 16); removed false (+1)/(+2) labels from 33 +0 unique weapons while keeping Honour Mode rarities on the 5 upgraded items; added missing main/off-hand passives (Crimson Mischief, Bloodthirst, Duellist\u0027s Prerogative, Cold Snap), Bludgeoning Vulnerability on Amulet of the Unworthy, Balanced on Hedge Wanderer Armour, and missing saves/Athletics/Stealth Disadvantage.",
+                         "Item spell details \u0026 dice/save corrections: Expanded 160+ item-granted spell tooltips with exact dice, range, save, and cooldowns, and fixed upcasted/mismatched variants (Inflict Wounds 6d10, Arms of Hadar 4d6, Thunderwave 4d8, Guiding Bolt 7d6, Moonbeam 3d10, Immolating Gaze 9m 2d8 INT save, Garrotte 3 turns, etc.).",
+                         "Mobile BD planner \u0026 Leave No One Behind cleanup: Adapted Build Planner, Reference Guide, and PNG Export Studio modals for narrow phone screens without button overflow or pane overlap; deduplicated and collapsed the Tiefling checklist rules.",
+                         "Updated online demo snapshot: Refreshed the GitHub Pages demo save snapshot with sanitized paths, up-to-date camp-night queue order, and multi-act quest stage state."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.7.2",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.7.2/bg3-save-workbench-v2.7.2-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.7.3",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.7.3/bg3-save-workbench-v2.7.3-win.zip",
     "history":  [
+                    {
+                        "version":  "2.7.3",
+                        "date":  "2026-12-04",
+                        "title":  "全量装备数值与法术效果校对、盾牌 AC 校准、BD 手机端适配及演示存档更新",
+                        "titleEn":  "Full 568-item stat \u0026 spell calibration, shield AC fix, mobile BD layout \u0026 demo snapshot update",
+                        "summary":  "校准 568 件装备数值/AC/附魔/法术参数（保留 5 件荣誉升阶稀有度），精简提夫林说明，完成智能 BD 手机端适配并更新演示存档。",
+                        "summaryEn":  "Calibrated 568 item stats/AC/enchantments/spells (preserving 5 Honour Mode rarities), slimmed Tiefling summary, added mobile BD layout \u0026 updated demo snapshot."
+                    },
                     {
                         "version":  "2.7.2",
                         "date":  "2026-12-04",
@@ -311,8 +321,8 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  868272,
-                      "sha256":  "d35d3e87deac07a6e17dab34c7188e29024f486db446ea22fd2aed7b58cefe53"
+                      "size":  871714,
+                      "sha256":  "5cc10f8f2634bcf727883241a776bf64d470775f45eda72e6cb583132223ec5b"
                   },
                   {
                       "path":  "README.md",
@@ -336,13 +346,13 @@
                   },
                   {
                       "path":  "data/achievements.js",
-                      "size":  88814,
-                      "sha256":  "5351fc6a6a12e62d2895d791fde9a70114f53395d8968534f182ce32719b642b"
+                      "size":  88113,
+                      "sha256":  "95720ba811bf936691df100fd4f345ce7d42f6014cb6a6d0e9c26b7cc75eaa0c"
                   },
                   {
                       "path":  "data/achievements.json",
-                      "size":  88783,
-                      "sha256":  "f31cee2f33a3998cc1c14dce9b16632108cf6241e9342346744e3afd7c75fe75"
+                      "size":  88082,
+                      "sha256":  "79252481598d4f40aa9dd8ba3eb29296dbb7b76695a0f277d6f683407b26c97c"
                   },
                   {
                       "path":  "data/builds_db.js",
@@ -356,13 +366,13 @@
                   },
                   {
                       "path":  "data/catalog.js",
-                      "size":  676834,
-                      "sha256":  "3eb8bd021abb8dd0a3b9804f6a6552f5d60ebd2d73287e495a487638e2f03b5c"
+                      "size":  459049,
+                      "sha256":  "8326aeb86b766e1b5fd8e8c1910367bf5763595532c386c714fa1728e7c27ee6"
                   },
                   {
                       "path":  "data/demo_snapshot.js",
-                      "size":  403329,
-                      "sha256":  "129f95e27c68be9c17a7956c89afbbc79984bad075621b59fd7949b4ee128261"
+                      "size":  403349,
+                      "sha256":  "dc97be80adfe86484e33f0f81923b90243c4f1af2c2fb59b132fcaeedd030ef7"
                   },
                   {
                       "path":  "data/game_dict.json",
@@ -381,18 +391,18 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  1392664,
-                      "sha256":  "5d2943ea1a726b77014630ad4d0f9f0463fa605a855f57284a6613adce3c8d86"
+                      "size":  780882,
+                      "sha256":  "7e775b9fdc648ba436d2ac63417063a8b1c6f3e9693798811ffd92ebafa44349"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  1392638,
-                      "sha256":  "1e16ea319889a845efdcf32e3792b822ecaa7aa03d4cfe487307d0c0375c29bf"
+                      "size":  780856,
+                      "sha256":  "139ffe5b4307203570d55c58b106a5a9d21ac479d9051e00dabcad22d86e9526"
                   },
                   {
                       "path":  "data/item_catalog.json",
-                      "size":  676808,
-                      "sha256":  "6fd12c656660ca24ce66b495e9e920455bc4114c3a30604ee841d09efa1aee2e"
+                      "size":  459023,
+                      "sha256":  "1eb495d91faf563f0c56ce8277f47d09198e29e6569c3db4ae7fbba2f2960904"
                   },
                   {
                       "path":  "data/items_sprite.jpg",
