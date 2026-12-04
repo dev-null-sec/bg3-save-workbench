@@ -39,16 +39,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.7.3"></script>
-  <script src="data/guide_checklist.js?v=2.7.3"></script>
-  <script src="data/builds_db.js?v=2.7.3"></script>
-  <script src="data/quest_guides.js?v=2.7.3"></script>
-  <script src="data/achievements.js?v=2.7.3"></script>
-  <script src="data/maps_meta.js?v=2.7.3"></script>
-  <script src="data/story_romance.js?v=2.7.3"></script>
-  <script src="data/i18n_en.js?v=2.7.3"></script>
-  <script src="data/version.js?v=2.7.3"></script>
-  <script src="data/demo_snapshot.js?v=2.7.3"></script>
+  <script src="data/catalog.js?v=2.7.4"></script>
+  <script src="data/guide_checklist.js?v=2.7.4"></script>
+  <script src="data/builds_db.js?v=2.7.4"></script>
+  <script src="data/quest_guides.js?v=2.7.4"></script>
+  <script src="data/achievements.js?v=2.7.4"></script>
+  <script src="data/maps_meta.js?v=2.7.4"></script>
+  <script src="data/story_romance.js?v=2.7.4"></script>
+  <script src="data/i18n_en.js?v=2.7.4"></script>
+  <script src="data/version.js?v=2.7.4"></script>
+  <script src="data/demo_snapshot.js?v=2.7.4"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -7285,7 +7285,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.7.3";
+  const APP_FALLBACK_VERSION = "2.7.4";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -13227,12 +13227,12 @@
           return naturalH;
         };
 
-        const executeDraw = (canvasEl, dryRun = false) => {
+        const executeDraw = (canvasEl, dryRun = false, logicalH = 0) => {
           const W = posterStudio.mode === "single" ? (isPortrait ? 1080 : 1600) : (isPortrait ? 1080 : 1680);
           const ctx = canvasEl.getContext("2d");
           const padX = 36;
           const innerW = W - padX * 2;
-          if (!dryRun) drawPosterFrame(ctx, W, canvasEl.height, th);
+          if (!dryRun) drawPosterFrame(ctx, W, logicalH || canvasEl.height, th);
 
           const isSingle = posterStudio.mode === "single";
           const rawB = isSingle ? getBuildById(posterStudio.buildId) : null;
@@ -13744,13 +13744,22 @@
         const mCanvas = document.createElement("canvas");
         mCanvas.width = 1680;
         mCanvas.height = 100;
-        const finalH = Math.ceil(executeDraw(mCanvas, true));
+        const finalH = Math.ceil(executeDraw(mCanvas, true, 100));
         const finalW = posterStudio.mode === "single" ? (isPortrait ? 1080 : 1600) : (isPortrait ? 1080 : 1680);
+        // Render at crisp 2x HiDPI resolution while staying under iOS Safari's 16.7MP canvas limit
+        let scale = 2;
+        if (finalW * finalH * scale * scale > 16000000) {
+          scale = Math.max(1.25, Math.floor(Math.sqrt(16000000 / (finalW * finalH)) * 4) / 4);
+        }
 
-        targetCanvas.width = finalW;
-        targetCanvas.height = finalH;
-        executeDraw(targetCanvas, false);
-        posterStudio.lastSizeLabel = `${finalW} × ${finalH} px`;
+        targetCanvas.width = Math.round(finalW * scale);
+        targetCanvas.height = Math.round(finalH * scale);
+        const tCtx = targetCanvas.getContext("2d");
+        tCtx.setTransform(scale, 0, 0, scale, 0, 0);
+        tCtx.imageSmoothingEnabled = true;
+        tCtx.imageSmoothingQuality = "high";
+        executeDraw(targetCanvas, false, finalH);
+        posterStudio.lastSizeLabel = `${targetCanvas.width} × ${targetCanvas.height} px (${scale}x HD)`;
         return targetCanvas;
       }
 

@@ -53,7 +53,7 @@ function Test-AllowedUpdateRelPath {
     if ($norm -match '^(cache/|\.git/|\.agents/|\.github/|docs/)' -or $norm -match '^data/(user_profile\.json|user_tags\.json|snapshot\.js)$' -or $norm -match '\.lsv$') {
         return $false
     }
-    if ($norm -match '^(index\.html|README(\.en)?\.md|version\.json|LICENSE|启动存档工作台\.bat)$') {
+    if ($norm -match '^(index\.html|README(\.en)?\.md|version\.json|LICENSE|启动存档工作台\.bat|Launch_BG3_Save_Companion\.bat)$') {
         return $true
     }
     return ($norm -match '^(bin|data|vendor)/[A-Za-z0-9_./-]+\.(ps1|js|json|css|jpg|jpeg|png|webp|svg|woff2|dll|exe|txt|md)$')

@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v2.7.1-C9A45C?style=flat-square" alt="Release v2.7.1" />
+    <img src="https://img.shields.io/badge/Release-v2.7.4-C9A45C?style=flat-square" alt="Release v2.7.4" />
   </a>
   <img src="https://img.shields.io/badge/Baldur's%20Gate%203-Patch%208%20Ready-6B46C1?style=flat-square" alt="Patch 8 Ready" />
   <img src="https://img.shields.io/badge/Save%20Safety-100%25%20Read--Only%20%C2%B7%20Honour%20Safe-2F855A?style=flat-square" alt="100% Read-Only & Honour Safe" />
@@ -109,7 +109,7 @@ Wikis and community guides are invaluable for looking up full game mechanics; du
    ```powershell
    winget install Microsoft.DotNet.Runtime.8
    ```
-2. **Download & Launch**: Grab `bg3-save-workbench-vX.Y.Z-win.zip` from **[Latest Release](https://github.com/dev-null-sec/bg3-save-workbench/releases/latest)**, extract it, and double-click **`启动存档工作台.bat`**.
+2. **Download & Launch**: Grab `bg3-save-workbench-vX.Y.Z-win.zip` from **[Latest Release](https://github.com/dev-null-sec/bg3-save-workbench/releases/latest)**, extract it, and double-click **`Launch_BG3_Save_Companion.bat`** (or `启动存档工作台.bat` for Chinese console messages).
 3. **In-App Auto-Updater (`v2.4.1+`)**: No more manually re-downloading ZIPs on every release — click the update button in the web UI for a live streaming progress bar, automatic fallback across GitHub Pages and `raw.githubusercontent.com`, full-ZIP self-upgrades that preserve `cache/` & `data/user_profile.json`, and automatic backend restart.
 4. **Custom Save Path**: If your saves live outside the default `%LocalAppData%\Larian Studios\Baldur's Gate 3\PlayerProfiles` folder, set `BG3_SAVE_DIR` before launching:
    ```cmd
@@ -177,7 +177,8 @@ Make sure the top badge says `Local Server Connected` and you have the **newest*
 
 ```text
 BG3存档工作台/
-├── 启动存档工作台.bat          # Windows launcher & exit-42 auto-restart wrapper
+├── Launch_BG3_Save_Companion.bat  # Windows English launcher & exit-42 auto-restart wrapper
+├── 启动存档工作台.bat          # Windows Chinese launcher & exit-42 auto-restart wrapper
 ├── index.html                   # Single-page app (Vue 3 + Naive UI + Lucide + pinyin-pro)
 ├── vendor/                      # Offline frontend bundles (no CDN dependency required)
 ├── docs/screenshots/            # ZH & EN README showcase screenshots

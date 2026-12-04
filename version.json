@@ -1,26 +1,30 @@
 {
-    "version":  "2.7.3",
-    "tag":  "v2.7.3",
+    "version":  "2.7.4",
+    "tag":  "v2.7.4",
     "releasedAt":  "2026-12-04",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "全量装备数值与法术效果校对、盾牌 AC 校准、BD 手机端适配及演示存档更新",
-    "titleEn":  "Full 568-item stat \u0026 spell calibration, shield AC fix, mobile BD layout \u0026 demo snapshot update",
+    "title":  "2 倍高清一图流海报导出 \u0026 英文一键启动脚本",
+    "titleEn":  "2x HD Build Poster PNG Export \u0026 English One-Click Launcher",
     "highlights":  [
-                       "全量 568 件装备数值与词条校准：校准 8 面盾牌与幽狱/树肤护甲等 AC 数值，移除 33 把无附魔(+0)武器虚假 (+1)/(+2) 标注（同时保留投掷之戒、腐蚀指环等 5 件荣誉模式升阶稀有度），补齐猩红诡计/嗜血/决斗者的特权主副手特性、龃龉护符钝击易伤及防具基础豁免与隐匿劣势。",
-                       "装备自带法术参数与弹窗详情补全：为 160 余项装备自带法术补全精确骰数、射程、豁免与冷却信息，修正高环法术与判定偏差（如致伤术 6d10、哈达之臂 4d6、雷鸣波 4d8、曳光弹 7d6、月华之光 3d10、焚寂凝视 9 米 2d8 智力豁免、绞杀术 3 回合等）。",
-                       "「智能 BD 规划」手机端适配与「无人掉队」精简：适配窄屏手机下 4 人配装台、参考流派弹窗与高清 PNG 一图流导出预览排版；精简提夫林防漏说明并支持折叠。",
-                       "在线示例演示存档更新：刷新 GitHub Pages 演示站示例存档快照并清理本机路径，完整呈现最新长休队列顺序与阶段进度。"
+                       "配装一图流海报升级 2 倍高清画质：单人与 4 人配装海报导出（下载 PNG 与复制图片）默认以 2 倍像素密度渲染，竖版长图升级至 2160 px 宽、桌面横屏升级至 3200 px 宽，放大查看小字说明与装备图标依然清晰锐利；超长画幅自动控制像素上限，避免移动端浏览器崩溃。",
+                       "新增英文一键启动脚本 Launch_BG3_Save_Companion.bat：与中文版启动脚本功能完全一致，支持英语系统及 Nexus Mods 国际玩家一键双击启动并纳入在线增量更新清单，同步完善英文说明文档 README.en.md。"
                    ],
     "highlightsEn":  [
-                         "Full 568-item stat \u0026 passive calibration: Calibrated AC across 8 shields, Flawed Helldusk Armour (18 AC), and Barkskin Armour (base 12, sets min 16); removed false (+1)/(+2) labels from 33 +0 unique weapons while keeping Honour Mode rarities on the 5 upgraded items; added missing main/off-hand passives (Crimson Mischief, Bloodthirst, Duellist\u0027s Prerogative, Cold Snap), Bludgeoning Vulnerability on Amulet of the Unworthy, Balanced on Hedge Wanderer Armour, and missing saves/Athletics/Stealth Disadvantage.",
-                         "Item spell details \u0026 dice/save corrections: Expanded 160+ item-granted spell tooltips with exact dice, range, save, and cooldowns, and fixed upcasted/mismatched variants (Inflict Wounds 6d10, Arms of Hadar 4d6, Thunderwave 4d8, Guiding Bolt 7d6, Moonbeam 3d10, Immolating Gaze 9m 2d8 INT save, Garrotte 3 turns, etc.).",
-                         "Mobile BD planner \u0026 Leave No One Behind cleanup: Adapted Build Planner, Reference Guide, and PNG Export Studio modals for narrow phone screens without button overflow or pane overlap; deduplicated and collapsed the Tiefling checklist rules.",
-                         "Updated online demo snapshot: Refreshed the GitHub Pages demo save snapshot with sanitized paths, up-to-date camp-night queue order, and multi-act quest stage state."
+                         "Upgraded Build Poster PNG export \u0026 clipboard copy to 2x HD resolution: both single-build and 4-hero party posters now render at 2x pixel density (2160 px wide for portrait, 3200 px wide for desktop landscape), keeping fine notes and gear icons sharp when zoomed while capping oversized canvases for mobile browser stability.",
+                         "Added pure-ASCII English one-click launcher Launch_BG3_Save_Companion.bat: mirrors the Chinese launcher with .NET 8+ detection and live updater support, registered in the online update manifest and documented in README.en.md for Nexus Mods and English Windows users."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.7.3",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.7.3/bg3-save-workbench-v2.7.3-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.7.4",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.7.4/bg3-save-workbench-v2.7.4-win.zip",
     "history":  [
+                    {
+                        "version":  "2.7.4",
+                        "date":  "2026-12-04",
+                        "title":  "2 倍高清一图流海报导出 \u0026 英文一键启动脚本",
+                        "titleEn":  "2x HD Build Poster PNG Export \u0026 English One-Click Launcher",
+                        "summary":  "配装一图流海报升级 2 倍高清画质（竖版 2160 px / 横版 3200 px），新增英文一键启动脚本 Launch_BG3_Save_Companion.bat。",
+                        "summaryEn":  "Upgraded build poster PNG export \u0026 copy to 2x HD (2160 px portrait / 3200 px landscape) and added the English launcher Launch_BG3_Save_Companion.bat."
+                    },
                     {
                         "version":  "2.7.3",
                         "date":  "2026-12-04",
@@ -321,8 +325,8 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  871714,
-                      "sha256":  "5cc10f8f2634bcf727883241a776bf64d470775f45eda72e6cb583132223ec5b"
+                      "size":  872312,
+                      "sha256":  "30228d233252a8b0e537abc9f669c0491a6fe27092089ed1c9d735481692073e"
                   },
                   {
                       "path":  "README.md",
@@ -331,8 +335,8 @@
                   },
                   {
                       "path":  "README.en.md",
-                      "size":  13875,
-                      "sha256":  "7e60c5c5e9c3b4b2ac87f221b267370a0993a3b96982e935a90d0bb33f53e2d6"
+                      "size":  14048,
+                      "sha256":  "db701bff3460a74c9915220055e2040e9cfcb49ec202e0172680588b69113d6a"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
@@ -341,8 +345,8 @@
                   },
                   {
                       "path":  "bin/server.ps1",
-                      "size":  52912,
-                      "sha256":  "714216dc0294c99210dd5b218b40021752102f917c05b80156b58206c7204dd7"
+                      "size":  52943,
+                      "sha256":  "f0f46776a5440136957cd225095a74bb619cfb37d41568279d04cc95a24743a9"
                   },
                   {
                       "path":  "data/achievements.js",
