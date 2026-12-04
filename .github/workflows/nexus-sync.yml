@@ -80,12 +80,28 @@ jobs:
 
           gh release view "$TAG" --repo "${{ github.repository }}" --json body --jq '.body // ""' > ./release_body.md
 
-          TAG="$TAG" ZIP_PATH="$ZIP_PATH" python3 - <<'PY'
-          import os, re, uuid
+          TAG="$TAG" ZIP_PATH="$ZIP_PATH" GAME_MOD_ID="${{ vars.NEXUSMODS_MOD_ID || '27175' }}" python3 - <<'PY'
+          import json, os, re, urllib.request, uuid
 
           tag = os.environ["TAG"].strip()
           version = tag.lstrip("vV")
           zip_path = os.environ["ZIP_PATH"]
+          game_mod_id = os.environ["GAME_MOD_ID"].strip() or "27175"
+
+          # Nexus v3 /mods/{id}/changelogs expects the global mod ID rather than the game-scoped URL ID
+          global_mod_id = "14920716413479" if game_mod_id == "27175" else game_mod_id
+          try:
+              req = urllib.request.Request(
+                  f"https://api.nexusmods.com/v3/games/baldursgate3/mods/{game_mod_id}",
+                  headers={"User-Agent": "bg3-save-workbench-nexus-sync"},
+              )
+              with urllib.request.urlopen(req, timeout=15) as resp:
+                  payload = json.loads(resp.read().decode("utf-8"))
+                  resolved = str((payload.get("data") or {}).get("id") or "").strip()
+                  if resolved:
+                      global_mod_id = resolved
+          except Exception as exc:
+              print(f"Warning: failed to resolve global mod id dynamically ({exc}); using {global_mod_id}")
 
           with open("./release_body.md", "r", encoding="utf-8") as f:
               body = f.read().strip()
@@ -104,6 +120,7 @@ jobs:
           write_output("tag", tag)
           write_output("version", version)
           write_output("zip_path", zip_path)
+          write_output("global_mod_id", global_mod_id)
           write_output("changelog", changelog)
           PY
 
@@ -111,7 +128,7 @@ jobs:
         uses: Nexus-Mods/upload-action@v1.0.0-beta.11
         with:
           api_key: ${{ secrets.NEXUSMODS_API_KEY }}
-          mod_id: ${{ vars.NEXUSMODS_MOD_ID || '27175' }}
+          mod_id: ${{ steps.prep.outputs.global_mod_id }}
           file_id: ${{ vars.NEXUSMODS_FILE_ID }}
           filename: ${{ steps.prep.outputs.zip_path }}
           version: ${{ steps.prep.outputs.version }}
