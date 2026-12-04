@@ -10,7 +10,10 @@
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v2.7.1-C9A45C?style=flat-square" alt="Release v2.7.1" />
+    <img src="https://img.shields.io/badge/Release-v2.7.6-C9A45C?style=flat-square" alt="Release v2.7.6" />
+  </a>
+  <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
+    <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
   </a>
   <img src="https://img.shields.io/badge/Baldur's%20Gate%203-Patch%208%20Ready-6B46C1?style=flat-square" alt="Patch 8 Ready" />
   <img src="https://img.shields.io/badge/Save%20Safety-100%25%20Read--Only%20%C2%B7%20Honour%20Safe-2F855A?style=flat-square" alt="100% Read-Only & Honour Safe" />
@@ -27,7 +30,9 @@
 <p>
   <a href="https://dev-null-sec.github.io/bg3-save-workbench/"><strong>🌐 在线体验（免安装演示版）</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest"><strong>💻 下载 Windows 本地读档版</strong></a>
+  <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest"><strong>💻 GitHub 下载 Windows 版</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://www.nexusmods.com/baldursgate3/mods/27175"><strong>🧩 Nexus Mods 主页</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="#-界面预览"><strong>📸 界面预览</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -76,9 +81,10 @@
 - **双语战报 & 多端演示**：一键导出脱敏纯净 HTML 战报；线上 GitHub Pages 版内置荣誉模式脱敏快照，支持随时切回「空白规划模式」在手机/平板浏览器使用。
 
 ### 2. ⚔️ 568 件原版图鉴 · 47 张互动大地图 · 38 位商人
-- **568 件实装可获取装备**：全面剔除游戏删减废案，采用官方原版雪碧图图标、按继承链核对品阶与 **16 类彩色流派定位标签**，**198 件**附带法术/技能悬停详情，支持中英文及全拼首字母检索、自定义标签 JSON 导入导出。
-- **47 张官方高清大地图**：覆盖第 1 / 1.5 / 2 / 3 幕共 **371 个标点**（335 装备 + 8 地狱铁 + 2 秘银矿 + 26 灵吸怪标本），支持缩放平移、标点聚合、「未获取」自动隐去已拿物品、实时显示小队当前位置。
-- **38 位商人采购清单**：双列图标卡片汇总阿拉吉、罗阿、戴摩、塔利军需官、巫术杂货铺等全幕商人货单，实时结算核心待购 `gp` 总预算。
+- **568 件实装可获取装备**：全面剔除游戏删减废案、按本体与荣誉模式实测校准全部武器/防具/盾牌 AC 与稀有度，采用官方原版雪碧图图标、严格分层 **16 类彩色流派定位标签**（支持金/紫/蓝/绿/白品阶直选）、**160+ 装备自带法术精准骰数/射程/豁免参数**，支持中英文及全拼首字母检索、自定义标签 JSON 导入导出。
+- **原版机制速查百科 & 38 项状态浮窗**：点击装备描述中标亮的**残响、奥术敏锐、奥术协同、光耀法球、灼热、闪电充能**等 38 项原版词条即可弹出机制详解；另内置双栏「原版机制速查」百科弹窗（含 **3 张机制对比矩阵、41 条词典与 7 大常见误区**）。
+- **47 张官方高清大地图**：覆盖第 1 / 1.5 / 2 / 3 幕共 **371 个标点**（335 装备 + 8 地狱铁 + 2 秘银矿 + 26 灵吸怪标本），支持缩放平移（含手机双指捏合）、标点聚合、「未获取」自动隐去已拿物品、实时显示小队当前位置。
+- **38 位商人采购清单**：支持随地区筛选联动，双列图标卡片汇总阿拉吉、罗阿、戴摩、塔利军需官、巫术杂货铺等全幕商人货单，实时结算核心待购 `gp` 总预算。
 
 ### 3. 💖 剧情好感与长休排队预测
 - **原生解码 `StorySave.bin`**：无需任何游戏内 Mod，直读 Patch 8 Osiris 剧情数据库。
@@ -90,11 +96,12 @@
   - **「无人掉队」**：实时扫描 **15 名**监听提夫林存活状态（存活 / 击晕 / 死亡）与 **11 处**关键剧情节点；
   - **「放了她！」**：追踪萨扎 3 次营救（含与明萨拉共存路线）；
   - **「波尔的恩惠」**：标注无牺牲队友窃取镰刀路线，同步校验 **荣誉模式金骰子资格**、万金油 12 职业、小趴铲永久契约、卡菈克引擎及 12 项解包核验的 Boss/累计成就。
-- **158 条主支线、21 场高危 Boss 战术与 11 处必死红线**：关联带图标的奖励装备芯片，提示本幕未触发的 **20 处高价值节点**、**11 处直接团灭对话陷阱**、鬼婆头皮 / 力量药 / 失落之镜 / 塞尔死灵书等永久增益，以及 **21 场荣誉高危 Boss**（传奇动作 / 弱点 / 战前准备 / 战时打法）。
+- **158 条主支线（支持跨幕阶段识别）、21 场 Boss 战术档案与 11 处必死红线**：关联带图标的奖励装备芯片，精准跟踪跨幕任务当前阶段，提示本幕未触发的 **20 处高价值节点**、**11 处直接团灭对话陷阱**、鬼婆头皮 / 力量药 / 失落之镜 / 塞尔死灵书等永久增益，并以左右分栏 + 分步时间轴呈现 **21 场荣誉高危 Boss 战术档案**（传奇动作 / 弱点 / 战前准备 / 战时打法）。
 
-### 5. 🧠 24 套 Patch 8 智能 BD 规划（全队 `0` 冲突）
+### 5. 🧠 24 套 Patch 8 智能 BD 规划 & 2x 高清一图流海报（全队 `0` 冲突）
 - 覆盖吟游诗人/剑咏法师/咒剑士/巨人野蛮人/奥术射手/死亡牧师/破誓者等 Patch 8 新子职与经典荣誉强力流派，对照游戏本体完成**护甲熟练度与双手武器校验**。
-- 支持可视化槽位选装弹窗、一键消解唯一装备撞车、按当前存档职业智能匹配、三幕过渡替换及 **12 项永久增益动态属性算点**。
+- 支持自由定制 4 人 6 维属性与专长、可视化分幕选装弹窗（严格按当前幕 / 第 1.5 幕封顶）、一键**按当前存档已有库存配装**、自动消解唯一装备撞车、按存档职业智能匹配及 **12 项永久增益动态属性算点**。
+- **一键导出 `2x HD` 高清一图流海报**：支持单人配装长图与 4 人全队配装总览，提供 **2160 px 竖版长图**与 **3200 px 桌面横屏**两种画幅，一键下载高清 PNG 或直接复制图片（适配电脑与手机排版）。
 
 ---
 
@@ -109,7 +116,7 @@
    ```powershell
    winget install Microsoft.DotNet.Runtime.8
    ```
-2. **下载启动**：前往 **[Latest Release](https://github.com/dev-null-sec/bg3-save-workbench/releases/latest)** 下载 `bg3-save-workbench-vX.Y.Z-win.zip` 解压到任意英文/中文目录，双击 **`启动存档工作台.bat`** 即可自动扫描本地存档并打开工作台。
+2. **下载启动（独立工具，勿使用 Vortex / BG3MM 导入游戏 `Mods` 目录）**：前往 **[GitHub Latest Release](https://github.com/dev-null-sec/bg3-save-workbench/releases/latest)** 或 **[Nexus Mods 主页（Manual Download）](https://www.nexusmods.com/baldursgate3/mods/27175)** 下载 `bg3-save-workbench-vX.Y.Z-win.zip` 解压到任意独立目录：中文系统双击 **`启动存档工作台.bat`**，英文系统双击 **`Launch_BG3_Save_Companion.bat`**，即可自动扫描本地存档并打开工作台。
 3. **自动更新（`v2.4.1+`）**：后续版本无需再手动回 GitHub 覆盖压缩包——点击网页内更新按钮即可自动显示流式进度条、在 GitHub Pages 与 `raw.githubusercontent.com` 之间自动回退，并支持**保留 `cache/` 与个人配置**的增量或整包原地自升级与服务自动重启。
 4. **自定义存档路径**：若你的存档不在 `%LocalAppData%\Larian Studios\Baldur's Gate 3\PlayerProfiles` 默认路径下，可在启动前设置环境变量：
    ```cmd
@@ -177,7 +184,8 @@
 
 ```text
 BG3存档工作台/
-├── 启动存档工作台.bat          # Windows 一键启动与自更新自动重启入口
+├── 启动存档工作台.bat             # Windows 中文一键启动与自更新自动重启入口
+├── Launch_BG3_Save_Companion.bat  # Windows 纯英文一键启动入口（国际版 / Nexus Mods）
 ├── index.html                   # Vue 3 + Naive UI + Lucide + pinyin-pro 单页工作台
 ├── vendor/                      # 本地离线前端依赖（零外部 CDN 强依赖）
 ├── docs/screenshots/            # 中英文 README 界面预览截图（zh & en/）

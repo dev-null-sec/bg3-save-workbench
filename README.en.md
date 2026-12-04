@@ -10,7 +10,10 @@
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v2.7.5-C9A45C?style=flat-square" alt="Release v2.7.5" />
+    <img src="https://img.shields.io/badge/Release-v2.7.6-C9A45C?style=flat-square" alt="Release v2.7.6" />
+  </a>
+  <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
+    <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
   </a>
   <img src="https://img.shields.io/badge/Baldur's%20Gate%203-Patch%208%20Ready-6B46C1?style=flat-square" alt="Patch 8 Ready" />
   <img src="https://img.shields.io/badge/Save%20Safety-100%25%20Read--Only%20%C2%B7%20Honour%20Safe-2F855A?style=flat-square" alt="100% Read-Only & Honour Safe" />
@@ -27,7 +30,9 @@
 <p>
   <a href="https://dev-null-sec.github.io/bg3-save-workbench/"><strong>🌐 Launch Web App (No Install)</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest"><strong>💻 Download Windows Save Reader</strong></a>
+  <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest"><strong>💻 GitHub Release (Windows)</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://www.nexusmods.com/baldursgate3/mods/27175"><strong>🧩 Nexus Mods Page</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="#-screenshots"><strong>📸 Screenshots</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -47,7 +52,7 @@
 
 <div align="center">
 
-| **568** | **47** | **38** | **23** | **158** | **116** |
+| **568** | **47** | **38** | **24** | **158** | **116** |
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | Obtainable Items<br>(Official Icons) | Interactive Maps<br>(`371` Unpacked Pins) | Key Merchants<br>Grouped by Act | Patch 8 Builds<br>(`0` Gear Conflicts) | Quest Guides &<br>Cutoff Red-Lines | Long-Rest Events<br>Queue Predictor |
 
@@ -76,9 +81,10 @@ Wikis and community guides are invaluable for looking up full game mechanics; du
 - **Portable Backup & HTML Export**: Export a sanitized bilingual HTML run report, or test everything zero-install on desktop/mobile using the hosted [Online Companion](https://dev-null-sec.github.io/bg3-save-workbench/) (includes an anonymized Honour Mode preview save + blank planning mode).
 
 ### 2. ⚔️ 568-Item Catalog · 47 Official Maps · 38 Merchants
-- **568 Obtainable Items**: Cut content pruned, paired with official sprite-sheet icons, **16 color-coded build archetype tags**, verified rarities, **198** hoverable spell/skill tooltips, **335** unpacked coordinates, and custom build-tag JSON import/export.
-- **47 Interactive Act 1–3 Maps**: Pan & zoom across all 47 official maps (**371 pins**: 335 gear + 8 Infernal Iron + 2 Mithral Ore + 26 Parasite Specimens), with clustering, auto-hide owned gear, and a live party position pin.
-- **38 Key Merchants**: Scannable dual-column vendor cards (*Araj Oblodra*, *Roah Moonglow*, *Dammon*, *Quartermaster Talli*, *Sorcerous Sundries*, etc.) with remaining `gp` totals.
+- **568 Obtainable Items**: Cut content pruned and calibrated against game data for exact weapon/armour/shield AC and Honour Mode rarities, paired with official sprite-sheet icons, strict **16 color-coded build tags** (with Gold/Purple/Blue/Green/White rarity filters), **160+ item-granted spell tooltips** (dice, range, saves), **335** unpacked coordinates, and custom build-tag JSON import/export.
+- **Vanilla Mechanics Compendium & 38 Condition Popups**: Click/hover any highlighted gear keyword (**Reverberation, Arcane Acuity, Arcane Synergy, Radiating Orb, Heat, Lightning Charges**, etc.) for exact BG3 rules, or open the two-pane **Mechanics Compendium** (`3` comparison matrices, `41` glossary entries, and `7` common myths).
+- **47 Interactive Act 1–3 Maps**: Pan & zoom (including mobile two-finger pinch-zoom) across all 47 official maps (**371 pins**: 335 gear + 8 Infernal Iron + 2 Mithral Ore + 26 Parasite Specimens), with clustering, auto-hide owned gear, and a live party position pin.
+- **38 Key Merchants**: Syncs with the Region filter, presenting scannable dual-column vendor cards (*Araj Oblodra*, *Roah Moonglow*, *Dammon*, *Quartermaster Talli*, *Sorcerous Sundries*, etc.) with remaining `gp` totals.
 
 ### 3. 💖 Story Approvals & Long-Rest Queue Predictor
 - **Native Patch 8 `StorySave.bin` Decoding**: Reads live Osiris `v1.15` story state without any in-game mods.
@@ -90,11 +96,12 @@ Wikis and community guides are invaluable for looking up full game mechanics; du
   - **Leave No One Behind**: Live survival scan of all **15** tracked Tieflings (`Alive` / `Knocked Out` / `Dead`) + **11** key rescue milestones;
   - **She Cannot Be Caged!**: Sazza 3-rescue route tracker (including Minthara coexistence);
   - **BOOOAL's Benediction** (companion-free sickle steal route), **Foehammer** gold dice eligibility, **Jack-of-all-Trades**, Shovel permanent summon, Karlach's engine, and 12 unpacked Boss/cumulative checks.
-- **158 Quest Guides, 21 Boss Playbooks & 11 Fatal Redlines**: Links reward gear chips directly, highlights **20 curated high-value story nodes**, **11 instant Game Over dialogue traps**, **21 structured Honour Boss playbooks** (Legendary Actions / Weaknesses / Prep / Tactics), and Act-split tracking for permanent stat buffs.
+- **158 Step-Aware Quest Guides, 21 Encounter Dossiers & 11 Fatal Redlines**: Tracks multi-act quest stage steps cleanly, links reward gear chips directly, highlights **20 curated high-value story nodes**, **11 instant Game Over dialogue traps**, **21 structured Honour Boss Encounter Dossiers** (master-detail index, numbered prep/tactics steps, Legendary Actions & Weaknesses), and Act-split permanent stat buffs.
 
-### 5. 🧠 24 Patch 8 Honour Builds (`0`-Conflict Full Party)
+### 5. 🧠 24 Patch 8 Honour Builds & `2x HD` Poster Export (`0`-Conflict Full Party)
 - Covers Patch 8 subclasses (*Bladesinging Wizard*, *Hexblade*, *Giant Barbarian*, *Arcane Archer*, *Death Cleric*, *Oathbreaker*, etc.) with armour proficiency & two-handed weapon checks.
-- Includes visual slot picker, one-click unique-item conflict resolution, save-class auto-matching, 3-Act gear progression, and **12 dynamic permanent-stat calculations**.
+- Supports **editable 6-stat & feat customization**, Act / Act 1.5–capped visual slot picker, **one-click owned-inventory fill** from your live save, automatic unique-item conflict resolution, save-class matching, and **12 dynamic permanent-stat calculations**.
+- **`2x HD` Build Poster PNG Export & Clipboard Copy**: Export single-build or 4-hero party cheat-sheets in **`2160 px` portrait** or **`3200 px` desktop landscape** directly as sharp PNG downloads or clipboard images (responsive across desktop & mobile).
 
 ---
 
@@ -109,7 +116,7 @@ Wikis and community guides are invaluable for looking up full game mechanics; du
    ```powershell
    winget install Microsoft.DotNet.Runtime.8
    ```
-2. **Download & Launch**: Grab `bg3-save-workbench-vX.Y.Z-win.zip` from **[Latest Release](https://github.com/dev-null-sec/bg3-save-workbench/releases/latest)**, extract it, and double-click **`Launch_BG3_Save_Companion.bat`** (or `启动存档工作台.bat` for Chinese console messages).
+2. **Download & Launch (Standalone Tool — Do NOT install via Vortex / BG3MM)**: Download `bg3-save-workbench-vX.Y.Z-win.zip` via **[GitHub Latest Release](https://github.com/dev-null-sec/bg3-save-workbench/releases/latest)** or **[Nexus Mods (#27175 · Manual Download)](https://www.nexusmods.com/baldursgate3/mods/27175)**, extract it anywhere outside BG3's `Mods` folder, and double-click **`Launch_BG3_Save_Companion.bat`** (or `启动存档工作台.bat` for Chinese console messages).
 3. **In-App Auto-Updater (`v2.4.1+`)**: No more manually re-downloading ZIPs on every release — click the update button in the web UI for a live streaming progress bar, automatic fallback across GitHub Pages and `raw.githubusercontent.com`, full-ZIP self-upgrades that preserve `cache/` & `data/user_profile.json`, and automatic backend restart.
 4. **Custom Save Path**: If your saves live outside the default `%LocalAppData%\Larian Studios\Baldur's Gate 3\PlayerProfiles` folder, set `BG3_SAVE_DIR` before launching:
    ```cmd
@@ -191,7 +198,7 @@ BG3存档工作台/
     ├── maps/                    # 47 unpacked Act 1–3 mini-maps (~8.6 MB)
     ├── maps_meta.json / .js     # World-to-map projection bounds for all 47 maps
     ├── item_catalog.json / .js  # 568 obtainable gear items catalog
-    ├── builds_db.json / .js     # 23 Honour Mode builds, alternatives & 0-conflict teams
+    ├── builds_db.json / .js     # 24 Honour Mode builds, alternatives & 0-conflict teams
     ├── quest_guides.json / .js  # 158 quest guides linked with reward gear
     ├── achievements.json / .js  # Tiefling tracker, Sazza, Foehammer & Boss checks
     ├── story_romance.json / .js # Companion thresholds, 17 camps & 116 camp events

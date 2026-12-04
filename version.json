@@ -1,20 +1,28 @@
 {
-    "version":  "2.7.5",
-    "tag":  "v2.7.5",
+    "version":  "2.7.6",
+    "tag":  "v2.7.6",
     "releasedAt":  "2026-12-04",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "修复英文启动脚本闪退及重启延时优化",
-    "titleEn":  "Fixed Launch_BG3_Save_Companion.bat crash and launcher restart delay",
+    "title":  "中英文 README 文档全面同步 \u0026 Nexus Mods 入口上线",
+    "titleEn":  "Synced ZH/EN READMEs with latest features and Nexus Mods links",
     "highlights":  [
-                       "修复英文启动脚本 Launch_BG3_Save_Companion.bat 双击闪退问题（移除条件提示文本中的英文半角括号导致批处理语法中断的问题，并将更新重启延时改为系统原生等待指令，同步更新中文启动脚本）。"
+                       "更新中英文项目首页 README.md 与 README.en.md：同步补充 Nexus Mods (#27175) 徽章与直达下载链接、英文一键启动脚本说明，补齐原版机制百科弹窗、38 项词条浮窗、跨幕任务阶段识别、Boss 战术档案及 2x HD 高清一图流海报导出等近期功能介绍，并统一英文端 BD 数量与徽章版本为最新状态。"
                    ],
     "highlightsEn":  [
-                         "Fixed an immediate crash on launch in Launch_BG3_Save_Companion.bat caused by unescaped parentheses inside the .NET 8 notice block, and switched the update-restart pause in both EN/ZH launchers to native Windows timeout handling."
+                         "Updated README.md and README.en.md: added the Nexus Mods (#27175) badge and direct download links, documented Launch_BG3_Save_Companion.bat alongside the Chinese launcher, highlighted recent v2.6–v2.7 features (Mechanics Compendium, 38 interactive condition tooltips, step-aware quest tracking, Encounter Dossiers, editable 6-stat/feat planner, and 2x HD poster export), and aligned the English BD count (24 builds) and release badges."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.7.5",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.7.5/bg3-save-workbench-v2.7.5-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.7.6",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.7.6/bg3-save-workbench-v2.7.6-win.zip",
     "history":  [
+                    {
+                        "version":  "2.7.6",
+                        "date":  "2026-12-04",
+                        "title":  "中英文 README 文档全面同步 \u0026 Nexus Mods 入口上线",
+                        "titleEn":  "Synced ZH/EN READMEs with latest features and Nexus Mods links",
+                        "summary":  "更新中英文 README 补齐近期新功能说明、Nexus Mods (#27175) 下载入口、英文启动器文档并修正英文端 BD 数量与徽章。",
+                        "summaryEn":  "Updated README.md and README.en.md with recent v2.6-v2.7 features, Nexus Mods (#27175) links, English launcher docs, and aligned build counts."
+                    },
                     {
                         "version":  "2.7.5",
                         "date":  "2026-12-04",
@@ -332,17 +340,17 @@
                   {
                       "path":  "index.html",
                       "size":  872312,
-                      "sha256":  "672fe17244432448484f4a43f9f26ba280f0f4790c2f0dcc01dc0175b79b11d1"
+                      "sha256":  "12b44d95f76c431837047574f80e4b2a034ccf4401a01262466d48ccac8b79f4"
                   },
                   {
                       "path":  "README.md",
-                      "size":  14702,
-                      "sha256":  "67b30ef46ecd2737be994a8ee020375eea09039e05e8ee8a92984639f7c58fed"
+                      "size":  16412,
+                      "sha256":  "f3c44f76d8eef500c5d101e9ac2b537952654cafc0065ccf410af769e528f074"
                   },
                   {
                       "path":  "README.en.md",
-                      "size":  14048,
-                      "sha256":  "c86733b84ac5b955ea822be979bee06b61dee4b65da31f6589803d67e4dff6b9"
+                      "size":  15584,
+                      "sha256":  "6d4cbbd42f451e21f179699184a5007e0959fd4a7b0653ac0d01015f8884791a"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
