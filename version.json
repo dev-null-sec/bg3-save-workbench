@@ -1,22 +1,28 @@
 {
-    "version":  "2.7.4",
-    "tag":  "v2.7.4",
+    "version":  "2.7.5",
+    "tag":  "v2.7.5",
     "releasedAt":  "2026-12-04",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "2 倍高清一图流海报导出 \u0026 英文一键启动脚本",
-    "titleEn":  "2x HD Build Poster PNG Export \u0026 English One-Click Launcher",
+    "title":  "修复英文启动脚本闪退及重启延时优化",
+    "titleEn":  "Fixed Launch_BG3_Save_Companion.bat crash and launcher restart delay",
     "highlights":  [
-                       "配装一图流海报升级 2 倍高清画质：单人与 4 人配装海报导出（下载 PNG 与复制图片）默认以 2 倍像素密度渲染，竖版长图升级至 2160 px 宽、桌面横屏升级至 3200 px 宽，放大查看小字说明与装备图标依然清晰锐利；超长画幅自动控制像素上限，避免移动端浏览器崩溃。",
-                       "新增英文一键启动脚本 Launch_BG3_Save_Companion.bat：与中文版启动脚本功能完全一致，支持英语系统及 Nexus Mods 国际玩家一键双击启动并纳入在线增量更新清单，同步完善英文说明文档 README.en.md。"
+                       "修复英文启动脚本 Launch_BG3_Save_Companion.bat 双击闪退问题（移除条件提示文本中的英文半角括号导致批处理语法中断的问题，并将更新重启延时改为系统原生等待指令，同步更新中文启动脚本）。"
                    ],
     "highlightsEn":  [
-                         "Upgraded Build Poster PNG export \u0026 clipboard copy to 2x HD resolution: both single-build and 4-hero party posters now render at 2x pixel density (2160 px wide for portrait, 3200 px wide for desktop landscape), keeping fine notes and gear icons sharp when zoomed while capping oversized canvases for mobile browser stability.",
-                         "Added pure-ASCII English one-click launcher Launch_BG3_Save_Companion.bat: mirrors the Chinese launcher with .NET 8+ detection and live updater support, registered in the online update manifest and documented in README.en.md for Nexus Mods and English Windows users."
+                         "Fixed an immediate crash on launch in Launch_BG3_Save_Companion.bat caused by unescaped parentheses inside the .NET 8 notice block, and switched the update-restart pause in both EN/ZH launchers to native Windows timeout handling."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.7.4",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.7.4/bg3-save-workbench-v2.7.4-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.7.5",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.7.5/bg3-save-workbench-v2.7.5-win.zip",
     "history":  [
+                    {
+                        "version":  "2.7.5",
+                        "date":  "2026-12-04",
+                        "title":  "修复英文启动脚本闪退及重启延时优化",
+                        "titleEn":  "Fixed Launch_BG3_Save_Companion.bat crash and launcher restart delay",
+                        "summary":  "修复英文启动脚本 Launch_BG3_Save_Companion.bat 半角括号导致的批处理闪退，并统一优化中/英文启动器更新重启延时。",
+                        "summaryEn":  "Fixed Launch_BG3_Save_Companion.bat crash from unescaped parentheses in the .NET 8 notice and switched restart delay in both launchers to Windows timeout."
+                    },
                     {
                         "version":  "2.7.4",
                         "date":  "2026-12-04",
@@ -326,7 +332,7 @@
                   {
                       "path":  "index.html",
                       "size":  872312,
-                      "sha256":  "30228d233252a8b0e537abc9f669c0491a6fe27092089ed1c9d735481692073e"
+                      "sha256":  "672fe17244432448484f4a43f9f26ba280f0f4790c2f0dcc01dc0175b79b11d1"
                   },
                   {
                       "path":  "README.md",
@@ -336,7 +342,7 @@
                   {
                       "path":  "README.en.md",
                       "size":  14048,
-                      "sha256":  "db701bff3460a74c9915220055e2040e9cfcb49ec202e0172680588b69113d6a"
+                      "sha256":  "c86733b84ac5b955ea822be979bee06b61dee4b65da31f6589803d67e4dff6b9"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
