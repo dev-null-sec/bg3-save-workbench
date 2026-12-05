@@ -39,16 +39,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.7.9"></script>
-  <script src="data/guide_checklist.js?v=2.7.9"></script>
-  <script src="data/builds_db.js?v=2.7.9"></script>
-  <script src="data/quest_guides.js?v=2.7.9"></script>
-  <script src="data/achievements.js?v=2.7.9"></script>
-  <script src="data/maps_meta.js?v=2.7.9"></script>
-  <script src="data/story_romance.js?v=2.7.9"></script>
-  <script src="data/i18n_en.js?v=2.7.9"></script>
-  <script src="data/version.js?v=2.7.9"></script>
-  <script src="data/demo_snapshot.js?v=2.7.9"></script>
+  <script src="data/catalog.js?v=2.8.0"></script>
+  <script src="data/guide_checklist.js?v=2.8.0"></script>
+  <script src="data/builds_db.js?v=2.8.0"></script>
+  <script src="data/quest_guides.js?v=2.8.0"></script>
+  <script src="data/achievements.js?v=2.8.0"></script>
+  <script src="data/maps_meta.js?v=2.8.0"></script>
+  <script src="data/story_romance.js?v=2.8.0"></script>
+  <script src="data/i18n_en.js?v=2.8.0"></script>
+  <script src="data/version.js?v=2.8.0"></script>
+  <script src="data/demo_snapshot.js?v=2.8.0"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -4660,12 +4660,12 @@
                 </div>
                 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:8px;font-size:11px;color:var(--tx-sub);">
                   <span v-if="getMemberDisplaySpec(mIdx).feats"><b>{{ t('bdCardFeatsLbl', '专长:') }}</b> {{ getMemberDisplaySpec(mIdx).feats }}</span>
-                  <span v-if="getMemberDisplaySpec(mIdx).elixir" style="color:var(--tx-muted);">· {{ getMemberDisplaySpec(mIdx).elixir }}</span>
+                  <span v-if="getMemberDisplaySpec(mIdx).elixir" style="color:var(--tx-muted);">· {{ LQuickElixir(getMemberDisplaySpec(mIdx).elixir) }}</span>
                   <span v-if="getMemberDisplaySpec(mIdx).oddTip" style="color:#f59e0b;font-weight:600;">· ⚠ {{ getMemberDisplaySpec(mIdx).oddTip }}</span>
                 </div>
                 <div v-if="getMemberDisplaySpec(mIdx).skills.length > 0 || getBuildById(member.buildId)" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:8px;">
                   <span v-if="getMemberDisplaySpec(mIdx).skills.length > 0" style="font-size:10.5px;color:var(--tx-gold-hi);font-weight:600;">{{ t('bdQuickSkillsLbl', '技能:') }}</span>
-                  <span v-for="sk in getMemberDisplaySpec(mIdx).skills.slice(0, 4)" :key="sk" class="ui-pill ui-pill-slot" style="font-size:10px;padding:0 5px;">{{ sk }}</span>
+                  <span v-for="sk in getMemberDisplaySpec(mIdx).skills.slice(0, 4)" :key="sk" class="ui-pill ui-pill-slot" style="font-size:10px;padding:0 5px;">{{ LQuickSkill(sk) }}</span>
                   <button v-if="getBuildById(member.buildId)" type="button" class="bd-swap-btn" style="margin-left:auto;" @click="openBdGuideModal(mIdx)">
                     {{ t('bdOpenOnePagerMore', '模板参考 / 四幕一图流 ↗') }}
                   </button>
@@ -4757,9 +4757,9 @@
                       :key="ft"
                       type="button"
                       class="bd-pick-chip"
-                      :class="{ 'is-on': (member.custom.feats || '').includes(ft) }"
+                      :class="{ 'is-on': isQuickFeatOn(member.custom.feats, ft) }"
                       @click="toggleMemberCustomFeat(mIdx, ft)"
-                    >{{ ft }}</button>
+                    >{{ LQuickFeat(ft) }}</button>
                   </div>
                 </div>
 
@@ -4773,9 +4773,9 @@
                       :key="elx"
                       type="button"
                       class="bd-pick-chip"
-                      :class="{ 'is-on': (member.custom.elixir || '').includes(elx) }"
-                      @click="member.custom.elixir = elx; persistLoadout()"
-                    >{{ elx }}</button>
+                      :class="{ 'is-on': isQuickElixirOn(member.custom.elixir, elx) }"
+                      @click="selectMemberCustomElixir(mIdx, elx)"
+                    >{{ LQuickElixir(elx) }}</button>
                   </div>
                 </div>
 
@@ -4788,9 +4788,9 @@
                       :key="sk"
                       type="button"
                       class="bd-pick-chip"
-                      :class="{ 'is-on': (member.custom.skills || []).includes(sk) }"
+                      :class="{ 'is-on': isQuickSkillOn(member.custom.skills, sk) }"
                       @click="toggleMemberCustomSkill(mIdx, sk)"
-                    >{{ sk }}</button>
+                    >{{ LQuickSkill(sk) }}</button>
                   </div>
                 </div>
               </div>
@@ -4809,7 +4809,7 @@
                     class="mini-icon-img"
                     :style="getIconStyle(getCatalogItem(member.slots[sl.key]), 24)"
                   ></span>
-                  <span v-else style="font-size:10px;color:var(--tx-dim);">·</span>
+                  <span v-else style="font-size:10px;color:var(--tx-sub);">{{ member.slots[sl.key] ? (getCatalogItem(member.slots[sl.key])?.gearKind === 'spell' ? '✦' : '❖') : '·' }}</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:5px;min-width:0;">
                   <button
@@ -4841,6 +4841,7 @@
                     {{ t('bdSlotFallbackBtn', '换替补') }}
                   </button>
                   <span v-else-if="member.slots[sl.key] && loadoutItemStatus(member.slots[sl.key]).conflict" class="ui-pill" style="background:rgba(248,113,113,0.18);color:var(--tx-red);">{{ t('bdSlotConflictPill', '冲突') }}</span>
+                  <span v-else-if="member.slots[sl.key] && loadoutItemStatus(member.slots[sl.key]).isSpell" class="ui-pill ui-pill-info">{{ t('bdSlotSpellPill', '法术') }}</span>
                   <span v-else-if="member.slots[sl.key] && loadoutItemStatus(member.slots[sl.key]).owned" class="ui-pill ui-pill-done">{{ t('bdSlotOwnedPill', '已有') }}</span>
                   <span v-else-if="member.slots[sl.key]" class="ui-pill ui-pill-miss">{{ t('bdSlotMissPill', '未拿') }}</span>
                 </div>
@@ -5983,6 +5984,9 @@
           <n-button v-if="slotPicker.hasBdRec" size="tiny" :type="slotPicker.onlyRec ? 'primary' : 'default'" secondary @click="slotPicker.onlyRec = !slotPicker.onlyRec">
             {{ t('bdPickerOnlyRec', '★ 仅看本BD推荐/替补') }}
           </n-button>
+          <n-button size="tiny" :type="slotPicker.onlyExtra ? 'primary' : 'default'" secondary @click="slotPicker.onlyExtra = !slotPicker.onlyExtra">
+            {{ t('bdPickerExtraOnly', '✦ 通用/法术装备') }}
+          </n-button>
         </n-space>
         <n-space :size="6" align="center">
           <span style="font-size:11.5px;color:var(--tx-muted);">{{ t('bdPickerCount', '共 {n} 件可选', { n: pickerFilteredItems.length }) }}</span>
@@ -6015,6 +6019,8 @@
                 <span v-if="row.recRank === 1" class="ui-pill ui-pill-core">{{ t('bdPickerBest', '★ 本BD首选') }}</span>
                 <span v-else-if="row.recRank > 1" class="ui-pill ui-pill-info">{{ t('bdPickerAlt', 'BD替补 #{n}', { n: row.recRank - 1 }) }}</span>
                 <span v-if="row.isCore && !row.recRank" class="ui-pill ui-pill-warning">{{ t('bdPickerCore', '核心') }}</span>
+                <span v-if="row.gearKind === 'spell'" class="ui-pill ui-pill-info" style="padding:0 5px;font-size:10.5px;">{{ t('bdPickerSpellTag', '法术召唤') }}</span>
+                <span v-else-if="row.gearKind === 'generic'" class="ui-pill ui-pill-slot" style="padding:0 5px;font-size:10.5px;">{{ t('bdPickerExtraTag', '非唯一通用') }}</span>
                 <span v-if="row.isTwoHanded" class="ui-pill ui-pill-warning" style="padding:0 5px;font-size:10.5px;">{{ t('bdPicker2H', '双手') }}</span>
                 <span class="ui-pill ui-pill-slot" style="padding:0 5px;font-size:10.5px;">{{ LAct(row.act) }}</span>
                 <span v-if="lang === 'zh' && row.en" class="notranslate" translate="no" style="font-size:11px;color:var(--tx-muted);">{{ row.en }}</span>
@@ -6023,6 +6029,7 @@
                 <span v-if="row.isCurrent" class="ui-pill ui-pill-core">{{ t('bdPickerCurrent', '当前装备') }}</span>
                 <span v-else-if="row.usedBy.length > 0" class="ui-pill" style="background:rgba(248,113,113,0.16);color:var(--tx-red);">{{ t('bdPickerUsedWarn', '⚠️ {holders} 已用', { holders: row.usedBy.map(h => LMemberName(h)).join('/') }) }}</span>
                 <span v-if="row.owned" class="ui-pill ui-pill-done">{{ t('bdPickerOwned', '✓ 已有') }}</span>
+                <span v-else-if="row.gearKind === 'spell' && !row.isCurrent" class="ui-pill ui-pill-info">{{ t('bdSlotSpellPill', '法术') }}</span>
                 <span v-else-if="!row.isCurrent" class="ui-pill ui-pill-miss">{{ t('bdPickerMiss', '未拿') }}</span>
               </div>
             </div>
@@ -6049,11 +6056,13 @@
           </div>
           <div style="min-width:0;flex:1;">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <button class="ui-star" :class="{ on: detailModalItem.isCore }" :title="t('coreStarTitle', '切换是否为核心必拿')" @click="toggleCoreStar(detailModalItem)">
+              <button v-if="!detailModalItem.isNonUnique" class="ui-star" :class="{ on: detailModalItem.isCore }" :title="t('coreStarTitle', '切换是否为核心必拿')" @click="toggleCoreStar(detailModalItem)">
                 <svg width="15" height="15" viewBox="0 0 24 24" :fill="detailModalItem.isCore ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               </button>
               <span :class="'rarity-' + (detailModalItem.rarity || 'Common')" style="font-weight:700;font-size:16px;line-height:1.25;">{{ LItemName(detailModalItem) }}</span>
               <span v-if="detailModalItem.isCore" class="ui-pill ui-pill-core">{{ t('coreTag', '核心') }}</span>
+              <span v-if="detailModalItem.gearKind === 'spell'" class="ui-pill ui-pill-info">{{ t('bdPickerSpellTag', '法术召唤') }}</span>
+              <span v-else-if="detailModalItem.gearKind === 'generic'" class="ui-pill ui-pill-slot">{{ t('bdPickerExtraTag', '非唯一通用') }}</span>
             </div>
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px;font-size:12px;color:var(--tx-muted);" class="notranslate" translate="no">
               <span class="ui-pill ui-pill-slot" style="padding:1px 6px;font-size:10.5px;">{{ LSlot(detailModalItem.slot) }}</span>
@@ -6074,6 +6083,7 @@
           <div>
             <span v-if="detailModalItem._own.owned" class="ui-pill ui-pill-done">✓ {{ detailModalItem._own.owners.map(o => LOwner(o)).join(', ') }}</span>
             <span v-else-if="detailModalItem._manualDone" class="ui-pill ui-pill-done">{{ t('pillManualDone', '✓ 手动') }}</span>
+            <span v-else-if="detailModalItem.gearKind === 'spell'" class="ui-pill ui-pill-info">{{ t('bdPickerSpellTag', '法术召唤') }}</span>
             <span v-else-if="detailModalItem._own.world.length > 0" class="ui-pill ui-pill-world">{{ t('pillWorld', '● 世界已刷出') }}</span>
             <span v-else class="ui-pill ui-pill-miss">{{ t('pillMiss', '未获取') }}</span>
           </div>
@@ -6116,7 +6126,7 @@
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px solid var(--bd-soft);">
           <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
             <span v-for="tg in detailModalItem.tags" :key="tg" class="ui-tag" :data-tone="getTagTone(tg)" style="margin:0;">{{ LTag(tg) }}</span>
-            <button class="ui-edit-btn" style="margin-left:4px;" @click="openTagModal(detailModalItem)">
+            <button v-if="!detailModalItem.isNonUnique" class="ui-edit-btn" style="margin-left:4px;" @click="openTagModal(detailModalItem)">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
               {{ t('catEditTags', '编辑标注') }}
             </button>
@@ -6128,13 +6138,14 @@
       <template #footer>
         <div v-if="detailModalItem" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;width:100%;">
           <div>
-            <label v-if="!detailModalItem._own.owned" class="ui-chk">
+            <label v-if="!detailModalItem._own.owned && detailModalItem.gearKind !== 'spell'" class="ui-chk">
               <input type="checkbox" :checked="detailModalItem._manualDone" @change="setManualCheck('cat:' + detailModalItem.id, $event.target.checked)" />
               {{ t('markedManually', '手动标记已拿') }}
             </label>
+            <span v-if="detailModalItem.isNonUnique" style="font-size:11.5px;color:var(--tx-muted);">{{ t('detailNoMapNote', '通用/法术装备仅收录于 BD 配装器（无地图唯一标点）') }}</span>
           </div>
           <n-space :size="8">
-            <n-button size="small" secondary @click="jumpFromDetailToCatalog">{{ t('itemDetailOpenCatalog', '去图鉴查看 ↗') }}</n-button>
+            <n-button v-if="!detailModalItem.isNonUnique" size="small" secondary @click="jumpFromDetailToCatalog">{{ t('itemDetailOpenCatalog', '去图鉴查看 ↗') }}</n-button>
             <n-button size="small" type="primary" @click="itemDetailModal.open = false">{{ t('itemDetailClose', '关闭') }}</n-button>
           </n-space>
         </div>
@@ -6527,14 +6538,14 @@
               <b>{{ t('bdOpCapTarget', '毕业上限：') }}</b>{{ activeBdGuidePerm.capTarget }}
             </div>
             <div class="bd-op-kv"><b>{{ t('bdOpFeats', '专长路线：') }}</b>{{ activeBdGuidePerm.feats }}</div>
-            <div class="bd-op-kv"><b>{{ t('bdOpElixir', '核心灵药：') }}</b>{{ activeBdGuideBuild.elixir }}</div>
+            <div class="bd-op-kv"><b>{{ t('bdOpElixir', '核心灵药：') }}</b>{{ LQuickElixir(activeBdGuideBuild.elixir) }}</div>
             <div v-if="activeBdGuidePerm.route" class="bd-op-kv" style="color:var(--tx-sub);">{{ activeBdGuidePerm.route }}</div>
           </div>
 
           <div v-if="activeBdGuideBuild.buildGuide" class="bd-op-card">
             <div class="bd-op-sec-hd"><l-icon name="Sparkles" :size="13" /><span>{{ t('bdOpSecSkills', '推荐技能熟练与分工') }}</span></div>
             <div class="bd-op-pills">
-              <span v-for="sk in (activeBdGuideBuild.buildGuide.skills || [])" :key="sk" class="bd-op-pill">{{ sk }}</span>
+              <span v-for="sk in (activeBdGuideBuild.buildGuide.skills || [])" :key="sk" class="bd-op-pill">{{ LQuickSkill(sk) }}</span>
             </div>
           </div>
 
@@ -7313,7 +7324,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.7.9";
+  const APP_FALLBACK_VERSION = "2.8.0";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -8876,6 +8887,107 @@
         }
       });
       const loadoutParty = reactive(initLoadout);
+      const bdCustomBiDict = (() => {
+        const makeDict = (pairs) => {
+          const toEn = new Map();
+          const toZh = new Map();
+          pairs.forEach(([zh, en]) => {
+            const z = String(zh || "").trim();
+            const e = String(en || "").trim();
+            if (!z || !e) return;
+            if (!toEn.has(z)) toEn.set(z, e);
+            if (!toZh.has(e.toLowerCase())) toZh.set(e.toLowerCase(), z);
+          });
+          return {
+            convert(val, targetLang) {
+              const s = String(val || "").trim();
+              if (!s) return val;
+              if (targetLang === "en") return toEn.get(s) || val;
+              return toZh.get(s.toLowerCase()) || val;
+            }
+          };
+        };
+        const enBuilds = (I18N_EN.builds && I18N_EN.builds.builds) || {};
+        const bDb = window.__BG3_BUILDS_DB__ || { builds: [] };
+        const namePairs = [["自定义 12 级构筑", "Custom Lv 12 Build"]];
+        const featPairs = Object.entries((I18N_EN.enums && I18N_EN.enums.bdQuickFeats) || {});
+        const elixirPairs = [
+          ...Object.entries((I18N_EN.enums && I18N_EN.enums.bdQuickElixirs) || {}),
+          ...Object.entries((I18N_EN.enums && I18N_EN.enums.elixirEnMap) || {})
+        ];
+        const skillPairs = Object.entries((I18N_EN.enums && I18N_EN.enums.bdQuickSkills) || {});
+        (bDb.builds || []).forEach(b => {
+          const eb = enBuilds[b.id];
+          if (!eb) return;
+          if (b.name && eb.name) namePairs.push([b.name, eb.name]);
+          if (b.feats && eb.feats) featPairs.push([b.feats, eb.feats]);
+          if (b.elixir && eb.elixir) elixirPairs.push([b.elixir, eb.elixir]);
+          const zPc = b.permCalc || {}, ePc = eb.permCalc || {};
+          ["withPerma", "withoutPerma", "mirrorOnly"].forEach(pk => {
+            if (zPc[pk] && ePc[pk] && zPc[pk].feats && ePc[pk].feats) {
+              featPairs.push([zPc[pk].feats, ePc[pk].feats]);
+            }
+          });
+          const zSks = (b.buildGuide && Array.isArray(b.buildGuide.skills)) ? b.buildGuide.skills : [];
+          const eSks = (eb.buildGuide && Array.isArray(eb.buildGuide.skills)) ? eb.buildGuide.skills : [];
+          for (let i = 0; i < Math.min(zSks.length, eSks.length); i++) {
+            skillPairs.push([zSks[i], eSks[i]]);
+          }
+        });
+        return {
+          names: makeDict(namePairs),
+          feats: makeDict(featPairs),
+          elixirs: makeDict(elixirPairs),
+          skills: makeDict(skillPairs),
+          quickFeats: makeDict(Object.entries((I18N_EN.enums && I18N_EN.enums.bdQuickFeats) || {}))
+        };
+      })();
+      function convertCustomFeatsLang(str, targetLang) {
+        const s = String(str || "").trim();
+        if (!s) return s;
+        const exact = bdCustomBiDict.feats.convert(s, targetLang);
+        if (exact !== s) return exact;
+        return s.split("·").map(part => bdCustomBiDict.quickFeats.convert(part.trim(), targetLang)).join(" · ");
+      }
+      function normalizeMemberCustomLang(m, targetLang = lang.value) {
+        if (!m || !m.custom || typeof m.custom !== "object") return false;
+        const c = m.custom;
+        let changed = false;
+        if (typeof c.classSplit === "string" && c.classSplit) {
+          const next = bdCustomBiDict.names.convert(c.classSplit, targetLang);
+          if (next !== c.classSplit) { c.classSplit = next; changed = true; }
+        }
+        if (typeof c.feats === "string" && c.feats) {
+          const next = convertCustomFeatsLang(c.feats, targetLang);
+          if (next !== c.feats) { c.feats = next; changed = true; }
+        }
+        if (typeof c.elixir === "string" && c.elixir) {
+          const next = bdCustomBiDict.elixirs.convert(c.elixir, targetLang);
+          if (next !== c.elixir) { c.elixir = next; changed = true; }
+        }
+        if (Array.isArray(c.skills)) {
+          const nextSkills = c.skills.map(sk => bdCustomBiDict.skills.convert(sk, targetLang));
+          if (nextSkills.some((sk, idx) => sk !== c.skills[idx])) {
+            c.skills = nextSkills;
+            changed = true;
+          }
+        }
+        return changed;
+      }
+      {
+        let initChanged = false;
+        loadoutParty.forEach(m => { if (normalizeMemberCustomLang(m, lang.value)) initChanged = true; });
+        if (initChanged) {
+          try { localStorage.setItem(LS_LOADOUT_KEY, JSON.stringify(loadoutParty)); } catch {}
+        }
+      }
+      watch(lang, (nl) => {
+        let changed = false;
+        loadoutParty.forEach(m => { if (normalizeMemberCustomLang(m, nl)) changed = true; });
+        if (changed) {
+          try { localStorage.setItem(LS_LOADOUT_KEY, JSON.stringify(loadoutParty)); } catch {}
+        }
+      });
       const savedStage = localStorage.getItem(LS_LOADOUT_STAGE_KEY);
       const loadoutStage = ref(["Act 1", "Act 1.5", "Act 2", "Act 3"].includes(savedStage) ? savedStage : "Act 1");
       const bdSheetOpen = reactive({ 0: false, 1: false, 2: false, 3: false });
@@ -9075,7 +9187,11 @@
               loadoutParty[i].name = String(m.name || loadoutParty[i].name);
               loadoutParty[i].role = String(m.role || "");
               loadoutParty[i].buildId = String(m.buildId || "");
+              loadoutParty[i].custom = (m.custom && typeof m.custom === "object")
+                ? { ...m.custom, stats: m.custom.stats ? { ...m.custom.stats } : undefined, skills: Array.isArray(m.custom.skills) ? [...m.custom.skills] : undefined }
+                : null;
               loadoutParty[i].slots = (m.slots && typeof m.slots === "object") ? { ...m.slots } : {};
+              normalizeMemberCustomLang(loadoutParty[i], lang.value);
             }
             try { localStorage.setItem(LS_LOADOUT_KEY, JSON.stringify(loadoutParty)); } catch {}
             touched = true;
@@ -10359,15 +10475,15 @@
       const itemDetailModal = reactive({ open: false, itemId: "" });
       const detailModalItem = computed(() => {
         if (!itemDetailModal.open || !itemDetailModal.itemId) return null;
-        return catalogById.value.get(itemDetailModal.itemId) || null;
+        return plannerById.value.get(itemDetailModal.itemId) || null;
       });
       function findCatalogItemByKey(idOrName) {
         const key = String(idOrName || "").trim();
         if (!key) return null;
-        const byId = catalogById.value.get(key);
+        const byId = plannerById.value.get(key);
         if (byId) return byId;
         const low = key.toLowerCase();
-        return effectiveCatalog.value.find(x =>
+        return plannerCatalog.value.find(x =>
           x.zh === key ||
           (x.en && x.en.toLowerCase() === low) ||
           LItemName(x).toLowerCase() === low
@@ -11323,9 +11439,28 @@
 
       // === Smart 4-Player BD Planner & Conflict Resolver ===
       const catalogById = computed(() => new Map(effectiveCatalog.value.map(x => [x.id, x])));
-      const buildsDb = window.__BG3_BUILDS_DB__ || { version: "2.1", twoHandedIds: [], permaMeta: [], teamPresets: [], builds: [] };
+      const buildsDb = window.__BG3_BUILDS_DB__ || { version: "2.1", twoHandedIds: [], extraGear: [], permaMeta: [], teamPresets: [], builds: [] };
       const buildsById = new Map((buildsDb.builds || []).map(b => [b.id, b]));
       const twoHandedSet = new Set(buildsDb.twoHandedIds || []);
+      const extraGearCatalog = computed(() => (buildsDb.extraGear || []).map(item => ({
+        ...item,
+        isNonUnique: true,
+        tags: toArr(item.tags),
+        _own: getSaveOwnership(item.id),
+        _manualDone: !!manualChecks["cat:" + item.id]
+      })));
+      const plannerCatalog = computed(() => [...effectiveCatalog.value, ...extraGearCatalog.value]);
+      const plannerById = computed(() => {
+        const map = new Map(catalogById.value);
+        extraGearCatalog.value.forEach(x => { if (!map.has(x.id)) map.set(x.id, x); });
+        return map;
+      });
+      function isTwoHandedItem(itemId) {
+        if (!itemId) return false;
+        if (twoHandedSet.has(itemId)) return true;
+        const it = plannerById.value.get(itemId);
+        return !!(it && it.isTwoHanded);
+      }
       const BUILD_SLOT_MAP = {
         head: "head", cloak: "cloak", armor: "chest", gloves: "gloves", boots: "boots",
         amulet: "amulet", ring1: "ring1", ring2: "ring2", main: "mainhand", off: "offhand", ranged: "ranged"
@@ -11362,6 +11497,9 @@
       function LStatLabel(sk) {
         return lang.value === "en" ? sk.en : sk.zh;
       }
+      const LQuickFeat = (v) => bdCustomBiDict.quickFeats.convert(v, lang.value);
+      const LQuickElixir = (v) => bdCustomBiDict.elixirs.convert(v, lang.value);
+      const LQuickSkill = (v) => bdCustomBiDict.skills.convert(v, lang.value);
 
       const buildSelectOptions = computed(() => {
         const _lang = lang.value;
@@ -11398,7 +11536,7 @@
       }
 
       function getCatalogItem(id) {
-        return id ? (catalogById.value.get(id) || null) : null;
+        return id ? (plannerById.value.get(id) || null) : null;
       }
 
       const loadoutUsageMap = computed(() => {
@@ -11406,6 +11544,8 @@
         loadoutParty.forEach((m, mIdx) => {
           Object.entries(m.slots || {}).forEach(([sKey, itemId]) => {
             if (!itemId) return;
+            const pm = plannerById.value.get(itemId);
+            if (pm && pm.isNonUnique) return;
             if (!usage.has(itemId)) usage.set(itemId, []);
             const b = getBuildById(m.buildId);
             const bSlot = BUILD_SLOT_MAP[sKey] || sKey;
@@ -11442,7 +11582,7 @@
         let firstUnused = null;
         for (const cid of candidates) {
           if (!cid || cid === excludeItemId || usedIds.has(cid)) continue;
-          const it = catalogById.value.get(cid);
+          const it = plannerById.value.get(cid);
           if (!it) continue;
           const owned = !!(it._own.owned || it._manualDone);
           if (owned) return { id: cid, zh: it.zh, en: it.en, name: LItemName(it), owned: true };
@@ -11456,7 +11596,7 @@
         const out = [];
         loadoutUsageMap.value.forEach((entries, id) => {
           if (entries.length > 1) {
-            const item = catalogById.value.get(id) || {};
+            const item = plannerById.value.get(id) || {};
             // Determine best keeper (core slot priority, then earlier party index) & best swap candidate with fallback
             const sorted = entries.slice().sort((a, b) => (b.isCoreSlot ? 1 : 0) - (a.isCoreSlot ? 1 : 0) || a.mIdx - b.mIdx);
             let suggestion = null;
@@ -11519,9 +11659,14 @@
           Object.values(m.slots || {}).forEach(itemId => {
             if (!itemId) return;
             assigned++;
-            const c = catalogById.value.get(itemId);
-            if (c && (c._own.owned || c._manualDone)) owned++;
-            else missingSet.add(itemId);
+            const c = plannerById.value.get(itemId);
+            if (c && c.gearKind === "spell") {
+              // Conjured spell weapons do not require looting a physical item
+            } else if (c && (c._own.owned || c._manualDone)) {
+              owned++;
+            } else {
+              missingSet.add(itemId);
+            }
           });
         });
         return { assigned, owned, missingUnique: missingSet.size };
@@ -11532,11 +11677,13 @@
       }
 
       function loadoutItemStatus(itemId) {
-        if (!itemId) return { conflict: false, owned: false };
-        const c = catalogById.value.get(itemId);
+        if (!itemId) return { conflict: false, owned: false, isSpell: false, isNonUnique: false };
+        const c = plannerById.value.get(itemId);
         return {
           conflict: loadoutConflictIds.value.has(itemId),
-          owned: !!(c && (c._own.owned || c._manualDone))
+          owned: !!(c && (c._own.owned || c._manualDone)),
+          isSpell: !!(c && c.gearKind === "spell"),
+          isNonUnique: !!(c && c.isNonUnique)
         };
       }
 
@@ -11556,11 +11703,11 @@
           return;
         }
         loadoutParty[mIdx].slots[sKey] = newItemId;
-        if (sKey === "main" && twoHandedSet.has(newItemId) && loadoutParty[mIdx].slots.off) {
+        if (sKey === "main" && isTwoHandedItem(newItemId) && loadoutParty[mIdx].slots.off) {
           delete loadoutParty[mIdx].slots.off;
         }
         persistLoadout();
-        const it = catalogById.value.get(newItemId);
+        const it = plannerById.value.get(newItemId);
         const itemLabel = it ? LItemName(it) : newItemId;
         message.success(t("toastConflictSwapped", `已为 ${memName} 替换为：${itemLabel}`, { name: memName, item: itemLabel }));
       }
@@ -11586,6 +11733,7 @@
         onlyOwned: false,
         hideUsed: false,
         onlyRec: false,
+        onlyExtra: false,
         hasBdRec: false
       });
 
@@ -11654,6 +11802,7 @@
         slotPicker.onlyOwned = false;
         slotPicker.hideUsed = false;
         slotPicker.onlyRec = false;
+        slotPicker.onlyExtra = false;
         const b = getBuildById(m.buildId);
         const bKey = BUILD_SLOT_MAP[sl.key];
         const stageLimit = STAGE_LIMIT_MAP[loadoutStage.value] || 4;
@@ -11682,10 +11831,10 @@
           delete m.slots[slotPicker.slotKey];
         } else {
           m.slots[slotPicker.slotKey] = itemId;
-          if (slotPicker.slotKey === "main" && twoHandedSet.has(itemId) && m.slots.off) {
+          if (slotPicker.slotKey === "main" && isTwoHandedItem(itemId) && m.slots.off) {
             delete m.slots.off;
             message.info(t("toast2HClearedOff", "已装备双手武器，副手槽已自动腾空"));
-          } else if (slotPicker.slotKey === "off" && m.slots.main && twoHandedSet.has(m.slots.main)) {
+          } else if (slotPicker.slotKey === "off" && m.slots.main && isTwoHandedItem(m.slots.main)) {
             message.warning(t("toast2HWarn", "提示：主手当前为双手武器，游戏内无法同时装备副手/盾牌"));
           }
         }
@@ -11704,13 +11853,13 @@
         if (b && b.stages) {
           const curRecs = toArr((b.stages[loadoutStage.value] || {})[bKey]);
           curRecs.forEach((id, idx) => {
-            const it = catalogById.value.get(id);
+            const it = plannerById.value.get(id);
             if (it && getCatalogMinActLevel(it) <= stageLimit && !recMap.has(id)) recMap.set(id, idx + 1);
           });
           ["Act 1", "Act 1.5", "Act 2", "Act 3"].forEach(st => {
             if ((STAGE_LIMIT_MAP[st] || 99) > stageLimit) return;
             toArr((b.stages[st] || {})[bKey]).forEach(id => {
-              const it = catalogById.value.get(id);
+              const it = plannerById.value.get(id);
               if (it && getCatalogMinActLevel(it) <= stageLimit && !recMap.has(id)) recMap.set(id, 5);
             });
           });
@@ -11728,26 +11877,27 @@
         });
 
         const slotMatchFn = (it) => {
-          if (slotPicker.catSlot === "副手综合") return it.slot === "盾牌" || (it.slot === "近战武器" && !twoHandedSet.has(it.id));
+          if (slotPicker.catSlot === "副手综合") return it.slot === "盾牌" || (it.slot === "近战武器" && !isTwoHandedItem(it.id));
           return it.slot === slotPicker.catSlot;
         };
         const rarityRank = { Legendary: 5, VeryRare: 4, Rare: 3, Uncommon: 2, Common: 1 };
         const kw = (slotPicker.keyword || "").trim().toLowerCase();
 
-        return effectiveCatalog.value
+        return plannerCatalog.value
           .filter(slotMatchFn)
           .map(it => {
             const owned = !!(it._own.owned || it._manualDone);
-            const usedBy = teammateUsage.get(it.id) || [];
+            const usedBy = it.isNonUnique ? [] : (teammateUsage.get(it.id) || []);
             const isCurrent = it.id === slotPicker.currentId;
             const recRank = recMap.get(it.id) || 0;
-            const isTwoHanded = twoHandedSet.has(it.id);
+            const isTwoHanded = isTwoHandedItem(it.id);
             return { ...it, owned, usedBy, isCurrent, recRank, isTwoHanded };
           })
           .filter(row => {
             if (slotPicker.onlyOwned && !row.owned) return false;
             if (slotPicker.hideUsed && row.usedBy.length > 0 && !row.isCurrent) return false;
             if (slotPicker.onlyRec && !row.recRank) return false;
+            if (slotPicker.onlyExtra && !row.isNonUnique) return false;
             const actLvls = getCatalogActLevels(row);
             const minLvl = Math.min(...actLvls);
             // Hard stage ceiling: never show items above the active loadoutStage (unless it's the currently equipped item)
@@ -11795,7 +11945,7 @@
           if (!s.altId) delete loadoutParty[s.swapIdx].slots[s.slotKey];
           else {
             loadoutParty[s.swapIdx].slots[s.slotKey] = s.altId;
-            if (s.slotKey === "main" && twoHandedSet.has(s.altId) && loadoutParty[s.swapIdx].slots.off) {
+            if (s.slotKey === "main" && isTwoHandedItem(s.altId) && loadoutParty[s.swapIdx].slots.off) {
               delete loadoutParty[s.swapIdx].slots.off;
             }
           }
@@ -11812,19 +11962,22 @@
         const stg = (b.stages && (b.stages[stage] || b.stages["Act 3"])) || {};
         const nextSlots = {};
         LOADOUT_SLOTS.forEach(sl => {
-          if (sl.key === "off" && nextSlots.main && twoHandedSet.has(nextSlots.main)) return;
+          if (sl.key === "off" && nextSlots.main && isTwoHandedItem(nextSlots.main)) return;
           const bKey = BUILD_SLOT_MAP[sl.key];
           const cands = toArr(stg[bKey]);
           if (cands.length === 0) return;
           let picked = null;
           if (avoidSet) {
-            picked = cands.find(id => catalogById.value.has(id) && !avoidSet.has(id)) || null;
+            picked = cands.find(id => plannerById.value.has(id) && !avoidSet.has(id)) || null;
           } else {
-            picked = cands.find(id => catalogById.value.has(id)) || null;
+            picked = cands.find(id => plannerById.value.has(id)) || null;
           }
           if (picked) {
             nextSlots[sl.key] = picked;
-            if (avoidSet) avoidSet.add(picked);
+            if (avoidSet) {
+              const pm = plannerById.value.get(picked);
+              if (!(pm && pm.isNonUnique)) avoidSet.add(picked);
+            }
           }
         });
         loadoutParty[mIdx].slots = nextSlots;
@@ -11902,10 +12055,10 @@
 
           LOADOUT_SLOTS.forEach(sl => {
             if (isUnarmedMonk && (sl.key === "main" || sl.key === "off")) return;
-            if (sl.key === "off" && m.slots.main && twoHandedSet.has(m.slots.main)) return;
+            if (sl.key === "off" && m.slots.main && isTwoHandedItem(m.slots.main)) return;
             const curId = m.slots[sl.key];
             if (curId) {
-              const curItem = catalogById.value.get(curId);
+              const curItem = plannerById.value.get(curId);
               if (curItem && (curItem._own.owned || curItem._manualDone) && getCatalogMinActLevel(curItem) <= stageLimit) return;
             }
 
@@ -11923,7 +12076,7 @@
             if (!pickId) {
               const fallback = ownedList.find(it => {
                 if (used.has(it.id)) return false;
-                if (sl.key === "off") return it.slot === "盾牌" || (it.slot === "近战武器" && !twoHandedSet.has(it.id));
+                if (sl.key === "off") return it.slot === "盾牌" || (it.slot === "近战武器" && !isTwoHandedItem(it.id));
                 return it.slot === sl.catSlot;
               });
               if (fallback) pickId = fallback.id;
@@ -11931,7 +12084,7 @@
             if (pickId) {
               m.slots[sl.key] = pickId;
               used.add(pickId);
-              if (sl.key === "main" && twoHandedSet.has(pickId) && m.slots.off) delete m.slots.off;
+              if (sl.key === "main" && isTwoHandedItem(pickId) && m.slots.off) delete m.slots.off;
               updated++;
             }
           });
@@ -12107,7 +12260,9 @@
         const hasMirror = !!wants.mirror && !!st.mirrors[mIdx];
         const hasThay = (st.owners.necromancy_thay === "all" || st.owners.necromancy_thay === mIdx) && (rawB.permaNeeds || []).some(n => n.id === "necromancy_thay");
 
-        const statLbl = pc.primaryStat || (rawB.permCalc && rawB.permCalc.primaryStat) || "";
+        const rawStat = pc.primaryStat || (rawB.permCalc && rawB.permCalc.primaryStat) || "";
+        const statObj = BD_STAT_KEYS.find(s => s.zh === rawStat || s.en === rawStat || s.key === rawStat);
+        const statLbl = statObj ? LStatLabel(statObj) : rawStat;
         const tags = [];
         if (hasHag) tags.push(t("permaTagHair", `鬼婆头皮 +1${statLbl}`, { stat: statLbl }));
         if (hasAraj) tags.push(t("permaTagAraj", "活力药水 +2力"));
@@ -12210,28 +12365,65 @@
         persistLoadout();
       }
 
-      function toggleMemberCustomFeat(mIdx, featName) {
+      function isQuickFeatOn(featsStr, featZh) {
+        const cur = String(featsStr || "");
+        if (!cur) return false;
+        if (cur.includes(featZh)) return true;
+        const enFt = (I18N_EN.enums && I18N_EN.enums.bdQuickFeats && I18N_EN.enums.bdQuickFeats[featZh]) || "";
+        return !!(enFt && cur.toLowerCase().includes(enFt.toLowerCase()));
+      }
+
+      function toggleMemberCustomFeat(mIdx, featZh) {
         const c = ensureMemberCustom(mIdx);
         if (!c) return;
         const cur = String(c.feats || "").trim();
+        const enFt = (I18N_EN.enums && I18N_EN.enums.bdQuickFeats && I18N_EN.enums.bdQuickFeats[featZh]) || "";
+        const on = isQuickFeatOn(cur, featZh);
         if (!cur) {
-          c.feats = featName;
-        } else if (cur.includes(featName)) {
-          const parts = cur.split(/[→·,，/]+/).map(x => x.trim()).filter(x => x && !x.includes(featName));
+          c.feats = LQuickFeat(featZh);
+        } else if (on) {
+          const parts = cur.split(/[→·,，/]+/).map(x => x.trim()).filter(x => {
+            if (!x || x.includes(featZh)) return false;
+            if (enFt && x.toLowerCase().includes(enFt.toLowerCase())) return false;
+            return true;
+          });
           c.feats = parts.join(" · ");
         } else {
-          c.feats = `${cur} · ${featName}`;
+          c.feats = `${cur} · ${LQuickFeat(featZh)}`;
         }
         persistLoadout();
       }
 
-      function toggleMemberCustomSkill(mIdx, skillName) {
+      function isQuickElixirOn(elixirStr, elxZh) {
+        const cur = String(elixirStr || "");
+        if (!cur) return false;
+        if (cur.includes(elxZh)) return true;
+        const enElx = (I18N_EN.enums && I18N_EN.enums.bdQuickElixirs && I18N_EN.enums.bdQuickElixirs[elxZh]) || "";
+        return !!(enElx && cur.toLowerCase().includes(enElx.toLowerCase()));
+      }
+
+      function selectMemberCustomElixir(mIdx, elxZh) {
+        const c = ensureMemberCustom(mIdx);
+        if (!c) return;
+        c.elixir = LQuickElixir(elxZh);
+        persistLoadout();
+      }
+
+      function isQuickSkillOn(skillsArr, skZh) {
+        const arr = Array.isArray(skillsArr) ? skillsArr : [];
+        if (arr.includes(skZh)) return true;
+        const enSk = (I18N_EN.enums && I18N_EN.enums.bdQuickSkills && I18N_EN.enums.bdQuickSkills[skZh]) || "";
+        return !!(enSk && arr.includes(enSk));
+      }
+
+      function toggleMemberCustomSkill(mIdx, skZh) {
         const c = ensureMemberCustom(mIdx);
         if (!c) return;
         if (!Array.isArray(c.skills)) c.skills = [];
-        const idx = c.skills.indexOf(skillName);
+        const enSk = (I18N_EN.enums && I18N_EN.enums.bdQuickSkills && I18N_EN.enums.bdQuickSkills[skZh]) || "";
+        const idx = c.skills.findIndex(x => x === skZh || (enSk && x === enSk));
         if (idx >= 0) c.skills.splice(idx, 1);
-        else if (c.skills.length < 5) c.skills.push(skillName);
+        else if (c.skills.length < 5) c.skills.push(skZh);
         persistLoadout();
       }
 
@@ -12308,37 +12500,42 @@
         const hasCust = isCustomBuild || !!m.custom;
         const sm = getMemberStatMeta(mIdx);
 
+        const primStatObj = BD_STAT_KEYS.find(s => s.key === sm.primKey) || BD_STAT_KEYS[1];
+        const primStatLbl = LStatLabel(primStatObj);
         const tags = [];
-        if (sm.hasHag) tags.push(t("permaTagHair", `鬼婆头皮 +1${sm.primZh}`, { stat: sm.primZh }));
+        if (sm.hasHag) tags.push(t("permaTagHair", `鬼婆头皮 +1${primStatLbl}`, { stat: primStatLbl }));
         if (sm.hasAraj) tags.push(t("permaTagAraj", "活力药水 +2力"));
-        if (sm.hasMirror) tags.push(t("permaTagMirror", `失落之镜 +2${sm.primZh}`, { stat: sm.primZh }));
+        if (sm.hasMirror) tags.push(t("permaTagMirror", `失落之镜 +2${primStatLbl}`, { stat: primStatLbl }));
         if (sm.hasBoooal) tags.push(t("permaTagBoooal", "布阿尔祝福(对流血优势)"));
         if (resolvedPermaState.value.owners.necromancy_thay === "all" || resolvedPermaState.value.owners.necromancy_thay === mIdx) {
           if (rawB && (rawB.permaNeeds || []).some(n => n.id === "necromancy_thay")) tags.push(t("permaTagThay", "塞尔死灵书"));
         }
 
         const c = m.custom;
-        const startStats = (c && c.stats) ? formatStatMap(c.stats) : (perm.startStats || "力8 敏16 体14 智10 感12 魅14");
-        const classSplit = (c && c.classSplit) ? c.classSplit.trim() : (lb ? lb.name : t("bdCustomBadge", "自定义构筑"));
-        const feats = (c && c.feats !== undefined) ? c.feats : (perm.feats || "");
-        const elixir = (c && c.elixir !== undefined) ? c.elixir : (lb ? lb.elixir : "");
-        const skills = (c && Array.isArray(c.skills)) ? c.skills : ((lb && lb.buildGuide && lb.buildGuide.skills) || []);
+        const startStats = (c && c.stats) ? formatStatMap(c.stats) : (perm.startStats || (lang.value === "en" ? "STR 8 DEX 16 CON 14 INT 10 WIS 12 CHA 14" : "力8 敏16 体14 智10 感12 魅14"));
+        const rawSplit = (c && c.classSplit) ? bdCustomBiDict.names.convert(c.classSplit.trim(), lang.value) : "";
+        const classSplit = rawSplit || (lb ? lb.name : t("bdCustomBadge", "自定义构筑"));
+        const feats = (c && c.feats !== undefined) ? convertCustomFeatsLang(c.feats, lang.value) : (perm.feats || "");
+        const elixir = (c && c.elixir !== undefined) ? bdCustomBiDict.elixirs.convert(c.elixir, lang.value) : (lb ? lb.elixir : "");
+        const skills = (c && Array.isArray(c.skills))
+          ? c.skills.map(sk => bdCustomBiDict.skills.convert(sk, lang.value))
+          : ((lb && lb.buildGuide && lb.buildGuide.skills) || []);
 
         return {
           isCustom: hasCust,
           isPureCustom: isCustomBuild,
           tier: lb ? lb.tier : "DIY",
           displayName: classSplit || (lb ? lb.name : LMemberName(m.name)),
-          classSplit: (c && c.classSplit) ? c.classSplit : "",
+          classSplit: rawSplit,
           subDesc: (!hasCust && lb) ? lb.role : (lb ? `${t("bdBasedOnTemplate", "基于模板：")}${lb.name}` : t("bdPureCustomSub", "自由配装方案（支持导出个人备忘图与存档查漏）")),
           tags: hasCust ? tags : perm.tags,
           startStats,
-          finalSummary: `${LStatLabel(BD_STAT_KEYS.find(s => s.key === sm.primKey) || BD_STAT_KEYS[1])}终值 ${sm.primFinal}`,
+          finalSummary: lang.value === "en" ? `${primStatLbl} Final ${sm.primFinal}` : `${primStatLbl}终值 ${sm.primFinal}`,
           oddTip: hasCust ? sm.oddTip : "",
           feats,
           elixir,
           skills,
-          capTarget: hasCust ? `${LStatLabel(BD_STAT_KEYS.find(s => s.key === sm.primKey) || BD_STAT_KEYS[1])} ${sm.primFinal}` : perm.capTarget
+          capTarget: hasCust ? `${primStatLbl} ${sm.primFinal}` : perm.capTarget
         };
       }
 
@@ -12399,8 +12596,8 @@
         loadoutParty.forEach(m => {
           Object.values(m.slots || {}).forEach(id => {
             if (!id) return;
-            const it = catalogById.value.get(id);
-            if (!it || it._own.owned || it._manualDone) return;
+            const it = plannerById.value.get(id);
+            if (!it || it.gearKind === "spell" || it._own.owned || it._manualDone) return;
             if (!map.has(id)) map.set(id, { ...it, neededBy: [] });
             const entry = map.get(id);
             if (!entry.neededBy.includes(m.name)) entry.neededBy.push(m.name);
@@ -12486,9 +12683,9 @@
               if (src.slots && typeof src.slots === "object") {
                 LOADOUT_SLOTS.forEach(sl => {
                   const id = src.slots[sl.key];
-                  if (typeof id === "string" && id && catalogById.value.has(id)) cleanSlots[sl.key] = id;
+                  if (typeof id === "string" && id && plannerById.value.has(id)) cleanSlots[sl.key] = id;
                 });
-                if (cleanSlots.main && twoHandedSet.has(cleanSlots.main)) delete cleanSlots.off;
+                if (cleanSlots.main && isTwoHandedItem(cleanSlots.main)) delete cleanSlots.off;
               }
               loadoutParty[i].slots = cleanSlots;
             }
@@ -12538,7 +12735,7 @@
         const bKey = BUILD_SLOT_MAP[slotKey] || slotKey;
         const st = buildObj.stages[stageName] || {};
         return toArr(st[bKey]).map(id => {
-          const it = catalogById.value.get(id);
+          const it = plannerById.value.get(id);
           if (!it) return null;
           const lm = LItemMeta(it);
           return {
@@ -13395,8 +13592,8 @@
               bg.raceBackground ? { kind: "kv", k: isEn ? "Race/BG" : "种族背景", v: bg.raceBackground, color: th.title } : null,
               spec.capTarget && spec.capTarget !== "-" ? { kind: "kv", k: isEn ? "Stat Cap" : "毕业终值", v: spec.capTarget, color: th.body } : null,
               spec.feats ? { kind: "kv", k: isEn ? "Feats" : "专长路线", v: spec.feats, color: th.title } : null,
-              spec.elixir ? { kind: "kv", k: isEn ? "Elixir" : "常驻灵药", v: spec.elixir, color: th.body } : null,
-              (spec.skills && spec.skills.length) ? { kind: "pills", label: isEn ? "Skills & Expertise" : "技能熟练与分工", list: spec.skills, pillBg: th.accentSoft, pillBd: th.border, pillFg: th.accent } : null
+              spec.elixir ? { kind: "kv", k: isEn ? "Elixir" : "常驻灵药", v: LQuickElixir(spec.elixir), color: th.body } : null,
+              (spec.skills && spec.skills.length) ? { kind: "pills", label: isEn ? "Skills & Expertise" : "技能熟练与分工", list: spec.skills.map(sk => LQuickSkill(sk)), pillBg: th.accentSoft, pillBd: th.border, pillFg: th.accent } : null
             ].filter(Boolean);
 
             const c2Items = (bg.levelTimeline || []).map(st => ({
@@ -13595,11 +13792,11 @@
                   stats = posterStudio.showStatsPills ? parseStatBadges(dSpec.startStats) : [];
                   if (stats.length === 6) metaH += 46; // 36px stats + 10px gap
 
-                  const sks = (dSpec.skills && dSpec.skills.length) ? dSpec.skills.slice(0, 4).join(" · ") : "";
+                  const sks = (dSpec.skills && dSpec.skills.length) ? dSpec.skills.slice(0, 4).map(sk => LQuickSkill(sk)).join(" · ") : "";
                   const rawSpecs = [
                     dSpec.feats ? { k: isEn ? "Feats" : "专长", v: dSpec.feats } : null,
                     (posterStudio.showSpells && sks) ? { k: isEn ? "Skills" : "技能", v: sks } : null,
-                    dSpec.elixir ? { k: isEn ? "Elixir" : "灵药", v: dSpec.elixir } : null,
+                    dSpec.elixir ? { k: isEn ? "Elixir" : "灵药", v: LQuickElixir(dSpec.elixir) } : null,
                     (dSpec.tags && dSpec.tags.length) ? { k: isEn ? "Buffs" : "增益", v: dSpec.tags.join(" · ") } : null
                   ].filter(it => it && it.v);
 
@@ -13895,7 +14092,7 @@
           const items = LOADOUT_SLOTS.map(sl => {
             const id = m.slots && m.slots[sl.key];
             if (!id) return "";
-            const it = catalogById.value.get(id);
+            const it = plannerById.value.get(id);
             return `<span class="tag">${esc(LSlot(sl.label))}: ${esc(it ? LItemName(it) : id)}</span>`;
           }).filter(Boolean).join(" ");
           const bdBadge = lb ? `<span class="bd">[${esc(lb.name)} · ${esc(loadoutStage.value)}]</span> ` : "";
@@ -15331,8 +15528,8 @@
         loadoutParty, loadoutStage, bdSheetOpen, tierGuideOpen, permaCalcMode, permaPlan,
         bdGuideModal, openBdGuideModal, activeBdGuideBuild, activeBdGuidePerm, getBuildStageSlotItems, getEmptySlotReason, copyBuildGuideText, exportBuildInfographicPng, exportPartyInfographicPng,
         posterPreviewCanvasRef, posterStudio, openPosterStudio, onPosterModeSwitch, schedulePosterPreview, downloadPosterPng, copyPosterPng,
-        CUSTOM_BUILD_ID, BD_STAT_KEYS, BD_QUICK_FEATS, BD_QUICK_ELIXIRS, BD_QUICK_SKILLS, bdCustOpen, LStatLabel,
-        toggleMemberCustomDrawer, resetMemberCustom, nudgeMemberStat, toggleMemberCustomFeat, toggleMemberCustomSkill, getMemberStatMeta, getMemberDisplaySpec, fillPartyFromOwnedInventory,
+        CUSTOM_BUILD_ID, BD_STAT_KEYS, BD_QUICK_FEATS, BD_QUICK_ELIXIRS, BD_QUICK_SKILLS, bdCustOpen, LStatLabel, LQuickFeat, LQuickElixir, LQuickSkill,
+        toggleMemberCustomDrawer, resetMemberCustom, nudgeMemberStat, isQuickFeatOn, toggleMemberCustomFeat, isQuickElixirOn, selectMemberCustomElixir, isQuickSkillOn, toggleMemberCustomSkill, getMemberStatMeta, getMemberDisplaySpec, fillPartyFromOwnedInventory,
         buildsDb, teamPresetsList, buildSelectOptions, playableParty, getBuildById, getCatalogItem, getMemberPermSpec,
         setPermaSingleOwner, togglePermaMirror, togglePermaBoooal, persistPermaPlan,
         selectMemberBuild, onLoadoutStageChange, applyTeamPreset, autoMatchPartyBuilds,

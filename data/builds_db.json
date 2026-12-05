@@ -8016,5 +8016,1255 @@
                          "MAG_TheDestroyer_Maul",
                          "MAG_Gortash_HeavyCrossbow",
                          "MAG_Force_Pike"
-                     ]
+                     ],
+    "extraGear":  [
+                      {
+                          "id":  "WPN_ShadowBlade",
+                          "zh":  "幽影之刃",
+                          "en":  "Shadow Blade",
+                          "slot":  "近战武器",
+                          "rarity":  "Rare",
+                          "act":  "第一幕",
+                          "region":  "第一幕 · 通用/法术配装",
+                          "regionOrder":  29,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "spell",
+                          "isTwoHanded":  false,
+                          "effect":  "2d8 心灵伤害（3~4环升环 3d8 · 5~6环 4d8）；灵巧 · 轻型；攻击昏暗或黑暗中目标具优势（无需专注，持续至长休）。",
+                          "source":  "法术召唤（2环法术「幽影之刃」/ 幽影之刃戒指，Lv3+ 即可使用，不占唯一装备冲突）",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      10,
+                                      16
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Scimitar_FlameBlade",
+                          "zh":  "火焰刀",
+                          "en":  "Flame Blade",
+                          "slot":  "近战武器",
+                          "rarity":  "Rare",
+                          "act":  "第一幕",
+                          "region":  "第一幕 · 通用/法术配装",
+                          "regionOrder":  29,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "spell",
+                          "isTwoHanded":  false,
+                          "effect":  "3d6 火焰伤害（4环升环 4d6 · 6环 5d6）；轻型；发出 3 米明亮光照（持续 10 回合，非专注）。",
+                          "source":  "法术召唤（2环法术「火焰刀」：德鲁伊 / 墨菲斯托提夫林，Lv3+ 可用）",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      1,
+                                      13
+                                  ]
+                      },
+                      {
+                          "id":  "ARM_Leather_Body_1",
+                          "zh":  "皮甲 +1",
+                          "en":  "Leather Armour +1",
+                          "slot":  "护甲/服装",
+                          "rarity":  "Uncommon",
+                          "act":  "第一幕",
+                          "region":  "第一幕 · 通用/法术配装",
+                          "regionOrder":  29,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "基础 AC 12 (轻甲 · 全敏捷加值)；隐匿检定 +1。",
+                          "source":  "通用商店/箱子随机刷出（第一幕中后期商人如林地艾隆、幽暗地域等）",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      15,
+                                      17
+                                  ]
+                      },
+                      {
+                          "id":  "ARM_Leather_Body_2",
+                          "zh":  "皮甲 +2",
+                          "en":  "Leather Armour +2",
+                          "slot":  "护甲/服装",
+                          "rarity":  "Rare",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "基础 AC 13 (轻甲 · 全敏捷加值)；隐匿 +1；敏捷豁免与属性检定 +1。",
+                          "source":  "通用商店/箱子刷出（第二幕旅店/月出或第三幕铁匠铺）",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      15,
+                                      17
+                                  ]
+                      },
+                      {
+                          "id":  "ARM_StuddedLeather_Body_1",
+                          "zh":  "镶嵌皮甲 +1",
+                          "en":  "Studded Leather Armour +1",
+                          "slot":  "护甲/服装",
+                          "rarity":  "Uncommon",
+                          "act":  "第一幕",
+                          "region":  "第一幕 · 通用/法术配装",
+                          "regionOrder":  29,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "基础 AC 13 (轻甲 · 全敏捷加值)；受到的钝击伤害减少 1。",
+                          "source":  "通用商店/箱子刷出（第一幕中后期商人/散塔林/幽暗地域）",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      18,
+                                      16
+                                  ]
+                      },
+                      {
+                          "id":  "ARM_StuddedLeather_Body_2",
+                          "zh":  "镶嵌皮甲 +2",
+                          "en":  "Studded Leather Armour +2",
+                          "slot":  "护甲/服装",
+                          "rarity":  "Rare",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "基础 AC 14 (轻甲 · 全敏捷加值)；受到的钝击伤害减少 1；先攻 +1。",
+                          "source":  "通用商店/箱子刷出（第二幕中后期或第三幕各军火商）",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      18,
+                                      16
+                                  ]
+                      },
+                      {
+                          "id":  "ARM_Hide_Body_1",
+                          "zh":  "兽皮甲 +1",
+                          "en":  "Hide Armour +1",
+                          "slot":  "护甲/服装",
+                          "rarity":  "Uncommon",
+                          "act":  "第一幕",
+                          "region":  "第一幕 · 通用/法术配装",
+                          "regionOrder":  29,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "基础 AC 13 (中甲 · 敏捷加值上限+2)；敏捷豁免与属性检定 +1。",
+                          "source":  "通用商店/箱子刷出（第一幕林地/地精营地/幽暗地域商人）",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      3,
+                                      1
+                                  ]
+                      },
+                      {
+                          "id":  "ARM_Hide_Body_2",
+                          "zh":  "兽皮甲 +2",
+                          "en":  "Hide Armour +2",
+                          "slot":  "护甲/服装",
+                          "rarity":  "Rare",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "基础 AC 14 (中甲 · 敏捷加值上限+2)；先攻 +1；敏捷豁免与属性检定 +1。",
+                          "source":  "通用商店/箱子刷出（第二幕旅店/月出或第三幕各商人）",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      3,
+                                      1
+                                  ]
+                      },
+                      {
+                          "id":  "ARM_ScaleMail_Body_1",
+                          "zh":  "鳞甲 +1",
+                          "en":  "Scale Mail +1",
+                          "slot":  "护甲/服装",
+                          "rarity":  "Uncommon",
+                          "act":  "第一幕",
+                          "region":  "第一幕 · 通用/法术配装",
+                          "regionOrder":  29,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "基础 AC 15 (中甲 · 敏捷加值上限+2)；隐匿劣势；受到的挥砍伤害减少 1。",
+                          "source":  "通用商店/箱子刷出（第一幕商人及复仇之炉/养育间）",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      20,
+                                      7
+                                  ]
+                      },
+                      {
+                          "id":  "ARM_ScaleMail_Body_2",
+                          "zh":  "鳞甲 +2",
+                          "en":  "Scale Mail +2",
+                          "slot":  "护甲/服装",
+                          "rarity":  "Rare",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "基础 AC 16 (中甲 · 敏捷加值上限+2)；隐匿劣势；先攻 +1；受到的挥砍伤害减少 1。",
+                          "source":  "通用商店/箱子刷出（第二幕商人如戴摩、兰恩·塔夫或第三幕铁匠铺）",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      20,
+                                      7
+                                  ]
+                      },
+                      {
+                          "id":  "ARM_Breastplate_Body_1",
+                          "zh":  "胸甲 +1",
+                          "en":  "Breastplate +1",
+                          "slot":  "护甲/服装",
+                          "rarity":  "Uncommon",
+                          "act":  "第一幕",
+                          "region":  "第一幕 · 通用/法术配装",
+                          "regionOrder":  29,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "基础 AC 15 (中甲 · 敏捷加值上限+2 · 无隐匿劣势)；受到的穿刺伤害减少 1。",
+                          "source":  "通用商店/箱子刷出（第一幕中后期商人及散塔林会）",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      8,
+                                      9
+                                  ]
+                      },
+                      {
+                          "id":  "ARM_Breastplate_Body_2",
+                          "zh":  "胸甲 +2",
+                          "en":  "Breastplate +2",
+                          "slot":  "护甲/服装",
+                          "rarity":  "Rare",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "基础 AC 16 (中甲 · 敏捷加值上限+2 · 无隐匿劣势)；受到的穿刺伤害减少 1；敏捷豁免与属性检定 +1。",
+                          "source":  "通用商店/箱子刷出（第二幕商人或第三幕各军火商）",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      8,
+                                      9
+                                  ]
+                      },
+                      {
+                          "id":  "ARM_HalfPlate_Body_1",
+                          "zh":  "半身板甲 +1",
+                          "en":  "Half Plate +1",
+                          "slot":  "护甲/服装",
+                          "rarity":  "Uncommon",
+                          "act":  "第一幕",
+                          "region":  "第一幕 · 通用/法术配装",
+                          "regionOrder":  29,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "基础 AC 16 (中甲 · 敏捷加值上限+2)；隐匿劣势；受到的穿刺伤害减少 1。",
+                          "source":  "通用商店/箱子刷出（第一幕中后期/养育间商人及随机战利品）",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      12,
+                                      13
+                                  ]
+                      },
+                      {
+                          "id":  "ARM_HalfPlate_Body_2",
+                          "zh":  "半身板甲 +2",
+                          "en":  "Half Plate +2",
+                          "slot":  "护甲/服装",
+                          "rarity":  "Rare",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "基础 AC 17 (中甲 · 敏捷加值上限+2)；隐匿劣势；受到的穿刺伤害减少 2。",
+                          "source":  "通用商店/箱子刷出（第二幕高好感商人或第三幕各军火商）",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      12,
+                                      13
+                                  ]
+                      },
+                      {
+                          "id":  "ARM_ChainMail_Body_1",
+                          "zh":  "链甲 +1",
+                          "en":  "Chain Mail +1",
+                          "slot":  "护甲/服装",
+                          "rarity":  "Uncommon",
+                          "act":  "第一幕",
+                          "region":  "第一幕 · 通用/法术配装",
+                          "regionOrder":  29,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "基础 AC 17 (重甲)；隐匿劣势；受到的挥砍伤害减少 1。",
+                          "source":  "通用商店/箱子刷出（第一幕中后期商人及幽暗地域）",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      7,
+                                      8
+                                  ]
+                      },
+                      {
+                          "id":  "ARM_ChainMail_Body_2",
+                          "zh":  "链甲 +2",
+                          "en":  "Chain Mail +2",
+                          "slot":  "护甲/服装",
+                          "rarity":  "Rare",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "基础 AC 18 (重甲)；隐匿劣势；受到的挥砍伤害减少 2。",
+                          "source":  "通用商店/箱子刷出（第二幕及第三幕重甲商人）",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      7,
+                                      8
+                                  ]
+                      },
+                      {
+                          "id":  "ARM_Splint_Body_1",
+                          "zh":  "板条甲 +1",
+                          "en":  "Splint Armour +1",
+                          "slot":  "护甲/服装",
+                          "rarity":  "Uncommon",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "基础 AC 18 (重甲)；隐匿劣势；受到的穿刺伤害减少 1。",
+                          "source":  "通用商店/箱子刷出（第二幕旅店/月出及第三幕商人）",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      7,
+                                      17
+                                  ]
+                      },
+                      {
+                          "id":  "ARM_Splint_Body_2",
+                          "zh":  "板条甲 +2",
+                          "en":  "Splint Armour +2",
+                          "slot":  "护甲/服装",
+                          "rarity":  "Rare",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "基础 AC 19 (重甲)；隐匿劣势；受到的穿刺伤害减少 1；力量豁免与属性检定 +1。",
+                          "source":  "通用商店/箱子刷出（第二幕后期及第三幕铁匠铺）",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      7,
+                                      17
+                                  ]
+                      },
+                      {
+                          "id":  "ARM_Plate_Body_1",
+                          "zh":  "板甲 +1",
+                          "en":  "Plate Armour +1",
+                          "slot":  "护甲/服装",
+                          "rarity":  "Uncommon",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "基础 AC 19 (重甲)；隐匿劣势；受到的穿刺伤害减少 1。",
+                          "source":  "通用商店/箱子刷出（第二幕旅店/月出或第三幕各大商店）",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      12,
+                                      15
+                                  ]
+                      },
+                      {
+                          "id":  "ARM_Plate_Body_2",
+                          "zh":  "板甲 +2",
+                          "en":  "Plate Armour +2",
+                          "slot":  "护甲/服装",
+                          "rarity":  "Rare",
+                          "act":  "第三幕",
+                          "region":  "第三幕 · 通用/法术配装",
+                          "regionOrder":  59,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "基础 AC 20 (重甲)；隐匿劣势；受到的所有物理伤害(挥砍/穿刺/钝击)减少 2。",
+                          "source":  "通用商店/箱子刷出（第三幕下城区戴摩/各大军火商）",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      12,
+                                      15
+                                  ]
+                      },
+                      {
+                          "id":  "ARM_Shield_1",
+                          "zh":  "盾牌 +1",
+                          "en":  "Shield +1",
+                          "slot":  "盾牌",
+                          "rarity":  "Rare",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "护甲等级(AC) +3 (基础+2 + 魔法加值+1)。",
+                          "source":  "通用商店/箱子刷出（第二幕及第三幕各大商人）",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      1,
+                                      1
+                                  ]
+                      },
+                      {
+                          "id":  "ARM_Shield_2",
+                          "zh":  "盾牌 +2",
+                          "en":  "Shield +2",
+                          "slot":  "盾牌",
+                          "rarity":  "VeryRare",
+                          "act":  "第三幕",
+                          "region":  "第三幕 · 通用/法术配装",
+                          "regionOrder":  59,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "护甲等级(AC) +4 (基础+2 + 魔法加值+2)。",
+                          "source":  "通用商店/箱子刷出（第三幕高级军火商及宝箱）",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      1,
+                                      1
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Dagger_1",
+                          "zh":  "匕首 +1",
+                          "en":  "Dagger +1",
+                          "slot":  "近战武器",
+                          "rarity":  "Uncommon",
+                          "act":  "第一幕",
+                          "region":  "第一幕 · 通用/法术配装",
+                          "regionOrder":  29,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "武器伤害 1d4 穿刺 (+1)；灵巧 · 轻型 · 投掷。",
+                          "source":  "第一幕起各大商人/箱子通用过渡武器",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      8,
+                                      3
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Dagger_2",
+                          "zh":  "匕首 +2",
+                          "en":  "Dagger +2",
+                          "slot":  "近战武器",
+                          "rarity":  "Rare",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "武器伤害 1d4 穿刺 (+2)；灵巧 · 轻型 · 投掷。",
+                          "source":  "第二幕起各军火商刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      8,
+                                      3
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Shortsword_1",
+                          "zh":  "短剑 +1",
+                          "en":  "Shortsword +1",
+                          "slot":  "近战武器",
+                          "rarity":  "Uncommon",
+                          "act":  "第一幕",
+                          "region":  "第一幕 · 通用/法术配装",
+                          "regionOrder":  29,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "武器伤害 1d6 穿刺 (+1)；灵巧 · 轻型。",
+                          "source":  "第一幕起各大商人/箱子通用过渡武器",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      18,
+                                      1
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Shortsword_2",
+                          "zh":  "短剑 +2",
+                          "en":  "Shortsword +2",
+                          "slot":  "近战武器",
+                          "rarity":  "Rare",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "武器伤害 1d6 穿刺 (+2)；灵巧 · 轻型。",
+                          "source":  "第二幕起各军火商刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      18,
+                                      1
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Scimitar_1",
+                          "zh":  "弯刀 +1",
+                          "en":  "Scimitar +1",
+                          "slot":  "近战武器",
+                          "rarity":  "Uncommon",
+                          "act":  "第一幕",
+                          "region":  "第一幕 · 通用/法术配装",
+                          "regionOrder":  29,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "武器伤害 1d6 挥砍 (+1)；灵巧 · 轻型。",
+                          "source":  "第一幕起各大商人刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      6,
+                                      8
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Scimitar_2",
+                          "zh":  "弯刀 +2",
+                          "en":  "Scimitar +2",
+                          "slot":  "近战武器",
+                          "rarity":  "Rare",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "武器伤害 1d6 挥砍 (+2)；灵巧 · 轻型。",
+                          "source":  "第二幕起各军火商刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      6,
+                                      8
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Rapier_1",
+                          "zh":  "细剑 +1",
+                          "en":  "Rapier +1",
+                          "slot":  "近战武器",
+                          "rarity":  "Uncommon",
+                          "act":  "第一幕",
+                          "region":  "第一幕 · 通用/法术配装",
+                          "regionOrder":  29,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "武器伤害 1d8 穿刺 (+1)；灵巧。",
+                          "source":  "第一幕起各大商人刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      12,
+                                      2
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Rapier_2",
+                          "zh":  "细剑 +2",
+                          "en":  "Rapier +2",
+                          "slot":  "近战武器",
+                          "rarity":  "Rare",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "武器伤害 1d8 穿刺 (+2)；灵巧。",
+                          "source":  "第二幕起各军火商刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      12,
+                                      2
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Longsword_1",
+                          "zh":  "长剑 +1",
+                          "en":  "Longsword +1",
+                          "slot":  "近战武器",
+                          "rarity":  "Uncommon",
+                          "act":  "第一幕",
+                          "region":  "第一幕 · 通用/法术配装",
+                          "regionOrder":  29,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "武器伤害 1d8 挥砍 (+1) / 双手 1d10；多用。",
+                          "source":  "第一幕起各大商人刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      5,
+                                      4
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Longsword_2",
+                          "zh":  "长剑 +2",
+                          "en":  "Longsword +2",
+                          "slot":  "近战武器",
+                          "rarity":  "Rare",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "武器伤害 1d8 挥砍 (+2) / 双手 1d10；多用。",
+                          "source":  "第二幕起各军火商刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      5,
+                                      4
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Quarterstaff_1",
+                          "zh":  "长棍 +1",
+                          "en":  "Quarterstaff +1",
+                          "slot":  "近战武器",
+                          "rarity":  "Uncommon",
+                          "act":  "第一幕",
+                          "region":  "第一幕 · 通用/法术配装",
+                          "regionOrder":  29,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "武器伤害 1d6 钝击 (+1) / 双手 1d8；多用。",
+                          "source":  "第一幕起各大商人刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      20,
+                                      3
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Quarterstaff_2",
+                          "zh":  "长棍 +2",
+                          "en":  "Quarterstaff +2",
+                          "slot":  "近战武器",
+                          "rarity":  "Rare",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "武器伤害 1d6 钝击 (+2) / 双手 1d8；多用。",
+                          "source":  "第二幕起各军火商刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      20,
+                                      3
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Warhammer_1",
+                          "zh":  "战锤 +1",
+                          "en":  "Warhammer +1",
+                          "slot":  "近战武器",
+                          "rarity":  "Uncommon",
+                          "act":  "第一幕",
+                          "region":  "第一幕 · 通用/法术配装",
+                          "regionOrder":  29,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "武器伤害 1d8 钝击 (+1) / 双手 1d10；多用。",
+                          "source":  "第一幕起各大商人刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      7,
+                                      5
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Warhammer_2",
+                          "zh":  "战锤 +2",
+                          "en":  "Warhammer +2",
+                          "slot":  "近战武器",
+                          "rarity":  "Rare",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "武器伤害 1d8 钝击 (+2) / 双手 1d10；多用。",
+                          "source":  "第二幕起各军火商刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      7,
+                                      5
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Greatsword_1",
+                          "zh":  "巨剑 +1",
+                          "en":  "Greatsword +1",
+                          "slot":  "近战武器",
+                          "rarity":  "Uncommon",
+                          "act":  "第一幕",
+                          "region":  "第一幕 · 通用/法术配装",
+                          "regionOrder":  29,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  true,
+                          "effect":  "武器伤害 2d6 挥砍 (+1)；双手 · 重型。",
+                          "source":  "第一幕起各大商人刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      17,
+                                      2
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Greatsword_2",
+                          "zh":  "巨剑 +2",
+                          "en":  "Greatsword +2",
+                          "slot":  "近战武器",
+                          "rarity":  "Rare",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  true,
+                          "effect":  "武器伤害 2d6 挥砍 (+2)；双手 · 重型。",
+                          "source":  "第二幕起各军火商刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      17,
+                                      2
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Greataxe_1",
+                          "zh":  "巨斧 +1",
+                          "en":  "Greataxe +1",
+                          "slot":  "近战武器",
+                          "rarity":  "Uncommon",
+                          "act":  "第一幕",
+                          "region":  "第一幕 · 通用/法术配装",
+                          "regionOrder":  29,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  true,
+                          "effect":  "武器伤害 1d12 挥砍 (+1)；双手 · 重型。",
+                          "source":  "第一幕起各大商人刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      15,
+                                      1
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Greataxe_2",
+                          "zh":  "巨斧 +2",
+                          "en":  "Greataxe +2",
+                          "slot":  "近战武器",
+                          "rarity":  "Rare",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  true,
+                          "effect":  "武器伤害 1d12 挥砍 (+2)；双手 · 重型。",
+                          "source":  "第二幕起各军火商刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      15,
+                                      1
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Maul_1",
+                          "zh":  "巨锤 +1",
+                          "en":  "Maul +1",
+                          "slot":  "近战武器",
+                          "rarity":  "Uncommon",
+                          "act":  "第一幕",
+                          "region":  "第一幕 · 通用/法术配装",
+                          "regionOrder":  29,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  true,
+                          "effect":  "武器伤害 2d6 钝击 (+1)；双手 · 重型。",
+                          "source":  "第一幕起各大商人刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      21,
+                                      15
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Maul_2",
+                          "zh":  "巨锤 +2",
+                          "en":  "Maul +2",
+                          "slot":  "近战武器",
+                          "rarity":  "Rare",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  true,
+                          "effect":  "武器伤害 2d6 钝击 (+2)；双手 · 重型。",
+                          "source":  "第二幕起各军火商刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      21,
+                                      15
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Halberd_1",
+                          "zh":  "戟 +1",
+                          "en":  "Halberd +1",
+                          "slot":  "近战武器",
+                          "rarity":  "Uncommon",
+                          "act":  "第一幕",
+                          "region":  "第一幕 · 通用/法术配装",
+                          "regionOrder":  29,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  true,
+                          "effect":  "武器伤害 1d10 挥砍 (+1)；双手 · 长触及 · 重型。",
+                          "source":  "第一幕起各大商人刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      1,
+                                      7
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Halberd_2",
+                          "zh":  "戟 +2",
+                          "en":  "Halberd +2",
+                          "slot":  "近战武器",
+                          "rarity":  "Rare",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  true,
+                          "effect":  "武器伤害 1d10 挥砍 (+2)；双手 · 长触及 · 重型。",
+                          "source":  "第二幕起各军火商刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      1,
+                                      7
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Longbow_1",
+                          "zh":  "长弓 +1",
+                          "en":  "Longbow +1",
+                          "slot":  "远程武器",
+                          "rarity":  "Uncommon",
+                          "act":  "第一幕",
+                          "region":  "第一幕 · 通用/法术配装",
+                          "regionOrder":  29,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "武器伤害 1d8 穿刺 (+1)；双手 · 重型。",
+                          "source":  "第一幕起各大商人刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      7,
+                                      2
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Longbow_2",
+                          "zh":  "长弓 +2",
+                          "en":  "Longbow +2",
+                          "slot":  "远程武器",
+                          "rarity":  "Rare",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "武器伤害 1d8 穿刺 (+2)；双手 · 重型。",
+                          "source":  "第二幕起各军火商刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      7,
+                                      2
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Shortbow_1",
+                          "zh":  "短弓 +1",
+                          "en":  "Shortbow +1",
+                          "slot":  "远程武器",
+                          "rarity":  "Uncommon",
+                          "act":  "第一幕",
+                          "region":  "第一幕 · 通用/法术配装",
+                          "regionOrder":  29,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "武器伤害 1d6 穿刺 (+1)；双手。",
+                          "source":  "第一幕起各大商人刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      2,
+                                      1
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_Shortbow_2",
+                          "zh":  "短弓 +2",
+                          "en":  "Shortbow +2",
+                          "slot":  "远程武器",
+                          "rarity":  "Rare",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "武器伤害 1d6 穿刺 (+2)；双手。",
+                          "source":  "第二幕起各军火商刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      2,
+                                      1
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_HeavyCrossbow_1",
+                          "zh":  "重弩 +1",
+                          "en":  "Heavy Crossbow +1",
+                          "slot":  "远程武器",
+                          "rarity":  "Uncommon",
+                          "act":  "第一幕",
+                          "region":  "第一幕 · 通用/法术配装",
+                          "regionOrder":  29,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "武器伤害 1d10 穿刺 (+1)；双手 · 重型。",
+                          "source":  "第一幕起各大商人刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      6,
+                                      2
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_HeavyCrossbow_2",
+                          "zh":  "重弩 +2",
+                          "en":  "Heavy Crossbow +2",
+                          "slot":  "远程武器",
+                          "rarity":  "Rare",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "武器伤害 1d10 穿刺 (+2)；双手 · 重型。",
+                          "source":  "第二幕起各军火商刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      6,
+                                      2
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_HandCrossbow_1",
+                          "zh":  "手弩 +1",
+                          "en":  "Hand Crossbow +1",
+                          "slot":  "远程武器",
+                          "rarity":  "Uncommon",
+                          "act":  "第一幕",
+                          "region":  "第一幕 · 通用/法术配装",
+                          "regionOrder":  29,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "武器伤害 1d6 穿刺 (+1)；轻型（支持双持手弩）。",
+                          "source":  "第一幕起戴摩/各大商人刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      14,
+                                      5
+                                  ]
+                      },
+                      {
+                          "id":  "WPN_HandCrossbow_2",
+                          "zh":  "手弩 +2",
+                          "en":  "Hand Crossbow +2",
+                          "slot":  "远程武器",
+                          "rarity":  "Rare",
+                          "act":  "第二幕",
+                          "region":  "第二幕 · 通用/法术配装",
+                          "regionOrder":  39,
+                          "tier":  "normal",
+                          "isCore":  false,
+                          "isNonUnique":  true,
+                          "gearKind":  "generic",
+                          "isTwoHanded":  false,
+                          "effect":  "武器伤害 1d6 穿刺 (+2)；轻型（支持双持手弩）。",
+                          "source":  "第二幕起各军火商刷出",
+                          "tags":  [
+
+                                   ],
+                          "spr":  [
+                                      14,
+                                      5
+                                  ]
+                      }
+                  ]
 }
