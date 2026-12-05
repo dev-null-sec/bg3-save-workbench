@@ -502,7 +502,7 @@ window.__BG3_GUIDE_CHECKLIST__ = {
                                                       "stats":  [
                                                                     "MAG_MeleeDebuff_AttackDebuff2_OnDamage_SplintMail"
                                                                 ],
-                                                      "where":  "幽暗地域精金熔炉打造（消耗1块秘银矿 + 板条甲模具）",
+                                                      "where":  "幽暗地域精金熔炉打造（消耗1块秘银矿 + 板条甲模具，模具在 X: -593, Y: 311）",
                                                       "core":  true
                                                   },
                                                   {
@@ -756,7 +756,7 @@ window.__BG3_GUIDE_CHECKLIST__ = {
                                                       "stats":  [
                                                                     "MAG_MeleeDebuff_AttackDebuff1_OnDamage_ScaleMail"
                                                                 ],
-                                                      "where":  "幽暗地域精金熔炉打造（消耗1块秘银矿 + 鳞甲模具，不影响狂暴！）",
+                                                      "where":  "幽暗地域精金熔炉打造（消耗1块秘银矿 + 鳞甲模具，模具在 X: -618, Y: 264，不影响狂暴！）",
                                                       "core":  true
                                                   },
                                                   {

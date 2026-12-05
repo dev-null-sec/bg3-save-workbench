@@ -946,6 +946,7 @@ window.__BG3_I18N_EN__ = {
     "ldCoreTag": "Core",
     "mapInfernalIron": "Infernal Iron",
     "mapMithral": "Mithral Ore",
+    "mapMoulds": "Adamantine Moulds",
     "mapTadpoles": "Mind Flayer Parasite",
     "permaMainStatWord": "Primary",
     "permaOthersDowngrade": " | Others ({others}) auto-downgrade stats",
@@ -1015,6 +1016,7 @@ window.__BG3_I18N_EN__ = {
     "msBossTacticsClean": "Winning Execution Steps",
     "msKpiNodesClean": "High-Value Nodes",
     "msMatsMithralHeaderClean": "Mithral Ore Veins (Grymforge Ancient Forge — Only 2 in game)",
+    "msMatsMouldsHeaderClean": "Adamantine Moulds (Grymforge — 6 Total, Armour/Shield Recommended)",
     "msMatsIronHeaderClean": "Infernal Iron / Alloy (Click coordinates to locate on map)",
     "msKpiFatalClean": "Fatal Story Redlines",
     "msFatalSafeTag": "Safe Path",
@@ -5504,13 +5506,45 @@ window.__BG3_I18N_EN__ = {
       "mithralOre": {
         "mo_1": {
           "act": "Act 1",
-          "where": "Grymforge Ancient Forge · West Lava Channel",
-          "note": "Jump southwest down the cliff from the Ancient Forge waypoint and shatter the blue Mithral Vein"
+          "where": "Grymforge Ancient Forge · East Lava Mephit Islet",
+          "note": "Drop left off the Ancient Forge stairs (east side on the map) onto the Magma Mephit lava islet and shatter the blue Mithral Vein"
         },
         "mo_2": {
           "act": "Act 1",
-          "where": "Grymforge Ancient Forge · Lava Mephit Platform",
-          "note": "Drop left off the forge stairs onto the lava islet with Magma Mephits—only 2 Mithral Ore exist in the entire game!"
+          "where": "Grymforge Ancient Forge · Southwest Cliff Lava River",
+          "note": "Jump southwest down the cliff (west side on the map) from the Ancient Forge waypoint and shatter the blue Mithral Vein (only 2 Mithral Ore exist in the entire game!)"
+        }
+      },
+      "adamantineMoulds": {
+        "am_1": {
+          "act": "Act 1",
+          "where": "Splint Mould (Heavy) · Ancient Forge Ledge",
+          "note": "On a skeleton on the rock ledge near the Ancient Forge waypoint overlooking the lava (recommended for Adamantine Splint Armour)"
+        },
+        "am_2": {
+          "act": "Act 1",
+          "where": "Scale Mail Mould (Medium) · Ancient Forge Brazier",
+          "note": "On the ground next to a standing torch southwest of the Ancient Forge waypoint (recommended for Adamantine Scale Mail)"
+        },
+        "am_3": {
+          "act": "Act 1",
+          "where": "Shield Mould · Dormitory Upper Stairs",
+          "note": "Loot the skeleton corpse at the top of the dormitory stairs near the Merregon Legionnaires (recommended for Adamantine Shield)"
+        },
+        "am_4": {
+          "act": "Act 1",
+          "where": "Scimitar Mould · Ruined Stairwell",
+          "note": "On a skeleton on the ruined stairwell with two levers above the rubble"
+        },
+        "am_5": {
+          "act": "Act 1",
+          "where": "Mace Mould · Ancient Forge Stone Table",
+          "note": "On a stone table beside the Ancient Forge waypoint"
+        },
+        "am_6": {
+          "act": "Act 1",
+          "where": "Longsword Mould · Overhead Metal Bridge",
+          "note": "High above the central chamber on the overhanging metal bridge"
         }
       },
       "tadpoleSpecimens": {
@@ -6607,7 +6641,7 @@ window.__BG3_I18N_EN__ = {
         "trigger": "Reach the Adamantine Forge deep in Grymforge (requires 2 Mithral Ore)",
         "nextHint": "Collect both Mithral Ore veins + Armour/Shield moulds -> melt Grym's immunity with lava and smash him with the Forge Hammer or bludgeoning damage -> forge two crit-immune items.",
         "cutoff": "Can return anytime before entering the Shadowfell pool in Act 2",
-        "tip": "There are only **2 Mithral Ore** in the entire game—**forge Armour/Shields only** (e.g., 1 Adamantine Splint Armour/Scale Mail + 1 Adamantine Shield, both crit-immune into Act 3). Don't waste ore on weapons! In Honour Mode, Grym always drops **Grymskull Helm** and can be easily cheesed from the high platform with thrown blunt weapons or Minor Illusion + Forge Hammer.",
+        "tip": "There are only **2 Mithral Ore** in the entire game—**forge Armour/Shields only** (e.g., 1 Adamantine Splint Armour/Scale Mail + 1 Adamantine Shield, both crit-immune into Act 3). Key mould coords: **Splint Mould** (`X: -593, Y: 311`), **Scale Mail Mould** (`X: -618, Y: 264`), **Shield Mould** (`X: -560, Y: 410`). Don't waste ore on weapons! In Honour Mode, Grym always drops **Grymskull Helm** and can be easily cheesed from the high platform with thrown blunt weapons or Minor Illusion + Forge Hammer.",
         "perma": ""
       },
       "UND_MonkAmulet": {
@@ -9190,19 +9224,19 @@ window.__BG3_I18N_EN__ = {
     "MAG_MeleeDebuff_AttackDebuff2_OnDamage_SplintMail": {
       "effect": "18 AC (Heavy Armour · Splint); Disadvantage on Stealth; Immune to Critical Hits; -2 all damage taken; melee attackers suffer Reeling for 3 turns.",
       "desc": "Adamantine plates glide like silk, turning aside all but the deadliest blows.",
-      "source": "Act 1 · Adamantine Forge: Forged with Mithral Ore and Splint Mould",
+      "source": "Act 1 · Adamantine Forge: Forged with Mithral Ore and Splint Mould (Splint Mould on the cliffside ledge near the Ancient Forge waypoint overlooking the lava, X: -593, Y: 311)",
       "tierNote": ""
     },
     "MAG_MeleeDebuff_AttackDebuff1_OnDamage_Shield": {
       "effect": "+2 AC (Shield); Immune to Critical Hits; melee misses inflict Reeling for 2 turns; Shield Bash (Reaction to knock melee attacker Prone).",
       "desc": "Dull-gleaming adamantine that turns aside a thousand strikes without a single scratch.",
-      "source": "Act 1 · Adamantine Forge: Forged with Mithral Ore and Shield Mould",
+      "source": "Act 1 · Adamantine Forge: Forged with Mithral Ore and Shield Mould (Loot the Shield Mould inside the skeleton corpse at the top of the dormitory stairs near the Merregons, X: -560, Y: 410)",
       "tierNote": ""
     },
     "MAG_MeleeDebuff_AttackDebuff1_OnDamage_ScaleMail": {
       "effect": "16 AC (Medium Armour · Scale Mail); Immune to Critical Hits; -1 all damage taken; melee attackers suffer Reeling for 2 turns; Disadvantage on Stealth Checks.",
       "desc": "Adamantine moulds to your frame like a second skin—comfortable yet unyielding.",
-      "source": "Act 1 · Adamantine Forge: Forged with Mithral Ore and Scale Mail Mould",
+      "source": "Act 1 · Adamantine Forge: Forged with Mithral Ore and Scale Mail Mould (Scale Mail Mould on the ground next to a standing torch southwest of the Ancient Forge waypoint, X: -618, Y: 264)",
       "tierNote": ""
     },
     "MAG_ChargedLightning_BonusAC_Robe": {
@@ -9232,19 +9266,19 @@ window.__BG3_I18N_EN__ = {
     "MAG_MeleeDebuff_AttackDebuff1_OnDamage_Scimitar": {
       "effect": "1d6 Slashing (+1); Diamondsbane: Always scores Critical Hits on objects; Lethal: Ignores Resistance to Slashing damage.",
       "desc": "The eerie sheen of adamantine makes this scimitar as captivating as it is deadly.",
-      "source": "Act 1 · Adamantine Forge: Forged with Mithral Ore and Scimitar Mould",
+      "source": "Act 1 · Adamantine Forge: Forged with Mithral Ore and Scimitar Mould (Scimitar Mould on a skeleton on the ruined stairwell with two levers above the rubble, X: -604, Y: 322)",
       "tierNote": ""
     },
     "MAG_MeleeDebuff_AttackDebuff1_OnDamage_Mace": {
       "effect": "1d6 Bludgeoning (+1); Diamondsbane: Always scores Critical Hits on objects; Lethal: Ignores Resistance to Bludgeoning damage.",
       "desc": "Heavy yet balanced to perfection—able to stand upright on a single spike.",
-      "source": "Act 1 · Adamantine Forge: Forged with Mithral Ore and Mace Mould",
+      "source": "Act 1 · Adamantine Forge: Forged with Mithral Ore and Mace Mould (Mace Mould on a stone table beside the Ancient Forge waypoint, X: -614, Y: 283)",
       "tierNote": ""
     },
     "MAG_MeleeDebuff_AttackDebuff12versatile_OnDamage_Longsword": {
       "effect": "1d8 Slashing (+1); Diamondsbane: Always scores Critical Hits on objects; Lethal: Ignores Resistance to Slashing damage.",
       "desc": "Deceptively weighty, yet swings effortlessly in hand—ready to cleave through hundreds.",
-      "source": "Act 1 · Adamantine Forge: Forged with Mithral Ore and Longsword Mould",
+      "source": "Act 1 · Adamantine Forge: Forged with Mithral Ore and Longsword Mould (Longsword Mould high above the central chamber on the overhanging metal bridge, X: -626, Y: 406)",
       "tierNote": ""
     },
     "MAG_MeleeDebuff_AttackDebuff2_OnDamage_HeavyCrossbow": {

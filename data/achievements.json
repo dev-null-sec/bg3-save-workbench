@@ -791,18 +791,74 @@
                                             {
                                                 "id":  "mo_1",
                                                 "act":  "第一幕",
-                                                "where":  "复仇之炉古代熔炉 · 西侧岩浆河边",
+                                                "where":  "复仇之炉古代熔炉 · 东侧岩浆魔蝠区",
                                                 "coords":  "X: -555, Y: 278",
-                                                "note":  "精金熔炉传送点往西南跳下悬崖，打碎蓝色秘银矿脉"
+                                                "note":  "古代熔炉往下走阶梯左侧（大地图东侧）跳入岩浆魔蝠小岛尽头，打碎蓝色秘银矿脉"
                                             },
                                             {
                                                 "id":  "mo_2",
                                                 "act":  "第一幕",
-                                                "where":  "复仇之炉古代熔炉 · 岩浆魔蝠区",
+                                                "where":  "复仇之炉古代熔炉 · 西南悬崖岩浆河边",
                                                 "coords":  "X: -646, Y: 252",
-                                                "note":  "熔炉阶梯左侧跳入岩浆魔蝠小岛尽头，全游戏仅此 2 块秘银矿！"
+                                                "note":  "古代熔炉传送点往西南（大地图左侧）跳下悬崖岩壁，打碎蓝色秘银矿脉（全游戏仅此 2 块秘银矿！）"
                                             }
                                         ],
+                         "adamantineMoulds":  [
+                                                  {
+                                                      "id":  "am_1",
+                                                      "act":  "第一幕",
+                                                      "where":  "板条甲模具（重甲） · 古代熔炉石崖",
+                                                      "coords":  "X: -593, Y: 311",
+                                                      "note":  "古代熔炉传送点旁俯瞰岩浆的石崖骷髅旁（推荐优先拿，锻造精金板条甲）",
+                                                      "stats":  "UNI_LOOT_AdamantineForge_SplintMold",
+                                                      "craftStats":  "MAG_MeleeDebuff_AttackDebuff2_OnDamage_SplintMail"
+                                                  },
+                                                  {
+                                                      "id":  "am_2",
+                                                      "act":  "第一幕",
+                                                      "where":  "鳞甲模具（中甲） · 古代熔炉西南火盆",
+                                                      "coords":  "X: -618, Y: 264",
+                                                      "note":  "古代熔炉传送点西南侧火盆旁地面（推荐优先拿，锻造精金鳞甲）",
+                                                      "stats":  "UNI_LOOT_AdamantineForge_ScaleMold",
+                                                      "craftStats":  "MAG_MeleeDebuff_AttackDebuff1_OnDamage_ScaleMail"
+                                                  },
+                                                  {
+                                                      "id":  "am_3",
+                                                      "act":  "第一幕",
+                                                      "where":  "盾牌模具 · 灰矮人宿舍二楼尽头",
+                                                      "coords":  "X: -560, Y: 410",
+                                                      "note":  "在灰矮人宿舍二楼最顶层楼梯的骸骨尸体里（需搜刮骸骨，推荐优先拿以锻造精金盾牌）",
+                                                      "stats":  "UNI_LOOT_AdamantineForge_ShieldMold",
+                                                      "craftStats":  "MAG_MeleeDebuff_AttackDebuff1_OnDamage_Shield"
+                                                  },
+                                                  {
+                                                      "id":  "am_4",
+                                                      "act":  "第一幕",
+                                                      "where":  "弯刀模具 · 塌方大厅上方断梯",
+                                                      "coords":  "X: -604, Y: 322",
+                                                      "note":  "塌方大厅上方双拉杆断梯骸骨旁",
+                                                      "stats":  "UNI_LOOT_AdamantineForge_ScimitarMold",
+                                                      "craftStats":  "MAG_MeleeDebuff_AttackDebuff1_OnDamage_Scimitar"
+                                                  },
+                                                  {
+                                                      "id":  "am_5",
+                                                      "act":  "第一幕",
+                                                      "where":  "硬头锤模具 · 古代熔炉石桌",
+                                                      "coords":  "X: -614, Y: 283",
+                                                      "note":  "古代熔炉传送点旁石桌上",
+                                                      "stats":  "UNI_LOOT_AdamantineForge_MaceMold",
+                                                      "craftStats":  "MAG_MeleeDebuff_AttackDebuff1_OnDamage_Mace"
+                                                  },
+                                                  {
+                                                      "id":  "am_6",
+                                                      "act":  "第一幕",
+                                                      "where":  "长剑模具 · 中央大厅高空铁桥",
+                                                      "coords":  "X: -626, Y: 406",
+                                                      "note":  "中央大厅高空悬空铁桥尽头",
+                                                      "stats":  "UNI_LOOT_AdamantineForge_LongswordMold",
+                                                      "craftStats":  "MAG_MeleeDebuff_AttackDebuff12versatile_OnDamage_Longsword"
+                                                  }
+                                              ],
                          "tadpoleSpecimens":  [
                                                   {
                                                       "id":  "tp_1",

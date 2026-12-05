@@ -1,20 +1,28 @@
 {
-    "version":  "2.7.8",
-    "tag":  "v2.7.8",
+    "version":  "2.7.9",
+    "tag":  "v2.7.9",
     "releasedAt":  "2026-12-05",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "修复邪念管家等长休队列预测偏差 \u0026 补充神像窃取技巧",
-    "titleEn":  "Fix Dark Urge Butler Camp-Night Queue \u0026 Update Idol Theft Tip",
+    "title":  "修复复仇之炉秘银矿方向描述 \u0026 新增 6 枚精金模具地图坐标",
+    "titleEn":  "Fix Grymforge Mithral Ore Descriptions \u0026 Add All 6 Adamantine Mould Coordinates",
     "highlights":  [
-                       "修复长休队列预测在野外存档时漏判邪念管家及夜间入睡阶段冲突判定不准的问题，并补充「偷走神像」先触发一次警告再隐身窃取的实操技巧。"
+                       "修正复仇之炉两处秘银矿的方向描述对调问题，并在互动地图与材料坐标页新增全部 6 枚精金模具定位与自动识别。"
                    ],
     "highlightsEn":  [
-                         "Fixed camp-night queue prediction missing the Dark Urge butler scene on out-of-camp saves and refined sleep-phase conflict checks (e.g. butler vs. companion romance/owlbear scenes), plus added the touch-once-before-stealth tip for stealing the Idol of Silvanus."
+                         "Swapped the reversed descriptions for the two Mithral Ore veins in Grymforge and added all 6 Adamantine Moulds as an interactive map \u0026 key-materials collectible category with save ownership detection."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.7.8",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.7.8/bg3-save-workbench-v2.7.8-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.7.9",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.7.9/bg3-save-workbench-v2.7.9-win.zip",
     "history":  [
+                    {
+                        "version":  "2.7.9",
+                        "date":  "2026-12-05",
+                        "title":  "修复复仇之炉秘银矿方向描述 \u0026 新增 6 枚精金模具地图坐标",
+                        "titleEn":  "Fix Grymforge Mithral Ore Descriptions \u0026 Add All 6 Adamantine Mould Coordinates",
+                        "summary":  "修复复仇之炉秘银矿方向描述 \u0026 新增 6 枚精金模具地图坐标",
+                        "summaryEn":  "Fix Grymforge Mithral Ore Descriptions \u0026 Add All 6 Adamantine Mould Coordinates"
+                    },
                     {
                         "version":  "2.7.8",
                         "date":  "2026-12-05",
@@ -355,18 +363,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  872312,
-                      "sha256":  "d237145cf7e131425cb17d1d73b93fca9b725cf890d9b7629d01529820870887"
+                      "size":  875741,
+                      "sha256":  "29b07d6a2750687fd1e39841e6279ab09e131b38d6aa033383658b0584a7f229"
                   },
                   {
                       "path":  "README.md",
                       "size":  17080,
-                      "sha256":  "8ca7ea2bf550d369fcd99300ef68cd67dd617975d27629e19aa51c1bf5873399"
+                      "sha256":  "f284ae57a9646edf255be0dc24bc30343f458c08893f0058f801f2b98063adb4"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  16249,
-                      "sha256":  "eba6d145d1cac82fb971be984755ed3b292c1ccb9d1a6a36e2fabb8d8e6cdc51"
+                      "sha256":  "12d5336fe92026f81f1e2a6b9135e670e6e99a85bf5a8e5956e18442b446ec99"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
@@ -380,13 +388,13 @@
                   },
                   {
                       "path":  "data/achievements.js",
-                      "size":  88113,
-                      "sha256":  "95720ba811bf936691df100fd4f345ce7d42f6014cb6a6d0e9c26b7cc75eaa0c"
+                      "size":  93139,
+                      "sha256":  "ee5eceab802a18927b7b2c4b63f4aec223c341bc827d460bb80c3d946c4fd7f9"
                   },
                   {
                       "path":  "data/achievements.json",
-                      "size":  88082,
-                      "sha256":  "79252481598d4f40aa9dd8ba3eb29296dbb7b76695a0f277d6f683407b26c97c"
+                      "size":  93108,
+                      "sha256":  "a056491c294be5834ed1a6b1d6454155ebba80fb572ff5eb26488146800eb50a"
                   },
                   {
                       "path":  "data/builds_db.js",
@@ -400,8 +408,8 @@
                   },
                   {
                       "path":  "data/catalog.js",
-                      "size":  459079,
-                      "sha256":  "051577cc23537532c7646ef243d42892bef8a772661b4bbcc2e3d125ea908527"
+                      "size":  459763,
+                      "sha256":  "9206ad1236c92476a51a54b0132ae18d384f9a7aaf2220973ea5dab52febf70c"
                   },
                   {
                       "path":  "data/demo_snapshot.js",
@@ -415,28 +423,28 @@
                   },
                   {
                       "path":  "data/guide_checklist.js",
-                      "size":  168613,
-                      "sha256":  "56fe7db028a923a5ab07257a2cd4c9983bbf7fd378c5045d155b6a9896eca58a"
+                      "size":  168669,
+                      "sha256":  "91a6321a835434474bfe92817d04954f122b9cf377f08f0596d38aaa3da9b79c"
                   },
                   {
                       "path":  "data/guide_checklist.json",
-                      "size":  168579,
-                      "sha256":  "72468434d4b89e682460210044d9c10cadc9ec0d2392d6944eb7e81acc3f57e9"
+                      "size":  168635,
+                      "sha256":  "3e8c73d48be4046d1efbfdacc4ee6b34c6e5266de837321d31ede3d8613c826d"
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  781140,
-                      "sha256":  "bca145b29c02130b64e78aebe6e73fe1a13ddf2c72d4767c39302288627845e3"
+                      "size":  783566,
+                      "sha256":  "42b49c17033936522fd81891d2bfd4f2d8261a3438474b60e25581f3d823f329"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  781114,
-                      "sha256":  "7c56750e7905a2c727e41888596ff1101e22485de83ecdac749e5a07191f89e4"
+                      "size":  783540,
+                      "sha256":  "1f9e4641dabd8d09cb96d13f0f8592ef41d9d2faee81ab239a346fe96cc64e64"
                   },
                   {
                       "path":  "data/item_catalog.json",
-                      "size":  459053,
-                      "sha256":  "61fd0679885b36ef35f75f75cfee69bfda8e4f9ebd145f3ce88b686830059d6f"
+                      "size":  459737,
+                      "sha256":  "49f1c36226684fb218521d406d373fc3ac6f987e0664c610f24b79fb57d57611"
                   },
                   {
                       "path":  "data/items_sprite.jpg",
@@ -455,13 +463,13 @@
                   },
                   {
                       "path":  "data/quest_guides.js",
-                      "size":  151422,
-                      "sha256":  "641536c7e0d2419e729f13c3c0f81cdf688d71ab3177c187aa1aaed2919bb12c"
+                      "size":  151527,
+                      "sha256":  "b9fa99820f2d1f41d989a43600203b28551f54ff6843048f4a9db8030a779447"
                   },
                   {
                       "path":  "data/quest_guides.json",
-                      "size":  151391,
-                      "sha256":  "f197b4240116f3d22740ecada5c1f156a231907de025d8917767ab6a6ecc5ea5"
+                      "size":  151496,
+                      "sha256":  "9d8999aa4cc24f9feecdb4931b5f2efb009a4555e69c6eeac4df0e1dce2c62d2"
                   },
                   {
                       "path":  "data/story_romance.js",

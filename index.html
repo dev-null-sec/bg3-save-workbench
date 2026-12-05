@@ -39,16 +39,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.7.8"></script>
-  <script src="data/guide_checklist.js?v=2.7.8"></script>
-  <script src="data/builds_db.js?v=2.7.8"></script>
-  <script src="data/quest_guides.js?v=2.7.8"></script>
-  <script src="data/achievements.js?v=2.7.8"></script>
-  <script src="data/maps_meta.js?v=2.7.8"></script>
-  <script src="data/story_romance.js?v=2.7.8"></script>
-  <script src="data/i18n_en.js?v=2.7.8"></script>
-  <script src="data/version.js?v=2.7.8"></script>
-  <script src="data/demo_snapshot.js?v=2.7.8"></script>
+  <script src="data/catalog.js?v=2.7.9"></script>
+  <script src="data/guide_checklist.js?v=2.7.9"></script>
+  <script src="data/builds_db.js?v=2.7.9"></script>
+  <script src="data/quest_guides.js?v=2.7.9"></script>
+  <script src="data/achievements.js?v=2.7.9"></script>
+  <script src="data/maps_meta.js?v=2.7.9"></script>
+  <script src="data/story_romance.js?v=2.7.9"></script>
+  <script src="data/i18n_en.js?v=2.7.9"></script>
+  <script src="data/version.js?v=2.7.9"></script>
+  <script src="data/demo_snapshot.js?v=2.7.9"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -4083,6 +4083,34 @@
               </div>
             </template>
 
+            <template v-if="(msMatAct === 'ALL' || msMatAct === '第一幕') && achDb.keyMaterials && achDb.keyMaterials.adamantineMoulds && achDb.keyMaterials.adamantineMoulds.length">
+              <div class="boss-sec-hd" style="color:var(--tx-teal, #0d9488);font-size:12.5px;margin-bottom:7px;">
+                <l-icon name="Shield" :size="14" />
+                <span>{{ t('msMatsMouldsHeaderClean', '精金模具坐标（复仇之炉古代熔炉，共 6 枚 · 优先甲/盾）') }}</span>
+              </div>
+              <div class="mat-grid" style="margin-bottom:14px;">
+                <div
+                  v-for="m in achDb.keyMaterials.adamantineMoulds"
+                  :key="m.id"
+                  class="mat-item"
+                  :style="(manualChecks['mat:' + m.id] || isMouldOwned(m)) ? 'border-color:rgba(110,231,183,0.35);background:rgba(110,231,183,0.04);' : ''"
+                >
+                  <div style="display:flex;align-items:flex-start;gap:8px;min-width:0;">
+                    <input type="checkbox" class="ach-step-chk" :checked="!!manualChecks['mat:' + m.id] || isMouldOwned(m)" @change="setManualCheck('mat:' + m.id, !manualChecks['mat:' + m.id])" />
+                    <div style="min-width:0;">
+                      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px;">
+                        <n-tag size="tiny" type="info" :bordered="false">{{ LMat('adamantineMoulds', m).act }}</n-tag>
+                        <strong style="font-size:12.5px;color:var(--tx-title);">{{ LMat('adamantineMoulds', m).where }}</strong>
+                        <span v-if="isMouldOwned(m)" class="ui-pill ui-pill-owned" style="font-size:10.5px;">{{ t('ownedTag', '已持有/已锻造') }}</span>
+                      </div>
+                      <div style="font-size:11.5px;color:var(--tx-sub);line-height:1.45;" v-html="formatTipHtml(LMat('adamantineMoulds', m).note)"></div>
+                    </div>
+                  </div>
+                  <coord-badge kind="mat" :mat-id="m.id" :coords="m.coords" :title="LMat('adamantineMoulds', m).where" :act="m.act" :source="LMat('adamantineMoulds', m).note" />
+                </div>
+              </div>
+            </template>
+
             <template v-if="filteredMaterialsTadpole.length > 0">
               <div class="boss-sec-hd" style="color:var(--tx-purple);font-size:12.5px;margin-bottom:7px;">
                 <l-icon name="Brain" :size="14" />
@@ -7285,7 +7313,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.7.8";
+  const APP_FALLBACK_VERSION = "2.7.9";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
@@ -7480,6 +7508,7 @@
   const MAP_CAT_MAT = [
     { key: "iron",    label: "地狱铁",     i18nKey: "mapInfernalIron", color: "#ea580c", glyph: "🔥" },
     { key: "mithral", label: "秘银矿",     i18nKey: "mapMithral",      color: "#0284c7", glyph: "⚒" },
+    { key: "mould",   label: "精金模具",   i18nKey: "mapMoulds",       color: "#0d9488", glyph: "⚙" },
     { key: "tadpole", label: "灵吸怪标本", i18nKey: "mapTadpoles",     color: "#9333ea", glyph: "🧠" }
   ];
   const MAP_CAT_META = Object.fromEntries([...MAP_CAT_EQUIP, ...MAP_CAT_MAT].map(c => [c.key, c]));
@@ -7600,6 +7629,7 @@
         accessory: true,
         iron: true,
         mithral: true,
+        mould: true,
         tadpole: true
       });
       const view = reactive({ x: 0, y: 0, scale: 1 });
@@ -7660,7 +7690,7 @@
       const currentMapTodoCount = computed(() => currentMapAllCount.value - currentMapDoneCount.value);
 
       const catCounts = computed(() => {
-        const counts = { weapon: 0, armor: 0, accessory: 0, iron: 0, mithral: 0, tadpole: 0 };
+        const counts = { weapon: 0, armor: 0, accessory: 0, iron: 0, mithral: 0, mould: 0, tadpole: 0 };
         currentMapPinsRaw.value.forEach(p => {
           const done = !!(p.owned || p.manualDone);
           if (statusMode.value === "TODO" && done) return;
@@ -9510,6 +9540,10 @@
               const proj = projectWorldToPx(mp, xy.x, xy.y);
               const lm = LMat(groupKey, m);
               const trMat = (I18N_EN.achievements && I18N_EN.achievements.keyMaterials && I18N_EN.achievements.keyMaterials[groupKey] && I18N_EN.achievements.keyMaterials[groupKey][m.id]) || {};
+              const ownStats = (catKey === "mould" && m.stats) ? getSaveOwnership(m.stats) : { owned: false, owners: [] };
+              const ownCraft = (catKey === "mould" && m.craftStats) ? getSaveOwnership(m.craftStats) : { owned: false, owners: [] };
+              const isMatOwned = !!(ownStats.owned || ownCraft.owned);
+              const matOwners = ownStats.owners.length > 0 ? ownStats.owners : ownCraft.owners;
               pins.push({
                 uid: "mat:" + m.id,
                 kind: "collectible",
@@ -9529,8 +9563,8 @@
                 mapId: mp.id,
                 px: proj.px,
                 py: proj.py,
-                owned: false,
-                owners: [],
+                owned: isMatOwned,
+                owners: matOwners,
                 manualDone: !!manualChecks["mat:" + m.id],
                 worldMatch: catKey === "tadpole" ? isTadpoleWorldMatch(m) : false,
                 _search: `${label} ${m.where} ${trMat.where || ""} ${m.note || ""} ${trMat.note || ""} ${m.coords}`
@@ -9539,6 +9573,7 @@
           };
           pushMats(km.infernalIron, "iron", "infernalIron", t("mapInfernalIron", "地狱铁"));
           pushMats(km.mithralOre, "mithral", "mithralOre", t("mapMithral", "秘银矿"));
+          pushMats(km.adamantineMoulds, "mould", "adamantineMoulds", t("mapMoulds", "精金模具"));
           pushMats(km.tadpoleSpecimens, "tadpole", "tadpoleSpecimens", t("mapTadpoles", "灵吸怪标本"));
         }
         return pins;
@@ -14561,14 +14596,21 @@
           return Math.hypot(dx, dy) <= 22;
         });
       }
+      function isMouldOwned(m) {
+        if (!m) return false;
+        const o1 = m.stats ? getSaveOwnership(m.stats) : null;
+        const o2 = m.craftStats ? getSaveOwnership(m.craftStats) : null;
+        return !!((o1 && o1.owned) || (o2 && o2.owned));
+      }
       const msMatStats = computed(() => {
         const iron = (achDb.value && achDb.value.keyMaterials && Array.isArray(achDb.value.keyMaterials.infernalIron)) ? achDb.value.keyMaterials.infernalIron : [];
         const ore = (achDb.value && achDb.value.keyMaterials && Array.isArray(achDb.value.keyMaterials.mithralOre)) ? achDb.value.keyMaterials.mithralOre : [];
+        const moulds = (achDb.value && achDb.value.keyMaterials && Array.isArray(achDb.value.keyMaterials.adamantineMoulds)) ? achDb.value.keyMaterials.adamantineMoulds : [];
         const tadpoles = (achDb.value && achDb.value.keyMaterials && Array.isArray(achDb.value.keyMaterials.tadpoleSpecimens)) ? achDb.value.keyMaterials.tadpoleSpecimens : [];
-        const all = [...iron, ...ore, ...tadpoles];
-        const checked = all.filter(x => !!manualChecks["mat:" + x.id]).length;
+        const all = [...iron, ...ore, ...moulds, ...tadpoles];
+        const checked = all.filter(x => !!manualChecks["mat:" + x.id] || isMouldOwned(x)).length;
         const tadpoleUnitTotal = tadpoles.reduce((acc, x) => acc + (Number(x.count) || 1), 0);
-        return { ironTotal: iron.length, oreTotal: ore.length, tadpoleLocTotal: tadpoles.length, tadpoleUnitTotal, total: all.length, checked };
+        return { ironTotal: iron.length, oreTotal: ore.length, mouldTotal: moulds.length, tadpoleLocTotal: tadpoles.length, tadpoleUnitTotal, total: all.length, checked };
       });
 
       const msAllBossTips = computed(() => {
@@ -15317,7 +15359,7 @@
         achDb, achChecks, achPins, achSubView, showMaterialsPanel, showKarlachIron,
         msSubView, msPermaAct, msPermaOnlyTodo, msNodeAct, msBossAct, msFatalAct, msMatAct,
         msPermaStats, filteredPermaBonuses, msNodeStats, filteredMilestonesByAct,
-        filteredMaterialsIron, filteredMaterialsTadpole, isTadpoleWorldMatch, msMatStats, msAllBossTips, filteredBossTips, selectedBossId, activeBossIndex, activeBossTip, groupedBossTips, stepBossTip, getBossDangerTone, splitTacticSteps, msAllFatalChoices, filteredFatalChoices,
+        filteredMaterialsIron, filteredMaterialsTadpole, isTadpoleWorldMatch, isMouldOwned, msMatStats, msAllBossTips, filteredBossTips, selectedBossId, activeBossIndex, activeBossTip, groupedBossTips, stepBossTip, getBossDangerTone, splitTacticSteps, msAllFatalChoices, filteredFatalChoices,
         localVersion, localVersionMeta, updateState, showWhatsNewBanner, activeAnnouncement, githubRepoUrl, githubReleasesUrl,
         updateProgressLabel, updateProgressSizeText,
         openUpdateModal, closeUpdateModal, dismissUpdateBanner, markCurrentVersionSeen,
