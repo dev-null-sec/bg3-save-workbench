@@ -1,24 +1,30 @@
 {
-    "version":  "2.8.0",
-    "tag":  "v2.8.0",
-    "releasedAt":  "2026-12-06",
+    "version":  "2.8.1",
+    "tag":  "v2.8.1",
+    "releasedAt":  "2026-12-07",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "BD 规划器新增通用 +1/+2 与法术装备 \u0026 英文配装标签全量本地化",
-    "titleEn":  "Add Non-Unique +1/+2 \u0026 Spell Equipment in Build Planner \u0026 Fix EN Customizer Localization",
+    "title":  "背包与营地全量英文补齐 \u0026 幽影之刃/火焰刀原版法术图标",
+    "titleEn":  "Full English Localization for Backpack \u0026 Camp + Official Shadow Blade \u0026 Flame Blade Icons",
     "highlights":  [
-                       "BD 规划器新增 52 件常用通用 +1/+2 装备及「幽影之刃 / 火焰刀」等法术召唤武器，支持多人同时装配而不触发唯一冲突，并独立隔离出 568 件图鉴之外、保留真实存档持有识别与原版图标。",
-                       "修复英文界面下 BD 规划器与自定义抽屉中专长、灵药、技能标签及鬼婆头皮/失落之镜属性徽章残留中文的问题，并补充中英切换双向还原机制防止已定制角色文案串语言。",
-                       "同步统一《星界银剑》《幽影之刃》等 3 处描述术语为「心灵伤害」。"
+                       "补齐英文模式下「背包 \u0026 营地汇总」页签全部 18 处遗漏词条（含 4 张顶部统计卡片副标题与角标、卡片/精简列表切换按钮、分组计数与旅人箱提示、列表状态栏及精金模具持有标签），并修正演示存档中「邪念」持有者名在英文界面未自动映射为 The Dark Urge 的问题。",
+                       "将 BD 规划器内法术召唤武器「幽影之刃」与「火焰刀」替换为游戏内原版法术召唤物图标（占用独立空闲图格，不影响沃斯的银剑与贝尔姆原有图标）。"
                    ],
     "highlightsEn":  [
-                         "Added 52 curated non-unique +1/+2 generic gear pieces and conjured Spell Equipment (Shadow Blade, Flame Blade) to the Build Planner with full BG3 sprite icons, real save ownership checks, and multi-hero sharing without unique conflict warnings, while keeping the 568-item unique catalog unchanged.",
-                         "Localized all Build Planner Customizer quick-pick Feats, Elixirs, Team Skill chips, preset skill tags, and Hag\u0027s Hair / Mirror stat badges in English mode, with bi-directional ZH/EN normalization when switching languages.",
-                         "Standardized Chinese Psychic damage wording across Shadow Blade, Silver Sword of the Astral Plane, and Soulbreaker Greatsword."
+                         "Completed all 18 missing English UI strings in the Backpack \u0026 Camp tab (KPI subtitles/badges, Grouped Cards / Compact Table toggles, item counts, Traveller\u0027s Chest notes, table status column) plus the Owned / Forged badge, and fixed origin owner fallback so Chinese demo owner labels like \"邪念\" localize to \"The Dark Urge\" in English mode.",
+                         "Replaced the Build Planner sprite icons for Shadow Blade and Flame Blade with their official BG3 spell item icons on dedicated sprite cells (leaving Voss\u0027 Silver Sword and Belm untouched)."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.8.0",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.8.0/bg3-save-workbench-v2.8.0-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.8.1",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.8.1/bg3-save-workbench-v2.8.1-win.zip",
     "history":  [
+                    {
+                        "version":  "2.8.1",
+                        "date":  "2026-12-07",
+                        "title":  "背包与营地全量英文补齐 \u0026 幽影之刃/火焰刀原版法术图标",
+                        "titleEn":  "Full English Localization for Backpack \u0026 Camp + Official Shadow Blade \u0026 Flame Blade Icons",
+                        "summary":  "补齐英文模式下背包与营地汇总页签 18 处遗漏词条与邪念译名映射，并为幽影之刃/火焰刀换用原版法术图标。",
+                        "summaryEn":  "Localized all 18 missing Backpack \u0026 Camp UI strings (plus The Dark Urge demo owner fallback) and updated Shadow Blade \u0026 Flame Blade to official BG3 spell icons."
+                    },
                     {
                         "version":  "2.8.0",
                         "date":  "2026-12-06",
@@ -375,18 +381,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  886954,
-                      "sha256":  "e8f823e6e7e7b4291b68afae9a1874ad075b83c75adbbdc1ebd01a10f0ba5766"
+                      "size":  887007,
+                      "sha256":  "e1e2733e38beaf7ce63f60e27d9c61448f8fc661e95c8792b6cfa762c0623ff7"
                   },
                   {
                       "path":  "README.md",
                       "size":  17080,
-                      "sha256":  "a31b48291de2cef63f260e1e991d2d03b3b176b17a902f8feb555889284cf631"
+                      "sha256":  "b8e66319d7ad10c9c999122368f70324a79fadab30cfc98860a45f6a80242484"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  16249,
-                      "sha256":  "12404ac7d5e2c471f8906ba94eb50afe4408f0520168120cee2d68ccdabad62c"
+                      "sha256":  "79554fe4abe6c45e771d9c996074cc9d4f894087064e957945b2e6b13adb379b"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
@@ -410,13 +416,13 @@
                   },
                   {
                       "path":  "data/builds_db.js",
-                      "size":  726321,
-                      "sha256":  "270527c7b80ba7dfb06dd303da9f881d84189428b49686224b978a221bc817dc"
+                      "size":  726322,
+                      "sha256":  "ec8cd526e6307da07644dd36f3a48e1104e545452a6c09f01adf3038fefa0916"
                   },
                   {
                       "path":  "data/builds_db.json",
-                      "size":  726293,
-                      "sha256":  "9a705abe8d0ff735052863e52c21f9d3b44af2f3d2e2473e8937fe49c4b2d029"
+                      "size":  726294,
+                      "sha256":  "a088d94fe19be33d168b50459ff84d5209d0ddfa809b7b2d053be52c3293f753"
                   },
                   {
                       "path":  "data/catalog.js",
@@ -445,13 +451,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  1432163,
-                      "sha256":  "2ce57703646b5b5dad937edd613f7c0368457cc514875eaafc79bba76f476b08"
+                      "size":  1433413,
+                      "sha256":  "88f02ba74cd1176359427a8fab95c4a01ac000773706080eb6ec500204a1e80d"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  1432137,
-                      "sha256":  "45f1996e42ac8feac5e02ff9dec513c834ec732043aece415803b84113c2d243"
+                      "size":  1433387,
+                      "sha256":  "7a45dfbdc457ac794ffec36494c65312a8958f89a1a3015ab2864e896bdb0f20"
                   },
                   {
                       "path":  "data/item_catalog.json",
@@ -460,8 +466,8 @@
                   },
                   {
                       "path":  "data/items_sprite.jpg",
-                      "size":  891845,
-                      "sha256":  "11a9d1d6830b1e7599815724c5e3fefe02c7a0240b33c9fb954fca1ac3134450"
+                      "size":  888766,
+                      "sha256":  "2f6e75f665e1b580eff1904bfd50b6367f3a90d8cc16ab9e7c18932d6044c95e"
                   },
                   {
                       "path":  "data/maps_meta.js",
