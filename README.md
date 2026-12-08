@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v2.8.1-C9A45C?style=flat-square" alt="Release v2.8.1" />
+    <img src="https://img.shields.io/badge/Release-v2.9.0-C9A45C?style=flat-square" alt="Release v2.9.0" />
   </a>
   <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />

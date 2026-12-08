@@ -39,16 +39,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.8.1"></script>
-  <script src="data/guide_checklist.js?v=2.8.1"></script>
-  <script src="data/builds_db.js?v=2.8.1"></script>
-  <script src="data/quest_guides.js?v=2.8.1"></script>
-  <script src="data/achievements.js?v=2.8.1"></script>
-  <script src="data/maps_meta.js?v=2.8.1"></script>
-  <script src="data/story_romance.js?v=2.8.1"></script>
-  <script src="data/i18n_en.js?v=2.8.1"></script>
-  <script src="data/version.js?v=2.8.1"></script>
-  <script src="data/demo_snapshot.js?v=2.8.1"></script>
+  <script src="data/catalog.js?v=2.9.0"></script>
+  <script src="data/guide_checklist.js?v=2.9.0"></script>
+  <script src="data/builds_db.js?v=2.9.0"></script>
+  <script src="data/quest_guides.js?v=2.9.0"></script>
+  <script src="data/achievements.js?v=2.9.0"></script>
+  <script src="data/maps_meta.js?v=2.9.0"></script>
+  <script src="data/story_romance.js?v=2.9.0"></script>
+  <script src="data/i18n_en.js?v=2.9.0"></script>
+  <script src="data/version.js?v=2.9.0"></script>
+  <script src="data/demo_snapshot.js?v=2.9.0"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -4589,7 +4589,7 @@
             </div>
           </n-alert>
           <n-alert v-else type="success" size="small" :show-icon="false" style="margin-top:4px;">
-            {{ t('bdHealthyBanner', '✓ 当前 4 人配装方案无唯一装备撞车冲突（已分配 {assigned} / 44 槽位 · 存档/手动已拥有 {owned} 件 · 待收集 {missing} 件）。', { assigned: loadoutSummary.assigned, owned: loadoutSummary.owned, missing: loadoutSummary.missingUnique }) }}
+            {{ t('bdHealthyBanner', '✓ 当前 4 人配装方案无唯一装备撞车冲突（已分配 {assigned} / {total} 槽位 · 存档/手动已拥有 {owned} 件 · 待收集 {missing} 件）。', { assigned: loadoutSummary.assigned, total: loadoutSummary.totalSlots, owned: loadoutSummary.owned, missing: loadoutSummary.missingUnique }) }}
           </n-alert>
         </n-card>
 
@@ -4795,8 +4795,50 @@
                 </div>
               </div>
 
-              <!-- 11 Equipment Slots with Real BG3 Icons + Visual Picker Trigger -->
-              <div v-for="sl in LOADOUT_SLOTS" :key="sl.key" class="sandbox-slot-row" :class="{ conflict: isLoadoutSlotConflicted(member.slots[sl.key]) }">
+              <!-- Per-Act Custom / Override Utility Bar -->
+              <div
+                v-if="!getBuildById(member.buildId) || isStageCustomized(member, loadoutStage)"
+                style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:5px 8px;margin-bottom:6px;border-radius:6px;background:var(--bg-inset);border:1px dashed var(--bd-soft);font-size:11px;"
+              >
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span class="ui-pill ui-pill-slot" style="font-size:10px;padding:0 6px;">{{ loadoutStage }}</span>
+                  <span v-if="isStageCustomized(member, loadoutStage)" style="color:var(--tx-gold);font-weight:600;">
+                    {{ t('bdStageTunedTag', '本幕已手动微调') }}
+                  </span>
+                  <span v-else style="color:var(--tx-muted);">
+                    {{ t('bdStageCustomHint', '按幕独立配装（{n}/{tot} 槽）', { n: getVisibleMemberSlots(member).filter(s => member.slots && member.slots[s.key]).length, tot: getVisibleMemberSlots(member).length }) }}
+                  </span>
+                </div>
+                <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                  <button
+                    v-if="!getBuildById(member.buildId) && getInheritSourceStage(member, loadoutStage)"
+                    type="button"
+                    class="bd-swap-btn"
+                    @click="inheritMemberStage(mIdx, getInheritSourceStage(member, loadoutStage))"
+                  >
+                    {{ t('bdInheritStageBtn', '继承 {stage} 配装', { stage: getStageShortLabel(getInheritSourceStage(member, loadoutStage)) }) }}
+                  </button>
+                  <button
+                    v-if="!getBuildById(member.buildId) && (hasMultiActCustomStages(member) || Object.keys(member.slots || {}).length > 0)"
+                    type="button"
+                    class="bd-swap-btn"
+                    @click="openBdGuideModal(mIdx)"
+                  >
+                    {{ t('bdCustom4StageView', '四幕总览 ↗') }}
+                  </button>
+                  <button
+                    v-if="isStageCustomized(member, loadoutStage)"
+                    type="button"
+                    class="bd-swap-btn"
+                    @click="resetMemberStageToPreset(mIdx)"
+                  >
+                    {{ t('bdStageResetBtn', '恢复本幕预设') }}
+                  </button>
+                </div>
+              </div>
+
+              <!-- Dynamic Equipment Slots with Real BG3 Icons + Visual Picker Trigger -->
+              <div v-for="sl in getVisibleMemberSlots(member)" :key="sl.key" class="sandbox-slot-row" :class="{ conflict: isLoadoutSlotConflicted(member.slots[sl.key]) }">
                 <div style="font-size:11.5px;font-weight:600;color:var(--tx-sub);">{{ LSlot(sl.label) }}</div>
                 <div
                   class="mini-icon-box"
@@ -6615,7 +6657,7 @@
         <section class="bd-op-right">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:14px;">
             <div>
-              <div style="font-size:13.5px;font-weight:700;color:var(--tx-title);">{{ t('bdOpMatrixTitle', '四阶段 11 槽配装路线一图总览（点击任意装备可查图鉴详情与拿法）') }}</div>
+              <div style="font-size:13.5px;font-weight:700;color:var(--tx-title);">{{ t('bdOpMatrixTitle', '四阶段分幕配装路线一图总览（点击任意装备可查图鉴详情与拿法）') }}</div>
               <div style="font-size:11.5px;color:var(--tx-muted);margin-top:2px;">{{ t('bdOpMatrixSub', '绿色边框 = 当前存档/手动已拥有 · 第1顺位为毕业推荐，下方列出顺位替补') }}</div>
             </div>
           </div>
@@ -6631,7 +6673,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="sl in LOADOUT_SLOTS" :key="sl.key">
+                <tr v-for="sl in getVisibleMatrixSlots(activeBdGuideBuild)" :key="sl.key">
                   <td class="bd-op-slot-k">{{ LSlot(sl.label) }}</td>
                   <td v-for="stName in ['Act 1', 'Act 1.5', 'Act 2', 'Act 3']" :key="stName">
                     <template v-if="getBuildStageSlotItems(activeBdGuideBuild, stName, sl.key).length > 0">
@@ -7324,8 +7366,19 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.8.1";
+  const APP_FALLBACK_VERSION = "2.9.0";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
+  const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
+  const HAND_CROSSBOW_IDS = new Set([
+    "MAG_Fire_IncreasePiercingDamageToBurning_HandCrossbow",
+    "MAG_Orthon_Hellfire_HandCrossbow",
+    "MAG_MagicMissile_HandCrossbow",
+    "WPN_HandCrossbow_1",
+    "WPN_HandCrossbow_2"
+  ]);
+  function isHandCrossbow(itemId) {
+    return !!(itemId && HAND_CROSSBOW_IDS.has(itemId));
+  }
   const LOADOUT_SLOTS = [
     { key: "head", label: "头盔", catSlot: "头盔/饰环" },
     { key: "cloak", label: "披风", catSlot: "披风" },
@@ -7337,13 +7390,14 @@
     { key: "ring2", label: "戒指 2", catSlot: "戒指" },
     { key: "main", label: "主手武器", catSlot: "近战武器" },
     { key: "off", label: "副手/盾", catSlot: "副手综合" },
-    { key: "ranged", label: "远程武器", catSlot: "远程武器" }
+    { key: "ranged", label: "远程武器", catSlot: "远程武器" },
+    { key: "rangedOff", label: "副手手弩", catSlot: "副手手弩" }
   ];
   const DEFAULT_LOADOUT_PARTY = () => ([
-    { name: "剑咏法拉丁 (主角)", role: "剑咏法拉丁 / 诗帕 (暗影刃轰雷流)", buildId: "bladesinger_wiz", slots: {} },
-    { name: "剑舞诗弓 (控场)", role: "10/1/1 剑舞控场射手", buildId: "swords_bard_archer", slots: {} },
-    { name: "风暴水电 (核弹)", role: "水电工核弹 (2风暴牧/10术)", buildId: "storm_sorc_cleric", slots: {} },
-    { name: "散打武僧 (点杀)", role: "散打盗僧 (8/9散打 + 3/4贼)", buildId: "tb_oh_monk", slots: {} }
+    { name: "剑咏法拉丁 (主角)", role: "剑咏法拉丁 / 诗帕 (暗影刃轰雷流)", buildId: "bladesinger_wiz", slots: {}, stageSlots: {}, customStages: {} },
+    { name: "剑舞诗弓 (控场)", role: "10/1/1 剑舞控场射手", buildId: "swords_bard_archer", slots: {}, stageSlots: {}, customStages: {} },
+    { name: "风暴水电 (核弹)", role: "水电工核弹 (2风暴牧/10术)", buildId: "storm_sorc_cleric", slots: {}, stageSlots: {}, customStages: {} },
+    { name: "散打武僧 (点杀)", role: "散打盗僧 (8/9散打 + 3/4贼)", buildId: "tb_oh_monk", slots: {}, stageSlots: {}, customStages: {} }
   ]);
   const DEFAULT_TAGS = [
     "🏆 通用毕业", "🔥 火龙术毕业", "✨ 魔爆流毕业", "✨ 法系毕业",
@@ -8736,8 +8790,9 @@
         if (itemDetailModal && itemDetailModal.open) itemDetailModal.open = false;
         if (snap.msSubView) msSubView.value = snap.msSubView;
         if (snap.achSubView) achSubView.value = snap.achSubView;
-        if (snap.loadoutStage && ["Act 1", "Act 1.5", "Act 2", "Act 3"].includes(snap.loadoutStage)) {
+        if (snap.loadoutStage && LOADOUT_STAGE_LIST.includes(snap.loadoutStage)) {
           loadoutStage.value = snap.loadoutStage;
+          activeLoadoutStageRef = snap.loadoutStage;
         }
         if (snap.catalog) {
           activeAct.value = snap.catalog.activeAct || "ALL";
@@ -8989,7 +9044,8 @@
         }
       });
       const savedStage = localStorage.getItem(LS_LOADOUT_STAGE_KEY);
-      const loadoutStage = ref(["Act 1", "Act 1.5", "Act 2", "Act 3"].includes(savedStage) ? savedStage : "Act 1");
+      const loadoutStage = ref(LOADOUT_STAGE_LIST.includes(savedStage) ? savedStage : "Act 1");
+      let activeLoadoutStageRef = loadoutStage.value;
       const bdSheetOpen = reactive({ 0: false, 1: false, 2: false, 3: false });
       const tierGuideOpen = ref(false);
       const savedPermaPlan = loadJsonLS(LS_PERMA_PLAN_KEY, null);
@@ -9168,15 +9224,16 @@
         replaceDict(achChecks, src.achChecks, LS_ACH_KEY);
         replaceDict(achPins, src.achPins, LS_ACH_PINS_KEY);
 
-        if (typeof src.loadoutStage === "string" && ["Act 1", "Act 1.5", "Act 2", "Act 3"].includes(src.loadoutStage)) {
-          let hasLS = false;
-          try { hasLS = localStorage.getItem(LS_LOADOUT_STAGE_KEY) !== null; } catch {}
-          if (!mergeMissing || !hasLS) {
-            loadoutStage.value = src.loadoutStage;
-            try { localStorage.setItem(LS_LOADOUT_STAGE_KEY, src.loadoutStage); } catch {}
-            touched = true;
-          }
-        }
+            if (src.loadoutStage && LOADOUT_STAGE_LIST.includes(src.loadoutStage)) {
+              let hasLS = false;
+              try { hasLS = localStorage.getItem(LS_LOADOUT_STAGE_KEY) !== null; } catch {}
+              if (!mergeMissing || !hasLS) {
+                loadoutStage.value = src.loadoutStage;
+                activeLoadoutStageRef = src.loadoutStage;
+                try { localStorage.setItem(LS_LOADOUT_STAGE_KEY, src.loadoutStage); } catch {}
+                touched = true;
+              }
+            }
         if (Array.isArray(src.loadoutParty) && src.loadoutParty.length === 4) {
           let hasLS = false;
           try { hasLS = localStorage.getItem(LS_LOADOUT_KEY) !== null; } catch {}
@@ -9191,6 +9248,9 @@
                 ? { ...m.custom, stats: m.custom.stats ? { ...m.custom.stats } : undefined, skills: Array.isArray(m.custom.skills) ? [...m.custom.skills] : undefined }
                 : null;
               loadoutParty[i].slots = (m.slots && typeof m.slots === "object") ? { ...m.slots } : {};
+              loadoutParty[i].stageSlots = (m.stageSlots && typeof m.stageSlots === "object") ? JSON.parse(JSON.stringify(m.stageSlots)) : {};
+              loadoutParty[i].customStages = (m.customStages && typeof m.customStages === "object") ? { ...m.customStages } : {};
+              ensureMemberStageState(loadoutParty[i], loadoutStage.value);
               normalizeMemberCustomLang(loadoutParty[i], lang.value);
             }
             try { localStorage.setItem(LS_LOADOUT_KEY, JSON.stringify(loadoutParty)); } catch {}
@@ -9510,7 +9570,10 @@
       const loadoutDemandIds = computed(() => {
         const s = new Set();
         loadoutParty.forEach(m => {
-          Object.values(m.slots || {}).forEach(id => { if (id) s.add(id); });
+          getVisibleMemberSlots(m).forEach(sl => {
+            const id = m.slots && m.slots[sl.key];
+            if (id) s.add(id);
+          });
         });
         return s;
       });
@@ -11463,8 +11526,47 @@
       }
       const BUILD_SLOT_MAP = {
         head: "head", cloak: "cloak", armor: "chest", gloves: "gloves", boots: "boots",
-        amulet: "amulet", ring1: "ring1", ring2: "ring2", main: "mainhand", off: "offhand", ranged: "ranged"
+        amulet: "amulet", ring1: "ring1", ring2: "ring2", main: "mainhand", off: "offhand", ranged: "ranged", rangedOff: "rangedOff"
       };
+      function sanitizeSlotsMap(slotsMap, knownSet = null) {
+        const out = {};
+        if (!slotsMap || typeof slotsMap !== "object") return out;
+        LOADOUT_SLOTS.forEach(sl => {
+          const id = slotsMap[sl.key];
+          if (typeof id === "string" && id && (!knownSet || knownSet.has(id))) out[sl.key] = id;
+        });
+        if (out.main && isTwoHandedItem(out.main)) delete out.off;
+        if (!out.ranged || !isHandCrossbow(out.ranged)) delete out.rangedOff;
+        else if (out.rangedOff && !isHandCrossbow(out.rangedOff)) delete out.rangedOff;
+        return out;
+      }
+      function getVisibleSlotsForMap(slotsMap) {
+        const s = slotsMap || {};
+        const hideMeleeOff = !!(s.main && isTwoHandedItem(s.main));
+        const showRangedOff = !!(s.ranged && isHandCrossbow(s.ranged));
+        return LOADOUT_SLOTS.filter(sl => {
+          if (sl.key === "off" && hideMeleeOff) return false;
+          if (sl.key === "rangedOff" && !showRangedOff) return false;
+          return true;
+        });
+      }
+      function getVisibleMemberSlots(member) {
+        return getVisibleSlotsForMap(member && member.slots);
+      }
+      function getVisibleMatrixSlots(buildObj) {
+        const stages = buildObj && buildObj.stages;
+        let showRangedOff = false;
+        if (stages && typeof stages === "object") {
+          for (const stName of LOADOUT_STAGE_LIST) {
+            const st = stages[stName];
+            if (!st) continue;
+            const ro = Array.isArray(st.rangedOff) ? st.rangedOff : (typeof st.rangedOff === "string" && st.rangedOff ? [st.rangedOff] : []);
+            const rng = Array.isArray(st.ranged) ? st.ranged : (typeof st.ranged === "string" && st.ranged ? [st.ranged] : []);
+            if (ro.length > 0 || rng.some(id => isHandCrossbow(id))) { showRangedOff = true; break; }
+          }
+        }
+        return showRangedOff ? LOADOUT_SLOTS : LOADOUT_SLOTS.filter(sl => sl.key !== "rangedOff");
+      }
 
       const teamPresetsList = computed(() => buildsDb.teamPresets || []);
       function isPlayableHero(pm) {
@@ -11531,6 +11633,97 @@
         ];
       });
 
+      function ensureMemberStageState(m, activeStage = loadoutStage.value) {
+        if (!m || typeof m !== "object") return;
+        if (!m.slots || typeof m.slots !== "object") m.slots = {};
+        if (!m.stageSlots || typeof m.stageSlots !== "object") m.stageSlots = {};
+        if (!m.customStages || typeof m.customStages !== "object") m.customStages = {};
+        LOADOUT_STAGE_LIST.forEach(st => {
+          if (m.stageSlots[st] && typeof m.stageSlots[st] === "object") {
+            m.stageSlots[st] = sanitizeSlotsMap(m.stageSlots[st], plannerById.value);
+          }
+        });
+        m.slots = sanitizeSlotsMap(m.slots, plannerById.value);
+        if (!m.stageSlots[activeStage] && Object.keys(m.slots).length > 0) {
+          m.stageSlots[activeStage] = { ...m.slots };
+          if (m.buildId === CUSTOM_BUILD_ID || !getBuildById(m.buildId)) {
+            m.customStages[activeStage] = true;
+          }
+        } else if (m.stageSlots[activeStage] && Object.keys(m.slots).length === 0 && Object.keys(m.stageSlots[activeStage]).length > 0) {
+          m.slots = { ...m.stageSlots[activeStage] };
+        }
+      }
+      function syncMemberActiveStage(m, markCustomized = true, stage = loadoutStage.value) {
+        if (!m || typeof m !== "object") return;
+        if (!m.stageSlots || typeof m.stageSlots !== "object") m.stageSlots = {};
+        if (!m.customStages || typeof m.customStages !== "object") m.customStages = {};
+        m.slots = sanitizeSlotsMap(m.slots);
+        m.stageSlots[stage] = { ...m.slots };
+        if (markCustomized) m.customStages[stage] = true;
+      }
+      function isStageCustomized(m, stage = loadoutStage.value) {
+        return !!(m && getBuildById(m.buildId) && m.customStages && m.customStages[stage]);
+      }
+      function getStageShortLabel(st) {
+        if (st === "Act 1") return "Act 1";
+        if (st === "Act 1.5") return "Act 1.5";
+        if (st === "Act 2") return "Act 2";
+        if (st === "Act 3") return "Act 3";
+        return st;
+      }
+      function getInheritSourceStage(m, targetStage = loadoutStage.value) {
+        if (!m || !m.stageSlots) return "";
+        const idx = LOADOUT_STAGE_LIST.indexOf(targetStage);
+        for (let i = idx - 1; i >= 0; i--) {
+          const st = LOADOUT_STAGE_LIST[i];
+          if (m.stageSlots[st] && Object.keys(m.stageSlots[st]).length > 0) return st;
+        }
+        for (let i = idx + 1; i < LOADOUT_STAGE_LIST.length; i++) {
+          const st = LOADOUT_STAGE_LIST[i];
+          if (m.stageSlots[st] && Object.keys(m.stageSlots[st]).length > 0) return st;
+        }
+        return "";
+      }
+      function hasMultiActCustomStages(m) {
+        if (!m || !m.stageSlots) return false;
+        let cnt = 0;
+        LOADOUT_STAGE_LIST.forEach(st => {
+          const map = (st === loadoutStage.value) ? m.slots : m.stageSlots[st];
+          if (map && Object.keys(map).length > 0) cnt++;
+        });
+        return cnt > 1;
+      }
+      function inheritMemberStage(mIdx, srcStage) {
+        const m = loadoutParty[mIdx];
+        if (!m || !srcStage) return;
+        const srcMap = (m.stageSlots && m.stageSlots[srcStage]) || {};
+        m.slots = sanitizeSlotsMap(srcMap, plannerById.value);
+        syncMemberActiveStage(m, true, loadoutStage.value);
+        persistLoadout();
+        message.success(t("toastStageInherited", `已将 ${getStageShortLabel(srcStage)} 的配装复制到当前阶段（可继续自由微调）`, { src: getStageShortLabel(srcStage) }));
+      }
+      function resetMemberStageToPreset(mIdx) {
+        const m = loadoutParty[mIdx];
+        if (!m || !getBuildById(m.buildId)) return;
+        const st = loadoutStage.value;
+        if (m.customStages) delete m.customStages[st];
+        if (m.stageSlots) delete m.stageSlots[st];
+        const usedByOthers = new Set();
+        loadoutParty.forEach((om, idx) => {
+          if (idx === mIdx) return;
+          getVisibleMemberSlots(om).forEach(sl => {
+            const oid = om.slots && om.slots[sl.key];
+            if (!oid) return;
+            const pm = plannerById.value.get(oid);
+            if (!(pm && pm.isNonUnique)) usedByOthers.add(oid);
+          });
+        });
+        fillMemberSlotsFromBuild(mIdx, m.buildId, st, usedByOthers);
+        persistLoadout();
+        message.info(t("toastStageResetPreset", `已恢复 ${st} 阶段的预设推荐配装`, { stage: st }));
+      }
+      loadoutParty.forEach(m => ensureMemberStageState(m, loadoutStage.value));
+
       function getBuildById(id) {
         return id ? (buildsById.get(id) || null) : null;
       }
@@ -11542,7 +11735,9 @@
       const loadoutUsageMap = computed(() => {
         const usage = new Map();
         loadoutParty.forEach((m, mIdx) => {
-          Object.entries(m.slots || {}).forEach(([sKey, itemId]) => {
+          getVisibleMemberSlots(m).forEach(sl => {
+            const sKey = sl.key;
+            const itemId = m.slots && m.slots[sKey];
             if (!itemId) return;
             const pm = plannerById.value.get(itemId);
             if (pm && pm.isNonUnique) return;
@@ -11554,7 +11749,7 @@
               mIdx,
               name: m.name,
               sKey,
-              slotLabel: (LOADOUT_SLOTS.find(x => x.key === sKey) || {}).label || sKey,
+              slotLabel: sl.label || sKey,
               isCoreSlot
             });
           });
@@ -11653,10 +11848,13 @@
       const loadoutConflictIds = computed(() => new Set(loadoutConflicts.value.map(c => c.id)));
 
       const loadoutSummary = computed(() => {
-        let assigned = 0, owned = 0;
+        let assigned = 0, owned = 0, totalSlots = 0;
         const missingSet = new Set();
         loadoutParty.forEach(m => {
-          Object.values(m.slots || {}).forEach(itemId => {
+          const vis = getVisibleMemberSlots(m);
+          totalSlots += vis.length;
+          vis.forEach(sl => {
+            const itemId = m.slots && m.slots[sl.key];
             if (!itemId) return;
             assigned++;
             const c = plannerById.value.get(itemId);
@@ -11669,7 +11867,7 @@
             }
           });
         });
-        return { assigned, owned, missingUnique: missingSet.size };
+        return { assigned, owned, totalSlots, missingUnique: missingSet.size };
       });
 
       function isLoadoutSlotConflicted(itemId) {
@@ -11698,6 +11896,10 @@
         const memName = LMemberName(loadoutParty[mIdx].name);
         if (!newItemId) {
           delete loadoutParty[mIdx].slots[sKey];
+          if (sKey === "ranged" && loadoutParty[mIdx].slots.rangedOff) {
+            delete loadoutParty[mIdx].slots.rangedOff;
+          }
+          syncMemberActiveStage(loadoutParty[mIdx], true);
           persistLoadout();
           message.success(t("toastConflictEmptied", `已为 ${memName} 腾空该槽位以避免冲突`, { name: memName }));
           return;
@@ -11706,6 +11908,10 @@
         if (sKey === "main" && isTwoHandedItem(newItemId) && loadoutParty[mIdx].slots.off) {
           delete loadoutParty[mIdx].slots.off;
         }
+        if (sKey === "ranged" && !isHandCrossbow(newItemId) && loadoutParty[mIdx].slots.rangedOff) {
+          delete loadoutParty[mIdx].slots.rangedOff;
+        }
+        syncMemberActiveStage(loadoutParty[mIdx], true);
         persistLoadout();
         const it = plannerById.value.get(newItemId);
         const itemLabel = it ? LItemName(it) : newItemId;
@@ -11713,8 +11919,14 @@
       }
 
       function clearMemberSlot(mIdx, sKey) {
-        if (!loadoutParty[mIdx] || !loadoutParty[mIdx].slots) return;
-        delete loadoutParty[mIdx].slots[sKey];
+        const m = loadoutParty[mIdx];
+        if (!m || !m.slots) return;
+        delete m.slots[sKey];
+        if (sKey === "ranged" && m.slots.rangedOff) {
+          delete m.slots.rangedOff;
+          message.info(t("toastRangedOffCleared", "已清空主手手弩，副手手弩槽已自动腾空"));
+        }
+        syncMemberActiveStage(m, true);
         persistLoadout();
       }
 
@@ -11829,6 +12041,10 @@
         if (!m.slots) m.slots = {};
         if (!itemId) {
           delete m.slots[slotPicker.slotKey];
+          if (slotPicker.slotKey === "ranged" && m.slots.rangedOff) {
+            delete m.slots.rangedOff;
+            message.info(t("toastRangedOffCleared", "已清空主手手弩，副手手弩槽已自动腾空"));
+          }
         } else {
           m.slots[slotPicker.slotKey] = itemId;
           if (slotPicker.slotKey === "main" && isTwoHandedItem(itemId) && m.slots.off) {
@@ -11836,8 +12052,12 @@
             message.info(t("toast2HClearedOff", "已装备双手武器，副手槽已自动腾空"));
           } else if (slotPicker.slotKey === "off" && m.slots.main && isTwoHandedItem(m.slots.main)) {
             message.warning(t("toast2HWarn", "提示：主手当前为双手武器，游戏内无法同时装备副手/盾牌"));
+          } else if (slotPicker.slotKey === "ranged" && !isHandCrossbow(itemId) && m.slots.rangedOff) {
+            delete m.slots.rangedOff;
+            message.info(t("toastRangedOffCleared", "已切换非手弩远程，副手手弩槽已自动腾空"));
           }
         }
+        syncMemberActiveStage(m, true);
         persistLoadout();
         slotPicker.open = false;
       }
@@ -11867,7 +12087,9 @@
         // Map items already equipped by OTHER party members (or other slot of same member)
         const teammateUsage = new Map();
         loadoutParty.forEach((om, oIdx) => {
-          Object.entries(om.slots || {}).forEach(([osk, oid]) => {
+          getVisibleMemberSlots(om).forEach(sl => {
+            const osk = sl.key;
+            const oid = om.slots && om.slots[osk];
             if (!oid) return;
             if (oIdx === slotPicker.mIdx && osk === slotPicker.slotKey) return;
             if (!teammateUsage.has(oid)) teammateUsage.set(oid, []);
@@ -11878,6 +12100,7 @@
 
         const slotMatchFn = (it) => {
           if (slotPicker.catSlot === "副手综合") return it.slot === "盾牌" || (it.slot === "近战武器" && !isTwoHandedItem(it.id));
+          if (slotPicker.catSlot === "副手手弩") return isHandCrossbow(it.id);
           return it.slot === slotPicker.catSlot;
         };
         const rarityRank = { Legendary: 5, VeryRare: 4, Rare: 3, Uncommon: 2, Common: 1 };
@@ -11942,13 +12165,19 @@
           const next = loadoutConflicts.value.find(c => c.suggestion);
           if (!next) break;
           const s = next.suggestion;
-          if (!s.altId) delete loadoutParty[s.swapIdx].slots[s.slotKey];
-          else {
+          if (!s.altId) {
+            delete loadoutParty[s.swapIdx].slots[s.slotKey];
+            if (s.slotKey === "ranged" && loadoutParty[s.swapIdx].slots.rangedOff) delete loadoutParty[s.swapIdx].slots.rangedOff;
+          } else {
             loadoutParty[s.swapIdx].slots[s.slotKey] = s.altId;
             if (s.slotKey === "main" && isTwoHandedItem(s.altId) && loadoutParty[s.swapIdx].slots.off) {
               delete loadoutParty[s.swapIdx].slots.off;
             }
+            if (s.slotKey === "ranged" && !isHandCrossbow(s.altId) && loadoutParty[s.swapIdx].slots.rangedOff) {
+              delete loadoutParty[s.swapIdx].slots.rangedOff;
+            }
           }
+          syncMemberActiveStage(loadoutParty[s.swapIdx], true);
           resolved++;
         }
         persistLoadout();
@@ -11958,11 +12187,13 @@
 
       function fillMemberSlotsFromBuild(mIdx, buildId, stage, avoidSet) {
         const b = getBuildById(buildId);
-        if (!b || !loadoutParty[mIdx]) return;
+        const m = loadoutParty[mIdx];
+        if (!b || !m) return;
         const stg = (b.stages && (b.stages[stage] || b.stages["Act 3"])) || {};
         const nextSlots = {};
         LOADOUT_SLOTS.forEach(sl => {
           if (sl.key === "off" && nextSlots.main && isTwoHandedItem(nextSlots.main)) return;
+          if (sl.key === "rangedOff" && (!nextSlots.ranged || !isHandCrossbow(nextSlots.ranged))) return;
           const bKey = BUILD_SLOT_MAP[sl.key];
           const cands = toArr(stg[bKey]);
           if (cands.length === 0) return;
@@ -11980,36 +12211,55 @@
             }
           }
         });
-        loadoutParty[mIdx].slots = nextSlots;
+        m.slots = sanitizeSlotsMap(nextSlots);
+        syncMemberActiveStage(m, false, stage);
+        if (m.customStages) m.customStages[stage] = false;
       }
 
       function selectMemberBuild(mIdx, buildId) {
-        if (!loadoutParty[mIdx]) return;
-        loadoutParty[mIdx].buildId = buildId || "";
-        loadoutParty[mIdx].custom = null;
+        const m = loadoutParty[mIdx];
+        if (!m) return;
+        m.buildId = buildId || "";
+        m.custom = null;
         if (buildId === CUSTOM_BUILD_ID) {
           bdCustOpen[mIdx] = true;
           ensureMemberCustom(mIdx);
+          if (!m.stageSlots || typeof m.stageSlots !== "object") m.stageSlots = {};
+          if (!m.customStages || typeof m.customStages !== "object") m.customStages = {};
+          LOADOUT_STAGE_LIST.forEach(st => {
+            if (st !== loadoutStage.value && !m.customStages[st]) delete m.stageSlots[st];
+          });
+          syncMemberActiveStage(m, Object.keys(m.slots || {}).length > 0, loadoutStage.value);
           persistLoadout();
-          message.info(t("toastCustomModeOn", "已切换为完全自定义构筑，可自由调整加点、专长与装备"));
+          message.info(t("toastCustomModeOn", "已切换为完全自定义构筑，可按幕独立配装并自由调整加点、专长"));
           return;
         }
         bdCustOpen[mIdx] = false;
         const b = getBuildById(buildId);
         if (!b) {
+          m.slots = {};
+          m.stageSlots = {};
+          m.customStages = {};
           persistLoadout();
           return;
         }
-        loadoutParty[mIdx].role = b.role;
+        m.role = b.role;
+        m.stageSlots = {};
+        m.customStages = {};
         const usedByOthers = new Set();
         loadoutParty.forEach((om, idx) => {
           if (idx === mIdx) return;
-          Object.values(om.slots || {}).forEach(id => { if (id) usedByOthers.add(id); });
+          getVisibleMemberSlots(om).forEach(sl => {
+            const id = om.slots && om.slots[sl.key];
+            if (!id) return;
+            const pm = plannerById.value.get(id);
+            if (!(pm && pm.isNonUnique)) usedByOthers.add(id);
+          });
         });
         fillMemberSlotsFromBuild(mIdx, buildId, loadoutStage.value, usedByOthers);
         persistLoadout();
         const lb = LBuild(b);
-        const memName = LMemberName(loadoutParty[mIdx].name);
+        const memName = LMemberName(m.name);
         message.success(t("toastBuildApplied", `已为 ${memName} 载入「${lb.name}」(${loadoutStage.value})`, { name: memName, build: lb.name, stage: loadoutStage.value }));
       }
 
@@ -12029,7 +12279,7 @@
         const used = new Set();
         // Reserve already-owned equipped slots within current stage ceiling
         loadoutParty.forEach(m => {
-          LOADOUT_SLOTS.forEach(sl => {
+          getVisibleMemberSlots(m).forEach(sl => {
             const curId = m.slots && m.slots[sl.key];
             if (!curId) return;
             const c = catalogById.value.get(curId);
@@ -12048,6 +12298,7 @@
 
         loadoutParty.forEach(m => {
           if (!m.slots) m.slots = {};
+          let memberTouched = false;
           const b = getBuildById(m.buildId);
           const isUnarmedMonk = m.buildId === "tb_oh_monk";
           const stOrder = [loadoutStage.value, "Act 3", "Act 2", "Act 1.5", "Act 1"]
@@ -12056,6 +12307,7 @@
           LOADOUT_SLOTS.forEach(sl => {
             if (isUnarmedMonk && (sl.key === "main" || sl.key === "off")) return;
             if (sl.key === "off" && m.slots.main && isTwoHandedItem(m.slots.main)) return;
+            if (sl.key === "rangedOff" && (!m.slots.ranged || !isHandCrossbow(m.slots.ranged))) return;
             const curId = m.slots[sl.key];
             if (curId) {
               const curItem = plannerById.value.get(curId);
@@ -12077,6 +12329,7 @@
               const fallback = ownedList.find(it => {
                 if (used.has(it.id)) return false;
                 if (sl.key === "off") return it.slot === "盾牌" || (it.slot === "近战武器" && !isTwoHandedItem(it.id));
+                if (sl.key === "rangedOff") return isHandCrossbow(it.id);
                 return it.slot === sl.catSlot;
               });
               if (fallback) pickId = fallback.id;
@@ -12085,9 +12338,12 @@
               m.slots[sl.key] = pickId;
               used.add(pickId);
               if (sl.key === "main" && isTwoHandedItem(pickId) && m.slots.off) delete m.slots.off;
+              if (sl.key === "ranged" && !isHandCrossbow(pickId) && m.slots.rangedOff) delete m.slots.rangedOff;
               updated++;
+              memberTouched = true;
             }
           });
+          if (memberTouched) syncMemberActiveStage(m, true);
         });
 
         persistLoadout();
@@ -12097,23 +12353,54 @@
 
       function onLoadoutStageChange(stage) {
         if (slotPicker.open) slotPicker.open = false;
+        const prevStage = activeLoadoutStageRef || loadoutStage.value;
+        if (prevStage && prevStage !== stage) {
+          loadoutParty.forEach(m => {
+            if (!m.stageSlots || typeof m.stageSlots !== "object") m.stageSlots = {};
+            if (!m.customStages || typeof m.customStages !== "object") m.customStages = {};
+            syncMemberActiveStage(m, !!(m.customStages[prevStage]), prevStage);
+          });
+        }
+        activeLoadoutStageRef = stage;
         localStorage.setItem(LS_LOADOUT_STAGE_KEY, stage);
         const used = new Set();
         let filled = 0;
+        let customRestored = 0;
+
+        // Pass 1: Restore all Custom builds and any manually tuned Preset stages, reserving their unique gear first
+        loadoutParty.forEach(m => {
+          if (!m.stageSlots || typeof m.stageSlots !== "object") m.stageSlots = {};
+          if (!m.customStages || typeof m.customStages !== "object") m.customStages = {};
+          const isPreset = !!(m.buildId && buildsById.has(m.buildId));
+          if (!isPreset || m.customStages[stage]) {
+            m.slots = m.stageSlots[stage] ? sanitizeSlotsMap(m.stageSlots[stage], plannerById.value) : {};
+            if (Object.keys(m.slots).length > 0) customRestored++;
+            getVisibleMemberSlots(m).forEach(sl => {
+              const id = m.slots[sl.key];
+              if (!id) return;
+              const pm = plannerById.value.get(id);
+              if (!(pm && pm.isNonUnique)) used.add(id);
+            });
+          }
+        });
+
+        // Pass 2: Auto-fill remaining untuned Preset builds
         loadoutParty.forEach((m, idx) => {
-          if (m.buildId && buildsById.has(m.buildId)) {
+          if (m.buildId && buildsById.has(m.buildId) && !(m.customStages && m.customStages[stage])) {
             fillMemberSlotsFromBuild(idx, m.buildId, stage, used);
             filled++;
           }
         });
         persistLoadout();
         if (filled > 0) message.success(t("toastStageSwitched", `已将 ${filled} 位角色切换至 ${stage} 阶段配装`, { n: filled, stage }));
-        else message.info(t("toastStagePickFirst", "请先为角色选择流派 BD 或点击「整队组合 / 自动匹配」后再切换阶段"));
+        else if (customRestored > 0) message.success(t("toastStageSwitchedCustom", `已切换至 ${stage} 阶段（已恢复自定义/微调配装）`, { stage }));
+        else message.info(t("toastStageSwitchedEmpty", `已切换至 ${stage} 阶段（自定义空幕可用「继承上一幕配装」快速复用）`, { stage }));
       }
 
       function applyTeamPreset(tp) {
         if (!tp || !Array.isArray(tp.members)) return;
         localStorage.setItem(LS_LOADOUT_STAGE_KEY, loadoutStage.value);
+        activeLoadoutStageRef = loadoutStage.value;
         const used = new Set();
         tp.members.forEach((bid, idx) => {
           if (!loadoutParty[idx]) return;
@@ -12121,6 +12408,8 @@
           if (!b) return;
           loadoutParty[idx].buildId = bid;
           loadoutParty[idx].custom = null;
+          loadoutParty[idx].stageSlots = {};
+          loadoutParty[idx].customStages = {};
           bdCustOpen[idx] = false;
           if (!currentSave.value) loadoutParty[idx].name = b.name.split(" ")[0];
           loadoutParty[idx].role = b.role;
@@ -12139,6 +12428,7 @@
         }
         const lvl = currentSave.value.level || "";
         loadoutStage.value = lvl === "CRE_Main_A" ? "Act 1.5" : (lvl === "SCL_Main_A" ? "Act 2" : (["BGO_Main_A", "CTY_Main_A", "IRN_Main_A", "END_Main"].includes(lvl) ? "Act 3" : "Act 1"));
+        activeLoadoutStageRef = loadoutStage.value;
         localStorage.setItem(LS_LOADOUT_STAGE_KEY, loadoutStage.value);
         const pickedBuilds = new Set();
         const usedItems = new Set();
@@ -12153,11 +12443,15 @@
             loadoutParty[i].custom = null;
             bdCustOpen[i] = false;
             loadoutParty[i].slots = {};
+            loadoutParty[i].stageSlots = {};
+            loadoutParty[i].customStages = {};
             continue;
           }
           const clsTxt = String(pm.classes || "");
           loadoutParty[i].name = pm.name;
           loadoutParty[i].custom = null;
+          loadoutParty[i].stageSlots = {};
+          loadoutParty[i].customStages = {};
           bdCustOpen[i] = false;
           let best = null, bestScore = -1;
           allBuilds.forEach(b => {
@@ -12594,7 +12888,8 @@
       const bdMissingChecklist = computed(() => {
         const map = new Map();
         loadoutParty.forEach(m => {
-          Object.values(m.slots || {}).forEach(id => {
+          getVisibleMemberSlots(m).forEach(sl => {
+            const id = m.slots && m.slots[sl.key];
             if (!id) return;
             const it = plannerById.value.get(id);
             if (!it || it.gearKind === "spell" || it._own.owned || it._manualDone) return;
@@ -12638,7 +12933,14 @@
       }
 
       function clearLoadout() {
-        loadoutParty.forEach((m, idx) => { m.buildId = ""; m.custom = null; bdCustOpen[idx] = false; m.slots = {}; });
+        loadoutParty.forEach((m, idx) => {
+          m.buildId = "";
+          m.custom = null;
+          bdCustOpen[idx] = false;
+          m.slots = {};
+          m.stageSlots = {};
+          m.customStages = {};
+        });
         persistLoadout();
         message.info(t("toastLoadoutCleared", "已清空配装沙盘槽位"));
       }
@@ -12667,8 +12969,9 @@
             const parsed = JSON.parse(r.result);
             const arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.party) ? parsed.party : null);
             if (!arr || arr.length === 0) throw new Error(t("errLoadoutArray", "文件缺少有效的 4 人配装数组"));
-            if (parsed && typeof parsed.stage === "string" && ["Act 1", "Act 1.5", "Act 2", "Act 3"].includes(parsed.stage)) {
+            if (parsed && typeof parsed.stage === "string" && LOADOUT_STAGE_LIST.includes(parsed.stage)) {
               loadoutStage.value = parsed.stage;
+              activeLoadoutStageRef = parsed.stage;
               localStorage.setItem(LS_LOADOUT_STAGE_KEY, parsed.stage);
             }
             for (let i = 0; i < 4; i++) {
@@ -12679,15 +12982,10 @@
               loadoutParty[i].buildId = String(src.buildId || "");
               loadoutParty[i].custom = (src.custom && typeof src.custom === "object") ? src.custom : null;
               bdCustOpen[i] = false;
-              const cleanSlots = {};
-              if (src.slots && typeof src.slots === "object") {
-                LOADOUT_SLOTS.forEach(sl => {
-                  const id = src.slots[sl.key];
-                  if (typeof id === "string" && id && plannerById.value.has(id)) cleanSlots[sl.key] = id;
-                });
-                if (cleanSlots.main && isTwoHandedItem(cleanSlots.main)) delete cleanSlots.off;
-              }
-              loadoutParty[i].slots = cleanSlots;
+              loadoutParty[i].slots = sanitizeSlotsMap(src.slots, plannerById.value);
+              loadoutParty[i].stageSlots = (src.stageSlots && typeof src.stageSlots === "object") ? JSON.parse(JSON.stringify(src.stageSlots)) : {};
+              loadoutParty[i].customStages = (src.customStages && typeof src.customStages === "object") ? { ...src.customStages } : {};
+              ensureMemberStageState(loadoutParty[i], loadoutStage.value);
             }
             persistLoadout();
             message.success(t("toastLoadoutImported", "已导入 4 人 BD 配装方案"));
@@ -12702,22 +13000,61 @@
       // === Interactive BD One-Pager Modal & Pure Canvas PNG Infographic Exporter ===
       const bdGuideModal = reactive({ open: false, mIdx: -1, buildId: "", memberName: "" });
 
+      function buildCustomSyntheticBuild(mIdx) {
+        const m = loadoutParty[mIdx];
+        if (!m) return null;
+        const spec = getMemberDisplaySpec(mIdx);
+        const stages = {};
+        LOADOUT_STAGE_LIST.forEach(st => {
+          const map = (st === loadoutStage.value) ? (m.slots || {}) : ((m.stageSlots && m.stageSlots[st]) || {});
+          const stObj = {};
+          LOADOUT_SLOTS.forEach(sl => {
+            const id = map[sl.key];
+            if (id) stObj[BUILD_SLOT_MAP[sl.key] || sl.key] = [id];
+          });
+          stages[st] = stObj;
+        });
+        return {
+          id: CUSTOM_BUILD_ID,
+          tier: "DIY",
+          name: (spec && spec.displayName) || LMemberName(m.name),
+          role: (spec && spec.subDesc) || t("bdPureCustomSub", "自由配装方案（支持按幕独立规划与导出四幕对比图）"),
+          abilityStats: (spec && spec.startStats) || "",
+          feats: (spec && spec.feats) || "",
+          elixir: (spec && spec.elixir) || "",
+          buildGuide: (spec && spec.skills && spec.skills.length) ? { skills: spec.skills } : null,
+          stages,
+          isSyntheticCustom: true
+        };
+      }
+
       function openBdGuideModal(mIdx) {
         const m = loadoutParty[mIdx];
-        if (!m || !m.buildId || !getBuildById(m.buildId)) return;
+        if (!m) return;
+        const raw = getBuildById(m.buildId);
+        const isCustom = !raw && (m.buildId === CUSTOM_BUILD_ID || hasMultiActCustomStages(m) || Object.keys(m.slots || {}).length > 0);
+        if (!raw && !isCustom) return;
         bdGuideModal.mIdx = mIdx;
-        bdGuideModal.buildId = m.buildId;
+        bdGuideModal.buildId = raw ? m.buildId : CUSTOM_BUILD_ID;
         bdGuideModal.memberName = LMemberName(m.name);
         bdGuideModal.open = true;
       }
 
       const activeBdGuideBuild = computed(() => {
+        if (!bdGuideModal.open) return null;
+        if (bdGuideModal.buildId === CUSTOM_BUILD_ID) {
+          return buildCustomSyntheticBuild(bdGuideModal.mIdx);
+        }
         const raw = getBuildById(bdGuideModal.buildId);
         return raw ? LBuild(raw) : null;
       });
 
       const activeBdGuidePerm = computed(() => {
-        if (bdGuideModal.mIdx >= 0 && loadoutParty[bdGuideModal.mIdx] && loadoutParty[bdGuideModal.mIdx].buildId === bdGuideModal.buildId) {
+        if (bdGuideModal.mIdx >= 0 && loadoutParty[bdGuideModal.mIdx] && (loadoutParty[bdGuideModal.mIdx].buildId === bdGuideModal.buildId || bdGuideModal.buildId === CUSTOM_BUILD_ID)) {
+          if (bdGuideModal.buildId === CUSTOM_BUILD_ID) {
+            const ds = getMemberDisplaySpec(bdGuideModal.mIdx);
+            if (ds) return { tags: ds.tags || [], startStats: ds.startStats || "", capTarget: ds.capTarget || "-", feats: ds.feats || "", route: "" };
+          }
           return getMemberPermSpec(bdGuideModal.mIdx);
         }
         const b = activeBdGuideBuild.value;
@@ -12750,6 +13087,8 @@
       }
 
       function getEmptySlotReason(buildId, stageName, slotKey) {
+        if (slotKey === "rangedOff") return "-";
+        if (buildId === CUSTOM_BUILD_ID) return "-";
         if (slotKey === "cloak" && (stageName === "Act 1" || stageName === "Act 1.5")) {
           return t("bdOpEmptyCloakAct1", "第一幕无通用披风");
         }
@@ -12763,10 +13102,22 @@
       }
 
       function copyBuildGuideText(mIdx, buildId) {
-        const raw = getBuildById(buildId || (loadoutParty[mIdx] && loadoutParty[mIdx].buildId));
-        const b = raw ? LBuild(raw) : null;
+        const bid = buildId || (loadoutParty[mIdx] && loadoutParty[mIdx].buildId);
+        const b = bid === CUSTOM_BUILD_ID ? buildCustomSyntheticBuild(mIdx) : (() => {
+          const raw = getBuildById(bid);
+          return raw ? LBuild(raw) : null;
+        })();
         if (!b) return;
-        const spec = (mIdx >= 0 && loadoutParty[mIdx]) ? getMemberPermSpec(mIdx) : { startStats: b.abilityStats, capTarget: "-", feats: b.feats, route: "" };
+        const spec = (() => {
+          if (mIdx >= 0 && loadoutParty[mIdx]) {
+            if (bid === CUSTOM_BUILD_ID) {
+              const ds = getMemberDisplaySpec(mIdx);
+              if (ds) return { startStats: ds.startStats, capTarget: ds.capTarget, feats: ds.feats, route: "" };
+            }
+            return getMemberPermSpec(mIdx);
+          }
+          return { startStats: b.abilityStats, capTarget: "-", feats: b.feats, route: "" };
+        })();
         const bg = b.buildGuide || {};
         const lines = [
           `【${b.tier}】${b.name}`,
@@ -13617,12 +13968,14 @@
             ].filter(Boolean) : [];
 
             const drawGearMatrix = (mx, my, mw, forcedMH = 0) => {
-              if (!b) {
-                // Pure custom single build -> render clean 11-slot current equipped gear card
+              const curMem = (posterStudio.mIdx >= 0 && loadoutParty[posterStudio.mIdx]) ? loadoutParty[posterStudio.mIdx] : null;
+              const matrixBuild = b || ((curMem && hasMultiActCustomStages(curMem)) ? buildCustomSyntheticBuild(posterStudio.mIdx) : null);
+              if (!matrixBuild) {
+                // Single-stage custom build -> render clean dynamic-slot equipped gear card
+                const visSlots = getVisibleMemberSlots(curMem);
                 const slotW = 70;
-                const naturalMH = 54 + LOADOUT_SLOTS.length * 54 + 12;
+                const naturalMH = 54 + visSlots.length * 54 + 12;
                 const mh = Math.max(naturalMH, forcedMH || 0);
-                const curMem = (posterStudio.mIdx >= 0 && loadoutParty[posterStudio.mIdx]) ? loadoutParty[posterStudio.mIdx] : null;
                 if (!dryRun) {
                   canvasRoundRect(ctx, mx, my, mw, mh, 10);
                   ctx.fillStyle = th.card;
@@ -13637,11 +13990,12 @@
                   ctx.strokeStyle = th.hairline;
                   ctx.beginPath(); ctx.moveTo(mx + 10, my + 38); ctx.lineTo(mx + mw - 10, my + 38); ctx.stroke();
 
-                  LOADOUT_SLOTS.forEach((sl, rIdx) => {
+                  visSlots.forEach((sl, rIdx) => {
                     const ry = my + 48 + rIdx * 54;
+                    const compactLbl = isEn && sl.key === "rangedOff" ? "Off Xbow" : (isEn && sl.key === "off" ? "Off-Hand" : LSlot(sl.label));
                     ctx.fillStyle = th.muted;
                     ctx.font = `600 11.5px ${fontSans}`;
-                    ctx.fillText(LSlot(sl.label), mx + 14, ry + 26);
+                    ctx.fillText(compactLbl, mx + 14, ry + 26);
                     const itemId = curMem && curMem.slots ? curMem.slots[sl.key] : "";
                     const it = itemId ? getCatalogItem(itemId) : null;
                     const itemObj = it ? { id: itemId, spr: it.spr, rarity: it.rarity || "Common", displayName: LItemName(it), owned: !!(it._own && (it._own.owned || it._manualDone)) } : null;
@@ -13650,15 +14004,16 @@
                 }
                 return mh;
               }
+              const matrixSlots = getVisibleMatrixSlots(matrixBuild);
               const slotW = isPortrait ? 64 : 68;
               const stageCols = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
               const stageHdrs = isEn
                 ? ["Act 1 (Lv 1–4)", "Act 1.5 (Crèche)", "Act 2 (Online)", "Act 3 (Endgame)"]
                 : ["Act 1 (1–4级)", "Act 1.5 (山隘)", "Act 2 (成型)", "Act 3 (毕业)"];
               const colW = (mw - slotW - 14) / 4;
-              const naturalMH = 54 + LOADOUT_SLOTS.length * 72 + 10;
+              const naturalMH = 54 + matrixSlots.length * 72 + 10;
               const mh = Math.max(naturalMH, forcedMH || 0);
-              const rowH = Math.floor((mh - 62) / LOADOUT_SLOTS.length);
+              const rowH = Math.floor((mh - 62) / matrixSlots.length);
               if (!dryRun) {
                 canvasRoundRect(ctx, mx, my, mw, mh, 10);
                 ctx.fillStyle = th.card;
@@ -13678,7 +14033,7 @@
                 ctx.strokeStyle = th.border;
                 ctx.beginPath(); ctx.moveTo(mx + 10, my + 38); ctx.lineTo(mx + mw - 10, my + 38); ctx.stroke();
 
-                LOADOUT_SLOTS.forEach((sl, rIdx) => {
+                matrixSlots.forEach((sl, rIdx) => {
                   const ry = my + 48 + rIdx * rowH;
                   if (rIdx > 0) {
                     ctx.strokeStyle = th.chipBg;
@@ -13686,14 +14041,15 @@
                   }
                   ctx.fillStyle = th.body;
                   ctx.font = `700 12px ${fontSans}`;
-                  ctx.fillText(LSlot(sl.label), mx + 14, ry + 26);
+                  const compactLbl = isEn && sl.key === "rangedOff" ? "Off Xbow" : (isEn && sl.key === "off" ? "Off-Hand" : LSlot(sl.label));
+                  ctx.fillText(compactLbl, mx + 14, ry + 26);
                   stageCols.forEach((stName, cIdx) => {
                     const cx = mx + slotW + cIdx * colW + 6;
                     const cw = colW - 12;
-                    const list = getBuildStageSlotItems(b, stName, sl.key);
+                    const list = getBuildStageSlotItems(matrixBuild, stName, sl.key);
                     const top = list[0] || null;
                     const altTxt = list.length > 1 ? ((isEn ? "Alt: " : "替: ") + list.slice(1, 3).map(x => x.displayName).join(" / ")) : "";
-                    drawSlotPill(ctx, cx, ry, cw, 44, top, getEmptySlotReason(b.id, stName, sl.key), altTxt);
+                    drawSlotPill(ctx, cx, ry, cw, 44, top, getEmptySlotReason(matrixBuild.id, stName, sl.key), altTxt);
                   });
                 });
               }
@@ -13780,7 +14136,8 @@
                 const dSpec = getMemberDisplaySpec(mIdx);
 
                 let bnLines = [], stats = [], specRows = [], specBoxH = 0, filledCount = 0;
-                LOADOUT_SLOTS.forEach(sl => { if (m.slots && m.slots[sl.key]) filledCount++; });
+                const visSlots = getVisibleMemberSlots(m);
+                visSlots.forEach(sl => { if (m.slots && m.slots[sl.key]) filledCount++; });
 
                 // Calculate card metadata height cleanly
                 let metaH = 44; // Header title top + bottom padding
@@ -13818,11 +14175,12 @@
                 metaH += 34; // Space for "配装清单" divider bar above slots
 
                 maxMetaH = Math.max(maxMetaH, metaH);
-                rowCards.push({ col, mIdx, m, mb, dSpec, bnLines, stats, specRows, specBoxH, filledCount });
+                rowCards.push({ col, mIdx, m, mb, dSpec, bnLines, stats, specRows, specBoxH, filledCount, visSlots });
               }
 
               const slotH = 48;
-              const rowCardH = maxMetaH + LOADOUT_SLOTS.length * slotH + 14;
+              const maxSlotsInRow = Math.max(10, ...rowCards.map(rc => rc.visSlots.length));
+              const rowCardH = maxMetaH + maxSlotsInRow * slotH + 14;
 
               if (!dryRun) {
                 rowCards.forEach(rc => {
@@ -13945,11 +14303,12 @@
                   ctx.font = `600 10.5px ${fontSans}`;
                   ctx.fillText(isEn ? `GEAR · ${loadoutStage.value}` : `配装清单 · ${loadoutStage.value}`, mx + innerPad, slotsY - 9);
                   ctx.textAlign = "right";
-                  ctx.fillText(`${rc.filledCount}/11`, mx + cardW - innerPad, slotsY - 9);
+                  ctx.fillText(`${rc.filledCount}/${rc.visSlots.length}`, mx + cardW - innerPad, slotsY - 9);
                   ctx.textAlign = "left";
 
-                  // 5) 11 Matte Equipment Rows
-                  LOADOUT_SLOTS.forEach((sl, sIdx) => {
+                  // 5) Dynamic Equipment Rows (10..12 slots depending on 2H / Hand Crossbow)
+                  const posterLabelW = isEn ? 58 : 48;
+                  rc.visSlots.forEach((sl, sIdx) => {
                     const sy = slotsY + sIdx * slotH;
                     const itemId = rc.m.slots ? rc.m.slots[sl.key] : "";
                     const it = itemId ? getCatalogItem(itemId) : null;
@@ -13958,10 +14317,11 @@
                       displayName: LItemName(it),
                       owned: !!(it._own && (it._own.owned || it._manualDone))
                     } : null;
+                    const compactLbl = isEn && sl.key === "rangedOff" ? "Off Xbow" : LSlot(sl.label);
                     ctx.fillStyle = th.muted;
                     ctx.font = `600 10.5px ${fontSans}`;
-                    ctx.fillText(LSlot(sl.label), mx + innerPad, sy + 25);
-                    drawSlotPill(ctx, mx + innerPad + 46, sy + 1, contentW - 46, 42, itemObj, rc.mb ? getEmptySlotReason(rc.mb.id, loadoutStage.value, sl.key) : (isEn ? "Empty" : "空槽"), "");
+                    ctx.fillText(compactLbl, mx + innerPad, sy + 25);
+                    drawSlotPill(ctx, mx + innerPad + posterLabelW, sy + 1, contentW - posterLabelW, 42, itemObj, rc.mb ? getEmptySlotReason(rc.mb.id, loadoutStage.value, sl.key) : (isEn ? "Empty" : "空槽"), "");
                   });
                 });
               }
@@ -15519,7 +15879,8 @@
         isMobile, isDemoMode, hasStaticDemo, toggleStaticSaveMode,
         isDiagReplay, diagReplayMeta, lastDiagError, importDiagFileRef,
         exportDiagnosticBundle, triggerImportDiag, onImportDiagFile, exitDiagReplay,
-        LOADOUT_SLOTS, catalog, catalogViewMode, showExtraMeta, filterBdOnly, loadoutDemandIds, spellTip, isLive, loadingSave, forceLoading, saves, selectedSavePath, currentSave, thumbUrl,
+        LOADOUT_SLOTS, getVisibleMemberSlots, getVisibleMatrixSlots, isStageCustomized, getInheritSourceStage, getStageShortLabel, hasMultiActCustomStages, inheritMemberStage, resetMemberStageToPreset,
+        catalog, catalogViewMode, showExtraMeta, filterBdOnly, loadoutDemandIds, spellTip, isLive, loadingSave, forceLoading, saves, selectedSavePath, currentSave, thumbUrl,
         manualChecks, activeTab, navBackStack, activeJumpBanner, canNavBack, navBackTabLabel,
         switchTab, goBackNav, dismissJumpBanner, jumpToMilestones,
         itemDetailModal, detailModalItem, openItemDetail, jumpFromDetailToCatalog,

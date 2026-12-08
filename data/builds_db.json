@@ -607,7 +607,12 @@
                                                                    "MAG_StrongString_Longbow",
                                                                    "MAG_MagicMissile_HandCrossbow",
                                                                    "MAG_BG_Darkfire_Shortbow"
-                                                               ]
+                                                               ],
+                                                    "rangedOff":  [
+                                                                      "MAG_Orthon_Hellfire_HandCrossbow",
+                                                                      "MAG_Fire_IncreasePiercingDamageToBurning_HandCrossbow",
+                                                                      "WPN_HandCrossbow_1"
+                                                                  ]
                                                 },
                                       "Act 3":  {
                                                     "head":  [
@@ -2594,7 +2599,12 @@
                                                                    "MAG_StrongString_Longbow",
                                                                    "MAG_BG_OfTheBanshee_Bow",
                                                                    "MAG_Orthon_Hellfire_HandCrossbow"
-                                                               ]
+                                                               ],
+                                                    "rangedOff":  [
+                                                                      "MAG_MagicMissile_HandCrossbow",
+                                                                      "MAG_Fire_IncreasePiercingDamageToBurning_HandCrossbow",
+                                                                      "WPN_HandCrossbow_1"
+                                                                  ]
                                                 },
                                       "Act 3":  {
                                                     "head":  [

@@ -1,22 +1,30 @@
 {
-    "version":  "2.8.1",
-    "tag":  "v2.8.1",
-    "releasedAt":  "2026-12-07",
+    "version":  "2.9.0",
+    "tag":  "v2.9.0",
+    "releasedAt":  "2026-12-08",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "背包与营地全量英文补齐 \u0026 幽影之刃/火焰刀原版法术图标",
-    "titleEn":  "Full English Localization for Backpack \u0026 Camp + Official Shadow Blade \u0026 Flame Blade Icons",
+    "title":  "自定义构筑四幕分阶段配装 \u0026 手弩副手/双手隐藏动态槽位",
+    "titleEn":  "Per-Act Custom Builds \u0026 Dynamic Hand Crossbow / 2H Slots in Build Planner",
     "highlights":  [
-                       "补齐英文模式下「背包 \u0026 营地汇总」页签全部 18 处遗漏词条（含 4 张顶部统计卡片副标题与角标、卡片/精简列表切换按钮、分组计数与旅人箱提示、列表状态栏及精金模具持有标签），并修正演示存档中「邪念」持有者名在英文界面未自动映射为 The Dark Urge 的问题。",
-                       "将 BD 规划器内法术召唤武器「幽影之刃」与「火焰刀」替换为游戏内原版法术召唤物图标（占用独立空闲图格，不影响沃斯的银剑与贝尔姆原有图标）。"
+                       "BD 规划器新增「副手手弩」动态槽位并在近战手持双手武器时自动隐藏「副手/盾」：远程装上引火者、从未射失、地狱火手弩或 +1/+2 手弩后自动浮现副手手弩槽并联动剑舞诗弓/幽影刺客第 2 幕预设，切换非手弩远程时自动清空收起；顶部总槽位数与 4 人海报导出同步按实际可见槽位动态统计。",
+                       "BD 规划器支持「自定义构筑」与「预设微调」按第一幕 / 第 1.5 幕 / 第二幕 / 第三幕分别独立保存配装：自定义角色切到未配过的新幕默认保持空槽，并可用卡片内「继承上一幕配装」一键复制后微调；同时打通自定义构筑的四幕对照弹窗与 4 幕成长路线海报 PNG 导出。"
                    ],
     "highlightsEn":  [
-                         "Completed all 18 missing English UI strings in the Backpack \u0026 Camp tab (KPI subtitles/badges, Grouped Cards / Compact Table toggles, item counts, Traveller\u0027s Chest notes, table status column) plus the Owned / Forged badge, and fixed origin owner fallback so Chinese demo owner labels like \"邪念\" localize to \"The Dark Urge\" in English mode.",
-                         "Replaced the Build Planner sprite icons for Shadow Blade and Flame Blade with their official BG3 spell item icons on dedicated sprite cells (leaving Voss\u0027 Silver Sword and Belm untouched)."
+                         "Added a dynamic Off-Hand Crossbow slot in the Build Planner when a Hand Crossbow (Firestoker, Hellfire Hand Crossbow, Ne\u0027er Misser, +1/+2) is held in the Ranged slot, and automatically hid the Melee Off-Hand / Shield row whenever a 2-handed weapon is equipped in Main Hand; switching away from a Hand Crossbow auto-clears Off-Hand Crossbow, and Swords Bard Archer / Gloom Assassin Act 2 presets as well as banner slot totals and 4-hero posters adapt dynamically.",
+                         "Added independent Per-Act gear storage across Act 1, Act 1.5, Act 2, and Act 3 for Custom Builds and manually tweaked Preset Builds: custom heroes keep unconfigured acts empty and offer a one-click Copy Gear button to inherit from an earlier act, manually tuned preset stages preserve their edits across stage switches with a Reset Stage toggle, and multi-act Custom Builds now support both the interactive 4-Stage Chart modal and 4-Stage Matrix Poster PNG export."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.8.1",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.8.1/bg3-save-workbench-v2.8.1-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.9.0",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.9.0/bg3-save-workbench-v2.9.0-win.zip",
     "history":  [
+                    {
+                        "version":  "2.9.0",
+                        "date":  "2026-12-08",
+                        "title":  "自定义构筑四幕分阶段配装 \u0026 手弩副手/双手隐藏动态槽位",
+                        "titleEn":  "Per-Act Custom Builds \u0026 Dynamic Hand Crossbow / 2H Slots in Build Planner",
+                        "summary":  "支持自定义构筑与预设微调按四幕独立配装（空幕可一键继承上一幕）及四幕海报导出；新增手弩副手槽位与双手武器自动隐藏近战副手。",
+                        "summaryEn":  "Added per-act storage for Custom Builds and preset overrides (with one-click Copy Gear \u0026 4-stage chart/poster export), dynamic Off-Hand Crossbow slot, and automatic Melee Off-Hand hiding for 2H weapons."
+                    },
                     {
                         "version":  "2.8.1",
                         "date":  "2026-12-07",
@@ -381,18 +389,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  887007,
-                      "sha256":  "e1e2733e38beaf7ce63f60e27d9c61448f8fc661e95c8792b6cfa762c0623ff7"
+                      "size":  906320,
+                      "sha256":  "2053e362071632299e39d66be4cb9f2da5ea130bce3cc975389afa8f42f11426"
                   },
                   {
                       "path":  "README.md",
                       "size":  17080,
-                      "sha256":  "b8e66319d7ad10c9c999122368f70324a79fadab30cfc98860a45f6a80242484"
+                      "sha256":  "309cf7591eb5b8f8201d153fd79200ddeea7bdbd1bdd9a49d95483595b206d04"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  16249,
-                      "sha256":  "79554fe4abe6c45e771d9c996074cc9d4f894087064e957945b2e6b13adb379b"
+                      "sha256":  "41d25f8d890dacf0ac553bf53c4d227f2d0f7a9a636a49b0c83862e374b0447a"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
@@ -416,13 +424,13 @@
                   },
                   {
                       "path":  "data/builds_db.js",
-                      "size":  726322,
-                      "sha256":  "ec8cd526e6307da07644dd36f3a48e1104e545452a6c09f01adf3038fefa0916"
+                      "size":  727241,
+                      "sha256":  "48707da5c0005a248f244c31c97b6c3094749f77d54bc02e7839f1c651471bc5"
                   },
                   {
                       "path":  "data/builds_db.json",
-                      "size":  726294,
-                      "sha256":  "a088d94fe19be33d168b50459ff84d5209d0ddfa809b7b2d053be52c3293f753"
+                      "size":  727213,
+                      "sha256":  "618a3e125f83057a6e96673b206c4f07245fb6af4310c97a1072cb00fbaadde5"
                   },
                   {
                       "path":  "data/catalog.js",
@@ -451,13 +459,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  1433413,
-                      "sha256":  "88f02ba74cd1176359427a8fab95c4a01ac000773706080eb6ec500204a1e80d"
+                      "size":  1434339,
+                      "sha256":  "5cecd3271d66eb32960626a69b4bc56c6d4cf0a82dcc2ad200f9b02ab14d28b2"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  1433387,
-                      "sha256":  "7a45dfbdc457ac794ffec36494c65312a8958f89a1a3015ab2864e896bdb0f20"
+                      "size":  1434313,
+                      "sha256":  "4366347790d20362ed49e994368935f84f2e4e413a898a45c34c1cbc865234b7"
                   },
                   {
                       "path":  "data/item_catalog.json",
