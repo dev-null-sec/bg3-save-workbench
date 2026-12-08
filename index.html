@@ -39,16 +39,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.10.4"></script>
-  <script src="data/guide_checklist.js?v=2.10.4"></script>
-  <script src="data/builds_db.js?v=2.10.4"></script>
-  <script src="data/quest_guides.js?v=2.10.4"></script>
-  <script src="data/achievements.js?v=2.10.4"></script>
-  <script src="data/maps_meta.js?v=2.10.4"></script>
-  <script src="data/story_romance.js?v=2.10.4"></script>
-  <script src="data/i18n_en.js?v=2.10.4"></script>
-  <script src="data/version.js?v=2.10.4"></script>
-  <script src="data/demo_snapshot.js?v=2.10.4"></script>
+  <script src="data/catalog.js?v=2.10.5"></script>
+  <script src="data/guide_checklist.js?v=2.10.5"></script>
+  <script src="data/builds_db.js?v=2.10.5"></script>
+  <script src="data/quest_guides.js?v=2.10.5"></script>
+  <script src="data/achievements.js?v=2.10.5"></script>
+  <script src="data/maps_meta.js?v=2.10.5"></script>
+  <script src="data/story_romance.js?v=2.10.5"></script>
+  <script src="data/i18n_en.js?v=2.10.5"></script>
+  <script src="data/version.js?v=2.10.5"></script>
+  <script src="data/demo_snapshot.js?v=2.10.5"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -7610,7 +7610,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.10.4";
+  const APP_FALLBACK_VERSION = "2.10.5";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -13197,7 +13197,7 @@
         const rawB = getBuildById(m.buildId);
         const lb = rawB ? LBuild(rawB) : null;
         const perm = getMemberPermSpec(mIdx);
-        const stats = lb ? parseStatStringToMap(perm.startStats || lb.abilityStats) : { str: 8, dex: 16, con: 14, int: 10, wis: 12, cha: 14 };
+        const stats = lb ? parseStatStringToMap(perm.startStats || lb.abilityStats) : { str: 8, dex: 8, con: 8, int: 8, wis: 8, cha: 8 };
         const primaryStat = inferPrimaryZhFromStats(rawB, stats);
         const baseFeats = (perm && perm.feats) || (lb && lb.feats) || "";
         const hasAsi = /\+2|主属性/.test(baseFeats);
@@ -13315,7 +13315,7 @@
           ? m.custom.asiBonus
           : ((/\+2|主属性/.test((m && m.custom && m.custom.feats) || getMemberPermSpec(mIdx).feats || "")) ? 2 : 0);
 
-        // Compute BG3 27-point-buy validity (+2 / +1 racial split check)
+        // Compute BG3 27-point-buy validity (supports unallocated 8-base stats as well as +2 / +1 racial splits)
         const costTbl = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 };
         let minCost = 999;
         for (let p2 = 0; p2 < 6; p2++) {
@@ -13324,7 +13324,8 @@
             let ok = true, sum = 0;
             for (let i = 0; i < 6; i++) {
               const raw = Number(stMap[BD_STAT_KEYS[i].key]) || 8;
-              const base = raw - (i === p2 ? 2 : (i === p1 ? 1 : 0));
+              const bonus = (i === p2 ? 2 : (i === p1 ? 1 : 0));
+              const base = (bonus > 0 && raw >= 8 + bonus) ? (raw - bonus) : raw;
               if (base < 8 || base > 15 || costTbl[base] === undefined) { ok = false; break; }
               sum += costTbl[base];
             }
@@ -13521,8 +13522,15 @@
           m.stageSlots = {};
           m.customStages = {};
         });
+        permaCalcMode.value = "linked";
+        permaPlan.owners.hag_hair = -1;
+        permaPlan.owners.astarion_str = -1;
+        permaPlan.owners.necromancy_thay = -1;
+        permaPlan.mirrors = [false, false, false, false];
+        permaPlan.boooal = false;
         persistLoadout();
-        message.info(t("toastLoadoutCleared", "已清空配装沙盘槽位"));
+        persistPermaPlan();
+        message.info(t("toastLoadoutCleared", "已清空配装槽位、自定义加点与全队永久增益分配"));
       }
 
       function exportLoadoutJson() {

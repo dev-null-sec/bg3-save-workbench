@@ -895,7 +895,7 @@
     "toastAutoMatchNeedSave": "Load a save first to auto-match party classes",
     "toastAutoMatched": "Matched builds for {n} heroes ({stage})",
     "toastPartySynced": "Synced party names & classes into planner (summons filtered)",
-    "toastLoadoutCleared": "Cleared party loadout slots",
+    "toastLoadoutCleared": "Cleared party loadout, custom stat allocations, and permanent bonus assignments",
     "toastLoadoutExported": "Exported 4-hero loadout JSON",
     "toastLoadoutImported": "Imported 4-hero loadout!",
     "toastLoadoutInvalid": "Invalid loadout JSON: {err}",
