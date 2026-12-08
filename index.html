@@ -39,16 +39,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.10.1"></script>
-  <script src="data/guide_checklist.js?v=2.10.1"></script>
-  <script src="data/builds_db.js?v=2.10.1"></script>
-  <script src="data/quest_guides.js?v=2.10.1"></script>
-  <script src="data/achievements.js?v=2.10.1"></script>
-  <script src="data/maps_meta.js?v=2.10.1"></script>
-  <script src="data/story_romance.js?v=2.10.1"></script>
-  <script src="data/i18n_en.js?v=2.10.1"></script>
-  <script src="data/version.js?v=2.10.1"></script>
-  <script src="data/demo_snapshot.js?v=2.10.1"></script>
+  <script src="data/catalog.js?v=2.10.2"></script>
+  <script src="data/guide_checklist.js?v=2.10.2"></script>
+  <script src="data/builds_db.js?v=2.10.2"></script>
+  <script src="data/quest_guides.js?v=2.10.2"></script>
+  <script src="data/achievements.js?v=2.10.2"></script>
+  <script src="data/maps_meta.js?v=2.10.2"></script>
+  <script src="data/story_romance.js?v=2.10.2"></script>
+  <script src="data/i18n_en.js?v=2.10.2"></script>
+  <script src="data/version.js?v=2.10.2"></script>
+  <script src="data/demo_snapshot.js?v=2.10.2"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -2795,13 +2795,15 @@
       </div>
 
       <div class="wb-header-toolbar">
-        <n-space align="center" :size="8" wrap>
-          <n-tag :type="connTagType" size="small" round :bordered="true">
+        <input ref="localLsvFileRef" type="file" accept=".lsv" style="display:none;" @change="onSelectLocalLsvFile" />
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <n-tag key="conn-tag" :type="connTagType" size="small" round :bordered="true">
             <template #icon><l-icon :name="isLive ? 'Radio' : 'FileText'" :size="13" /></template>
             {{ connPillText }}
           </n-tag>
           <n-select
             v-if="saveOptions.length > 0"
+            key="save-sel"
             v-model:value="selectedSavePath"
             :options="saveOptions"
             filterable
@@ -2810,12 +2812,12 @@
             :placeholder="t('saveSelectPlaceholder', '选择存档或切换模式...')"
             @update:value="onSelectSave"
           />
-          <n-button v-if="!isLive && hasStaticDemo" type="warning" secondary size="small" @click="toggleStaticSaveMode">
+          <n-button v-if="!isLive && hasStaticDemo" key="static-demo" type="warning" secondary size="small" @click="toggleStaticSaveMode">
             <template #icon><l-icon :name="currentSave ? 'Layers' : 'Play'" :size="14" /></template>
             {{ currentSave ? t('blankModeBtn', '切到纯空白图鉴') : t('demoPreviewBtn', '载入示例存档') }}
           </n-button>
-          <input ref="localLsvFileRef" type="file" accept=".lsv" style="display:none;" @change="onSelectLocalLsvFile" />
           <n-button
+            key="open-lsv"
             :type="!isLive && !isLocalBrowserSave ? 'primary' : 'default'"
             :secondary="isLive || isLocalBrowserSave"
             size="small"
@@ -2826,16 +2828,17 @@
             <template #icon><l-icon name="FolderOpen" :size="14" /></template>
             {{ t('openLsvBtn', '导入 .lsv 存档') }}
           </n-button>
-          <n-button v-if="isLive" type="primary" size="small" :loading="loadingSave" @click="refreshSaves">
+          <n-button v-if="isLive" key="refresh" type="primary" size="small" :loading="loadingSave" @click="refreshSaves">
             <template #icon><l-icon name="RefreshCw" :size="14" /></template>
             {{ t('refreshSaves', '刷新存档') }}
           </n-button>
-          <n-button v-if="isLive" secondary size="small" :disabled="!currentSave" :loading="forceLoading" @click="forceReparse">
+          <n-button v-if="isLive" key="reparse" secondary size="small" :disabled="!currentSave" :loading="forceLoading" @click="forceReparse">
             <template #icon><l-icon name="Zap" :size="14" /></template>
             {{ t('reparse', '重解析') }}
           </n-button>
           <n-button
             v-if="isLive"
+            key="f5-follow"
             size="small"
             :secondary="!autoFollowLatest || !isFollowingLatest"
             :type="autoFollowLatest ? (isFollowingLatest ? 'success' : 'warning') : 'default'"
@@ -2846,6 +2849,7 @@
             {{ watchSyncState === 'syncing' ? t('f5Syncing', '同步新档中...') : (watchSyncState === 'writing' ? t('f5Writing', '写入防抖中...') : (autoFollowLatest ? (isFollowingLatest ? t('f5AutoOn', 'F5 自动跟进') : t('f5ViewingOld', '查看旧档中')) : t('f5AutoOff', 'F5 跟进: 关'))) }}
           </n-button>
           <n-button
+            key="spoiler"
             size="small"
             :secondary="!spoilerSafeMode"
             :type="spoilerSafeMode ? 'info' : 'default'"
@@ -2855,15 +2859,15 @@
             <template #icon><l-icon name="ShieldCheck" :size="14" /></template>
             {{ spoilerSafeMode ? (t('spoilerOn', '防剧透: 开 (Act {act})', { act: spoilerCapAct })) : t('spoilerOff', '防剧透: 关') }}
           </n-button>
-          <n-button secondary size="small" @click="exportCleanHtmlReport">
+          <n-button key="export-report" secondary size="small" @click="exportCleanHtmlReport">
             <template #icon><l-icon name="FileDown" :size="14" /></template>
             {{ t('exportReport', '导出纯净战报') }}
           </n-button>
-          <n-button secondary size="small" @click="exportDiagnosticBundle" :title="t('exportDiag', '一键导出脱敏诊断包（已剔除本机路径与用户名，可直接发送给作者排错）')">
+          <n-button key="export-diag" secondary size="small" @click="exportDiagnosticBundle" :title="t('exportDiag', '一键导出脱敏诊断包（已剔除本机路径与用户名，可直接发送给作者排错）')">
             <template #icon><l-icon name="ShieldAlert" :size="14" /></template>
             {{ t('exportDiag', '导出诊断包') }}
           </n-button>
-        </n-space>
+        </div>
       </div>
     </n-card>
 
@@ -7494,7 +7498,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.10.1";
+  const APP_FALLBACK_VERSION = "2.10.2";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -11405,6 +11409,12 @@
         return hit.fingerprint || `${hit.path}|${hit.size}|${hit.mtimeUtcTicks}`;
       }
 
+      let dotnetFallbackNoticeShown = false;
+
+      function isMissingDotnetError(msg) {
+        return /缺少\s*\.NET|未检测到\s*\.NET|You must install or update \.NET|FrameworkMissingFailure|0x80008096/i.test(String(msg || ""));
+      }
+
       async function loadSave(lsvPath, force = false, opts = {}) {
         if (!lsvPath) return;
         const silent = !!(opts && opts.silent);
@@ -11430,8 +11440,43 @@
           if (force) message.success(t("toastReparsed", "已完成全量重解析"));
           else if (silent) message.success(t("toastAutoFollowed", `🔄 已自动跟进最新存档：${j.data.saveName || ""}`, { name: (lang.value === "en" && j.data.saveNameEn) ? j.data.saveNameEn : (j.data.saveName || "") }), { duration: 2400 });
         } catch (err) {
+          const msg = err && err.message ? err.message : String(err);
+          if (isMissingDotnetError(msg)) {
+            try {
+              const wRes = await fetchAndParseLiveSaveViaWasm(lsvPath, { showLoading: !silent });
+              isDiagReplay.value = false;
+              isLocalBrowserSave.value = false;
+              diagReplayMeta.value = null;
+              lastDiagError.value = "";
+              currentSave.value = wRes.parsed;
+              thumbUrl.value = wRes.thumbDataUrl || "";
+              const fp = (opts && opts.fingerprint) || getSaveFingerprintFromList(lsvPath);
+              if (fp) activeSaveFingerprint.value = fp;
+              if (saves.value.length > 0 && lsvPath === saves.value[0].path) {
+                pendingNewSave.value = null;
+              }
+              if (!dotnetFallbackNoticeShown) {
+                dotnetFallbackNoticeShown = true;
+                message.info(t("toastDotnetFallbackWasm", "未检测到 .NET 8 运行时，已自动切换为内置浏览器引擎读取存档（安装 .NET 8 Runtime 可获得更快本地缓存与对比）"), { duration: 6000 });
+              } else if (force) {
+                message.success(t("toastReparsed", "已完成全量重解析"));
+              } else if (silent) {
+                message.success(t("toastAutoFollowed", `🔄 已自动跟进最新存档：${wRes.parsed.saveName || ""}`, { name: (lang.value === "en" && wRes.parsed.saveNameEn) ? wRes.parsed.saveNameEn : (wRes.parsed.saveName || "") }), { duration: 2400 });
+              }
+              return;
+            } catch (fbErr) {
+              const fbMsg = fbErr && fbErr.message ? fbErr.message : String(fbErr);
+              if (silent && opts && opts.fingerprint) dismissedWatchFingerprint.value = opts.fingerprint;
+              if (!silent) {
+                const combined = msg + " | WASM: " + fbMsg;
+                lastDiagError.value = t("errParseFailed", "解析存档失败") + ": " + combined;
+                message.error(t("toastParseErr", "解析存档失败: " + combined, { err: combined }));
+              }
+              return;
+            }
+          }
+          if (silent && opts && opts.fingerprint) dismissedWatchFingerprint.value = opts.fingerprint;
           if (!silent) {
-            const msg = err && err.message ? err.message : String(err);
             lastDiagError.value = t("errParseFailed", "解析存档失败") + ": " + msg;
             message.error(t("toastParseErr", "解析存档失败: " + msg, { err: msg }));
           }
@@ -11513,7 +11558,8 @@
         if (location.protocol === "file:") {
           throw new Error(t("errWasmFileProtocol", "浏览器禁止直接在本地 file:// 下加载后台解析引擎，请使用 GitHub Pages 在线版，或通过本地 HTTP 服务打开本页。"));
         }
-        wasmWorker = new Worker("wasm/worker.js?v=" + encodeURIComponent(localVersion.value || "2.9.0"), { type: "module" });
+        const workerUrl = "wasm/worker.js?v=" + encodeURIComponent(localVersion.value || APP_FALLBACK_VERSION);
+        wasmWorker = new Worker(workerUrl, { type: "module" });
         wasmWorker.onmessage = (e) => {
           const d = e.data || {};
           if (d.type === "progress") {
@@ -11531,14 +11577,76 @@
           }
         };
         wasmWorker.onerror = (err) => {
-          const msg = (err && err.message) ? err.message : t("errWasmWorkerCrashed", "浏览器解析引擎加载失败");
-          for (const [, job] of wasmPendingJobs) {
-            job.reject(new Error(msg));
-          }
+          console.error("[WASM Worker Error]", err);
+          const pending = Array.from(wasmPendingJobs.values());
           wasmPendingJobs.clear();
           wasmWorker = null;
+          const finishErr = (msg) => {
+            for (const job of pending) job.reject(new Error(msg));
+          };
+          if (err && err.message) {
+            finishErr(err.message);
+            return;
+          }
+          fetch(workerUrl, { cache: "no-store" })
+            .then((r) => {
+              if (r.status === 404) {
+                finishErr(t("errWasmWorkerMissing", "浏览器解析引擎加载失败（本地缺少 wasm/worker.js，请点击右上角检查更新或重新下载完整整合包）"));
+              } else if (!r.ok) {
+                finishErr(t("errWasmWorkerHttp", "浏览器解析引擎加载失败（HTTP {status}）", { status: r.status }));
+              } else {
+                finishErr(t("errWasmWorkerCrashed", "浏览器解析引擎加载失败"));
+              }
+            })
+            .catch(() => {
+              finishErr(t("errWasmWorkerCrashed", "浏览器解析引擎加载失败"));
+            });
         };
         return wasmWorker;
+      }
+
+      async function runWasmParseBuffer(buf, fname, lastModifiedMs = 0) {
+        const worker = ensureWasmWorker();
+        const id = ++wasmJobSeq;
+        const res = await new Promise((resolve, reject) => {
+          wasmPendingJobs.set(id, { resolve, reject });
+          worker.postMessage({
+            type: "parse",
+            id,
+            buffer: buf,
+            fileName: fname,
+            lastModifiedMs: Number(lastModifiedMs || 0),
+            ver: localVersion.value || APP_FALLBACK_VERSION
+          }, [buf]);
+        });
+        if (!res || !res.ok || !res.parsed) {
+          throw new Error((res && res.error) || t("errParseFailed", "解析失败"));
+        }
+        return res;
+      }
+
+      async function fetchAndParseLiveSaveViaWasm(lsvPath, opts = {}) {
+        const showLoading = !(opts && opts.showLoading === false);
+        const fname = String(lsvPath || "").split(/[\\/]/).pop() || "save.lsv";
+        if (showLoading) {
+          wasmLoading.value = true;
+          wasmProgressText.value = t("wasmPhaseReading", "正在读取本地文件「{name}」...", { name: fname });
+        }
+        try {
+          const r = await fetch(`/api/save-bytes?path=${encodeURIComponent(lsvPath)}`);
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          const buf = await r.arrayBuffer();
+          const res = await runWasmParseBuffer(buf, fname, Date.now());
+          const parsed = res.parsed;
+          const thumbDataUrl = res.thumbDataUrl || "";
+          localBrowserSavesMap.set(lsvPath, { parsed, thumbDataUrl });
+          return { parsed, thumbDataUrl, elapsedMs: res.elapsedMs || 0 };
+        } finally {
+          if (showLoading) {
+            wasmLoading.value = false;
+            wasmProgressText.value = "";
+          }
+        }
       }
 
       function triggerLocalLsvPicker() {
@@ -11566,23 +11674,8 @@
         wasmLoading.value = true;
         wasmProgressText.value = t("wasmPhaseReading", "正在读取本地文件「{name}」...", { name: fname });
         try {
-          const worker = ensureWasmWorker();
           const buf = await file.arrayBuffer();
-          const id = ++wasmJobSeq;
-          const res = await new Promise((resolve, reject) => {
-            wasmPendingJobs.set(id, { resolve, reject });
-            worker.postMessage({
-              type: "parse",
-              id,
-              buffer: buf,
-              fileName: fname,
-              lastModifiedMs: Number(file.lastModified || 0),
-              ver: localVersion.value || ""
-            }, [buf]);
-          });
-          if (!res || !res.ok || !res.parsed) {
-            throw new Error((res && res.error) || t("errParseFailed", "解析失败"));
-          }
+          const res = await runWasmParseBuffer(buf, fname, Number(file.lastModified || 0));
 
           const parsed = res.parsed;
           const thumbDataUrl = res.thumbDataUrl || "";
@@ -11857,7 +11950,16 @@
           if (!j.ok) throw new Error(j.error || t("errDiffFailed", "对比失败"));
           diffResult.value = j;
         } catch (err) {
-          message.error(t("errDiffFailed", "对比失败") + ": " + err.message);
+          const msg = err && err.message ? err.message : String(err);
+          if (isMissingDotnetError(msg)) {
+            try {
+              const aParsed = memA || (await fetchAndParseLiveSaveViaWasm(diffPathA.value)).parsed;
+              const bParsed = memB || (await fetchAndParseLiveSaveViaWasm(diffPathB.value)).parsed;
+              diffResult.value = computeClientSaveDiff(aParsed, bParsed);
+              return;
+            } catch {}
+          }
+          message.error(t("errDiffFailed", "对比失败") + ": " + msg);
         } finally {
           diffLoading.value = false;
         }

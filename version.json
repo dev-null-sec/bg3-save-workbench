@@ -1,22 +1,32 @@
 {
-    "version":  "2.10.1",
-    "tag":  "v2.10.1",
+    "version":  "2.10.2",
+    "tag":  "v2.10.2",
     "releasedAt":  "2026-12-08",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "修正 macOS 存档默认路径并补充文件选择器直达快捷键提示",
-    "titleEn":  "Fix Default macOS Save Path \u0026 Add File-Picker Shortcut Hint",
+    "title":  "修复 Windows 本地版内置解析引擎加载失败并支持未装 .NET 8 自动兜底（#9）",
+    "titleEn":  "Bundle Browser Parser in Windows Releases \u0026 Auto-Fallback Without .NET 8 (#9)",
     "highlights":  [
-                       "修正 macOS 默认存档路径为正式版实际目录 ~/Library/Application Support/Larian Studios/Baldur\u0027s Gate 3/PlayerProfiles/Public/Savegames/Story（替代此前所列的 ~/Documents/... 旧路径），并保留旧版/早期迁移目录与自定义档案名（Public）说明。",
-                       "补充 macOS 隐藏资源库提示：明确说明无论在访达（Finder）还是网页弹出的选文件窗口内，均可直接按 ⌘ + Shift + G 粘贴路径回车直达存档目录，同步更新中英文 README 指引。"
+                       "修复 Windows 本地版点击「导入 .lsv 存档」报「浏览器解析引擎加载失败」的问题（#9）：现已将浏览器内置解析组件打入 Windows 整合包与在线更新清单，此前通过旧版在线更新升级的用户在首次使用或检查更新时也会自动校验补齐缺失组件。",
+                       "新增未安装 .NET 8 运行时的自动兜底读取：本地服务检测到电脑未装 .NET 8 运行时时，会自动切换内置浏览器引擎直接读取当前选中的存档（含多档对比），不用先装运行库也能开箱体验。",
+                       "修复顶部工具栏与自动跟进状态显示问题：消除实时服务刚连上时工具栏偶现多个重复「F5 自动跟进 / 同步新档中...」按钮的情况，同时修正引擎报错捕获与无感重试防呆。"
                    ],
     "highlightsEn":  [
-                         "Updated the default macOS save path to the retail directory ~/Library/Application Support/Larian Studios/Baldur\u0027s Gate 3/PlayerProfiles/Public/Savegames/Story (replacing the older ~/Documents/... path), with fallback notes for older migrated installs and custom profile folders.",
-                         "Clarified macOS hidden-Library navigation tips in both ZH/EN UI and READMEs: users can press Cmd+Shift+G directly inside Finder or the browser file-picker dialog and paste the copied path to jump straight to their saves."
+                         "Fixed \"In-browser save parser failed to initialize\" in the Windows local edition (#9) by bundling the browser parser components into the Windows ZIP package and online update list (with automatic local integrity repair for users updating from v2.10.0/v2.10.1).",
+                         "Added automatic fallback when .NET 8 Runtime is not installed on Windows: if native parsing fails due to missing .NET 8, the workbench seamlessly loads and audits the selected save using the built-in browser parser.",
+                         "Fixed duplicate F5 Auto-Follow buttons appearing in the header toolbar after connecting to the local server, prevented infinite silent retry loops on parse errors, and improved browser parser failure messages."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.10.1",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.10.1/bg3-save-workbench-v2.10.1-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.10.2",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.10.2/bg3-save-workbench-v2.10.2-win.zip",
     "history":  [
+                    {
+                        "version":  "2.10.2",
+                        "date":  "2026-12-08",
+                        "title":  "修复 Windows 本地版内置解析引擎加载失败并支持未装 .NET 8 自动兜底（#9）",
+                        "titleEn":  "Bundle Browser Parser in Windows Releases \u0026 Auto-Fallback Without .NET 8 (#9)",
+                        "summary":  "修复 Windows 本地版缺少内置浏览器解析引擎（#9），新增未装 .NET 8 时自动转用内置引擎兜底读取，并修复工具栏重复 F5 按钮。",
+                        "summaryEn":  "Fixed missing in-browser WASM parser in Windows releases (#9), added automatic WASM fallback when .NET 8 Runtime is absent, and fixed duplicate toolbar F5 buttons."
+                    },
                     {
                         "version":  "2.10.1",
                         "date":  "2026-12-08",
@@ -405,18 +415,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  927617,
-                      "sha256":  "501ece0dbbc7dcf31bf0a138843746b65017d304b5bc09a7b6f4da2132d233d9"
+                      "size":  932892,
+                      "sha256":  "82d64bee9cd87a93f07b0857c30b0d4e95a82645dc552c333444f954ea52a749"
                   },
                   {
                       "path":  "README.md",
                       "size":  20412,
-                      "sha256":  "fe7e62bd3ed5a327317f42204f4f8c0d0c1ffdaee31c436d8adf9dc3bc6d28b5"
+                      "sha256":  "f5c57d3aa5f518740943e69d231587b85df1de5657b5687edbfd30675bd7dc69"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  19293,
-                      "sha256":  "ee99022fde0d009046f94b04bf409afc9dd716211b60a6b41d741026393e552e"
+                      "sha256":  "b44e3217b496f0398972ac33a67324945e38225c7812a53aecc733d9e6473482"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -440,13 +450,13 @@
                   },
                   {
                       "path":  "bin/parse_save.ps1",
-                      "size":  115539,
-                      "sha256":  "532b5b0db6b691bdea7d9c85f654e83c6b6070ee334648515ce17e27f9ced3dd"
+                      "size":  115763,
+                      "sha256":  "92b11b29d0fa7771a26f02c852e55521b28f9d45cdeb4e3c5a4da680eae302b0"
                   },
                   {
                       "path":  "bin/server.ps1",
-                      "size":  54336,
-                      "sha256":  "1dc4b16cba97b58c9bccb888a8dc5d59cc75dada808b6f7f1c568ec3f53ddca2"
+                      "size":  58208,
+                      "sha256":  "2deffde778804efb07a389d95f41365e92efd635fb7040c147a17e5b9b1029c8"
                   },
                   {
                       "path":  "data/achievements.js",
@@ -495,13 +505,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  802154,
-                      "sha256":  "913b6a70d66a35742af938212d04ad0fed8f537c4283c4bf1fde5b1014e61492"
+                      "size":  802559,
+                      "sha256":  "ebb3380b5bb291f810c2c15ceb42531eebfa0871159c84855c0a3aa286a8269c"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  802128,
-                      "sha256":  "a392d53862b984fd857b273e17dd6252b150fdf2bb785be5b771ce50d865e193"
+                      "size":  802533,
+                      "sha256":  "95822ee4c7aabeca6d9acb73faa99091e42f83486d3fa2828de5c4f7d3cb2145"
                   },
                   {
                       "path":  "data/item_catalog.json",
@@ -777,6 +787,361 @@
                       "path":  "data/maps/wld_zhent.jpg",
                       "size":  193287,
                       "sha256":  "9495288fb097d94c045bc206ca30073e55629e69c33b8334aaa95762a1113044"
+                  },
+                  {
+                      "path":  "wasm/_framework/Bg3SaveCore.wasm",
+                      "size":  133909,
+                      "sha256":  "833fb4c78d82c859e7547f944920ffd3cc95f9e514880420ef0230a8b4c4e074"
+                  },
+                  {
+                      "path":  "wasm/_framework/Bg3SaveWasm.wasm",
+                      "size":  9493,
+                      "sha256":  "5b91bcb4f88390dd11a45e9b21f91f41c124f39397a212c5c5828840a73afede"
+                  },
+                  {
+                      "path":  "wasm/_framework/blazor.boot.json",
+                      "size":  6652,
+                      "sha256":  "cb037941822fa57ccc101030bdea04e07e2514b2be41eb47cf2179a48e0e88ff"
+                  },
+                  {
+                      "path":  "wasm/_framework/dotnet.js",
+                      "size":  35871,
+                      "sha256":  "63969fed0cf65aea6e9529dbaf4953efa60dfac49f8627bde03302dde0899a9d"
+                  },
+                  {
+                      "path":  "wasm/_framework/dotnet.native.8.0.34.t8myz6p9l2.js",
+                      "size":  151413,
+                      "sha256":  "6cc4db5951ac4b138069e35b8658dcd1b2d0731b782ba4db951c10fef57783b0"
+                  },
+                  {
+                      "path":  "wasm/_framework/dotnet.native.wasm",
+                      "size":  1429291,
+                      "sha256":  "0002b1c4484d0b08fc75d85febf0352958b1ec79fa121163aedc7f6d11fa4de2"
+                  },
+                  {
+                      "path":  "wasm/_framework/dotnet.runtime.8.0.34.ex35tvvb1j.js",
+                      "size":  223202,
+                      "sha256":  "c9f79917ee38b26e559a7b73c797095164d09eb7aa39ec35c0d24f208ec858fe"
+                  },
+                  {
+                      "path":  "wasm/_framework/K4os.Compression.LZ4.Streams.wasm",
+                      "size":  84757,
+                      "sha256":  "bec8aa2ccfab27c1451527df703566c899ed737a6250e7d98c8aea6f678086b1"
+                  },
+                  {
+                      "path":  "wasm/_framework/K4os.Compression.LZ4.wasm",
+                      "size":  70421,
+                      "sha256":  "90ad282ecf72c19ceb609dfbda1090c13431627b58e371ecbe8efdf9bb8d0779"
+                  },
+                  {
+                      "path":  "wasm/_framework/K4os.Hash.xxHash.wasm",
+                      "size":  13077,
+                      "sha256":  "44c2a9dac0e48eb20b6fef6f78cd4c63af81d4f3540cccdd56995b0709609f4f"
+                  },
+                  {
+                      "path":  "wasm/_framework/LSLib.wasm",
+                      "size":  767749,
+                      "sha256":  "959bd2fa35295bd6fdd4a9d5385b63ebdad5e1ab4323440a7f2881e5328a7d9d"
+                  },
+                  {
+                      "path":  "wasm/_framework/LSLibNative.wasm",
+                      "size":  208213,
+                      "sha256":  "fb72147d4129cf3f7e1e568a7cff8d078aba22877d8e9e6858474dbcc1fdb7a3"
+                  },
+                  {
+                      "path":  "wasm/_framework/Microsoft.CSharp.wasm",
+                      "size":  222997,
+                      "sha256":  "68f4ef418fd9d98b7640a6d3e08f8f0a40d320e178aafeebfaaea8140bb1507f"
+                  },
+                  {
+                      "path":  "wasm/_framework/mscorlib.wasm",
+                      "size":  6933,
+                      "sha256":  "5a8edfe1b393ae1973d6e4d954f5768aab18dc87529bf526ceb572d5607fba22"
+                  },
+                  {
+                      "path":  "wasm/_framework/Newtonsoft.Json.wasm",
+                      "size":  700181,
+                      "sha256":  "1a55cc58abc3b38e4cda9002a11dd8e1087c99cace646963aa6bc963ee89679b"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Collections.Concurrent.wasm",
+                      "size":  25877,
+                      "sha256":  "f2af3239061375933cc978c2ed5e76c019a71239d424593303723668dbb550ef"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Collections.NonGeneric.wasm",
+                      "size":  15125,
+                      "sha256":  "22d9b95f72bc3e05c198f6a5d3f2c77f77e91538a8de3ec9bc76bc5660db911c"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Collections.Specialized.wasm",
+                      "size":  11541,
+                      "sha256":  "9489db4b4599d31cdb5878c71b09c9de2bb4e34c6b6561035b74d6c59d7b7f6c"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Collections.wasm",
+                      "size":  35605,
+                      "sha256":  "3676643e8c71e1862c6196d9472591e962a1bc54ef39ae68b8f7be1e1b94a838"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.ComponentModel.Primitives.wasm",
+                      "size":  11029,
+                      "sha256":  "1fcecb1fdea85bf05674d397d5c6317f514cd2badfc94cdccc2d6f0e48e22ef6"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.ComponentModel.TypeConverter.wasm",
+                      "size":  125205,
+                      "sha256":  "d0ff50c3c7e5a83c20cd48112291d942e5f9d7ec1ba625ac0b37f4d859d1b936"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.ComponentModel.wasm",
+                      "size":  4373,
+                      "sha256":  "75f5a8ef001910d1dd1efd3444714410b1aa2fffddc45122c247b9a20cb110c7"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Console.wasm",
+                      "size":  13589,
+                      "sha256":  "f4c8b5379f824f990a864f0c85460891c36ae5a5805fa2ed4076d00857588d8b"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Data.Common.wasm",
+                      "size":  476437,
+                      "sha256":  "146a89362d37ec67fd586c33c6a02af8cd1acbf3ce3cfe1cd748bf3f1da9206d"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Diagnostics.DiagnosticSource.wasm",
+                      "size":  20245,
+                      "sha256":  "c3c5504356357d97a7008670fc540545d809d8052f09b1f041544e1b7869f62a"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Diagnostics.TraceSource.wasm",
+                      "size":  18197,
+                      "sha256":  "eb929fe24395b48d7f4e5a3bf3b2c0e6c1f85f5ade153db9848533e54028f979"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Drawing.Primitives.wasm",
+                      "size":  34581,
+                      "sha256":  "acac48bf6cbaa21a2f3067aee4eebc3425b1015f468e08ef54503b616f79fc36"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Drawing.wasm",
+                      "size":  4373,
+                      "sha256":  "611daa0c85e6c67ed060bd5bbc5418f9707ba382cf94d04db790ca8a77783f48"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.IO.Compression.wasm",
+                      "size":  29973,
+                      "sha256":  "1d868a543828e17c19861bb92b774177e766de0a956bee3c29e3cc6210d46233"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.IO.Hashing.wasm",
+                      "size":  5909,
+                      "sha256":  "00a75efc226fa3197cb9149b40e6216a11683986bdbf038574ee3f83e8070b7f"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.IO.MemoryMappedFiles.wasm",
+                      "size":  21781,
+                      "sha256":  "8857f6a0cafd47cbc14d114b301f3598569c974f81958d16362ffc4629e34fbc"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.IO.Pipelines.wasm",
+                      "size":  5397,
+                      "sha256":  "d244016070fdbea543a5f5a4506c70ee6aa65e728cfcdcc2067ee3dca95d2ab9"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Linq.Expressions.wasm",
+                      "size":  418069,
+                      "sha256":  "14d0639fe7b930fda1f4e169e2dd696c08968b58774eada2d2d9b1d7a3ccffe3"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Linq.wasm",
+                      "size":  45333,
+                      "sha256":  "a03f6bc706c271ee59bbcdd91883c56490310272d063c1f38cfccabd4e32b042"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Memory.wasm",
+                      "size":  12565,
+                      "sha256":  "630483b51c64cda96d069dfbe5941efb19852b58cff32c30e74eb882b2e9b706"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Net.Http.wasm",
+                      "size":  141077,
+                      "sha256":  "63555a999e3554872c97569dbfaacfbeea49bfc0ea54286e58b0f548b89d0e7a"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Net.Primitives.wasm",
+                      "size":  6421,
+                      "sha256":  "f93aeaee99343f8468ccb68a3ba09152c290a4f77b65cdd0e27d1ea9cb9874d6"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Numerics.Vectors.wasm",
+                      "size":  4373,
+                      "sha256":  "da5f4b8b61655d379d3eac2b7f90a1cebba4d9117592fb1cf96c5ee249e60940"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.ObjectModel.wasm",
+                      "size":  12565,
+                      "sha256":  "095ae8d02b3203bed45e8791eff95d70a115342bfa3fb0f80e283d7502c21bf6"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Private.CoreLib.wasm",
+                      "size":  1888021,
+                      "sha256":  "41c98da7e180c6485d6cb57fb9307b0112e62c261c7d767fe41bb8039a84e81b"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Private.Uri.wasm",
+                      "size":  65813,
+                      "sha256":  "7ccd3718e84b50f38e316451ed6612dcce544b2505956ba8d1c81bdeb9650aa0"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Private.Xml.Linq.wasm",
+                      "size":  40213,
+                      "sha256":  "0fd5fb857e71b56025462b1f32251d4c42b79eeb9fcf89fb233c1b81fd8b7942"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Private.Xml.wasm",
+                      "size":  1292053,
+                      "sha256":  "26beaf54bab831a79ecb7d26d6f1d89c1ab43ea6598d48d1beeef78e30caf93d"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Reflection.Emit.ILGeneration.wasm",
+                      "size":  4373,
+                      "sha256":  "64b992b90b03ee9fc7c08a44f3014f32020239144d8350183997063484033485"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Reflection.Emit.Lightweight.wasm",
+                      "size":  4373,
+                      "sha256":  "fdc504a235b2917a126d88b917e4cb7400d50fc3c0226d767e5b1e315d11c2e5"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Reflection.Emit.wasm",
+                      "size":  7957,
+                      "sha256":  "c2aac0b200d3ba96176aa048c8c20bd379e934aa622e3b1751f5e4bbd148d30a"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Reflection.Primitives.wasm",
+                      "size":  4373,
+                      "sha256":  "fd5f75d90e9c8368f75b7ef46eedeb52c126fa8a0d99954c62e7dcbbcbfcabb3"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Runtime.CompilerServices.Unsafe.wasm",
+                      "size":  3861,
+                      "sha256":  "036acd37aff26fc289e9d838acafe4b8dc291c3678b1d127974b9fe2861044c0"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Runtime.CompilerServices.VisualC.wasm",
+                      "size":  4373,
+                      "sha256":  "c2d44cb0b7a49294487a0802aeffb0898ab15db6ee4eb9cefba3ac618cd97620"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Runtime.InteropServices.JavaScript.wasm",
+                      "size":  38165,
+                      "sha256":  "959e4d3234728461064d5df4c5590d5c7501d217c959a638967685fafdd0587e"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Runtime.InteropServices.wasm",
+                      "size":  4373,
+                      "sha256":  "77f06ff7d474c784f88954ecb8397b5eddc4d561515e362760b0cecebd3d7f6e"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Runtime.Intrinsics.wasm",
+                      "size":  4373,
+                      "sha256":  "38f8c8b738b4124a1c33f6382b20559c56c97d4bdd9a507b36f85da55ea52144"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Runtime.Numerics.wasm",
+                      "size":  85781,
+                      "sha256":  "b63eef9f0ce7842b68ee5a4a69c11a78b3bb6600c27c961bcdd5f67bd4863de8"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Runtime.Serialization.Formatters.wasm",
+                      "size":  6421,
+                      "sha256":  "eb108304d3452e7c473dd62da27ee15c2d9e0d968409d766e96d66c21b5d585a"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Runtime.Serialization.Primitives.wasm",
+                      "size":  4885,
+                      "sha256":  "b8421d165bad60d2f00651d4b082478be45adc257659b24835178761c1754f03"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Runtime.wasm",
+                      "size":  13077,
+                      "sha256":  "4d46e7aa771cafb297e6598caf45c3b260d7418b049b36e6a10f101f63aa0164"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Security.Cryptography.Primitives.wasm",
+                      "size":  3861,
+                      "sha256":  "15da320996cfef383c86215a050b0166b740d5bbe9e1193201e7f0db9c8c7632"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Security.Cryptography.wasm",
+                      "size":  19733,
+                      "sha256":  "32ffbfe5c50d9033a9da3633a0e67f1f314e567198739eae8ad5ef1dfb759dc3"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Text.Encoding.Extensions.wasm",
+                      "size":  3861,
+                      "sha256":  "cb48d68f490ce0720f5e2b741fb33192e358646a7f5e570c058af723f28b966d"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Text.Encodings.Web.wasm",
+                      "size":  27925,
+                      "sha256":  "c230f721978340be0269a3b7636911d08814ecfe233515e390813abe2737042f"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Text.Json.wasm",
+                      "size":  178965,
+                      "sha256":  "2aee5852265433856205c04332b776896c5249c4d19544d672a8b7e6b4f142c6"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Text.RegularExpressions.wasm",
+                      "size":  241429,
+                      "sha256":  "e3e918b0058c94ab3e5a0ab4321044dbc0ff266fb55056c0e0673d9088f154ea"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Threading.Thread.wasm",
+                      "size":  3861,
+                      "sha256":  "e52ef3eec1aaa86f24fff621e13e142b2de48606104928d8f425ea75e1de8f70"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Threading.wasm",
+                      "size":  11029,
+                      "sha256":  "f3920c9ceb9f5aad3d5ad71a46f0d7d270336ec05b9d67f369a02ee38560bc80"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.wasm",
+                      "size":  4373,
+                      "sha256":  "4a7adcd7e0f32304d2f64cb4a07faea06f64df619f76add81103d11bd85a8100"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Xml.Linq.wasm",
+                      "size":  3861,
+                      "sha256":  "d53759a34648a6f1383093ce6855706c9bd28fe06d225c8282960284b9a0042c"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Xml.ReaderWriter.wasm",
+                      "size":  4885,
+                      "sha256":  "ed28b22e4d0358c03d22960f582e62a19ee5c374bcdf2487e81cafe4ac5f1854"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Xml.XDocument.wasm",
+                      "size":  4373,
+                      "sha256":  "d8dcacc542eb292581e22267c35c4ef5214f94b0effc0d50714243bf275dc2f3"
+                  },
+                  {
+                      "path":  "wasm/_framework/System.Xml.XmlSerializer.wasm",
+                      "size":  4373,
+                      "sha256":  "4712ed9be67153edcf2f686d771a9d8855cd990a423791f0836611c848af14f7"
+                  },
+                  {
+                      "path":  "wasm/_framework/ZstdSharp.wasm",
+                      "size":  394517,
+                      "sha256":  "612cdcd3f86eb0555db329ab63787ab92b892983bb10698f7c873dc9b6776b6e"
+                  },
+                  {
+                      "path":  "wasm/worker.js",
+                      "size":  2392,
+                      "sha256":  "7c14fe2ecf290e79eb6de6a11f919073cc3c709beef4ac8ed79c3ab4ca431b39"
                   }
               ]
 }

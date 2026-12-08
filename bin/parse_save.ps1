@@ -1121,23 +1121,29 @@ function Parse-SingleSave {
     New-Item -ItemType Directory -Force -Path $workDir | Out-Null
     $toolOut = @()
     $toolExit = 0
-    if (Test-Path $SaveToolExe) {
-        $toolOut = & $SaveToolExe parse $LsvFile $workDir $DataDir 2>&1
-        $toolExit = $LASTEXITCODE
-    } else {
-        $dotnetBin = $null
-        $cmdDotnet = Get-Command dotnet -ErrorAction SilentlyContinue
-        if ($cmdDotnet) {
-            $dotnetBin = $cmdDotnet.Source
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        if (Test-Path $SaveToolExe) {
+            $toolOut = & $SaveToolExe parse $LsvFile $workDir $DataDir 2>&1
+            $toolExit = $LASTEXITCODE
         } else {
-            $fallbackDotnet = Join-Path $env:ProgramFiles "dotnet\dotnet.exe"
-            if (Test-Path $fallbackDotnet) { $dotnetBin = $fallbackDotnet }
+            $dotnetBin = $null
+            $cmdDotnet = Get-Command dotnet -ErrorAction SilentlyContinue
+            if ($cmdDotnet) {
+                $dotnetBin = $cmdDotnet.Source
+            } else {
+                $fallbackDotnet = Join-Path $env:ProgramFiles "dotnet\dotnet.exe"
+                if (Test-Path $fallbackDotnet) { $dotnetBin = $fallbackDotnet }
+            }
+            if (-not $dotnetBin) {
+                throw "未检测到 .NET 8 运行时（未找到 dotnet 命令），请执行：winget install Microsoft.DotNet.Runtime.8 （或安装 .NET 8.0 Desktop Runtime x64），安装完成后关闭黑框并重新启动工作台。"
+            }
+            $toolOut = & $dotnetBin exec --roll-forward LatestMajor $SaveToolDll parse $LsvFile $workDir $DataDir 2>&1
+            $toolExit = $LASTEXITCODE
         }
-        if (-not $dotnetBin) {
-            throw "未检测到 .NET 8 运行时（未找到 dotnet 命令），请执行：winget install Microsoft.DotNet.Runtime.8 （或安装 .NET 8.0 Desktop Runtime x64），安装完成后关闭黑框并重新启动工作台。"
-        }
-        $toolOut = & $dotnetBin exec --roll-forward LatestMajor $SaveToolDll parse $LsvFile $workDir $DataDir 2>&1
-        $toolExit = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $prevEap
     }
     if ($toolExit -ne 0) {
         $toolText = ($toolOut | ForEach-Object { [string]$_ }) -join "`n"

@@ -1197,7 +1197,10 @@
     "emptyImportLsv": "Open / Drop Local .lsv Save",
     "overviewHeroWasmRich": "✅ Inspecting your local <code>.lsv</code> save directly in-browser (100% client-side computation — your file never leaves your device). Drop another <code>.lsv</code> anytime to refresh or compare.",
     "errWasmFileProtocol": "Browsers block background workers on local file:// URLs. Please use the hosted web page or a local HTTP server.",
-    "errWasmWorkerCrashed": "In-browser save parser failed to initialize"
+    "errWasmWorkerCrashed": "In-browser save parser failed to initialize",
+    "errWasmWorkerMissing": "Browser save parser failed to load (missing local wasm/worker.js — click Check Update or re-download the full package).",
+    "errWasmWorkerHttp": "Browser save parser failed to load (HTTP {status}).",
+    "toastDotnetFallbackWasm": ".NET 8 Runtime not detected — switched automatically to the built-in browser engine (install .NET 8 Runtime for faster native caching)."
   },
   "enums": {
     "acts": {

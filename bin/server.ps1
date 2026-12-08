@@ -56,7 +56,7 @@ function Test-AllowedUpdateRelPath {
     if ($norm -match '^(index\.html|README(\.en)?\.md|version\.json|LICENSE|启动存档工作台\.bat|Launch_BG3_Save_Companion\.bat)$') {
         return $true
     }
-    return ($norm -match '^(bin|data|vendor)/[A-Za-z0-9_./-]+\.(ps1|js|json|css|jpg|jpeg|png|webp|svg|woff2|dll|exe|txt|md)$')
+    return ($norm -match '^(bin|data|vendor)/[A-Za-z0-9_./-]+\.(ps1|js|json|css|jpg|jpeg|png|webp|svg|woff2|dll|exe|txt|md)$' -or $norm -match '^wasm/[A-Za-z0-9_./-]+\.(js|mjs|json|wasm)$')
 }
 
 function Invoke-HttpDownloadBytes {
@@ -551,21 +551,49 @@ try {
             }
             elseif ($path -match '^/wasm/([A-Za-z0-9_./-]+)$') {
                 $relWasm = ($Matches[1] -replace '/', '\')
+                $relUrl = "wasm/" + $Matches[1]
                 $wFile = Join-Path (Join-Path $RootDir "wasm") $relWasm
-                if (-not $relWasm.Contains('..') -and (Test-Path $wFile)) {
-                    $ext = [System.IO.Path]::GetExtension($wFile).ToLowerInvariant()
-                    $ct = switch ($ext) {
-                        ".js"   { "application/javascript; charset=utf-8" }
-                        ".mjs"  { "application/javascript; charset=utf-8" }
-                        ".json" { "application/json; charset=utf-8" }
-                        ".wasm" { "application/wasm" }
-                        default { "application/octet-stream" }
+                if (-not $relWasm.Contains('..') -and (Test-AllowedUpdateRelPath $relUrl)) {
+                    if (-not (Test-Path $wFile)) {
+                        # Self-heal missing wasm assets when upgrading from <=2.10.1 via old updater
+                        try {
+                            $vPath = Join-Path $RootDir "version.json"
+                            if (Test-Path $vPath) {
+                                $vMeta = ([System.IO.File]::ReadAllText($vPath, $Utf8NoBom)) | ConvertFrom-Json
+                                $mf = if ($vMeta -and $vMeta.files) { $vMeta.files | Where-Object { $_.path -eq $relUrl } | Select-Object -First 1 } else { $null }
+                                if ($mf -and $mf.sha256) {
+                                    $verQ = if ($vMeta.version) { "?v=$([Uri]::EscapeDataString([string]$vMeta.version))" } else { "" }
+                                    $dlWasm = Invoke-UpdateFetchWithFallback -RelPath $relUrl -QuerySuffix $verQ -TimeoutMs 25000
+                                    $wDir = Split-Path -Parent $wFile
+                                    if (-not (Test-Path $wDir)) { New-Item -ItemType Directory -Force -Path $wDir | Out-Null }
+                                    $tmpW = "$wFile.tmp.$([Guid]::NewGuid().ToString('N').Substring(0,8))"
+                                    try {
+                                        [System.IO.File]::WriteAllBytes($tmpW, $dlWasm)
+                                        if ((Get-FileSha256Hex $tmpW) -eq ([string]$mf.sha256).ToLowerInvariant()) {
+                                            Move-Item -Path $tmpW -Destination $wFile -Force
+                                        }
+                                    } finally {
+                                        if (Test-Path $tmpW) { Remove-Item $tmpW -Force -ErrorAction SilentlyContinue }
+                                    }
+                                }
+                            }
+                        } catch {}
                     }
-                    $bytes = [System.IO.File]::ReadAllBytes($wFile)
-                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType $ct -Bytes $bytes
-                } else {
-                    Send-Response -Ctx $ctx -StatusCode 404 -ContentType "text/plain" -Bytes ($Utf8NoBom.GetBytes("Not found"))
+                    if (Test-Path $wFile) {
+                        $ext = [System.IO.Path]::GetExtension($wFile).ToLowerInvariant()
+                        $ct = switch ($ext) {
+                            ".js"   { "application/javascript; charset=utf-8" }
+                            ".mjs"  { "application/javascript; charset=utf-8" }
+                            ".json" { "application/json; charset=utf-8" }
+                            ".wasm" { "application/wasm" }
+                            default { "application/octet-stream" }
+                        }
+                        $bytes = [System.IO.File]::ReadAllBytes($wFile)
+                        Send-Response -Ctx $ctx -StatusCode 200 -ContentType $ct -Bytes $bytes
+                        continue
+                    }
                 }
+                Send-Response -Ctx $ctx -StatusCode 404 -ContentType "text/plain" -Bytes ($Utf8NoBom.GetBytes("Not found"))
             }
             elseif ($path -eq "/api/catalog") {
                 $catPath = Join-Path $RootDir "data\item_catalog.json"
@@ -641,11 +669,35 @@ try {
                         break
                     } catch {
                         $lastErr = $_
+                        if ($_.Exception.Message -match '缺少 \.NET|未检测到 \.NET|You must install or update \.NET') { break }
                         Start-Sleep -Milliseconds 500
                     }
                 }
                 if ($null -ne $lastErr) { throw $lastErr }
                 Send-Json -Ctx $ctx -Obj ([ordered]@{ ok = $true; data = $parsed })
+            }
+            elseif ($path -eq "/api/save-bytes") {
+                $lsv = $qp["path"]
+                $saves = Get-SavesList
+                if (-not $lsv -and $saves.Count -gt 0) { $lsv = $saves[0].path }
+                if (-not $lsv -or $lsv -notmatch '\.lsv$') {
+                    Send-Response -Ctx $ctx -StatusCode 400 -ContentType "text/plain" -Bytes ($Utf8NoBom.GetBytes("Invalid save path"))
+                    continue
+                }
+                $allowedEntry = $saves | Where-Object { $_.path -eq $lsv } | Select-Object -First 1
+                if (-not $allowedEntry -or -not (Test-Path $allowedEntry.path -PathType Leaf)) {
+                    Send-Response -Ctx $ctx -StatusCode 404 -ContentType "text/plain" -Bytes ($Utf8NoBom.GetBytes("Save not found"))
+                    continue
+                }
+                $bytes = [System.IO.File]::ReadAllBytes($allowedEntry.path)
+                $resp = $ctx.Response
+                $resp.StatusCode = 200
+                $resp.ContentType = "application/octet-stream"
+                $resp.Headers.Add("Cache-Control", "no-store")
+                $resp.Headers.Add("X-Save-Name", [Uri]::EscapeDataString([System.IO.Path]::GetFileName($allowedEntry.path)))
+                $resp.ContentLength64 = $bytes.Length
+                $resp.OutputStream.Write($bytes, 0, $bytes.Length)
+                $resp.OutputStream.Close()
             }
             elseif ($path -eq "/api/thumb") {
                 $key = $qp["key"]
@@ -735,12 +787,13 @@ try {
                     $minOnlineVer = if ($remoteMeta.minOnlineUpdateVersion) { [string]$remoteMeta.minOnlineUpdateVersion } else { "" }
                     $mustFullZip = [bool]$remoteMeta.requiresFullZip -or ($minOnlineVer -and (Compare-SemVer -A $localVer -B $minOnlineVer) -lt 0)
                     $canAutoZip = [bool]([string]$remoteMeta.zipUrl)
+                    $hasMissingLocalFiles = [bool]($changedFiles | Where-Object { -not (Test-Path (Join-Path $RootDir ($_ -replace '/', '\'))) })
                     Send-Json -Ctx $ctx -Obj ([ordered]@{
                         ok = $true
                         offline = $false
                         localVersion = $localVer
                         remoteVersion = $remoteVer
-                        hasUpdate = ($cmp -gt 0)
+                        hasUpdate = ($cmp -gt 0) -or $hasMissingLocalFiles
                         requiresFullZip = $mustFullZip
                         supportsZipSelfUpdate = $canAutoZip
                         autoRestartCapable = ($env:BG3_MANAGED_BY_BAT -eq '1')
