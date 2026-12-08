@@ -39,16 +39,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.10.0"></script>
-  <script src="data/guide_checklist.js?v=2.10.0"></script>
-  <script src="data/builds_db.js?v=2.10.0"></script>
-  <script src="data/quest_guides.js?v=2.10.0"></script>
-  <script src="data/achievements.js?v=2.10.0"></script>
-  <script src="data/maps_meta.js?v=2.10.0"></script>
-  <script src="data/story_romance.js?v=2.10.0"></script>
-  <script src="data/i18n_en.js?v=2.10.0"></script>
-  <script src="data/version.js?v=2.10.0"></script>
-  <script src="data/demo_snapshot.js?v=2.10.0"></script>
+  <script src="data/catalog.js?v=2.10.1"></script>
+  <script src="data/guide_checklist.js?v=2.10.1"></script>
+  <script src="data/builds_db.js?v=2.10.1"></script>
+  <script src="data/quest_guides.js?v=2.10.1"></script>
+  <script src="data/achievements.js?v=2.10.1"></script>
+  <script src="data/maps_meta.js?v=2.10.1"></script>
+  <script src="data/story_romance.js?v=2.10.1"></script>
+  <script src="data/i18n_en.js?v=2.10.1"></script>
+  <script src="data/version.js?v=2.10.1"></script>
+  <script src="data/demo_snapshot.js?v=2.10.1"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -3108,7 +3108,7 @@
                       </div>
                       <n-button size="tiny" quaternary @click="copySavePath(sp.path)">{{ t('copyBtn', '复制路径') }}</n-button>
                     </div>
-                    <div style="margin-top:4px;color:var(--tx-muted);font-size:11.5px;">{{ t('savePathsMacTip', '提示：Mac 玩家打开「访达 (Finder)」，按快捷键 ⌘ + Shift + G 粘贴路径即可直达存档文件夹。') }}</div>
+                    <div style="margin-top:4px;color:var(--tx-muted);font-size:11.5px;">{{ t('savePathsMacTip', '提示：macOS 默认隐藏 ~/Library（资源库）。复制上方路径后，直接在「访达 (Finder)」或网页弹出的选文件窗口内按 ⌘ + Shift + G 粘贴并回车即可直达；极少数早期迁移存档可能在 ~/Documents/Larian Studios/Baldur\'s Gate 3/PlayerProfiles/Public/Savegames/Story（如改过档案名，请将 Public 替换为对应名称）。') }}</div>
                   </div>
                 </n-alert>
                 <div style="margin-top:8px;padding:6px 10px;border-radius:6px;background:var(--bg-deep);border:1px solid var(--bd-soft);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
@@ -3311,7 +3311,7 @@
                   </div>
                   <n-button size="tiny" quaternary @click="copySavePath(sp.path)">{{ t('copyBtn', '复制路径') }}</n-button>
                 </div>
-                <div style="margin-top:4px;color:var(--tx-muted);font-size:11.5px;">{{ t('savePathsMacTip', '提示：Mac 玩家打开「访达 (Finder)」，按快捷键 ⌘ + Shift + G 粘贴路径即可直达存档文件夹。') }}</div>
+                <div style="margin-top:4px;color:var(--tx-muted);font-size:11.5px;">{{ t('savePathsMacTip', '提示：macOS 默认隐藏 ~/Library（资源库）。复制上方路径后，直接在「访达 (Finder)」或网页弹出的选文件窗口内按 ⌘ + Shift + G 粘贴并回车即可直达；极少数早期迁移存档可能在 ~/Documents/Larian Studios/Baldur\'s Gate 3/PlayerProfiles/Public/Savegames/Story（如改过档案名，请将 Public 替换为对应名称）。') }}</div>
               </div>
             </template>
           </n-empty>
@@ -7494,7 +7494,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.10.0";
+  const APP_FALLBACK_VERSION = "2.10.1";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -8448,7 +8448,7 @@
       const dragOverlayActive = ref(false);
       const showSavePathHelper = ref(false);
       const savePathsList = [
-        { os: "macOS", path: "~/Documents/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story" },
+        { os: "macOS", path: "~/Library/Application Support/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story" },
         { os: "Steam Deck / Linux", path: "~/.local/share/Steam/steamapps/compatdata/1086940/pfx/drive_c/users/steamuser/AppData/Local/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story" },
         { os: "Windows", path: "%LOCALAPPDATA%\\Larian Studios\\Baldur's Gate 3\\PlayerProfiles\\Public\\Savegames\\Story" }
       ];

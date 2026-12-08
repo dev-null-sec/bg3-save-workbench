@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v2.10.0-C9A45C?style=flat-square" alt="Release v2.10.0" />
+    <img src="https://img.shields.io/badge/Release-v2.10.1-C9A45C?style=flat-square" alt="Release v2.10.1" />
   </a>
   <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
@@ -112,7 +112,7 @@
 ### 方式一：纯网页版（零安装 · Mac / Linux / Steam Deck / Windows 直读 `.lsv`）
 1. 直接访问 **[在线工作台](https://dev-null-sec.github.io/bg3-save-workbench/)**。
 2. **直接拖入本机存档**：点击顶部**「导入 .lsv 存档」**或将 `.lsv` 文件拖进页面，纯本地浏览器原地解析并生成全套体检报告（网页端内点击**「存档文件在哪里？」**可一键复制各平台路径）：
-   - **macOS**：打开访达（Finder）按 `⌘ + Shift + G` 跳转到 `~/Documents/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story`
+   - **macOS**：`~/Library/Application Support/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story`（由于 `~/Library` 默认隐藏，可在访达或网页选文件窗口中按 `⌘ + Shift + G` 粘贴直达；极少数早期迁移存档可能在 `~/Documents/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story`）
    - **Steam Deck / Linux**：`~/.local/share/Steam/steamapps/compatdata/1086940/pfx/drive_c/users/steamuser/AppData/Local/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story`
    - **Windows**：`%LOCALAPPDATA%\Larian Studios\Baldur's Gate 3\PlayerProfiles\Public\Savegames\Story`
 3. **支持多档对比与空白规划**：同一会话内先后拖入多份 `.lsv` 可在顶部下拉框随时切换或对比差异；也可只看内置示例存档或切换「空白图鉴规划模式」与右上角 `🌐 语言下拉菜单`（简体中文 / English）。

@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v2.10.0-C9A45C?style=flat-square" alt="Release v2.10.0" />
+    <img src="https://img.shields.io/badge/Release-v2.10.1-C9A45C?style=flat-square" alt="Release v2.10.1" />
   </a>
   <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
@@ -112,7 +112,7 @@ Wikis and community guides are invaluable for looking up full game mechanics; du
 ### Option 1: Web Edition (Zero Install — Mac / Linux / Steam Deck / Windows)
 1. Open the **[Online Companion](https://dev-null-sec.github.io/bg3-save-workbench/)**.
 2. **Drag & Drop Any Local `.lsv` Save**: Click **Open .lsv Save** or drop your `.lsv` file directly onto the browser window for full local inspection with zero server uploads (click **"Where are my saves?"** in-app for 1-click path copy):
-   - **macOS**: Open Finder, press `⌘ + Shift + G`, and paste `~/Documents/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story`
+   - **macOS**: `~/Library/Application Support/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story` (since `~/Library` is hidden by default, press `⌘ + Shift + G` in Finder or inside the browser file-picker dialog and paste to jump straight there; older/migrated installs may use `~/Documents/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story`)
    - **Steam Deck / Linux**: `~/.local/share/Steam/steamapps/compatdata/1086940/pfx/drive_c/users/steamuser/AppData/Local/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story`
    - **Windows**: `%LOCALAPPDATA%\Larian Studios\Baldur's Gate 3\PlayerProfiles\Public\Savegames\Story`
 3. **Multi-Save Diffing & Blank Mode**: Drop multiple `.lsv` saves in the same session to switch or compare diffs, or use the built-in sample Honour Mode save / Blank Catalog Mode with the **EN / 中文** switcher.

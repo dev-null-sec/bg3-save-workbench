@@ -1187,7 +1187,7 @@
     "whereSavesBtn": "Where are my saves?",
     "hideSavePathsBtn": "Hide Save Paths",
     "savePathsTitle": "Default BG3 .lsv save folders by platform (drag any .lsv from inside a save folder onto this page):",
-    "savePathsMacTip": "Tip: On Mac, open Finder, press ⌘ + Shift + G, and paste the path above to jump straight to your save folder.",
+    "savePathsMacTip": "Tip: ~/Library is hidden by default on macOS. Copy the path above, then press ⌘ + Shift + G directly in Finder or inside the browser's file-picker dialog and paste to jump straight to your saves (older/migrated installs may use ~/Documents/Larian Studios/...; replace Public if you use a custom profile).",
     "copyBtn": "Copy Path",
     "toastPathCopied": "Save folder path copied to clipboard",
     "toastDropJsonHint": "Detected a .json file. Drop a Baldur's Gate 3 .lsv save here (import diagnostics/backups via their dedicated buttons).",

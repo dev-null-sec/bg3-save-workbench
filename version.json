@@ -1,22 +1,30 @@
 {
-    "version":  "2.10.0",
-    "tag":  "v2.10.0",
+    "version":  "2.10.1",
+    "tag":  "v2.10.1",
     "releasedAt":  "2026-12-08",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "跨平台网页直读本地存档（Mac / Linux / Steam Deck） \u0026 联机多人存档识别",
-    "titleEn":  "Cross-Platform Browser .lsv Save Reader (Mac / Linux / Steam Deck) \u0026 Co-op Support",
+    "title":  "修正 macOS 存档默认路径并补充文件选择器直达快捷键提示",
+    "titleEn":  "Fix Default macOS Save Path \u0026 Add File-Picker Shortcut Hint",
     "highlights":  [
-                       "网页端支持直接选择或拖拽本地 .lsv 存档开展全套体检（Mac / Linux / Steam Deck / Windows 均可零安装使用）：只在导入存档时按需加载本地解析引擎与图鉴字典，全程在浏览器本地完成计算且绝不上传存档，并附带 Mac 访达（⌘ + Shift + G）及 SteamOS 默认存档路径一键复制；连续拖入多个存档可在顶部下拉框即时切换或运行存档对比。",
-                       "联机多人存档与统一解析体验升级：自动提取并还原联机队伍中多位自建角色的自定义名字（重名或未命名自动编号为 #1 / #2），多人营地存在多口旅人箱时自动标注「营地旅人箱 #1 / #2」以防库存归属混淆，且装备穿戴状态按角色实体精准匹配；Windows 本地版同步切换至同一高速内核，单档首次解析耗时降至约 2～3 秒。"
+                       "修正 macOS 默认存档路径为正式版实际目录 ~/Library/Application Support/Larian Studios/Baldur\u0027s Gate 3/PlayerProfiles/Public/Savegames/Story（替代此前所列的 ~/Documents/... 旧路径），并保留旧版/早期迁移目录与自定义档案名（Public）说明。",
+                       "补充 macOS 隐藏资源库提示：明确说明无论在访达（Finder）还是网页弹出的选文件窗口内，均可直接按 ⌘ + Shift + G 粘贴路径回车直达存档目录，同步更新中英文 README 指引。"
                    ],
     "highlightsEn":  [
-                         "Direct In-Browser .lsv Save Inspection (Mac / Linux / Steam Deck / Windows): Click \"Open .lsv Save\" or drag \u0026 drop any local .lsv file onto the web page to run a full run audit locally with zero installation and zero server upload (the browser parser loads on demand only when a save is opened), complete with one-click macOS Finder (Cmd+Shift+G) / SteamOS save path helpers and in-memory switching/diffing across multiple dropped saves.",
-                         "Multiplayer Co-op \u0026 Faster Unified Parser: Restores custom character names for Co-op custom party members (with automatic #1 / #2 fallback numbering), labels multiple Camp Traveller\u0027s Chests separately (Traveller\u0027s Chest #1 / #2 (Camp)), binds equipped slot detection per character entity to avoid cross-player collisions, and speeds up Windows save parsing to ~2-3s per save."
+                         "Updated the default macOS save path to the retail directory ~/Library/Application Support/Larian Studios/Baldur\u0027s Gate 3/PlayerProfiles/Public/Savegames/Story (replacing the older ~/Documents/... path), with fallback notes for older migrated installs and custom profile folders.",
+                         "Clarified macOS hidden-Library navigation tips in both ZH/EN UI and READMEs: users can press Cmd+Shift+G directly inside Finder or the browser file-picker dialog and paste the copied path to jump straight to their saves."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.10.0",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.10.0/bg3-save-workbench-v2.10.0-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.10.1",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.10.1/bg3-save-workbench-v2.10.1-win.zip",
     "history":  [
+                    {
+                        "version":  "2.10.1",
+                        "date":  "2026-12-08",
+                        "title":  "修正 macOS 存档默认路径并补充文件选择器直达快捷键提示",
+                        "titleEn":  "Fix Default macOS Save Path \u0026 Add File-Picker Shortcut Hint",
+                        "summary":  "修正 macOS 正式版存档默认路径为 ~/Library/Application Support/...，并补充访达及网页选文件弹窗内 ⌘ + Shift + G 快捷键直达提示。",
+                        "summaryEn":  "Fixed default macOS save path to ~/Library/Application Support/... and added Cmd+Shift+G hints for both Finder and browser file-picker dialogs."
+                    },
                     {
                         "version":  "2.10.0",
                         "date":  "2026-12-08",
@@ -397,18 +405,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  927083,
-                      "sha256":  "7009471aaf22900de013a6e035e26d86f76b42eb671e5f8d747bd9f2af7c9720"
+                      "size":  927617,
+                      "sha256":  "501ece0dbbc7dcf31bf0a138843746b65017d304b5bc09a7b6f4da2132d233d9"
                   },
                   {
                       "path":  "README.md",
-                      "size":  20215,
-                      "sha256":  "d5c72f67353d896206b98dec7af55d625b979ba7646c1b15dc0c6b0051654b5a"
+                      "size":  20412,
+                      "sha256":  "fe7e62bd3ed5a327317f42204f4f8c0d0c1ffdaee31c436d8adf9dc3bc6d28b5"
                   },
                   {
                       "path":  "README.en.md",
-                      "size":  19057,
-                      "sha256":  "35e0f50f5c721b1a93f1b81c53051a8b6bf9f38054a95b48da1992e2ecaefd8f"
+                      "size":  19293,
+                      "sha256":  "ee99022fde0d009046f94b04bf409afc9dd716211b60a6b41d741026393e552e"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -487,13 +495,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  687521,
-                      "sha256":  "a83a8ec8e0e3c3ce46d9131e403b07c9632f4b3204e1fcfc2421dd426dd8163b"
+                      "size":  802154,
+                      "sha256":  "913b6a70d66a35742af938212d04ad0fed8f537c4283c4bf1fde5b1014e61492"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  801933,
-                      "sha256":  "3fc404ae0d47150d82b56334228d4e2d79760bed682d11f2bf520e22c2a12259"
+                      "size":  802128,
+                      "sha256":  "a392d53862b984fd857b273e17dd6252b150fdf2bb785be5b771ce50d865e193"
                   },
                   {
                       "path":  "data/item_catalog.json",
