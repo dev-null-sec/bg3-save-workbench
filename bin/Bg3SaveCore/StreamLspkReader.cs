@@ -1,0 +1,117 @@
+using System.Text;
+using K4os.Compression.LZ4;
+using LSLib.LS;
+
+namespace Bg3SaveCore;
+
+public sealed record LspkEntry(
+    string Name,
+    ulong Offset,
+    uint SizeOnDisk,
+    uint UncompressedSize,
+    byte Flags,
+    byte Part);
+
+/// <summary>
+/// Pure-Stream LSPK v18 archive reader that avoids System.IO.MemoryMappedFiles
+/// so identical archive extraction runs on both Windows CLI and browser-wasm.
+/// </summary>
+public static class StreamLspkReader
+{
+    private const uint LspkMagic = 0x4B50534Cu; // "LSPK"
+    private const int EntrySizeV18 = 272;
+
+    public static (IReadOnlyList<LspkEntry> Entries, Dictionary<string, byte[]> Files) ReadSelected(
+        Stream stream,
+        Func<string, bool> shouldExtract)
+    {
+        if (!stream.CanSeek)
+            throw new ArgumentException("LSPK stream must be seekable.", nameof(stream));
+
+        stream.Position = 0;
+        using var br = new BinaryReader(stream, Encoding.UTF8, leaveOpen: true);
+
+        if (stream.Length < 40)
+            throw new InvalidDataException("文件过小，不是有效的 .lsv 博德之门3存档文件。");
+
+        uint magic = br.ReadUInt32();
+        if (magic != LspkMagic)
+            throw new InvalidDataException($"文件头无效 (0x{magic:X8})，请确认拖入的是原版 .lsv 存档文件。");
+
+        uint version = br.ReadUInt32();
+        if (version != 18)
+            throw new NotSupportedException($"暂不支持 LSPK v{version} 存档格式（当前支持 v18 正式版存档）。");
+
+        ulong fileListOffset = br.ReadUInt64();
+        _ = br.ReadUInt32(); // FileListSize
+        byte pkgFlags = br.ReadByte();
+        _ = br.ReadByte(); // Priority
+        br.ReadBytes(16); // MD5
+        ushort numParts = br.ReadUInt16();
+
+        if (numParts > 1)
+            throw new NotSupportedException("检测到分卷存档 (.lsv 多部分)，暂不支持单文件外分卷解析。");
+        if ((pkgFlags & (byte)PackageFlags.Solid) != 0)
+            throw new NotSupportedException("检测到 Solid 压缩包格式，暂不支持流式解压。");
+        if (fileListOffset >= (ulong)stream.Length)
+            throw new InvalidDataException("存档文件列表偏移越界，存档可能未写入完成或已损坏。");
+
+        stream.Position = (long)fileListOffset;
+        uint numFiles = br.ReadUInt32();
+        uint compressedListSize = br.ReadUInt32();
+        if (numFiles > 50000 || compressedListSize > (uint)stream.Length)
+            throw new InvalidDataException($"存档文件目录异常 (files={numFiles})。");
+
+        byte[] compressedList = ReadExactBytes(br, (int)compressedListSize);
+        int rawListSize = checked((int)numFiles * EntrySizeV18);
+        byte[] rawList = new byte[rawListSize];
+        int decoded = LZ4Codec.Decode(compressedList, 0, compressedList.Length, rawList, 0, rawListSize);
+        if (decoded != rawListSize)
+            throw new InvalidDataException($"存档文件列表解压失败 ({decoded}/{rawListSize})。");
+
+        var entries = new List<LspkEntry>((int)numFiles);
+        for (int i = 0; i < (int)numFiles; i++)
+        {
+            int off = i * EntrySizeV18;
+            int nul = Array.IndexOf<byte>(rawList, 0, off, 256);
+            int nameLen = nul >= 0 ? nul - off : 256;
+            string name = Encoding.UTF8.GetString(rawList, off, nameLen);
+            ulong off1 = BitConverter.ToUInt32(rawList, off + 256);
+            ulong off2 = BitConverter.ToUInt16(rawList, off + 260);
+            byte part = rawList[off + 262];
+            byte flags = rawList[off + 263];
+            uint sizeOnDisk = BitConverter.ToUInt32(rawList, off + 264);
+            uint uncompSize = BitConverter.ToUInt32(rawList, off + 268);
+            entries.Add(new LspkEntry(name, off1 | (off2 << 32), sizeOnDisk, uncompSize, flags, part));
+        }
+
+        var extracted = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
+        foreach (LspkEntry entry in entries)
+        {
+            if (!shouldExtract(entry.Name)) continue;
+            if (entry.Part != 0)
+                throw new NotSupportedException($"存档子文件 {entry.Name} 位于分卷 #{entry.Part}，无法独立读取。");
+            if (entry.Offset + entry.SizeOnDisk > (ulong)stream.Length)
+                throw new InvalidDataException($"存档子文件 {entry.Name} 数据越界，存档可能未保存完整。");
+
+            stream.Position = (long)entry.Offset;
+            byte[] diskBytes = ReadExactBytes(br, (int)entry.SizeOnDisk);
+            byte method = (byte)(entry.Flags & 0x0F);
+            byte[] payload = (method == 0 || entry.UncompressedSize == 0)
+                ? diskBytes
+                : CompressionHelpers.Decompress(diskBytes, (int)entry.UncompressedSize, (CompressionFlags)entry.Flags, false);
+
+            extracted[entry.Name] = payload;
+        }
+
+        return (entries, extracted);
+    }
+
+    private static byte[] ReadExactBytes(BinaryReader br, int count)
+    {
+        byte[] buf = br.ReadBytes(count);
+        if (buf.Length != count)
+            throw new EndOfStreamException($"读取存档数据不完整 ({buf.Length}/{count} bytes)。");
+        return buf;
+    }
+}

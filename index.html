@@ -39,16 +39,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.9.0"></script>
-  <script src="data/guide_checklist.js?v=2.9.0"></script>
-  <script src="data/builds_db.js?v=2.9.0"></script>
-  <script src="data/quest_guides.js?v=2.9.0"></script>
-  <script src="data/achievements.js?v=2.9.0"></script>
-  <script src="data/maps_meta.js?v=2.9.0"></script>
-  <script src="data/story_romance.js?v=2.9.0"></script>
-  <script src="data/i18n_en.js?v=2.9.0"></script>
-  <script src="data/version.js?v=2.9.0"></script>
-  <script src="data/demo_snapshot.js?v=2.9.0"></script>
+  <script src="data/catalog.js?v=2.10.0"></script>
+  <script src="data/guide_checklist.js?v=2.10.0"></script>
+  <script src="data/builds_db.js?v=2.10.0"></script>
+  <script src="data/quest_guides.js?v=2.10.0"></script>
+  <script src="data/achievements.js?v=2.10.0"></script>
+  <script src="data/maps_meta.js?v=2.10.0"></script>
+  <script src="data/story_romance.js?v=2.10.0"></script>
+  <script src="data/i18n_en.js?v=2.10.0"></script>
+  <script src="data/version.js?v=2.10.0"></script>
+  <script src="data/demo_snapshot.js?v=2.10.0"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -2681,6 +2681,60 @@
         display: none;
       }
     }
+    .wb-drop-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(10, 14, 22, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+    .wb-drop-overlay-box {
+      max-width: 540px;
+      width: 100%;
+      padding: 36px 28px;
+      border-radius: 16px;
+      border: 2px dashed rgba(212, 167, 84, 0.85);
+      background: rgba(18, 22, 31, 0.96);
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    }
+    html.theme-light .wb-drop-overlay {
+      background: rgba(248, 250, 252, 0.86);
+    }
+    html.theme-light .wb-drop-overlay-box {
+      background: rgba(255, 255, 255, 0.98);
+      border-color: #b58024;
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.18);
+    }
+    .wb-save-path-card {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--bg-deep);
+      border: 1px solid var(--bd-soft);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .wb-save-path-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 4px 0;
+    }
+    .wb-save-path-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--tx-gold-hi);
+      word-break: break-all;
+    }
     [v-cloak] { display: none; }
   </style>
 </head>
@@ -2760,6 +2814,18 @@
             <template #icon><l-icon :name="currentSave ? 'Layers' : 'Play'" :size="14" /></template>
             {{ currentSave ? t('blankModeBtn', '切到纯空白图鉴') : t('demoPreviewBtn', '载入示例存档') }}
           </n-button>
+          <input ref="localLsvFileRef" type="file" accept=".lsv" style="display:none;" @change="onSelectLocalLsvFile" />
+          <n-button
+            :type="!isLive && !isLocalBrowserSave ? 'primary' : 'default'"
+            :secondary="isLive || isLocalBrowserSave"
+            size="small"
+            :loading="wasmLoading"
+            @click="triggerLocalLsvPicker"
+            :title="t('openLsvBtnTitle', '直接选择或拖拽本机 .lsv 存档（Mac / Linux / Steam Deck / Windows 均可纯浏览器本地解析）')"
+          >
+            <template #icon><l-icon name="FolderOpen" :size="14" /></template>
+            {{ t('openLsvBtn', '导入 .lsv 存档') }}
+          </n-button>
           <n-button v-if="isLive" type="primary" size="small" :loading="loadingSave" @click="refreshSaves">
             <template #icon><l-icon name="RefreshCw" :size="14" /></template>
             {{ t('refreshSaves', '刷新存档') }}
@@ -2800,6 +2866,30 @@
         </n-space>
       </div>
     </n-card>
+
+    <!-- Full-Window .lsv Drag & Drop Overlay -->
+    <div v-if="dragOverlayActive" class="wb-drop-overlay" aria-hidden="true">
+      <div class="wb-drop-overlay-box">
+        <div style="margin-bottom:10px;color:var(--tx-gold-hi);"><l-icon name="FolderOpen" :size="36" /></div>
+        <div style="font-size:18px;font-weight:700;color:var(--tx-title);margin-bottom:6px;">
+          {{ t('dropOverlayTitle', '松开鼠标，立即读取 .lsv 存档体检') }}
+        </div>
+        <div style="font-size:13px;color:var(--tx-sub);">
+          {{ t('dropOverlaySub', 'Mac / Linux / Steam Deck / Windows 全平台适用 · 全程纯本地浏览器解析，绝不上传存档') }}
+        </div>
+      </div>
+    </div>
+
+    <!-- WASM Local .lsv Parsing Progress Banner -->
+    <div v-if="wasmLoading" class="update-banner" style="border-color:rgba(212,167,84,0.55);background:rgba(212,167,84,0.08);">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0;">
+        <n-spin size="small" />
+        <strong>{{ wasmProgressText || t('wasmPhaseParsingDefault', '正在浏览器本地解析 .lsv 存档...') }}</strong>
+        <span style="font-size:12px;color:var(--tx-sub);">
+          {{ t('wasmPrivacyNote', '全程纯本地运算，你的存档文件不会上传至任何服务器') }}
+        </span>
+      </div>
+    </div>
 
     <!-- Spoiler Safe Mode Active Notice Banner -->
     <div v-if="spoilerSafeMode" class="update-banner" style="border-color:rgba(56,189,248,0.45);background:rgba(56,189,248,0.08);">
@@ -2992,13 +3082,34 @@
                   <n-descriptions-item :label="t('heroCoreOwned', '核心必拿收集')">{{ overviewStats.coreOwned }} / {{ overviewStats.coreTotal }}</n-descriptions-item>
                   <n-descriptions-item :label="t('heroAllOwned', '全图鉴已收录')">{{ overviewStats.ownedTotal }} / {{ overviewStats.total }}</n-descriptions-item>
                 </n-descriptions>
-                <n-alert v-if="!isLive" type="warning" size="small" style="margin-top:10px;" :show-icon="false">
-                  <template v-if="isDemoMode">
-                    <span v-html="t('overviewHeroDemoRich', '当前为 <b>在线示例荣誉存档</b>（第1幕 · 散塔林会地下室，已脱敏不含隐私路径）。可点顶部<b>「切到纯空白图鉴」</b>清空已持有状态做空白规划，或在 Windows 下载运行 <b>启动存档工作台.bat</b> 自动解析你自己的 <code>.lsv</code> 存档。')"></span>
-                  </template>
-                  <template v-else>
-                    <span v-html="t('overviewHeroStaticRich', '当前为离线快照模式。如需实时切换历史存档、保存新进度或把标签写入本地 JSON，请双击运行目录内的 <b>启动存档工作台.bat</b>。')"></span>
-                  </template>
+                <n-alert v-if="!isLive" :type="isLocalBrowserSave ? 'success' : 'warning'" size="small" style="margin-top:10px;" :show-icon="false">
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                    <span style="flex:1;min-width:220px;">
+                      <template v-if="isLocalBrowserSave">
+                        <span v-html="t('overviewHeroWasmRich', '✅ 已在浏览器内直读你的本机 <code>.lsv</code> 存档（全程纯本地计算，文件从未离开你的设备）。随时可点击顶部<b>「导入 .lsv 存档」</b>或直接把新存档拖进页面刷新体检。')"></span>
+                      </template>
+                      <template v-else-if="isDemoMode">
+                        <span v-html="t('overviewHeroDemoRich', '当前为 <b>在线示例荣誉存档</b>。Mac / Linux / Steam Deck / Windows 玩家均可直接点击顶部<b>「导入 .lsv 存档」</b>或把本地 <code>.lsv</code> 文件拖进页面立即体检你的进度（纯本地计算不上传）；亦可切到纯空白图鉴手动规划。')"></span>
+                      </template>
+                      <template v-else>
+                        <span v-html="t('overviewHeroStaticRich', '当前为离线快照模式。Mac / Linux / Windows 玩家均可直接拖入 <code>.lsv</code> 存档文件进行本地体检，或运行 Windows 版 <b>启动存档工作台.bat</b> 自动同步全部存档。')"></span>
+                      </template>
+                    </span>
+                    <n-button size="tiny" secondary @click="showSavePathHelper = !showSavePathHelper">
+                      {{ showSavePathHelper ? t('hideSavePathsBtn', '收起存档位置') : t('whereSavesBtn', '存档文件在哪里？') }}
+                    </n-button>
+                  </div>
+                  <div v-if="showSavePathHelper" class="wb-save-path-card">
+                    <div style="font-weight:600;color:var(--tx-title);margin-bottom:4px;">{{ t('savePathsTitle', '各系统 BG3 .lsv 存档默认目录（选中子文件夹内的 .lsv 文件拖入页面即可）：') }}</div>
+                    <div v-for="sp in savePathsList" :key="sp.os" class="wb-save-path-row">
+                      <div>
+                        <n-tag size="tiny" :bordered="false" style="margin-right:6px;">{{ sp.os }}</n-tag>
+                        <span class="wb-save-path-code">{{ sp.path }}</span>
+                      </div>
+                      <n-button size="tiny" quaternary @click="copySavePath(sp.path)">{{ t('copyBtn', '复制路径') }}</n-button>
+                    </div>
+                    <div style="margin-top:4px;color:var(--tx-muted);font-size:11.5px;">{{ t('savePathsMacTip', '提示：Mac 玩家打开「访达 (Finder)」，按快捷键 ⌘ + Shift + G 粘贴路径即可直达存档文件夹。') }}</div>
+                  </div>
                 </n-alert>
                 <div style="margin-top:8px;padding:6px 10px;border-radius:6px;background:var(--bg-deep);border:1px solid var(--bd-soft);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
                   <span style="font-size:11.5px;color:var(--tx-sub);">
@@ -3182,13 +3293,26 @@
         </template>
 
         <n-card v-else size="large">
-          <n-empty :description="t('emptyModeDesc', '当前处于纯图鉴空白规划模式（零持有记录，适合对照自身游戏手动勾选）')">
+          <n-empty :description="t('emptyModeDesc', '当前处于纯图鉴空白规划模式（零持有记录，适合对照自身游戏手动勾选；Mac/Linux/Win 亦可直接拖入 .lsv 存档）')">
             <template #extra>
               <n-space justify="center" wrap>
-                <n-button type="primary" @click="switchTab('catalog')">{{ t('emptyBrowseCatalog', '浏览 {n} 件全装备与商人图鉴', { n: overviewStats.total }) }}</n-button>
+                <n-button type="primary" :loading="wasmLoading" @click="triggerLocalLsvPicker">{{ t('emptyImportLsv', '导入 / 拖入本机 .lsv 存档') }}</n-button>
+                <n-button secondary @click="switchTab('catalog')">{{ t('emptyBrowseCatalog', '浏览 {n} 件全装备与商人图鉴', { n: overviewStats.total }) }}</n-button>
                 <n-button secondary @click="switchTab('loadout')">{{ t('emptyOpenLoadout', '打开 4 人配装沙盘') }}</n-button>
                 <n-button v-if="hasStaticDemo" type="warning" secondary @click="toggleStaticSaveMode">{{ t('emptyLoadDemo', '载入示例荣誉存档预览') }}</n-button>
+                <n-button size="small" quaternary @click="showSavePathHelper = !showSavePathHelper">{{ t('whereSavesBtn', '存档文件在哪里？') }}</n-button>
               </n-space>
+              <div v-if="showSavePathHelper" class="wb-save-path-card" style="text-align:left;max-width:720px;margin:12px auto 0;">
+                <div style="font-weight:600;color:var(--tx-title);margin-bottom:4px;">{{ t('savePathsTitle', '各系统 BG3 .lsv 存档默认目录（选中子文件夹内的 .lsv 文件拖入页面即可）：') }}</div>
+                <div v-for="sp in savePathsList" :key="sp.os" class="wb-save-path-row">
+                  <div>
+                    <n-tag size="tiny" :bordered="false" style="margin-right:6px;">{{ sp.os }}</n-tag>
+                    <span class="wb-save-path-code">{{ sp.path }}</span>
+                  </div>
+                  <n-button size="tiny" quaternary @click="copySavePath(sp.path)">{{ t('copyBtn', '复制路径') }}</n-button>
+                </div>
+                <div style="margin-top:4px;color:var(--tx-muted);font-size:11.5px;">{{ t('savePathsMacTip', '提示：Mac 玩家打开「访达 (Finder)」，按快捷键 ⌘ + Shift + G 粘贴路径即可直达存档文件夹。') }}</div>
+              </div>
             </template>
           </n-empty>
         </n-card>
@@ -7295,6 +7419,10 @@
     const map = I18N_EN.enums?.originNames || {};
     if (map[raw]) return map[raw];
     if (enName && !/[\u4e00-\u9fa5]/.test(String(enName))) return enName;
+    const chestM = raw.match(/^营地旅人箱(?:\s*(#\d+))?$/);
+    if (chestM) return chestM[1] ? `Traveller's Chest ${chestM[1]} (Camp)` : "Traveller's Chest (Camp)";
+    const custM = raw.match(/^自定义主角(?:\s*(#\d+))?$/);
+    if (custM) return custM[1] ? `Custom Origin ${custM[1]}` : "Custom Origin";
     const campM = raw.match(/^(.+?)\s*\(营地\)$/);
     if (campM) return `${map[campM[1].trim()] || campM[1].trim()} (Camp)`;
     const hireM = raw.match(/^(.+?)\s*\(雇佣兵\)$/);
@@ -7366,7 +7494,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.9.0";
+  const APP_FALLBACK_VERSION = "2.10.0";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -8307,12 +8435,28 @@
 
       const isMobile = ref(typeof window !== "undefined" ? window.innerWidth <= 768 : false);
       const isLive = ref(false);
+      const isLocalBrowserSave = ref(false);
       const isDemoMode = ref(false);
       const isDiagReplay = ref(false);
       const diagReplayMeta = ref(null);
       const lastDiagError = ref("");
       const importDiagFileRef = ref(null);
       const importBackupFileRef = ref(null);
+      const localLsvFileRef = ref(null);
+      const wasmLoading = ref(false);
+      const wasmProgressText = ref("");
+      const dragOverlayActive = ref(false);
+      const showSavePathHelper = ref(false);
+      const savePathsList = [
+        { os: "macOS", path: "~/Documents/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story" },
+        { os: "Steam Deck / Linux", path: "~/.local/share/Steam/steamapps/compatdata/1086940/pfx/drive_c/users/steamuser/AppData/Local/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story" },
+        { os: "Windows", path: "%LOCALAPPDATA%\\Larian Studios\\Baldur's Gate 3\\PlayerProfiles\\Public\\Savegames\\Story" }
+      ];
+      const localBrowserSavesMap = new Map();
+      let wasmWorker = null;
+      let wasmJobSeq = 0;
+      const wasmPendingJobs = new Map();
+      let dragDepth = 0;
       let profileHydrated = false;
       let profileSaveTimer = null;
       const hasStaticDemo = computed(() => !!(window.__BG3_SNAPSHOT__ || window.__BG3_DEMO_SNAPSHOT__));
@@ -9108,11 +9252,13 @@
       });
       const connTagType = computed(() => {
         if (isDiagReplay.value) return "info";
-        return isLive.value ? "success" : (isDemoMode.value ? "info" : "warning");
+        if (isLive.value || isLocalBrowserSave.value) return "success";
+        return isDemoMode.value ? "info" : "warning";
       });
       const connPillText = computed(() => {
         if (isDiagReplay.value) return t("connDiagReplay", "诊断包复现模式");
         if (isLive.value) return t("liveConnected", "实时服务已连接");
+        if (isLocalBrowserSave.value) return t("connLocalBrowser", "浏览器直读存档");
         if (isDemoMode.value) return t("connDemo", "示例存档预览");
         if (currentSave.value) return t("staticPreview", "离线快照模式");
         return t("connBlank", "纯图鉴 / 手动模式");
@@ -11271,6 +11417,7 @@
           const j = await res.json();
           if (!j.ok) throw new Error(j.error || t("errParseFailed", "解析失败"));
           isDiagReplay.value = false;
+          isLocalBrowserSave.value = false;
           diagReplayMeta.value = null;
           lastDiagError.value = "";
           currentSave.value = j.data;
@@ -11299,18 +11446,33 @@
       function applyStaticSnapshot(snapObj, isDemoFlag = false) {
         if (!snapObj || !snapObj.current) return false;
         isLive.value = false;
+        isLocalBrowserSave.value = false;
         isDemoMode.value = !!isDemoFlag;
         const baseSaves = Array.isArray(snapObj.saves) ? snapObj.saves.slice() : [];
         if (isDemoFlag && !baseSaves.some(s => s.path === "demo://empty")) {
           baseSaves.push({ type: "图鉴", typeEn: "Catalog", name: "纯图鉴空白规划模式 (零持有记录)", nameEn: "Blank Catalog Mode (0 Owned)", mtime: "", path: "demo://empty" });
         }
+        for (const [vPath, entry] of localBrowserSavesMap.entries()) {
+          if (!baseSaves.some(s => s.path === vPath)) {
+            const p = entry.parsed || {};
+            baseSaves.unshift({
+              type: p.isHonour ? "荣誉存档" : "本地存档",
+              typeEn: p.isHonour ? "Honour Save" : "Local Save",
+              name: p.saveName || p.folderName || "Local Save",
+              nameEn: p.saveName || p.folderName || "Local Save",
+              mtime: p.saveTime || "",
+              path: vPath
+            });
+          }
+        }
         saves.value = baseSaves;
         currentSave.value = snapObj.current;
         thumbUrl.value = snapObj.thumbDataUrl || "";
         if (baseSaves.length > 0) {
-          selectedSavePath.value = baseSaves[0].path;
-          diffPathB.value = baseSaves[0].path;
-          diffPathA.value = baseSaves[0].path;
+          const snapPath = (snapObj.saves && snapObj.saves[0] && snapObj.saves[0].path) || baseSaves[0].path;
+          selectedSavePath.value = snapPath;
+          diffPathB.value = snapPath;
+          diffPathA.value = baseSaves.length > 1 ? baseSaves[1].path : snapPath;
         }
         return true;
       }
@@ -11321,6 +11483,7 @@
           currentSave.value = null;
           thumbUrl.value = "";
           isDemoMode.value = false;
+          isLocalBrowserSave.value = false;
           selectedSavePath.value = "demo://empty";
           message.info(t("toastBlankMode", "已切换至纯图鉴空白模式（零持有记录）"));
         } else {
@@ -11329,6 +11492,139 @@
             applyStaticSnapshot(snap, !window.__BG3_SNAPSHOT__);
             message.success(t("toastDemoLoaded", "已载入示例荣誉存档预览"));
           }
+        }
+      }
+
+      function copySavePath(p) {
+        if (!p) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(p).then(() => {
+            message.success(t("toastPathCopied", "已复制路径到剪贴板"));
+          }).catch(() => {
+            message.info(p);
+          });
+        } else {
+          message.info(p);
+        }
+      }
+
+      function ensureWasmWorker() {
+        if (wasmWorker) return wasmWorker;
+        if (location.protocol === "file:") {
+          throw new Error(t("errWasmFileProtocol", "浏览器禁止直接在本地 file:// 下加载后台解析引擎，请使用 GitHub Pages 在线版，或通过本地 HTTP 服务打开本页。"));
+        }
+        wasmWorker = new Worker("wasm/worker.js?v=" + encodeURIComponent(localVersion.value || "2.9.0"), { type: "module" });
+        wasmWorker.onmessage = (e) => {
+          const d = e.data || {};
+          if (d.type === "progress") {
+            if (d.phase === "init_runtime") wasmProgressText.value = t("wasmPhaseRuntime", "正在加载浏览器解析引擎（首次约需几秒，后续秒开）...");
+            else if (d.phase === "init_dict") wasmProgressText.value = t("wasmPhaseDict", "正在加载 2,600+ 装备与剧情数据库...");
+            else if (d.phase === "parsing") wasmProgressText.value = t("wasmPhaseParsing", "正在本地解包并体检存档数据...");
+            return;
+          }
+          if (d.type === "result" && d.id != null) {
+            const job = wasmPendingJobs.get(d.id);
+            if (job) {
+              wasmPendingJobs.delete(d.id);
+              job.resolve(d);
+            }
+          }
+        };
+        wasmWorker.onerror = (err) => {
+          const msg = (err && err.message) ? err.message : t("errWasmWorkerCrashed", "浏览器解析引擎加载失败");
+          for (const [, job] of wasmPendingJobs) {
+            job.reject(new Error(msg));
+          }
+          wasmPendingJobs.clear();
+          wasmWorker = null;
+        };
+        return wasmWorker;
+      }
+
+      function triggerLocalLsvPicker() {
+        if (localLsvFileRef.value) localLsvFileRef.value.click();
+      }
+
+      async function onSelectLocalLsvFile(e) {
+        const file = e && e.target && e.target.files && e.target.files[0];
+        if (e && e.target) e.target.value = "";
+        if (!file) return;
+        await parseLocalLsvFile(file);
+      }
+
+      async function parseLocalLsvFile(file) {
+        if (!file) return;
+        const fname = String(file.name || "save.lsv");
+        if (!fname.toLowerCase().endsWith(".lsv")) {
+          if (fname.toLowerCase().endsWith(".json")) {
+            message.warning(t("toastDropJsonHint", "检测到 .json 文件；此处请拖入博德之门3 .lsv 存档（诊断包或个人备份请在相关入口导入）"));
+          } else {
+            message.warning(t("toastDropNotLsv", "请拖入博德之门3的 .lsv 存档文件"));
+          }
+          return;
+        }
+        wasmLoading.value = true;
+        wasmProgressText.value = t("wasmPhaseReading", "正在读取本地文件「{name}」...", { name: fname });
+        try {
+          const worker = ensureWasmWorker();
+          const buf = await file.arrayBuffer();
+          const id = ++wasmJobSeq;
+          const res = await new Promise((resolve, reject) => {
+            wasmPendingJobs.set(id, { resolve, reject });
+            worker.postMessage({
+              type: "parse",
+              id,
+              buffer: buf,
+              fileName: fname,
+              lastModifiedMs: Number(file.lastModified || 0),
+              ver: localVersion.value || ""
+            }, [buf]);
+          });
+          if (!res || !res.ok || !res.parsed) {
+            throw new Error((res && res.error) || t("errParseFailed", "解析失败"));
+          }
+
+          const parsed = res.parsed;
+          const thumbDataUrl = res.thumbDataUrl || "";
+          const vPath = "wasm://" + (parsed.cacheKey || fname);
+          localBrowserSavesMap.set(vPath, { parsed, thumbDataUrl });
+
+          const entryMeta = {
+            type: parsed.isHonour ? "荣誉存档" : "本地存档",
+            typeEn: parsed.isHonour ? "Honour Save" : "Local Save",
+            name: parsed.saveName || fname,
+            nameEn: parsed.saveName || fname,
+            mtime: parsed.saveTime || "",
+            path: vPath
+          };
+          const filtered = (saves.value || []).filter(s => s && s.path !== vPath);
+          if (!isLive.value && hasStaticDemo.value && !filtered.some(s => s.path === "demo://empty")) {
+            filtered.push({ type: "图鉴", typeEn: "Catalog", name: "纯图鉴空白规划模式 (零持有记录)", nameEn: "Blank Catalog Mode (0 Owned)", mtime: "", path: "demo://empty" });
+          }
+          saves.value = [entryMeta, ...filtered];
+
+          isDiagReplay.value = false;
+          diagReplayMeta.value = null;
+          lastDiagError.value = "";
+          isDemoMode.value = false;
+          isLocalBrowserSave.value = true;
+          pendingNewSave.value = null;
+          currentSave.value = parsed;
+          thumbUrl.value = thumbDataUrl;
+          selectedSavePath.value = vPath;
+          diffPathB.value = vPath;
+          const otherPath = saves.value.find(s => s && s.path && s.path !== vPath && s.path !== "demo://empty");
+          if (otherPath) diffPathA.value = otherPath.path;
+
+          const secStr = ((Number(res.elapsedMs || 0)) / 1000).toFixed(1);
+          message.success(t("toastWasmParsed", "已直读本地存档「{name}」（纯本地处理，耗时 {sec}s）", { name: parsed.saveName || fname, sec: secStr }), { duration: 3500 });
+        } catch (err) {
+          const msg = (err && err.message) ? err.message : String(err);
+          lastDiagError.value = t("errParseFailed", "解析存档失败") + ": " + msg;
+          message.error(t("toastParseErr", "解析存档失败: " + msg, { err: msg }), { duration: 5000 });
+        } finally {
+          wasmLoading.value = false;
+          wasmProgressText.value = "";
         }
       }
 
@@ -11411,7 +11707,22 @@
       }
 
       function onSelectSave(val) {
+        if (val && typeof val === "string" && val.startsWith("wasm://")) {
+          const hit = localBrowserSavesMap.get(val);
+          if (hit && hit.parsed) {
+            isDiagReplay.value = false;
+            diagReplayMeta.value = null;
+            isDemoMode.value = false;
+            isLocalBrowserSave.value = true;
+            currentSave.value = hit.parsed;
+            thumbUrl.value = hit.thumbDataUrl || "";
+            if (isLive.value) isFollowingLatest.value = false;
+            message.success(t("toastWasmSwitched", "已切换至本机存档「{name}」", { name: hit.parsed.saveName || "" }));
+            return;
+          }
+        }
         if (isLive.value) {
+          isLocalBrowserSave.value = false;
           isFollowingLatest.value = !!(saves.value.length > 0 && val === saves.value[0].path);
           if (isFollowingLatest.value) {
             pendingNewSave.value = null;
@@ -11427,6 +11738,7 @@
           currentSave.value = null;
           thumbUrl.value = "";
           isDemoMode.value = false;
+          isLocalBrowserSave.value = false;
           message.info(t("toastBlankMode", "已切换至纯图鉴空白模式"));
           return;
         }
@@ -11436,7 +11748,7 @@
           message.success(t("toastDemoLoaded", "已切换至示例荣誉存档"));
           return;
         }
-        message.warning(t("toastOfflineSingleSave", "离线快照模式仅含单存档，请运行「启动存档工作台.bat」自由切换全部存档"));
+        message.warning(t("toastOfflineSingleSave", "离线模式下可随时拖入多个 .lsv 存档对比或切换"));
       }
 
       async function refreshSaves() {
@@ -11478,13 +11790,64 @@
         }
       }
 
-      async function runDiff() {
-        if (!isLive.value) {
-          message.warning(t("toastDiffNeedLocal", "存档对比需运行「启动存档工作台.bat」开启本地服务"));
-          return;
+      function resolveInMemorySaveByPath(p) {
+        if (!p || p === "demo://empty") return null;
+        if (localBrowserSavesMap.has(p)) return localBrowserSavesMap.get(p).parsed;
+        const snap = window.__BG3_SNAPSHOT__ || window.__BG3_DEMO_SNAPSHOT__;
+        if (snap && snap.current && Array.isArray(snap.saves) && snap.saves[0] && snap.saves[0].path === p) {
+          return snap.current;
         }
+        if (currentSave.value && selectedSavePath.value === p) return currentSave.value;
+        return null;
+      }
+
+      function computeClientSaveDiff(a, b) {
+        const aQuests = Array.isArray(a.quests) ? a.quests : [];
+        const bQuests = Array.isArray(b.quests) ? b.quests : [];
+        const aComp = new Set(aQuests.filter(q => q.status === "completed").map(q => q.id));
+        const newCompletedQuests = bQuests.filter(q => q.status === "completed" && !aComp.has(q.id));
+        const aQMap = new Map(aQuests.map(q => [q.id, q]));
+        const progressedQuests = [];
+        for (const q of bQuests) {
+          const prev = aQMap.get(q.id);
+          if (!prev) {
+            progressedQuests.push({ id: q.id, title: q.title, titleEn: q.titleEn, type: "new_quest", step: q.currentStep, desc: q.currentDesc, descEn: q.currentDescEn });
+          } else if (prev.currentStep !== q.currentStep || (prev.steps || []).length !== (q.steps || []).length) {
+            progressedQuests.push({ id: q.id, title: q.title, titleEn: q.titleEn, type: "updated", prevStep: prev.currentStep, step: q.currentStep, desc: q.currentDesc, descEn: q.currentDescEn });
+          }
+        }
+        const aItemCounts = new Map();
+        for (const it of (a.ownedItems || [])) aItemCounts.set(it.stats, (aItemCounts.get(it.stats) || 0) + 1);
+        const bItemCounts = new Map();
+        const newItems = [];
+        for (const it of (b.ownedItems || [])) {
+          const nextCnt = (bItemCounts.get(it.stats) || 0) + 1;
+          bItemCounts.set(it.stats, nextCnt);
+          if (nextCnt > (aItemCounts.get(it.stats) || 0)) newItems.push(it);
+        }
+        const aWps = new Set(a.waypoints || []);
+        const newWaypoints = (b.waypoints || []).filter(w => !aWps.has(w));
+        return {
+          ok: true,
+          aName: a.saveName, aNameEn: a.saveNameEn, aTime: a.saveTime,
+          bName: b.saveName, bNameEn: b.saveNameEn, bTime: b.saveTime,
+          newCompletedQuests, progressedQuests, newItems, newWaypoints
+        };
+      }
+
+      async function runDiff() {
         if (!diffPathA.value || !diffPathB.value) {
           message.warning(t("toastDiffNeedTwo", "请选择两个存档进行对比"));
+          return;
+        }
+        const memA = resolveInMemorySaveByPath(diffPathA.value);
+        const memB = resolveInMemorySaveByPath(diffPathB.value);
+        if (memA && memB) {
+          diffResult.value = computeClientSaveDiff(memA, memB);
+          return;
+        }
+        if (!isLive.value) {
+          message.warning(t("toastDiffNeedLocal", "请先先后拖入两个 .lsv 存档，或运行 Windows 版开启全存档库对比"));
           return;
         }
         diffLoading.value = true;
@@ -14605,6 +14968,7 @@
           }
           isDiagReplay.value = true;
           isDemoMode.value = false;
+          isLocalBrowserSave.value = false;
           diagReplayMeta.value = {
             version: parsed.app && parsed.app.version,
             exportedAt: parsed.exportedAt,
@@ -15471,7 +15835,45 @@
         return out;
       });
 
+      function isFileDragEvent(e) {
+        const dt = e && e.dataTransfer;
+        if (!dt || !dt.types) return false;
+        return Array.from(dt.types).includes("Files");
+      }
+      function onWindowDragEnter(e) {
+        if (!isFileDragEvent(e)) return;
+        e.preventDefault();
+        dragDepth++;
+        dragOverlayActive.value = true;
+      }
+      function onWindowDragOver(e) {
+        if (!isFileDragEvent(e)) return;
+        e.preventDefault();
+        if (e.dataTransfer) e.dataTransfer.dropEffect = "copy";
+        dragOverlayActive.value = true;
+      }
+      function onWindowDragLeave(e) {
+        if (!dragOverlayActive.value) return;
+        e.preventDefault();
+        dragDepth = Math.max(0, dragDepth - 1);
+        if (dragDepth === 0) dragOverlayActive.value = false;
+      }
+      async function onWindowDrop(e) {
+        if (!isFileDragEvent(e)) return;
+        e.preventDefault();
+        dragDepth = 0;
+        dragOverlayActive.value = false;
+        const files = e.dataTransfer && e.dataTransfer.files;
+        if (files && files.length > 0) {
+          await parseLocalLsvFile(files[0]);
+        }
+      }
+
       onMounted(async () => {
+        window.addEventListener("dragenter", onWindowDragEnter);
+        window.addEventListener("dragover", onWindowDragOver);
+        window.addEventListener("dragleave", onWindowDragLeave);
+        window.addEventListener("drop", onWindowDrop);
         if (!achDb.value && location.protocol.startsWith("http")) {
           try {
             const ar = await fetch("data/achievements.json");
@@ -15583,6 +15985,11 @@
 
       onUnmounted(() => {
         if (watchTimer) { clearInterval(watchTimer); watchTimer = null; }
+        if (wasmWorker) { try { wasmWorker.terminate(); } catch {} wasmWorker = null; }
+        window.removeEventListener("dragenter", onWindowDragEnter);
+        window.removeEventListener("dragover", onWindowDragOver);
+        window.removeEventListener("dragleave", onWindowDragLeave);
+        window.removeEventListener("drop", onWindowDrop);
         window.removeEventListener("resize", onViewportResize);
         window.removeEventListener("scroll", hideSpellTip, true);
         window.removeEventListener("click", handleGlobalTipClick);
@@ -15876,7 +16283,9 @@
         lang, setLang, toggleLang, langDropdownOptions, onSelectLang, t, LAct, LSlot, LRarity, LRegion, LTag, getTagTone, LVendor, LClass, LClassCombo, LOwner, LElixir, LPermaStatus, LItemName, LItemMeta, LSpell, LMap, LRouteTag, LSaveType, LMemberName, DEFAULT_MEMBER_EN,
         LQuestGuide, LQuestDisplay, LPermaBonus, LMilestone, LBossTip, LFatalChoice, LGate, LTeamPreset, LPermaMeta, LBuild, LStoryComp, LStoryNight, LCompThresh, LApprovalTier, LRomanceLabel, LActiveCamp, LCampSlot, LAchTrack, LAchStep, LAchAudit, LAchChall, LMat, LTieflingRow, LEvidence,
         isLightTheme, toggleTheme,
-        isMobile, isDemoMode, hasStaticDemo, toggleStaticSaveMode,
+        isMobile, isDemoMode, isLocalBrowserSave, hasStaticDemo, toggleStaticSaveMode,
+        localLsvFileRef, wasmLoading, wasmProgressText, dragOverlayActive, showSavePathHelper, savePathsList,
+        copySavePath, triggerLocalLsvPicker, onSelectLocalLsvFile,
         isDiagReplay, diagReplayMeta, lastDiagError, importDiagFileRef,
         exportDiagnosticBundle, triggerImportDiag, onImportDiagFile, exitDiagReplay,
         LOADOUT_SLOTS, getVisibleMemberSlots, getVisibleMatrixSlots, isStageCustomized, getInheritSourceStage, getStageShortLabel, hasMultiActCustomStages, inheritMemberStage, resetMemberStageToPreset,

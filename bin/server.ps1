@@ -188,7 +188,7 @@ function Get-LatestSaveWatchState {
                         $buf = New-Object char[] 512
                         $nRead = $sr.Read($buf, 0, 512)
                         $head = -join $buf[0..([Math]::Max(0, $nRead - 1))]
-                        if ($head -match '"schemaVersion"\s*:\s*(\d+)' -and [int]$Matches[1] -ge 24) {
+                        if ($head -match '"schemaVersion"\s*:\s*(\d+)' -and [int]$Matches[1] -ge 25) {
                             $cached = $true
                         }
                     } finally { $sr.Dispose() }
@@ -544,6 +544,24 @@ try {
                     $ext = [System.IO.Path]::GetExtension($vFile).ToLowerInvariant()
                     $ct = if ($ext -eq ".css") { "text/css; charset=utf-8" } elseif ($ext -eq ".js") { "application/javascript; charset=utf-8" } else { "application/octet-stream" }
                     $bytes = [System.IO.File]::ReadAllBytes($vFile)
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType $ct -Bytes $bytes
+                } else {
+                    Send-Response -Ctx $ctx -StatusCode 404 -ContentType "text/plain" -Bytes ($Utf8NoBom.GetBytes("Not found"))
+                }
+            }
+            elseif ($path -match '^/wasm/([A-Za-z0-9_./-]+)$') {
+                $relWasm = ($Matches[1] -replace '/', '\')
+                $wFile = Join-Path (Join-Path $RootDir "wasm") $relWasm
+                if (-not $relWasm.Contains('..') -and (Test-Path $wFile)) {
+                    $ext = [System.IO.Path]::GetExtension($wFile).ToLowerInvariant()
+                    $ct = switch ($ext) {
+                        ".js"   { "application/javascript; charset=utf-8" }
+                        ".mjs"  { "application/javascript; charset=utf-8" }
+                        ".json" { "application/json; charset=utf-8" }
+                        ".wasm" { "application/wasm" }
+                        default { "application/octet-stream" }
+                    }
+                    $bytes = [System.IO.File]::ReadAllBytes($wFile)
                     Send-Response -Ctx $ctx -StatusCode 200 -ContentType $ct -Bytes $bytes
                 } else {
                     Send-Response -Ctx $ctx -StatusCode 404 -ContentType "text/plain" -Bytes ($Utf8NoBom.GetBytes("Not found"))

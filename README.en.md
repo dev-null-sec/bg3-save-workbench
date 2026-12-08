@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v2.9.0-C9A45C?style=flat-square" alt="Release v2.9.0" />
+    <img src="https://img.shields.io/badge/Release-v2.10.0-C9A45C?style=flat-square" alt="Release v2.10.0" />
   </a>
   <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
@@ -28,7 +28,7 @@
 </p>
 
 <p>
-  <a href="https://dev-null-sec.github.io/bg3-save-workbench/"><strong>🌐 Launch Web App (No Install)</strong></a>
+  <a href="https://dev-null-sec.github.io/bg3-save-workbench/"><strong>🌐 Launch Web App (Mac / Linux / Steam Deck Drop-In)</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest"><strong>💻 GitHub Release (Windows)</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -107,9 +107,10 @@ Wikis and community guides are invaluable for looking up full game mechanics; du
 
 ## 🚀 Quick Start
 
-### Option 1: Web Edition (Zero Install — Desktop / Tablet / Mobile)
-1. Open the **[Online Companion](https://dev-null-sec.github.io/bg3-save-workbench/)** (or open `index.html` locally).
-2. Switch freely between the built-in anonymized Honour Mode save and blank planning mode, and toggle **EN / 中文** anytime in the top-right dropdown.
+### Option 1: Web Edition (Zero Install — Mac / Linux / Steam Deck / Windows)
+1. Open the **[Online Companion](https://dev-null-sec.github.io/bg3-save-workbench/)**.
+2. **Direct Browser `.lsv` Save Inspection**: Mac, Linux, Steam Deck, and Windows players can click **Open .lsv Save** or drag & drop any local `.lsv` save onto the page to run a full run audit locally inside the browser (zero server upload), complete with one-click Mac `⌘ + Shift + G` / SteamOS save folder path helpers and **multiplayer Co-op** support for custom heroes & multiple Traveller's Chests. Drop multiple saves in one session to switch or diff them anytime.
+3. You can also explore the built-in sample Honour Mode save or Blank Catalog Mode and toggle **EN / 中文** in the top-right dropdown.
 
 ### Option 2: Windows Local Save Reader (Live `.lsv` Inspection + In-App Auto-Updates)
 1. **Prerequisite**: Install the **[.NET 8 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)** (or run in PowerShell):

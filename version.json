@@ -1,22 +1,30 @@
 {
-    "version":  "2.9.0",
-    "tag":  "v2.9.0",
+    "version":  "2.10.0",
+    "tag":  "v2.10.0",
     "releasedAt":  "2026-12-08",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "自定义构筑四幕分阶段配装 \u0026 手弩副手/双手隐藏动态槽位",
-    "titleEn":  "Per-Act Custom Builds \u0026 Dynamic Hand Crossbow / 2H Slots in Build Planner",
+    "title":  "跨平台网页直读本地存档（Mac / Linux / Steam Deck） \u0026 联机多人存档识别",
+    "titleEn":  "Cross-Platform Browser .lsv Save Reader (Mac / Linux / Steam Deck) \u0026 Co-op Support",
     "highlights":  [
-                       "BD 规划器新增「副手手弩」动态槽位并在近战手持双手武器时自动隐藏「副手/盾」：远程装上引火者、从未射失、地狱火手弩或 +1/+2 手弩后自动浮现副手手弩槽并联动剑舞诗弓/幽影刺客第 2 幕预设，切换非手弩远程时自动清空收起；顶部总槽位数与 4 人海报导出同步按实际可见槽位动态统计。",
-                       "BD 规划器支持「自定义构筑」与「预设微调」按第一幕 / 第 1.5 幕 / 第二幕 / 第三幕分别独立保存配装：自定义角色切到未配过的新幕默认保持空槽，并可用卡片内「继承上一幕配装」一键复制后微调；同时打通自定义构筑的四幕对照弹窗与 4 幕成长路线海报 PNG 导出。"
+                       "网页端支持直接选择或拖拽本地 .lsv 存档开展全套体检（Mac / Linux / Steam Deck / Windows 均可零安装使用）：只在导入存档时按需加载本地解析引擎与图鉴字典，全程在浏览器本地完成计算且绝不上传存档，并附带 Mac 访达（⌘ + Shift + G）及 SteamOS 默认存档路径一键复制；连续拖入多个存档可在顶部下拉框即时切换或运行存档对比。",
+                       "联机多人存档与统一解析体验升级：自动提取并还原联机队伍中多位自建角色的自定义名字（重名或未命名自动编号为 #1 / #2），多人营地存在多口旅人箱时自动标注「营地旅人箱 #1 / #2」以防库存归属混淆，且装备穿戴状态按角色实体精准匹配；Windows 本地版同步切换至同一高速内核，单档首次解析耗时降至约 2～3 秒。"
                    ],
     "highlightsEn":  [
-                         "Added a dynamic Off-Hand Crossbow slot in the Build Planner when a Hand Crossbow (Firestoker, Hellfire Hand Crossbow, Ne\u0027er Misser, +1/+2) is held in the Ranged slot, and automatically hid the Melee Off-Hand / Shield row whenever a 2-handed weapon is equipped in Main Hand; switching away from a Hand Crossbow auto-clears Off-Hand Crossbow, and Swords Bard Archer / Gloom Assassin Act 2 presets as well as banner slot totals and 4-hero posters adapt dynamically.",
-                         "Added independent Per-Act gear storage across Act 1, Act 1.5, Act 2, and Act 3 for Custom Builds and manually tweaked Preset Builds: custom heroes keep unconfigured acts empty and offer a one-click Copy Gear button to inherit from an earlier act, manually tuned preset stages preserve their edits across stage switches with a Reset Stage toggle, and multi-act Custom Builds now support both the interactive 4-Stage Chart modal and 4-Stage Matrix Poster PNG export."
+                         "Direct In-Browser .lsv Save Inspection (Mac / Linux / Steam Deck / Windows): Click \"Open .lsv Save\" or drag \u0026 drop any local .lsv file onto the web page to run a full run audit locally with zero installation and zero server upload (the browser parser loads on demand only when a save is opened), complete with one-click macOS Finder (Cmd+Shift+G) / SteamOS save path helpers and in-memory switching/diffing across multiple dropped saves.",
+                         "Multiplayer Co-op \u0026 Faster Unified Parser: Restores custom character names for Co-op custom party members (with automatic #1 / #2 fallback numbering), labels multiple Camp Traveller\u0027s Chests separately (Traveller\u0027s Chest #1 / #2 (Camp)), binds equipped slot detection per character entity to avoid cross-player collisions, and speeds up Windows save parsing to ~2-3s per save."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.9.0",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.9.0/bg3-save-workbench-v2.9.0-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.10.0",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.10.0/bg3-save-workbench-v2.10.0-win.zip",
     "history":  [
+                    {
+                        "version":  "2.10.0",
+                        "date":  "2026-12-08",
+                        "title":  "跨平台网页直读本地存档（Mac / Linux / Steam Deck） \u0026 联机多人存档识别",
+                        "titleEn":  "Cross-Platform Browser .lsv Save Reader (Mac / Linux / Steam Deck) \u0026 Co-op Support",
+                        "summary":  "网页端支持 Mac/Linux/Steam Deck/Win 直接拖入 .lsv 纯本地体检（含路径指引与多档对比）；修复联机多人自建角色与多旅人箱混叠并提速解析。",
+                        "summaryEn":  "Added in-browser .lsv save drop-in parsing for Mac/Linux/Steam Deck/Windows with path helpers and multi-save diff, fixed Co-op custom heroes \u0026 multi-chest labelling, and sped up Windows parsing."
+                    },
                     {
                         "version":  "2.9.0",
                         "date":  "2026-12-08",
@@ -389,28 +397,48 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  906320,
-                      "sha256":  "2053e362071632299e39d66be4cb9f2da5ea130bce3cc975389afa8f42f11426"
+                      "size":  927083,
+                      "sha256":  "7009471aaf22900de013a6e035e26d86f76b42eb671e5f8d747bd9f2af7c9720"
                   },
                   {
                       "path":  "README.md",
-                      "size":  17080,
-                      "sha256":  "309cf7591eb5b8f8201d153fd79200ddeea7bdbd1bdd9a49d95483595b206d04"
+                      "size":  17516,
+                      "sha256":  "fb5880ac8170a1d0dde1d80d9fb38244c4a7bd844073b4bca6c2713556dc979d"
                   },
                   {
                       "path":  "README.en.md",
-                      "size":  16249,
-                      "sha256":  "41d25f8d890dacf0ac553bf53c4d227f2d0f7a9a636a49b0c83862e374b0447a"
+                      "size":  16709,
+                      "sha256":  "c54bfcbf96fe68865fccffa48414465074da9c161ecefc12248fd6c495951863"
+                  },
+                  {
+                      "path":  "bin/Bg3SaveCore.dll",
+                      "size":  134144,
+                      "sha256":  "1a79d9c473fab43fca3732ab7feb6fd02b4ff9638ba0d1924470080eea20d840"
+                  },
+                  {
+                      "path":  "bin/Bg3SaveTool.dll",
+                      "size":  10752,
+                      "sha256":  "95cc24a66820a56a35283d7ecb0bc51d09a8758eba7bb5e7a3a949fb2f1d120f"
+                  },
+                  {
+                      "path":  "bin/Bg3SaveTool.deps.json",
+                      "size":  3944,
+                      "sha256":  "298943698532b6bf18666e35b73928433e3221bd55034e94222d2961b9713a5f"
+                  },
+                  {
+                      "path":  "bin/Bg3SaveTool.runtimeconfig.json",
+                      "size":  328,
+                      "sha256":  "97c9700542b659150b230c3578b29530fd76ab01ec66a92cd16945e0245713df"
                   },
                   {
                       "path":  "bin/parse_save.ps1",
-                      "size":  115258,
-                      "sha256":  "3a050f12201615afd0ccb83502f5ca94350fa5ffe4792abb76203450225b0922"
+                      "size":  115539,
+                      "sha256":  "532b5b0db6b691bdea7d9c85f654e83c6b6070ee334648515ce17e27f9ced3dd"
                   },
                   {
                       "path":  "bin/server.ps1",
-                      "size":  53231,
-                      "sha256":  "b25ac6920948f9e76b6c4ca387a09f2c0e13b0b088a69b3214654181640b9f3a"
+                      "size":  54336,
+                      "sha256":  "1dc4b16cba97b58c9bccb888a8dc5d59cc75dada808b6f7f1c568ec3f53ddca2"
                   },
                   {
                       "path":  "data/achievements.js",
@@ -459,13 +487,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  1434339,
-                      "sha256":  "5cecd3271d66eb32960626a69b4bc56c6d4cf0a82dcc2ad200f9b02ab14d28b2"
+                      "size":  687521,
+                      "sha256":  "a83a8ec8e0e3c3ce46d9131e403b07c9632f4b3204e1fcfc2421dd426dd8163b"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  1434313,
-                      "sha256":  "4366347790d20362ed49e994368935f84f2e4e413a898a45c34c1cbc865234b7"
+                      "size":  801933,
+                      "sha256":  "3fc404ae0d47150d82b56334228d4e2d79760bed682d11f2bf520e22c2a12259"
                   },
                   {
                       "path":  "data/item_catalog.json",

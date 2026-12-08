@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v2.9.0-C9A45C?style=flat-square" alt="Release v2.9.0" />
+    <img src="https://img.shields.io/badge/Release-v2.10.0-C9A45C?style=flat-square" alt="Release v2.10.0" />
   </a>
   <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
@@ -28,7 +28,7 @@
 </p>
 
 <p>
-  <a href="https://dev-null-sec.github.io/bg3-save-workbench/"><strong>🌐 在线体验（免安装演示版）</strong></a>
+  <a href="https://dev-null-sec.github.io/bg3-save-workbench/"><strong>🌐 在线网页版（Mac / Linux / Steam Deck 直接拖入存档）</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest"><strong>💻 GitHub 下载 Windows 版</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -107,9 +107,10 @@
 
 ## 🚀 快速开始
 
-### 方式一：纯网页版（零安装 · 手机 / 平板 / 浏览器即开即用）
-1. 直接访问 **[在线工作台](https://dev-null-sec.github.io/bg3-save-workbench/)**（或下载代码后本地双击 `index.html`）。
-2. 可使用内置脱敏荣誉模式示例存档预览，或在顶部切换「空白图鉴规划模式」与右上角 `🌐 语言下拉菜单`（简体中文 / English）。
+### 方式一：纯网页版（零安装 · Mac / Linux / Steam Deck / 手机即开即用）
+1. 直接访问 **[在线工作台](https://dev-null-sec.github.io/bg3-save-workbench/)**。
+2. **Mac / Linux / Steam Deck / Windows 均可直接本地读档**：点击顶部**「导入 .lsv 存档」**或把本地 `.lsv` 存档直接拖进浏览器窗口，页面会在你自己的电脑内原地完成全部体检（不上传服务器），并内置 Mac `⌘ + Shift + G` / Steam Deck 默认路径一键复制；支持**多人联机存档**区分自建角色与多口旅人箱，连续拖入多个存档还可随时切换或对比差异。
+3. 也可先用内置示例存档体验，或切到「空白图鉴规划模式」搭配右上角 `🌐 语言下拉菜单`（简体中文 / English）手动勾选与配装。
 
 ### 方式二：Windows 本地读档版（解析本机 `.lsv` 存档 + 一键在线热更新）
 1. **准备环境**：确保系统已安装 **[.NET 8 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)**（或直接在终端运行）：

@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Bg3SaveWasm</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <WasmEnableThreads>false</WasmEnableThreads>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <CompressionEnabled>false</CompressionEnabled>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Bg3SaveCore\Bg3SaveCore.csproj" />
+    <Reference Include="LSLib">
+      <HintPath>$(MSBuildThisFileDirectory)..\LSLib.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Compression.LZ4">
+      <HintPath>$(MSBuildThisFileDirectory)..\K4os.Compression.LZ4.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Compression.LZ4.Streams">
+      <HintPath>$(MSBuildThisFileDirectory)..\K4os.Compression.LZ4.Streams.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Hash.xxHash">
+      <HintPath>$(MSBuildThisFileDirectory)..\K4os.Hash.xxHash.dll</HintPath>
+    </Reference>
+    <Reference Include="LZ4">
+      <HintPath>$(MSBuildThisFileDirectory)..\LZ4.dll</HintPath>
+    </Reference>
+    <Reference Include="LZ4pn">
+      <HintPath>$(MSBuildThisFileDirectory)..\LZ4pn.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(MSBuildThisFileDirectory)..\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="SharpCompress">
+      <HintPath>$(MSBuildThisFileDirectory)..\SharpCompress.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Hashing">
+      <HintPath>$(MSBuildThisFileDirectory)..\System.IO.Hashing.dll</HintPath>
+    </Reference>
+    <Reference Include="ZstdSharp">
+      <HintPath>$(MSBuildThisFileDirectory)..\ZstdSharp.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

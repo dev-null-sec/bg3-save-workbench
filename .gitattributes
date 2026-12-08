@@ -7,3 +7,4 @@
 *.jpg binary
 *.png binary
 *.dll binary
+wasm/_framework/* binary

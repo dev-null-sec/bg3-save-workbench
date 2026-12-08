@@ -1112,7 +1112,7 @@ function Parse-SingleSave {
     if ((-not $ForceParse) -and (Test-Path $parsedJsonPath)) {
         try {
             $cachedObj = [System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json
-            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 24) {
+            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 25) {
                 return $cachedObj
             }
         } catch {}
@@ -1122,7 +1122,7 @@ function Parse-SingleSave {
     $toolOut = @()
     $toolExit = 0
     if (Test-Path $SaveToolExe) {
-        $toolOut = & $SaveToolExe full $LsvFile $workDir 2>&1
+        $toolOut = & $SaveToolExe parse $LsvFile $workDir $DataDir 2>&1
         $toolExit = $LASTEXITCODE
     } else {
         $dotnetBin = $null
@@ -1136,7 +1136,7 @@ function Parse-SingleSave {
         if (-not $dotnetBin) {
             throw "未检测到 .NET 8 运行时（未找到 dotnet 命令），请执行：winget install Microsoft.DotNet.Runtime.8 （或安装 .NET 8.0 Desktop Runtime x64），安装完成后关闭黑框并重新启动工作台。"
         }
-        $toolOut = & $dotnetBin exec --roll-forward LatestMajor $SaveToolDll full $LsvFile $workDir 2>&1
+        $toolOut = & $dotnetBin exec --roll-forward LatestMajor $SaveToolDll parse $LsvFile $workDir $DataDir 2>&1
         $toolExit = $LASTEXITCODE
     }
     if ($toolExit -ne 0) {
@@ -1147,6 +1147,15 @@ function Parse-SingleSave {
         $detailTail = if ($toolText) { " — $toolText" } else { "" }
         throw "Bg3SaveTool 解析失败 (exit code $toolExit)$detailTail"
     }
+
+    return ([System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json)
+}
+
+function Parse-SingleSaveLegacyFallback {
+    param([string]$LsvFile)
+    $fi = Get-Item $LsvFile
+    $key = Get-CacheKey $fi
+    $workDir = Join-Path $CacheDir $key
 
     $dict = Get-GameDict
     $guide = Get-GuideChecklist
