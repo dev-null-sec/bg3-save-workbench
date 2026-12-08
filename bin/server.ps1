@@ -254,15 +254,27 @@ function Send-Response {
         [System.Net.HttpListenerContext]$Ctx,
         [int]$StatusCode = 200,
         [string]$ContentType = "application/json; charset=utf-8",
-        [byte[]]$Bytes
+        [byte[]]$Bytes,
+        [string]$CacheControl = "no-store",
+        [hashtable]$ExtraHeaders = $null
     )
+    if ($null -eq $Bytes) { $Bytes = [byte[]]@() }
     $resp = $Ctx.Response
     $resp.StatusCode = $StatusCode
     $resp.ContentType = $ContentType
-    $resp.Headers.Add("Cache-Control", "no-store")
+    $resp.Headers.Add("Cache-Control", $CacheControl)
     $resp.Headers.Add("Access-Control-Allow-Origin", "*")
+    if ($ExtraHeaders) {
+        foreach ($hk in $ExtraHeaders.Keys) {
+            $resp.Headers.Add($hk, [string]$ExtraHeaders[$hk])
+        }
+    }
     $resp.ContentLength64 = $Bytes.Length
-    $resp.OutputStream.Write($Bytes, 0, $Bytes.Length)
+    # HEAD requests must not carry a response body; writing to OutputStream throws ProtocolViolationException in HttpListener.
+    if ($Ctx.Request.HttpMethod -ne "HEAD" -and $Bytes.Length -gt 0) {
+        try { $resp.OutputStream.Write($Bytes, 0, $Bytes.Length) }
+        catch [System.Net.ProtocolViolationException] { }
+    }
     $resp.OutputStream.Close()
 }
 
@@ -300,7 +312,7 @@ try {
                 $resp = $ctx.Response
                 $resp.StatusCode = 204
                 $resp.Headers.Add("Access-Control-Allow-Origin", "*")
-                $resp.Headers.Add("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+                $resp.Headers.Add("Access-Control-Allow-Methods", "GET, HEAD, POST, OPTIONS")
                 $resp.Headers.Add("Access-Control-Allow-Headers", "Content-Type")
                 $resp.Close()
                 continue
@@ -486,14 +498,7 @@ try {
                 $mPath = Join-Path (Join-Path $RootDir "data\maps") $Matches[1]
                 if (Test-Path $mPath) {
                     $bytes = [System.IO.File]::ReadAllBytes($mPath)
-                    $resp = $ctx.Response
-                    $resp.StatusCode = 200
-                    $resp.ContentType = "image/jpeg"
-                    $resp.Headers.Add("Cache-Control", "public, max-age=86400")
-                    $resp.Headers.Add("Access-Control-Allow-Origin", "*")
-                    $resp.ContentLength64 = $bytes.Length
-                    $resp.OutputStream.Write($bytes, 0, $bytes.Length)
-                    $resp.OutputStream.Close()
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType "image/jpeg" -Bytes $bytes -CacheControl "public, max-age=86400"
                 } else {
                     Send-Response -Ctx $ctx -StatusCode 404 -ContentType "text/plain" -Bytes ($Utf8NoBom.GetBytes("Not Found"))
                 }
@@ -502,14 +507,7 @@ try {
                 $imgPath = Join-Path $RootDir "data\items_sprite.jpg"
                 if (Test-Path $imgPath) {
                     $bytes = [System.IO.File]::ReadAllBytes($imgPath)
-                    $resp = $ctx.Response
-                    $resp.StatusCode = 200
-                    $resp.ContentType = "image/jpeg"
-                    $resp.Headers.Add("Cache-Control", "public, max-age=86400")
-                    $resp.Headers.Add("Access-Control-Allow-Origin", "*")
-                    $resp.ContentLength64 = $bytes.Length
-                    $resp.OutputStream.Write($bytes, 0, $bytes.Length)
-                    $resp.OutputStream.Close()
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType "image/jpeg" -Bytes $bytes -CacheControl "public, max-age=86400"
                 } else {
                     Send-Response -Ctx $ctx -StatusCode 404 -ContentType "text/plain" -Bytes ($Utf8NoBom.GetBytes("Not Found"))
                 }
@@ -690,14 +688,8 @@ try {
                     continue
                 }
                 $bytes = [System.IO.File]::ReadAllBytes($allowedEntry.path)
-                $resp = $ctx.Response
-                $resp.StatusCode = 200
-                $resp.ContentType = "application/octet-stream"
-                $resp.Headers.Add("Cache-Control", "no-store")
-                $resp.Headers.Add("X-Save-Name", [Uri]::EscapeDataString([System.IO.Path]::GetFileName($allowedEntry.path)))
-                $resp.ContentLength64 = $bytes.Length
-                $resp.OutputStream.Write($bytes, 0, $bytes.Length)
-                $resp.OutputStream.Close()
+                $safeName = [Uri]::EscapeDataString([System.IO.Path]::GetFileName($allowedEntry.path))
+                Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/octet-stream" -Bytes $bytes -ExtraHeaders @{ "X-Save-Name" = $safeName }
             }
             elseif ($path -eq "/api/thumb") {
                 $key = $qp["key"]

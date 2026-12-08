@@ -1,24 +1,28 @@
 {
-    "version":  "2.10.2",
-    "tag":  "v2.10.2",
+    "version":  "2.10.3",
+    "tag":  "v2.10.3",
     "releasedAt":  "2026-12-08",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "修复 Windows 本地版内置解析引擎加载失败并支持未装 .NET 8 自动兜底（#9）",
-    "titleEn":  "Bundle Browser Parser in Windows Releases \u0026 Auto-Fallback Without .NET 8 (#9)",
+    "title":  "修复本地服务 HEAD 请求导致控制台持续红字刷屏报错（#10）",
+    "titleEn":  "Fix Local Server Console Spam on HTTP HEAD Requests (#10)",
     "highlights":  [
-                       "修复 Windows 本地版点击「导入 .lsv 存档」报「浏览器解析引擎加载失败」的问题（#9）：现已将浏览器内置解析组件打入 Windows 整合包与在线更新清单，此前通过旧版在线更新升级的用户在首次使用或检查更新时也会自动校验补齐缺失组件。",
-                       "新增未安装 .NET 8 运行时的自动兜底读取：本地服务检测到电脑未装 .NET 8 运行时时，会自动切换内置浏览器引擎直接读取当前选中的存档（含多档对比），不用先装运行库也能开箱体验。",
-                       "修复顶部工具栏与自动跟进状态显示问题：消除实时服务刚连上时工具栏偶现多个重复「F5 自动跟进 / 同步新档中...」按钮的情况，同时修正引擎报错捕获与无感重试防呆。"
+                       "修复本地服务收到 HTTP HEAD 探测请求时控制台持续刷出 \"Bytes to be written to the stream exceed the Content-Length bytes size specified\" 报错的问题（#10）：全路由统一在响应 HEAD 请求时仅返回响应头与长度而不写入正文（同步收口互动地图底图、物品雪碧图与本地存档字节接口），并补充 OPTIONS 对 HEAD 方法的支持。"
                    ],
     "highlightsEn":  [
-                         "Fixed \"In-browser save parser failed to initialize\" in the Windows local edition (#9) by bundling the browser parser components into the Windows ZIP package and online update list (with automatic local integrity repair for users updating from v2.10.0/v2.10.1).",
-                         "Added automatic fallback when .NET 8 Runtime is not installed on Windows: if native parsing fails due to missing .NET 8, the workbench seamlessly loads and audits the selected save using the built-in browser parser.",
-                         "Fixed duplicate F5 Auto-Follow buttons appearing in the header toolbar after connecting to the local server, prevented infinite silent retry loops on parse errors, and improved browser parser failure messages."
+                         "Fixed repeated \"Bytes to be written to the stream exceed the Content-Length bytes size specified\" console errors caused by HTTP HEAD probes (#10): unified all local server routes (including map JPGs, sprite sheet, and save-bytes stream) to omit the response body on HEAD requests while keeping accurate Content-Length headers, and added HEAD to CORS Allow-Methods."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.10.2",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.10.2/bg3-save-workbench-v2.10.2-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.10.3",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.10.3/bg3-save-workbench-v2.10.3-win.zip",
     "history":  [
+                    {
+                        "version":  "2.10.3",
+                        "date":  "2026-12-08",
+                        "title":  "修复本地服务 HEAD 请求导致控制台持续红字刷屏报错（#10）",
+                        "titleEn":  "Fix Local Server Console Spam on HTTP HEAD Requests (#10)",
+                        "summary":  "修复本地服务对 HTTP HEAD 探测请求写入正文导致的控制台红字报错刷屏（#10），并收口全接口统一响应流处理。",
+                        "summaryEn":  "Fixed repeated HttpListener ProtocolViolationException console errors on HTTP HEAD probes (#10) across all server routes."
+                    },
                     {
                         "version":  "2.10.2",
                         "date":  "2026-12-08",
@@ -416,17 +420,17 @@
                   {
                       "path":  "index.html",
                       "size":  932892,
-                      "sha256":  "82d64bee9cd87a93f07b0857c30b0d4e95a82645dc552c333444f954ea52a749"
+                      "sha256":  "a2e8699475979c8b9aca665ca6f2e4c05066608fa1f6c45a1dcb9f303dcefe15"
                   },
                   {
                       "path":  "README.md",
                       "size":  20412,
-                      "sha256":  "f5c57d3aa5f518740943e69d231587b85df1de5657b5687edbfd30675bd7dc69"
+                      "sha256":  "b469a866c7d0d2aa30e1d8786efe28929b6ffc9988337449268af330914cbdc2"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  19293,
-                      "sha256":  "b44e3217b496f0398972ac33a67324945e38225c7812a53aecc733d9e6473482"
+                      "sha256":  "5fca1477a41557d5bd89290f451eb561f2d08ea0ee72e188f3a97343b4aed6dc"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -455,8 +459,8 @@
                   },
                   {
                       "path":  "bin/server.ps1",
-                      "size":  58208,
-                      "sha256":  "2deffde778804efb07a389d95f41365e92efd635fb7040c147a17e5b9b1029c8"
+                      "size":  57884,
+                      "sha256":  "09eff743bc730ed50a6d4bad1320d00b51ee17e74fb65afd52a7e6b926fcd6a7"
                   },
                   {
                       "path":  "data/achievements.js",
