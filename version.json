@@ -1,22 +1,30 @@
 {
-    "version":  "2.10.5",
-    "tag":  "v2.10.5",
+    "version":  "2.10.6",
+    "tag":  "v2.10.6",
     "releasedAt":  "2026-12-08",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "BD 规划「清空」同步重置属性全 8 与全队永久增益分配（#11）",
-    "titleEn":  "Reset Build Planner Stats to 8 \u0026 Unassign Permanent Bonuses on Clear (#11)",
+    "title":  "强化已获取装备视觉区分度与双视图一致性",
+    "titleEn":  "Stronger Owned-Gear Visual Separation \u0026 Vendor Checklist Polish",
     "highlights":  [
-                       "在「智能 BD 规划」点击「清空」时，除清空 4 位角色的流派模板与各幕装备槽位外，现同步将全队唯一永久增益（鬼婆头皮、+2 力量药、死灵书、失落之镜 4 人勾选及布阿尔的祝福）全部取消分配并切换为联动未指派状态（刷新页面保留）。",
-                       "清空后对空白角色点击「改加点/专长」进行自由构筑时，初始六维将从全 8 起步而非填入预设参考属性，并同步修正全 8 至逐步加点过程中的 27 点购校验显示。"
+                       "增强「装备与商人图鉴」与换装弹窗中已获取装备（背包/营地箱已有及手动标拿）的视觉区分：卡片右上角持有标签改为高对比度实心翠绿徽章，恢复整卡绿意底色、加粗 4px 左侧标识条并放大图标绿环与对勾标记。",
+                       "同步统一「按商人采购清单」的出处文字色阶，去除重复金色干扰，在深色与浅色主题下均能一眼分辨已拿与未拿装备。"
                    ],
     "highlightsEn":  [
-                         "Clicking \"Clear\" in the Build Planner now also resets and unassigns all party-wide permanent bonus allocations (Hag\u0027s Hair, Araj +2 Strength Potion, Necromancy of Thay, all 4 Mirror of Loss toggles, and BOOOAL\u0027s Benediction) with reload persistence (#11).",
-                         "Opening \"Customize\" on a cleared/blank hero now initializes all six ability scores at 8 (8/8/8/8/8/8) instead of prefilling template defaults, and fixes 27-point-buy validation while allocating upward from 8."
+                         "Boosted owned-equipment visual contrast across Gear \u0026 Vendors cards and slot picker rows: switched ownership pills to high-contrast solid emerald badges, strengthened the full-card emerald tint and 4px left border, and enlarged the owned icon ring \u0026 checkmark badge.",
+                         "Aligned Vendor Checklist source text color with the Region view so both Dark and Light themes cleanly separate collected vs. missing gear at a glance."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.10.5",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.10.5/bg3-save-workbench-v2.10.5-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.10.6",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.10.6/bg3-save-workbench-v2.10.6-win.zip",
     "history":  [
+                    {
+                        "version":  "2.10.6",
+                        "date":  "2026-12-08",
+                        "title":  "强化已获取装备视觉区分度与双视图一致性",
+                        "titleEn":  "Stronger Owned-Gear Visual Separation \u0026 Vendor Checklist Polish",
+                        "summary":  "强化图鉴与换装弹窗内已获取装备的实心翠绿标签、卡片绿底及图标绿环区分度，并统一商人清单出处文字色阶。",
+                        "summaryEn":  "Upgraded owned-gear contrast with solid emerald pills, tinted cards, and icon check rings, and unified Vendor Checklist source styling."
+                    },
                     {
                         "version":  "2.10.5",
                         "date":  "2026-12-08",
@@ -437,18 +445,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  944714,
-                      "sha256":  "f06d16b46d9f287d9b94ba8c74b56725b23328f4644440614061f45942b81755"
+                      "size":  945788,
+                      "sha256":  "273261c6eab379f3c29b00e3cf4ab779012962bd799e0cc0e610aa8c65ff1c3e"
                   },
                   {
                       "path":  "README.md",
                       "size":  20412,
-                      "sha256":  "2dbdb40e2993944635a32674d9821b17ac659c42a86f609c2ccff41e06d0531b"
+                      "sha256":  "3782f269f78a71f97007328b74937d61adf2b72c5b8b1d912b49aa1ac6ea76b1"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  19293,
-                      "sha256":  "e02b89662b37955468e7a8ba919b9aa1c157781b5e9579352c59076b16674666"
+                      "sha256":  "2303ad556f0bf8f51d0dc350561063cb21745ea8c3b6cd5cb7e83df517e29d36"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
