@@ -1,20 +1,34 @@
 {
-    "version":  "2.10.3",
-    "tag":  "v2.10.3",
+    "version":  "2.10.4",
+    "tag":  "v2.10.4",
     "releasedAt":  "2026-12-08",
     "requiresFullZip":  false,
-    "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "修复本地服务 HEAD 请求导致控制台持续红字刷屏报错（#10）",
-    "titleEn":  "Fix Local Server Console Spam on HTTP HEAD Requests (#10)",
+    "minOnlineUpdateVersion":  "2.4.0",
+    "title":  "新增 14 项特殊功能道具追踪与界面层级降噪",
+    "titleEn":  "Special Utility Items Tracker \u0026 Visual Hierarchy Cleanup",
     "highlights":  [
-                       "修复本地服务收到 HTTP HEAD 探测请求时控制台持续刷出 \"Bytes to be written to the stream exceed the Content-Length bytes size specified\" 报错的问题（#10）：全路由统一在响应 HEAD 请求时仅返回响应头与长度而不写入正文（同步收口互动地图底图、物品雪碧图与本地存档字节接口），并补充 OPTIONS 对 HEAD 方法的支持。"
+                       "在「永久增益 \u0026 避坑」新增第 6 张卡片「特殊功能道具」，单独收录共鸣石、离愁/续缘魔杖、朗普的战争号角、符文火药桶组、铁烧瓶、西凡那斯神像、轻语树花、蜘蛛卵囊、箴言菇、妖精铃铛、召唤魔像铃铛、星蚀蝌蚪等 14 项高价值非穿戴功能物品（不占用原有 568 件装备统计）。",
+                       "支持按幕筛选与剧透护盾过滤，其中共鸣石、朗普的战争号角等 9 项带独立属性标记的道具可读取存档背包与营地箱自动勾出；空模板道具与密封状态下的铁烧瓶支持手动勾选记录。",
+                       "在「装备与商人图鉴」搜索框输入共鸣石、离愁魔杖、铁烧瓶等特殊功能道具名时，顶部会弹出跳转引导条，点击可直接定位到对应条目详情。",
+                       "全面精简卡片彩色徽章与渐变底色噪声，仅将亮色保留给装备稀有度、核心必拿、已持有与高危绝版预警；同时统一加粗区块与卡片标题字重并收紧顶栏及 BD 规划顶部高度，让核心配装与重点提示更突出。"
                    ],
     "highlightsEn":  [
-                         "Fixed repeated \"Bytes to be written to the stream exceed the Content-Length bytes size specified\" console errors caused by HTTP HEAD probes (#10): unified all local server routes (including map JPGs, sprite sheet, and save-bytes stream) to omit the response body on HEAD requests while keeping accurate Content-Length headers, and added HEAD to CORS Allow-Methods."
+                         "Added a 6th KPI card under Perma Buffs \u0026 Tips for 14 high-value non-equipment Special Utility Items (Resonance Stone, Bitter Divorce / Second Marriage, Lump\u0027s War Horn, Runepowder pack, Iron Flask, Idol of Silvanus, Sussur Blossom, Spider Egg Sac, Noblestalk, Feywild Bell, Summon Golem Bell, Astral-Touched Tadpole, Summon Us, Scratch\u0027s Ball) without altering the 568-item gear count.",
+                         "Supports Act filters, Spoiler-Safe mode, and save auto-detection for 9 items carrying distinct save stats IDs; template-only utility items remain manually checkable.",
+                         "Searching special utility names (such as Resonance Stone or Bitter Divorce) inside Gear \u0026 Vendors now shows a one-click redirect alert straight to Special Utility Items.",
+                         "Reduced chromatic noise and strengthened typographic hierarchy across cards: subdued secondary metadata pills and background washes, bolder section/card titles, and tighter top toolbar and Build Planner headers."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.10.3",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.10.3/bg3-save-workbench-v2.10.3-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.10.4",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.10.4/bg3-save-workbench-v2.10.4-win.zip",
     "history":  [
+                    {
+                        "version":  "2.10.4",
+                        "date":  "2026-12-08",
+                        "title":  "新增 14 项特殊功能道具追踪与界面层级降噪",
+                        "titleEn":  "Special Utility Items Tracker \u0026 Visual Hierarchy Cleanup",
+                        "summary":  "新增 14 项特殊功能道具追踪与图鉴搜跳引导，并完成全界面标题加粗与信息降噪优化。",
+                        "summaryEn":  "Added 14 Special Utility Items tracker with catalog search redirect and completed site-wide visual hierarchy \u0026 noise cleanup."
+                    },
                     {
                         "version":  "2.10.3",
                         "date":  "2026-12-08",
@@ -419,18 +433,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  932892,
-                      "sha256":  "a2e8699475979c8b9aca665ca6f2e4c05066608fa1f6c45a1dcb9f303dcefe15"
+                      "size":  944272,
+                      "sha256":  "265416519bfa2c361f7a222f78261af79fca61d558cc1995fe1852e2363ecbf6"
                   },
                   {
                       "path":  "README.md",
                       "size":  20412,
-                      "sha256":  "b469a866c7d0d2aa30e1d8786efe28929b6ffc9988337449268af330914cbdc2"
+                      "sha256":  "5be1a8aeb5e6ba56558d9b487f2fe68931c2cad63ec0390a0608d3dbb5f8db16"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  19293,
-                      "sha256":  "5fca1477a41557d5bd89290f451eb561f2d08ea0ee72e188f3a97343b4aed6dc"
+                      "sha256":  "5dd6eb5c82173b267eafb33ef0d08af6d2cb7d9f06f9d5e16ab30406a7c07ed2"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -499,23 +513,23 @@
                   },
                   {
                       "path":  "data/guide_checklist.js",
-                      "size":  168669,
-                      "sha256":  "91a6321a835434474bfe92817d04954f122b9cf377f08f0596d38aaa3da9b79c"
+                      "size":  189809,
+                      "sha256":  "aa003115fd4286665a0c4dde63a64d6cce97f6e41f30c52538ed61ec27beb886"
                   },
                   {
                       "path":  "data/guide_checklist.json",
-                      "size":  168635,
-                      "sha256":  "3e8c73d48be4046d1efbfdacc4ee6b34c6e5266de837321d31ede3d8613c826d"
+                      "size":  189775,
+                      "sha256":  "d8eb36986d0efbd42095041b8ccb86c3cdc0803d69fe4b9b81130d251f954230"
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  802559,
-                      "sha256":  "ebb3380b5bb291f810c2c15ceb42531eebfa0871159c84855c0a3aa286a8269c"
+                      "size":  811850,
+                      "sha256":  "eabebaad6d0c0bd3df7fbfe385eae11ec59fb6e87c8b4333c38894861adfa427"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  802533,
-                      "sha256":  "95822ee4c7aabeca6d9acb73faa99091e42f83486d3fa2828de5c4f7d3cb2145"
+                      "size":  811824,
+                      "sha256":  "fc74c387af94556f92fc2e39d008a3507bc4aad4c07c45e961c24a91747c4e93"
                   },
                   {
                       "path":  "data/item_catalog.json",

@@ -39,16 +39,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.10.3"></script>
-  <script src="data/guide_checklist.js?v=2.10.3"></script>
-  <script src="data/builds_db.js?v=2.10.3"></script>
-  <script src="data/quest_guides.js?v=2.10.3"></script>
-  <script src="data/achievements.js?v=2.10.3"></script>
-  <script src="data/maps_meta.js?v=2.10.3"></script>
-  <script src="data/story_romance.js?v=2.10.3"></script>
-  <script src="data/i18n_en.js?v=2.10.3"></script>
-  <script src="data/version.js?v=2.10.3"></script>
-  <script src="data/demo_snapshot.js?v=2.10.3"></script>
+  <script src="data/catalog.js?v=2.10.4"></script>
+  <script src="data/guide_checklist.js?v=2.10.4"></script>
+  <script src="data/builds_db.js?v=2.10.4"></script>
+  <script src="data/quest_guides.js?v=2.10.4"></script>
+  <script src="data/achievements.js?v=2.10.4"></script>
+  <script src="data/maps_meta.js?v=2.10.4"></script>
+  <script src="data/story_romance.js?v=2.10.4"></script>
+  <script src="data/i18n_en.js?v=2.10.4"></script>
+  <script src="data/version.js?v=2.10.4"></script>
+  <script src="data/demo_snapshot.js?v=2.10.4"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -163,8 +163,8 @@
       justify-content: center;
     }
     .wb-header-toolbar {
-      margin-top: 10px;
-      padding-top: 10px;
+      margin-top: 8px;
+      padding-top: 8px;
       border-top: 1px dashed rgba(255, 255, 255, 0.08);
     }
     .brand-eyebrow {
@@ -245,14 +245,14 @@
       letter-spacing: 0.03em;
     }
     .meta-k-src {
-      background: rgba(212, 167, 84, 0.14);
-      color: #e4bc6f;
-      border: 1px solid rgba(212, 167, 84, 0.32);
+      background: rgba(255, 255, 255, 0.055);
+      color: var(--tx-sub);
+      border: 1px solid rgba(255, 255, 255, 0.11);
     }
     .meta-k-fx {
-      background: rgba(96, 165, 250, 0.12);
-      color: #8cc2ff;
-      border: 1px solid rgba(96, 165, 250, 0.28);
+      background: rgba(255, 255, 255, 0.055);
+      color: var(--tx-sub);
+      border: 1px solid rgba(255, 255, 255, 0.11);
     }
     .lore-txt {
       font-size: 11.5px;
@@ -447,21 +447,21 @@
     }
     .item-card.is-core-miss {
       border-left-color: #d4a754;
-      background: linear-gradient(135deg, rgba(212, 167, 84, 0.06), #131823 48%);
+      background: #131823;
     }
     .item-card.is-world {
       border-left-color: #60a5fa;
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.09), #131823 55%);
+      background: #131823;
     }
     .item-card.is-owned {
-      border-color: rgba(52, 211, 153, 0.36);
+      border-color: rgba(52, 211, 153, 0.28);
       border-left: 3px solid #34d399;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(16, 185, 129, 0.04) 60%, #121a19);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.06), #131823 42%);
     }
     .item-card.is-owned:hover {
-      border-color: rgba(52, 211, 153, 0.62);
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.19), rgba(16, 185, 129, 0.06) 60%, #14201e);
-      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.12);
+      border-color: rgba(52, 211, 153, 0.52);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.10), #161f22 48%);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.10);
     }
     .item-card-main {
       display: flex;
@@ -678,7 +678,7 @@
     .ui-pill-info { background: rgba(96, 165, 250, 0.14); color: #87beff; font-size: 10.5px; padding: 1px 6px; }
     .ui-pill-done { background: rgba(52, 211, 153, 0.14); color: #52e0aa; }
     .ui-pill-manual { background: rgba(96, 165, 250, 0.14); color: #7bb6ff; }
-    .ui-pill-world { background: rgba(96, 165, 250, 0.08); color: #82b9ff; border: 1px solid rgba(96, 165, 250, 0.35); }
+    .ui-pill-world { background: rgba(96, 165, 250, 0.06); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.24); }
     .ui-pill-miss { background: rgba(255, 255, 255, 0.06); color: #8f98a8; }
     .coord-badge {
       display: inline-flex; align-items: center; gap: 3.5px;
@@ -699,7 +699,7 @@
     }
     .coord-badge:active { transform: scale(0.96); }
     .coord-badge svg { color: #34d399; }
-    .ui-pill-gp { background: rgba(245, 158, 11, 0.11); color: #fcd34d; font-size: 10.5px; }
+    .ui-pill-gp { background: transparent; border: 1px solid rgba(255, 255, 255, 0.10); color: var(--tx-muted); font-size: 10.5px; font-weight: 500; }
     .spell-chip {
       display: inline-flex; align-items: center; gap: 4px;
       padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
@@ -801,10 +801,10 @@
     .bd-toolbar-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; width: 100%; min-width: 0; }
     .bd-stage-rg { display: inline-flex !important; max-width: 100%; }
     .bd-perma-rg { display: inline-flex !important; max-width: 100%; }
-    .bd-preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 8px; }
+    .bd-preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 7px; }
     .bd-preset-chip {
       display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px;
-      padding: 7px 11px; border-radius: 7px; cursor: pointer; text-align: left;
+      padding: 6px 10px; border-radius: 7px; cursor: pointer; text-align: left;
       background: #141925; border: 1px solid rgba(255, 255, 255, 0.09);
       color: #e2e8f0; transition: all 0.16s ease; min-width: 0; width: 100%;
     }
@@ -914,45 +914,47 @@
       transition: border-color 0.15s ease, background 0.15s ease;
     }
     .quest-card:hover { background: #151b27; border-color: rgba(212, 167, 84, 0.28); }
-    .quest-card.is-urgent { border-left-color: #f87171; background: linear-gradient(135deg, rgba(248, 113, 113, 0.07), #12161f 45%); }
+    .quest-card.is-urgent { border-left-color: #f87171; background: #12161f; }
     .quest-card.is-core { border-left-color: #d4a754; }
     .quest-card.is-done { border-left-color: #34d399; opacity: 0.88; }
     .quest-tip-box {
-      margin-top: 7px; padding: 7px 10px; border-radius: 6px; font-size: 12px; line-height: 1.5;
-      background: rgba(245, 158, 11, 0.09); border: 1px solid rgba(245, 158, 11, 0.25); color: #f6d58e;
+      margin-top: 7px; padding: 6px 10px; border-radius: 0 6px 6px 0; font-size: 12px; line-height: 1.5;
+      background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.06); border-left: 3px solid rgba(245, 158, 11, 0.72); color: var(--tx-body);
     }
+    .quest-tip-box b { color: #f6d58e; }
     .quest-next-box {
-      margin-top: 6px; padding: 6px 10px; border-radius: 6px; font-size: 12px; line-height: 1.5;
-      background: rgba(59, 130, 246, 0.10); border: 1px solid rgba(96, 165, 250, 0.28); color: #bfdbfe;
+      margin-top: 6px; padding: 6px 10px; border-radius: 0 6px 6px 0; font-size: 12px; line-height: 1.5;
+      background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.06); border-left: 3px solid rgba(96, 165, 250, 0.72); color: var(--tx-body);
     }
+    .quest-next-box b { color: #93c5fd; }
     .ui-tag {
       display: inline-flex; align-items: center; gap: 3px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 500;
-      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #c5cddc; margin: 0 4px 4px 0; cursor: pointer;
+      background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.11);
+      color: var(--tx-sub); margin: 0 4px 4px 0; cursor: pointer;
       transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
     }
     .ui-tag:hover { filter: brightness(1.14); transform: translateY(-1px); }
     .ui-tag.hl { box-shadow: 0 0 0 1px rgba(212, 167, 84, 0.72); border-color: #d4a754 !important; }
-    .ui-tag[data-tone="fire"]    { background: rgba(249, 115, 22, 0.14); border-color: rgba(251, 146, 60, 0.42); color: #fdba74; }
-    .ui-tag[data-tone="storm"]   { background: rgba(56, 189, 248, 0.13); border-color: rgba(56, 189, 248, 0.40); color: #7dd3fc; }
-    .ui-tag[data-tone="arcane"]  { background: rgba(167, 139, 250, 0.14); border-color: rgba(167, 139, 250, 0.42); color: #c4b5fd; }
-    .ui-tag[data-tone="radiant"] { background: rgba(250, 204, 21, 0.13); border-color: rgba(250, 204, 21, 0.42); color: #fde047; }
-    .ui-tag[data-tone="melee"]   { background: rgba(239, 68, 68, 0.14); border-color: rgba(248, 113, 113, 0.40); color: #fca5a5; }
-    .ui-tag[data-tone="crit"]    { background: rgba(244, 63, 94, 0.15); border-color: rgba(251, 113, 133, 0.44); color: #fda4af; }
-    .ui-tag[data-tone="gish"]    { background: rgba(217, 70, 239, 0.13); border-color: rgba(232, 121, 249, 0.40); color: #f0abfc; }
-    .ui-tag[data-tone="tank"]    { background: rgba(59, 130, 246, 0.14); border-color: rgba(96, 165, 250, 0.42); color: #93c5fd; }
-    .ui-tag[data-tone="ranged"]  { background: rgba(16, 185, 129, 0.13); border-color: rgba(52, 211, 153, 0.40); color: #6ee7b7; }
-    .ui-tag[data-tone="stealth"] { background: rgba(20, 184, 166, 0.14); border-color: rgba(45, 212, 191, 0.40); color: #5eead4; }
-    .ui-tag[data-tone="throw"]   { background: rgba(245, 158, 11, 0.15); border-color: rgba(251, 191, 36, 0.42); color: #fcd34d; }
-    .ui-tag[data-tone="monk"]    { background: rgba(234, 179, 8, 0.15); border-color: rgba(250, 204, 21, 0.44); color: #fde68a; }
-    .ui-tag[data-tone="summon"]  { background: rgba(132, 204, 22, 0.13); border-color: rgba(163, 230, 53, 0.40); color: #bef264; }
-    .ui-tag[data-tone="bis"]     { background: rgba(212, 167, 84, 0.18); border-color: rgba(212, 167, 84, 0.56); color: #fae09b; font-weight: 600; }
-    .ui-tag[data-tone="stat"]    { background: rgba(34, 211, 238, 0.14); border-color: rgba(34, 211, 238, 0.44); color: #67e8f9; font-weight: 600; }
-    .ui-tag[data-tone="support"] { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.42); color: #6ee7b7; }
-    .ui-tag[data-tone="dark"]    { background: rgba(129, 140, 248, 0.14); border-color: rgba(129, 140, 248, 0.40); color: #c7d2fe; }
-    .ui-tag[data-tone="util"]    { background: rgba(56, 189, 248, 0.11); border-color: rgba(56, 189, 248, 0.34); color: #7dd3fc; }
-    .ui-tag[data-tone="skill"]   { background: rgba(99, 102, 241, 0.14); border-color: rgba(129, 140, 248, 0.40); color: #a5b4fc; }
-    .ui-tag[data-tone="early"]   { background: rgba(148, 163, 184, 0.10); border-color: rgba(148, 163, 184, 0.28); color: #94a3b8; }
+    .ui-tag[data-tone="fire"]    { background: rgba(249, 115, 22, 0.06); border-color: rgba(251, 146, 60, 0.24); color: #e2b896; }
+    .ui-tag[data-tone="storm"]   { background: rgba(56, 189, 248, 0.06); border-color: rgba(56, 189, 248, 0.24); color: #a7d4ea; }
+    .ui-tag[data-tone="arcane"]  { background: rgba(167, 139, 250, 0.06); border-color: rgba(167, 139, 250, 0.24); color: #c8bef0; }
+    .ui-tag[data-tone="radiant"] { background: rgba(250, 204, 21, 0.06); border-color: rgba(250, 204, 21, 0.24); color: #e5d896; }
+    .ui-tag[data-tone="melee"]   { background: rgba(239, 68, 68, 0.06); border-color: rgba(248, 113, 113, 0.24); color: #e4b4b4; }
+    .ui-tag[data-tone="crit"]    { background: rgba(244, 63, 94, 0.06); border-color: rgba(251, 113, 133, 0.25); color: #e4b3be; }
+    .ui-tag[data-tone="gish"]    { background: rgba(217, 70, 239, 0.06); border-color: rgba(232, 121, 249, 0.24); color: #dbb6e6; }
+    .ui-tag[data-tone="tank"]    { background: rgba(59, 130, 246, 0.06); border-color: rgba(96, 165, 250, 0.24); color: #abc7ea; }
+    .ui-tag[data-tone="ranged"]  { background: rgba(16, 185, 129, 0.06); border-color: rgba(52, 211, 153, 0.24); color: #9ad8be; }
+    .ui-tag[data-tone="stealth"] { background: rgba(20, 184, 166, 0.06); border-color: rgba(45, 212, 191, 0.24); color: #98d4cc; }
+    .ui-tag[data-tone="throw"]   { background: rgba(245, 158, 11, 0.06); border-color: rgba(251, 191, 36, 0.24); color: #e2cb98; }
+    .ui-tag[data-tone="monk"]    { background: rgba(234, 179, 8, 0.06); border-color: rgba(250, 204, 21, 0.24); color: #e3d69c; }
+    .ui-tag[data-tone="summon"]  { background: rgba(132, 204, 22, 0.06); border-color: rgba(163, 230, 53, 0.24); color: #c6de9a; }
+    .ui-tag[data-tone="bis"]     { background: rgba(212, 167, 84, 0.16); border-color: rgba(212, 167, 84, 0.52); color: #fae09b; font-weight: 600; }
+    .ui-tag[data-tone="stat"]    { background: rgba(34, 211, 238, 0.13); border-color: rgba(34, 211, 238, 0.42); color: #67e8f9; font-weight: 600; }
+    .ui-tag[data-tone="support"] { background: rgba(52, 211, 153, 0.06); border-color: rgba(52, 211, 153, 0.24); color: #9ad8be; }
+    .ui-tag[data-tone="dark"]    { background: rgba(129, 140, 248, 0.06); border-color: rgba(129, 140, 248, 0.24); color: #c4cbe9; }
+    .ui-tag[data-tone="util"]    { background: rgba(56, 189, 248, 0.05); border-color: rgba(56, 189, 248, 0.22); color: #a7d0e5; }
+    .ui-tag[data-tone="skill"]   { background: rgba(99, 102, 241, 0.06); border-color: rgba(129, 140, 248, 0.24); color: #b8c1e8; }
+    .ui-tag[data-tone="early"]   { background: rgba(148, 163, 184, 0.06); border-color: rgba(148, 163, 184, 0.22); color: #9ca7b8; }
     .ui-tier-core   { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); font-size: 10.5px; padding: 1px 6px; font-weight: 700; }
     .ui-tier-strong { background: rgba(139, 92, 246, 0.16); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.42); font-size: 10.5px; padding: 1px 6px; font-weight: 600; }
     .ui-tier-util   { background: rgba(20, 184, 166, 0.14); color: #5eead4; border: 1px solid rgba(45, 212, 191, 0.38); font-size: 10.5px; padding: 1px 6px; font-weight: 600; }
@@ -983,7 +985,7 @@
     }
     .ui-chk:hover { color: #e2e8f0; background: rgba(255, 255, 255, 0.04); }
     .ui-chk input { accent-color: #d4a754; width: 14px; height: 14px; cursor: pointer; }
-    .header-save-select { width: 290px; max-width: 100%; }
+    .header-save-select { width: 218px; max-width: 100%; }
     .diff-sel { width: 280px; max-width: 100%; }
     .quest-seg { width: 420px; max-width: 100%; }
     .quest-search { width: 280px; max-width: 100%; }
@@ -992,6 +994,7 @@
     .mobile-scroll-x { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .ach-kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; margin-bottom: 14px; }
     .ms-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-bottom: 14px; }
+    .ms-kpi-grid-6 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-bottom: 14px; }
     .ach-kpi-box { background: #101520; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 10px 12px; cursor: pointer; transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease; position: relative; }
     .ach-kpi-box:hover { border-color: rgba(212,167,84,0.45); background: #141a28; transform: translateY(-1px); }
     .ach-kpi-box.is-active { border-color: #d4a754 !important; background: rgba(212,167,84,0.11) !important; box-shadow: 0 0 0 1px rgba(212,167,84,0.35), 0 6px 18px rgba(0,0,0,0.35); }
@@ -1032,8 +1035,8 @@
     .inv-group-hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 8px; margin-bottom: 9px; border-bottom: 1px solid var(--bd-soft); }
     .kpi-hd-icon { display: inline-flex; align-items: center; gap: 5px; }
     .n-card:not(.n-modal) > .n-card-header { flex-wrap: wrap; gap: 6px 12px; }
-    .n-card:not(.n-modal) > .n-card-header .n-card-header__main { flex: 1 1 220px; min-width: 0; }
-    .n-card:not(.n-modal) > .n-card-header .n-card-header__extra { flex: 0 1 auto; max-width: 100%; flex-wrap: wrap; }
+    .n-card:not(.n-modal) > .n-card-header .n-card-header__main { flex: 1 1 220px; min-width: 0; font-size: 16.5px !important; font-weight: 700 !important; color: var(--tx-title) !important; letter-spacing: 0.01em; }
+    .n-card:not(.n-modal) > .n-card-header .n-card-header__extra { flex: 0 1 auto; max-width: 100%; flex-wrap: wrap; font-size: 12.5px; color: var(--tx-muted); font-weight: 400; }
     /* Keep modal title + close (X) button strictly on a single top row across all viewports */
     .n-modal > .n-card-header {
       flex-wrap: nowrap !important;
@@ -1054,7 +1057,7 @@
     .ver-pill-btn:hover { background: rgba(212,167,84,0.28); border-color: #d4a754; }
     .ver-new-btn { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; background: rgba(52,211,153,0.18); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.55); transition: all 0.15s ease; }
     .ver-new-btn:hover { background: rgba(52,211,153,0.3); }
-    .update-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; padding: 9px 14px; border-radius: 8px; background: linear-gradient(90deg, rgba(212,167,84,0.12), rgba(16,21,32,0.92)); border: 1px solid rgba(212,167,84,0.38); font-size: 12.5px; color: #f5e6c4; }
+    .update-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; padding: 7px 12px; border-radius: 8px; background: linear-gradient(90deg, rgba(212,167,84,0.10), rgba(16,21,32,0.92)); border: 1px solid rgba(212,167,84,0.34); font-size: 12.5px; color: #f5e6c4; }
     .update-banner.is-available { background: linear-gradient(90deg, rgba(52,211,153,0.14), rgba(16,21,32,0.94)); border-color: rgba(52,211,153,0.48); color: #d1fae5; }
     /* Professional Encounter Dossier & Fatal Redline Matrix */
     .boss-dossier-shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 14px; align-items: start; }
@@ -1325,10 +1328,10 @@
         max-width: 100%;
         line-height: 1.35;
       }
-      .n-card, .quest-card, .update-banner, .ach-kpi-grid, .ms-kpi-grid, .quest-kpi-grid {
+      .n-card, .quest-card, .update-banner, .ach-kpi-grid, .ms-kpi-grid, .ms-kpi-grid-6, .quest-kpi-grid {
         max-width: 100%;
       }
-      .ach-kpi-grid, .ms-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ach-kpi-grid, .ms-kpi-grid, .ms-kpi-grid-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ach-kpi-val { font-size: 16px; }
       .ach-card-grid, .mat-grid { grid-template-columns: 1fr; }
       .app-shell { padding: 8px 8px 28px; }
@@ -1420,14 +1423,14 @@
     html.theme-light .chip-Uncommon  { border-color: rgba(21, 128, 61, 0.38) !important; }
 
     html.theme-light .meta-k-src {
-      background: rgba(180, 126, 32, 0.12);
-      color: #8a580a;
-      border-color: rgba(180, 126, 32, 0.30);
+      background: #e8edf4;
+      color: #475569;
+      border-color: rgba(15, 23, 42, 0.13);
     }
     html.theme-light .meta-k-fx {
-      background: rgba(37, 99, 235, 0.09);
-      color: #1d4ed8;
-      border-color: rgba(37, 99, 235, 0.25);
+      background: #e8edf4;
+      color: #475569;
+      border-color: rgba(15, 23, 42, 0.13);
     }
     html.theme-light .lore-txt { color: #647185; }
 
@@ -1512,21 +1515,21 @@
     }
     html.theme-light .item-card.is-core-miss {
       border-left-color: #c28722;
-      background: linear-gradient(135deg, rgba(194, 135, 34, 0.08), #f7f9fc 52%);
+      background: #ffffff;
     }
     html.theme-light .item-card.is-world {
-      border-left-color: #2563eb;
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.07), #f7f9fc 55%);
+      border-left-color: #3b82f6;
+      background: #ffffff;
     }
     html.theme-light .item-card.is-owned {
-      border-color: rgba(16, 150, 100, 0.34);
+      border-color: rgba(16, 150, 100, 0.28);
       border-left: 3px solid #109664;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.10), rgba(16, 185, 129, 0.02) 62%, #f3f9f6);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), #ffffff 42%);
     }
     html.theme-light .item-card.is-owned:hover {
-      border-color: rgba(16, 150, 100, 0.58);
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(16, 185, 129, 0.04) 62%, #eef7f3);
-      box-shadow: 0 5px 14px rgba(16, 150, 100, 0.10);
+      border-color: rgba(16, 150, 100, 0.52);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.09), #f8fcfa 46%);
+      box-shadow: 0 5px 14px rgba(16, 150, 100, 0.08);
     }
     html.theme-light .item-icon-box,
     html.theme-light .mini-icon-box,
@@ -1579,7 +1582,7 @@
     html.theme-light .ui-pill-info { background: rgba(37, 99, 235, 0.10); color: #1d4ed8; }
     html.theme-light .ui-pill-done { background: rgba(16, 150, 100, 0.12); color: #0b6e4b; }
     html.theme-light .ui-pill-manual { background: rgba(37, 99, 235, 0.10); color: #1d4ed8; }
-    html.theme-light .ui-pill-world { background: rgba(37, 99, 235, 0.07); color: #1d4ed8; border-color: rgba(37, 99, 235, 0.30); }
+    html.theme-light .ui-pill-world { background: rgba(37, 99, 235, 0.06); color: #2563eb; border-color: rgba(37, 99, 235, 0.24); }
     html.theme-light .ui-pill-miss { background: rgba(15, 23, 42, 0.06); color: #5b677a; }
     html.theme-light .coord-badge {
       background: rgba(13, 148, 100, 0.10);
@@ -1592,7 +1595,7 @@
       box-shadow: 0 2px 8px rgba(13, 148, 100, 0.14);
     }
     html.theme-light .coord-badge svg { color: #059669; }
-    html.theme-light .ui-pill-gp { background: rgba(180, 118, 20, 0.12); color: #8a560a; }
+    html.theme-light .ui-pill-gp { background: transparent; border-color: rgba(15, 23, 42, 0.14); color: #64748b; }
 
     html.theme-light .spell-chip {
       background: rgba(109, 40, 217, 0.08);
@@ -1722,46 +1725,50 @@
       border-left-color: rgba(100, 116, 139, 0.36);
     }
     html.theme-light .quest-card:hover { background: #fbfcfd; border-color: rgba(180, 128, 36, 0.35); }
-    html.theme-light .quest-card.is-urgent { border-left-color: #dc2626; background: linear-gradient(135deg, rgba(220, 38, 38, 0.05), #f7f9fc 48%); }
+    html.theme-light .quest-card.is-urgent { border-left-color: #dc2626; background: #ffffff; }
     html.theme-light .quest-card.is-core { border-left-color: #b58024; }
     html.theme-light .quest-card.is-done { border-left-color: #109664; }
     html.theme-light .quest-tip-box {
-      background: rgba(196, 130, 20, 0.09);
-      border-color: rgba(196, 130, 20, 0.28);
-      color: #7c4d08;
+      background: #f4f6fa;
+      border-color: rgba(15, 23, 42, 0.09);
+      border-left-color: #d97706;
+      color: #334155;
     }
+    html.theme-light .quest-tip-box b { color: #9a5b08; }
     html.theme-light .quest-next-box {
-      background: rgba(37, 99, 235, 0.07);
-      border-color: rgba(37, 99, 235, 0.25);
-      color: #1e40af;
+      background: #f4f6fa;
+      border-color: rgba(15, 23, 42, 0.09);
+      border-left-color: #2563eb;
+      color: #334155;
     }
+    html.theme-light .quest-next-box b { color: #1d4ed8; }
     html.theme-light .ui-tag {
-      background: #e9edf3;
-      border-color: rgba(15, 23, 42, 0.14);
-      color: #3c4657;
+      background: #f1f4f8;
+      border-color: rgba(15, 23, 42, 0.12);
+      color: #475569;
     }
     html.theme-light .ui-tag:hover { filter: brightness(0.95); }
     html.theme-light .ui-tag.hl { box-shadow: 0 0 0 1px rgba(180, 128, 36, 0.65); border-color: #b58024 !important; }
-    html.theme-light .ui-tag[data-tone="fire"]    { background: #fff1e6; border-color: rgba(234, 88, 12, 0.38); color: #9a3412; }
-    html.theme-light .ui-tag[data-tone="storm"]   { background: #e8f5fe; border-color: rgba(2, 132, 199, 0.36); color: #075985; }
-    html.theme-light .ui-tag[data-tone="arcane"]  { background: #f3ecfe; border-color: rgba(124, 58, 237, 0.36); color: #5b21b6; }
-    html.theme-light .ui-tag[data-tone="radiant"] { background: #fef9c3; border-color: rgba(202, 138, 4, 0.42); color: #854d0e; }
-    html.theme-light .ui-tag[data-tone="melee"]   { background: #fee2e2; border-color: rgba(220, 38, 38, 0.34); color: #991b1b; }
-    html.theme-light .ui-tag[data-tone="crit"]    { background: #ffe4e6; border-color: rgba(225, 29, 72, 0.38); color: #9f1239; }
-    html.theme-light .ui-tag[data-tone="gish"]    { background: #fae8ff; border-color: rgba(192, 38, 211, 0.36); color: #86198f; }
-    html.theme-light .ui-tag[data-tone="tank"]    { background: #dbeafe; border-color: rgba(37, 99, 235, 0.36); color: #1e40af; }
-    html.theme-light .ui-tag[data-tone="ranged"]  { background: #d1fae5; border-color: rgba(5, 150, 105, 0.36); color: #065f46; }
-    html.theme-light .ui-tag[data-tone="stealth"] { background: #ccfbf1; border-color: rgba(13, 148, 136, 0.38); color: #115e59; }
-    html.theme-light .ui-tag[data-tone="throw"]   { background: #fef3c7; border-color: rgba(217, 119, 6, 0.40); color: #92400e; }
-    html.theme-light .ui-tag[data-tone="monk"]    { background: #fef08a; border-color: rgba(180, 128, 36, 0.44); color: #78350f; }
-    html.theme-light .ui-tag[data-tone="summon"]  { background: #ecfccb; border-color: rgba(101, 163, 13, 0.38); color: #3f6212; }
+    html.theme-light .ui-tag[data-tone="fire"]    { background: #faf7f4; border-color: rgba(234, 88, 12, 0.22); color: #9a4a24; }
+    html.theme-light .ui-tag[data-tone="storm"]   { background: #f4f8fb; border-color: rgba(2, 132, 199, 0.22); color: #1d6488; }
+    html.theme-light .ui-tag[data-tone="arcane"]  { background: #f8f6fc; border-color: rgba(124, 58, 237, 0.22); color: #6441a5; }
+    html.theme-light .ui-tag[data-tone="radiant"] { background: #fbf9f0; border-color: rgba(202, 138, 4, 0.24); color: #855c14; }
+    html.theme-light .ui-tag[data-tone="melee"]   { background: #fbf5f5; border-color: rgba(220, 38, 38, 0.20); color: #993535; }
+    html.theme-light .ui-tag[data-tone="crit"]    { background: #fbf5f6; border-color: rgba(225, 29, 72, 0.22); color: #9f2d49; }
+    html.theme-light .ui-tag[data-tone="gish"]    { background: #faf5fb; border-color: rgba(192, 38, 211, 0.22); color: #86328f; }
+    html.theme-light .ui-tag[data-tone="tank"]    { background: #f4f7fb; border-color: rgba(37, 99, 235, 0.22); color: #2b509f; }
+    html.theme-light .ui-tag[data-tone="ranged"]  { background: #f3faf7; border-color: rgba(5, 150, 105, 0.22); color: #1c654d; }
+    html.theme-light .ui-tag[data-tone="stealth"] { background: #f3fafa; border-color: rgba(13, 148, 136, 0.22); color: #1d645f; }
+    html.theme-light .ui-tag[data-tone="throw"]   { background: #fbf8f1; border-color: rgba(217, 119, 6, 0.24); color: #925216; }
+    html.theme-light .ui-tag[data-tone="monk"]    { background: #fbf9ee; border-color: rgba(180, 128, 36, 0.25); color: #7e5018; }
+    html.theme-light .ui-tag[data-tone="summon"]  { background: #f6faf2; border-color: rgba(101, 163, 13, 0.22); color: #4a6b20; }
     html.theme-light .ui-tag[data-tone="bis"]     { background: #fef3d6; border-color: rgba(180, 128, 36, 0.56); color: #7a4b06; font-weight: 700; }
-    html.theme-light .ui-tag[data-tone="stat"]    { background: #cffafe; border-color: rgba(8, 145, 178, 0.42); color: #155e75; font-weight: 700; }
-    html.theme-light .ui-tag[data-tone="support"] { background: #d1fae5; border-color: rgba(5, 150, 105, 0.40); color: #065f46; }
-    html.theme-light .ui-tag[data-tone="dark"]    { background: #e0e7ff; border-color: rgba(79, 70, 229, 0.36); color: #3730a3; }
-    html.theme-light .ui-tag[data-tone="util"]    { background: #e0f2fe; border-color: rgba(2, 132, 199, 0.36); color: #0369a1; }
-    html.theme-light .ui-tag[data-tone="skill"]   { background: #e0e7ff; border-color: rgba(79, 70, 229, 0.34); color: #3730a3; }
-    html.theme-light .ui-tag[data-tone="early"]   { background: #e9edf3; border-color: rgba(100, 116, 139, 0.30); color: #475569; }
+    html.theme-light .ui-tag[data-tone="stat"]    { background: #e0f7fa; border-color: rgba(8, 145, 178, 0.42); color: #155e75; font-weight: 700; }
+    html.theme-light .ui-tag[data-tone="support"] { background: #f3faf7; border-color: rgba(5, 150, 105, 0.22); color: #1c654d; }
+    html.theme-light .ui-tag[data-tone="dark"]    { background: #f5f6fc; border-color: rgba(79, 70, 229, 0.22); color: #433d9e; }
+    html.theme-light .ui-tag[data-tone="util"]    { background: #f4f9fc; border-color: rgba(2, 132, 199, 0.22); color: #1d6488; }
+    html.theme-light .ui-tag[data-tone="skill"]   { background: #f5f6fc; border-color: rgba(79, 70, 229, 0.22); color: #433d9e; }
+    html.theme-light .ui-tag[data-tone="early"]   { background: #f1f4f8; border-color: rgba(100, 116, 139, 0.22); color: #475569; }
     html.theme-light .ui-tier-core   { background: #fef3c7; color: #92400e; border-color: rgba(217, 119, 6, 0.48); }
     html.theme-light .ui-tier-strong { background: #ede9fe; color: #5b21b6; border-color: rgba(124, 58, 237, 0.42); }
     html.theme-light .ui-tier-util   { background: #ccfbf1; color: #115e59; border-color: rgba(13, 148, 136, 0.40); }
@@ -2453,18 +2460,18 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
-      padding: 7px 8px;
+      gap: 5px;
+      padding: 5px 6px;
       border-radius: 10px;
       background: #12161f;
       border: 1px solid rgba(255, 255, 255, 0.08);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .wb-nav-item {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 7px;
       border: 1px solid rgba(255, 255, 255, 0.05);
       background: rgba(255, 255, 255, 0.025);
@@ -2752,7 +2759,7 @@
 <script type="text/x-template" id="workbench-tpl">
   <div class="app-shell notranslate" translate="no">
     <!-- Top Header -->
-    <n-card class="header-card" size="small" :bordered="true" style="margin-bottom: 14px;">
+    <n-card class="header-card" size="small" :bordered="true" style="margin-bottom: 10px;">
       <div class="wb-header-top">
         <div class="wb-brand-block">
           <h1 class="brand-title">
@@ -2796,7 +2803,7 @@
 
       <div class="wb-header-toolbar">
         <input ref="localLsvFileRef" type="file" accept=".lsv" style="display:none;" @change="onSelectLocalLsvFile" />
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           <n-tag key="conn-tag" :type="connTagType" size="small" round :bordered="true">
             <template #icon><l-icon :name="isLive ? 'Radio' : 'FileText'" :size="13" /></template>
             {{ connPillText }}
@@ -3405,6 +3412,17 @@
           </n-grid>
         </n-card>
 
+        <n-alert v-if="matchingSpecialItemsForSearch.length > 0" type="info" :bordered="false" style="margin-bottom:12px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="font-size:12.5px;">
+              {{ t('catSpecialRedirectBanner', '你搜索的「{names}」属于非穿戴类特殊功能道具，已单独收录在「永久增益 & 避坑 → 特殊功能道具」中（不占用 568 件常规装备统计）。', { names: matchingSpecialItemsForSearch.map(x => LSpecialItem(x).name).slice(0, 3).join(' / ') }) }}
+            </span>
+            <n-button size="tiny" type="info" secondary @click="jumpToSpecialItems(matchingSpecialItemsForSearch[0].id)">
+              {{ t('catSpecialRedirectBtn', '前往特殊功能道具 ↗') }}
+            </n-button>
+          </div>
+        </n-alert>
+
         <n-card v-if="catalogViewMode === 'region' && groupedCatalog.length === 0" size="large">
           <n-empty :description="spoilerSafeMode ? t('catEmptySpoiler', '🛡 防剧透已开启（当前上限 Act {act}）：后续幕次装备已隐藏，或当前筛选无匹配项', { act: spoilerCapAct }) : t('catEmpty', '当前筛选条件下没有匹配装备')" />
         </n-card>
@@ -3416,7 +3434,7 @@
                 <span class="region-chevron" :class="{ open: isRegionExpanded(grp.region) }">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </span>
-                <strong style="color:var(--tx-title);font-size:14px;">{{ LRegion(grp.region) }}</strong>
+                <strong style="color:var(--tx-title);font-size:15px;font-weight:700;">{{ LRegion(grp.region) }}</strong>
                 <span style="color:var(--tx-muted);font-size:12px;" class="tabular">{{ t('grpCountItems', '共 {n} 件', { n: grp.items.length }) }}</span>
               </div>
               <div style="display:flex;align-items:center;gap:6px;" class="tabular" @click.stop>
@@ -3448,7 +3466,7 @@
                           <button class="ui-star" :class="{ on: it.isCore }" :title="t('coreStarTitle', '切换是否为核心必拿')" @click="toggleCoreStar(it)">
                             <svg width="15" height="15" viewBox="0 0 24 24" :fill="it.isCore ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                           </button>
-                          <span :class="'rarity-' + (it.rarity || 'Common')" style="font-weight:700;font-size:14.5px;line-height:1.25;">{{ LItemName(it) }}</span>
+                          <span :class="'rarity-' + (it.rarity || 'Common')" style="font-weight:700;font-size:15.5px;line-height:1.3;">{{ LItemName(it) }}</span>
                           <span v-if="it.isCore" class="ui-pill ui-pill-core">{{ t('coreTag', '核心') }}</span>
                           <span v-if="it._routeTag" class="ui-pill" :class="'ui-pill-' + (it._routeType || 'warning')">{{ LRouteTag(it._routeTag) }}</span>
                         </div>
@@ -3470,7 +3488,7 @@
                       <div class="item-card-body">
                         <div class="meta-row" style="margin-bottom:0;">
                           <span class="meta-k meta-k-src">{{ t('metaSource', '出处') }}</span>
-                          <span style="color:var(--tx-gold);font-size:12.5px;">{{ LItemMeta(it).source || t('metaSourceMissing', '暂未标明具体点位（点击下方编辑补充）') }}</span>
+                          <span style="color:var(--tx-body);font-size:12.5px;">{{ LItemMeta(it).source || t('metaSourceMissing', '暂未标明具体点位（点击下方编辑补充）') }}</span>
                           <coord-badge kind="item" :item-id="it.id" :coords="it.coords" :title="LItemName(it)" :act="it.act" :source="LItemMeta(it).source" />
                         </div>
                         <div v-if="LItemMeta(it).effect" class="meta-row" style="margin-bottom:0;">
@@ -3532,7 +3550,7 @@
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                   </span>
                   <span class="ui-pill ui-pill-slot">{{ LAct(vg.act) }}</span>
-                  <strong style="color:var(--tx-title);font-size:14px;">{{ LVendor(vg.vendor) }}</strong>
+                  <strong style="color:var(--tx-title);font-size:15px;font-weight:700;">{{ LVendor(vg.vendor) }}</strong>
                   <span style="color:var(--tx-muted);font-size:12px;" class="tabular">{{ t('grpCountItems', '共 {n} 件', { n: vg.items.length }) }}{{ t('grpRemainingGp', ' · 待购总底价 {gp} gp', { gp: vg.remainingGp }) }}</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:6px;" class="tabular" @click.stop>
@@ -3563,7 +3581,7 @@
                             <button class="ui-star" :class="{ on: it.isCore }" :title="t('coreStarTitle', '切换是否为核心必拿')" @click="toggleCoreStar(it)">
                               <svg width="15" height="15" viewBox="0 0 24 24" :fill="it.isCore ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                             </button>
-                            <span :class="'rarity-' + (it.rarity || 'Common')" style="font-weight:700;font-size:14.5px;line-height:1.25;">{{ LItemName(it) }}</span>
+                            <span :class="'rarity-' + (it.rarity || 'Common')" style="font-weight:700;font-size:15.5px;line-height:1.3;">{{ LItemName(it) }}</span>
                             <span v-if="it.isCore" class="ui-pill ui-pill-core">{{ t('coreTag', '核心') }}</span>
                           </div>
                           <div class="item-card-right">
@@ -3800,7 +3818,7 @@
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                   <span class="ui-pill ui-pill-slot">{{ LQuestDisplay(q).act }}{{ LQuestDisplay(q).region ? ' · ' + LQuestDisplay(q).region : '' }}</span>
-                  <strong style="color:var(--tx-title);font-size:14px;">{{ LQuestDisplay(q).title }}</strong>
+                  <strong style="color:var(--tx-title);font-size:15.5px;font-weight:700;">{{ LQuestDisplay(q).title }}</strong>
                   <span v-if="q.guide && q.guide.priority === 'core'" class="ui-pill ui-pill-core">{{ t('questCoreBadge', '核心') }}</span>
                   <span v-if="q.stageClearedHere && LQuestDisplay(q).stageLabel && (!spoilerSafeMode || peekedQuestIds[q.id])" class="ui-pill ui-pill-done">✓ {{ LQuestDisplay(q).stageLabel }}</span>
                   <span v-else-if="q.stepStage && !q.stageClearedHere && LQuestDisplay(q).stageLabel && (!spoilerSafeMode || peekedQuestIds[q.id])" class="ui-pill ui-pill-info">{{ LQuestDisplay(q).stageLabel }}</span>
@@ -3883,8 +3901,8 @@
         </template>
 
         <template v-if="milestoneData">
-          <!-- Interactive 5-Card Sub-View Switcher -->
-          <div class="ach-kpi-grid">
+          <!-- Interactive 6-Card Sub-View Switcher (3x2 on desktop, 2x3 on mobile) -->
+          <div class="ms-kpi-grid-6">
             <div
               class="ach-kpi-box"
               :class="{ 'is-active': msSubView === 'perma', 'is-ok': msPermaStats.total > 0 && msPermaStats.done === msPermaStats.total }"
@@ -3896,6 +3914,19 @@
               </div>
               <div class="ach-kpi-val">{{ msPermaStats.done }} / {{ msPermaStats.total }}</div>
               <div class="ach-kpi-sub">{{ t('msKpiPermaSub', '头皮 / 瓦罗 / 鱼人 / 觉醒 / 死灵书 / 活力 / 精神屏障 / 雕塑 / 圣所 / 镜子') }}</div>
+            </div>
+
+            <div
+              class="ach-kpi-box"
+              :class="{ 'is-active': msSubView === 'special', 'is-ok': msSpecialStats.total > 0 && msSpecialStats.done === msSpecialStats.total }"
+              @click="msSubView = 'special'"
+            >
+              <div class="ach-kpi-label">
+                <span class="kpi-hd-icon"><l-icon name="Wand2" :size="13" style="color:var(--tx-gold-hi);" />{{ t('msKpiSpecialClean', '特殊功能道具') }}</span>
+                <n-tag size="tiny" :type="msSpecialStats.done === msSpecialStats.total ? 'success' : 'info'" :bordered="false">{{ t('msKpiSpecialBadge', '光环 / 召唤') }}</n-tag>
+              </div>
+              <div class="ach-kpi-val">{{ msSpecialStats.done }} / {{ msSpecialStats.total }}</div>
+              <div class="ach-kpi-sub">{{ t('msKpiSpecialSub', '共鸣石 / 离愁魔杖 / 铁烧瓶 / 符文桶 / 召唤我们') }}</div>
             </div>
 
             <div
@@ -4038,6 +4069,87 @@
                     </div>
                     <div v-else-if="p.hasMaskedLaterPhase && peekedPermaIds[p.id]" style="margin-top:6px;text-align:right;">
                       <n-button size="tiny" quaternary @click.stop="togglePeekPerma(p.id)">{{ t('msPermaSpoilerHide', '🙈 收起后续剧透') }}</n-button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </n-card>
+
+          <!-- Sub-view 1b: Special Utility Items (Non-Slot High-Value Tools & Summons) -->
+          <n-card v-else-if="msSubView === 'special'" size="small" style="border-top:2px solid #d4a754;">
+            <template #header>
+              <n-space align="center" :size="8" wrap>
+                <l-icon name="Wand2" :size="15" style="color:var(--tx-gold-hi);" />
+                <span>{{ t('msSectionSpecial', '特殊非穿戴功能道具（光环 / 召唤 / 逃课外挂 · {done} / {total}）', { done: msSpecialStats.done, total: msSpecialStats.total }) }}</span>
+              </n-space>
+            </template>
+            <template #header-extra>
+              <n-space :size="6">
+                <n-button size="tiny" secondary @click="setAllAchExpanded(msSpecialList.map(x => 'special_' + x.id), true)">{{ t('msExpandAll', '全部展开') }}</n-button>
+                <n-button size="tiny" secondary @click="setAllAchExpanded(msSpecialList.map(x => 'special_' + x.id), false)">{{ t('msCollapseAll', '全部收起') }}</n-button>
+              </n-space>
+            </template>
+
+            <div style="font-size:12px;color:var(--tx-sub);margin-bottom:8px;">
+              {{ t('msSpecialIntro', '单独收录不影响 568 件装备收集率的高价值功能道具（背包光环、免费召唤物、炸桶逃课与关键剧情神物），支持自动核对背包/旅人箱或手动勾选。') }}
+            </div>
+
+            <n-progress
+              type="line"
+              :percentage="msSpecialStats.total ? Math.round((msSpecialStats.done / msSpecialStats.total) * 100) : 0"
+              :color="isLightTheme ? '#b58024' : '#d4a754'"
+              :rail-color="isLightTheme ? '#dde2eb' : '#1b2130'"
+              :height="7"
+              style="margin-bottom:10px;"
+            />
+
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <n-space :size="6" wrap>
+                <n-button v-for="a in ['ALL','Act 1','Act 2','Act 3']" :key="a" size="tiny" :type="msSpecialAct === a ? 'primary' : 'default'" secondary :disabled="a !== 'ALL' && spoilerSafeMode && !isActWithinSpoilerCap(a)" @click="msSpecialAct = a">
+                  {{ a === 'ALL' ? (t('actAllLabel', '全部') + ' (' + msSpecialStats.total + ')') : (spoilerSafeMode && !isActWithinSpoilerCap(a) ? '🔒 ' + LAct(a) : LAct(a)) }}
+                </n-button>
+              </n-space>
+              <label class="ui-chk">
+                <input type="checkbox" v-model="msSpecialOnlyTodo" />
+                <span>{{ t('onlyMissing', '仅看尚未获取') }}</span>
+              </label>
+            </div>
+
+            <n-empty v-if="filteredSpecialItems.length === 0" :description="spoilerSafeMode ? t('msEmptySpecialSpoiler', '🛡 防剧透已开启（当前上限 Act {act}）：当前可见幕次功能道具已全获，后续幕次已锁定', { act: spoilerCapAct }) : t('msEmptySpecial', '当前筛选下的特殊功能道具已全部到手！')" style="padding:18px 0;" />
+            <div v-else style="display:flex;flex-direction:column;gap:7px;">
+              <div
+                v-for="s in filteredSpecialItems"
+                :key="s.id"
+                class="ach-step-row"
+                :class="{ 'is-done': s.owned || !!manualChecks['special:' + s.id] }"
+              >
+                <input
+                  type="checkbox"
+                  class="ach-step-chk"
+                  :checked="s.owned || !!manualChecks['special:' + s.id]"
+                  @change="setManualCheck('special:' + s.id, !manualChecks['special:' + s.id])"
+                />
+                <div style="flex:1;min-width:0;">
+                  <div class="ach-step-hd" @click="toggleAchRow('special_' + s.id, false)">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <n-tag size="tiny" type="info" :bordered="false">{{ LSpecialItem(s).act }}</n-tag>
+                      <strong style="color:var(--tx-title);font-size:13.5px;">{{ LSpecialItem(s).name }}</strong>
+                      <span class="ui-pill ui-pill-core" style="font-size:10.5px;">{{ LSpecialItem(s).category }}</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                      <n-tag v-if="s.owned" type="success" size="tiny" :bordered="false">{{ t('msSpecialSaveOk', '✓ 背包/箱内已有 ({owners})', { owners: s.owners.join(', ') }) }}</n-tag>
+                      <n-tag v-else-if="manualChecks['special:' + s.id]" type="success" size="tiny" :bordered="false">{{ t('msSpecialManualOk', '✓ 手动已标') }}</n-tag>
+                      <n-tag v-else type="warning" size="tiny" :bordered="false">{{ t('msSpecialTodo', '待核验 / 手标') }}</n-tag>
+                      <span style="font-size:11px;color:var(--tx-muted);">{{ isAchRowExpanded('special_' + s.id, false) ? t('detailsCollapse', '收起 ▴') : t('detailsExpand', '详情 ▾') }}</span>
+                    </div>
+                  </div>
+                  <div v-if="isAchRowExpanded('special_' + s.id, false)" class="ach-step-body">
+                    <div style="font-size:12px;color:var(--tx-gold-hi);margin-bottom:4px;">{{ LSpecialItem(s).where }}</div>
+                    <div style="font-size:12.5px;color:var(--tx-body);line-height:1.6;" v-html="formatTipHtml(LSpecialItem(s).effect)"></div>
+                    <div v-if="LSpecialItem(s).tip" class="ach-danger-line" style="display:flex;align-items:flex-start;gap:6px;">
+                      <l-icon name="AlertTriangle" :size="13" style="flex-shrink:0;margin-top:2px;" />
+                      <span v-html="formatTipHtml(LSpecialItem(s).tip)"></span>
                     </div>
                   </div>
                 </div>
@@ -4632,7 +4744,7 @@
                 <template #icon><l-icon name="Sparkles" :size="14" /></template>
                 {{ t('bdAutoMatch', '按当前存档职业自动匹配') }}
               </n-button>
-              <n-button size="small" type="info" secondary :title="t('bdFillOwnedTip', '保留已有推荐装，并将空槽或未拿到的槽位优先替换为当前存档/手动已拥有的可用装备')" @click="fillPartyFromOwnedInventory">
+              <n-button size="small" secondary :title="t('bdFillOwnedTip', '保留已有推荐装，并将空槽或未拿到的槽位优先替换为当前存档/手动已拥有的可用装备')" @click="fillPartyFromOwnedInventory">
                 <template #icon><l-icon name="Backpack" :size="14" /></template>
                 {{ t('bdFillOwnedBtn', '用已有库存配装') }}
               </n-button>
@@ -4643,7 +4755,7 @@
                 <template #icon><l-icon name="Wand2" :size="14" /></template>
                 {{ t('bdResolveConflicts', '一键智能消解冲突 ({n})', { n: loadoutConflicts.length }) }}
               </n-button>
-              <n-button v-if="loadoutDemandIds.size > 0" size="small" type="info" secondary @click="jumpToCatalogBdMissing">
+              <n-button v-if="loadoutDemandIds.size > 0" size="small" secondary @click="jumpToCatalogBdMissing">
                 <template #icon><l-icon name="Crosshair" :size="14" /></template>
                 {{ t('bdMissingInCatalog', '图鉴只看本队缺口') }}
               </n-button>
@@ -4651,7 +4763,7 @@
                 <template #icon><l-icon name="BookOpen" :size="14" /></template>
                 {{ t('mechQuickBtn', '机制速查') }}
               </n-button>
-              <n-button size="small" type="primary" secondary @click="openPosterStudio('party')">
+              <n-button size="small" secondary @click="openPosterStudio('party')">
                 <template #icon><l-icon name="Download" :size="14" /></template>
                 {{ t('bdExportPartyPng', '导出 4 人备忘图') }}
               </n-button>
@@ -4663,8 +4775,8 @@
           </div>
 
           <!-- 4 Curated Team Presets -->
-          <div style="margin-bottom:10px;">
-            <div style="font-size:11.5px;color:var(--tx-muted);margin-bottom:6px;">{{ t('bdPresetHint', '整队快捷推荐组合（点击一键套用至 4 人 · 也可下方单人自由混搭）：') }}</div>
+          <div style="margin-bottom:8px;">
+            <div style="font-size:11.5px;color:var(--tx-muted);margin-bottom:5px;">{{ t('bdPresetHint', '整队快捷推荐组合（点击一键套用至 4 人 · 也可下方单人自由混搭）：') }}</div>
             <div class="bd-preset-grid">
               <button
                 v-for="tp in teamPresetsList"
@@ -4679,9 +4791,9 @@
           </div>
 
           <!-- Permanent Bonus Calculation Mode + Patch 8 Tier Guide Trigger -->
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:var(--bg-inset);border:1px solid var(--bd-soft);border-radius:7px;margin-bottom:8px;">
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;">
-              <span style="font-size:12px;font-weight:700;color:var(--tx-gold);">{{ t('bdPermaModeTitle', '⚖️ 永久增益算力模式：') }}</span>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding:6px 10px;background:var(--bg-inset);border:1px solid var(--bd-soft);border-radius:7px;margin-bottom:6px;">
+            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+              <span style="font-size:12px;font-weight:700;color:var(--tx-title);">{{ t('bdPermaModeTitle', '⚖️ 永久增益算力模式：') }}</span>
               <n-radio-group v-model:value="permaCalcMode" size="tiny" class="bd-perma-rg" @update:value="persistPermaPlan">
                 <n-radio-button value="linked">{{ t('bdPermaModeLinked', '按全队分配联动') }}</n-radio-button>
                 <n-radio-button value="none">{{ t('bdPermaModeNone', '纯裸无增益') }}</n-radio-button>
@@ -4689,7 +4801,7 @@
               </n-radio-group>
               <span style="font-size:11px;color:var(--tx-muted);">{{ t('bdPermaModeNote', '没分到头皮/活力药时会自动转为 16 偶数起手避免属性浪费') }}</span>
             </div>
-            <n-button size="tiny" :type="tierGuideOpen ? 'primary' : 'info'" secondary @click="tierGuideOpen = !tierGuideOpen">
+            <n-button size="tiny" :type="tierGuideOpen ? 'primary' : 'default'" secondary @click="tierGuideOpen = !tierGuideOpen">
               {{ t('bdTierBtn', '🏆 Patch 8 荣誉强度榜 & 开荒洗点/硬核差异') }} {{ tierGuideOpen ? '▴' : '▾' }}
             </n-button>
           </div>
@@ -7498,7 +7610,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.10.3";
+  const APP_FALLBACK_VERSION = "2.10.4";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -8545,6 +8657,7 @@
         if (!["ALL", "ALL_ACTS", "同伴线", "主线", "全流程"].includes(questActFilter.value) && !isActWithinSpoilerCap(questActFilter.value)) questActFilter.value = "ALL";
         if (storyActFilter.value !== "ALL" && !isActWithinSpoilerCap(storyActFilter.value)) storyActFilter.value = "ALL";
         if (msPermaAct.value !== "ALL" && !isActWithinSpoilerCap(msPermaAct.value)) msPermaAct.value = "ALL";
+        if (msSpecialAct.value !== "ALL" && !isActWithinSpoilerCap(msSpecialAct.value)) msSpecialAct.value = "ALL";
         if (msNodeAct.value !== "ALL" && !isActWithinSpoilerCap(msNodeAct.value)) msNodeAct.value = "ALL";
         if (msBossAct.value !== "ALL" && !isActWithinSpoilerCap(msBossAct.value)) msBossAct.value = "ALL";
         if (msFatalAct.value !== "ALL" && !isActWithinSpoilerCap(msFatalAct.value)) msFatalAct.value = "ALL";
@@ -8836,9 +8949,11 @@
       const achChecks = reactive(loadJsonLS(LS_ACH_KEY, {}));
       const achPins = reactive(loadJsonLS(LS_ACH_PINS_KEY, {}));
       const achSubView = ref("tiefling"); // 'tiefling' | 'sazza' | 'audit' | 'challenges' | 'pinned'
-      const msSubView = ref("perma"); // 'perma' | 'milestones' | 'materials' | 'boss' | 'fatal'
+      const msSubView = ref("perma"); // 'perma' | 'special' | 'milestones' | 'materials' | 'boss' | 'fatal'
       const msPermaAct = ref("ALL");
       const msPermaOnlyTodo = ref(false);
+      const msSpecialAct = ref("ALL");
+      const msSpecialOnlyTodo = ref(false);
       const msNodeAct = ref("ALL");
       const msBossAct = ref("ALL");
       const msFatalAct = ref("ALL");
@@ -15578,6 +15693,59 @@
         });
       });
 
+      const msSpecialList = computed(() => {
+        const fb = (checklistFallback.value && Array.isArray(checklistFallback.value.specialItems)) ? checklistFallback.value.specialItems : [];
+        const sv = currentSave.value;
+        const ownedList = (sv && Array.isArray(sv.ownedItems)) ? sv.ownedItems : [];
+        return fb.map(item => {
+          const statsSet = new Set(Array.isArray(item.detectStats) ? item.detectStats : []);
+          const tplSet = new Set(Array.isArray(item.detectTpl) ? item.detectTpl : []);
+          const owners = [];
+          if (sv && ownedList.length > 0 && (statsSet.size > 0 || tplSet.size > 0)) {
+            const seenOwner = new Set();
+            for (const oi of ownedList) {
+              if (!oi) continue;
+              if ((oi.stats && statsSet.has(oi.stats)) || (oi.tpl && tplSet.has(oi.tpl))) {
+                const nm = (lang.value === "en" && oi.ownerEn) ? oi.ownerEn : (oi.owner || oi.ownerEn || "Party");
+                if (nm && !seenOwner.has(nm)) {
+                  seenOwner.add(nm);
+                  owners.push(nm);
+                }
+              }
+            }
+          }
+          return { ...item, owned: owners.length > 0, owners };
+        });
+      });
+      const msSpecialStats = computed(() => {
+        const list = msSpecialList.value;
+        const done = list.filter(s => s.owned || !!manualChecks["special:" + s.id]).length;
+        return { total: list.length, done };
+      });
+      const filteredSpecialItems = computed(() => {
+        return msSpecialList.value.filter(s => {
+          if (!isActWithinSpoilerCap(s.act)) return false;
+          if (msSpecialAct.value !== "ALL" && !String(s.act || "").includes(msSpecialAct.value)) return false;
+          if (msSpecialOnlyTodo.value && (s.owned || !!manualChecks["special:" + s.id])) return false;
+          return true;
+        });
+      });
+      const matchingSpecialItemsForSearch = computed(() => {
+        const q = String(filterKeyword.value || "").trim().toLowerCase();
+        if (!q || q.length < 2) return [];
+        return msSpecialList.value.filter(s => {
+          if (!isActWithinSpoilerCap(s.act)) return false;
+          const ls = LSpecialItem(s);
+          const hay = [s.name, ls.name, s.id, ...(Array.isArray(s.aliases) ? s.aliases : [])].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+      });
+      function jumpToSpecialItems(focusId) {
+        activeTab.value = "milestones";
+        msSubView.value = "special";
+        if (focusId) achExpanded["special_" + focusId] = true;
+      }
+
       const msAllNodes = computed(() => mergedMilestonesList.value);
       const msNodeStats = computed(() => {
         const list = msAllNodes.value;
@@ -16165,6 +16333,13 @@
         return tr ? { ...p, ...tr } : p;
       }
 
+      function LSpecialItem(s) {
+        if (!s) return { act: "", category: "", name: "", where: "", effect: "", tip: "" };
+        if (lang.value !== "en") return s;
+        const tr = I18N_EN.checklist && I18N_EN.checklist.specialItems && I18N_EN.checklist.specialItems[s.id];
+        return tr ? { ...s, ...tr } : s;
+      }
+
       function LMilestone(m) {
         if (!m) return { act: "", name: "", where: "", reward: "", warn: "" };
         if (lang.value !== "en") return m;
@@ -16426,8 +16601,8 @@
         exportUserTags, triggerImportTags, onImportTagsFile,
         importBackupFileRef, exportAllUserBackupJson, triggerImportAllBackup, onImportAllBackupFile,
         achDb, achChecks, achPins, achSubView, showMaterialsPanel, showKarlachIron,
-        msSubView, msPermaAct, msPermaOnlyTodo, msNodeAct, msBossAct, msFatalAct, msMatAct,
-        msPermaStats, filteredPermaBonuses, msNodeStats, filteredMilestonesByAct,
+        msSubView, msPermaAct, msPermaOnlyTodo, msSpecialAct, msSpecialOnlyTodo, msNodeAct, msBossAct, msFatalAct, msMatAct,
+        msPermaStats, filteredPermaBonuses, msSpecialList, msSpecialStats, filteredSpecialItems, matchingSpecialItemsForSearch, jumpToSpecialItems, LSpecialItem, msNodeStats, filteredMilestonesByAct,
         filteredMaterialsIron, filteredMaterialsTadpole, isTadpoleWorldMatch, isMouldOwned, msMatStats, msAllBossTips, filteredBossTips, selectedBossId, activeBossIndex, activeBossTip, groupedBossTips, stepBossTip, getBossDangerTone, splitTacticSteps, msAllFatalChoices, filteredFatalChoices,
         localVersion, localVersionMeta, updateState, showWhatsNewBanner, activeAnnouncement, githubRepoUrl, githubReleasesUrl,
         updateProgressLabel, updateProgressSizeText,

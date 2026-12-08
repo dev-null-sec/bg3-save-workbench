@@ -356,6 +356,18 @@
     "msKpiPerma": "✨ Permanent Stat Buffs",
     "msKpiPermaBadge": "Core Run",
     "msKpiPermaSub": "Hair / Volo / BOOOAL / Awakened / Thay / Vigour / Mind Barrier / Statue / Shrines / Mirror",
+    "msKpiSpecialClean": "Special Utility Items",
+    "msKpiSpecialBadge": "Auras / Summons",
+    "msKpiSpecialSub": "Resonance Stone / Bitter Divorce / Iron Flask / Runepowder / Us",
+    "msSectionSpecial": "Special Non-Slot Utility & Combat Items ({done} / {total})",
+    "msSpecialIntro": "Tracks high-value non-slot items (inventory auras, free summons, boss-cheese bombs & story tools) without polluting the 568-item equipment catalog.",
+    "msSpecialSaveOk": "✓ In Save Bag/Chest ({owners})",
+    "msSpecialManualOk": "✓ Checked",
+    "msSpecialTodo": "Not Tracked / Check",
+    "msEmptySpecialSpoiler": "🛡 Spoiler Shield active (up to Act {act}): future-act utility items are locked or all visible ones are checked.",
+    "msEmptySpecial": "All filtered special utility items are marked!",
+    "catSpecialRedirectBanner": "Looking for non-equipment utility item(s) ({names})? They are tracked separately under Permas & Pitfalls → Special Utility Items (kept separate from the 568-item gear count).",
+    "catSpecialRedirectBtn": "Go to Special Utility Items ↗",
     "msKpiNodes": "🧭 Missable Story Nodes",
     "msKpiNodesBadge": "Missables",
     "msKpiNodesSub": "Cross-checked with save quests & core items",
@@ -2674,6 +2686,120 @@
         "where": "Morphic Pool -> Final Astral Prism & Brain Platform",
         "safeWay": "Triple-check that the Orphic Hammer and all 3 Netherstones are in your party's active inventory before boarding the Morphic Pool boat!",
         "who": "Final Astral Prism · Driving Off Emperor Without Orphic Hammer / Losing Netherstones"
+      }
+    },
+    "specialItems": {
+      "resonance_stone": {
+        "act": "Act 2",
+        "category": "Core Aura",
+        "name": "Resonance Stone",
+        "where": "Act 2 · Mind Flayer Colony, Necrotic Laboratory (southwest alcove near Mind-Archive Interface, ~X:692, Y:-114)",
+        "effect": "Passively inflicts Steeped in Bliss within 9m on living creatures (excludes undead & constructs): Advantage on physical checks, Disadvantage on mental saves, and Psychic Vulnerability (2x Psychic damage).",
+        "tip": "Core multiplier for Shadow Blade, Voss' Silver Sword, and mental-save CC casters. Affects allies too—stash inside the Camp Chest if you want the aura off. Missable once you leave the Colony."
+      },
+      "bitter_divorce": {
+        "act": "Act 1",
+        "category": "Infinite Summon",
+        "name": "Bitter Divorce / Second Marriage",
+        "where": "Act 1 · Acrid Workshop (Auntie Ethel's Teahouse basement)",
+        "effect": "Transforms into Second Marriage when used on Connor's coffin; keeping the wand instead of handing it to Mayrina lets you infinitely summon Connor the zombie as a free meat shield and trap-trigger.",
+        "tip": "Pick up the wand before finishing Ethel's lair; Oath of the Ancients Paladins can break their oath if they cast it directly—give it to another companion."
+      },
+      "summon_us": {
+        "act": "Act 2",
+        "category": "Permanent Summon",
+        "name": "Summon Us",
+        "where": "Prologue (free Us on the Nautiloid) → Act 2 · Mind Flayer Colony Morgue cage",
+        "effect": "Carrying this item grants Conjure Us once per Short Rest (high-mobility ranged Psychic intellect devourer minion outside your 4-hero cap).",
+        "tip": "It is a physical inventory item, NOT a learned spell—never sell, drop, or vendor a bag containing it or Us is gone for good."
+      },
+      "lump_war_horn": {
+        "act": "Act 1",
+        "category": "Tactical Summon",
+        "name": "Lump's War Horn",
+        "where": "Act 1 · Blighted Village (persuade Lump the Enlightened)",
+        "effect": "Summons 3 hefty Ogre allies in combat (up to 3 uses; when Lump dies you can loot the 17-INT Warped Headband of Intellect).",
+        "tip": "Works throughout Act 1 (including the Underdark and Mountain Pass), but fails once you enter Act 2. Blowing it with no valid enemies nearby turns the ogres hostile immediately; surviving ogres demand payment or a Persuasion check afterward."
+      },
+      "iron_flask": {
+        "act": "Act 1",
+        "category": "Tactical Chaos",
+        "name": "Iron Flask",
+        "where": "Act 1 · Risen Road Zhentarim chest (lockpick it out instead of returning sealed)",
+        "effect": "Throwing shatters the flask and unleashes a full-HP hostile Spectator that attacks all nearby creatures indiscriminately.",
+        "tip": "Returning the chest sealed unlocks Zhentarim trader Brem's Titanstring Bow first—you can buy his stock and still pickpocket/loot the flask afterward. Keep away from friendly NPCs."
+      },
+      "runepowder_pack": {
+        "act": "Act 1",
+        "category": "Boss Cheese",
+        "name": "Runepowder Barrel / Vial / Bomb",
+        "where": "Act 1 · Grymforge Philomeen's hideout (stealth-steal Barrel + talk for Vial) & Act 3 Ironhand Bombs",
+        "effect": "Largest explosion radius and Force payload in BG3—trivializes tough Honour bosses like Raphael, Ansur, or the Netherbrain finale.",
+        "tip": "Stealth behind Philomeen with a second companion to send the barrel to camp before dialogue, then talk for the free Vial too. 18m blast radius—always use Globe of Invulnerability or stand way back."
+      },
+      "idol_of_silvanus": {
+        "act": "Act 1",
+        "category": "Passive Aura",
+        "name": "Idol of Silvanus",
+        "where": "Act 1 · Emerald Grove Inner Sanctum (stop Kagha's Shadow Druid ritual first!)",
+        "effect": "Grants nearby party members Silvanus' Blessing (Proficiency in Nature & Animal Handling) while carried; turning it in to Mol awards Ring of Protection, and you can steal it right back.",
+        "tip": "Stealing before stopping Kagha's ritual triggers a druid massacre. Completing the Grove refugee questline removes its aura permanently; stashing it in the Camp Chest before Long Rests helps prevent rest-desync bugs from stripping the aura early."
+      },
+      "sussur_blossom": {
+        "act": "Act 1",
+        "category": "Anti-Magic",
+        "name": "Sussur Blossom",
+        "where": "Act 1 · Underdark Sussur Tree roots (~4 blooms)",
+        "effect": "Emits a 3m Anti-Magic Field that silences and blocks all spellcasting around it; also disables Arcane Turrets and powers the Arcane Tower elevator.",
+        "tip": "Withers immediately in surface sunlight outside the Underdark (bag-nesting workarounds were mostly patched). Best used to clear Arcane Tower and Underdark casters."
+      },
+      "scratch_ball": {
+        "act": "Act 1",
+        "category": "Camp Companion",
+        "name": "Scratch's Ball",
+        "where": "Act 1 · Outside Blighted Village (befriend Scratch into camp, then interact when he brings the ball)",
+        "effect": "Whichever hero carries the ball can summon Scratch outside camp to sniff out buried chests AND cast Help in combat to revive downed/incapacitated allies.",
+        "tip": "Keep the ball in a ranged/support hero's active inventory (not inside the Camp Chest) for a free combat medic."
+      },
+      "spider_egg_sac": {
+        "act": "Act 1",
+        "category": "Early Swarm",
+        "name": "Spider Egg Sac",
+        "where": "Act 1 · Rocky Crevice on the Roadside Cliffs ledge outside Emerald Grove (~X:147, Y:363)",
+        "effect": "Throw to hatch 5 allied spiders immediately in combat—huge early-game action-economy and decoy boost.",
+        "tip": "Very easy to walk past on the cliff ledge; great for smoothing out tough early Act 1 Honour fights."
+      },
+      "noblestalk": {
+        "act": "Act 1",
+        "category": "Story & Full Heal",
+        "name": "Noblestalk Piece",
+        "where": "Act 1 · Northern Underdark Bibberbang field (rescue Baelen; NO open flames!)",
+        "effect": "Full heal + cleanses all conditions; restores Shadowheart or Dark Urge memories; or unlocks Act 3 Bonecloak Apothecary stock if given to Derryth.",
+        "tip": "Only 1 exists in the field and explodes permanently if any torch/fire hits the Bibberbang spores—pull it out safely with Mage Hand first."
+      },
+      "feywild_bell": {
+        "act": "Act 2",
+        "category": "Shadow Curse",
+        "name": "Filigreed Feywild Bell (Pixie Blessing)",
+        "where": "Act 2 · Inspect Kar'niss' / Moonrise Moonlantern and release Dolly Thrice",
+        "effect": "Grants permanent party-wide immunity to all Act 2 Shadow Curses without wasting a weapon/shield hand on a Moonlantern; ring the bell anytime to reapply.",
+        "tip": "Always free the Pixie rather than holding a lantern in combat—your martial/caster keeps both hands free (Shadow Lantern stays separate for Gale)."
+      },
+      "summon_golem_bell": {
+        "act": "Act 2",
+        "category": "Gauntlet Summon",
+        "name": "Summon Golem Bell",
+        "where": "Act 2 · Gauntlet of Shar west chamber (Balthazar's room—persuade or loot)",
+        "effect": "Summons Flesh (the giant Flesh Golem) inside the Gauntlet of Shar to fight alongside you or soften up Yurgir before turning on Balthazar.",
+        "tip": "Only works inside the Gauntlet of Shar; classic Honours trick to weaken both Flesh and Yurgir in the same fight."
+      },
+      "astral_tadpole": {
+        "act": "Act 3",
+        "category": "Illithid Powers",
+        "name": "Astral-Touched Tadpole",
+        "where": "Act 2 → Act 3 Camp transition (gifted by The Emperor)",
+        "effect": "Unlocks outer-ring Illithid powers (permanent Fly, Mind Blast, Black Hole, Psionic Dominance). Opening your mind without consuming it lets every willing companion share it!",
+        "tip": "Never choose 'Consume' in dialogue—choose to commune/open your mind so the tadpole stays in your bag and grants permanent Flight to the whole party."
       }
     }
   },

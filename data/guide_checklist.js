@@ -1822,5 +1822,296 @@ window.__BG3_GUIDE_CHECKLIST__ = {
                              "who":  "终局星界棱镜 · 没带《俄耳甫斯之锤》逼走君主 / 丢耐色石"
                          }
                      ],
+    "specialItems":  [
+                         {
+                             "id":  "resonance_stone",
+                             "act":  "Act 2",
+                             "category":  "核心光环",
+                             "name":  "共鸣石",
+                             "where":  "第2幕 · 夺心魔殖民地「死灵实验室」（西南角大脑谜题台旁桌面，约 X:692, Y:-114）",
+                             "effect":  "带在身上即对周围 9 米活物（不死族与构装体除外）施加「沉醉于喜悦」光环：物理属性检定优势、精神豁免劣势，且心灵伤害翻倍（易伤）。",
+                             "tip":  "幽影之刃、吉斯洋基银剑与心灵控场流派的核心增伤外挂；光环对敌我双方同时生效，打高精神控场怪或长休前不想吃反伤可放回营地旅人箱。离开殖民地后永久绝版。",
+                             "detectStats":  [
+                                                 "OBJ_ResonanceStone",
+                                                 "OBJ_ResonanceStoneLegless"
+                                             ],
+                             "detectTpl":  [
+                                               "a7249edb-3444-4194-8f50-7189be6b46fc",
+                                               "a7edf7ca-1999-4d2c-b1bf-035d6e2b9e6e"
+                                           ],
+                             "aliases":  [
+                                             "共鸣石",
+                                             "心灵易伤",
+                                             "Resonance Stone"
+                                         ]
+                         },
+                         {
+                             "id":  "bitter_divorce",
+                             "act":  "Act 1",
+                             "category":  "无限召唤",
+                             "name":  "离愁魔杖 / 续缘魔杖",
+                             "where":  "第1幕 · 阳谷湿地鬼婆茶室地下室（工坊桌台）",
+                             "effect":  "对着康纳棺材使用后会变为《续缘魔杖》；若不交还梅丽娜（自己保留），可无限次免费召唤僵尸「康纳」作战、踩陷阱与卡位。",
+                             "tip":  "打完埃赛尔婶婶前记得顺手收走魔杖；古贤之誓圣武士使用可能破誓，建议让非圣武士队友携带。",
+                             "detectStats":  [
+                                                 "UNI_HAG_Wand_SummonHusband"
+                                             ],
+                             "detectTpl":  [
+                                               "78e4a3ef-eb0f-4beb-b95f-895ab4d38362",
+                                               "b1b872db-43f0-45f7-b34f-d814ef9cb64c"
+                                           ],
+                             "aliases":  [
+                                             "离愁魔杖",
+                                             "续缘魔杖",
+                                             "康纳",
+                                             "Bitter Divorce",
+                                             "Second Marriage"
+                                         ]
+                         },
+                         {
+                             "id":  "summon_us",
+                             "act":  "Act 2",
+                             "category":  "永久召唤",
+                             "name":  "召唤我们（噬脑怪）",
+                             "where":  "序章螺壳舰先救出「我们」 → 第2幕夺心魔殖民地停尸间笼子放生",
+                             "effect":  "放在背包内即可每次短休召唤「我们」出战（高机动、心灵远程输出的小噬脑怪独立单位，不占 4 人正式名额）。",
+                             "tip":  "它是实体背包道具而非固定法术！切勿误卖、丢弃或放进卖掉的容器里，否则整局失去召唤能力。",
+                             "detectStats":  [],
+                             "detectTpl":  [
+                                               "dbc5b484-26d6-41f3-bd50-dc74b8f9cc9b"
+                                           ],
+                             "aliases":  [
+                                             "召唤我们",
+                                             "噬脑怪",
+                                             "Summon Us"
+                                         ]
+                         },
+                         {
+                             "id":  "lump_war_horn",
+                             "act":  "Act 1",
+                             "category":  "战术召唤",
+                             "name":  "朗普的战争号角",
+                             "where":  "第1幕 · 染疫村落破屋（说服「博学的朗普」）",
+                             "effect":  "战斗中吹响可召唤 3 名食人魔强力助战（最多 3 次；战死后可顺便拾取 17 智力《智慧歪曲头冠》）。",
+                             "tip":  "仅在第 1 幕（含幽暗地域与山隘等 Act 1 区域）有效，进入第 2 幕幽影诅咒之地后失效；若周围无敌对目标时吹响会直接翻脸敌对，战后若存活需过说服检定或付金币续约。",
+                             "detectStats":  [
+                                                 "FOR_SchoolOgres_Horn"
+                                             ],
+                             "detectTpl":  [
+                                               "fffed42d-f849-47ad-9931-3f7fe72e364c",
+                                               "1f4f4587-ed01-4a11-ad5c-f9e98e0e7492",
+                                               "9d83c0b2-a14d-4f46-af49-67938cff4c8b"
+                                           ],
+                             "aliases":  [
+                                             "朗普的战争号角",
+                                             "战争号角",
+                                             "食人魔号角",
+                                             "Lump\u0027s War Horn"
+                                         ]
+                         },
+                         {
+                             "id":  "iron_flask",
+                             "act":  "Act 1",
+                             "category":  "战术核弹",
+                             "name":  "铁烧瓶（装有眼魔）",
+                             "where":  "第1幕 · 晋升之路散塔林会受困货箱（撬锁取出，勿交还箱子）",
+                             "effect":  "投掷摔碎后会放出一只满血敌对眼魔（旁观者）无差别攻击周围目标，在劣势混战中强力搅局。",
+                             "tip":  "完整交出货箱才能解锁散塔林隐藏商人（建议先买完《泰坦弦弓》再考虑杀掉或偷回烧瓶）；勿在友军 NPC 旁乱扔，眼魔六亲不认。",
+                             "detectStats":  [
+                                                 "GLO_CursedIronFlask"
+                                             ],
+                             "detectTpl":  [
+                                               "d993f25c-4eea-4b9f-b2b9-b14282b8cf3d",
+                                               "421ec29a-e8c4-4d51-b9b1-8f311b05115b"
+                                           ],
+                             "aliases":  [
+                                             "铁烧瓶",
+                                             "眼魔",
+                                             "Iron Flask"
+                                         ]
+                         },
+                         {
+                             "id":  "runepowder_pack",
+                             "act":  "Act 1",
+                             "category":  "炸桶逃课",
+                             "name":  "符文火药桶 / 火药瓶 / 炸弹",
+                             "where":  "第1幕 · 复仇之炉菲尔罗敏藏身处（隐形偷大桶 + 对话拿小瓶）；第3幕铁手侏儒再拿炸弹",
+                             "effect":  "全游戏爆炸半径最大、力场伤害极高的终极炸桶（可留到第 3 幕拉斐尔、安苏或主脑决战爆破逃课）。",
+                             "tip":  "潜行隐身趁对话前先把菲尔罗敏身旁的符文火药桶偷走送回营地，对话仍可白拿小瓶；引爆半径 18 米极大，起爆前务必开无敌球或撤出范围。",
+                             "detectStats":  [
+                                                 "UND_OBJ_Runepowder_Barrel",
+                                                 "UND_OBJ_Runepowder_Vial",
+                                                 "OBJ_Runepowder_Timebomb"
+                                             ],
+                             "detectTpl":  [
+                                               "79dfb371-cd87-48f3-b542-26db2d39cfe2",
+                                               "9220d896-4ff3-430f-9523-00d2a4dfbc17",
+                                               "9a711e91-04d0-4300-8ca8-b4cc07529a56"
+                                           ],
+                             "aliases":  [
+                                             "符文火药桶",
+                                             "符文火药瓶",
+                                             "符文火药炸弹",
+                                             "Runepowder"
+                                         ]
+                         },
+                         {
+                             "id":  "idol_of_silvanus",
+                             "act":  "Act 1",
+                             "category":  "常驻光环",
+                             "name":  "西凡那斯神像",
+                             "where":  "第1幕 · 翠绿林地内圈仪式祭坛（必须先揭穿卡哈停仪式后再偷）",
+                             "effect":  "带在身上赋予周围队友「西凡那斯之赐」光环（提供自然与驯兽熟练项，随等级获得对应熟练加值）；交给摩尔可换前期神戒《守护戒指》后再偷回神像。",
+                             "tip":  "德鲁伊仪式未停止前强偷神像会引发屠杀；推进林地主线（如完成拯救难民/仪式结算）后神像会永久失去灵光，日常长休前放进旅人箱或放地面再拾回可减少长休吞 Buff 的异常。",
+                             "detectStats":  [
+                                                 "OBJ_Idol_Wood"
+                                             ],
+                             "detectTpl":  [
+                                               "27bbb253-93d0-400e-b6b5-c52f1c9d9692",
+                                               "66f5c5a1-7100-417a-afdb-22ea73ad5ada",
+                                               "bd8795e9-7daa-4d92-bac4-93f5dd8f66b2"
+                                           ],
+                             "aliases":  [
+                                             "西凡那斯神像",
+                                             "Idol of Silvanus"
+                                         ]
+                         },
+                         {
+                             "id":  "sussur_blossom",
+                             "act":  "Act 1",
+                             "category":  "禁魔控制",
+                             "name":  "轻语树花",
+                             "where":  "第1幕 · 幽暗地域轻语树干周边（约 4 朵）",
+                             "effect":  "随身携带散发 3 米强力禁魔领域（沉默且无法施法），也可直接用来关闭奥法高塔炮塔与启动地下室动力核心。",
+                             "tip":  "带出到地表阳光下会枯萎变成无用花瓣；主要在幽暗地域白嫖奥法高塔或封锁法师敌人（早期的木箱套袋防枯萎机制在后续补丁大多已失效）。",
+                             "detectStats":  [
+                                                 "UND_SussurTree_Flower"
+                                             ],
+                             "detectTpl":  [
+                                               "44aaa3df-e08c-4554-8d4d-fb11e97622b4",
+                                               "8706eab3-e05b-478d-833e-308379972dad",
+                                               "bf2e05d1-5a39-4d92-afbe-afe63022a6c2"
+                                           ],
+                             "aliases":  [
+                                             "轻语树花",
+                                             "轻语花",
+                                             "Sussur Blossom"
+                                         ]
+                         },
+                         {
+                             "id":  "scratch_ball",
+                             "act":  "Act 1",
+                             "category":  "常驻召唤",
+                             "name":  "挠挠的球",
+                             "where":  "第1幕 · 染疫村落外小路劝回小狗「挠挠」入营地后互动拾取",
+                             "effect":  "把球带在角色背包里即可在营地外随时召唤小狗「挠挠」：不仅能自动嗅探隐藏埋藏宝箱，战斗中还自带「帮助」动作舔醒倒地/麻痹队友。",
+                             "tip":  "不要把球扔进旅人箱或误卖！让远程/辅助位带在包里相当于多一个免费移动拉人救场单位。",
+                             "detectStats":  [],
+                             "detectTpl":  [
+                                               "10df0443-eef7-4765-be17-ce2dbb8b3eb5"
+                                           ],
+                             "aliases":  [
+                                             "挠挠的球",
+                                             "Scratch\u0027s Ball"
+                                         ]
+                         },
+                         {
+                             "id":  "spider_egg_sac",
+                             "act":  "Act 1",
+                             "category":  "前期召唤",
+                             "name":  "蜘蛛卵囊",
+                             "where":  "第1幕 · 翠绿林地外围悬崖高台「岩石裂缝」（约 X:147, Y:363，需攀爬岩壁后检定取出）",
+                             "effect":  "投掷摔碎可在战场上立刻召唤 5 只小蜘蛛助战，极早期白嫖 5 个低血量肉盾与施毒单位。",
+                             "tip":  "林地外围悬崖高台非常容易错过的小岩石裂缝；适合前期打地精营地或染疫村落稳住开局行动数。",
+                             "detectStats":  [
+                                                 "OBJ_THR_SpiderEggSack",
+                                                 "OBJ_THR_GiantSpiderEggSack"
+                                             ],
+                             "detectTpl":  [
+                                               "93f8c64b-2d55-4784-aca5-077f75a7ee4d",
+                                               "b266897b-065d-4a23-bfab-c6f82f6512a7"
+                                           ],
+                             "aliases":  [
+                                             "蜘蛛卵囊",
+                                             "Spider Egg Sac"
+                                         ]
+                         },
+                         {
+                             "id":  "noblestalk",
+                             "act":  "Act 1",
+                             "category":  "剧情记忆 / 全效",
+                             "name":  "箴言菇",
+                             "where":  "第1幕 · 幽暗地域北部毒爆蘑菇群深处（营救巴伦旁，严禁带火靠近）",
+                             "effect":  "食用可全满回血并清除全部异常状态；喂给影心或邪念解锁失落记忆剧情；交给德里丝则在第 3 幕下城区「骨斗篷药店」每次长休可高价补货。",
+                             "tip":  "全图仅此 1 朵且带火靠近会引爆周围全部蘑菇炸毁箴言菇！务必用法师之手远远丢出或先把火把收起。",
+                             "detectStats":  [
+                                                 "UND_Noblestalk"
+                                             ],
+                             "detectTpl":  [
+                                               "1363e08c-f6d7-4f20-97eb-85f7d12c6003",
+                                               "48c679c1-b713-4d2f-9bba-1c43ed654404"
+                                           ],
+                             "aliases":  [
+                                             "箴言菇",
+                                             "Noblestalk"
+                                         ]
+                         },
+                         {
+                             "id":  "feywild_bell",
+                             "act":  "Act 2",
+                             "category":  "免疫诅咒",
+                             "name":  "金银丝妖精荒野铃铛（皮克精祝福）",
+                             "where":  "第2幕 · 夺取月亮提灯后检视并释放小妖精多莉（Dolly Thrice）",
+                             "effect":  "释放皮克精获得永久免疫第 2 幕全部深重幽影诅咒的被动，彻底解放主手/副手武器槽；若跨区域 Buff 意外消失摇铃铛即可重新领取。",
+                             "tip":  "切勿一路举着月亮提灯战斗浪费一把武器或盾牌槽；选择释放多莉拿铃铛收益远高于把她锁在灯里（盖尔在巴萨扎尔密室另行合成的《暗影提灯》不影响）。",
+                             "detectStats":  [],
+                             "detectTpl":  [
+                                               "10d32d82-4b92-407e-86c9-4e4ba0ed4ff2"
+                                           ],
+                             "aliases":  [
+                                             "金银丝妖精荒野铃铛",
+                                             "妖精铃铛",
+                                             "皮克精",
+                                             "Filigreed Feywild Bell"
+                                         ]
+                         },
+                         {
+                             "id":  "summon_golem_bell",
+                             "act":  "Act 2",
+                             "category":  "试炼场助战",
+                             "name":  "召唤魔像铃铛",
+                             "where":  "第2幕 · 莎尔试炼场左侧巴萨扎尔藏身密室（说服借用或击杀拾取）",
+                             "effect":  "可在莎尔试炼场内召唤巴萨扎尔的巨型血肉魔像「肉肉」助战，既能用来刷尤格，也可先借怪削它血线再趁残血清理巴萨扎尔。",
+                             "tip":  "仅限莎尔试炼场区域内吹响有效；是荣誉模式借刀杀人低战损打通试炼场的经典逃课玩具。",
+                             "detectStats":  [
+                                                 "SHA_SummonGolemBell"
+                                             ],
+                             "detectTpl":  [
+                                               "274b6c3c-cf13-46b9-ba51-7b9e01f05676"
+                                           ],
+                             "aliases":  [
+                                             "召唤魔像铃铛",
+                                             "肉肉",
+                                             "Summon Golem Bell"
+                                         ]
+                         },
+                         {
+                             "id":  "astral_tadpole",
+                             "act":  "Act 3",
+                             "category":  "核心强化",
+                             "name":  "星蚀蝌蚪",
+                             "where":  "第2幕末尾前往博德之门高崖营地过渡夜（君主递交）",
+                             "effect":  "可开启外圈全部高阶灵吸怪威能（常驻《飞行术》、心灵震爆、黑洞、灵能反制等）；选择「打开心扉与它共鸣」时不会被消耗，可全队共享！",
+                             "tip":  "对话千万别选直接「吞吃」掉，选「与意识共鸣」才能留住实体并在背包里传给所有愿意接受的队友，第 3 幕全队常驻飞行跑图极其舒服。",
+                             "detectStats":  [],
+                             "detectTpl":  [
+                                               "4a82e6f2-839f-434e-addf-b07dd1578194"
+                                           ],
+                             "aliases":  [
+                                             "星蚀蝌蚪",
+                                             "Astral-Touched Tadpole"
+                                         ]
+                         }
+                     ],
     "version":  "Patch 8 (v2.6.0)"
 };
