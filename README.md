@@ -15,6 +15,7 @@
   <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
   </a>
+  <img src="https://img.shields.io/badge/Platforms-Mac%20%C2%B7%20Linux%20%C2%B7%20Steam%20Deck%20%C2%B7%20Win-0EA5E9?style=flat-square" alt="Cross-Platform Support" />
   <img src="https://img.shields.io/badge/Baldur's%20Gate%203-Patch%208%20Ready-6B46C1?style=flat-square" alt="Patch 8 Ready" />
   <img src="https://img.shields.io/badge/Save%20Safety-100%25%20Read--Only%20%C2%B7%20Honour%20Safe-2F855A?style=flat-square" alt="100% Read-Only & Honour Safe" />
   <img src="https://img.shields.io/badge/i18n-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%20%2F%20English-D97706?style=flat-square" alt="Bilingual ZH/EN" />
@@ -75,10 +76,11 @@
 
 ## 🧩 核心功能矩阵
 
-### 1. 💻 `.lsv` 实机存档体检 & `F5` 无感跟进
-- **全维度开档/行军体检**：自动提取出战 4 人职业等级、每日灵药覆盖、营地常驻 Buff（大步奔行/援助术/英雄盛宴）、未消耗灵吸怪标本、营地队友及全库存对照。
-- **`F5` 静默无感追踪**：本地服务端内置 `1.2s` 写入防抖监听；仅当你正在查看最新存档时自动局部无感刷新，回溯历史旧档对比 Diff 时绝不强行切走。
-- **双语战报 & 多端演示**：一键导出脱敏纯净 HTML 战报；线上 GitHub Pages 版内置荣誉模式脱敏快照，支持随时切回「空白规划模式」在手机/平板浏览器使用。
+### 1. 💻 全平台 `.lsv` 存档直读 · 多人联机识别 · `F5` 无感跟进
+- **纯前端跨平台读档（Mac / Linux / Steam Deck / Windows）**：打开网页版即可点击**「导入 .lsv 存档」**或把存档文件直接拖进页面；引擎按需懒加载且全程只在你自己的浏览器本地运行，存档绝不上传任何服务器，连续拖入多份存档还能当场切换与对比变化。
+- **联机多人存档支持**：自动从存档内提取并还原 2～4 号位联机自建角色的自定义名字（重名或未命名自动编号 `#1 / #2`），营地存在多口旅人箱时自动标注 `营地旅人箱 #1 / #2`，穿戴槽位按角色实体精准归属不串队。
+- **全维度开档/行军体检 & `F5` 无感追踪**：自动提取出战英雄职业等级、每日灵药、营地常驻 Buff（大步奔行/援助术/英雄盛宴）、未消耗灵吸怪标本、营地同伴及全库存对照；Windows 本地端还支持 `1.2s` 写入防抖监听与历史档对比。
+- **双语战报 & 多端演示**：一键导出脱敏纯净 HTML 战报；线上页面亦内置荣誉模式示例快照，随时切回「空白规划模式」在手机/平板浏览器使用。
 
 ### 2. ⚔️ 568 件原版图鉴 · 47 张互动大地图 · 38 位商人
 - **568 件实装可获取装备**：全面剔除游戏删减废案、按本体与荣誉模式实测校准全部武器/防具/盾牌 AC 与稀有度，采用官方原版雪碧图图标、严格分层 **16 类彩色流派定位标签**（支持金/紫/蓝/绿/白品阶直选）、**160+ 装备自带法术精准骰数/射程/豁免参数**，支持中英文及全拼首字母检索、自定义标签 JSON 导入导出。
@@ -107,10 +109,14 @@
 
 ## 🚀 快速开始
 
-### 方式一：纯网页版（零安装 · Mac / Linux / Steam Deck / 手机即开即用）
+### 方式一：纯网页版（零安装 · Mac / Linux / Steam Deck / Windows 直读 `.lsv`）
 1. 直接访问 **[在线工作台](https://dev-null-sec.github.io/bg3-save-workbench/)**。
-2. **Mac / Linux / Steam Deck / Windows 均可直接本地读档**：点击顶部**「导入 .lsv 存档」**或把本地 `.lsv` 存档直接拖进浏览器窗口，页面会在你自己的电脑内原地完成全部体检（不上传服务器），并内置 Mac `⌘ + Shift + G` / Steam Deck 默认路径一键复制；支持**多人联机存档**区分自建角色与多口旅人箱，连续拖入多个存档还可随时切换或对比差异。
-3. 也可先用内置示例存档体验，或切到「空白图鉴规划模式」搭配右上角 `🌐 语言下拉菜单`（简体中文 / English）手动勾选与配装。
+2. **直接拖入本机存档**：点击顶部**「导入 .lsv 存档」**或将 `.lsv` 文件拖进页面，纯本地浏览器原地解析并生成全套体检报告（网页端内点击**「存档文件在哪里？」**可一键复制各平台路径）：
+   - **macOS**：打开访达（Finder）按 `⌘ + Shift + G` 跳转到 `~/Documents/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story`
+   - **Steam Deck / Linux**：`~/.local/share/Steam/steamapps/compatdata/1086940/pfx/drive_c/users/steamuser/AppData/Local/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story`
+   - **Windows**：`%LOCALAPPDATA%\Larian Studios\Baldur's Gate 3\PlayerProfiles\Public\Savegames\Story`
+3. **支持多档对比与空白规划**：同一会话内先后拖入多份 `.lsv` 可在顶部下拉框随时切换或对比差异；也可只看内置示例存档或切换「空白图鉴规划模式」与右上角 `🌐 语言下拉菜单`（简体中文 / English）。
+   > 注：浏览器安全策略禁止在本地 `file://` 协议下启动后台解析引擎，Mac / Linux 读档请直接访问上述在线网址或通过本地 HTTP 服务打开。
 
 ### 方式二：Windows 本地读档版（解析本机 `.lsv` 存档 + 一键在线热更新）
 1. **准备环境**：确保系统已安装 **[.NET 8 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)**（或直接在终端运行）：
@@ -185,6 +191,20 @@ Steam 玩家无需安装任何第三方注入工具：进游戏后按 **`Shift +
 
 </details>
 
+<details>
+<summary><strong>5. Mac、Linux 或 Steam Deck 玩家也能检查自己的存档吗？</strong></summary>
+
+**可以，零安装直接在浏览器完成。** 打开 **[在线工作台](https://dev-null-sec.github.io/bg3-save-workbench/)** 后，把本地 `.lsv` 存档文件直接拖进页面（或在页面内点「导入 .lsv 存档」选择文件），所有解包、剧情推演与装备归属全部在你的浏览器本地内存中完成，绝不上传至任何服务器。界面内还提供了 Mac 访达（`⌘ + Shift + G`）与 Steam Deck 默认存档路径的一键复制按钮；不过网页端受浏览器沙盒限制，无法像 Windows 桌面版那样在游戏按 `F5` 后自动后台监听刷新，需要手动拖入新存档。
+
+</details>
+
+<details>
+<summary><strong>6. 支持多人联机存档吗？</strong></summary>
+
+**支持。** 工具会自动从联机存档中读取每位玩家自建角色的自定义名字（遇到重名或未命名角色自动追加 `#1 / #2`），多人营地里的多口旅人箱也会自动标号为 `营地旅人箱 #1 / #2`，穿戴装备槽位按角色实体独立识别，不会与好友的背包混淆。
+
+</details>
+
 ---
 
 <details>
@@ -196,10 +216,13 @@ BG3存档工作台/
 ├── Launch_BG3_Save_Companion.bat  # Windows 纯英文一键启动入口（国际版 / Nexus Mods）
 ├── index.html                   # Vue 3 + Naive UI + Lucide + pinyin-pro 单页工作台
 ├── vendor/                      # 本地离线前端依赖（零外部 CDN 强依赖）
+├── wasm/                        # 浏览器端零后端解析 Worker 与纯前端 WASM 运行时
 ├── docs/screenshots/            # 中英文 README 界面预览截图（zh & en/）
 ├── bin/
-│   ├── Bg3SaveTool.* / LSLib*   # 基于 LSLib v1.20.4 的只读 .NET 8 存档解包器与源码
-│   ├── parse_save.ps1           # .lsv 存档解析、Buff/蝌蚪体检与关口评估引擎
+│   ├── Bg3SaveCore/             # Windows 与浏览器端共享的统一 .lsv / LSMF / Osiris 解析核心
+│   ├── Bg3SaveTool.src/         # Windows 桌面端解析 CLI（.NET 8 + LSLib）
+│   ├── Bg3SaveWasm.src/         # 浏览器端 WebAssembly 导出桥接层
+│   ├── parse_save.ps1           # 存档列表扫描、缓存协调与调用入口
 │   └── server.ps1               # 本地静态资源、F5 监听与流式自更新服务
 └── data/
     ├── items_sprite.jpg         # 568 件官方装备原版图标雪碧图 (~890 KB)

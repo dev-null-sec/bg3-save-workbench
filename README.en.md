@@ -15,6 +15,7 @@
   <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
   </a>
+  <img src="https://img.shields.io/badge/Platforms-Mac%20%C2%B7%20Linux%20%C2%B7%20Steam%20Deck%20%C2%B7%20Win-0EA5E9?style=flat-square" alt="Cross-Platform Support" />
   <img src="https://img.shields.io/badge/Baldur's%20Gate%203-Patch%208%20Ready-6B46C1?style=flat-square" alt="Patch 8 Ready" />
   <img src="https://img.shields.io/badge/Save%20Safety-100%25%20Read--Only%20%C2%B7%20Honour%20Safe-2F855A?style=flat-square" alt="100% Read-Only & Honour Safe" />
   <img src="https://img.shields.io/badge/i18n-English%20%2F%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-D97706?style=flat-square" alt="Bilingual EN/ZH" />
@@ -75,10 +76,11 @@ Wikis and community guides are invaluable for looking up full game mechanics; du
 
 ## 🧩 Core Modules
 
-### 1. 💻 Local `.lsv` Save Inspector & `F5` Silent Auto-Follow
-- **Full Party & Camp Audit**: Inspect active classes, daily elixirs, Longstrider / Aid / Heroes' Feast camp buffs, unconsumed Illithid tadpoles, camp companions, Camp Chest inventory, and save-to-save incremental diffs.
-- **`F5` Quicksave Auto-Follow**: Background file watcher (`1.2s` debounce) refreshes silently whenever you quicksave (`F5`) or overwrite Honour Mode — and automatically pauses while you're inspecting an older historical save.
-- **Portable Backup & HTML Export**: Export a sanitized bilingual HTML run report, or test everything zero-install on desktop/mobile using the hosted [Online Companion](https://dev-null-sec.github.io/bg3-save-workbench/) (includes an anonymized Honour Mode preview save + blank planning mode).
+### 1. 💻 Cross-Platform Browser `.lsv` Reader · Co-op Support · `F5` Auto-Follow
+- **Zero-Backend Client-Side Save Reader (Mac / Linux / Steam Deck / Windows)**: Open the web app, click **Open .lsv Save** or drag & drop any `.lsv` file onto the page, and parse everything inside a local browser worker with zero uploads. Drop multiple saves sequentially to switch or diff them in memory.
+- **Multiplayer Co-op Support**: Extracts custom character names for Co-op custom Tav heroes (automatically numbering `#1 / #2` on duplicates), labels multiple Camp Traveller's Chests separately (`Traveller's Chest #1 / #2 (Camp)`), and tracks equipped items per character entity.
+- **Full Party & Camp Audit + `F5` Silent Sync**: Inspect active classes, daily elixirs, Longstrider / Aid / Heroes' Feast camp buffs, unconsumed Illithid tadpoles, camp companions, Camp Chest inventory, and save-to-save incremental diffs; the Windows launcher adds background `1.2s` file-watching for instant `F5` updates.
+- **Portable Backup & HTML Export**: Export a sanitized bilingual HTML run report, or explore the built-in anonymized Honour Mode sample save & blank planning mode anytime on desktop or mobile.
 
 ### 2. ⚔️ 568-Item Catalog · 47 Official Maps · 38 Merchants
 - **568 Obtainable Items**: Cut content pruned and calibrated against game data for exact weapon/armour/shield AC and Honour Mode rarities, paired with official sprite-sheet icons, strict **16 color-coded build tags** (with Gold/Purple/Blue/Green/White rarity filters), **160+ item-granted spell tooltips** (dice, range, saves), **335** unpacked coordinates, and custom build-tag JSON import/export.
@@ -109,8 +111,12 @@ Wikis and community guides are invaluable for looking up full game mechanics; du
 
 ### Option 1: Web Edition (Zero Install — Mac / Linux / Steam Deck / Windows)
 1. Open the **[Online Companion](https://dev-null-sec.github.io/bg3-save-workbench/)**.
-2. **Direct Browser `.lsv` Save Inspection**: Mac, Linux, Steam Deck, and Windows players can click **Open .lsv Save** or drag & drop any local `.lsv` save onto the page to run a full run audit locally inside the browser (zero server upload), complete with one-click Mac `⌘ + Shift + G` / SteamOS save folder path helpers and **multiplayer Co-op** support for custom heroes & multiple Traveller's Chests. Drop multiple saves in one session to switch or diff them anytime.
-3. You can also explore the built-in sample Honour Mode save or Blank Catalog Mode and toggle **EN / 中文** in the top-right dropdown.
+2. **Drag & Drop Any Local `.lsv` Save**: Click **Open .lsv Save** or drop your `.lsv` file directly onto the browser window for full local inspection with zero server uploads (click **"Where are my saves?"** in-app for 1-click path copy):
+   - **macOS**: Open Finder, press `⌘ + Shift + G`, and paste `~/Documents/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story`
+   - **Steam Deck / Linux**: `~/.local/share/Steam/steamapps/compatdata/1086940/pfx/drive_c/users/steamuser/AppData/Local/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story`
+   - **Windows**: `%LOCALAPPDATA%\Larian Studios\Baldur's Gate 3\PlayerProfiles\Public\Savegames\Story`
+3. **Multi-Save Diffing & Blank Mode**: Drop multiple `.lsv` saves in the same session to switch or compare diffs, or use the built-in sample Honour Mode save / Blank Catalog Mode with the **EN / 中文** switcher.
+   > Note: Opening local HTML directly via `file://` restricts browser background workers — use the hosted GitHub Pages link or a local HTTP server to inspect `.lsv` saves.
 
 ### Option 2: Windows Local Save Reader (Live `.lsv` Inspection + In-App Auto-Updates)
 1. **Prerequisite**: Install the **[.NET 8 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)** (or run in PowerShell):
@@ -185,6 +191,20 @@ Yes — for Steam players, press **`Shift + Tab`** in-game, open Steam's built-i
 
 </details>
 
+<details>
+<summary><strong>5. Can Mac, Linux, or Steam Deck players inspect their own `.lsv` saves?</strong></summary>
+
+**Yes — completely zero-install in the browser.** Open the **[Online Companion](https://dev-null-sec.github.io/bg3-save-workbench/)** and click **Open .lsv Save** or drag & drop any `.lsv` file onto the page. All unpacking and analysis run 100% locally in your browser's memory with zero uploads, and an in-app **Where are my saves?** helper lets Mac (`⌘ + Shift + G`) and Steam Deck players copy default save paths in one click. Because browsers cannot auto-watch disk folders, web users drag in new saves manually instead of automatic `F5` sync.
+
+</details>
+
+<details>
+<summary><strong>6. Does it support multiplayer Co-op saves?</strong></summary>
+
+**Yes.** The parser extracts custom names for Co-op custom characters (automatically disambiguating duplicate or unnamed heroes as `#1 / #2`), labels multiple Camp Traveller's Chests cleanly as `Traveller's Chest #1 / #2 (Camp)`, and matches equipped slots per character entity.
+
+</details>
+
 ---
 
 <details>
@@ -196,10 +216,13 @@ BG3存档工作台/
 ├── 启动存档工作台.bat          # Windows Chinese launcher & exit-42 auto-restart wrapper
 ├── index.html                   # Single-page app (Vue 3 + Naive UI + Lucide + pinyin-pro)
 ├── vendor/                      # Offline frontend bundles (no CDN dependency required)
+├── wasm/                        # Zero-backend client-side WebAssembly parser & Web Worker
 ├── docs/screenshots/            # ZH & EN README showcase screenshots
 ├── bin/
-│   ├── Bg3SaveTool.* / LSLib*   # Read-only .NET 8 save/story unpacker built on LSLib v1.20.4
-│   ├── parse_save.ps1           # Save analyzer, buff/tadpole audit & act gate evaluator
+│   ├── Bg3SaveCore/             # Unified .lsv / LSMF / Osiris parser core (shared by Windows & Web)
+│   ├── Bg3SaveTool.src/         # Windows desktop CLI built on .NET 8 + LSLib
+│   ├── Bg3SaveWasm.src/         # Browser WebAssembly JS interop bridge
+│   ├── parse_save.ps1           # Save discovery, cache coordination & CLI wrapper
 │   └── server.ps1               # Local HTTP API, F5 watcher & streaming auto-updater
 └── data/
     ├── items_sprite.jpg         # 568 official item icons sprite sheet (~890 KB)

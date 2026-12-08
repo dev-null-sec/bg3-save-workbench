@@ -402,13 +402,13 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  17516,
-                      "sha256":  "fb5880ac8170a1d0dde1d80d9fb38244c4a7bd844073b4bca6c2713556dc979d"
+                      "size":  20215,
+                      "sha256":  "d5c72f67353d896206b98dec7af55d625b979ba7646c1b15dc0c6b0051654b5a"
                   },
                   {
                       "path":  "README.en.md",
-                      "size":  16709,
-                      "sha256":  "c54bfcbf96fe68865fccffa48414465074da9c161ecefc12248fd6c495951863"
+                      "size":  19057,
+                      "sha256":  "35e0f50f5c721b1a93f1b81c53051a8b6bf9f38054a95b48da1992e2ecaefd8f"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
