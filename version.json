@@ -1,24 +1,30 @@
 {
-    "version":  "2.10.9",
-    "tag":  "v2.10.9",
+    "version":  "2.10.10",
+    "tag":  "v2.10.10",
     "releasedAt":  "2026-12-09",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "小队总览穿戴栏重构为固定 12 格对称双列图标格与降噪优化",
-    "titleEn":  "Fixed 12-Slot Symmetric Equipment Grid \u0026 Party Card Cleanup",
+    "title":  "小队穿戴区新增双手武器副手重复虚影展示",
+    "titleEn":  "Two-Handed Weapon Ghost Mirrors in Party Equipment Grid",
     "highlights":  [
-                       "小队穿戴栏改用固定 12 格对称双列排版：每名角色卡片均按游戏面板顺序固定展示头盔、披风、护甲、项链、手套、戒指 1、鞋子、戒指 2、主手、副手、远程、远程副手 12 个槽位（佩戴乐器时会额外追加一格乐器），四张队伍卡片等高对齐、一眼排查各人空余部位。",
-                       "穿戴格实装原版小图标与正式装备名：已穿戴魔法装备显示带稀有度描边的原版图标、部位标签与中英文名称，未装备魔法件的槽位显示虚线灰框及「空 / Empty」，点击任意穿戴格可直接打开详情窗。",
-                       "消除小队面板重复提示语：移除原本在四张队友卡内重复出现的 4 条「当前穿戴装备（背包装备请至「背包 \u0026 营地汇总」）」说明，合并精简至外层小队体检区块标题栏右侧。"
+                       "双手武器副手改为重复虚影占位：总览小队穿戴面板中，当角色主手持有大剑/巨斧等双手近战武器，或远程持有长弓/短弓/重轻弩时，对应的副手或远程副手格不再显示为「空」，改为呈现与游戏人物界面一致的半透明重复虚影及「双手」标注，点击虚影格同样可打开武器详情。",
+                       "保留单手武器与手弩真实空位判断：长剑、多用途法杖与单手手弩仍独立区分副手状态，未携带盾牌或第二把手弩时保持虚线「空 / Empty」提示。"
                    ],
     "highlightsEn":  [
-                         "Replaced wrapping party gear tags with a fixed 12-slot symmetric 2-column grid (Helmet, Cloak, Armor, Amulet, Gloves, Ring 1, Boots, Ring 2, Main Hand, Off Hand, Ranged, Ranged Off-Hand, plus Instrument when equipped) aligned identically across all 4 party cards.",
-                         "Added 24x24 rarity-bordered in-game sprite icons, slot labels, and localized item names for equipped slots (with dashed Empty slots for missing magic gear and one-click Item Detail lookup).",
-                         "Removed the duplicated equipped-gear hint repeated inside each of the four party cards and consolidated it cleanly once in the outer Active Party Audit header."
+                         "Added translucent off-hand ghost mirrors in the Party Card equipment grid when wielding two-handed melee weapons (e.g. Greatswords/Greataxes) or two-handed ranged weapons (Bows/Light \u0026 Heavy Crossbows), matching the in-game character sheet with clickable detail modal inspection.",
+                         "Kept Versatile/1H melee weapons and Hand Crossbows distinct so genuinely open Off Hand / Ranged Off-Hand slots continue to show Empty placeholders."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.10.9",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.10.9/bg3-save-workbench-v2.10.9-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.10.10",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.10.10/bg3-save-workbench-v2.10.10-win.zip",
     "history":  [
+                    {
+                        "version":  "2.10.10",
+                        "date":  "2026-12-09",
+                        "title":  "小队穿戴区新增双手武器副手重复虚影展示",
+                        "titleEn":  "Two-Handed Weapon Ghost Mirrors in Party Equipment Grid",
+                        "summary":  "总览小队穿戴格适配双手武器与弓弩副手半透明重复虚影，区分单手与手弩空槽状态。",
+                        "summaryEn":  "Added translucent off-hand ghost mirrors for two-handed melee weapons and bows/crossbows in party gear grid while keeping 1H/hand-crossbow empty checks accurate."
+                    },
                     {
                         "version":  "2.10.9",
                         "date":  "2026-12-09",
@@ -471,18 +477,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  952989,
-                      "sha256":  "a84b789138d0dd16e36de43fc5944401a7a7c632506218c30ab8c126c64a6bcc"
+                      "size":  955677,
+                      "sha256":  "f6368b098e81a9efe8edb34cc0cc96b5d2d3b2190a038fc8e39e39eaed3853a2"
                   },
                   {
                       "path":  "README.md",
-                      "size":  20412,
-                      "sha256":  "cb3fd1c559226a643998cd70edf61ac7f732aba1a1f9ed841de594d50e67325a"
+                      "size":  20414,
+                      "sha256":  "a7ef6a450441d6626a3b07553a993a51ee27f880ce6163b6bf81d20c1857a0e5"
                   },
                   {
                       "path":  "README.en.md",
-                      "size":  19293,
-                      "sha256":  "50aac467bf94a4ce2183a5932bb18a8f54eb4b95abe29c27ac98c0d7dee5a10e"
+                      "size":  19295,
+                      "sha256":  "731ff866f11c951e8b9043102b641e8098a0f984f494ebabcae158abddab3dc7"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -561,13 +567,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  810876,
-                      "sha256":  "eed14a72bc4168e4bcffb408100887f769ed4dd4f51689be7516acfcdf7863ca"
+                      "size":  810987,
+                      "sha256":  "58eff1cb8ffa00fc5cac3c2c7063f47fa5e44211d90278b635453f91c89903ee"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  810850,
-                      "sha256":  "ad4001f0be42289a7da09ff5879b95652c7140dda2baad027561346c514e5f76"
+                      "size":  810961,
+                      "sha256":  "b8a2802874608f35d3f7669ed1018c758e3fe0e1d10552d548a0a5e4b7f051b4"
                   },
                   {
                       "path":  "data/item_catalog.json",

@@ -101,6 +101,8 @@
     "partyInspectSub": "Click any slot for details · Backpack & camp gear in Backpack & Camp tab",
     "slotEmptyShort": "Empty",
     "slotEmptyTip": "No magic gear equipped in this slot",
+    "slotTwoHandTag": "2H",
+    "slotGhost2HTip": "Occupied by two-handed weapon (click for details): {name}",
     "campRoster": "Camp Bench",
     "campEmpty": "Camp Bench: None detected",
     "tadpolesSummary": "Unconsumed Parasite Specimens: {party} in Party / {camp} in Camp Chest",
