@@ -1,22 +1,32 @@
 {
-    "version":  "2.10.8",
-    "tag":  "v2.10.8",
+    "version":  "2.10.9",
+    "tag":  "v2.10.9",
     "releasedAt":  "2026-12-09",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "修复联机与 Mod 存档次要自定义角色显示为「Generic」（#12）",
-    "titleEn":  "Fix Generic Co-op \u0026 Modded Custom Character Names (#12)",
+    "title":  "小队总览穿戴栏重构为固定 12 格对称双列图标格与降噪优化",
+    "titleEn":  "Fixed 12-Slot Symmetric Equipment Grid \u0026 Party Card Cleanup",
     "highlights":  [
-                       "修复联机多人或 Mod 存档中，次要自定义主角（以及佣兵、Mod 自定义起源）原本一直显示为「Generic」而非角色实际姓名的问题；同步升级网页端与本地版解析引擎以读取实体展示名与捏人角色名，即使部分存档缺名也会优雅显示为「自定义角色 / Custom Character」。",
-                       "同步在存档解析层补全阿斯代伦两条互斥「夜袭吸血」营地事件的消重逻辑，确保导出的诊断包与原始记录也不再残留另一条误显示「待解锁」的分支（#12）。"
+                       "小队穿戴栏改用固定 12 格对称双列排版：每名角色卡片均按游戏面板顺序固定展示头盔、披风、护甲、项链、手套、戒指 1、鞋子、戒指 2、主手、副手、远程、远程副手 12 个槽位（佩戴乐器时会额外追加一格乐器），四张队伍卡片等高对齐、一眼排查各人空余部位。",
+                       "穿戴格实装原版小图标与正式装备名：已穿戴魔法装备显示带稀有度描边的原版图标、部位标签与中英文名称，未装备魔法件的槽位显示虚线灰框及「空 / Empty」，点击任意穿戴格可直接打开详情窗。",
+                       "消除小队面板重复提示语：移除原本在四张队友卡内重复出现的 4 条「当前穿戴装备（背包装备请至「背包 \u0026 营地汇总」）」说明，合并精简至外层小队体检区块标题栏右侧。"
                    ],
     "highlightsEn":  [
-                         "Fixed custom party member names in Co-op and modded saves (as well as hirelings and custom origins) showing as \"Generic\" instead of the character\u0027s actual in-game name across both the browser parser and Windows local edition, with clean bilingual fallback labels if an entry has no stored name.",
-                         "Mirrored the mutual-exclusion cleanup for Astarion\u0027s Bite Night routes directly in the save parser so raw parsed data and Diagnostic Packs also stay free of duplicate un-triggered Bite Night entries (#12)."
+                         "Replaced wrapping party gear tags with a fixed 12-slot symmetric 2-column grid (Helmet, Cloak, Armor, Amulet, Gloves, Ring 1, Boots, Ring 2, Main Hand, Off Hand, Ranged, Ranged Off-Hand, plus Instrument when equipped) aligned identically across all 4 party cards.",
+                         "Added 24x24 rarity-bordered in-game sprite icons, slot labels, and localized item names for equipped slots (with dashed Empty slots for missing magic gear and one-click Item Detail lookup).",
+                         "Removed the duplicated equipped-gear hint repeated inside each of the four party cards and consolidated it cleanly once in the outer Active Party Audit header."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.10.8",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.10.8/bg3-save-workbench-v2.10.8-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.10.9",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.10.9/bg3-save-workbench-v2.10.9-win.zip",
     "history":  [
+                    {
+                        "version":  "2.10.9",
+                        "date":  "2026-12-09",
+                        "title":  "小队总览穿戴栏重构为固定 12 格对称双列图标格与降噪优化",
+                        "titleEn":  "Fixed 12-Slot Symmetric Equipment Grid \u0026 Party Card Cleanup",
+                        "summary":  "小队穿戴栏重构为带原版小图标与名称的固定 12 格对称双列排版，并去除角色卡内 4 处重复提示。",
+                        "summaryEn":  "Refactored party card equipped gear into a fixed 12-slot symmetric 2-column grid with sprite icons, item names, and consolidated header hint."
+                    },
                     {
                         "version":  "2.10.8",
                         "date":  "2026-12-09",
@@ -461,18 +471,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  947389,
-                      "sha256":  "2843447cd52aaa7959895cca6dfc9ab4f95391b0882c26ebb5a4f9a246ae378e"
+                      "size":  952989,
+                      "sha256":  "a84b789138d0dd16e36de43fc5944401a7a7c632506218c30ab8c126c64a6bcc"
                   },
                   {
                       "path":  "README.md",
                       "size":  20412,
-                      "sha256":  "966ed265f39fdb5dab8e94b1c1161eadaee20b56545fbcf95fe570ea107bbf5a"
+                      "sha256":  "cb3fd1c559226a643998cd70edf61ac7f732aba1a1f9ed841de594d50e67325a"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  19293,
-                      "sha256":  "87602af3fdec3ca1a9c391a6f4d010a94d7c1c293e189e2ec48c2eb1089c2483"
+                      "sha256":  "50aac467bf94a4ce2183a5932bb18a8f54eb4b95abe29c27ac98c0d7dee5a10e"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -551,13 +561,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  810766,
-                      "sha256":  "a2ef248e9eb96430df6d880c3dafad4f22308d1ae7239725683c90af2fad964e"
+                      "size":  810876,
+                      "sha256":  "eed14a72bc4168e4bcffb408100887f769ed4dd4f51689be7516acfcdf7863ca"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  810740,
-                      "sha256":  "668aae9074433857ef7402718f88afd59ecc52fb869e5f8c07eabf0d263f6aff"
+                      "size":  810850,
+                      "sha256":  "ad4001f0be42289a7da09ff5879b95652c7140dda2baad027561346c514e5f76"
                   },
                   {
                       "path":  "data/item_catalog.json",

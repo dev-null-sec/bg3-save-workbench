@@ -39,16 +39,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.10.8"></script>
-  <script src="data/guide_checklist.js?v=2.10.8"></script>
-  <script src="data/builds_db.js?v=2.10.8"></script>
-  <script src="data/quest_guides.js?v=2.10.8"></script>
-  <script src="data/achievements.js?v=2.10.8"></script>
-  <script src="data/maps_meta.js?v=2.10.8"></script>
-  <script src="data/story_romance.js?v=2.10.8"></script>
-  <script src="data/i18n_en.js?v=2.10.8"></script>
-  <script src="data/version.js?v=2.10.8"></script>
-  <script src="data/demo_snapshot.js?v=2.10.8"></script>
+  <script src="data/catalog.js?v=2.10.9"></script>
+  <script src="data/guide_checklist.js?v=2.10.9"></script>
+  <script src="data/builds_db.js?v=2.10.9"></script>
+  <script src="data/quest_guides.js?v=2.10.9"></script>
+  <script src="data/achievements.js?v=2.10.9"></script>
+  <script src="data/maps_meta.js?v=2.10.9"></script>
+  <script src="data/story_romance.js?v=2.10.9"></script>
+  <script src="data/i18n_en.js?v=2.10.9"></script>
+  <script src="data/version.js?v=2.10.9"></script>
+  <script src="data/demo_snapshot.js?v=2.10.9"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -1111,9 +1111,68 @@
     .inv-group-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
     .inv-item-card { display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 8px; background: var(--bg-inset); border: 1px solid var(--bd-soft); cursor: pointer; transition: border-color 0.14s ease, transform 0.12s ease; }
     .inv-item-card:hover { border-color: rgba(212, 167, 84, 0.5); transform: translateY(-1px); }
-    .party-eq-chip { cursor: pointer; transition: border-color 0.14s ease, transform 0.1s ease; }
-    .party-eq-chip:hover { border-color: rgba(212, 167, 84, 0.65) !important; transform: translateY(-1px); }
-    .party-eq-slot { font-size: 10px; opacity: 0.72; margin-right: 4px; font-weight: 600; }
+    .party-eq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px;
+      margin-top: 2px;
+    }
+    .party-eq-slot-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      min-width: 0;
+      padding: 4px 6px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--bd-soft);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease;
+      font-family: inherit;
+    }
+    .party-eq-slot-btn:hover:not(:disabled) {
+      border-color: rgba(212, 167, 84, 0.72) !important;
+      background: rgba(212, 167, 84, 0.08);
+      transform: translateY(-1px);
+    }
+    .party-eq-slot-btn.is-empty {
+      background: transparent;
+      border-style: dashed;
+      border-color: rgba(148, 163, 184, 0.22);
+      opacity: 0.62;
+      cursor: default;
+    }
+    .party-eq-icon { width: 26px; height: 26px; pointer-events: none; }
+    .party-eq-icon-img { width: 24px; height: 24px; border-radius: 4px; }
+    .party-eq-fallback { font-size: 9.5px; font-weight: 700; color: var(--tx-muted); line-height: 1; }
+    .party-eq-info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+    .party-eq-slot-lbl {
+      font-size: 9.5px;
+      line-height: 1.15;
+      color: var(--tx-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .party-eq-name {
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .party-eq-name.is-empty {
+      font-weight: 400;
+      font-size: 11px;
+      color: var(--tx-muted);
+    }
+    html.theme-light .party-eq-slot-btn.is-empty {
+      border-color: rgba(15, 23, 42, 0.16);
+      background: rgba(241, 245, 249, 0.55);
+    }
     /* Pro Editorial Documentation Split Layout (Fixed-Height Bounded Scroll + Clean Modern Hierarchy) */
     .mech-shell { display: flex; flex-direction: row; width: 100%; height: min(74vh, 600px); max-height: 74vh; overflow: hidden; border-top: 1px solid var(--bd-soft); }
     .mech-rail { width: 206px; flex: 0 0 206px; height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--bg-deep); border-right: 1px solid var(--bd-soft); padding: 12px 10px; display: flex; flex-direction: column; gap: 10px; }
@@ -3191,7 +3250,7 @@
           <!-- Party Grid & Deep Inspection -->
           <n-card size="small" style="margin-bottom: 14px;">
             <template #header>{{ t('partyInspectTitle', '当前出战小队体检 · Buff / 灵药 / 蝌蚪与营地同行') }}</template>
-            <template #header-extra><n-text depth="3" style="font-size:12px;">{{ t('partyInspectSub', '只读解析 SaveInfo + Globals 角色状态 (StatusMeta)') }}</n-text></template>
+            <template #header-extra><n-text depth="3" style="font-size:12px;">{{ t('partyInspectSub', '点击任意穿戴格子查详情 · 背包装备请至「背包 & 营地汇总」') }}</n-text></template>
 
             <n-space v-if="currentSave.partyInspection || (currentSave.campCompanions && currentSave.campCompanions.length)" :size="[8,6]" wrap style="margin-bottom:12px;padding:8px 10px;background:var(--bg-inset);border-radius:6px;border:1px solid var(--bd-soft);">
               <n-tag size="small" type="info" :bordered="false">
@@ -3244,23 +3303,31 @@
                     <span v-if="p.campBuffs && p.campBuffs.hexBind" class="ui-pill ui-pill-core">{{ t('buffHexBind', '咒剑已绑定') }}</span>
                     <span v-for="(ps, pIdx) in (p.permaStatuses || [])" :key="ps" class="ui-pill ui-pill-core">✦ {{ LPermaStatus(ps, p.permaStatusesEn && p.permaStatusesEn[pIdx]) }}</span>
                   </div>
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;">
-                    <span style="font-size:11px;color:var(--tx-muted);">{{ t('partyEquippedOnlyNote', '当前穿戴装备（背包装备请至「背包 & 营地汇总」）') }}</span>
-                  </div>
-                  <n-space :size="[4,4]" wrap>
-                    <n-tag
-                      v-for="it in getPartyNotableItems(p.name)"
-                      :key="(it.equipSlotKey || '') + it.stats + it.zh"
-                      size="small"
-                      :class="['party-eq-chip', 'chip-' + (it.rarity || 'Common')]"
-                      style="background:var(--bg-card);"
-                      @click="openItemDetail(it.stats || it.zh)"
+                  <div class="party-eq-grid">
+                    <button
+                      v-for="slotRow in getPartyFixedEquipGrid(p.name)"
+                      :key="slotRow.slotKey"
+                      type="button"
+                      class="party-eq-slot-btn"
+                      :class="[slotRow.item ? ('chip-' + (slotRow.item.rarity || 'Common')) : 'is-empty']"
+                      :disabled="!slotRow.item"
+                      :title="(lang === 'en' ? slotRow.en : slotRow.zh) + ' · ' + (slotRow.item ? getPartyEquipName(slotRow.item) : t('slotEmptyTip', '未穿戴特殊魔法装备'))"
+                      @click="slotRow.item && openItemDetail(slotRow.item.stats || slotRow.item.zh)"
                     >
-                      <span v-if="it.equipSlot" class="party-eq-slot">{{ lang === 'en' && it.equipSlotEn ? it.equipSlotEn : it.equipSlot }}</span>
-                      <span :class="'rarity-' + (it.rarity || 'Common')">{{ LItemName(it) }}</span>
-                    </n-tag>
-                    <n-text v-if="getPartyNotableItems(p.name).length === 0" depth="3" style="font-size:12px;">{{ t('noNotableGear', '暂未穿戴特殊魔法装备') }}</n-text>
-                  </n-space>
+                      <span
+                        class="mini-icon-box party-eq-icon"
+                        :class="[slotRow.item ? ('rarity-box-' + (slotRow.item.rarity || 'Common')) : 'empty']"
+                      >
+                        <span v-if="slotRow.item && getPartyEquipIconStyle(slotRow.item)" class="mini-icon-img party-eq-icon-img" :style="getPartyEquipIconStyle(slotRow.item)"></span>
+                        <span v-else class="party-eq-fallback">{{ lang === 'en' ? slotRow.shortEn : slotRow.shortZh }}</span>
+                      </span>
+                      <span class="party-eq-info">
+                        <span class="party-eq-slot-lbl">{{ lang === 'en' ? slotRow.en : slotRow.zh }}</span>
+                        <span v-if="slotRow.item" class="party-eq-name" :class="'rarity-' + (slotRow.item.rarity || 'Common')">{{ getPartyEquipName(slotRow.item) }}</span>
+                        <span v-else class="party-eq-name is-empty">{{ t('slotEmptyShort', '空') }}</span>
+                      </span>
+                    </button>
+                  </div>
                 </n-card>
               </n-gi>
             </n-grid>
@@ -7633,7 +7700,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.10.8";
+  const APP_FALLBACK_VERSION = "2.10.9";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -9747,6 +9814,81 @@
             .sort((a, b) => (Number(a.equipOrder) || 99) - (Number(b.equipOrder) || 99));
         }
         return list.slice(0, 11);
+      }
+
+      const PARTY_FIXED_12_SLOTS = [
+        { slotKey: "head",      zh: "头盔",     en: "Helmet",     shortZh: "头",   shortEn: "HD" },
+        { slotKey: "cloak",     zh: "披风",     en: "Cloak",      shortZh: "披",   shortEn: "CL" },
+        { slotKey: "armor",     zh: "护甲",     en: "Armor",      shortZh: "甲",   shortEn: "AR" },
+        { slotKey: "amulet",    zh: "项链",     en: "Amulet",     shortZh: "链",   shortEn: "AM" },
+        { slotKey: "gloves",    zh: "手套",     en: "Gloves",     shortZh: "手",   shortEn: "GL" },
+        { slotKey: "ring1",     zh: "戒指 1",   en: "Ring 1",     shortZh: "戒1",  shortEn: "R1" },
+        { slotKey: "boots",     zh: "鞋子",     en: "Boots",      shortZh: "靴",   shortEn: "BT" },
+        { slotKey: "ring2",     zh: "戒指 2",   en: "Ring 2",     shortZh: "戒2",  shortEn: "R2" },
+        { slotKey: "main",      zh: "主手",     en: "Main Hand",  shortZh: "主",   shortEn: "MH" },
+        { slotKey: "off",       zh: "副手",     en: "Off Hand",   shortZh: "副",   shortEn: "OH" },
+        { slotKey: "ranged",    zh: "远程",     en: "Ranged",     shortZh: "远",   shortEn: "RG" },
+        { slotKey: "rangedOff", zh: "远程副手", en: "Ranged Off", shortZh: "弩2",  shortEn: "RO" }
+      ];
+
+      function getPartyFixedEquipGrid(ownerName) {
+        const items = getPartyNotableItems(ownerName);
+        const bySlot = new Map();
+        const extra = [];
+        for (const it of items) {
+          if (it.equipSlotKey && !bySlot.has(it.equipSlotKey)) {
+            bySlot.set(it.equipSlotKey, it);
+          } else {
+            extra.push(it);
+          }
+        }
+        if (bySlot.size === 0 && extra.length > 0) {
+          return extra.map((it, idx) => ({
+            slotKey: "legacy_" + idx,
+            zh: it.equipSlot || "装备",
+            en: it.equipSlotEn || it.equipSlot || "Gear",
+            shortZh: getEquipSlotBadge(it),
+            shortEn: getEquipSlotBadge(it),
+            item: it
+          }));
+        }
+        const rows = PARTY_FIXED_12_SLOTS.map(s => ({
+          ...s,
+          item: bySlot.get(s.slotKey) || null
+        }));
+        if (bySlot.has("instrument")) {
+          const inst = bySlot.get("instrument");
+          rows.push({
+            slotKey: "instrument",
+            zh: "乐器",
+            en: "Instrument",
+            shortZh: "乐",
+            shortEn: "IN",
+            item: inst
+          });
+        }
+        return rows;
+      }
+
+      function getPartyEquipName(it) {
+        if (!it) return "";
+        const cat = findCatalogItemByKey(it.stats || it.zh);
+        if (cat) return LItemName(cat);
+        return LItemName(it);
+      }
+
+      function getPartyEquipIconStyle(it) {
+        if (!it) return null;
+        if (Array.isArray(it.spr) && it.spr.length >= 2) return getIconStyle(it, 24);
+        const cat = findCatalogItemByKey(it.stats || it.zh);
+        if (cat && Array.isArray(cat.spr) && cat.spr.length >= 2) return getIconStyle(cat, 24);
+        return null;
+      }
+
+      function getEquipSlotBadge(it) {
+        const s = String((lang.value === "en" && it.equipSlotEn ? it.equipSlotEn : it.equipSlot) || "").trim();
+        if (!s) return "•";
+        return lang.value === "en" ? s.slice(0, 2).toUpperCase() : s.replace(/[0-9]/g, "").slice(0, 2);
       }
 
       function jumpToAct(actName) {
@@ -16657,7 +16799,7 @@
         invOwnerOptions, filteredInvItems, groupedInvItems,
         getXpPercent, getXpLabel,
         getWikiUrl, copyCoord, openCoordMap, mapsMeta, spoilerMapsMeta, mapAllPins, mapRemainingCount, mapPartyInfo, tabMapFocus, mapModal, toggleTagQuickFilter, getIconStyle, formatEffectHtml, formatTipHtml, formatAnnouncementHtml, showSpellTip, hideSpellTip, toggleSpellTip, mechanicsModalOpen, mechSection, mechSearch, mechChapters, mechRuleStrip, mechCcRows, mechAccRows, mechElemRows, mechFilteredLexicon, mechFilteredMyths, openMechanicsModal, selectMechSection, isGateExpanded, toggleGate, jumpToItem, isVendorExpanded, toggleSingleVendor,
-        getPartyNotableItems, jumpToAct, onActChange, isRegionExpanded, toggleSingleRegion, toggleAllRegions, toggleCoreStar,
+        getPartyNotableItems, getPartyFixedEquipGrid, getPartyEquipName, getPartyEquipIconStyle, getEquipSlotBadge, jumpToAct, onActChange, isRegionExpanded, toggleSingleRegion, toggleAllRegions, toggleCoreStar,
         setManualCheck, openTagModal, addCustomTag, saveModal, resetModalOverride,
         exportUserTags, triggerImportTags, onImportTagsFile,
         importBackupFileRef, exportAllUserBackupJson, triggerImportAllBackup, onImportAllBackupFile,
