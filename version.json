@@ -1,22 +1,32 @@
 {
-    "version":  "2.10.6",
-    "tag":  "v2.10.6",
-    "releasedAt":  "2026-12-08",
+    "version":  "2.10.7",
+    "tag":  "v2.10.7",
+    "releasedAt":  "2026-12-09",
     "requiresFullZip":  false,
-    "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "强化已获取装备视觉区分度与双视图一致性",
-    "titleEn":  "Stronger Owned-Gear Visual Separation \u0026 Vendor Checklist Polish",
+    "minOnlineUpdateVersion":  "2.1.2",
+    "title":  "轻语武器沉默特效、精简马蒂斯假戒指与阿斯代伦吸血夜修正",
+    "titleEn":  "Sussur Silence Effects, Mattis Prank Ring Cleanup \u0026 Astarion Bite Night Fix (#12)",
     "highlights":  [
-                       "增强「装备与商人图鉴」与换装弹窗中已获取装备（背包/营地箱已有及手动标拿）的视觉区分：卡片右上角持有标签改为高对比度实心翠绿徽章，恢复整卡绿意底色、加粗 4px 左侧标识条并放大图标绿环与对勾标记。",
-                       "同步统一「按商人采购清单」的出处文字色阶，去除重复金色干扰，在深色与浅色主题下均能一眼分辨已拿与未拿装备。"
+                       "为轻语匕首、轻语巨剑、轻语镰刀补全「近战命中若未通过 DC 12 体质豁免则沉默 2 回合」词条说明，方便配装筛选时直观判断功能价值。",
+                       "精简移除第一幕林地提夫林商人马蒂斯出售的 5 枚纯恶作剧假效果戒指（全图鉴更新为 563 件、商人清单精简为 37 位），保留第二/三幕正经售卖的真装备。",
+                       "修正阿斯代伦「夜袭吸血」营地剧情映射：将实际吸血触发节点（NIGHT_AstarionHungerC_Bite）准确标注为潜行后触发路线，并在两条互斥吸血路线任一触发后自动消除另一条的「待解锁」误报（#12）。"
                    ],
     "highlightsEn":  [
-                         "Boosted owned-equipment visual contrast across Gear \u0026 Vendors cards and slot picker rows: switched ownership pills to high-contrast solid emerald badges, strengthened the full-card emerald tint and 4px left border, and enlarged the owned icon ring \u0026 checkmark badge.",
-                         "Aligned Vendor Checklist source text color with the Region view so both Dark and Light themes cleanly separate collected vs. missing gear at a glance."
+                         "Added Silence-on-hit tooltip details (DC 12 CON save, 2 turns) to the Sussur Dagger, Sussur Greatsword, and Sussur Sickle so their utility is clear when comparing Act 1 weapons.",
+                         "Removed the 5 Act 1 Mattis prank rings with no real combat effect from the tracking catalog (now 563 items across 37 vendors) while keeping Mattis\u0027s genuine Act 2 and Act 3 stock intact.",
+                         "Fixed Astarion\u0027s Bite Night tracking (#12): corrected the sneak-off Bite Night event title and automatically hides the mutually-exclusive alternate Bite route once either Bite Night triggers."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.10.6",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.10.6/bg3-save-workbench-v2.10.6-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.10.7",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.10.7/bg3-save-workbench-v2.10.7-win.zip",
     "history":  [
+                    {
+                        "version":  "2.10.7",
+                        "date":  "2026-12-09",
+                        "title":  "轻语武器沉默特效、精简马蒂斯假戒指与阿斯代伦吸血夜修正",
+                        "titleEn":  "Sussur Silence Effects, Mattis Prank Ring Cleanup \u0026 Astarion Bite Night Fix (#12)",
+                        "summary":  "补全三把轻语武器的 DC 12 沉默词条，剔除第一幕马蒂斯 5 枚纯恶作剧假戒指（563 件 / 37 商人），并修正阿斯代伦夜袭吸血（NIGHT_AstarionHungerC_Bite）命名与互斥消重（#12）。",
+                        "summaryEn":  "Added DC 12 Silence-on-hit tooltips to Sussur weapons, removed Mattis\u0027s 5 Act 1 prank rings (563 items / 37 vendors), and fixed Astarion Bite Night mapping \u0026 mutual-exclusion tracking (#12)."
+                    },
                     {
                         "version":  "2.10.6",
                         "date":  "2026-12-08",
@@ -445,18 +455,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  945788,
-                      "sha256":  "273261c6eab379f3c29b00e3cf4ab779012962bd799e0cc0e610aa8c65ff1c3e"
+                      "size":  947389,
+                      "sha256":  "148a61b63164bd8dc3815cb37745354c52b6bfadea1ef0fab80ca45b91c51e61"
                   },
                   {
                       "path":  "README.md",
                       "size":  20412,
-                      "sha256":  "3782f269f78a71f97007328b74937d61adf2b72c5b8b1d912b49aa1ac6ea76b1"
+                      "sha256":  "db0072da47a55d97adf0c9963fc6657d464911706023ecdb6f5e5dfb9d09c92d"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  19293,
-                      "sha256":  "2303ad556f0bf8f51d0dc350561063cb21745ea8c3b6cd5cb7e83df517e29d36"
+                      "sha256":  "57ca90e5bf44f01e0ffb41fbe7298ec8cbd56e1526e07a1522d4b41d21d5ab76"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -510,8 +520,8 @@
                   },
                   {
                       "path":  "data/catalog.js",
-                      "size":  459763,
-                      "sha256":  "c732237562b9684ae904db8dddfe60423b612e82d00da0ba606dc6cbde37ed05"
+                      "size":  458746,
+                      "sha256":  "88a02d90ba7d0d909c9eb6563d888381f4376cd780995b9dd6072fe81f6eb47f"
                   },
                   {
                       "path":  "data/demo_snapshot.js",
@@ -535,18 +545,18 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  811902,
-                      "sha256":  "e43b4ad309bc8a2d3512eb986d67bdee9188f5da9675845b8a4489305192ee6a"
+                      "size":  810766,
+                      "sha256":  "a2ef248e9eb96430df6d880c3dafad4f22308d1ae7239725683c90af2fad964e"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  811876,
-                      "sha256":  "bb50ad8dc82681c3b8c1926f5ae198fc8397e7bf29470e61d3cad01b8986301a"
+                      "size":  810740,
+                      "sha256":  "668aae9074433857ef7402718f88afd59ecc52fb869e5f8c07eabf0d263f6aff"
                   },
                   {
                       "path":  "data/item_catalog.json",
-                      "size":  459737,
-                      "sha256":  "91e264259232700dd1bf21eb6cc1aaad01c6ae1d5658dbff75678a3321a238d6"
+                      "size":  458720,
+                      "sha256":  "159004ce04a10274fe898ed601c99d9081d05db40e94a69e0ca250c6237e0a03"
                   },
                   {
                       "path":  "data/items_sprite.jpg",
@@ -575,13 +585,13 @@
                   },
                   {
                       "path":  "data/story_romance.js",
-                      "size":  46027,
-                      "sha256":  "a3e602ae00782511c69a562fd0e8d7b56e190f38f542dc7bac43f8965fb9f4cc"
+                      "size":  46183,
+                      "sha256":  "ddc8ec8992f2426a6f9f26a3b0a5ea1fe5740e33d6f39641f3b2e309ff93fcbb"
                   },
                   {
                       "path":  "data/story_romance.json",
-                      "size":  45995,
-                      "sha256":  "7c8322f282690887ae18fcd82f6c4c5953e347eb072c62bb5181902dfc52798b"
+                      "size":  46151,
+                      "sha256":  "ca767b06b47abd47a55b4867d8d2ac380b0af2baef56270abeb184889970b673"
                   },
                   {
                       "path":  "data/maps/bgo_ansur.jpg",

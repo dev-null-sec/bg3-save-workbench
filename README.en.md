@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v2.10.6-C9A45C?style=flat-square" alt="Release v2.10.6" />
+    <img src="https://img.shields.io/badge/Release-v2.10.7-C9A45C?style=flat-square" alt="Release v2.10.7" />
   </a>
   <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
@@ -53,7 +53,7 @@
 
 <div align="center">
 
-| **568** | **47** | **38** | **24** | **158** | **116** |
+| **563** | **47** | **37** | **24** | **158** | **116** |
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | Obtainable Items<br>(Official Icons) | Interactive Maps<br>(`371` Unpacked Pins) | Key Merchants<br>Grouped by Act | Patch 8 Builds<br>(`0` Gear Conflicts) | Quest Guides &<br>Cutoff Red-Lines | Long-Rest Events<br>Queue Predictor |
 
@@ -82,11 +82,11 @@ Wikis and community guides are invaluable for looking up full game mechanics; du
 - **Full Party & Camp Audit + `F5` Silent Sync**: Inspect active classes, daily elixirs, Longstrider / Aid / Heroes' Feast camp buffs, unconsumed Illithid tadpoles, camp companions, Camp Chest inventory, and save-to-save incremental diffs; the Windows launcher adds background `1.2s` file-watching for instant `F5` updates.
 - **Portable Backup & HTML Export**: Export a sanitized bilingual HTML run report, or explore the built-in anonymized Honour Mode sample save & blank planning mode anytime on desktop or mobile.
 
-### 2. ⚔️ 568-Item Catalog · 47 Official Maps · 38 Merchants
-- **568 Obtainable Items**: Cut content pruned and calibrated against game data for exact weapon/armour/shield AC and Honour Mode rarities, paired with official sprite-sheet icons, strict **16 color-coded build tags** (with Gold/Purple/Blue/Green/White rarity filters), **160+ item-granted spell tooltips** (dice, range, saves), **335** unpacked coordinates, and custom build-tag JSON import/export.
+### 2. ⚔️ 563-Item Catalog · 47 Official Maps · 37 Merchants
+- **563 Obtainable Items**: Cut content pruned and calibrated against game data for exact weapon/armour/shield AC and Honour Mode rarities, paired with official sprite-sheet icons, strict **16 color-coded build tags** (with Gold/Purple/Blue/Green/White rarity filters), **160+ item-granted spell tooltips** (dice, range, saves), **335** unpacked coordinates, and custom build-tag JSON import/export.
 - **Vanilla Mechanics Compendium & 38 Condition Popups**: Click/hover any highlighted gear keyword (**Reverberation, Arcane Acuity, Arcane Synergy, Radiating Orb, Heat, Lightning Charges**, etc.) for exact BG3 rules, or open the two-pane **Mechanics Compendium** (`3` comparison matrices, `41` glossary entries, and `7` common myths).
 - **47 Interactive Act 1–3 Maps**: Pan & zoom (including mobile two-finger pinch-zoom) across all 47 official maps (**371 pins**: 335 gear + 8 Infernal Iron + 2 Mithral Ore + 26 Parasite Specimens), with clustering, auto-hide owned gear, and a live party position pin.
-- **38 Key Merchants**: Syncs with the Region filter, presenting scannable dual-column vendor cards (*Araj Oblodra*, *Roah Moonglow*, *Dammon*, *Quartermaster Talli*, *Sorcerous Sundries*, etc.) with remaining `gp` totals.
+- **37 Key Merchants**: Syncs with the Region filter, presenting scannable dual-column vendor cards (*Araj Oblodra*, *Roah Moonglow*, *Dammon*, *Quartermaster Talli*, *Sorcerous Sundries*, etc.) with remaining `gp` totals.
 
 ### 3. 💖 Story Approvals & Long-Rest Queue Predictor
 - **Native Patch 8 `StorySave.bin` Decoding**: Reads live Osiris `v1.15` story state without any in-game mods.
@@ -138,7 +138,7 @@ Wikis and community guides are invaluable for looking up full game mechanics; du
 | :---: | :---: |
 | ![Save Overview](docs/screenshots/en/overview.png) | ![Interactive Maps](docs/screenshots/en/map.png) |
 
-| Story Approvals & Long-Rest Queue | 568-Item Gear Catalog |
+| Story Approvals & Long-Rest Queue | 563-Item Gear Catalog |
 | :---: | :---: |
 | ![Story & Camp Queue](docs/screenshots/en/story.png) | ![Gear Catalog](docs/screenshots/en/catalog.png) |
 
@@ -225,10 +225,10 @@ BG3存档工作台/
 │   ├── parse_save.ps1           # Save discovery, cache coordination & CLI wrapper
 │   └── server.ps1               # Local HTTP API, F5 watcher & streaming auto-updater
 └── data/
-    ├── items_sprite.jpg         # 568 official item icons sprite sheet (~890 KB)
+    ├── items_sprite.jpg         # 563 official item icons sprite sheet (~890 KB)
     ├── maps/                    # 47 unpacked Act 1–3 mini-maps (~8.6 MB)
     ├── maps_meta.json / .js     # World-to-map projection bounds for all 47 maps
-    ├── item_catalog.json / .js  # 568 obtainable gear items catalog
+    ├── item_catalog.json / .js  # 563 obtainable gear items catalog
     ├── builds_db.json / .js     # 24 Honour Mode builds, alternatives & 0-conflict teams
     ├── quest_guides.json / .js  # 158 quest guides linked with reward gear
     ├── achievements.json / .js  # Tiefling tracker, Sazza, Foehammer & Boss checks

@@ -178,7 +178,7 @@
     "onboardVetTitle": "⚔️ Multi-Run / Honour Mode",
     "onboardVetTag": "Full Tracker",
     "onboardVetDesc": "<b>Already beat the game or don't mind spoilers</b> — want full Honour tips, cutoffs & 100% achievements.",
-    "onboardVetB1": "Unlocks all 568 items, 47 interactive maps & all 158 quest guides",
+    "onboardVetB1": "Unlocks all 563 items, 47 interactive maps & all 158 quest guides",
     "onboardVetB2": "Shows cross-Act cutoff warnings & Honour Boss legendary mechanics",
     "onboardVetB3": "Reveals full pending Long Rest queue & all companion romance gates",
     "onboardVetBtn": "Enter Full / Honour Mode →",
@@ -360,13 +360,13 @@
     "msKpiSpecialBadge": "Auras / Summons",
     "msKpiSpecialSub": "Resonance Stone / Bitter Divorce / Iron Flask / Runepowder / Us",
     "msSectionSpecial": "Special Non-Slot Utility & Combat Items ({done} / {total})",
-    "msSpecialIntro": "Tracks high-value non-slot items (inventory auras, free summons, boss-cheese bombs & story tools) without polluting the 568-item equipment catalog.",
+    "msSpecialIntro": "Tracks high-value non-slot items (inventory auras, free summons, boss-cheese bombs & story tools) without polluting the 563-item equipment catalog.",
     "msSpecialSaveOk": "✓ In Save Bag/Chest ({owners})",
     "msSpecialManualOk": "✓ Checked",
     "msSpecialTodo": "Not Tracked / Check",
     "msEmptySpecialSpoiler": "🛡 Spoiler Shield active (up to Act {act}): future-act utility items are locked or all visible ones are checked.",
     "msEmptySpecial": "All filtered special utility items are marked!",
-    "catSpecialRedirectBanner": "Looking for non-equipment utility item(s) ({names})? They are tracked separately under Permas & Pitfalls → Special Utility Items (kept separate from the 568-item gear count).",
+    "catSpecialRedirectBanner": "Looking for non-equipment utility item(s) ({names})? They are tracked separately under Permas & Pitfalls → Special Utility Items (kept separate from the 563-item gear count).",
     "catSpecialRedirectBtn": "Go to Special Utility Items ↗",
     "msKpiNodes": "🧭 Missable Story Nodes",
     "msKpiNodesBadge": "Missables",
@@ -1294,7 +1294,6 @@
       "林地 · 瓦罗 (Volo)": "Grove · Volo",
       "地精营地 · 葛拉 (Grat)": "Goblin Camp · Grat the Trader",
       "林地 · 艾隆 (Arron)": "Grove · Arron",
-      "林地 · 玛蒂 (Mattis)": "Grove · Mattis",
       "林地 · 戴摩 (Dammon)": "Grove · Dammon",
       "散塔林会 · 勃姆 (Brem)": "Zhentarim Hideout · Brem",
       "月出之塔 · 兰恩·塔夫 (Lann Tarv)": "Moonrise Towers · Lann Tarv",
@@ -6185,12 +6184,12 @@
         "window": "Triggers in the very first few Act 1 nights; getting caught biting you too early skips this scene"
       },
       "NIGHT_AstarionHungerA": {
-        "title": "Astarion's Bite Night (Caught & Confesses His Secret!)",
-        "window": "Major Act 1 scene! Inspecting the drained boar greatly boosts the trigger rate. Letting him feed grants approval and his daily 'Happy' buff, and prevents losing approval from a late Underdark confession."
+        "title": "Astarion's Bite Night (Direct Trigger Route)",
+        "window": "Major Act 1 scene! Inspecting the drained boar greatly boosts the trigger rate. Mutually exclusive with the post-sneak-off Bite route; letting him feed grants approval and his daily 'Happy' buff, and prevents losing approval from a late Underdark confession."
       },
       "NIGHT_AstarionHungerC_Bite": {
-        "title": "Morning-After Fallout from Astarion's Bite",
-        "window": "Follow-up morning/rest dialogue right after Bite Night"
+        "title": "Astarion's Bite Night (Post-Sneak-Off Route)",
+        "window": "Major Act 1 scene! The Bite Night confession following his sneak-off hunting night. Mutually exclusive with the direct Bite route; letting him feed grants approval and his daily 'Happy' buff."
       },
       "NIGHT_Astarion_Mirror": {
         "title": "Astarion at the Camp Mirror (Two Centuries Unseen)",
@@ -8418,12 +8417,6 @@
       "source": "Act 1 · Camp: Rescue Volo and undergo his eye surgery",
       "tierNote": ""
     },
-    "DEN_Thiefling_Ring5": {
-      "effect": "Novelty trinket sold by Mattis with no combat stats.",
-      "desc": "The runes scratched around the band look like they were gouged out with a rock.",
-      "source": "Act 1 · Emerald Grove: Bought from tiefling kid Mattis",
-      "tierNote": ""
-    },
     "CHA_OutpostJewelry": {
       "effect": "Grants spell: Guidance.",
       "desc": "Grime coats the chain, yet the delicate engraving of a moon and harp still shows through.",
@@ -8484,22 +8477,10 @@
       "source": "Act 1 · Emerald Grove: Bought from Arron",
       "tierNote": ""
     },
-    "DEN_Thiefling_Ring2": {
-      "effect": "Novelty trinket sold by Mattis with no combat stats.",
-      "desc": "A bead of resin packed with dead ants occupies the empty gem setting.",
-      "source": "Act 1 · Emerald Grove: Bought from tiefling kid Mattis",
-      "tierNote": ""
-    },
     "DEN_Arabella_Locket": {
       "effect": "Grants spell: Dancing Lights.",
       "desc": "The metal back is carefully inscribed with the words: \"Darkness no more.\"",
       "source": "Act 1 · Emerald Grove: Reward from Arabella's parents (Locke & Komira) after saving her",
-      "tierNote": ""
-    },
-    "DEN_Thiefling_Ring4": {
-      "effect": "Novelty trinket sold by Mattis with no combat stats.",
-      "desc": "A tiny pebble dangles from a scrap of fishing line tied to this copper band.",
-      "source": "Act 1 · Emerald Grove: Bought from tiefling kid Mattis",
       "tierNote": ""
     },
     "MAG_Bard_HealingBardicInspiration_Hat": {
@@ -8524,12 +8505,6 @@
       "effect": "Fleet Evasion: When you fail a Dexterity Saving Throw, you can use your Reaction to succeed instead.",
       "desc": "Set with an emerald-and-sapphire hummingbird, evoking the creature's startling agility.",
       "source": "Act 1 · Camp (First Long Rest) / Gale Origin: Gifted by Tara",
-      "tierNote": ""
-    },
-    "DEN_Thiefling_Ring1": {
-      "effect": "Novelty trinket sold by Mattis with no combat stats.",
-      "desc": "The gem is missing from this ring—or perhaps it's just remarkably inconspicuous.",
-      "source": "Act 1 · Emerald Grove: Bought from tiefling kid Mattis",
       "tierNote": ""
     },
     "CHA_CompassSpear": {
@@ -8566,12 +8541,6 @@
       "effect": "+1 Sleight of Hand; Absolute's Bane: Melee hits may inflict a -1d4 penalty to Attack Rolls and Saving Throws (requires Brand of the Absolute).",
       "desc": "Blessed by Priestess Gut to aid champions whose flesh bears the Brand of the Absolute.",
       "source": "Act 1 · Emerald Grove Gate Skirmish: Looted from the goblin leader",
-      "tierNote": ""
-    },
-    "DEN_Thiefling_Ring3": {
-      "effect": "Novelty trinket sold by Mattis with no combat stats.",
-      "desc": "Meaningless runes are crudely scratched across the metal band.",
-      "source": "Act 1 · Emerald Grove: Bought from tiefling kid Mattis",
       "tierNote": ""
     },
     "DEN_BearReward_Amulet": {
@@ -8659,19 +8628,19 @@
       "tierNote": ""
     },
     "FOR_IncompleteMasterwork_SussurDagger": {
-      "effect": "1d4 Piercing (+1); Silences targets on hit.",
+      "effect": "1d4 Piercing (+1); Silence on Hit: Melee hits force a DC 12 CON save or Silence the target for 2 turns (thrown attacks do not trigger).",
       "desc": "Smoky veins of Sussur sap darken the steel, drinking away the voice of anyone it strikes.",
       "source": "Act 1 · Blighted Village: Forged in the blacksmith's cellar using Sussur Bark",
       "tierNote": ""
     },
     "FOR_IncompleteMasterwork_SussurGreatsword": {
-      "effect": "2d6 Slashing (+1); Silences targets on hit.",
+      "effect": "2d6 Slashing (+1); Silence on Hit: Melee hits force a DC 12 CON save or Silence the target for 2 turns.",
       "desc": "Sussur roots creep from hilt to blade, hungry to drink magic and silence its foes.",
       "source": "Act 1 · Blighted Village: Forged in the blacksmith's cellar using Sussur Bark",
       "tierNote": ""
     },
     "FOR_IncompleteMasterwork_SussurSickle": {
-      "effect": "1d4 Slashing (+1); Silences targets on hit.",
+      "effect": "1d4 Slashing (+1); Silence on Hit: Melee hits force a DC 12 CON save or Silence the target for 2 turns.",
       "desc": "Infused with glowing Sussur sap that shines pale blue and silences struck targets.",
       "source": "Act 1 · Blighted Village: Forged in the blacksmith's cellar using Sussur Bark and a sickle",
       "tierNote": ""
