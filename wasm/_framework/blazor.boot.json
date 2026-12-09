@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "Bg3SaveWasm",
   "resources": {
-    "hash": "sha256-i+5OrAzHyhpMb/hUueDiHs6N/n162Np9hsH19u0dDdw=",
+    "hash": "sha256-oVj6Xev6hUAbZ/uiI+OS27cnMUxRfFW6YSAFL1LrYmY=",
     "jsModuleNative": {
       "dotnet.native.8.0.34.t8myz6p9l2.js": "sha256-EkeAV3v6IxEBI2/LD4Ctoiciyq93u7yNvM402ZXrJjM="
     },
@@ -12,8 +12,8 @@
       "dotnet.native.wasm": "sha256-AAKxxEhNCwj8ddhf6/A1KVix7Hn6EhFjrtx/bRH6TeI="
     },
     "assembly": {
-      "Bg3SaveCore.wasm": "sha256-gz+0x42CyFnnVH+USSD/08yV+eUUiAQg7wIwqLTE4HQ=",
-      "Bg3SaveWasm.wasm": "sha256-W5G8tPiDkN0RpF6bIfkfQcEk85OXohLFxYKIQKc6/t4=",
+      "Bg3SaveCore.wasm": "sha256-DANXOQ7mxLWaZXZy83xDJrI1Psxi4/WGlzP9qk8sBjM=",
+      "Bg3SaveWasm.wasm": "sha256-zweFk9hUhNmMgJVSrPOpYAwgxKgEST7aNuP9/OsACGo=",
       "K4os.Compression.LZ4.Streams.wasm": "sha256-vsiqLM+rJ8FFFSffcDVmyJntc3piUOfZjIrqb2eAhrE=",
       "K4os.Compression.LZ4.wasm": "sha256-kK0oLs9ywZzrYJ372hCQwTQxYntY43Hsvo79+buNB3k=",
       "K4os.Hash.xxHash.wasm": "sha256-RMKp2sDkjrILb+9veM1MY6+B1PNUDMzdVplbBwlgn08=",

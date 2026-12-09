@@ -773,6 +773,8 @@ public static class StoryRomanceEvaluator
         int estimatedRestsNeeded = queuedList.Count > 0 ? queuedList.Max(q => q.RestIndex) : 0;
 
         var milestonesArr = new JArray();
+        bool biteATriggered = doneByKey.ContainsKey("NIGHT_AstarionHungerA") || queuedByKey.ContainsKey("NIGHT_AstarionHungerA");
+        bool biteCTriggered = doneByKey.ContainsKey("NIGHT_AstarionHungerC_Bite") || queuedByKey.ContainsKey("NIGHT_AstarionHungerC_Bite");
         foreach (var cn in nightMetaOrder)
         {
             if (cn.Category == "durge" && !isDarkUrge) continue;
@@ -796,6 +798,9 @@ public static class StoryRomanceEvaluator
             {
                 st = "blocked_dead";
             }
+
+            if (cn.Key == "NIGHT_AstarionHungerA" && biteCTriggered && st != "completed" && st != "queued") continue;
+            if (cn.Key == "NIGHT_AstarionHungerC_Bite" && biteATriggered && st != "completed" && st != "queued") continue;
 
             milestonesArr.Add(new JObject
             {

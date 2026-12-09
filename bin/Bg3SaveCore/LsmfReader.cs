@@ -70,6 +70,7 @@ public static class LsmfReader
                 "game.inventory.v0.WieldingComponent",
                 "game.inventory.v0.MemberComponent",
                 "game.display_names.v2.Component",
+                "game.character_creation.v1.CharacterCreationStatsComponent",
             };
 
             var compByName = new Dictionary<string, CompMeta>(StringComparer.Ordinal);
@@ -184,6 +185,33 @@ public static class LsmfReader
                                     break;
                                 }
                             }
+                        }
+                    }
+                }
+            }
+
+            // Fallback: CharacterCreationStatsComponent stores the custom character name at offset +56
+            if (compByName.TryGetValue("game.character_creation.v1.CharacterCreationStatsComponent", out var ccComp) &&
+                ccComp.ElementSize >= 72 &&
+                compEntities.TryGetValue(ccComp.Idx, out int[]? ccOwners))
+            {
+                for (int k = 0; k < ccComp.Count && k < ccOwners.Length; k++)
+                {
+                    int ent = ccOwners[k];
+                    if (!entToGuid.TryGetValue(ent, out string? g) || string.IsNullOrEmpty(g)) continue;
+                    if (result.DisplayNamesByEntityGuid.ContainsKey(g)) continue;
+                    int p = ccComp.DataOff + k * ccComp.ElementSize;
+                    if (p + 72 > b.Length) break;
+                    ulong strOff = BitConverter.ToUInt64(b, p + 56);
+                    uint strLen = BitConverter.ToUInt32(b, p + 64);
+                    if (strLen > 0 && strLen < 256 && strOff != 0 && strOff != ulong.MaxValue)
+                    {
+                        long strAbs = BaseOffset + (long)strOff;
+                        if (strAbs >= 0 && strAbs + strLen <= b.Length)
+                        {
+                            string txt = Encoding.UTF8.GetString(b, (int)strAbs, (int)strLen).TrimEnd('\0').Trim();
+                            if (!string.IsNullOrEmpty(txt))
+                                result.DisplayNamesByEntityGuid[g] = txt;
                         }
                     }
                 }

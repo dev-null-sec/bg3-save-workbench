@@ -1,24 +1,30 @@
 {
-    "version":  "2.10.7",
-    "tag":  "v2.10.7",
+    "version":  "2.10.8",
+    "tag":  "v2.10.8",
     "releasedAt":  "2026-12-09",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "轻语武器沉默特效、精简马蒂斯假戒指与阿斯代伦吸血夜修正",
-    "titleEn":  "Sussur Silence Effects, Mattis Prank Ring Cleanup \u0026 Astarion Bite Night Fix (#12)",
+    "title":  "修复联机与 Mod 存档次要自定义角色显示为「Generic」（#12）",
+    "titleEn":  "Fix Generic Co-op \u0026 Modded Custom Character Names (#12)",
     "highlights":  [
-                       "为轻语匕首、轻语巨剑、轻语镰刀补全「近战命中若未通过 DC 12 体质豁免则沉默 2 回合」词条说明，方便配装筛选时直观判断功能价值。",
-                       "精简移除第一幕林地提夫林商人马蒂斯出售的 5 枚纯恶作剧假效果戒指（全图鉴更新为 563 件、商人清单精简为 37 位），保留第二/三幕正经售卖的真装备。",
-                       "修正阿斯代伦「夜袭吸血」营地剧情映射：将实际吸血触发节点（NIGHT_AstarionHungerC_Bite）准确标注为潜行后触发路线，并在两条互斥吸血路线任一触发后自动消除另一条的「待解锁」误报（#12）。"
+                       "修复联机多人或 Mod 存档中，次要自定义主角（以及佣兵、Mod 自定义起源）原本一直显示为「Generic」而非角色实际姓名的问题；同步升级网页端与本地版解析引擎以读取实体展示名与捏人角色名，即使部分存档缺名也会优雅显示为「自定义角色 / Custom Character」。",
+                       "同步在存档解析层补全阿斯代伦两条互斥「夜袭吸血」营地事件的消重逻辑，确保导出的诊断包与原始记录也不再残留另一条误显示「待解锁」的分支（#12）。"
                    ],
     "highlightsEn":  [
-                         "Added Silence-on-hit tooltip details (DC 12 CON save, 2 turns) to the Sussur Dagger, Sussur Greatsword, and Sussur Sickle so their utility is clear when comparing Act 1 weapons.",
-                         "Removed the 5 Act 1 Mattis prank rings with no real combat effect from the tracking catalog (now 563 items across 37 vendors) while keeping Mattis\u0027s genuine Act 2 and Act 3 stock intact.",
-                         "Fixed Astarion\u0027s Bite Night tracking (#12): corrected the sneak-off Bite Night event title and automatically hides the mutually-exclusive alternate Bite route once either Bite Night triggers."
+                         "Fixed custom party member names in Co-op and modded saves (as well as hirelings and custom origins) showing as \"Generic\" instead of the character\u0027s actual in-game name across both the browser parser and Windows local edition, with clean bilingual fallback labels if an entry has no stored name.",
+                         "Mirrored the mutual-exclusion cleanup for Astarion\u0027s Bite Night routes directly in the save parser so raw parsed data and Diagnostic Packs also stay free of duplicate un-triggered Bite Night entries (#12)."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.10.7",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.10.7/bg3-save-workbench-v2.10.7-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.10.8",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.10.8/bg3-save-workbench-v2.10.8-win.zip",
     "history":  [
+                    {
+                        "version":  "2.10.8",
+                        "date":  "2026-12-09",
+                        "title":  "修复联机与 Mod 存档次要自定义角色显示为「Generic」（#12）",
+                        "titleEn":  "Fix Generic Co-op \u0026 Modded Custom Character Names (#12)",
+                        "summary":  "修复联机多人与 Mod 存档中次要自定义角色（Generic / Mod 起源）名称显示异常并下沉吸血夜消重（#12）。",
+                        "summaryEn":  "Fixed secondary custom Tav / modded / hireling names showing as Generic in Co-op saves across both WASM and local parsers, and mirrored Bite Night deduplication in core (#12)."
+                    },
                     {
                         "version":  "2.10.7",
                         "date":  "2026-12-09",
@@ -456,27 +462,27 @@
                   {
                       "path":  "index.html",
                       "size":  947389,
-                      "sha256":  "148a61b63164bd8dc3815cb37745354c52b6bfadea1ef0fab80ca45b91c51e61"
+                      "sha256":  "2843447cd52aaa7959895cca6dfc9ab4f95391b0882c26ebb5a4f9a246ae378e"
                   },
                   {
                       "path":  "README.md",
                       "size":  20412,
-                      "sha256":  "db0072da47a55d97adf0c9963fc6657d464911706023ecdb6f5e5dfb9d09c92d"
+                      "sha256":  "966ed265f39fdb5dab8e94b1c1161eadaee20b56545fbcf95fe570ea107bbf5a"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  19293,
-                      "sha256":  "57ca90e5bf44f01e0ffb41fbe7298ec8cbd56e1526e07a1522d4b41d21d5ab76"
+                      "sha256":  "87602af3fdec3ca1a9c391a6f4d010a94d7c1c293e189e2ec48c2eb1089c2483"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
-                      "size":  134144,
-                      "sha256":  "1a79d9c473fab43fca3732ab7feb6fd02b4ff9638ba0d1924470080eea20d840"
+                      "size":  135168,
+                      "sha256":  "ecddabdabdb63be44e9b52f8b5de793ef8a8896c0500bcf9d7d3b4ab84d3c594"
                   },
                   {
                       "path":  "bin/Bg3SaveTool.dll",
                       "size":  10752,
-                      "sha256":  "95cc24a66820a56a35283d7ecb0bc51d09a8758eba7bb5e7a3a949fb2f1d120f"
+                      "sha256":  "08962182405afedb261a2e061f6dcbdb523bc8bb03cbe80e17096c846d30d6d7"
                   },
                   {
                       "path":  "bin/Bg3SaveTool.deps.json",
@@ -830,18 +836,18 @@
                   },
                   {
                       "path":  "wasm/_framework/Bg3SaveCore.wasm",
-                      "size":  133909,
-                      "sha256":  "833fb4c78d82c859e7547f944920ffd3cc95f9e514880420ef0230a8b4c4e074"
+                      "size":  134933,
+                      "sha256":  "0c0357390ee6c4b59a657672f37c4326b2353ecc62e3f5869733fdaa4f2c0633"
                   },
                   {
                       "path":  "wasm/_framework/Bg3SaveWasm.wasm",
                       "size":  9493,
-                      "sha256":  "5b91bcb4f88390dd11a45e9b21f91f41c124f39397a212c5c5828840a73afede"
+                      "sha256":  "cf078593d85484d98c809552acf3a9600c20c4a804493eda36e3fdfceb00086a"
                   },
                   {
                       "path":  "wasm/_framework/blazor.boot.json",
                       "size":  6652,
-                      "sha256":  "cb037941822fa57ccc101030bdea04e07e2514b2be41eb47cf2179a48e0e88ff"
+                      "sha256":  "014aa3b85569cb54b816888c76190e796eed55d4a50730decb2f076912fc0321"
                   },
                   {
                       "path":  "wasm/_framework/dotnet.js",

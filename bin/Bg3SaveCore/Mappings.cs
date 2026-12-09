@@ -26,6 +26,7 @@ public static class Mappings
         ["Jaheira"] = "贾希拉",
         ["Minsc"] = "明斯克",
         ["Custom"] = "自定义主角",
+        ["Generic"] = "自定义角色",
         ["QUEST_FOR_QuasitSummon"] = "夸塞魔「小趴铲」",
     };
 
@@ -43,6 +44,7 @@ public static class Mappings
         ["Jaheira"] = "Jaheira",
         ["Minsc"] = "Minsc",
         ["Custom"] = "Custom Origin",
+        ["Generic"] = "Custom Character",
         ["QUEST_FOR_QuasitSummon"] = "Shovel (Quasit)",
     };
 

@@ -524,12 +524,8 @@ public static class SaveAnalyzer
                 zhName = leaderName;
                 enName = leaderName;
             }
-            else if (orig == "Custom" && !string.IsNullOrEmpty(lsmfCustomName))
-            {
-                zhName = lsmfCustomName;
-                enName = lsmfCustomName;
-            }
-            else if (orig == "DarkUrge" && idx > 0 && !string.IsNullOrEmpty(lsmfCustomName))
+            else if (!string.IsNullOrEmpty(lsmfCustomName) &&
+                     (orig == "Custom" || orig == "Generic" || (orig == "DarkUrge" && idx > 0) || !Mappings.OriginZh.ContainsKey(orig)))
             {
                 zhName = lsmfCustomName;
                 enName = lsmfCustomName;
