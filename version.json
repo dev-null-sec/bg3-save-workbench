@@ -1,26 +1,32 @@
 {
-    "version":  "3.0.0",
-    "tag":  "v3.0.0",
+    "version":  "3.0.1",
+    "tag":  "v3.0.1",
     "releasedAt":  "2026-12-10",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "BD 连续配装与 Steam 浮窗交互升级，并接入国内 CNB 同步下载",
-    "titleEn":  "Build Planner Overhaul, Steam Overlay Fit \u0026 CNB Release Sync",
+    "title":  "本地一键增量更新与整包升级接入 CNB 国内高速通道",
+    "titleEn":  "Add CNB High-Speed Mirror for Local In-App Updates",
     "highlights":  [
-                       "小队配装区严格保持 12 格（2×6）对称并对齐 Buff 区高度，新增 1200px 以下 2×2 双列、单行导航与顶栏「精简」模式，适配 Steam 浮窗与分屏对照。",
-                       "重构 4 人 BD 配装流程：改加点/专长改用聚焦弹窗并修正误标自定义与技能高亮，挑装窗新增 11 槽直切条与「连续配装」自动跳槽模式，低频管理与重复按钮全面收拢。",
-                       "任务进度页将顶部 5 格统计卡与状态筛选合一，去除列表冗余徽章；图鉴取消强行拉齐空白，详情弹窗支持同幕已知坐标的商人一键地图定位，修复背包图标缺漏与浅色切换闪烁。",
-                       "网页版解析引擎首次加载新增 28 秒超时检测与重试入口，工作台弹窗、超时救援与 README 同步接入国内 CNB 免登录高速下载镜像。"
+                       "本地桌面端一键增量更新新增国内 CNB 通道，中文 Windows 环境默认优先走 CNB 高速节点拉取清单与变更文件，连接失败或同步未完成时自动回退到 GitHub Pages 与原生仓库源。",
+                       "单个更新文件下载阶段增加逐源 SHA-256 校验与镜像回退：若主通道偶发缓存滞后，会自动切换备用源补拉，防止更新中途报错中断。",
+                       "涉及完整压缩包跨版本升级时同步支持 CNB Release 与 GitHub Release 双源互备下载，并自动更新版本清单后无缝重启本地服务。"
                    ],
     "highlightsEn":  [
-                         "Locked the Party Summary gear grid to a balanced 12-slot (2x6) alignment across all 4 heroes, added 2x2 narrow/Steam Overlay responsive cards, single-row navigation, and a 1-click Compact header toggle.",
-                         "Overhauled the 4-Hero Build Planner: moved attribute/feat editing into a dedicated modal that preserves template tier badges until edited, added a top 11-slot switcher and Continuous equipping mode inside the Slot Picker, and consolidated management actions.",
-                         "Unified Quest Tracker KPI cards and status filters into one 5-card bar, removed redundant card badges, let Catalog cards keep natural heights, added clickable vendor map coordinates in item details, fixed missing backpack sprites, and eliminated light-theme switch flicker.",
-                         "Added a 28-second WebAssembly download timeout recovery banner with one-click retry and integrated Mainland China CNB release mirror links across README and in-app download prompts."
+                         "Added Mainland China CNB (`cnb.cool`) as a local in-app incremental update mirror, prioritized automatically on Chinese Windows systems with seamless fallback to GitHub Pages and `raw.githubusercontent.com`.",
+                         "Added per-source SHA-256 verification before committing downloads so if one mirror lags right after a new release, the updater automatically tries the next mirror instead of aborting.",
+                         "Added CNB Release full-ZIP download fallback alongside GitHub Releases for major upgrades."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.0.0",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.0.0/bg3-save-workbench-v3.0.0-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.0.1",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.0.1/bg3-save-workbench-v3.0.1-win.zip",
     "history":  [
+                    {
+                        "version":  "3.0.1",
+                        "date":  "2026-12-10",
+                        "title":  "本地一键增量更新与整包升级接入 CNB 国内高速通道",
+                        "titleEn":  "Add CNB High-Speed Mirror for Local In-App Updates",
+                        "summary":  "本地增量更新与整包自升级接入 CNB 国内通道，新增单文件逐源 SHA-256 校验与镜像回退。",
+                        "summaryEn":  "Added CNB high-speed mirror and per-source SHA-256 fallback for local incremental and full-ZIP updates."
+                    },
                     {
                         "version":  "3.0.0",
                         "date":  "2026-12-10",
@@ -490,17 +496,17 @@
                   {
                       "path":  "index.html",
                       "size":  980061,
-                      "sha256":  "b2a33166793e5e880a08f337096a18b2c40560a62206d1d8e076db02c87f3f69"
+                      "sha256":  "32aec3efa06fec4fd3111013ebbceb867a1d081e23b31b5c781c3bc71152a5cb"
                   },
                   {
                       "path":  "README.md",
-                      "size":  20756,
-                      "sha256":  "f5a5c734615e11494c2fa47bd176408b4370052cbda0bac78ed65c368f19ab39"
+                      "size":  20838,
+                      "sha256":  "49205545993d98f3477f53e7b5d4b52b33254d17c402ddedc4eec5389912ca0a"
                   },
                   {
                       "path":  "README.en.md",
-                      "size":  19504,
-                      "sha256":  "a866ecdc54664a67b25b2266a487abd319f4db00eea405e48771580024100f41"
+                      "size":  19600,
+                      "sha256":  "2202d03e52f2397c7ef0db2344de8775366a1b4fb98f92a58e5f7e26c33aa1f1"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -529,8 +535,8 @@
                   },
                   {
                       "path":  "bin/server.ps1",
-                      "size":  57884,
-                      "sha256":  "09eff743bc730ed50a6d4bad1320d00b51ee17e74fb65afd52a7e6b926fcd6a7"
+                      "size":  60050,
+                      "sha256":  "a064cdea39e5eee305a4f1e3a886bf16a803003c00c2c2f8e763beb674eb22b3"
                   },
                   {
                       "path":  "data/achievements.js",

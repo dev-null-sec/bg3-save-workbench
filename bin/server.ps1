@@ -10,10 +10,20 @@ $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 $BinDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $RootDir = Split-Path -Parent $BinDir
 $CacheDir = Join-Path $RootDir "cache"
-$UpdateBaseUrls = @(
-    "https://dev-null-sec.github.io/bg3-save-workbench",
-    "https://raw.githubusercontent.com/dev-null-sec/bg3-save-workbench/main"
-)
+$IsZhLocale = ([System.Globalization.CultureInfo]::CurrentUICulture.Name -match '^zh') -or ([System.Globalization.CultureInfo]::InstalledUICulture.Name -match '^zh')
+$UpdateBaseUrls = if ($IsZhLocale) {
+    @(
+        "https://cnb.cool/dev-null-sec/bg3-save-workbench/-/git/raw/main",
+        "https://dev-null-sec.github.io/bg3-save-workbench",
+        "https://raw.githubusercontent.com/dev-null-sec/bg3-save-workbench/main"
+    )
+} else {
+    @(
+        "https://dev-null-sec.github.io/bg3-save-workbench",
+        "https://raw.githubusercontent.com/dev-null-sec/bg3-save-workbench/main",
+        "https://cnb.cool/dev-null-sec/bg3-save-workbench/-/git/raw/main"
+    )
+}
 $UpdateBaseUrl = $UpdateBaseUrls[0]
 $Script:RestartRequested = $false
 try { Add-Type -AssemblyName System.IO.Compression.FileSystem } catch {}
@@ -117,18 +127,36 @@ function Invoke-HttpDownloadBytes {
     } finally { $resp.Close() }
 }
 
+function Get-BytesSha256Hex {
+    param([byte[]]$Bytes)
+    if ($null -eq $Bytes) { return "" }
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    try {
+        return ([BitConverter]::ToString($sha.ComputeHash($Bytes)) -replace '-', '').ToLowerInvariant()
+    } finally { $sha.Dispose() }
+}
+
 function Invoke-UpdateFetchWithFallback {
     param(
         [string]$RelPath,
         [string]$QuerySuffix = "",
         [int]$TimeoutMs = 15000,
+        [string]$ExpectedSha256 = "",
         [scriptblock]$OnProgress = $null
     )
     $lastErr = $null
+    $exp = ([string]$ExpectedSha256).Trim().ToLowerInvariant()
     foreach ($base in $UpdateBaseUrls) {
         $url = "$base/$RelPath$QuerySuffix"
         try {
-            return (Invoke-HttpDownloadBytes -Url $url -TimeoutMs $TimeoutMs -OnProgress $OnProgress)
+            $bytes = Invoke-HttpDownloadBytes -Url $url -TimeoutMs $TimeoutMs -OnProgress $OnProgress
+            if ($exp) {
+                $actual = Get-BytesSha256Hex -Bytes $bytes
+                if ($actual -ne $exp) {
+                    throw "文件校验失败（SHA-256 不匹配）：$RelPath (source=$base)"
+                }
+            }
+            return $bytes
         } catch {
             $lastErr = $_
         }
@@ -854,14 +882,29 @@ try {
                         $extractDir = Join-Path $stageDir "unzipped"
                         $zipName = [System.IO.Path]::GetFileName(($zipUrl -split '\?')[0])
                         & $emitEvent ([ordered]@{ type = "progress"; percent = 5; stage = "downloading"; file = $zipName; loadedBytes = 0; totalBytes = 0 })
-                        try {
-                            $zipBytes = Invoke-HttpDownloadBytes -Url $zipUrl -TimeoutMs 90000 -OnProgress {
-                                param($loaded, $total)
-                                $pct = if ($total -gt 0) { [Math]::Min(82, [Math]::Max(5, [int](($loaded * 82) / $total))) } else { 35 }
-                                & $emitEvent ([ordered]@{ type = "progress"; percent = $pct; stage = "downloading"; file = $zipName; loadedBytes = $loaded; totalBytes = $total })
+                        $zipCandidates = @()
+                        if ($zipUrl -match '^https://github\.com/dev-null-sec/bg3-save-workbench/releases/download/([^/]+)/(.+)$') {
+                            $cnbZipUrl = "https://cnb.cool/dev-null-sec/bg3-save-workbench/-/releases/download/$($Matches[1])/$($Matches[2])"
+                            $zipCandidates = if ($IsZhLocale) { @($cnbZipUrl, $zipUrl) } else { @($zipUrl, $cnbZipUrl) }
+                        } else {
+                            $zipCandidates = @($zipUrl)
+                        }
+                        $zipBytes = $null
+                        $zipLastErr = $null
+                        foreach ($zCand in $zipCandidates) {
+                            try {
+                                $zipBytes = Invoke-HttpDownloadBytes -Url $zCand -TimeoutMs 90000 -OnProgress {
+                                    param($loaded, $total)
+                                    $pct = if ($total -gt 0) { [Math]::Min(82, [Math]::Max(5, [int](($loaded * 82) / $total))) } else { 35 }
+                                    & $emitEvent ([ordered]@{ type = "progress"; percent = $pct; stage = "downloading"; file = $zipName; loadedBytes = $loaded; totalBytes = $total })
+                                }
+                                break
+                            } catch {
+                                $zipLastErr = $_
                             }
-                        } catch {
-                            throw "自动下载完整更新包失败：$($_.Exception.Message)"
+                        }
+                        if ($null -eq $zipBytes) {
+                            throw "自动下载完整更新包失败：$($zipLastErr.Exception.Message)"
                         }
                         & $emitEvent ([ordered]@{ type = "progress"; percent = 85; stage = "verifying"; file = $zipName; loadedBytes = $zipBytes.Length; totalBytes = $zipBytes.Length })
                         [System.IO.File]::WriteAllBytes($zipPath, $zipBytes)
@@ -933,7 +976,7 @@ try {
                             $pctBase = [Math]::Min(90, [Math]::Max(5, [int](($doneBytes * 90) / $totalBytes)))
                             & $emitEvent ([ordered]@{ type = "progress"; percent = $pctBase; stage = "downloading"; file = $rel; fileIndex = $fileIdx; fileTotal = $fileTotal; loadedBytes = $doneBytes; totalBytes = $totalBytes })
                             try {
-                                $dlBytes = Invoke-UpdateFetchWithFallback -RelPath $rel -QuerySuffix "?v=$verParam&t=$ticks" -TimeoutMs 25000 -OnProgress {
+                                $dlBytes = Invoke-UpdateFetchWithFallback -RelPath $rel -QuerySuffix "?v=$verParam&t=$ticks" -TimeoutMs 25000 -ExpectedSha256 $tf.expectedHash -OnProgress {
                                     param($loaded, $len)
                                     $curLoaded = $doneBytes + $loaded
                                     $curPct = [Math]::Min(90, [Math]::Max(5, [int](($curLoaded * 90) / $totalBytes)))

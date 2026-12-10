@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v3.0.0-C9A45C?style=flat-square" alt="Release v3.0.0" />
+    <img src="https://img.shields.io/badge/Release-v3.0.1-C9A45C?style=flat-square" alt="Release v3.0.1" />
   </a>
   <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
@@ -132,7 +132,7 @@
    - **🇨🇳 国内高速下载（推荐，免登录直连）**：前往 **[CNB Releases](https://cnb.cool/dev-null-sec/bg3-save-workbench/-/releases)** 下载最新版 `bg3-save-workbench-vX.Y.Z-win.zip`；
    - **🌐 海外 / 备用渠道**：前往 **[GitHub Latest Release](https://github.com/dev-null-sec/bg3-save-workbench/releases/latest)** 或 **[Nexus Mods (#27175 · Manual Download)](https://www.nexusmods.com/baldursgate3/mods/27175)**。
    - 解压到任意独立目录：中文系统双击 **`启动存档工作台.bat`**，英文系统双击 **`Launch_BG3_Save_Companion.bat`**，即可自动扫描本地存档并打开工作台。
-3. **自动更新（`v2.4.1+`）**：后续版本无需再手动回 GitHub 覆盖压缩包——点击网页内更新按钮即可自动显示流式进度条、在 GitHub Pages 与 `raw.githubusercontent.com` 之间自动回退，并支持**保留 `cache/` 与个人配置**的增量或整包原地自升级与服务自动重启。
+3. **自动更新（`v2.4.1+`，`v3.0.1+` 起优先走 CNB 国内高速通道）**：后续版本无需再手动回 GitHub 覆盖压缩包——点击网页内更新按钮即可自动显示流式进度条，在 **CNB（国内优先）**、GitHub Pages 与 `raw.githubusercontent.com` 之间自动切换校验，并支持**保留 `cache/` 与个人配置**的增量或整包原地自升级与服务自动重启。
 4. **自定义存档路径**：若你的存档不在 `%LocalAppData%\Larian Studios\Baldur's Gate 3\PlayerProfiles` 默认路径下，可在启动前设置环境变量：
    ```cmd
    set BG3_SAVE_DIR=D:\Your\Custom\SaveFolder

@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v3.0.0-C9A45C?style=flat-square" alt="Release v3.0.0" />
+    <img src="https://img.shields.io/badge/Release-v3.0.1-C9A45C?style=flat-square" alt="Release v3.0.1" />
   </a>
   <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
@@ -131,7 +131,7 @@ Wikis and community guides are invaluable for looking up full game mechanics; du
 2. **Download & Launch (Standalone Tool — Do NOT install via Vortex / BG3MM)**:
    - Download `bg3-save-workbench-vX.Y.Z-win.zip` via **[GitHub Latest Release](https://github.com/dev-null-sec/bg3-save-workbench/releases/latest)**, **[Nexus Mods (#27175 · Manual Download)](https://www.nexusmods.com/baldursgate3/mods/27175)**, or **[CNB Releases (Mainland China Mirror)](https://cnb.cool/dev-null-sec/bg3-save-workbench/-/releases)**.
    - Extract anywhere outside BG3's `Mods` folder, and double-click **`Launch_BG3_Save_Companion.bat`** (or `启动存档工作台.bat` for Chinese console messages).
-3. **In-App Auto-Updater (`v2.4.1+`)**: No more manually re-downloading ZIPs on every release — click the update button in the web UI for a live streaming progress bar, automatic fallback across GitHub Pages and `raw.githubusercontent.com`, full-ZIP self-upgrades that preserve `cache/` & `data/user_profile.json`, and automatic backend restart.
+3. **In-App Auto-Updater (`v2.4.1+`, CNB & GitHub Dual-Mirror in `v3.0.1+`)**: No more manually re-downloading ZIPs on every release — click the update button in the web UI for a live streaming progress bar, automatic SHA-256 verified fallback across GitHub Pages, `raw.githubusercontent.com`, and **CNB** (prioritized on Chinese systems), full-ZIP self-upgrades preserving `cache/` & `data/user_profile.json`, and automatic backend restart.
 4. **Custom Save Path**: If your saves live outside the default `%LocalAppData%\Larian Studios\Baldur's Gate 3\PlayerProfiles` folder, set `BG3_SAVE_DIR` before launching:
    ```cmd
    set BG3_SAVE_DIR=D:\Your\Custom\SaveFolder
