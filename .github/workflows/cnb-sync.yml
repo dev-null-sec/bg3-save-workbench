@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: cnb-sync-${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+  group: cnb-sync-${{ github.repository }}
   cancel-in-progress: false
 
 jobs:
@@ -51,10 +51,12 @@ jobs:
           set -euo pipefail
           CNB_REMOTE="https://cnb:${CNB_TOKEN}@cnb.cool/${CNB_REPO}.git"
           git fetch origin main --tags --force
-          if git show-ref --verify --quiet refs/remotes/origin/main; then
-            git push --force "$CNB_REMOTE" "refs/remotes/origin/main:refs/heads/main"
+          TARGET_MAIN="$(git rev-parse refs/remotes/origin/main 2>/dev/null || git rev-parse HEAD)"
+          CNB_MAIN="$(git ls-remote "$CNB_REMOTE" refs/heads/main 2>/dev/null | awk '{print $1}' || true)"
+          if [ "$TARGET_MAIN" != "$CNB_MAIN" ]; then
+            git push --force "$CNB_REMOTE" "${TARGET_MAIN}:refs/heads/main"
           else
-            git push --force "$CNB_REMOTE" "HEAD:refs/heads/main"
+            echo "CNB main already up to date ($TARGET_MAIN)"
           fi
           git push --force "$CNB_REMOTE" --tags
 
