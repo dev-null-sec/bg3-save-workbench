@@ -1,0 +1,210 @@
+name: Sync Repo & Releases to CNB (cnb.cool)
+
+on:
+  push:
+    branches: [ main ]
+  release:
+    types: [ published, edited ]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to sync (e.g. v3.0.0; leave blank to sync latest release + main)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cnb-sync-${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  sync-cnb:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check CNB configuration
+        env:
+          CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$CNB_TOKEN" ]; then
+            echo "::error::Missing repository secret CNB_TOKEN (create at cnb.cool -> Personal Settings -> Access Tokens with repo-code & repo-release)."
+            exit 1
+          fi
+
+      - name: Checkout full history & tags
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push branch and tags to CNB mirror
+        env:
+          CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
+          CNB_REPO: ${{ vars.CNB_REPO || 'dev-null-sec/bg3-save-workbench' }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          CNB_REMOTE="https://cnb:${CNB_TOKEN}@cnb.cool/${CNB_REPO}.git"
+          git fetch origin main --tags --force
+          if git show-ref --verify --quiet refs/remotes/origin/main; then
+            git push --force "$CNB_REMOTE" "refs/remotes/origin/main:refs/heads/main"
+          else
+            git push --force "$CNB_REMOTE" "HEAD:refs/heads/main"
+          fi
+          git push --force "$CNB_REMOTE" --tags
+
+      - name: Sync GitHub Release & .zip asset to CNB Release
+        if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
+          CNB_REPO: ${{ vars.CNB_REPO || 'dev-null-sec/bg3-save-workbench' }}
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${EVENT_TAG:-$INPUT_TAG}"
+          if [ -z "$TAG" ]; then
+            TAG="$(gh release list --repo "${{ github.repository }}" --limit 1 --json tagName --jq '.[0].tagName')"
+          fi
+          if [ -z "$TAG" ]; then
+            echo "::error::Could not determine release tag to sync."
+            exit 1
+          fi
+
+          ASSET_NAME=""
+          for i in $(seq 1 12); do
+            ASSET_NAME="$(gh release view "$TAG" --repo "${{ github.repository }}" --json assets --jq '[.assets[] | select((.name | endswith(".zip")) and (.state // "uploaded") == "uploaded")][0].name // ""')"
+            if [ -n "$ASSET_NAME" ]; then
+              break
+            fi
+            echo "Waiting for uploaded .zip asset on $TAG (attempt $i/12)..."
+            sleep 10
+          done
+
+          mkdir -p ./dist-cnb
+          ZIP_PATH=""
+          if [ -n "$ASSET_NAME" ]; then
+            gh release download "$TAG" --repo "${{ github.repository }}" --pattern "$ASSET_NAME" --dir ./dist-cnb --clobber
+            ZIP_PATH="./dist-cnb/${ASSET_NAME}"
+          else
+            echo "::warning::No .zip asset found on GitHub Release $TAG after waiting 120s; syncing release text only."
+          fi
+
+          gh release view "$TAG" --repo "${{ github.repository }}" --json name,body,isPrerelease > ./gh_release_meta.json
+
+          TAG="$TAG" ZIP_PATH="$ZIP_PATH" ASSET_NAME="$ASSET_NAME" python3 - <<'PY'
+          import json
+          import os
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+
+          repo = os.environ["CNB_REPO"].strip().strip("/")
+          token = os.environ["CNB_TOKEN"].strip()
+          tag = os.environ["TAG"].strip()
+          zip_path = os.environ.get("ZIP_PATH", "").strip()
+          asset_name = os.environ.get("ASSET_NAME", "").strip()
+
+          with open("./gh_release_meta.json", "r", encoding="utf-8") as f:
+              gh_meta = json.load(f)
+
+          rel_name = (gh_meta.get("name") or tag).strip()
+          rel_body = gh_meta.get("body") or ""
+          is_pre = bool(gh_meta.get("isPrerelease"))
+          api_base = "https://api.cnb.cool"
+
+          def api_req(method, url_or_path, payload=None, use_auth=True, content_type="application/json"):
+              url = url_or_path if url_or_path.startswith("http") else f"{api_base}{url_or_path}"
+              headers = {"Accept": "application/json", "User-Agent": "bg3-save-workbench-cnb-sync"}
+              if use_auth:
+                  headers["Authorization"] = f"Bearer {token}"
+              data = None
+              if payload is not None:
+                  data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+                  headers["Content-Type"] = content_type
+              req = urllib.request.Request(url, data=data, headers=headers, method=method)
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as resp:
+                      raw = resp.read().decode("utf-8", errors="replace").strip()
+                      return resp.status, (json.loads(raw) if raw else {})
+              except urllib.error.HTTPError as err:
+                  err_body = err.read().decode("utf-8", errors="replace")
+                  return err.code, err_body
+
+          encoded_tag = urllib.parse.quote(tag, safe="")
+          st, res = api_req("GET", f"/{repo}/-/releases/tags/{encoded_tag}")
+          release_payload = {
+              "name": rel_name,
+              "body": rel_body,
+              "draft": False,
+              "prerelease": is_pre,
+              "make_latest": "true",
+          }
+          if st == 404:
+              create_payload = dict(release_payload)
+              create_payload["tag_name"] = tag
+              create_payload["target_commitish"] = "main"
+              st2, res2 = api_req("POST", f"/{repo}/-/releases", create_payload)
+              if st2 not in (200, 201):
+                  raise RuntimeError(f"CNB create release failed ({st2}): {res2}")
+              rel_obj = res2
+          elif st == 200:
+              rel_id = str(res["id"])
+              st2, res2 = api_req("PATCH", f"/{repo}/-/releases/{rel_id}", release_payload)
+              if st2 not in (200, 201):
+                  raise RuntimeError(f"CNB update release failed ({st2}): {res2}")
+              rel_obj = res2 if isinstance(res2, dict) and res2.get("id") else res
+          else:
+              raise RuntimeError(f"CNB get release by tag failed ({st}): {res}")
+
+          rel_id = str(rel_obj["id"])
+          print(f"CNB release ready: tag={tag}, id={rel_id}")
+
+          if zip_path and os.path.isfile(zip_path):
+              file_size = os.path.getsize(zip_path)
+              st_u, up_info = api_req(
+                  "POST",
+                  f"/{repo}/-/releases/{rel_id}/asset-upload-url",
+                  {"asset_name": asset_name, "size": file_size, "overwrite": True, "ttl": 0},
+              )
+              if st_u not in (200, 201) or not isinstance(up_info, dict) or not up_info.get("upload_url"):
+                  raise RuntimeError(f"CNB get asset-upload-url failed ({st_u}): {up_info}")
+
+              upload_url = up_info["upload_url"]
+              verify_url = up_info["verify_url"]
+              print(f"Uploading {asset_name} ({file_size} bytes) to CNB storage...")
+              with open(zip_path, "rb") as zf:
+                  z_bytes = zf.read()
+              put_req = urllib.request.Request(
+                  upload_url,
+                  data=z_bytes,
+                  headers={"Content-Type": "application/octet-stream", "Content-Length": str(len(z_bytes))},
+                  method="PUT",
+              )
+              with urllib.request.urlopen(put_req, timeout=180) as put_resp:
+                  if put_resp.status not in (200, 201, 204):
+                      raise RuntimeError(f"CNB PUT upload failed ({put_resp.status})")
+
+              if "ttl=" not in verify_url:
+                  sep = "&" if "?" in verify_url else "?"
+                  verify_url = f"{verify_url}{sep}ttl=0"
+              st_v, res_v = api_req("POST", verify_url, {})
+              if st_v not in (200, 201, 204):
+                  raise RuntimeError(f"CNB verify upload failed ({st_v}): {res_v}")
+
+              st_chk, chk = api_req("GET", f"/{repo}/-/releases/tags/{encoded_tag}")
+              if st_chk != 200:
+                  raise RuntimeError(f"CNB post-upload verify GET failed ({st_chk}): {chk}")
+              assets = chk.get("assets") or []
+              matched = [a for a in assets if a.get("name") == asset_name]
+              if not matched:
+                  raise RuntimeError(f"Uploaded asset {asset_name} missing from CNB release assets: {assets}")
+              print(f"CNB asset verified: {matched[0].get('name')} ({matched[0].get('size')} bytes)")
+          PY

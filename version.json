@@ -1,22 +1,34 @@
 {
-    "version":  "2.10.10",
-    "tag":  "v2.10.10",
-    "releasedAt":  "2026-12-09",
+    "version":  "3.0.0",
+    "tag":  "v3.0.0",
+    "releasedAt":  "2026-12-10",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "小队穿戴区新增双手武器副手重复虚影展示",
-    "titleEn":  "Two-Handed Weapon Ghost Mirrors in Party Equipment Grid",
+    "title":  "BD 连续配装与 Steam 浮窗交互升级，并接入国内 CNB 同步下载",
+    "titleEn":  "Build Planner Overhaul, Steam Overlay Fit \u0026 CNB Release Sync",
     "highlights":  [
-                       "双手武器副手改为重复虚影占位：总览小队穿戴面板中，当角色主手持有大剑/巨斧等双手近战武器，或远程持有长弓/短弓/重轻弩时，对应的副手或远程副手格不再显示为「空」，改为呈现与游戏人物界面一致的半透明重复虚影及「双手」标注，点击虚影格同样可打开武器详情。",
-                       "保留单手武器与手弩真实空位判断：长剑、多用途法杖与单手手弩仍独立区分副手状态，未携带盾牌或第二把手弩时保持虚线「空 / Empty」提示。"
+                       "小队配装区严格保持 12 格（2×6）对称并对齐 Buff 区高度，新增 1200px 以下 2×2 双列、单行导航与顶栏「精简」模式，适配 Steam 浮窗与分屏对照。",
+                       "重构 4 人 BD 配装流程：改加点/专长改用聚焦弹窗并修正误标自定义与技能高亮，挑装窗新增 11 槽直切条与「连续配装」自动跳槽模式，低频管理与重复按钮全面收拢。",
+                       "任务进度页将顶部 5 格统计卡与状态筛选合一，去除列表冗余徽章；图鉴取消强行拉齐空白，详情弹窗支持同幕已知坐标的商人一键地图定位，修复背包图标缺漏与浅色切换闪烁。",
+                       "网页版解析引擎首次加载新增 28 秒超时检测与重试入口，工作台弹窗、超时救援与 README 同步接入国内 CNB 免登录高速下载镜像。"
                    ],
     "highlightsEn":  [
-                         "Added translucent off-hand ghost mirrors in the Party Card equipment grid when wielding two-handed melee weapons (e.g. Greatswords/Greataxes) or two-handed ranged weapons (Bows/Light \u0026 Heavy Crossbows), matching the in-game character sheet with clickable detail modal inspection.",
-                         "Kept Versatile/1H melee weapons and Hand Crossbows distinct so genuinely open Off Hand / Ranged Off-Hand slots continue to show Empty placeholders."
+                         "Locked the Party Summary gear grid to a balanced 12-slot (2x6) alignment across all 4 heroes, added 2x2 narrow/Steam Overlay responsive cards, single-row navigation, and a 1-click Compact header toggle.",
+                         "Overhauled the 4-Hero Build Planner: moved attribute/feat editing into a dedicated modal that preserves template tier badges until edited, added a top 11-slot switcher and Continuous equipping mode inside the Slot Picker, and consolidated management actions.",
+                         "Unified Quest Tracker KPI cards and status filters into one 5-card bar, removed redundant card badges, let Catalog cards keep natural heights, added clickable vendor map coordinates in item details, fixed missing backpack sprites, and eliminated light-theme switch flicker.",
+                         "Added a 28-second WebAssembly download timeout recovery banner with one-click retry and integrated Mainland China CNB release mirror links across README and in-app download prompts."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v2.10.10",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v2.10.10/bg3-save-workbench-v2.10.10-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.0.0",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.0.0/bg3-save-workbench-v3.0.0-win.zip",
     "history":  [
+                    {
+                        "version":  "3.0.0",
+                        "date":  "2026-12-10",
+                        "title":  "BD 连续配装与 Steam 浮窗交互升级，并接入国内 CNB 同步下载",
+                        "titleEn":  "Build Planner Overhaul, Steam Overlay Fit \u0026 CNB Release Sync",
+                        "summary":  "BD 连续配装与独立加点弹窗重构、Steam 浮窗 2x2 适配、12 格移除乐器与任务图鉴降噪，并接入 28s WASM 超时救援与 CNB 国内镜像。",
+                        "summaryEn":  "Overhauled Build Planner with continuous slot picking and modal customizer, locked 12-slot party grid, added Steam Overlay 2x2 mode, unified Quest filters, 28s WASM timeout recovery, and CNB release sync."
+                    },
                     {
                         "version":  "2.10.10",
                         "date":  "2026-12-09",
@@ -477,18 +489,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  955677,
-                      "sha256":  "f6368b098e81a9efe8edb34cc0cc96b5d2d3b2190a038fc8e39e39eaed3853a2"
+                      "size":  980061,
+                      "sha256":  "b2a33166793e5e880a08f337096a18b2c40560a62206d1d8e076db02c87f3f69"
                   },
                   {
                       "path":  "README.md",
-                      "size":  20414,
-                      "sha256":  "a7ef6a450441d6626a3b07553a993a51ee27f880ce6163b6bf81d20c1857a0e5"
+                      "size":  20756,
+                      "sha256":  "f5a5c734615e11494c2fa47bd176408b4370052cbda0bac78ed65c368f19ab39"
                   },
                   {
                       "path":  "README.en.md",
-                      "size":  19295,
-                      "sha256":  "731ff866f11c951e8b9043102b641e8098a0f984f494ebabcae158abddab3dc7"
+                      "size":  19504,
+                      "sha256":  "a866ecdc54664a67b25b2266a487abd319f4db00eea405e48771580024100f41"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -567,13 +579,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  810987,
-                      "sha256":  "58eff1cb8ffa00fc5cac3c2c7063f47fa5e44211d90278b635453f91c89903ee"
+                      "size":  812816,
+                      "sha256":  "ebbd13ac13e885b5edd159289e5e9c1e91d92fcefc2c06ffaa8f5ab2f140f49d"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  810961,
-                      "sha256":  "b8a2802874608f35d3f7669ed1018c758e3fe0e1d10552d548a0a5e4b7f051b4"
+                      "size":  812790,
+                      "sha256":  "3d064d458fe2c8c1ef3b3cf8e4674b93c96e7a051c7f398fdf2ec2dc0d835708"
                   },
                   {
                       "path":  "data/item_catalog.json",

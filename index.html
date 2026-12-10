@@ -39,16 +39,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=2.10.10"></script>
-  <script src="data/guide_checklist.js?v=2.10.10"></script>
-  <script src="data/builds_db.js?v=2.10.10"></script>
-  <script src="data/quest_guides.js?v=2.10.10"></script>
-  <script src="data/achievements.js?v=2.10.10"></script>
-  <script src="data/maps_meta.js?v=2.10.10"></script>
-  <script src="data/story_romance.js?v=2.10.10"></script>
-  <script src="data/i18n_en.js?v=2.10.10"></script>
-  <script src="data/version.js?v=2.10.10"></script>
-  <script src="data/demo_snapshot.js?v=2.10.10"></script>
+  <script src="data/catalog.js?v=3.0.0"></script>
+  <script src="data/guide_checklist.js?v=3.0.0"></script>
+  <script src="data/builds_db.js?v=3.0.0"></script>
+  <script src="data/quest_guides.js?v=3.0.0"></script>
+  <script src="data/achievements.js?v=3.0.0"></script>
+  <script src="data/maps_meta.js?v=3.0.0"></script>
+  <script src="data/story_romance.js?v=3.0.0"></script>
+  <script src="data/i18n_en.js?v=3.0.0"></script>
+  <script src="data/version.js?v=3.0.0"></script>
+  <script src="data/demo_snapshot.js?v=3.0.0"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -98,6 +98,12 @@
       --bg-deep: #e4e8ef;
       --bd-soft: rgba(15, 23, 42, 0.10);
     }
+    html.theme-switching *,
+    html.theme-switching *::before,
+    html.theme-switching *::after {
+      transition-duration: 0s !important;
+      animation-duration: 0s !important;
+    }
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
@@ -111,13 +117,24 @@
     }
     .app-shell {
       width: 100%;
-      max-width: 1380px;
+      max-width: 1440px;
       margin: 0 auto;
-      padding: 16px 20px 40px;
+      padding: 14px 18px 40px;
       overflow-x: clip;
     }
     .header-card {
       border-top: 2px solid #d4a754 !important;
+    }
+    .header-card.is-compact .n-card__content,
+    .header-card.is-compact > .n-card__content {
+      padding: 8px 12px !important;
+    }
+    .header-card.is-compact .brand-title {
+      font-size: 17px;
+    }
+    .header-card.is-compact .wb-header-toolbar {
+      margin-top: 6px;
+      padding-top: 6px;
     }
     .wb-header-top {
       display: flex;
@@ -157,6 +174,12 @@
       border-color: rgba(212, 167, 84, 0.5);
       color: #fde4a8;
     }
+    .wb-util-btn.is-active {
+      background: rgba(212, 167, 84, 0.16);
+      border-color: rgba(212, 167, 84, 0.62);
+      color: #fde4a8;
+    }
+    .n-back-top { width: 32px !important; height: 32px !important; opacity: 0.84; z-index: 90 !important; }
     .wb-theme-btn {
       width: 28px;
       padding: 0;
@@ -424,6 +447,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
+      align-items: start;
     }
     @media (max-width: 1079px) {
       .item-card-list { grid-template-columns: 1fr; }
@@ -839,6 +863,36 @@
       white-space: nowrap; transition: all 0.14s ease;
     }
     .bd-swap-btn:hover { background: rgba(212, 167, 84, 0.30); border-color: rgba(212, 167, 84, 0.85); }
+    .bd-party-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 1023px) {
+      .bd-party-grid { grid-template-columns: 1fr; }
+    }
+    .bd-party-grid > div {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .bd-perma-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 9px;
+    }
+    .bd-miss-src {
+      font-size: 11.5px;
+      color: var(--tx-sub);
+      margin-top: 2px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.4;
+    }
     .bd-slot-pick {
       flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 6px;
       padding: 4px 8px; border-radius: 5px; cursor: pointer;
@@ -850,16 +904,40 @@
       border-color: rgba(212, 167, 84, 0.55);
       background: #141a28;
     }
+    .bd-slot-chevron {
+      font-size: 10.5px; color: var(--tx-dim); flex-shrink: 0; opacity: 0.42; transition: opacity 0.14s ease;
+    }
+    .sandbox-slot-row:hover .bd-slot-chevron { opacity: 0.92; }
     .bd-slot-name {
       font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .bd-slot-clear {
       background: transparent; border: none; color: #6e788c; cursor: pointer;
-      padding: 0 3px; font-size: 13px; line-height: 1; border-radius: 3px;
+      padding: 0 4px; font-size: 13px; line-height: 1; border-radius: 3px;
+      transition: opacity 0.12s ease, color 0.12s ease, background 0.12s ease;
+    }
+    @media (hover: hover) {
+      .bd-slot-clear { opacity: 0; }
+      .sandbox-slot-row:hover .bd-slot-clear,
+      .sandbox-slot-row:focus-within .bd-slot-clear { opacity: 1; }
     }
     .bd-slot-clear:hover { color: #f87171; background: rgba(248, 113, 113, 0.12); }
+    .picker-slot-strip {
+      display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 9px; padding: 6px 8px;
+      border-radius: 7px; background: var(--bg-inset); border: 1px solid var(--bd-soft);
+    }
+    .picker-slot-pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 5px;
+      font-size: 11px; font-weight: 600; cursor: pointer; font-family: inherit;
+      background: var(--bg-card); border: 1px solid var(--bd-soft); color: var(--tx-sub);
+      transition: all 0.12s ease;
+    }
+    .picker-slot-pill:hover { border-color: rgba(212, 167, 84, 0.55); color: var(--tx-title); }
+    .picker-slot-pill.is-active { background: rgba(212, 167, 84, 0.18); border-color: #d4a754; color: var(--tx-gold-hi); }
+    .picker-slot-pill.is-empty-slot { opacity: 0.72; border-style: dashed; }
+    .picker-slot-pill.is-conflict-slot { border-color: rgba(248, 113, 113, 0.65); color: var(--tx-red); }
     .picker-list {
-      max-height: 58vh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
+      max-height: min(46vh, 400px); overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
       padding-right: 4px;
     }
     .picker-item-row {
@@ -907,18 +985,23 @@
       border-color: rgba(52, 211, 153, 0.42);
     }
     .quest-kpi-grid {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px;
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; margin-bottom: 10px;
     }
-    @media (max-width: 768px) {
+    @media (max-width: 900px) {
+      .quest-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
       .quest-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     .quest-kpi-box {
+      position: relative;
       background: #121722; border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 7px; padding: 9px 12px; cursor: pointer;
+      border-radius: 7px; padding: 8px 11px; cursor: pointer;
       transition: all 0.15s ease;
     }
-    .quest-kpi-box:hover { border-color: rgba(212, 167, 84, 0.48); background: #161c2a; }
-    .quest-kpi-box.active { border-color: #d4a754; background: rgba(212, 167, 84, 0.10); }
+    .quest-kpi-box:hover { border-color: rgba(212, 167, 84, 0.48); background: #161c2a; transform: translateY(-1px); }
+    .quest-kpi-box.active { border-color: #d4a754; background: rgba(212, 167, 84, 0.11); box-shadow: 0 0 0 1px rgba(212, 167, 84, 0.25); }
+    .quest-kpi-box.active::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 2px; border-radius: 2px; background: #d4a754; }
     .quest-card {
       background: #12161f; border: 1px solid rgba(255, 255, 255, 0.08);
       border-left: 3px solid rgba(148, 163, 184, 0.35);
@@ -930,13 +1013,13 @@
     .quest-card.is-core { border-left-color: #d4a754; }
     .quest-card.is-done { border-left-color: #34d399; opacity: 0.88; }
     .quest-tip-box {
-      margin-top: 7px; padding: 6px 10px; border-radius: 0 6px 6px 0; font-size: 12px; line-height: 1.5;
-      background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.06); border-left: 3px solid rgba(245, 158, 11, 0.72); color: var(--tx-body);
+      margin-top: 6px; padding: 4px 10px; font-size: 12px; line-height: 1.5;
+      background: transparent; border: none; border-left: 2px solid rgba(245, 158, 11, 0.65); color: var(--tx-body);
     }
     .quest-tip-box b { color: #f6d58e; }
     .quest-next-box {
-      margin-top: 6px; padding: 6px 10px; border-radius: 0 6px 6px 0; font-size: 12px; line-height: 1.5;
-      background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.06); border-left: 3px solid rgba(96, 165, 250, 0.72); color: var(--tx-body);
+      margin-top: 6px; padding: 4px 10px; font-size: 12px; line-height: 1.5;
+      background: transparent; border: none; border-left: 2px solid rgba(96, 165, 250, 0.68); color: var(--tx-body);
     }
     .quest-next-box b { color: #93c5fd; }
     .ui-tag {
@@ -997,7 +1080,7 @@
     }
     .ui-chk:hover { color: #e2e8f0; background: rgba(255, 255, 255, 0.04); }
     .ui-chk input { accent-color: #d4a754; width: 14px; height: 14px; cursor: pointer; }
-    .header-save-select { width: 218px; max-width: 100%; }
+    .header-save-select { width: clamp(235px, 22vw, 300px); min-width: 215px; max-width: 100%; }
     .diff-sel { width: 280px; max-width: 100%; }
     .quest-seg { width: 420px; max-width: 100%; }
     .quest-search { width: 280px; max-width: 100%; }
@@ -1111,19 +1194,63 @@
     .inv-group-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
     .inv-item-card { display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 8px; background: var(--bg-inset); border: 1px solid var(--bd-soft); cursor: pointer; transition: border-color 0.14s ease, transform 0.12s ease; }
     .inv-item-card:hover { border-color: rgba(212, 167, 84, 0.5); transform: translateY(-1px); }
+    .party-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+    }
+    .party-cards-grid > div {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .party-card {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .party-card > .n-card__content {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .party-buff-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      align-content: flex-start;
+      gap: 4px;
+      margin-bottom: 8px;
+      min-height: 44px;
+    }
+    @media (max-width: 1199px) {
+      .party-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .app-shell { padding: 10px 12px 32px; }
+      .save-meta-desc .n-descriptions-table-header {
+        white-space: nowrap;
+      }
+    }
+    @media (max-width: 639px) {
+      .party-cards-grid { grid-template-columns: 1fr; }
+    }
     .party-eq-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 5px;
-      margin-top: 2px;
+      gap: 4px;
+      margin-top: auto;
     }
     .party-eq-slot-btn {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       width: 100%;
       min-width: 0;
-      padding: 4px 6px;
+      padding: 4px 5px;
       border-radius: 6px;
       background: var(--bg-card);
       border: 1px solid var(--bd-soft);
@@ -1165,8 +1292,8 @@
       font-weight: 500;
       opacity: 0.85;
     }
-    .party-eq-icon { width: 26px; height: 26px; pointer-events: none; }
-    .party-eq-icon-img { width: 24px; height: 24px; border-radius: 4px; }
+    .party-eq-icon { width: 24px; height: 24px; pointer-events: none; }
+    .party-eq-icon-img { width: 22px; height: 22px; border-radius: 4px; }
     .party-eq-fallback { font-size: 9.5px; font-weight: 700; color: var(--tx-muted); line-height: 1; }
     .party-eq-info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
     .party-eq-slot-lbl {
@@ -1178,9 +1305,10 @@
       text-overflow: ellipsis;
     }
     .party-eq-name {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       line-height: 1.25;
+      letter-spacing: -0.01em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1249,7 +1377,7 @@
     .mech-myth-verdict { margin-left: 20px; padding-left: 12px; border-left: 2px solid rgba(52, 211, 153, 0.58); font-size: 12.5px; line-height: 1.65; color: var(--tx-body); }
     .mech-myth-verdict-tag { font-size: 11px; font-weight: 700; color: #34d399; margin-right: 6px; }
     /* Interactive BD One-Pager Infographic Modal (Bounded 2-Column Editorial Layout) */
-    .bd-op-shell { display: grid; grid-template-columns: minmax(340px, 415px) minmax(0, 1fr); width: 100%; height: min(76vh, 660px); max-height: 76vh; overflow: hidden; border-top: 1px solid var(--bd-soft); }
+    .bd-op-shell { display: grid; grid-template-columns: minmax(330px, 405px) minmax(0, 1fr); width: 100%; height: min(72vh, 610px); max-height: 72vh; overflow: hidden; border-top: 1px solid var(--bd-soft); }
     .bd-op-left { height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--bg-deep); border-right: 1px solid var(--bd-soft); padding: 14px 16px 24px; display: flex; flex-direction: column; gap: 12px; }
     .bd-op-right { height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 18px 24px; display: flex; flex-direction: column; gap: 10px; }
     .bd-op-left::-webkit-scrollbar, .bd-op-right::-webkit-scrollbar { width: 6px; }
@@ -1453,7 +1581,7 @@
       .quest-seg .n-tabs-tab { padding: 5px 4px !important; font-size: 11.5px !important; }
       .act-segment .n-tabs-capsule,
       .quest-seg .n-tabs-capsule { display: none !important; }
-      .n-back-top { width: 34px !important; height: 34px !important; opacity: 0.86; }
+      .n-back-top { width: 32px !important; height: 32px !important; opacity: 0.82; }
       .region-panel-hd { padding: 9px 10px; gap: 6px; }
       .region-panel-bd { padding: 4px 6px 8px; }
       .fast-tbl thead { display: none; }
@@ -1794,6 +1922,20 @@
       border-color: rgba(180, 128, 36, 0.55);
       background: #ffffff;
     }
+    html.theme-light .picker-slot-strip {
+      background: #e9edf3;
+      border-color: rgba(15, 23, 42, 0.10);
+    }
+    html.theme-light .picker-slot-pill {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.12);
+      color: #475569;
+    }
+    html.theme-light .picker-slot-pill.is-active {
+      background: rgba(180, 128, 36, 0.16);
+      border-color: #b58024;
+      color: #7c4d08;
+    }
     html.theme-light .picker-item-row {
       background: #eceff4;
       border-color: rgba(15, 23, 42, 0.10);
@@ -1836,15 +1978,13 @@
     html.theme-light .quest-card.is-core { border-left-color: #b58024; }
     html.theme-light .quest-card.is-done { border-left-color: #109664; }
     html.theme-light .quest-tip-box {
-      background: #f4f6fa;
-      border-color: rgba(15, 23, 42, 0.09);
+      background: transparent;
       border-left-color: #d97706;
       color: #334155;
     }
     html.theme-light .quest-tip-box b { color: #9a5b08; }
     html.theme-light .quest-next-box {
-      background: #f4f6fa;
-      border-color: rgba(15, 23, 42, 0.09);
+      background: transparent;
       border-left-color: #2563eb;
       color: #334155;
     }
@@ -2033,6 +2173,11 @@
       border-color: rgba(180, 128, 36, 0.48);
       color: #7c4d08;
     }
+    html.theme-light .wb-util-btn.is-active {
+      background: rgba(180, 128, 36, 0.16);
+      border-color: #b58024;
+      color: #7c4d08;
+    }
     html.theme-light .wb-header-toolbar {
       border-top-color: rgba(15, 23, 42, 0.09);
     }
@@ -2040,6 +2185,13 @@
       background: linear-gradient(90deg, rgba(180, 128, 36, 0.11), #f4f6f9);
       border-color: rgba(180, 128, 36, 0.35);
       color: #4a330a;
+    }
+    html.theme-light .update-banner .n-button--warning-type {
+      color: #7c4d08 !important;
+      background: rgba(180, 128, 36, 0.16) !important;
+    }
+    html.theme-light .update-banner .n-button--quaternary {
+      color: #475569 !important;
     }
     html.theme-light .update-banner.is-available {
       background: linear-gradient(90deg, rgba(16, 150, 100, 0.12), #f2f8f5);
@@ -2772,6 +2924,29 @@
       background: rgba(15, 23, 42, 0.12);
       color: #0f172a;
     }
+    @media (max-width: 1380px) and (min-width: 1200px) {
+      .wb-nav-item {
+        padding: 5px 8px;
+        font-size: 12.5px;
+        gap: 4px;
+      }
+    }
+    @media (max-width: 1199px) {
+      .wb-nav-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding: 4px 5px;
+        gap: 4px;
+      }
+      .wb-nav-bar::-webkit-scrollbar { display: none; }
+      .wb-nav-item {
+        flex-shrink: 0;
+        padding: 4px 7px;
+        font-size: 12px;
+        gap: 4px;
+      }
+    }
     @media (max-width: 768px) {
       .wb-nav-bar {
         display: flex;
@@ -2866,7 +3041,7 @@
 <script type="text/x-template" id="workbench-tpl">
   <div class="app-shell notranslate" translate="no">
     <!-- Top Header -->
-    <n-card class="header-card" size="small" :bordered="true" style="margin-bottom: 10px;">
+    <n-card class="header-card" :class="{ 'is-compact': compactHeader }" size="small" :bordered="true" style="margin-bottom: 10px;">
       <div class="wb-header-top">
         <div class="wb-brand-block">
           <h1 class="brand-title">
@@ -2876,9 +3051,20 @@
               {{ lang === 'en' ? '🔔 Update v' : '🔔 新版 v' }}{{ updateState.remoteVersion }}
             </button>
           </h1>
-          <n-text depth="3" style="font-size:12.5px;">{{ subHeaderText }}</n-text>
+          <n-text v-if="!compactHeader" depth="3" class="wb-brand-sub" style="font-size:12.5px;">{{ subHeaderText }}</n-text>
         </div>
         <div class="wb-header-utils">
+          <button
+            type="button"
+            class="wb-util-btn"
+            :class="{ 'is-active': compactHeader }"
+            @click="toggleCompactHeader"
+            :title="compactHeader ? t('headerExpandTitle', '恢复完整顶栏与公告') : t('headerCompactTitle', '收起副标题与公告，适合 Steam 浮窗/小屏对照')"
+            :aria-label="compactHeader ? t('headerExpandBtn', '展开') : t('headerCompactBtn', '精简')"
+          >
+            <l-icon :name="compactHeader ? 'Maximize2' : 'Minimize2'" :size="13" />
+            <span>{{ compactHeader ? t('headerExpandBtn', '展开') : t('headerCompactBtn', '精简') }}</span>
+          </button>
           <n-dropdown
             trigger="click"
             placement="bottom-end"
@@ -2946,10 +3132,6 @@
             <template #icon><l-icon name="RefreshCw" :size="14" /></template>
             {{ t('refreshSaves', '刷新存档') }}
           </n-button>
-          <n-button v-if="isLive" key="reparse" secondary size="small" :disabled="!currentSave" :loading="forceLoading" @click="forceReparse">
-            <template #icon><l-icon name="Zap" :size="14" /></template>
-            {{ t('reparse', '重解析') }}
-          </n-button>
           <n-button
             v-if="isLive"
             key="f5-follow"
@@ -2973,14 +3155,19 @@
             <template #icon><l-icon name="ShieldCheck" :size="14" /></template>
             {{ spoilerSafeMode ? (t('spoilerOn', '防剧透: 开 (Act {act})', { act: spoilerCapAct })) : t('spoilerOff', '防剧透: 关') }}
           </n-button>
-          <n-button key="export-report" secondary size="small" @click="exportCleanHtmlReport">
-            <template #icon><l-icon name="FileDown" :size="14" /></template>
-            {{ t('exportReport', '导出纯净战报') }}
-          </n-button>
-          <n-button key="export-diag" secondary size="small" @click="exportDiagnosticBundle" :title="t('exportDiag', '一键导出脱敏诊断包（已剔除本机路径与用户名，可直接发送给作者排错）')">
-            <template #icon><l-icon name="ShieldAlert" :size="14" /></template>
-            {{ t('exportDiag', '导出诊断包') }}
-          </n-button>
+          <n-dropdown
+            key="more-tools"
+            trigger="click"
+            placement="bottom-end"
+            :options="headerToolsDropdownOptions"
+            @select="onSelectHeaderTool"
+          >
+            <n-button secondary size="small" :loading="forceLoading">
+              <template #icon><l-icon name="Wrench" :size="14" /></template>
+              {{ t('moreToolsBtn', '更多工具') }}
+              <l-icon name="ChevronDown" :size="12" style="margin-left:3px;opacity:0.72;" />
+            </n-button>
+          </n-dropdown>
         </div>
       </div>
     </n-card>
@@ -3007,6 +3194,45 @@
           {{ t('wasmPrivacyNote', '全程纯本地运算，你的存档文件不会上传至任何服务器') }}
         </span>
       </div>
+    </div>
+
+    <!-- WASM Runtime Download Timeout Recovery Banner -->
+    <div v-if="wasmTimeoutNotice.active" class="update-banner" style="border-color:rgba(248,113,113,0.55);background:rgba(248,113,113,0.10);align-items:flex-start;">
+      <div style="display:flex;flex-direction:column;gap:4px;min-width:0;flex:1;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="color:var(--tx-red);">{{ t('wasmTimeoutTitle', '⚠ 下载 GitHub 引擎超时（网络或内置浏览器兼容问题）') }}</strong>
+          <span class="mini-tag" style="font-size:11px;color:var(--tx-sub);">{{ t('wasmTimeoutStageBadge', '耗时 {sec} 秒', { sec: wasmTimeoutNotice.elapsedSec || 28 }) }}</span>
+        </div>
+        <div style="font-size:12px;color:var(--tx-body);line-height:1.55;">
+          {{ t('wasmTimeoutDesc', '网页端首次解析需从 GitHub 拉取约 18 MB 解析引擎与词库文件（74 个分片）。国内直连网络波动、未开代理，或使用 App 内置浏览器 / 部分兼容内核时容易卡在加载中。') }}
+        </div>
+        <div style="font-size:12px;color:var(--tx-gold);line-height:1.5;">
+          {{ t('wasmTimeoutTips', '建议：① 点「重试加载」再拉一次；② 换用系统 Chrome / Edge 浏览器或开启代理后刷新；③ 直接下载 Windows 本地压缩包（解压双击运行，不用等网页加载）。') }}
+        </div>
+      </div>
+      <n-space :size="6" align="center" wrap>
+        <n-button size="tiny" type="primary" @click="retryLastWasmLoad">{{ t('wasmTimeoutRetryBtn', '重试加载') }}</n-button>
+        <n-button
+          size="tiny"
+          type="success"
+          secondary
+          tag="a"
+          :href="cnbReleasesUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >{{ t('wasmTimeoutCnbBtn', 'CNB 国内高速包 ↗') }}</n-button>
+        <n-button
+          size="tiny"
+          type="info"
+          secondary
+          tag="a"
+          :href="githubReleasesUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >{{ t('wasmTimeoutZipBtn', 'GitHub Releases ↗') }}</n-button>
+        <n-button size="tiny" type="warning" secondary @click="exportDiagnosticBundle">{{ t('exportDiag', '导出诊断包') }}</n-button>
+        <n-button size="tiny" quaternary @click="wasmTimeoutNotice.active = false">{{ t('ignore', '忽略') }}</n-button>
+      </n-space>
     </div>
 
     <!-- Spoiler Safe Mode Active Notice Banner -->
@@ -3094,7 +3320,7 @@
         <n-button size="tiny" quaternary @click="dismissUpdateBanner">{{ t('later', '稍后') }}</n-button>
       </n-space>
     </div>
-    <div v-else-if="showWhatsNewBanner" class="update-banner">
+    <div v-else-if="showWhatsNewBanner && !compactHeader" class="update-banner">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
         <strong>{{ t('whatsNewTitle', '📢 v{ver} 更新公告', { ver: localVersion }) }}</strong>
         <span style="color:var(--tx-gold);">{{ (lang === 'en' && localVersionMeta && localVersionMeta.titleEn) ? localVersionMeta.titleEn : (localVersionMeta && localVersionMeta.title ? localVersionMeta.title : t('updateBannerText', '成就防漏独立 Tab、地狱铁全坐标与在线更新已上线')) }}</span>
@@ -3188,7 +3414,7 @@
                 <div style="font-size:12.5px;color:var(--tx-sub);margin-bottom:10px;">
                   {{ lang === 'en' ? (currentSave.levelEn || currentSave.levelZh) : currentSave.levelZh }}{{ partySubregion ? ' · ' + partySubregion : '' }} · {{ t('gameVersionPrefix', '游戏版本 ') }}{{ currentSave.gameVersion }}
                 </div>
-                <n-descriptions bordered :column="isMobile ? 1 : 3" size="small" label-placement="left" class="tabular">
+                <n-descriptions bordered :column="isMobile ? 1 : (isCompactViewport ? 2 : 3)" size="small" label-placement="left" class="tabular save-meta-desc">
                   <n-descriptions-item :label="t('heroSaveTime', '存档时间')">{{ currentSave.saveTime || '-' }}</n-descriptions-item>
                   <n-descriptions-item :label="t('heroPlayTime', '累计计时')">{{ (lang === 'en' ? (currentSave.playTimeEn || currentSave.playTime) : currentSave.playTime) || '-' }}</n-descriptions-item>
                   <n-descriptions-item :label="t('heroQuestProgress', '任务进度')">{{ t('heroQuestStatsVal', '完成 {done} / 进行中 {active}', { done: (currentSave.questStats && currentSave.questStats.completed) ?? questStats.completed, active: (currentSave.questStats && currentSave.questStats.active) ?? questStats.active }) }}</n-descriptions-item>
@@ -3296,8 +3522,8 @@
               </n-tag>
             </n-space>
 
-            <n-grid :x-gap="12" :y-gap="12" cols="1 s:2 m:4" responsive="screen">
-              <n-gi v-for="p in playableParty" :key="p.name">
+            <div class="party-cards-grid">
+              <div v-for="p in playableParty" :key="p.name">
                 <n-card size="small" class="party-card">
                   <n-space justify="space-between" align="center" style="margin-bottom:4px;">
                     <strong style="font-size:14.5px;color:var(--tx-title);">{{ LOwner(p.name, p.nameEn) }}</strong>
@@ -3314,7 +3540,7 @@
                     :rail-color="isLightTheme ? '#dde2eb' : '#1b2130'"
                     style="margin-bottom:8px;"
                   />
-                  <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;">
+                  <div class="party-buff-row">
                     <span class="ui-pill" :class="p.elixir ? 'ui-pill-warning' : 'ui-pill-miss'">
                       {{ p.elixir ? t('partyElixirOk', '⚗ {name}', { name: LElixir(p.elixir, p.elixirEn) }) : t('noElixirToday', '未喝每日灵药') }}
                     </span>
@@ -3358,8 +3584,8 @@
                     </button>
                   </div>
                 </n-card>
-              </n-gi>
-            </n-grid>
+              </div>
+            </div>
           </n-card>
 
           <!-- Missable Point-of-No-Return Radar -->
@@ -3524,7 +3750,7 @@
             <n-gi :class="{ 'filter-engaged': filterSlot !== 'ALL' }"><n-select v-model:value="filterSlot" :options="slotFilterOptions" size="small" :consistent-menu-width="false" /></n-gi>
             <n-gi :class="{ 'filter-engaged': filterOwn !== 'ALL' }"><n-select v-model:value="filterOwn" :options="ownFilterOptions" size="small" :consistent-menu-width="false" /></n-gi>
             <n-gi :class="{ 'filter-engaged': !!(filterKeyword && filterKeyword.trim()) }">
-              <n-input v-model:value="filterKeyword" size="small" clearable :placeholder="t('catSearchPlaceholder', '搜索装备名/旧译名/拼音/缩写(如 xjyj)/出处/ID...')">
+              <n-input v-model:value="filterKeyword" size="small" clearable :placeholder="t('catSearchPlaceholder', '搜装备 / 拼音 / 出处')">
                 <template #prefix><l-icon name="Search" :size="13" /></template>
               </n-input>
             </n-gi>
@@ -3802,7 +4028,7 @@
           </n-space>
         </template>
 
-        <!-- Smart KPI Summary Strip -->
+        <!-- Unified Clickable KPI Filter Strip (Acts as Both Dashboard & Tab Switcher) -->
         <div class="quest-kpi-grid">
           <div class="quest-kpi-box" :class="{ active: questFilter === 'urgent' }" @click="questFilter = 'urgent'">
             <div style="font-size:11.5px;color:var(--tx-red);">{{ t('questKpiUrgent', '⚠️ 绝版紧迫 / 关口必清') }}</div>
@@ -3813,36 +4039,41 @@
             <div style="font-size:20px;font-weight:800;color:var(--tx-blue);margin-top:2px;" class="tabular">{{ questStats.active }}</div>
           </div>
           <div class="quest-kpi-box" :class="{ active: questFilter === 'missed' }" @click="questFilter = 'missed'">
-            <div style="font-size:11.5px;color:var(--tx-gold-hi);">{{ currentSave ? t('questKpiMissedSave', '本幕待触发高价值支线') : (spoilerSafeMode ? t('questKpiMissedBlank', '已解锁支线攻略库') : t('questKpiMissedAll', '全周目高价值攻略库')) }}</div>
+            <div style="font-size:11.5px;color:var(--tx-gold-hi);">{{ currentSave ? t('questKpiMissedSave', '未触发高价值支线') : (spoilerSafeMode ? t('questKpiMissedBlank', '已解锁支线攻略库') : t('questKpiMissedAll', '全周目高价值攻略库')) }}</div>
             <div style="font-size:20px;font-weight:800;color:var(--tx-gold-hi);margin-top:2px;" class="tabular">{{ currentSave ? missedSideQuests.length : visibleQuestGuideTotal }}</div>
           </div>
           <div class="quest-kpi-box" :class="{ active: questFilter === 'completed' }" @click="questFilter = 'completed'">
             <div style="font-size:11.5px;color:var(--tx-green);">{{ t('questKpiCompleted', '已完成任务') }}</div>
             <div style="font-size:20px;font-weight:800;color:var(--tx-green);margin-top:2px;" class="tabular">{{ questStats.completed }}</div>
           </div>
+          <div class="quest-kpi-box" :class="{ active: questFilter === 'all' }" @click="questFilter = 'all'">
+            <div style="font-size:11.5px;color:var(--tx-sub);">{{ t('questTabAll', '全部任务') }}</div>
+            <div style="font-size:20px;font-weight:800;color:var(--tx-title);margin-top:2px;" class="tabular">{{ questStats.active + questStats.completed }}</div>
+          </div>
         </div>
 
-        <!-- Filter Bar -->
+        <!-- Compact Search & Act Bar -->
         <n-card size="small" style="margin-bottom: 12px;">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
-            <n-tabs v-model:value="questFilter" type="segment" size="small" class="quest-seg">
-              <n-tab name="active" :tab="t('questTabActive', '进行中')" />
-              <n-tab name="urgent" :tab="t('questTabUrgent', '绝版紧迫')" />
-              <n-tab name="missed" :tab="t('questTabMissed', '未触发支线')" />
-              <n-tab name="completed" :tab="t('questTabCompleted', '已完成')" />
-              <n-tab name="all" :tab="t('questTabAll', '全部任务')" />
-              <n-tab v-if="showQuestTech" name="hidden" :tab="t('questTabHidden', '底层触发器')" />
-            </n-tabs>
-            <n-space :size="8" align="center" wrap>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+            <n-space :size="8" align="center" wrap style="flex:1;min-width:0;">
               <n-select
                 v-model:value="questActFilter"
                 size="small"
-                style="width:146px;"
+                style="width:148px;"
                 :options="questActOptions"
               />
-              <n-input v-model:value="questSearch" size="small" clearable :placeholder="t('questSearchPlaceholder', '搜索任务、奖励装备或避坑词...')" class="quest-search">
+              <n-input v-model:value="questSearch" size="small" clearable :placeholder="t('questSearchPlaceholder', '搜任务名、奖励或避坑...')" class="quest-search">
                 <template #prefix><l-icon name="Search" :size="13" /></template>
               </n-input>
+            </n-space>
+            <n-space :size="6" align="center" wrap>
+              <n-button
+                v-if="showQuestTech"
+                size="small"
+                :type="questFilter === 'hidden' ? 'primary' : 'default'"
+                secondary
+                @click="questFilter = (questFilter === 'hidden' ? 'active' : 'hidden')"
+              >{{ t('questTabHidden', '底层触发器') }}</n-button>
               <n-button size="small" :type="showQuestTech ? 'primary' : 'default'" secondary @click="showQuestTech = !showQuestTech">
                 {{ showQuestTech ? t('questHideTech', '隐藏底层ID') : t('questShowTech', '技术ID/触发器') }}
               </n-button>
@@ -3948,7 +4179,7 @@
                 </div>
                 <div style="display:flex;align-items:center;gap:6px;">
                   <coord-badge v-if="q.guide && q.status !== 'completed'" :coords="q.guide.coords" :title="LQuestDisplay(q).title" :act="q.actZh" :source="(LQuestDisplay(q).region ? LQuestDisplay(q).region + ' · ' : '') + (!spoilerSafeMode || peekedQuestIds[q.id] ? (LQuestDisplay(q).nextHint || LQuestDisplay(q).trigger || '') : 'Quest Location')" />
-                  <span class="ui-pill" :class="q.status === 'completed' ? 'ui-pill-done' : (q.status === 'active' ? 'ui-pill-info' : 'ui-pill-miss')">
+                  <span v-if="questFilter === 'all' || questFilter === 'hidden' || (questFilter === 'urgent' && q.status !== 'active')" class="ui-pill" :class="q.status === 'completed' ? 'ui-pill-done' : (q.status === 'active' ? 'ui-pill-info' : 'ui-pill-miss')">
                     {{ q.status === 'completed' ? t('questDonePill', '✓ 已完成') : (q.status === 'active' ? t('questActivePill', '进行中') : q.status) }}
                   </span>
                 </div>
@@ -4747,8 +4978,8 @@
                     @click="openItemDetail((it._cat && it._cat.id) || it.stats || it.zh)"
                   >
                     <div class="mini-icon-box" :class="'rarity-box-' + ((it._cat && it._cat.rarity) || it.rarity || 'Common')" style="width:32px;height:32px;border-radius:6px;flex-shrink:0;">
-                      <span v-if="it._cat && it._cat.spr" class="mini-icon-img" :style="{ ...(getIconStyle(it._cat, 28) || {}), width: '28px', height: '28px' }"></span>
-                      <span v-else style="font-size:10px;color:var(--tx-dim);">{{ (LSlot((it._cat && it._cat.slot) || '') || 'BG3').slice(0,2) }}</span>
+                      <span v-if="resolveOwnedItemIconStyle(it, 28)" class="mini-icon-img" :style="{ ...(resolveOwnedItemIconStyle(it, 28) || {}), width: '28px', height: '28px' }"></span>
+                      <span v-else style="font-size:10px;color:var(--tx-dim);">{{ getOwnedItemFallbackLabel(it) }}</span>
                     </div>
                     <div style="flex:1;min-width:0;">
                       <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
@@ -4867,9 +5098,6 @@
                 <template #icon><l-icon name="Backpack" :size="14" /></template>
                 {{ t('bdFillOwnedBtn', '用已有库存配装') }}
               </n-button>
-              <n-button v-if="currentSave" size="small" secondary :title="t('bdSyncNamesTip', '只同步小队角色名，不改动你已配好的装备')" @click="syncPartyNamesToLoadout">
-                {{ t('bdSyncNames', '仅同步角色名') }}
-              </n-button>
               <n-button v-if="loadoutConflicts.length > 0" size="small" type="warning" @click="autoResolveAllConflicts">
                 <template #icon><l-icon name="Wand2" :size="14" /></template>
                 {{ t('bdResolveConflicts', '一键智能消解冲突 ({n})', { n: loadoutConflicts.length }) }}
@@ -4878,25 +5106,37 @@
                 <template #icon><l-icon name="Crosshair" :size="14" /></template>
                 {{ t('bdMissingInCatalog', '图鉴只看本队缺口') }}
               </n-button>
-              <n-button size="small" secondary @click="openMechanicsModal('matrices')">
-                <template #icon><l-icon name="BookOpen" :size="14" /></template>
-                {{ t('mechQuickBtn', '机制速查') }}
-              </n-button>
               <n-button size="small" secondary @click="openPosterStudio('party')">
                 <template #icon><l-icon name="Download" :size="14" /></template>
                 {{ t('bdExportPartyPng', '导出 4 人备忘图') }}
               </n-button>
-              <n-button size="small" secondary @click="exportLoadoutJson">{{ t('bdExport', '导出配装') }}</n-button>
-              <n-button size="small" secondary @click="triggerImportLoadout">{{ t('bdImport', '导入配装') }}</n-button>
+              <n-dropdown
+                trigger="click"
+                placement="bottom-end"
+                :options="bdManageDropdownOptions"
+                @select="onSelectBdManageAction"
+              >
+                <n-button size="small" secondary>
+                  <template #icon><l-icon name="Settings2" :size="14" /></template>
+                  {{ t('bdManageBtn', '配装管理') }}
+                  <l-icon name="ChevronDown" :size="12" style="margin-left:3px;opacity:0.72;" />
+                </n-button>
+              </n-dropdown>
               <input ref="importLoadoutFileRef" type="file" accept=".json" style="display:none;" @change="onImportLoadoutFile" />
-              <n-button size="small" type="error" secondary @click="clearLoadout">{{ t('bdClear', '清空') }}</n-button>
             </div>
           </div>
 
           <!-- 4 Curated Team Presets -->
           <div style="margin-bottom:8px;">
-            <div style="font-size:11.5px;color:var(--tx-muted);margin-bottom:5px;">{{ t('bdPresetHint', '整队快捷推荐组合（点击一键套用至 4 人 · 也可下方单人自由混搭）：') }}</div>
-            <div class="bd-preset-grid">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px;">
+              <span style="font-size:11.5px;color:var(--tx-muted);">
+                {{ bdPresetsOpen ? t('bdPresetHint', '整队快捷推荐组合（点击一键套用至 4 人 · 也可下方单人自由混搭）：') : t('bdPresetCollapsedHint', '已收起 5 套整队快捷模板，可直接专注于下方 4 人装备槽位') }}
+              </span>
+              <n-button size="tiny" quaternary @click="toggleBdPresetsOpen">
+                {{ bdPresetsOpen ? t('bdHidePresetsBtn', '收起快捷模板 ▲') : t('bdShowPresetsBtn', '展开 5 套快捷模板 ▾') }}
+              </n-button>
+            </div>
+            <div v-show="bdPresetsOpen" class="bd-preset-grid">
               <button
                 v-for="tp in teamPresetsList"
                 :key="tp.id"
@@ -4953,8 +5193,8 @@
         </n-card>
 
         <!-- 4 Independent Character Cards -->
-        <n-grid :x-gap="12" :y-gap="12" cols="1 l:2" responsive="screen" style="margin-bottom:14px;">
-          <n-gi v-for="(member, mIdx) in loadoutParty" :key="mIdx">
+        <div class="bd-party-grid">
+          <div v-for="(member, mIdx) in loadoutParty" :key="mIdx">
             <n-card size="small" style="height:100%;background:var(--bg-card);">
               <template #header>
                 <div class="bd-member-hd" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -4972,9 +5212,9 @@
                   />
                   <n-button
                     size="tiny"
-                    :type="bdCustOpen[mIdx] ? 'warning' : 'default'"
+                    :type="(bdCustomModal.open && bdCustomModal.mIdx === mIdx) || !!member.custom ? 'warning' : 'default'"
                     secondary
-                    @click="toggleMemberCustomDrawer(mIdx)"
+                    @click="openMemberCustomModal(mIdx)"
                   >
                     <template #icon><l-icon name="SlidersHorizontal" :size="12" /></template>
                     {{ t('bdCustomizeBtn', '改加点/专长') }}
@@ -5022,137 +5262,11 @@
                   <span v-if="getMemberDisplaySpec(mIdx).elixir" style="color:var(--tx-muted);">· {{ LQuickElixir(getMemberDisplaySpec(mIdx).elixir) }}</span>
                   <span v-if="getMemberDisplaySpec(mIdx).oddTip" style="color:#f59e0b;font-weight:600;">· ⚠ {{ getMemberDisplaySpec(mIdx).oddTip }}</span>
                 </div>
-                <div v-if="getMemberDisplaySpec(mIdx).skills.length > 0 || getBuildById(member.buildId)" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:8px;">
-                  <span v-if="getMemberDisplaySpec(mIdx).skills.length > 0" style="font-size:10.5px;color:var(--tx-gold-hi);font-weight:600;">{{ t('bdQuickSkillsLbl', '技能:') }}</span>
+                <div v-if="getMemberDisplaySpec(mIdx).skills.length > 0" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:8px;">
+                  <span style="font-size:10.5px;color:var(--tx-gold-hi);font-weight:600;">{{ t('bdQuickSkillsLbl', '技能:') }}</span>
                   <span v-for="sk in getMemberDisplaySpec(mIdx).skills.slice(0, 4)" :key="sk" class="ui-pill ui-pill-slot" style="font-size:10px;padding:0 5px;">{{ LQuickSkill(sk) }}</span>
-                  <button v-if="getBuildById(member.buildId)" type="button" class="bd-swap-btn" style="margin-left:auto;" @click="openBdGuideModal(mIdx)">
-                    {{ t('bdOpenOnePagerMore', '模板参考 / 四幕一图流 ↗') }}
-                  </button>
                 </div>
               </template>
-
-              <!-- Interactive Per-Member Customizer Drawer (True DIY Stats, Class Split, Feats, Elixir, Skills) -->
-              <div v-if="bdCustOpen[mIdx] && member.custom" class="bd-cust-panel">
-                <div class="bd-cust-hd">
-                  <span>{{ t('bdCustTitle', '自由定制角色构筑（修改后实时同步备忘图与加点检查）') }}</span>
-                  <n-space :size="6" align="center">
-                    <button v-if="getBuildById(member.buildId)" type="button" class="bd-swap-btn" @click="resetMemberCustom(mIdx)">
-                      {{ t('bdCustResetBtn', '恢复模板默认') }}
-                    </button>
-                    <button type="button" class="bd-swap-btn" @click="bdCustOpen[mIdx] = false">{{ t('bdCustClose', '收起') }}</button>
-                  </n-space>
-                </div>
-
-                <div class="bd-cust-two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-                  <div>
-                    <span class="ps-field-lbl">{{ t('bdCustNameLbl', '构筑名称 / 职业路线') }}</span>
-                    <n-input v-model:value="member.custom.classSplit" size="tiny" :placeholder="t('bdCustNamePh', '例如：6剑咏 / 4术 / 2帕')" @update:value="persistLoadout()" />
-                  </div>
-                  <div>
-                    <span class="ps-field-lbl">{{ t('bdCustPrimaryLbl', '头皮/镜子/专长主属性 & 专长加点') }}</span>
-                    <div style="display:flex;gap:4px;">
-                      <select
-                        :value="member.custom.primaryStat"
-                        style="flex:1;height:24px;border-radius:4px;border:1px solid var(--bd-soft);background:var(--bg-deep);color:var(--tx-title);font-size:11px;padding:0 5px;"
-                        @change="e => { member.custom.primaryStat = e.target.value; persistLoadout(); }"
-                      >
-                        <option v-for="sk in BD_STAT_KEYS" :key="sk.key" :value="sk.zh">{{ LStatLabel(sk) }}</option>
-                      </select>
-                      <select
-                        :value="member.custom.asiBonus"
-                        style="width:86px;height:24px;border-radius:4px;border:1px solid var(--bd-soft);background:var(--bg-deep);color:var(--tx-title);font-size:11px;padding:0 5px;"
-                        @change="e => { member.custom.asiBonus = Number(e.target.value) || 0; persistLoadout(); }"
-                      >
-                        <option :value="0">+0 {{ t('bdAsiWord', '属性') }}</option>
-                        <option :value="1">+1 {{ t('bdAsiWord', '属性') }}</option>
-                        <option :value="2">+2 {{ t('bdAsiWord', '属性') }}</option>
-                        <option :value="3">+3 {{ t('bdAsiWord', '属性') }}</option>
-                        <option :value="4">+4 {{ t('bdAsiWord', '属性') }}</option>
-                      </select>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 6-Stat Point-Buy Editor + Live Lv12 Endgame Total -->
-                <div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
-                    <span class="ps-field-lbl" style="margin-bottom:0;">{{ t('bdCustStatsHint', '开卡 6 维起点 (点击属性名设为主属性 · 终值自动含头皮/药水/镜子/专长)') }}</span>
-                    <span style="font-size:10.5px;font-weight:600;" :style="getMemberStatMeta(mIdx).pbOk ? 'color:var(--tx-green);' : 'color:#f59e0b;'">
-                      {{ getMemberStatMeta(mIdx).pbLabel }}
-                    </span>
-                  </div>
-                  <div class="bd-stat-grid">
-                    <div
-                      v-for="sk in BD_STAT_KEYS"
-                      :key="sk.key"
-                      class="bd-stat-cell"
-                      :class="{ 'is-primary': member.custom.primaryStat === sk.zh }"
-                    >
-                      <span class="bd-stat-lbl" :title="t('bdSetPrimaryTip', '点击设为主属性')" @click="member.custom.primaryStat = sk.zh; persistLoadout()">
-                        {{ LStatLabel(sk) }}{{ member.custom.primaryStat === sk.zh ? '★' : '' }}
-                      </span>
-                      <div class="bd-stat-step">
-                        <button type="button" class="bd-stat-btn" :disabled="(member.custom.stats[sk.key] || 8) <= 8" @click="nudgeMemberStat(mIdx, sk.key, -1)">−</button>
-                        <span class="bd-stat-val">{{ member.custom.stats[sk.key] }}</span>
-                        <button type="button" class="bd-stat-btn" :disabled="(member.custom.stats[sk.key] || 8) >= 17" @click="nudgeMemberStat(mIdx, sk.key, 1)">+</button>
-                      </div>
-                      <span
-                        class="bd-stat-fin"
-                        :class="{ 'is-odd': member.custom.primaryStat === sk.zh && getMemberStatMeta(mIdx).finals[sk.key] >= 13 && getMemberStatMeta(mIdx).finals[sk.key] % 2 === 1 }"
-                      >
-                        {{ t('bdFinalWord', '终') }} {{ getMemberStatMeta(mIdx).finals[sk.key] }}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Editable Feats -->
-                <div>
-                  <span class="ps-field-lbl">{{ t('bdCustFeatsLbl', '专长方案（点击快捷增删或直接手改）') }}</span>
-                  <n-input v-model:value="member.custom.feats" size="tiny" :placeholder="t('bdCustFeatsPh', '如：4级警觉 → 8级凶蛮打手 → 12级主属性+2')" @update:value="persistLoadout()" style="margin-bottom:4px;" />
-                  <div class="bd-chip-row">
-                    <button
-                      v-for="ft in BD_QUICK_FEATS"
-                      :key="ft"
-                      type="button"
-                      class="bd-pick-chip"
-                      :class="{ 'is-on': isQuickFeatOn(member.custom.feats, ft) }"
-                      @click="toggleMemberCustomFeat(mIdx, ft)"
-                    >{{ LQuickFeat(ft) }}</button>
-                  </div>
-                </div>
-
-                <!-- Editable Elixir -->
-                <div>
-                  <span class="ps-field-lbl">{{ t('bdCustElixirLbl', '常驻灵药') }}</span>
-                  <n-input v-model:value="member.custom.elixir" size="tiny" :placeholder="t('bdCustElixirPh', '例如：嗜血灵药 / 山丘巨人力量灵药')" @update:value="persistLoadout()" style="margin-bottom:4px;" />
-                  <div class="bd-chip-row">
-                    <button
-                      v-for="elx in BD_QUICK_ELIXIRS"
-                      :key="elx"
-                      type="button"
-                      class="bd-pick-chip"
-                      :class="{ 'is-on': isQuickElixirOn(member.custom.elixir, elx) }"
-                      @click="selectMemberCustomElixir(mIdx, elx)"
-                    >{{ LQuickElixir(elx) }}</button>
-                  </div>
-                </div>
-
-                <!-- Editable Core Skills -->
-                <div>
-                  <span class="ps-field-lbl">{{ t('bdCustSkillsLbl', '团队技能分工（点选最多 5 项）') }}</span>
-                  <div class="bd-chip-row">
-                    <button
-                      v-for="sk in BD_QUICK_SKILLS"
-                      :key="sk"
-                      type="button"
-                      class="bd-pick-chip"
-                      :class="{ 'is-on': isQuickSkillOn(member.custom.skills, sk) }"
-                      @click="toggleMemberCustomSkill(mIdx, sk)"
-                    >{{ LQuickSkill(sk) }}</button>
-                  </div>
-                </div>
-              </div>
 
               <!-- Per-Act Custom / Override Utility Bar -->
               <div
@@ -5224,7 +5338,7 @@
                       <span class="bd-slot-act-tag" style="font-size:10.5px;font-weight:400;color:var(--tx-muted);margin-left:3px;">· {{ LAct(getCatalogItem(member.slots[sl.key])?.act || '') }}</span>
                     </span>
                     <span v-else class="bd-slot-name" style="color:var(--tx-dim);font-weight:400;">{{ t('bdSlotPickPrefix', '点击挑选 {slot}...', { slot: LSlot(sl.label) }) }}</span>
-                    <span style="font-size:10.5px;color:var(--tx-dim);flex-shrink:0;"><span class="bd-slot-swap-txt">{{ t('bdSlotSwapWord', '换装') }} </span>▾</span>
+                    <span class="bd-slot-chevron">▾</span>
                   </button>
                   <button
                     v-if="member.slots[sl.key]"
@@ -5248,15 +5362,14 @@
                 </div>
               </div>
             </n-card>
-          </n-gi>
-        </n-grid>
+          </div>
+        </div>
 
         <!-- Permanent Bonus Allocation Advisor (Interactive & Linked to Stat Calculation) -->
         <n-card v-if="permaAllocationList.length > 0" size="small" style="margin-bottom:14px;">
           <template #header>{{ t('bdPermaSectionHeader', '全队永久增益智能分配与加点联动（点击切换归属，上方 4 卡属性/专长实时重算）') }}</template>
-          <n-grid :x-gap="10" :y-gap="10" cols="1 m:2" responsive="screen">
-            <n-gi v-for="pa in permaAllocationList" :key="pa.id">
-              <div style="background:var(--bg-inset);border:1px solid var(--bd-soft);border-radius:7px;padding:9px 12px;height:100%;">
+          <div class="bd-perma-grid">
+            <div v-for="pa in permaAllocationList" :key="pa.id" style="background:var(--bg-inset);border:1px solid var(--bd-soft);border-radius:7px;padding:9px 12px;height:100%;">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap;">
                   <div style="display:flex;align-items:center;gap:6px;">
                     <span class="ui-pill ui-pill-slot">{{ LAct(LPermaMeta(pa).act) }}</span>
@@ -5296,8 +5409,7 @@
                 </div>
                 <div style="font-size:11.5px;color:var(--tx-muted);">{{ LPermaMeta(pa).desc }}</div>
               </div>
-            </n-gi>
-          </n-grid>
+          </div>
         </n-card>
 
         <!-- Aggregated Missing Checklist for This 4-Player Team -->
@@ -5324,7 +5436,7 @@
                   <span class="ui-pill ui-pill-slot" style="font-size:10px;padding:0 5px;">{{ LAct(row.act) }}</span>
                   <span class="ui-pill ui-pill-info" style="font-size:10px;padding:0 5px;">{{ row.neededBy.map(n => LMemberName(n)).join(' / ') }}</span>
                 </div>
-                <div style="font-size:11.5px;color:var(--tx-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">{{ LItemMeta(row).source }}</div>
+                <div class="bd-miss-src">{{ LItemMeta(row).source }}</div>
               </div>
             </div>
           </div>
@@ -6221,6 +6333,12 @@
           </div>
         </div>
         <n-space :size="6" align="center" wrap>
+          <a :href="cnbReleasesUrl" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+            <n-button size="small" type="success" secondary>
+              <template #icon><l-icon name="Download" :size="13" /></template>
+              {{ t('cnbMirrorBtn', 'CNB 国内下载') }}
+            </n-button>
+          </a>
           <a :href="githubRepoUrl" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
             <n-button size="small" secondary>
               <template #icon>
@@ -6353,15 +6471,34 @@
       v-model:show="slotPicker.open"
       preset="card"
       :title="t('bdPickerTitle', '为「{member}」挑选 {slot}', { member: LMemberName(slotPicker.memberName), slot: LSlot(slotPicker.slotLabel) })"
-      style="width: 680px; max-width: 96vw;"
+      style="width: 700px; max-width: 96vw;"
     >
-      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
+      <!-- Continuous Multi-Slot Strip -->
+      <div v-if="loadoutParty[slotPicker.mIdx]" class="picker-slot-strip">
+        <button
+          v-for="sl in getVisibleMemberSlots(loadoutParty[slotPicker.mIdx])"
+          :key="sl.key"
+          type="button"
+          class="picker-slot-pill"
+          :class="{
+            'is-active': slotPicker.slotKey === sl.key,
+            'is-empty-slot': !(loadoutParty[slotPicker.mIdx].slots && loadoutParty[slotPicker.mIdx].slots[sl.key]),
+            'is-conflict-slot': loadoutParty[slotPicker.mIdx].slots && loadoutParty[slotPicker.mIdx].slots[sl.key] && isLoadoutSlotConflicted(loadoutParty[slotPicker.mIdx].slots[sl.key])
+          }"
+          @click="switchPickerSlot(sl)"
+        >
+          <span>{{ LSlot(sl.label) }}</span>
+          <span v-if="loadoutParty[slotPicker.mIdx].slots && loadoutParty[slotPicker.mIdx].slots[sl.key]" style="opacity:0.65;">·</span>
+        </button>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">
         <n-input
           ref="pickerSearchRef"
           v-model:value="slotPicker.keyword"
           size="small"
           clearable
-          :placeholder="t('bdPickerPlaceholder', '搜索装备名、英文、拼音首字母或词条效果（如：敏锐 / 暴击 / xjyj）...')"
+          :placeholder="t('bdPickerPlaceholder', '搜装备名 / 拼音(xjyj) / 词条效果...')"
           style="flex:1;min-width:200px;"
         >
           <template #prefix><l-icon name="Search" :size="14" /></template>
@@ -6374,7 +6511,7 @@
           :options="slotPickerActOptions"
         />
       </div>
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px;">
         <n-space :size="6" wrap>
           <n-button size="tiny" :type="slotPicker.onlyOwned ? 'primary' : 'default'" secondary @click="slotPicker.onlyOwned = !slotPicker.onlyOwned">
             {{ t('bdPickerOnlyOwned', '✓ 仅看已持有') }}
@@ -6390,6 +6527,13 @@
           </n-button>
         </n-space>
         <n-space :size="6" align="center">
+          <n-button
+            size="tiny"
+            :type="slotPicker.keepOpen ? 'warning' : 'default'"
+            secondary
+            :title="t('bdPickerKeepOpenTip', '开启后选完一件装备不关闭弹窗，并自动跳到下一个槽位，适合整套连配')"
+            @click="slotPicker.keepOpen = !slotPicker.keepOpen"
+          >{{ slotPicker.keepOpen ? t('bdPickerKeepOpenOn', '⏭ 连续配装: 开') : t('bdPickerKeepOpenOff', '⏭ 连续配装') }}</n-button>
           <span style="font-size:11.5px;color:var(--tx-muted);">{{ t('bdPickerCount', '共 {n} 件可选', { n: pickerFilteredItems.length }) }}</span>
           <n-button v-if="slotPicker.currentId" size="tiny" type="error" secondary @click="pickSlotItem('')">{{ t('bdSlotClearTitle', '清空此槽位') }}</n-button>
         </n-space>
@@ -6441,6 +6585,170 @@
       </div>
     </n-modal>
 
+    <!-- Focused Build Customizer Modal (No Inline Height Sprawl / Zero Auto-Dirty / Naive Controls) -->
+    <n-modal
+      v-model:show="bdCustomModal.open"
+      preset="card"
+      style="width: 580px; max-width: 95vw;"
+      :bordered="true"
+    >
+      <template #header>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-right:6px;">
+          <span style="font-size:14.5px;font-weight:700;color:var(--tx-title);">
+            {{ t('bdCustModalTitle', '定制角色构筑 · {name}', { name: LMemberName((loadoutParty[bdCustomModal.mIdx] && loadoutParty[bdCustomModal.mIdx].name) || '') }) }}
+          </span>
+          <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
+            <button
+              v-for="(hm, hIdx) in loadoutParty"
+              :key="hIdx"
+              type="button"
+              class="picker-slot-pill"
+              :class="{ 'is-active': bdCustomModal.mIdx === hIdx }"
+              @click="bdCustomModal.mIdx = hIdx"
+            >{{ LMemberName(hm.name) }}</button>
+          </div>
+        </div>
+      </template>
+
+      <div v-if="loadoutParty[bdCustomModal.mIdx] && activeBdCustomView" style="display:flex;flex-direction:column;gap:10px;max-height:min(68vh,560px);overflow-y:auto;padding-right:2px;">
+        <div class="bd-cust-two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <span class="ps-field-lbl">{{ t('bdCustNameLbl', '构筑名称 / 职业路线') }}</span>
+            <n-input
+              :value="activeBdCustomView.classSplit"
+              size="tiny"
+              :placeholder="t('bdCustNamePh', '例如：6剑咏 / 4术 / 2帕')"
+              @update:value="val => setMemberCustField(bdCustomModal.mIdx, 'classSplit', val)"
+            />
+          </div>
+          <div>
+            <span class="ps-field-lbl">{{ t('bdCustPrimaryLbl', '头皮/镜子/专长主属性 & 专长加点') }}</span>
+            <div style="display:flex;gap:6px;">
+              <n-select
+                :value="activeBdCustomView.primaryStat"
+                size="tiny"
+                :options="bdPrimaryStatOptions"
+                style="flex:1;"
+                @update:value="val => setMemberCustField(bdCustomModal.mIdx, 'primaryStat', val)"
+              />
+              <n-select
+                :value="activeBdCustomView.asiBonus"
+                size="tiny"
+                :options="bdAsiBonusOptions"
+                style="width:105px;"
+                @update:value="val => setMemberCustField(bdCustomModal.mIdx, 'asiBonus', Number(val) || 0)"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+            <span class="ps-field-lbl" style="margin-bottom:0;">{{ t('bdCustStatsHint', '开卡 6 维起点 (点击属性名设为主属性 · 终值自动含头皮/药水/镜子/专长)') }}</span>
+            <span style="font-size:10.5px;font-weight:600;" :style="getMemberStatMeta(bdCustomModal.mIdx).pbOk ? 'color:var(--tx-green);' : 'color:#f59e0b;'">
+              {{ getMemberStatMeta(bdCustomModal.mIdx).pbLabel }}
+            </span>
+          </div>
+          <div class="bd-stat-grid">
+            <div
+              v-for="sk in BD_STAT_KEYS"
+              :key="sk.key"
+              class="bd-stat-cell"
+              :class="{ 'is-primary': activeBdCustomView.primaryStat === sk.zh }"
+            >
+              <span class="bd-stat-lbl" :title="t('bdSetPrimaryTip', '点击设为主属性')" @click="setMemberCustField(bdCustomModal.mIdx, 'primaryStat', sk.zh)">
+                {{ LStatLabel(sk) }}{{ activeBdCustomView.primaryStat === sk.zh ? '★' : '' }}
+              </span>
+              <div class="bd-stat-step">
+                <button type="button" class="bd-stat-btn" :disabled="(activeBdCustomView.stats[sk.key] || 8) <= 8" @click="nudgeMemberStat(bdCustomModal.mIdx, sk.key, -1)">−</button>
+                <span class="bd-stat-val">{{ activeBdCustomView.stats[sk.key] }}</span>
+                <button type="button" class="bd-stat-btn" :disabled="(activeBdCustomView.stats[sk.key] || 8) >= 17" @click="nudgeMemberStat(bdCustomModal.mIdx, sk.key, 1)">+</button>
+              </div>
+              <span
+                class="bd-stat-fin"
+                :class="{ 'is-odd': activeBdCustomView.primaryStat === sk.zh && getMemberStatMeta(bdCustomModal.mIdx).finals[sk.key] >= 13 && getMemberStatMeta(bdCustomModal.mIdx).finals[sk.key] % 2 === 1 }"
+              >
+                {{ t('bdFinalWord', '终') }} {{ getMemberStatMeta(bdCustomModal.mIdx).finals[sk.key] }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="ps-field-lbl">{{ t('bdCustFeatsLbl', '专长方案（点击快捷增删或直接手改）') }}</span>
+          <n-input
+            :value="activeBdCustomView.feats"
+            size="tiny"
+            :placeholder="t('bdCustFeatsPh', '如：4级警觉 → 8级凶蛮打手 → 12级主属性+2')"
+            style="margin-bottom:5px;"
+            @update:value="val => setMemberCustField(bdCustomModal.mIdx, 'feats', val)"
+          />
+          <div class="bd-chip-row">
+            <button
+              v-for="ft in BD_QUICK_FEATS"
+              :key="ft"
+              type="button"
+              class="bd-pick-chip"
+              :class="{ 'is-on': isQuickFeatOn(activeBdCustomView.feats, ft) }"
+              @click="toggleMemberCustomFeat(bdCustomModal.mIdx, ft)"
+            >{{ LQuickFeat(ft) }}</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="ps-field-lbl">{{ t('bdCustElixirLbl', '常驻灵药') }}</span>
+          <n-input
+            :value="activeBdCustomView.elixir"
+            size="tiny"
+            :placeholder="t('bdCustElixirPh', '例如：嗜血灵药 / 山丘巨人力量灵药')"
+            style="margin-bottom:5px;"
+            @update:value="val => setMemberCustField(bdCustomModal.mIdx, 'elixir', val)"
+          />
+          <div class="bd-chip-row">
+            <button
+              v-for="elx in BD_QUICK_ELIXIRS"
+              :key="elx"
+              type="button"
+              class="bd-pick-chip"
+              :class="{ 'is-on': isQuickElixirOn(activeBdCustomView.elixir, elx) }"
+              @click="selectMemberCustomElixir(bdCustomModal.mIdx, elx)"
+            >{{ LQuickElixir(elx) }}</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="ps-field-lbl">{{ t('bdCustSkillsLbl', '团队技能分工（点选最多 5 项）') }}</span>
+          <div class="bd-chip-row">
+            <button
+              v-for="sk in BD_QUICK_SKILLS"
+              :key="sk"
+              type="button"
+              class="bd-pick-chip"
+              :class="{ 'is-on': isQuickSkillOn(activeBdCustomView.skills, sk) }"
+              @click="toggleMemberCustomSkill(bdCustomModal.mIdx, sk)"
+            >{{ LQuickSkill(sk) }}</button>
+          </div>
+        </div>
+      </div>
+
+      <template #footer>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;width:100%;">
+          <div>
+            <n-button
+              v-if="loadoutParty[bdCustomModal.mIdx] && getBuildById(loadoutParty[bdCustomModal.mIdx].buildId) && loadoutParty[bdCustomModal.mIdx].custom"
+              size="small"
+              secondary
+              @click="resetMemberCustom(bdCustomModal.mIdx)"
+            >{{ t('bdCustResetBtn', '恢复模板默认') }}</n-button>
+            <span v-else style="font-size:11.5px;color:var(--tx-muted);">
+              {{ t('bdCustCleanHint', '仅查看不修改不会更改模板徽章；修改后实时生效') }}
+            </span>
+          </div>
+          <n-button size="small" type="primary" @click="bdCustomModal.open = false">{{ t('bdCustDoneBtn', '完成') }}</n-button>
+        </div>
+      </template>
+    </n-modal>
+
     <!-- In-Place Item Detail Modal (Triggered by clicking gear in BD / Quests / Overview / Map / Inventory) -->
     <n-modal
       v-model:show="itemDetailModal.open"
@@ -6478,7 +6786,7 @@
       <div v-if="detailModalItem" style="display:flex;flex-direction:column;gap:10px;">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span class="ui-pill ui-pill-slot">{{ LAct(detailModalItem.act) }} · {{ LRegion(detailModalItem.region) }}</span>
+            <span class="ui-pill ui-pill-slot">{{ formatItemLocationLabel(detailModalItem) }}</span>
             <span v-if="detailModalItem.gp" class="ui-pill ui-pill-gp tabular notranslate" translate="no">{{ detailModalItem.gp }} gp</span>
           </div>
           <div>
@@ -6498,8 +6806,11 @@
 
         <div v-if="detailModalItem.vendors && detailModalItem.vendors.length > 0" class="meta-row" style="margin-bottom:0;align-items:center;">
           <span class="meta-k" style="background:rgba(212,167,84,0.14);color:var(--tx-gold-hi);border:1px solid rgba(212,167,84,0.34);margin-top:0;">{{ t('itemDetailVendorLabel', '商人') }}</span>
-          <div style="display:flex;flex-wrap:wrap;gap:5px;">
-            <span v-for="vd in detailModalItem.vendors" :key="vd.act + vd.vendor" class="ui-pill ui-pill-slot">{{ LAct(vd.act) }} · {{ LVendor(vd.vendor) }}</span>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
+            <span v-for="vd in detailModalItem.vendors" :key="vd.act + vd.vendor" style="display:inline-flex;align-items:center;gap:4px;">
+              <span class="ui-pill ui-pill-slot">{{ LAct(vd.act) }} · {{ LVendor(vd.vendor) }}</span>
+              <coord-badge v-if="getVendorCoords(vd)" kind="coord" :coords="getVendorCoords(vd)" :title="LVendor(vd.vendor)" :act="vd.act" :source="LVendor(vd.vendor)" />
+            </span>
           </div>
         </div>
 
@@ -7176,7 +7487,7 @@
       </div>
     </n-modal>
 
-    <n-back-top :right="isMobile ? 12 : 24" :bottom="isMobile ? 16 : 28" />
+    <n-back-top :right="isMobile ? 8 : 10" :bottom="isMobile ? 12 : 16" />
     <!-- Shared Floating Spell Detail Popover (0 per-row component overhead) -->
     <div v-if="spellTip.visible" class="spell-floating-pop" :style="{ left: spellTip.x + 'px', top: spellTip.y + 'px' }">
       <div class="spell-pop-hd">
@@ -7561,8 +7872,18 @@
   }
   syncThemeDom(isLightTheme.value);
   function toggleTheme() {
+    document.documentElement.classList.add("theme-switching");
     isLightTheme.value = !isLightTheme.value;
     syncThemeDom(isLightTheme.value);
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.documentElement.classList.remove("theme-switching");
+        });
+      });
+    } else {
+      document.documentElement.classList.remove("theme-switching");
+    }
   }
 
   const I18N_EN = window.__BG3_I18N_EN__ || {
@@ -7729,7 +8050,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "2.10.10";
+  const APP_FALLBACK_VERSION = "3.0.0";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -8669,6 +8990,35 @@
       }
 
       const isMobile = ref(typeof window !== "undefined" ? window.innerWidth <= 768 : false);
+      const isCompactViewport = ref(typeof window !== "undefined" ? window.innerWidth < 1200 : false);
+      const compactHeader = ref((() => {
+        try { return localStorage.getItem("bg3_workbench_compact_header_v1") === "1"; } catch { return false; }
+      })());
+      function toggleCompactHeader() {
+        compactHeader.value = !compactHeader.value;
+        try { localStorage.setItem("bg3_workbench_compact_header_v1", compactHeader.value ? "1" : "0"); } catch {}
+      }
+      const bdPresetsOpen = ref((() => {
+        try { return localStorage.getItem("bg3_bd_presets_open_v1") !== "0"; } catch { return true; }
+      })());
+      function toggleBdPresetsOpen() {
+        bdPresetsOpen.value = !bdPresetsOpen.value;
+        try { localStorage.setItem("bg3_bd_presets_open_v1", bdPresetsOpen.value ? "1" : "0"); } catch {}
+      }
+      const headerToolsDropdownOptions = computed(() => {
+        const opts = [];
+        if (isLive.value) {
+          opts.push({ key: "reparse", label: t("reparse", "重解析"), disabled: !currentSave.value });
+        }
+        opts.push({ key: "exportReport", label: t("exportReport", "导出纯净战报") });
+        opts.push({ key: "exportDiag", label: t("exportDiag", "导出诊断包") });
+        return opts;
+      });
+      function onSelectHeaderTool(key) {
+        if (key === "reparse") { forceReparse(); return; }
+        if (key === "exportReport") { exportCleanHtmlReport(); return; }
+        if (key === "exportDiag") { exportDiagnosticBundle(); }
+      }
       const isLive = ref(false);
       const isLocalBrowserSave = ref(false);
       const isDemoMode = ref(false);
@@ -8680,6 +9030,8 @@
       const localLsvFileRef = ref(null);
       const wasmLoading = ref(false);
       const wasmProgressText = ref("");
+      const wasmCurrentPhase = ref("");
+      const wasmTimeoutNotice = reactive({ active: false, phase: "", elapsedSec: 28, fileName: "", errorDetail: "" });
       const dragOverlayActive = ref(false);
       const showSavePathHelper = ref(false);
       const savePathsList = [
@@ -8691,6 +9043,11 @@
       let wasmWorker = null;
       let wasmJobSeq = 0;
       const wasmPendingJobs = new Map();
+      let wasmRuntimeReady = false;
+      let wasmInitTimer = null;
+      let wasmInitStartedAt = 0;
+      let wasmTimeoutMsOverride = 0;
+      let lastWasmRetryFn = null;
       let dragDepth = 0;
       let profileHydrated = false;
       let profileSaveTimer = null;
@@ -8920,6 +9277,8 @@
         if (ann && ann.releaseUrl && /^https:\/\/github\.com\//i.test(ann.releaseUrl)) return ann.releaseUrl;
         return githubRepoUrl.value + "/releases";
       });
+      const cnbRepoUrl = "https://cnb.cool/dev-null-sec/bg3-save-workbench";
+      const cnbReleasesUrl = cnbRepoUrl + "/-/releases";
       function markCurrentVersionSeen() {
         seenVersion.value = localVersion.value;
         try { localStorage.setItem(LS_SEEN_VER_KEY, localVersion.value); } catch {}
@@ -9880,7 +10239,7 @@
       }
 
       function getPartyFixedEquipGrid(ownerName) {
-        const items = getPartyNotableItems(ownerName);
+        const items = getPartyNotableItems(ownerName).filter(it => it.equipSlotKey !== "instrument" && !/^(乐器|Instrument)$/i.test(String(it.equipSlot || "").trim()));
         const bySlot = new Map();
         const extra = [];
         for (const it of items) {
@@ -9916,18 +10275,6 @@
           }
           return { ...s, item: direct, isGhost: false };
         });
-        if (bySlot.has("instrument")) {
-          const inst = bySlot.get("instrument");
-          rows.push({
-            slotKey: "instrument",
-            zh: "乐器",
-            en: "Instrument",
-            shortZh: "乐",
-            shortEn: "IN",
-            item: inst,
-            isGhost: false
-          });
-        }
         return rows;
       }
 
@@ -9938,12 +10285,47 @@
         return LItemName(it);
       }
 
-      function getPartyEquipIconStyle(it) {
+      function getFallbackSprByItem(it) {
         if (!it) return null;
-        if (Array.isArray(it.spr) && it.spr.length >= 2) return getIconStyle(it, 24);
-        const cat = findCatalogItemByKey(it.stats || it.zh);
-        if (cat && Array.isArray(cat.spr) && cat.spr.length >= 2) return getIconStyle(cat, 24);
+        const st = String(it.stats || "");
+        const nm = String(it.zh || "");
+        if (/Lyre/i.test(st) || /里拉琴/.test(nm)) return [23, 14];
+        if (/(Lute|Drum|Flute|Violin|Instrument)/i.test(st) || /鲁特琴|长笛|小提琴|手鼓/.test(nm)) return [8, 16];
+        if (/^ARM_StuddedLeather/i.test(st)) return [5, 17];
+        if (/^ARM_(Hide|Leather)/i.test(st) || /兽皮甲|皮甲/.test(nm)) return [3, 1];
+        if (/^ARM_(Robe|Cloth|Padded)/i.test(st)) return [14, 0];
         return null;
+      }
+
+      function inferFallbackSlotFromItem(it) {
+        if (!it) return "";
+        if (it.equipSlot) return it.equipSlot;
+        const st = String(it.stats || "");
+        const nm = String(it.zh || "");
+        if (/Lyre|Lute|Drum|Flute|Violin|Instrument/i.test(st) || /里拉琴|鲁特琴|长笛|小提琴|手鼓/.test(nm)) return "乐器";
+        if (/^ARM_/.test(st)) return "护甲/服装";
+        if (/^WPN_/.test(st)) return "近战武器";
+        return "";
+      }
+
+      function resolveOwnedItemIconStyle(it, sizePx = 28) {
+        if (!it) return null;
+        if (it._cat && Array.isArray(it._cat.spr) && it._cat.spr.length >= 2) return getIconStyle(it._cat, sizePx);
+        if (Array.isArray(it.spr) && it.spr.length >= 2) return getIconStyle(it, sizePx);
+        const cat = findCatalogItemByKey(it.stats || it.zh);
+        if (cat && Array.isArray(cat.spr) && cat.spr.length >= 2) return getIconStyle(cat, sizePx);
+        const fbSpr = getFallbackSprByItem(it);
+        if (fbSpr) return getIconStyle({ spr: fbSpr }, sizePx);
+        return null;
+      }
+
+      function getOwnedItemFallbackLabel(it) {
+        const slot = (it && it._cat && it._cat.slot) || inferFallbackSlotFromItem(it) || "装备";
+        return String(LSlot(slot) || "装备").slice(0, 2);
+      }
+
+      function getPartyEquipIconStyle(it) {
+        return resolveOwnedItemIconStyle(it, 22);
       }
 
       function getEquipSlotBadge(it) {
@@ -11059,6 +11441,38 @@
         itemDetailModal.open = false;
         jumpToItem(it.zh || it.en || it.id);
       }
+      function formatItemLocationLabel(it) {
+        if (!it) return "";
+        const act = LAct(it.act) || "";
+        const reg = LRegion(it.region) || "";
+        if (!reg) return act;
+        if (!act || reg.startsWith(act)) return reg;
+        return `${act} · ${reg}`;
+      }
+      const vendorCoordsMap = computed(() => {
+        const m = new Map();
+        const items = effectiveCatalog.value || [];
+        items.forEach(it => {
+          if (!it.coords || !Array.isArray(it.vendors) || it.vendors.length !== 1) return;
+          const vd = it.vendors[0];
+          if (!vd || !vd.vendor) return;
+          const exactKey = `${vd.act || it.act || ""}|${vd.vendor}`;
+          if (!m.has(exactKey)) m.set(exactKey, it.coords);
+        });
+        items.forEach(it => {
+          if (!it.coords || !Array.isArray(it.vendors) || it.vendors.length <= 1) return;
+          it.vendors.forEach(vd => {
+            if (!vd || !vd.vendor || (vd.act && it.act && vd.act !== it.act)) return;
+            const exactKey = `${vd.act || it.act || ""}|${vd.vendor}`;
+            if (!m.has(exactKey)) m.set(exactKey, it.coords);
+          });
+        });
+        return m;
+      });
+      function getVendorCoords(vd) {
+        if (!vd || !vd.vendor) return "";
+        return vendorCoordsMap.value.get(`${vd.act || ""}|${vd.vendor}`) || "";
+      }
 
       const evaluatedGates = computed(() => {
         const d = currentSave.value;
@@ -11894,6 +12308,42 @@
         }
       }
 
+      function clearWasmInitTimer() {
+        if (wasmInitTimer) {
+          clearTimeout(wasmInitTimer);
+          wasmInitTimer = null;
+        }
+      }
+
+      function getWasmInitTimeoutMs() {
+        if (wasmTimeoutMsOverride > 0) return wasmTimeoutMsOverride;
+        if (location.hostname === "127.0.0.1" || location.hostname === "localhost") {
+          const qs = Number(new URLSearchParams(location.search).get("wasmTimeoutMs") || 0);
+          if (qs > 0) return qs;
+        }
+        return 28000;
+      }
+
+      function abortHungWasmInit(elapsedMs) {
+        clearWasmInitTimer();
+        const phase = wasmCurrentPhase.value || "init_runtime";
+        if (wasmWorker) {
+          try { wasmWorker.terminate(); } catch {}
+          wasmWorker = null;
+        }
+        wasmRuntimeReady = false;
+        const sec = Math.max(1, Math.round(elapsedMs / 1000));
+        wasmTimeoutNotice.active = true;
+        wasmTimeoutNotice.phase = phase;
+        wasmTimeoutNotice.elapsedSec = sec;
+        wasmTimeoutNotice.errorDetail = `timeout:${phase}:${sec}s`;
+        const err = new Error(t("wasmTimeoutShortErr", "下载 GitHub 解析引擎超时（{sec} 秒），请检查网络代理、换用 Chrome/Edge 或改用本地压缩包。", { sec }));
+        err.isWasmTimeout = true;
+        const pending = Array.from(wasmPendingJobs.values());
+        wasmPendingJobs.clear();
+        for (const job of pending) job.reject(err);
+      }
+
       function ensureWasmWorker() {
         if (wasmWorker) return wasmWorker;
         if (location.protocol === "file:") {
@@ -11901,15 +12351,28 @@
         }
         const workerUrl = "wasm/worker.js?v=" + encodeURIComponent(localVersion.value || APP_FALLBACK_VERSION);
         wasmWorker = new Worker(workerUrl, { type: "module" });
+        wasmRuntimeReady = false;
         wasmWorker.onmessage = (e) => {
           const d = e.data || {};
           if (d.type === "progress") {
+            wasmCurrentPhase.value = d.phase || wasmCurrentPhase.value;
             if (d.phase === "init_runtime") wasmProgressText.value = t("wasmPhaseRuntime", "正在加载浏览器解析引擎（首次约需几秒，后续秒开）...");
             else if (d.phase === "init_dict") wasmProgressText.value = t("wasmPhaseDict", "正在加载 2,600+ 装备与剧情数据库...");
-            else if (d.phase === "parsing") wasmProgressText.value = t("wasmPhaseParsing", "正在本地解包并体检存档数据...");
+            else if (d.phase === "parsing") {
+              wasmRuntimeReady = true;
+              clearWasmInitTimer();
+              wasmProgressText.value = t("wasmPhaseParsing", "正在本地解包并体检存档数据...");
+            }
+            return;
+          }
+          if (d.type === "ready") {
+            wasmRuntimeReady = true;
+            clearWasmInitTimer();
             return;
           }
           if (d.type === "result" && d.id != null) {
+            wasmRuntimeReady = true;
+            clearWasmInitTimer();
             const job = wasmPendingJobs.get(d.id);
             if (job) {
               wasmPendingJobs.delete(d.id);
@@ -11918,6 +12381,8 @@
           }
         };
         wasmWorker.onerror = (err) => {
+          clearWasmInitTimer();
+          wasmRuntimeReady = false;
           console.error("[WASM Worker Error]", err);
           const pending = Array.from(wasmPendingJobs.values());
           wasmPendingJobs.clear();
@@ -11949,6 +12414,14 @@
       async function runWasmParseBuffer(buf, fname, lastModifiedMs = 0) {
         const worker = ensureWasmWorker();
         const id = ++wasmJobSeq;
+        if (!wasmRuntimeReady && !wasmInitTimer) {
+          wasmCurrentPhase.value = "init_runtime";
+          wasmInitStartedAt = Date.now();
+          const limitMs = getWasmInitTimeoutMs();
+          wasmInitTimer = setTimeout(() => {
+            if (!wasmRuntimeReady) abortHungWasmInit(Date.now() - wasmInitStartedAt);
+          }, limitMs);
+        }
         const res = await new Promise((resolve, reject) => {
           wasmPendingJobs.set(id, { resolve, reject });
           worker.postMessage({
@@ -11966,10 +12439,22 @@
         return res;
       }
 
+      async function retryLastWasmLoad() {
+        wasmTimeoutNotice.active = false;
+        wasmTimeoutMsOverride = 28000;
+        if (typeof lastWasmRetryFn === "function") {
+          await lastWasmRetryFn();
+        } else {
+          triggerLocalLsvPicker();
+        }
+      }
+
       async function fetchAndParseLiveSaveViaWasm(lsvPath, opts = {}) {
         const showLoading = !(opts && opts.showLoading === false);
         const fname = String(lsvPath || "").split(/[\\/]/).pop() || "save.lsv";
+        lastWasmRetryFn = () => fetchAndParseLiveSaveViaWasm(lsvPath, opts);
         if (showLoading) {
+          wasmTimeoutNotice.active = false;
           wasmLoading.value = true;
           wasmProgressText.value = t("wasmPhaseReading", "正在读取本地文件「{name}」...", { name: fname });
         }
@@ -12012,6 +12497,9 @@
           }
           return;
         }
+        lastWasmRetryFn = () => parseLocalLsvFile(file);
+        wasmTimeoutNotice.active = false;
+        wasmTimeoutNotice.fileName = fname;
         wasmLoading.value = true;
         wasmProgressText.value = t("wasmPhaseReading", "正在读取本地文件「{name}」...", { name: fname });
         try {
@@ -12040,6 +12528,7 @@
           isDiagReplay.value = false;
           diagReplayMeta.value = null;
           lastDiagError.value = "";
+          wasmTimeoutNotice.active = false;
           isDemoMode.value = false;
           isLocalBrowserSave.value = true;
           pendingNewSave.value = null;
@@ -12054,8 +12543,13 @@
           message.success(t("toastWasmParsed", "已直读本地存档「{name}」（纯本地处理，耗时 {sec}s）", { name: parsed.saveName || fname, sec: secStr }), { duration: 3500 });
         } catch (err) {
           const msg = (err && err.message) ? err.message : String(err);
-          lastDiagError.value = t("errParseFailed", "解析存档失败") + ": " + msg;
-          message.error(t("toastParseErr", "解析存档失败: " + msg, { err: msg }), { duration: 5000 });
+          if (err && err.isWasmTimeout) {
+            lastDiagError.value = "";
+            message.warning(msg, { duration: 5000 });
+          } else {
+            lastDiagError.value = t("errParseFailed", "解析存档失败") + ": " + msg;
+            message.error(t("toastParseErr", "解析存档失败: " + msg, { err: msg }), { duration: 5000 });
+          }
         } finally {
           wasmLoading.value = false;
           wasmProgressText.value = "";
@@ -12738,8 +13232,31 @@
 
       // === Visual Equipment Picker Modal ===
       const pickerSearchRef = ref(null);
+      const bdCustomModal = reactive({ open: false, mIdx: 0 });
+      const bdManageDropdownOptions = computed(() => {
+        const opts = [];
+        if (currentSave.value) {
+          opts.push({ key: "syncNames", label: t("bdSyncNames", "仅同步角色名") });
+        }
+        opts.push({ key: "mechanics", label: t("mechQuickBtn", "机制速查") });
+        opts.push({ key: "exportJson", label: t("bdExport", "导出配装") });
+        opts.push({ key: "importJson", label: t("bdImport", "导入配装") });
+        opts.push({ type: "divider", key: "d1" });
+        opts.push({ key: "clearAll", label: t("bdClear", "清空配装") });
+        return opts;
+      });
+      function onSelectBdManageAction(key) {
+        if (key === "syncNames") { syncPartyNamesToLoadout(); return; }
+        if (key === "mechanics") { openMechanicsModal("matrices"); return; }
+        if (key === "exportJson") { exportLoadoutJson(); return; }
+        if (key === "importJson") { triggerImportLoadout(); return; }
+        if (key === "clearAll") { clearLoadout(); }
+      }
+      const bdPrimaryStatOptions = computed(() => BD_STAT_KEYS.map(sk => ({ label: LStatLabel(sk), value: sk.zh })));
+      const bdAsiBonusOptions = computed(() => [0, 1, 2, 3, 4].map(n => ({ label: `+${n} ${t("bdAsiWord", "属性")}`, value: n })));
       const slotPicker = reactive({
         open: false,
+        keepOpen: false,
         mIdx: 0,
         memberName: "",
         slotKey: "head",
@@ -12841,6 +13358,33 @@
         });
       }
 
+      function switchPickerSlot(sl) {
+        const m = loadoutParty[slotPicker.mIdx];
+        if (!m || !sl) return;
+        slotPicker.slotKey = sl.key;
+        slotPicker.slotLabel = sl.label;
+        slotPicker.catSlot = sl.catSlot;
+        slotPicker.currentId = (m.slots && m.slots[sl.key]) || "";
+        slotPicker.keyword = "";
+        const b = getBuildById(m.buildId);
+        const bKey = BUILD_SLOT_MAP[sl.key];
+        const stageLimit = STAGE_LIMIT_MAP[loadoutStage.value] || 4;
+        const recs = [];
+        if (b && b.stages) {
+          ["Act 1", "Act 1.5", "Act 2", "Act 3"].forEach(st => {
+            if ((STAGE_LIMIT_MAP[st] || 99) <= stageLimit) {
+              toArr((b.stages[st] || {})[bKey]).forEach(id => recs.push(id));
+            }
+          });
+        }
+        slotPicker.hasBdRec = recs.length > 0;
+        nextTick(() => {
+          if (pickerSearchRef.value && typeof pickerSearchRef.value.focus === "function") {
+            pickerSearchRef.value.focus();
+          }
+        });
+      }
+
       function pickSlotItem(itemId) {
         const m = loadoutParty[slotPicker.mIdx];
         if (!m) return;
@@ -12865,6 +13409,22 @@
         }
         syncMemberActiveStage(m, true);
         persistLoadout();
+        if (slotPicker.keepOpen && itemId) {
+          const pickedCat = plannerById.value.get(itemId);
+          const pickedName = pickedCat ? LItemName(pickedCat) : itemId;
+          const visibleSlots = getVisibleMemberSlots(m);
+          const curIdx = visibleSlots.findIndex(s => s.key === slotPicker.slotKey);
+          const nextEmpty = visibleSlots.slice(curIdx + 1).find(s => !(m.slots && m.slots[s.key]));
+          const nextSlot = nextEmpty || (curIdx >= 0 && curIdx + 1 < visibleSlots.length ? visibleSlots[curIdx + 1] : null);
+          if (nextSlot) {
+            message.success(t("toastPickedNextSlot", "✓ 已选「{item}」，已切换至 {next}", { item: pickedName, next: LSlot(nextSlot.label) }));
+            switchPickerSlot(nextSlot);
+          } else {
+            slotPicker.currentId = itemId;
+            message.success(t("toastPickedDone", "✓ 已装备「{item}」", { item: pickedName }));
+          }
+          return;
+        }
         slotPicker.open = false;
       }
 
@@ -13028,8 +13588,9 @@
         m.buildId = buildId || "";
         m.custom = null;
         if (buildId === CUSTOM_BUILD_ID) {
-          bdCustOpen[mIdx] = true;
           ensureMemberCustom(mIdx);
+          bdCustomModal.mIdx = mIdx;
+          bdCustomModal.open = true;
           if (!m.stageSlots || typeof m.stageSlots !== "object") m.stageSlots = {};
           if (!m.customStages || typeof m.customStages !== "object") m.customStages = {};
           LOADOUT_STAGE_LIST.forEach(st => {
@@ -13416,7 +13977,7 @@
         return bestZh;
       }
 
-      function ensureMemberCustom(mIdx) {
+      function buildMemberCustomSnapshot(mIdx) {
         const m = loadoutParty[mIdx];
         if (!m) return null;
         if (m.custom && m.custom.stats) return m.custom;
@@ -13427,7 +13988,7 @@
         const primaryStat = inferPrimaryZhFromStats(rawB, stats);
         const baseFeats = (perm && perm.feats) || (lb && lb.feats) || "";
         const hasAsi = /\+2|主属性/.test(baseFeats);
-        m.custom = {
+        return {
           classSplit: lb ? lb.name : t("bdCustomDefaultSplit", "自定义 12 级构筑"),
           primaryStat,
           asiBonus: hasAsi ? 2 : 0,
@@ -13436,16 +13997,37 @@
           elixir: lb ? (lb.elixir || "") : "",
           skills: (lb && lb.buildGuide && Array.isArray(lb.buildGuide.skills)) ? lb.buildGuide.skills.slice(0, 4) : []
         };
+      }
+
+      const activeBdCustomView = computed(() => {
+        const m = loadoutParty[bdCustomModal.mIdx];
+        if (!m) return null;
+        return (m.custom && m.custom.stats) ? m.custom : buildMemberCustomSnapshot(bdCustomModal.mIdx);
+      });
+
+      function ensureMemberCustom(mIdx) {
+        const m = loadoutParty[mIdx];
+        if (!m) return null;
+        if (m.custom && m.custom.stats) return m.custom;
+        m.custom = buildMemberCustomSnapshot(mIdx);
         return m.custom;
       }
 
-      function toggleMemberCustomDrawer(mIdx) {
-        const m = loadoutParty[mIdx];
-        if (!m) return;
-        if (!m.buildId) m.buildId = CUSTOM_BUILD_ID;
-        ensureMemberCustom(mIdx);
-        bdCustOpen[mIdx] = !bdCustOpen[mIdx];
+      function setMemberCustField(mIdx, field, val) {
+        const c = ensureMemberCustom(mIdx);
+        if (!c) return;
+        c[field] = val;
         persistLoadout();
+      }
+
+      function openMemberCustomModal(mIdx) {
+        if (!loadoutParty[mIdx]) return;
+        bdCustomModal.mIdx = mIdx;
+        bdCustomModal.open = true;
+      }
+
+      function toggleMemberCustomDrawer(mIdx) {
+        openMemberCustomModal(mIdx);
       }
 
       function resetMemberCustom(mIdx) {
@@ -13511,17 +14093,29 @@
 
       function isQuickSkillOn(skillsArr, skZh) {
         const arr = Array.isArray(skillsArr) ? skillsArr : [];
-        if (arr.includes(skZh)) return true;
+        const baseZh = String(skZh || "").replace(/[（(].*?[）)]/g, "").trim();
         const enSk = (I18N_EN.enums && I18N_EN.enums.bdQuickSkills && I18N_EN.enums.bdQuickSkills[skZh]) || "";
-        return !!(enSk && arr.includes(enSk));
+        const baseEn = String(enSk || "").replace(/\s*\(.*?\)\s*/g, "").trim().toLowerCase();
+        return arr.some(x => {
+          const s = String(x || "");
+          if (s === skZh || (enSk && s === enSk)) return true;
+          if (baseZh && s.startsWith(baseZh)) return true;
+          if (baseEn && s.toLowerCase().includes(baseEn)) return true;
+          return false;
+        });
       }
 
       function toggleMemberCustomSkill(mIdx, skZh) {
         const c = ensureMemberCustom(mIdx);
         if (!c) return;
         if (!Array.isArray(c.skills)) c.skills = [];
+        const baseZh = String(skZh || "").replace(/[（(].*?[）)]/g, "").trim();
         const enSk = (I18N_EN.enums && I18N_EN.enums.bdQuickSkills && I18N_EN.enums.bdQuickSkills[skZh]) || "";
-        const idx = c.skills.findIndex(x => x === skZh || (enSk && x === enSk));
+        const baseEn = String(enSk || "").replace(/\s*\(.*?\)\s*/g, "").trim().toLowerCase();
+        const idx = c.skills.findIndex(x => {
+          const s = String(x || "");
+          return s === skZh || (enSk && s === enSk) || (baseZh && s.startsWith(baseZh)) || (baseEn && s.toLowerCase().includes(baseEn));
+        });
         if (idx >= 0) c.skills.splice(idx, 1);
         else if (c.skills.length < 5) c.skills.push(skZh);
         persistLoadout();
@@ -15357,7 +15951,13 @@
             isDiagReplay: isDiagReplay.value,
             isMobile: isMobile.value,
             activeTab: activeTab.value,
-            lastDiagError: lastDiagError.value || serverSavesErr || "",
+            lastDiagError: lastDiagError.value || serverSavesErr || wasmTimeoutNotice.errorDetail || "",
+            wasmDiag: {
+              phase: wasmCurrentPhase.value || "",
+              timedOut: !!wasmTimeoutNotice.active,
+              timeoutElapsedSec: wasmTimeoutNotice.elapsedSec || 0,
+              userAgent: (typeof navigator !== "undefined" && navigator.userAgent) ? navigator.userAgent : ""
+            },
             savesCount: serverSavesCount,
             protocol: location.protocol,
             host: location.host
@@ -15489,6 +16089,7 @@
 
       function onViewportResize() {
         isMobile.value = window.innerWidth <= 768;
+        isCompactViewport.value = window.innerWidth < 1200;
       }
 
       // ===== Achievements Auto-Evaluation Engine =====
@@ -16824,8 +17425,8 @@
         lang, setLang, toggleLang, langDropdownOptions, onSelectLang, t, LAct, LSlot, LRarity, LRegion, LTag, getTagTone, LVendor, LClass, LClassCombo, LOwner, LElixir, LPermaStatus, LItemName, LItemMeta, LSpell, LMap, LRouteTag, LSaveType, LMemberName, DEFAULT_MEMBER_EN,
         LQuestGuide, LQuestDisplay, LPermaBonus, LMilestone, LBossTip, LFatalChoice, LGate, LTeamPreset, LPermaMeta, LBuild, LStoryComp, LStoryNight, LCompThresh, LApprovalTier, LRomanceLabel, LActiveCamp, LCampSlot, LAchTrack, LAchStep, LAchAudit, LAchChall, LMat, LTieflingRow, LEvidence,
         isLightTheme, toggleTheme,
-        isMobile, isDemoMode, isLocalBrowserSave, hasStaticDemo, toggleStaticSaveMode,
-        localLsvFileRef, wasmLoading, wasmProgressText, dragOverlayActive, showSavePathHelper, savePathsList,
+        isMobile, isCompactViewport, compactHeader, toggleCompactHeader, bdPresetsOpen, toggleBdPresetsOpen, headerToolsDropdownOptions, onSelectHeaderTool, isDemoMode, isLocalBrowserSave, hasStaticDemo, toggleStaticSaveMode,
+        localLsvFileRef, wasmLoading, wasmProgressText, wasmTimeoutNotice, retryLastWasmLoad, dragOverlayActive, showSavePathHelper, savePathsList,
         copySavePath, triggerLocalLsvPicker, onSelectLocalLsvFile,
         isDiagReplay, diagReplayMeta, lastDiagError, importDiagFileRef,
         exportDiagnosticBundle, triggerImportDiag, onImportDiagFile, exitDiagReplay,
@@ -16833,20 +17434,20 @@
         catalog, catalogViewMode, showExtraMeta, filterBdOnly, loadoutDemandIds, spellTip, isLive, loadingSave, forceLoading, saves, selectedSavePath, currentSave, thumbUrl,
         manualChecks, activeTab, navBackStack, activeJumpBanner, canNavBack, navBackTabLabel,
         switchTab, goBackNav, dismissJumpBanner, jumpToMilestones,
-        itemDetailModal, detailModalItem, openItemDetail, jumpFromDetailToCatalog,
+        itemDetailModal, detailModalItem, openItemDetail, jumpFromDetailToCatalog, formatItemLocationLabel, getVendorCoords, resolveOwnedItemIconStyle, getOwnedItemFallbackLabel,
         activeAct, filterRegion, filterTag, filterTier, filterSlot,
         filterOwn, filterKeyword, expandedRegions, expandedVendors, allExpanded, importFileRef, importLoadoutFileRef,
         loadoutParty, loadoutStage, bdSheetOpen, tierGuideOpen, permaCalcMode, permaPlan,
         bdGuideModal, openBdGuideModal, activeBdGuideBuild, activeBdGuidePerm, getBuildStageSlotItems, getEmptySlotReason, copyBuildGuideText, exportBuildInfographicPng, exportPartyInfographicPng,
         posterPreviewCanvasRef, posterStudio, openPosterStudio, onPosterModeSwitch, schedulePosterPreview, downloadPosterPng, copyPosterPng,
-        CUSTOM_BUILD_ID, BD_STAT_KEYS, BD_QUICK_FEATS, BD_QUICK_ELIXIRS, BD_QUICK_SKILLS, bdCustOpen, LStatLabel, LQuickFeat, LQuickElixir, LQuickSkill,
-        toggleMemberCustomDrawer, resetMemberCustom, nudgeMemberStat, isQuickFeatOn, toggleMemberCustomFeat, isQuickElixirOn, selectMemberCustomElixir, isQuickSkillOn, toggleMemberCustomSkill, getMemberStatMeta, getMemberDisplaySpec, fillPartyFromOwnedInventory,
+        CUSTOM_BUILD_ID, BD_STAT_KEYS, BD_QUICK_FEATS, BD_QUICK_ELIXIRS, BD_QUICK_SKILLS, bdCustOpen, bdCustomModal, activeBdCustomView, bdPrimaryStatOptions, bdAsiBonusOptions, bdManageDropdownOptions, onSelectBdManageAction, LStatLabel, LQuickFeat, LQuickElixir, LQuickSkill,
+        openMemberCustomModal, setMemberCustField, toggleMemberCustomDrawer, resetMemberCustom, nudgeMemberStat, isQuickFeatOn, toggleMemberCustomFeat, isQuickElixirOn, selectMemberCustomElixir, isQuickSkillOn, toggleMemberCustomSkill, getMemberStatMeta, getMemberDisplaySpec, fillPartyFromOwnedInventory,
         buildsDb, teamPresetsList, buildSelectOptions, playableParty, getBuildById, getCatalogItem, getMemberPermSpec,
         setPermaSingleOwner, togglePermaMirror, togglePermaBoooal, persistPermaPlan,
         selectMemberBuild, onLoadoutStageChange, applyTeamPreset, autoMatchPartyBuilds,
         loadoutConflicts, loadoutSummary,
         isLoadoutSlotConflicted, loadoutItemStatus, getSlotFallbackOption, swapMemberSlot, clearMemberSlot, applyConflictSuggestion, autoResolveAllConflicts,
-        pickerSearchRef, slotPicker, slotPickerActOptions, openSlotPicker, pickSlotItem, pickerFilteredItems,
+        pickerSearchRef, slotPicker, slotPickerActOptions, openSlotPicker, switchPickerSlot, pickSlotItem, pickerFilteredItems,
         permaAllocationList, bdMissingChecklist, jumpToCatalogBdMissing,
         persistLoadout, syncPartyNamesToLoadout, applyBuildPresetToLoadout, clearLoadout, exportLoadoutJson, triggerImportLoadout, onImportLoadoutFile, exportCleanHtmlReport,
         questGuidesDb, questFilter, questActFilter, questActOptions, questSearch, showQuestTech, expandedQuestSteps, toggleQuestSteps,
@@ -16868,7 +17469,7 @@
         msSubView, msPermaAct, msPermaOnlyTodo, msSpecialAct, msSpecialOnlyTodo, msNodeAct, msBossAct, msFatalAct, msMatAct,
         msPermaStats, filteredPermaBonuses, msSpecialList, msSpecialStats, filteredSpecialItems, matchingSpecialItemsForSearch, jumpToSpecialItems, LSpecialItem, msNodeStats, filteredMilestonesByAct,
         filteredMaterialsIron, filteredMaterialsTadpole, isTadpoleWorldMatch, isMouldOwned, msMatStats, msAllBossTips, filteredBossTips, selectedBossId, activeBossIndex, activeBossTip, groupedBossTips, stepBossTip, getBossDangerTone, splitTacticSteps, msAllFatalChoices, filteredFatalChoices,
-        localVersion, localVersionMeta, updateState, showWhatsNewBanner, activeAnnouncement, githubRepoUrl, githubReleasesUrl,
+        localVersion, localVersionMeta, updateState, showWhatsNewBanner, activeAnnouncement, githubRepoUrl, githubReleasesUrl, cnbRepoUrl, cnbReleasesUrl,
         updateProgressLabel, updateProgressSizeText,
         openUpdateModal, closeUpdateModal, dismissUpdateBanner, markCurrentVersionSeen,
         checkForUpdates, applyOnlineUpdate, reloadAfterUpdate,

@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v2.10.10-C9A45C?style=flat-square" alt="Release v2.10.10" />
+    <img src="https://img.shields.io/badge/Release-v3.0.0-C9A45C?style=flat-square" alt="Release v3.0.0" />
   </a>
   <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
@@ -29,15 +29,20 @@
 </p>
 
 <p>
-  <a href="https://dev-null-sec.github.io/bg3-save-workbench/"><strong>🌐 Launch Web App (Mac / Linux / Steam Deck Drop-In)</strong></a>
+  <a href="https://dev-null-sec.github.io/bg3-save-workbench/"><strong>🌐 Online Web App</strong></a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest"><strong>💻 GitHub Releases</strong></a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="https://cnb.cool/dev-null-sec/bg3-save-workbench/-/releases"><strong>🇨🇳 CNB Mirror (CN)</strong></a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="https://www.nexusmods.com/baldursgate3/mods/27175"><strong>🧩 Nexus Mods</strong></a>
+</p>
+<p>
+  <a href="#-screenshots">📸 Screenshots</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest"><strong>💻 GitHub Release (Windows)</strong></a>
+  <a href="#-quick-start">🚀 Quick Start</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://www.nexusmods.com/baldursgate3/mods/27175"><strong>🧩 Nexus Mods Page</strong></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#-screenshots"><strong>📸 Screenshots</strong></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#-quick-start"><strong>🚀 Quick Start</strong></a>
+  <a href="#-faq">❓ FAQ</a>
 </p>
 
 </div>
@@ -123,7 +128,9 @@ Wikis and community guides are invaluable for looking up full game mechanics; du
    ```powershell
    winget install Microsoft.DotNet.Runtime.8
    ```
-2. **Download & Launch (Standalone Tool — Do NOT install via Vortex / BG3MM)**: Download `bg3-save-workbench-vX.Y.Z-win.zip` via **[GitHub Latest Release](https://github.com/dev-null-sec/bg3-save-workbench/releases/latest)** or **[Nexus Mods (#27175 · Manual Download)](https://www.nexusmods.com/baldursgate3/mods/27175)**, extract it anywhere outside BG3's `Mods` folder, and double-click **`Launch_BG3_Save_Companion.bat`** (or `启动存档工作台.bat` for Chinese console messages).
+2. **Download & Launch (Standalone Tool — Do NOT install via Vortex / BG3MM)**:
+   - Download `bg3-save-workbench-vX.Y.Z-win.zip` via **[GitHub Latest Release](https://github.com/dev-null-sec/bg3-save-workbench/releases/latest)**, **[Nexus Mods (#27175 · Manual Download)](https://www.nexusmods.com/baldursgate3/mods/27175)**, or **[CNB Releases (Mainland China Mirror)](https://cnb.cool/dev-null-sec/bg3-save-workbench/-/releases)**.
+   - Extract anywhere outside BG3's `Mods` folder, and double-click **`Launch_BG3_Save_Companion.bat`** (or `启动存档工作台.bat` for Chinese console messages).
 3. **In-App Auto-Updater (`v2.4.1+`)**: No more manually re-downloading ZIPs on every release — click the update button in the web UI for a live streaming progress bar, automatic fallback across GitHub Pages and `raw.githubusercontent.com`, full-ZIP self-upgrades that preserve `cache/` & `data/user_profile.json`, and automatic backend restart.
 4. **Custom Save Path**: If your saves live outside the default `%LocalAppData%\Larian Studios\Baldur's Gate 3\PlayerProfiles` folder, set `BG3_SAVE_DIR` before launching:
    ```cmd
