@@ -491,6 +491,7 @@ window.__BG3_I18N_EN__ = {
     "bdPickerKeepOpenTip": "Keep picker open after equipping an item and jump straight to the next slot",
     "toastPickedNextSlot": "✓ Equipped {item}, moved to {next}",
     "toastPickedDone": "✓ Equipped {item}",
+    "toastPrologueNoMap": "No Prologue map backdrop yet — copied coordinates: {coords}",
     "bdPresetHint": "One-click 4-Hero Team Templates (or mix and match builds per slot below):",
     "bdPresetCollapsedHint": "5 team templates collapsed — focus directly on the 4 hero gear slots below",
     "bdHidePresetsBtn": "Hide Templates ▲",
@@ -5748,8 +5749,8 @@ window.__BG3_I18N_EN__ = {
         },
         "ii_5": {
           "act": "Act 2",
-          "where": "Reithwin Town · Masons' Guild Basement",
-          "note": "Open the hidden wall door inside the guild basement and pick it up off the table"
+          "where": "Reithwin Town · Mason's Guild (Ground Floor)",
+          "note": "Sitting openly on a workbench/table in the back room on the ground floor (not in the basement)"
         },
         "ii_6": {
           "act": "Act 2",

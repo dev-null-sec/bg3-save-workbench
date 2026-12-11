@@ -880,7 +880,9 @@
                                                                ],
                                                     "ring1":  [
                                                                   "MAG_Acid_AcidDamageOnWeaponAttack_Ring",
-                                                                  "PLA_SmugglerRing"
+                                                                  "PLA_SmugglerRing",
+                                                                  "DEN_HarpyMeal_NestRing",
+                                                                  "UND_SocietyOfBrilliance_DarkvisionRing"
                                                               ],
                                                     "ring2":  [
                                                                   "MAG_PHB_Ring_Of_Protection",
@@ -1028,7 +1030,9 @@
                                                                  ],
                                                       "ring1":  [
                                                                     "MAG_Acid_AcidDamageOnWeaponAttack_Ring",
-                                                                    "PLA_SmugglerRing"
+                                                                    "PLA_SmugglerRing",
+                                                                    "DEN_HarpyMeal_NestRing",
+                                                                    "UND_SocietyOfBrilliance_DarkvisionRing"
                                                                 ],
                                                       "ring2":  [
                                                                     "MAG_PHB_Ring_Of_Protection",
@@ -1286,7 +1290,9 @@
                                                                ],
                                                     "boots":  [
                                                                   "MAG_EndGame_Metal_Boots",
-                                                                  "FOR_NightWalkers"
+                                                                  "FOR_NightWalkers",
+                                                                  "MAG_Gortash_Boots",
+                                                                  "MAG_OB_Paladin_DeathKnight_Boots"
                                                               ],
                                                     "amulet":  [
                                                                    "MAG_ofGreaterHealth_Amulet",
@@ -1309,7 +1315,9 @@
                                                                  ],
                                                     "offhand":  [
                                                                     "MAG_PHB_Sentinel_Shield",
-                                                                    "UNI_Cazador_RitualDagger"
+                                                                    "UNI_Cazador_RitualDagger",
+                                                                    "MAG_Ketheric_Shield",
+                                                                    "ARM_Shield_2"
                                                                 ],
                                                     "ranged":  [
                                                                    "MAG_WYR_Hellrider_Longbow",
@@ -2186,7 +2194,8 @@
                                                               ],
                                                     "gloves":  [
                                                                    "MAG_ChargedLightning_AbilityCheckBoost_Gloves",
-                                                                   "UNI_ARM_OfDefense_Gloves"
+                                                                   "UNI_ARM_OfDefense_Gloves",
+                                                                   "MAG_Monk_Magic_Gloves"
                                                                ],
                                                     "boots":  [
                                                                   "MAG_Mobility_MomentumOnDash_Boots",
@@ -2859,29 +2868,41 @@
                                                                   "UNI_RobeOfSummer"
                                                               ],
                                                     "gloves":  [
-                                                                   "UNI_ARM_OfDefense_Gloves"
+                                                                   "UNI_ARM_OfDefense_Gloves",
+                                                                   "MAG_Paladin_LayOnHandsSupport_Gloves",
+                                                                   "UNI_ARM_OfMissileSnaring_Gloves"
                                                                ],
                                                     "boots":  [
                                                                   "FOR_NightWalkers",
-                                                                  "MAG_ChargedLightning_ElectricSurface_Boots"
+                                                                  "MAG_ChargedLightning_ElectricSurface_Boots",
+                                                                  "MAG_Paladin_MomentumOnConcentration_Boots",
+                                                                  "MAG_ChargedLightning_Dash_Boots"
                                                               ],
                                                     "amulet":  [
                                                                    "MAG_PHB_ofPower_Pearl_Amulet",
-                                                                   "GOB_DrowCommander_Amulet"
+                                                                   "GOB_DrowCommander_Amulet",
+                                                                   "CHA_OutpostJewelry",
+                                                                   "DEN_BearReward_Amulet"
                                                                ],
                                                     "ring1":  [
-                                                                  "MAG_ChargedLightning_Resistance_Ring"
+                                                                  "MAG_ChargedLightning_Resistance_Ring",
+                                                                  "MAG_Shove_ACboost_Ring",
+                                                                  "UNI_UND_RingOfMindShielding"
                                                               ],
                                                     "ring2":  [
                                                                   "UND_Tower_RingArcana",
-                                                                  "MAG_PHB_Ring_Of_Protection"
+                                                                  "MAG_PHB_Ring_Of_Protection",
+                                                                  "UND_SocietyOfBrilliance_DarkvisionRing",
+                                                                  "UND_MushroomHunger_RingOfExploration"
                                                               ],
                                                     "mainhand":  [
                                                                      "MAG_Cold_IncreaseColdDamageOnCast_Staff",
                                                                      "MAG_ChargedLightning_Quarterstaff"
                                                                  ],
                                                     "offhand":  [
-                                                                    "MAG_MeleeDebuff_AttackDebuff1_OnDamage_Shield"
+                                                                    "MAG_MeleeDebuff_AttackDebuff1_OnDamage_Shield",
+                                                                    "MAG_Safeguard_Shield",
+                                                                    "MAG_LowHP_TemporaryHP_Shield"
                                                                 ],
                                                     "ranged":  [
                                                                    "MAG_OfAwareness_Bow",
@@ -2895,7 +2916,9 @@
                                                              ],
                                                     "cloak":  [
                                                                   "MAG_ElementalGish_AbsorbElements_Cloak",
-                                                                  "MAG_PHB_CloakOfProtection_Cloak"
+                                                                  "MAG_PHB_CloakOfProtection_Cloak",
+                                                                  "MAG_CQCaster_TempHPAfterCast_Cloak",
+                                                                  "MAG_Acid_AcidMeleeCounter_Cloak"
                                                               ],
                                                     "chest":  [
                                                                   "MAG_Frost_GenerateFrostOnDamage_Robe",
@@ -2941,7 +2964,9 @@
                                                              ],
                                                     "cloak":  [
                                                                   "MAG_EndGameCaster_Cloak",
-                                                                  "MAG_LC_Umberlee_Protection_Cape"
+                                                                  "MAG_LC_Umberlee_Protection_Cape",
+                                                                  "MAG_CQCaster_TempHPAfterCast_Cloak",
+                                                                  "MAG_Acid_AcidMeleeCounter_Cloak"
                                                               ],
                                                     "chest":  [
                                                                   "MAG_Frost_GenerateFrostOnDamage_Robe",
@@ -2967,7 +2992,9 @@
                                                               ],
                                                     "ring2":  [
                                                                   "MAG_OfFeywildSparks_Ring",
-                                                                  "MAG_PHB_Ring_Of_Protection"
+                                                                  "MAG_PHB_Ring_Of_Protection",
+                                                                  "MAG_PHB_OfRegeneration_Ring",
+                                                                  "MAG_Shadow_BlindImmunity_Ring"
                                                               ],
                                                     "mainhand":  [
                                                                      "MAG_TheChromatic_Staff",
@@ -2975,11 +3002,15 @@
                                                                  ],
                                                     "offhand":  [
                                                                     "MAG_OfSpellPower_Quarterstaff",
-                                                                    "UNI_Cazador_RitualDagger"
+                                                                    "UNI_Cazador_RitualDagger",
+                                                                    "MAG_Ketheric_Shield",
+                                                                    "ARM_Shield_2"
                                                                 ],
                                                     "ranged":  [
                                                                    "MAG_WYR_Hellrider_Longbow",
-                                                                   "MAG_BG_Darkfire_Shortbow"
+                                                                   "MAG_BG_Darkfire_Shortbow",
+                                                                   "UNI_Bow_SpellslotRecharge",
+                                                                   "WPN_Shortbow_2"
                                                                ]
                                                 },
                                       "Act 1.5":  {
@@ -2995,7 +3026,9 @@
                                                                     "UNI_RobeOfSummer"
                                                                 ],
                                                       "gloves":  [
-                                                                     "UNI_ARM_OfDefense_Gloves"
+                                                                     "UNI_ARM_OfDefense_Gloves",
+                                                                     "MAG_Paladin_LayOnHandsSupport_Gloves",
+                                                                     "UNI_ARM_OfMissileSnaring_Gloves"
                                                                  ],
                                                       "boots":  [
                                                                     "FOR_NightWalkers",
@@ -3003,21 +3036,29 @@
                                                                 ],
                                                       "amulet":  [
                                                                      "MAG_PHB_ofPower_Pearl_Amulet",
-                                                                     "GOB_DrowCommander_Amulet"
+                                                                     "GOB_DrowCommander_Amulet",
+                                                                     "CHA_OutpostJewelry",
+                                                                     "DEN_BearReward_Amulet"
                                                                  ],
                                                       "ring1":  [
-                                                                    "MAG_ChargedLightning_Resistance_Ring"
+                                                                    "MAG_ChargedLightning_Resistance_Ring",
+                                                                    "MAG_Shove_ACboost_Ring",
+                                                                    "UNI_UND_RingOfMindShielding"
                                                                 ],
                                                       "ring2":  [
                                                                     "UND_Tower_RingArcana",
-                                                                    "MAG_PHB_Ring_Of_Protection"
+                                                                    "MAG_PHB_Ring_Of_Protection",
+                                                                    "UND_SocietyOfBrilliance_DarkvisionRing",
+                                                                    "UND_MushroomHunger_RingOfExploration"
                                                                 ],
                                                       "mainhand":  [
                                                                        "MAG_Cold_IncreaseColdDamageOnCast_Staff",
                                                                        "MAG_ChargedLightning_Quarterstaff"
                                                                    ],
                                                       "offhand":  [
-                                                                      "MAG_MeleeDebuff_AttackDebuff1_OnDamage_Shield"
+                                                                      "MAG_MeleeDebuff_AttackDebuff1_OnDamage_Shield",
+                                                                      "MAG_Safeguard_Shield",
+                                                                      "MAG_LowHP_TemporaryHP_Shield"
                                                                   ],
                                                       "ranged":  [
                                                                      "MAG_OfAwareness_Bow",
@@ -3206,7 +3247,9 @@
                                                                 ],
                                                     "ranged":  [
                                                                    "MAG_OfAwareness_Bow",
-                                                                   "MAG_Hunting_Shortbow"
+                                                                   "MAG_Hunting_Shortbow",
+                                                                   "UNI_Bow_SpellslotRecharge",
+                                                                   "WPN_Shortbow_1"
                                                                ]
                                                 },
                                       "Act 2":  {
@@ -3248,7 +3291,10 @@
                                                     "ring2":  [
                                                                   "UNI_MassHealRing",
                                                                   "MAG_Radiant_DamageBonusOnIlluminatedTarget_Ring",
-                                                                  "MAG_PHB_OfFreeAction_Ring"
+                                                                  "MAG_PHB_OfFreeAction_Ring",
+                                                                  "MAG_Psychic_MentalOverload_Ring",
+                                                                  "MAG_Shadow_BlindImmunity_Ring",
+                                                                  "MAG_Harpers_RingOfTwilight"
                                                               ],
                                                     "mainhand":  [
                                                                      "CRE_BloodOfLathander",
@@ -3262,7 +3308,9 @@
                                                                 ],
                                                     "ranged":  [
                                                                    "MAG_BG_Darkfire_Shortbow",
-                                                                   "MAG_OfAwareness_Bow"
+                                                                   "MAG_OfAwareness_Bow",
+                                                                   "UNI_Bow_SpellslotRecharge",
+                                                                   "WPN_Shortbow_2"
                                                                ]
                                                 },
                                       "Act 3":  {
@@ -3304,7 +3352,10 @@
                                                     "ring2":  [
                                                                   "UNI_MassHealRing",
                                                                   "MAG_Radiant_DamageBonusOnIlluminatedTarget_Ring",
-                                                                  "MAG_PHB_OfFreeAction_Ring"
+                                                                  "MAG_PHB_OfFreeAction_Ring",
+                                                                  "MAG_Psychic_MentalOverload_Ring",
+                                                                  "MAG_Shadow_BlindImmunity_Ring",
+                                                                  "MAG_Harpers_RingOfTwilight"
                                                               ],
                                                     "mainhand":  [
                                                                      "MAG_Cleric_Devotees_Mace",
@@ -3370,7 +3421,9 @@
                                                                   ],
                                                       "ranged":  [
                                                                      "MAG_OfAwareness_Bow",
-                                                                     "MAG_Hunting_Shortbow"
+                                                                     "MAG_Hunting_Shortbow",
+                                                                     "UNI_Bow_SpellslotRecharge",
+                                                                     "WPN_Shortbow_1"
                                                                  ]
                                                   }
                                   },
@@ -4859,7 +4912,9 @@
                                                                 ],
                                                     "ranged":  [
                                                                    "MAG_OfAwareness_Bow",
-                                                                   "MAG_Hunting_Shortbow"
+                                                                   "MAG_Hunting_Shortbow",
+                                                                   "MAG_ChargedLightning_Longbow",
+                                                                   "WPN_Longbow_1"
                                                                ]
                                                 },
                                       "Act 2":  {
@@ -4886,7 +4941,9 @@
                                                     "boots":  [
                                                                   "MAG_Thunder_ReverberationOnStatusApply_Boots",
                                                                   "FOR_NightWalkers",
-                                                                  "MAG_Evasive_Shoes"
+                                                                  "MAG_Evasive_Shoes",
+                                                                  "MAG_Mobility_MomentumOnDash_Boots",
+                                                                  "MAG_Paladin_MomentumOnConcentration_Boots"
                                                               ],
                                                     "amulet":  [
                                                                    "MAG_PHB_PeriaptofWoundClosure_Amulet",
@@ -4914,7 +4971,9 @@
                                                                 ],
                                                     "ranged":  [
                                                                    "MAG_BG_Darkfire_Shortbow",
-                                                                   "MAG_OfAwareness_Bow"
+                                                                   "MAG_OfAwareness_Bow",
+                                                                   "WPN_Longbow_2",
+                                                                   "WPN_HeavyCrossbow_2"
                                                                ]
                                                 },
                                       "Act 3":  {
@@ -4966,11 +5025,15 @@
                                                                  ],
                                                     "offhand":  [
                                                                     "MAG_PHB_Sentinel_Shield",
-                                                                    "MAG_TheBulwark_Shield"
+                                                                    "MAG_TheBulwark_Shield",
+                                                                    "ARM_Shield_2",
+                                                                    "MAG_Safeguard_Shield"
                                                                 ],
                                                     "ranged":  [
                                                                    "MAG_WYR_Hellrider_Longbow",
-                                                                   "MAG_BG_Darkfire_Shortbow"
+                                                                   "MAG_BG_Darkfire_Shortbow",
+                                                                   "WPN_Longbow_2",
+                                                                   "MAG_Githborn_TelekineticBolt_HeavyCrossbow"
                                                                ]
                                                 },
                                       "Act 1.5":  {
@@ -5020,7 +5083,9 @@
                                                                   ],
                                                       "ranged":  [
                                                                      "MAG_OfAwareness_Bow",
-                                                                     "MAG_Hunting_Shortbow"
+                                                                     "MAG_Hunting_Shortbow",
+                                                                     "MAG_ChargedLightning_Longbow",
+                                                                     "WPN_Longbow_1"
                                                                  ]
                                                   }
                                   },
@@ -8025,7 +8090,9 @@
                          "MAG_BG_Sarevok_OfChaos_Greatsword",
                          "MAG_TheDestroyer_Maul",
                          "MAG_Gortash_HeavyCrossbow",
-                         "MAG_Force_Pike"
+                         "MAG_Force_Pike",
+                         "MAG_Invisible_Pike",
+                         "MAG_LowHP_IncreaseDamage_Greataxe"
                      ],
     "extraGear":  [
                       {
