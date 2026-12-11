@@ -1,24 +1,34 @@
 {
-    "version":  "3.0.1",
-    "tag":  "v3.0.1",
-    "releasedAt":  "2026-12-10",
+    "version":  "3.0.2",
+    "tag":  "v3.0.2",
+    "releasedAt":  "2026-12-11",
     "requiresFullZip":  false,
-    "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "本地一键增量更新与整包升级接入 CNB 国内高速通道",
-    "titleEn":  "Add CNB High-Speed Mirror for Local In-App Updates",
+    "minOnlineUpdateVersion":  "2.4.0",
+    "title":  "补齐双手武器与预设替补、修复中英文地图定位与重名消歧",
+    "titleEn":  "Two-Handed List, Preset Fallbacks, Bilingual Map Routing \u0026 Duplicate Name Disambiguation (PR #13)",
     "highlights":  [
-                       "本地桌面端一键增量更新新增国内 CNB 通道，中文 Windows 环境默认优先走 CNB 高速节点拉取清单与变更文件，连接失败或同步未完成时自动回退到 GitHub Pages 与原生仓库源。",
-                       "单个更新文件下载阶段增加逐源 SHA-256 校验与镜像回退：若主通道偶发缓存滞后，会自动切换备用源补拉，防止更新中途报错中断。",
-                       "涉及完整压缩包跨版本升级时同步支持 CNB Release 与 GitHub Release 双源互备下载，并自动更新版本清单后无缝重启本地服务。"
+                       "补齐双手武器识别列表（隐形威胁长矛与染血巨斧），修复穿戴时 12 格装备区未显示双手副手虚影及 BD 规划器未自动隐藏副手槽的问题。",
+                       "补全 4 人整队预设在各幕的装备替补顺序（武僧、弓手、光耀牧、奥法/邪术近战、防护法、投掷野蛮人及通用 +1/+2 备选），大幅减少跨角色抢装导致的槽位留空。",
+                       "完善英文版地图区域与多阶段任务（如飞龙关、利文顿、铁王座与卡菈克线）的首段定位判定，同时将无底图的序章点位改为复制坐标并弹出提示。",
+                       "修正第二幕石匠公会地狱铁（X: -104, Y: 17）为「一楼后室工作台」以避免与地下室混淆，并为图鉴中 4 组中文与 2 组英文重名装备添加后缀区分，同步更新 382 处地图标点统计。"
                    ],
     "highlightsEn":  [
-                         "Added Mainland China CNB (`cnb.cool`) as a local in-app incremental update mirror, prioritized automatically on Chinese Windows systems with seamless fallback to GitHub Pages and `raw.githubusercontent.com`.",
-                         "Added per-source SHA-256 verification before committing downloads so if one mirror lags right after a new release, the updater automatically tries the next mirror instead of aborting.",
-                         "Added CNB Release full-ZIP download fallback alongside GitHub Releases for major upgrades."
+                         "Added Unseen Menace and Blooded Greataxe to the two-handed weapon rules so 12-slot party cards show off-hand mirrors and the BD planner hides redundant off-hand slots.",
+                         "Expanded Act-by-Act fallback gear pools across 6 meta builds (including generic +1/+2 backups) to eliminate empty slots when team presets share contested uniques.",
+                         "Fixed English map routing and multi-stage quest location priority (Wyrm\u0027s Rock, Rivington, Iron Throne, Karlach), and updated Prologue coordinate badges to copy coords with a toast instead of misrouting.",
+                         "Corrected Act 2 Mason\u0027s Guild Infernal Iron (X: -104, Y: 17) to Ground Floor Workbench, disambiguated 4 Chinese and 2 English duplicate item names, and updated docs to 382 total map pins."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.0.1",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.0.1/bg3-save-workbench-v3.0.1-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.0.2",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.0.2/bg3-save-workbench-v3.0.2-win.zip",
     "history":  [
+                    {
+                        "version":  "3.0.2",
+                        "date":  "2026-12-11",
+                        "title":  "补齐双手武器与预设替补、修复中英文地图定位与重名消歧",
+                        "titleEn":  "Two-Handed List, Preset Fallbacks, Bilingual Map Routing \u0026 Duplicate Name Disambiguation (PR #13)",
+                        "summary":  "合入 PR #13（@attack-delete）：补齐双手武器列表与 4 人预设替补、修复英文地图定位及序章提示，修正 ii_5 出处并区分重名装备。",
+                        "summaryEn":  "Merged PR #13 (@attack-delete): added 2H weapons, preset fallbacks, bilingual map routing, ground-floor ii_5 note, and duplicate item suffixes."
+                    },
                     {
                         "version":  "3.0.1",
                         "date":  "2026-12-10",
@@ -495,18 +505,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  980061,
-                      "sha256":  "32aec3efa06fec4fd3111013ebbceb867a1d081e23b31b5c781c3bc71152a5cb"
+                      "size":  982275,
+                      "sha256":  "47c04a6c9f80d699b6ab18e4901b9917fd782db35d0da780ba6281a977a92141"
                   },
                   {
                       "path":  "README.md",
-                      "size":  20838,
-                      "sha256":  "49205545993d98f3477f53e7b5d4b52b33254d17c402ddedc4eec5389912ca0a"
+                      "size":  20862,
+                      "sha256":  "e34e006211dfa127a0e9ae22b3061152c5b296c1eebe61bccc9db677cda73af6"
                   },
                   {
                       "path":  "README.en.md",
-                      "size":  19600,
-                      "sha256":  "2202d03e52f2397c7ef0db2344de8775366a1b4fb98f92a58e5f7e26c33aa1f1"
+                      "size":  19641,
+                      "sha256":  "aeb5acf442299f9f068f7c9643795dce3f0132b50c3d48e0b355384a868cc74b"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -540,28 +550,28 @@
                   },
                   {
                       "path":  "data/achievements.js",
-                      "size":  93139,
-                      "sha256":  "ee5eceab802a18927b7b2c4b63f4aec223c341bc827d460bb80c3d946c4fd7f9"
+                      "size":  93208,
+                      "sha256":  "062d2dba66b19e97a46d68777bda9f1158154b33f8dd7be1cd34e4a14bcaa682"
                   },
                   {
                       "path":  "data/achievements.json",
-                      "size":  93108,
-                      "sha256":  "a056491c294be5834ed1a6b1d6454155ebba80fb572ff5eb26488146800eb50a"
+                      "size":  93177,
+                      "sha256":  "b3e12c09ce894b5fd0b3dedcb63555c9050f3a65d45c4d86e4653b0e7dc660b5"
                   },
                   {
                       "path":  "data/builds_db.js",
-                      "size":  727241,
-                      "sha256":  "48707da5c0005a248f244c31c97b6c3094749f77d54bc02e7839f1c651471bc5"
+                      "size":  733644,
+                      "sha256":  "16c2d29d431d8ddeb62b7c4438c93f89bc80ad4b6b2f8ab1f464216681918ef3"
                   },
                   {
                       "path":  "data/builds_db.json",
-                      "size":  727213,
-                      "sha256":  "618a3e125f83057a6e96673b206c4f07245fb6af4310c97a1072cb00fbaadde5"
+                      "size":  733616,
+                      "sha256":  "92b0ebf63cbf1d0cdcb73412cf813f637a2363b7259a7b8a040726d0aac1d72b"
                   },
                   {
                       "path":  "data/catalog.js",
-                      "size":  458746,
-                      "sha256":  "88a02d90ba7d0d909c9eb6563d888381f4376cd780995b9dd6072fe81f6eb47f"
+                      "size":  457444,
+                      "sha256":  "7d14207a57565ab9e76ffd3bf6eefe54881b42c2727d39370c3ea97d41bf0593"
                   },
                   {
                       "path":  "data/demo_snapshot.js",
@@ -585,18 +595,18 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  812816,
-                      "sha256":  "ebbd13ac13e885b5edd159289e5e9c1e91d92fcefc2c06ffaa8f5ab2f140f49d"
+                      "size":  812927,
+                      "sha256":  "2d51ec69302d6d9bff50f069c6764fbf7227ba055dbf911bfde3a4b2989156b6"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  812790,
-                      "sha256":  "3d064d458fe2c8c1ef3b3cf8e4674b93c96e7a051c7f398fdf2ec2dc0d835708"
+                      "size":  812901,
+                      "sha256":  "88b4845630d4931b99586cd27d9687a2048c976824ae7886e3c45b79400b32fd"
                   },
                   {
                       "path":  "data/item_catalog.json",
-                      "size":  458720,
-                      "sha256":  "159004ce04a10274fe898ed601c99d9081d05db40e94a69e0ca250c6237e0a03"
+                      "size":  457418,
+                      "sha256":  "af330f7aea5be09ddd469d373495a689cfa2ae2857b2fcc858cca49abb9ca600"
                   },
                   {
                       "path":  "data/items_sprite.jpg",
