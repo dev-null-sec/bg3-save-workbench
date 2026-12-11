@@ -8298,23 +8298,30 @@
   function inferGameLevel(actStr, locStr) {
     const a = String(actStr || "");
     const s = String(locStr || "");
+    const sFirst = s.split(/→|->/)[0];
+    if (/序章|Prologue/i.test(a) || (/螺壳舰|Nautiloid/i.test(sFirst) && !/一|1\.5|二|三|Act\s*[123]/i.test(a))) return "TUT_Avernus_C";
     // Explicit Act string takes precedence over incidental keywords in descriptions (e.g. 熊地精 / 瑰晨学会 / 莎尔丝 / 鬼婆)
-    if (/1\.5|修道院|养育间|瑰晨/.test(a)) return "CRE_Main_A";
+    if (/1\.5|修道院|养育间|瑰晨|Cr[eè]che|Monastery|Rosymorn/i.test(a)) return "CRE_Main_A";
     if (/一|Act\s*1(?!\.5)/i.test(a)) return "WLD_Main_A";
     if (/二|Act\s*2/i.test(a)) return "SCL_Main_A";
     if (/三|Act\s*3/i.test(a)) {
-      if (/铁王座/.test(s) && !/会计|金库|下城区|利文顿|飞龙/.test(s)) return "IRN_Main_A";
-      if (/下城区|谋杀裁判所|卡扎多尔|希望之邸|拉玛吉斯|会计事务所|钢铁卫士|脸红的美人鱼|瑰晨学会|巴尔神殿/.test(s)) return "CTY_Main_A";
-      if (/利文顿|飞龙关|飞龙岩|末日马戏团|夏芮丝|夏芮斯|慈爱神殿|丹瑟隆|卡姆|安苏|巨龙之路/.test(s)) return "BGO_Main_A";
+      if (/(?:钢)?铁王座|Iron Throne/i.test(s) && !/会计|金库|下城区|利文顿|飞龙|钢铁卫士|Counting House|Vault|Lower City|Rivington|Wyrm|Steel Watch/i.test(s)) return "IRN_Main_A";
+      if (/利文顿|飞龙关|飞龙岩|末日马戏团|夏芮丝|夏芮斯|慈爱神殿|丹瑟隆|卡姆|安苏|巨龙之路|Rivington|Wyrm'?s?\s*(Crossing|Rock)|Wyrmway|Circus|Sharess|Open Hand|Danthelon|Carm|Ansur/i.test(sFirst) && !/下城区|Lower City/i.test(sFirst)) return "BGO_Main_A";
+      if (/下城区|谋杀裁判所|卡扎多尔|希望之邸|拉玛吉斯|会计事务所|钢铁卫士|脸红的美人鱼|瑰晨学会|巴尔神殿|Lower City|Murder Tribunal|Cazador|House of Hope|Ramazith|Sorcerous|Counting House|Steel Watch|Blushing Mermaid|Society of Brilliance|Bhaal/i.test(sFirst)) return "CTY_Main_A";
+      if (/利文顿|飞龙关|飞龙岩|末日马戏团|夏芮丝|夏芮斯|慈爱神殿|丹瑟隆|卡姆|安苏|巨龙之路|Rivington|Wyrm'?s?\s*(Crossing|Rock)|Wyrmway|Circus|Sharess|Open Hand|Danthelon|Carm|Ansur/i.test(s) && !/下城区|Lower City/i.test(s)) return "BGO_Main_A";
+      if (/下城区|谋杀裁判所|卡扎多尔|希望之邸|拉玛吉斯|会计事务所|钢铁卫士|脸红的美人鱼|瑰晨学会|巴尔神殿|Lower City|Murder Tribunal|Cazador|House of Hope|Ramazith|Sorcerous|Counting House|Steel Watch|Blushing Mermaid|Society of Brilliance|Bhaal/i.test(s)) return "CTY_Main_A";
       return "CTY_Main_A";
     }
-    if (/修道院|养育间|瑰晨/.test(s) && !/下城区|瑰晨学会/.test(s)) return "CRE_Main_A";
-    if (/荒野|林地|染疫|破碎圣所|幽暗|复仇之炉|散塔林|枭熊/.test(s)) return "WLD_Main_A";
-    if (/幽影|雷斯文|月出|终焉光芒|夺心魔殖民地|索姆/.test(s)) return "SCL_Main_A";
-    if (/铁王座/.test(s)) return "IRN_Main_A";
-    if (/下城区|谋杀裁判所|卡扎多尔|希望之邸|拉玛吉斯|会计事务所|钢铁卫士/.test(s)) return "CTY_Main_A";
-    if (/利文顿|飞龙关|飞龙岩|末日马戏团|夏芮丝|夏芮斯|慈爱神殿|丹瑟隆|卡姆|安苏|巨龙之路/.test(s)) return "BGO_Main_A";
-    return "CTY_Main_A";
+    const probe = (src) => {
+      if (/修道院|养育间|瑰晨|Cr[eè]che|Monastery|Rosymorn/i.test(src) && !/下城区|瑰晨学会|Lower City|Lodge/i.test(src)) return "CRE_Main_A";
+      if (/荒野|林地|染疫|破碎圣所|幽暗|复仇之炉|散塔林|枭熊|晋升之路|收费站|渥金|茶室|Wilderness|Grove|Blighted|Goblin|Shattered|Underdark|Grymforge|Zhentarim|Owlbear|Risen Road|Tollhouse|Waukeen|Teahouse/i.test(src)) return "WLD_Main_A";
+      if (/幽影|雷斯文|月出|终焉光芒|夺心魔殖民地|索姆|莎尔试炼场|暗影界|Shadow-?Cursed|Reithwin|Moonrise|Last Light|Mind Flayer Colony|Gauntlet of Shar|Shadowfell|Thorm/i.test(src) && !/哀伤之邸|House of Grief/i.test(src)) return "SCL_Main_A";
+      if (/(?:钢)?铁王座|Iron Throne/i.test(src) && !/钢铁卫士|Steel Watch/i.test(src)) return "IRN_Main_A";
+      if (/利文顿|飞龙关|飞龙岩|末日马戏团|夏芮丝|夏芮斯|慈爱神殿|丹瑟隆|卡姆|安苏|巨龙之路|Rivington|Wyrm'?s?\s*(Crossing|Rock)|Wyrmway|Circus|Sharess|Open Hand|Danthelon|Carm|Ansur/i.test(src) && !/下城区|Lower City/i.test(src)) return "BGO_Main_A";
+      if (/下城区|谋杀裁判所|卡扎多尔|希望之邸|拉玛吉斯|会计事务所|钢铁卫士|Lower City|Murder Tribunal|Cazador|House of Hope|Ramazith|Sorcerous|Counting House|Steel Watch/i.test(src)) return "CTY_Main_A";
+      return null;
+    };
+    return probe(sFirst) || probe(s) || "CTY_Main_A";
   }
 
   function resolveMapForPoint(actStr, locStr, x, y, mapsList) {
@@ -10529,7 +10536,7 @@
         const byId = Object.fromEntries(maps.map(m => [m.id, m]));
         const pins = [];
 
-        // 1. Equipment coordinates (335 catalog items)
+        // 1. Equipment coordinates (340 catalog items)
         effectiveCatalog.value.forEach(it => {
           if (!it.coords || !isActWithinSpoilerCap(it.act)) return;
           const ov = PIN_MAP_OVERRIDES[it.id] || null;
@@ -10679,9 +10686,14 @@
         }
         const xy = parseCoordXY(opts.coords);
         if (!xy) return;
+        const lv = inferGameLevel(opts.act, (opts.source || "") + " " + (opts.title || ""));
+        if (lv === "TUT_Avernus_C") {
+          copyCoord(opts.coords);
+          message.info(t("toastPrologueNoMap", `序章暂无大地图底图，已复制坐标: ${opts.coords}`, { coords: opts.coords }));
+          return;
+        }
         let mp = resolveMapForPoint(opts.act, (opts.source || "") + " " + (opts.title || ""), xy.x, xy.y, maps);
         if (!mp) {
-          const lv = inferGameLevel(opts.act, (opts.source || "") + " " + (opts.title || ""));
           mp = maps.find(m => m.level === lv && m.primary) || maps.find(m => m.level === lv) || maps[0];
         }
         const fallbackTitle = opts.title || t("mapCoordLabel", "坐标定位");

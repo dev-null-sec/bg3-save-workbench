@@ -60,7 +60,7 @@
 
 | **563** | **47** | **37** | **24** | **158** | **116** |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| Obtainable Items<br>(Official Icons) | Interactive Maps<br>(`371` Unpacked Pins) | Key Merchants<br>Grouped by Act | Patch 8 Builds<br>(`0` Gear Conflicts) | Quest Guides &<br>Cutoff Red-Lines | Long-Rest Events<br>Queue Predictor |
+| Obtainable Items<br>(Official Icons) | Interactive Maps<br>(`382` Unpacked Pins) | Key Merchants<br>Grouped by Act | Patch 8 Builds<br>(`0` Gear Conflicts) | Quest Guides &<br>Cutoff Red-Lines | Long-Rest Events<br>Queue Predictor |
 
 </div>
 
@@ -73,7 +73,7 @@ Wikis and community guides are invaluable for looking up full game mechanics; du
 | Common Playthrough Challenge | How BG3 Save Companion Helps |
 | :--- | :--- |
 | 🔍 **Tracking equipped gear, camp storage & missing quests** | Shows equipped slot gear cleanly on party cards, groups bag & Traveller's Chest items in **Backpack & Camp**, and highlights uncollected BiS gear and missable side quests |
-| 🗺️ **Locating exact spots from coordinates alone** | Renders **47 unpacked official full-color Act 1–3 maps** (`371` pins for gear, Infernal Iron, Mithral Ore, and Parasites) — click any `(X, Y)` coordinate badge anywhere in the app to jump straight to the pin |
+| 🗺️ **Locating exact spots from coordinates alone** | Renders **47 unpacked official full-color Act 1–3 maps** (`382` pins for gear, Infernal Iron, Mithral Ore, Adamantine Moulds, and Parasites) — click any `(X, Y)` coordinate badge anywhere in the app to jump straight to the pin |
 | 💕 **Managing camp scene priority & approval thresholds** | Natively parses Patch 8 `StorySave.bin` (`LSLib v1.20.4` / Osiris `v1.15`) for exact `-50 to +100` approval across all 10 companions, romance lock-ins, and the live **1–8 Long Rest queue** |
 | 🛡️ **Avoiding spoilers on a first playthrough** | Built-in **Spoiler-Safe Mode** locks future acts, hides unrecruited companions, and masks pending camp scene titles while keeping missables tracking intact |
 
@@ -88,9 +88,9 @@ Wikis and community guides are invaluable for looking up full game mechanics; du
 - **Portable Backup & HTML Export**: Export a sanitized bilingual HTML run report, or explore the built-in anonymized Honour Mode sample save & blank planning mode anytime on desktop or mobile.
 
 ### 2. ⚔️ 563-Item Catalog · 47 Official Maps · 37 Merchants
-- **563 Obtainable Items**: Cut content pruned and calibrated against game data for exact weapon/armour/shield AC and Honour Mode rarities, paired with official sprite-sheet icons, strict **16 color-coded build tags** (with Gold/Purple/Blue/Green/White rarity filters), **160+ item-granted spell tooltips** (dice, range, saves), **335** unpacked coordinates, and custom build-tag JSON import/export.
+- **563 Obtainable Items**: Cut content pruned and calibrated against game data for exact weapon/armour/shield AC and Honour Mode rarities, paired with official sprite-sheet icons, strict **16 color-coded build tags** (with Gold/Purple/Blue/Green/White rarity filters), **160+ item-granted spell tooltips** (dice, range, saves), **340** unpacked coordinates, and custom build-tag JSON import/export.
 - **Vanilla Mechanics Compendium & 38 Condition Popups**: Click/hover any highlighted gear keyword (**Reverberation, Arcane Acuity, Arcane Synergy, Radiating Orb, Heat, Lightning Charges**, etc.) for exact BG3 rules, or open the two-pane **Mechanics Compendium** (`3` comparison matrices, `41` glossary entries, and `7` common myths).
-- **47 Interactive Act 1–3 Maps**: Pan & zoom (including mobile two-finger pinch-zoom) across all 47 official maps (**371 pins**: 335 gear + 8 Infernal Iron + 2 Mithral Ore + 26 Parasite Specimens), with clustering, auto-hide owned gear, and a live party position pin.
+- **47 Interactive Act 1–3 Maps**: Pan & zoom (including mobile two-finger pinch-zoom) across all 47 official maps (**382 pins**: 340 gear + 8 Infernal Iron + 2 Mithral Ore + 6 Adamantine Moulds + 26 Parasite Specimens), with clustering, auto-hide owned gear, and a live party position pin.
 - **37 Key Merchants**: Syncs with the Region filter, presenting scannable dual-column vendor cards (*Araj Oblodra*, *Roah Moonglow*, *Dammon*, *Quartermaster Talli*, *Sorcerous Sundries*, etc.) with remaining `gp` totals.
 
 ### 3. 💖 Story Approvals & Long-Rest Queue Predictor
