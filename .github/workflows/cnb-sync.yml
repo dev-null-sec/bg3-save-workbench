@@ -104,6 +104,8 @@ jobs:
           TAG="$TAG" ZIP_PATH="$ZIP_PATH" ASSET_NAME="$ASSET_NAME" python3 - <<'PY'
           import json
           import os
+          import subprocess
+          import time
           import urllib.error
           import urllib.parse
           import urllib.request
@@ -171,42 +173,56 @@ jobs:
 
           if zip_path and os.path.isfile(zip_path):
               file_size = os.path.getsize(zip_path)
-              st_u, up_info = api_req(
-                  "POST",
-                  f"/{repo}/-/releases/{rel_id}/asset-upload-url",
-                  {"asset_name": asset_name, "size": file_size, "overwrite": True, "ttl": 0},
-              )
-              if st_u not in (200, 201) or not isinstance(up_info, dict) or not up_info.get("upload_url"):
-                  raise RuntimeError(f"CNB get asset-upload-url failed ({st_u}): {up_info}")
+              last_err = None
+              for attempt in range(1, 4):
+                  try:
+                      st_u, up_info = api_req(
+                          "POST",
+                          f"/{repo}/-/releases/{rel_id}/asset-upload-url",
+                          {"asset_name": asset_name, "size": file_size, "overwrite": True, "ttl": 0},
+                      )
+                      if st_u not in (200, 201) or not isinstance(up_info, dict) or not up_info.get("upload_url"):
+                          raise RuntimeError(f"CNB get asset-upload-url failed ({st_u}): {up_info}")
 
-              upload_url = up_info["upload_url"]
-              verify_url = up_info["verify_url"]
-              print(f"Uploading {asset_name} ({file_size} bytes) to CNB storage...")
-              with open(zip_path, "rb") as zf:
-                  z_bytes = zf.read()
-              put_req = urllib.request.Request(
-                  upload_url,
-                  data=z_bytes,
-                  headers={"Content-Type": "application/octet-stream", "Content-Length": str(len(z_bytes))},
-                  method="PUT",
-              )
-              with urllib.request.urlopen(put_req, timeout=180) as put_resp:
-                  if put_resp.status not in (200, 201, 204):
-                      raise RuntimeError(f"CNB PUT upload failed ({put_resp.status})")
+                      upload_url = up_info["upload_url"]
+                      verify_url = up_info["verify_url"]
+                      print(f"Uploading {asset_name} ({file_size} bytes) to CNB storage (attempt {attempt}/3)...")
+                      subprocess.run(
+                          [
+                              "curl", "-fsSL",
+                              "--max-time", "300",
+                              "--speed-time", "30",
+                              "--speed-limit", "1024",
+                              "-X", "PUT",
+                              "-H", "Content-Type: application/octet-stream",
+                              "-T", zip_path,
+                              upload_url,
+                          ],
+                          check=True,
+                      )
 
-              if "ttl=" not in verify_url:
-                  sep = "&" if "?" in verify_url else "?"
-                  verify_url = f"{verify_url}{sep}ttl=0"
-              st_v, res_v = api_req("POST", verify_url, {})
-              if st_v not in (200, 201, 204):
-                  raise RuntimeError(f"CNB verify upload failed ({st_v}): {res_v}")
+                      if "ttl=" not in verify_url:
+                          sep = "&" if "?" in verify_url else "?"
+                          verify_url = f"{verify_url}{sep}ttl=0"
+                      st_v, res_v = api_req("POST", verify_url, {})
+                      if st_v not in (200, 201, 204):
+                          raise RuntimeError(f"CNB verify upload failed ({st_v}): {res_v}")
 
-              st_chk, chk = api_req("GET", f"/{repo}/-/releases/tags/{encoded_tag}")
-              if st_chk != 200:
-                  raise RuntimeError(f"CNB post-upload verify GET failed ({st_chk}): {chk}")
-              assets = chk.get("assets") or []
-              matched = [a for a in assets if a.get("name") == asset_name]
-              if not matched:
-                  raise RuntimeError(f"Uploaded asset {asset_name} missing from CNB release assets: {assets}")
-              print(f"CNB asset verified: {matched[0].get('name')} ({matched[0].get('size')} bytes)")
+                      st_chk, chk = api_req("GET", f"/{repo}/-/releases/tags/{encoded_tag}")
+                      if st_chk != 200:
+                          raise RuntimeError(f"CNB post-upload verify GET failed ({st_chk}): {chk}")
+                      assets = chk.get("assets") or []
+                      matched = [a for a in assets if a.get("name") == asset_name]
+                      if not matched:
+                          raise RuntimeError(f"Uploaded asset {asset_name} missing from CNB release assets: {assets}")
+                      print(f"CNB asset verified: {matched[0].get('name')} ({matched[0].get('size')} bytes)")
+                      last_err = None
+                      break
+                  except Exception as exc:
+                      last_err = exc
+                      print(f"CNB upload attempt {attempt}/3 failed: {exc}")
+                      if attempt < 3:
+                          time.sleep(5 * attempt)
+              if last_err is not None:
+                  raise last_err
           PY
