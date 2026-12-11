@@ -232,7 +232,8 @@ window.__BG3_ACHIEVEMENTS__ = {
                                                                            ],
                                                               "okSteps":  [
                                                                               "FailedKillAlfira",
-                                                                              "ButlerAppearance_FailedBard"
+                                                                              "ButlerAppearance_FailedBard",
+                                                                              "KilledBardBackup"
                                                                           ],
                                                               "failSteps":  [
 

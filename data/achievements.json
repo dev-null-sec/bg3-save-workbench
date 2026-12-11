@@ -232,7 +232,8 @@
                                                                            ],
                                                               "okSteps":  [
                                                                               "FailedKillAlfira",
-                                                                              "ButlerAppearance_FailedBard"
+                                                                              "ButlerAppearance_FailedBard",
+                                                                              "KilledBardBackup"
                                                                           ],
                                                               "failSteps":  [
 

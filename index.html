@@ -39,16 +39,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=3.0.2"></script>
-  <script src="data/guide_checklist.js?v=3.0.2"></script>
-  <script src="data/builds_db.js?v=3.0.2"></script>
-  <script src="data/quest_guides.js?v=3.0.2"></script>
-  <script src="data/achievements.js?v=3.0.2"></script>
-  <script src="data/maps_meta.js?v=3.0.2"></script>
-  <script src="data/story_romance.js?v=3.0.2"></script>
-  <script src="data/i18n_en.js?v=3.0.2"></script>
-  <script src="data/version.js?v=3.0.2"></script>
-  <script src="data/demo_snapshot.js?v=3.0.2"></script>
+  <script src="data/catalog.js?v=3.0.3"></script>
+  <script src="data/guide_checklist.js?v=3.0.3"></script>
+  <script src="data/builds_db.js?v=3.0.3"></script>
+  <script src="data/quest_guides.js?v=3.0.3"></script>
+  <script src="data/achievements.js?v=3.0.3"></script>
+  <script src="data/maps_meta.js?v=3.0.3"></script>
+  <script src="data/story_romance.js?v=3.0.3"></script>
+  <script src="data/i18n_en.js?v=3.0.3"></script>
+  <script src="data/version.js?v=3.0.3"></script>
+  <script src="data/demo_snapshot.js?v=3.0.3"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -125,16 +125,8 @@
     .header-card {
       border-top: 2px solid #d4a754 !important;
     }
-    .header-card.is-compact .n-card__content,
-    .header-card.is-compact > .n-card__content {
-      padding: 8px 12px !important;
-    }
-    .header-card.is-compact .brand-title {
-      font-size: 17px;
-    }
-    .header-card.is-compact .wb-header-toolbar {
-      margin-top: 6px;
-      padding-top: 6px;
+    @media (max-width: 900px) {
+      .wb-brand-sub { display: none; }
     }
     .wb-header-top {
       display: flex;
@@ -1147,6 +1139,9 @@
       flex-shrink: 0 !important;
       margin-left: auto !important;
       margin-top: 1px;
+    }
+    .n-modal-mask {
+      background-color: rgba(0, 0, 0, 0.56) !important;
     }
     .ver-pill-btn { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; margin-left: 7px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; background: rgba(212,167,84,0.16); color: #fde4a8; border: 1px solid rgba(212,167,84,0.45); transition: all 0.15s ease; }
     .ver-pill-btn:hover { background: rgba(212,167,84,0.28); border-color: #d4a754; }
@@ -2420,7 +2415,7 @@
       top: 12px;
       left: 74px;
       right: 14px;
-      z-index: 7;
+      z-index: 6;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -2478,6 +2473,7 @@
       align-items: center;
       transition: filter 0.12s;
     }
+    .bg3-map-pin.is-core { z-index: 4; }
     .bg3-map-pin:hover, .bg3-map-pin.is-active { z-index: 12; }
     .bg3-map-pin-badge {
       position: relative;
@@ -2534,15 +2530,15 @@
     }
     .bg3-map-pin-lbl {
       margin-top: 3px;
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 4px;
-      background: rgba(12, 15, 22, 0.86);
+      background: rgba(12, 15, 22, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: #f5ebd6;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 600;
       white-space: nowrap;
-      max-width: 140px;
+      max-width: 112px;
       overflow: hidden;
       text-overflow: ellipsis;
       pointer-events: none;
@@ -2583,7 +2579,7 @@
       right: 16px;
       top: 54px;
       width: min(400px, calc(100% - 32px));
-      max-height: calc(100% - 76px);
+      max-height: calc(100% - 178px);
       display: flex;
       flex-direction: column;
       z-index: 20;
@@ -2740,7 +2736,7 @@
       line-height: 1.25;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.14s ease;
+      transition: background 0.06s ease, border-color 0.06s ease, color 0.06s ease;
     }
     .wb-nav-item:hover {
       color: var(--tx-title);
@@ -3041,7 +3037,7 @@
 <script type="text/x-template" id="workbench-tpl">
   <div class="app-shell notranslate" translate="no">
     <!-- Top Header -->
-    <n-card class="header-card" :class="{ 'is-compact': compactHeader }" size="small" :bordered="true" style="margin-bottom: 10px;">
+    <n-card class="header-card" size="small" :bordered="true" style="margin-bottom: 10px;">
       <div class="wb-header-top">
         <div class="wb-brand-block">
           <h1 class="brand-title">
@@ -3051,20 +3047,9 @@
               {{ lang === 'en' ? '🔔 Update v' : '🔔 新版 v' }}{{ updateState.remoteVersion }}
             </button>
           </h1>
-          <n-text v-if="!compactHeader" depth="3" class="wb-brand-sub" style="font-size:12.5px;">{{ subHeaderText }}</n-text>
+          <n-text depth="3" class="wb-brand-sub" style="font-size:12.5px;">{{ subHeaderText }}</n-text>
         </div>
         <div class="wb-header-utils">
-          <button
-            type="button"
-            class="wb-util-btn"
-            :class="{ 'is-active': compactHeader }"
-            @click="toggleCompactHeader"
-            :title="compactHeader ? t('headerExpandTitle', '恢复完整顶栏与公告') : t('headerCompactTitle', '收起副标题与公告，适合 Steam 浮窗/小屏对照')"
-            :aria-label="compactHeader ? t('headerExpandBtn', '展开') : t('headerCompactBtn', '精简')"
-          >
-            <l-icon :name="compactHeader ? 'Maximize2' : 'Minimize2'" :size="13" />
-            <span>{{ compactHeader ? t('headerExpandBtn', '展开') : t('headerCompactBtn', '精简') }}</span>
-          </button>
           <n-dropdown
             trigger="click"
             placement="bottom-end"
@@ -3320,7 +3305,7 @@
         <n-button size="tiny" quaternary @click="dismissUpdateBanner">{{ t('later', '稍后') }}</n-button>
       </n-space>
     </div>
-    <div v-else-if="showWhatsNewBanner && !compactHeader" class="update-banner">
+    <div v-else-if="showWhatsNewBanner" class="update-banner">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
         <strong>{{ t('whatsNewTitle', '📢 v{ver} 更新公告', { ver: localVersion }) }}</strong>
         <span style="color:var(--tx-gold);">{{ (lang === 'en' && localVersionMeta && localVersionMeta.titleEn) ? localVersionMeta.titleEn : (localVersionMeta && localVersionMeta.title ? localVersionMeta.title : t('updateBannerText', '成就防漏独立 Tab、地狱铁全坐标与在线更新已上线')) }}</span>
@@ -3357,7 +3342,7 @@
       </button>
       <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'inventory' }" @click="switchTab('inventory')">
         <l-icon name="Backpack" :size="15" />
-        <span>{{ t('navInventory', '背包 & 营地汇总') }}</span>
+        <span>{{ t('navInventory', '装备与旅人箱汇总') }}</span>
       </button>
       <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'loadout' }" @click="switchTab('loadout')">
         <l-icon name="Users" :size="15" />
@@ -3408,7 +3393,7 @@
                     {{ currentSave.isHonour ? t('honourModeLabel', '荣誉模式 (Honour)') : (currentSave.difficulty || []).join(', ') }}
                   </n-tag>
                   <n-tag :type="!currentSave.modded ? 'success' : 'warning'" size="small">
-                    {{ !currentSave.modded ? t('moddedFalseSafe', 'Modded=False (成就安全)') : t('heroModTrue', 'Modded=True') }}
+                    {{ !currentSave.modded ? t('moddedFalseSafe', '原版纯净 (可解锁成就)') : t('heroModTrue', '已启用 Mod') }}
                   </n-tag>
                 </n-space>
                 <div style="font-size:12.5px;color:var(--tx-sub);margin-bottom:10px;">
@@ -3417,7 +3402,7 @@
                 <n-descriptions bordered :column="isMobile ? 1 : (isCompactViewport ? 2 : 3)" size="small" label-placement="left" class="tabular save-meta-desc">
                   <n-descriptions-item :label="t('heroSaveTime', '存档时间')">{{ currentSave.saveTime || '-' }}</n-descriptions-item>
                   <n-descriptions-item :label="t('heroPlayTime', '累计计时')">{{ (lang === 'en' ? (currentSave.playTimeEn || currentSave.playTime) : currentSave.playTime) || '-' }}</n-descriptions-item>
-                  <n-descriptions-item :label="t('heroQuestProgress', '任务进度')">{{ t('heroQuestStatsVal', '完成 {done} / 进行中 {active}', { done: (currentSave.questStats && currentSave.questStats.completed) ?? questStats.completed, active: (currentSave.questStats && currentSave.questStats.active) ?? questStats.active }) }}</n-descriptions-item>
+                  <n-descriptions-item :label="t('heroQuestProgress', '任务进度')">{{ t('heroQuestStatsVal', '完成 {done} / 进行中 {active}', { done: questStats.completed, active: questStats.active }) }}</n-descriptions-item>
                   <n-descriptions-item :label="t('heroWaypoints', '已解锁传送点')">
                     <span :title="(lang === 'en' ? (currentSave.waypointsEn || currentSave.waypointsZh || currentSave.waypoints || []) : (currentSave.waypointsZh || currentSave.waypoints || [])).join(' · ')" style="cursor:help;border-bottom:1px dashed rgba(212,167,84,0.35);">
                       {{ t('overviewWaypointsVal', '{n} / {total} 个', { n: (currentSave.waypoints || []).length, total: currentSave.waypointsTotal || 40 }) }}
@@ -3457,7 +3442,7 @@
                 </n-alert>
                 <div style="margin-top:8px;padding:6px 10px;border-radius:6px;background:var(--bg-deep);border:1px solid var(--bd-soft);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
                   <span style="font-size:11.5px;color:var(--tx-sub);">
-                    <template v-if="isLive"><span v-html="t('overviewBackupLiveRich', '💾 本地自动护航已开启：手动勾选、成就打卡、BD 配装与防剧透设置已自动同步到 <code>data/user_profile.json</code>（清浏览器缓存不丢）')"></span></template>
+                    <template v-if="isLive"><span>{{ t('overviewBackupLiveRich', '💾 本地自动保存已开启：手动勾选、成就打卡、BD 配装与防剧透设置将自动同步到本地文件（清浏览器缓存不会丢失）') }}</span></template>
                     <template v-else>{{ t('overviewBackupStaticRich', '⚠️ 当前个人勾选与 BD 仅暂存于浏览器缓存（跨设备或清理浏览器前建议导出备份）') }}</template>
                   </span>
                   <n-space :size="6">
@@ -3501,7 +3486,7 @@
           <!-- Party Grid & Deep Inspection -->
           <n-card size="small" style="margin-bottom: 14px;">
             <template #header>{{ t('partyInspectTitle', '当前出战小队体检 · Buff / 灵药 / 蝌蚪与营地同行') }}</template>
-            <template #header-extra><n-text depth="3" style="font-size:12px;">{{ t('partyInspectSub', '点击任意穿戴格子查详情 · 背包装备请至「背包 & 营地汇总」') }}</n-text></template>
+            <template #header-extra><n-text depth="3" style="font-size:12px;">{{ t('partyInspectSub', '点击任意穿戴格子查详情 · 未穿戴装备请至「装备与旅人箱汇总」') }}</n-text></template>
 
             <n-space v-if="currentSave.partyInspection || (currentSave.campCompanions && currentSave.campCompanions.length)" :size="[8,6]" wrap style="margin-bottom:12px;padding:8px 10px;background:var(--bg-inset);border-radius:6px;border:1px solid var(--bd-soft);">
               <n-tag size="small" type="info" :bordered="false">
@@ -3572,7 +3557,8 @@
                         :class="[slotRow.item ? ('rarity-box-' + (slotRow.item.rarity || 'Common')) : 'empty']"
                       >
                         <span v-if="slotRow.item && getPartyEquipIconStyle(slotRow.item)" class="mini-icon-img party-eq-icon-img" :style="getPartyEquipIconStyle(slotRow.item)"></span>
-                        <span v-else class="party-eq-fallback">{{ lang === 'en' ? slotRow.shortEn : slotRow.shortZh }}</span>
+                        <span v-else-if="slotRow.item" class="party-eq-fallback">{{ lang === 'en' ? slotRow.shortEn : slotRow.shortZh }}</span>
+                        <span v-else class="party-eq-fallback" style="opacity:0.45;">·</span>
                       </span>
                       <span class="party-eq-info">
                         <span class="party-eq-slot-lbl">
@@ -3688,7 +3674,12 @@
                 {{ t('catCountVendors', '当前筛选 {vendors} 位商人共 {total} 件商品（含 {core} 件核心必拿 · 已持有/手动标记 {owned} 件）', { vendors: vendorGroups.length, total: vendorStats.total, core: vendorStats.coreTotal, owned: vendorStats.ownedTotal }) }}
               </div>
               <div v-else style="font-size:12.5px;color:var(--tx-muted);margin-top:2px;" class="tabular">
-                {{ t('catCountItems', '当前筛选 {total} 件装备（含 {core} 件核心必拿 · 已持有/手动标记 {owned} 件）', { total: filteredCatalog.length, core: filteredStats.coreTotal, owned: filteredStats.ownedTotal }) }}
+                <template v-if="filteredCatalog.length > filteredStats.uniqueCount">
+                  {{ t('catCountItemsAlt', '当前筛选 {total} 件装备 · {entries} 条途径展示（含 {core} 件核心必拿 · 已持有/手动标记 {owned} 件）', { total: filteredStats.uniqueCount, entries: filteredCatalog.length, core: filteredStats.coreTotal, owned: filteredStats.ownedTotal }) }}
+                </template>
+                <template v-else>
+                  {{ t('catCountItems', '当前筛选 {total} 件装备（含 {core} 件核心必拿 · 已持有/手动标记 {owned} 件）', { total: filteredStats.uniqueCount, core: filteredStats.coreTotal, owned: filteredStats.ownedTotal }) }}
+                </template>
               </div>
             </div>
             <n-space :size="8" wrap align="center">
@@ -3724,11 +3715,11 @@
               </n-button>
               <n-button size="small" quaternary @click="exportUserTags">
                 <template #icon><l-icon name="Download" :size="14" /></template>
-                {{ t('catExportTags', '导出') }}
+                {{ t('catExportTags', '导出标注') }}
               </n-button>
               <n-button size="small" quaternary @click="triggerImportTags">
                 <template #icon><l-icon name="Upload" :size="14" /></template>
-                {{ t('catImportTags', '导入') }}
+                {{ t('catImportTags', '导入标注') }}
               </n-button>
               <input ref="importFileRef" type="file" accept=".json" style="display:none;" @change="onImportTagsFile" />
             </n-space>
@@ -3896,7 +3887,8 @@
                   </span>
                   <span class="ui-pill ui-pill-slot">{{ LAct(vg.act) }}</span>
                   <strong style="color:var(--tx-title);font-size:15px;font-weight:700;">{{ LVendor(vg.vendor) }}</strong>
-                  <span style="color:var(--tx-muted);font-size:12px;" class="tabular">{{ t('grpCountItems', '共 {n} 件', { n: vg.items.length }) }}{{ t('grpRemainingGp', ' · 待购总底价 {gp} gp', { gp: vg.remainingGp }) }}</span>
+                  <span style="color:var(--tx-muted);font-size:12px;" class="tabular">{{ t('grpCountItems', '共 {n} 件', { n: vg.items.length }) }}{{ vg.remainingGp > 0 ? t('grpRemainingGp', ' · 待购总底价 {gp} gp', { gp: vg.remainingGp }) : '' }}</span>
+                  <span v-if="vg.owned >= vg.items.length" class="ui-pill ui-pill-done" style="padding:1px 7px;font-size:11px;">{{ t('vendorAllDoneTag', '✓ 已拿齐') }}</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:6px;" class="tabular" @click.stop>
                   <span class="ui-pill ui-pill-core" style="padding:2px 8px;font-size:11.5px;">{{ t('grpCorePill', '核心 {owned}/{total}', { owned: vg.coreOwned, total: vg.coreTotal }) }}</span>
@@ -4400,7 +4392,7 @@
                       <span class="ui-pill ui-pill-core" style="font-size:10.5px;">{{ t('msPermaTarget', '推荐：{target}', { target: LPermaBonus(p).target }) }}</span>
                     </div>
                     <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-                      <n-tag v-if="p.acquired" type="success" size="tiny" :bordered="false">{{ t('msPermaSaveOk', '✓ 存档已获 ({ev})', { ev: Array.isArray(p.evidence) ? p.evidence.map(e => LEvidence(e)).join(', ') : LEvidence(p.evidence || '') }) }}</n-tag>
+                      <n-tag v-if="p.acquired" type="success" size="tiny" :bordered="false">{{ t('msPermaSaveOk', '✓ 存档已获') }}</n-tag>
                       <n-tag v-else-if="manualChecks['perma:' + p.id]" type="success" size="tiny" :bordered="false">{{ t('msPermaManualOk', '✓ 手动已标') }}</n-tag>
                       <n-tag v-else-if="p.partialDone" type="info" size="tiny" :bordered="false">◐ {{ p.partialLabel }}</n-tag>
                       <n-tag v-else type="warning" size="tiny" :bordered="false">{{ t('msPermaTodo', '尚未获取') }}</n-tag>
@@ -4907,9 +4899,9 @@
         </template>
       </n-tab-pane>
       <!-- Tab 5: Backpack & Camp Storage Overview (+ Collapsible Save Diff) -->
-      <n-tab-pane name="inventory" :tab="t('tabInventory', '背包 & 营地汇总')">
+      <n-tab-pane name="inventory" :tab="t('tabInventory', '装备与旅人箱汇总')">
         <template #tab>
-          <n-space align="center" :size="6"><l-icon name="Backpack" :size="15" /><span>{{ t('tabInventory', '背包 & 营地汇总') }}</span></n-space>
+          <n-space align="center" :size="6"><l-icon name="Backpack" :size="15" /><span>{{ t('tabInventory', '装备与旅人箱汇总') }}</span></n-space>
         </template>
 
         <template v-if="currentSave">
@@ -4930,19 +4922,23 @@
             <div class="ach-kpi-box" :class="{ 'is-active': invScope === 'EQUIPPED' }" @click="invScope = 'EQUIPPED'">
               <div class="ach-kpi-label"><span class="kpi-hd-icon"><l-icon name="Shield" :size="13" style="color:var(--tx-green);" />{{ t('invKpiEquippedClean', '当前穿戴在身') }}</span></div>
               <div class="ach-kpi-val">{{ invCounts.equipped }}</div>
-              <div class="ach-kpi-sub">{{ t('invKpiEquippedSub', '出战/营地角色实际佩戴中') }}</div>
+              <div class="ach-kpi-sub">{{ t('invKpiEquippedSub', '出战小队角色穿戴中') }}</div>
             </div>
             <div class="ach-kpi-box" :class="{ 'is-active': invScope === 'CAMP_COMP' }" @click="invScope = 'CAMP_COMP'">
               <div class="ach-kpi-label"><span class="kpi-hd-icon"><l-icon name="Users" :size="13" style="color:var(--tx-muted);" />{{ t('invKpiCampCompClean', '营地同伴携带') }}</span></div>
               <div class="ach-kpi-val">{{ invCounts.campComp }}</div>
-              <div class="ach-kpi-sub">{{ t('invKpiCampCompSub', '留守营地的同伴所持物品') }}</div>
+              <div class="ach-kpi-sub">{{ t('invKpiCampCompSub', '留守营地同伴穿戴或携带') }}</div>
             </div>
           </div>
 
           <n-card size="small" style="margin-bottom: 14px;">
-            <template #header>{{ t('invHeader', '背包 & 营地装备一览汇总') }}</template>
+            <template #header>{{ t('invHeader', '全队装备与旅人箱汇总（魔法与特殊装备）') }}</template>
             <template #header-extra>
-              <n-space :size="6" wrap>
+              <n-space :size="6" wrap align="center">
+                <label v-if="invViewMode === 'table'" class="ui-chk" style="margin-right:4px;">
+                  <input type="checkbox" v-model="invShowStatsId" />
+                  <span>{{ t('invShowStatsId', '显示内部 ID') }}</span>
+                </label>
                 <n-button size="tiny" :type="invViewMode === 'cards' ? 'primary' : 'default'" secondary @click="invViewMode = 'cards'">{{ t('invModeCards', '分组卡片总览') }}</n-button>
                 <n-button size="tiny" :type="invViewMode === 'table' ? 'primary' : 'default'" secondary @click="invViewMode = 'table'">{{ t('invModeTable', '精简列表') }}</n-button>
               </n-space>
@@ -4952,7 +4948,7 @@
               <n-select v-model:value="invOwner" :options="invOwnerOptions" size="small" class="inv-owner-sel" />
               <n-select v-model:value="invSlotFilter" :options="slotFilterOptions" size="small" style="width:140px;max-width:100%;" />
               <n-select v-model:value="invTagFilter" :options="tagFilterOptions" size="small" style="width:165px;max-width:100%;" />
-              <n-input v-model:value="invSearch" size="small" clearable :placeholder="t('invSearchPlaceholder', '搜物品名 / 流派 / Stats ID...')" class="inv-search-in" />
+              <n-input v-model:value="invSearch" size="small" clearable :placeholder="t('invSearchCleanPlaceholder', '搜物品名 / 流派 / 持有者...')" class="inv-search-in" />
               <label class="ui-chk">
                 <input type="checkbox" v-model="invCoreOnly" />
                 <span>{{ t('invViewCoreOnly', '仅看核心装备') }}</span>
@@ -4975,7 +4971,7 @@
                     v-for="(it, idx) in grp.items"
                     :key="(it.stats || '') + idx + (it.equipSlotKey || '')"
                     class="inv-item-card"
-                    @click="openItemDetail((it._cat && it._cat.id) || it.stats || it.zh)"
+                    @click="openItemDetail((it._cat && it._cat.id) || it.stats || it.zh, it)"
                   >
                     <div class="mini-icon-box" :class="'rarity-box-' + ((it._cat && it._cat.rarity) || it.rarity || 'Common')" style="width:32px;height:32px;border-radius:6px;flex-shrink:0;">
                       <span v-if="resolveOwnedItemIconStyle(it, 28)" class="mini-icon-img" :style="{ ...(resolveOwnedItemIconStyle(it, 28) || {}), width: '28px', height: '28px' }"></span>
@@ -5726,7 +5722,6 @@
                     <n-tag v-if="hn.act" size="tiny" type="default" :bordered="false">Act {{ hn.act }}</n-tag>
                     <strong style="font-size:13px;color:var(--tx-title);">{{ LStoryNight(hn).title }}</strong>
                   </div>
-                  <span style="font-size:11px;color:var(--tx-muted);">{{ hn.key }}</span>
                 </div>
               </div>
             </div>
@@ -6038,7 +6033,7 @@
                     <n-tag v-else-if="tf.status === 'unspawned'" size="tiny" type="default" :bordered="false">{{ t('achT15UnspTag', '⏳ 未入场') }}</n-tag>
                     <n-tag v-else size="tiny" type="default" :bordered="false">{{ t('achT15PendingStatus', '待读档') }}</n-tag>
                   </div>
-                  <div v-if="tf.levelZh" style="font-size:11px;color:var(--tx-blue);">{{ t('achT15LocationPrefix', '位置：') }}{{ LTieflingRow(tf).levelLabel }}</div>
+                  <div v-if="tf.levelZh && currentSave && tf.levelZh !== currentSave.levelZh" style="font-size:11px;color:var(--tx-blue);">{{ t('achT15LocationPrefix', '位置：') }}{{ LTieflingRow(tf).levelLabel }}</div>
                   <div style="font-size:11.5px;color:var(--tx-sub);line-height:1.45;">{{ LTieflingRow(tf).note }}</div>
                   <div v-if="tf.status === 'dead' && tf.evidence" style="font-size:11px;color:#f87171;">{{ t('achT15EvidencePrefix', '判定依据：') }}{{ LTieflingRow(tf).evidence }}</div>
                 </div>
@@ -6453,11 +6448,20 @@
           <n-space :size="8" wrap>
             <n-button size="small" secondary @click="exportAllUserBackupJson">{{ t('exportBackupBtn', '💾 导出全部个人备份') }}</n-button>
             <n-button size="small" secondary @click="triggerImportAllBackup">{{ t('importBackupBtn', '📂 导入备份恢复') }}</n-button>
-            <n-button size="small" secondary @click="exportDiagnosticBundle">
-              <template #icon><l-icon name="ShieldAlert" :size="13" /></template>
-              {{ t('exportDiag', '导出脱敏诊断包') }}
-            </n-button>
-            <n-button size="small" secondary @click="triggerImportDiag">{{ t('updateLoadDiagBtn', '载入诊断包 (排错复现)') }}</n-button>
+            <n-dropdown
+              trigger="click"
+              placement="top-start"
+              :options="[
+                { key: 'exportDiag', label: t('exportDiag', '导出脱敏诊断包') },
+                { key: 'importDiag', label: t('updateLoadDiagBtn', '载入诊断包 (排错复现)') }
+              ]"
+              @select="(k) => { if (k === 'exportDiag') exportDiagnosticBundle(); else if (k === 'importDiag') triggerImportDiag(); }"
+            >
+              <n-button size="small" quaternary>
+                {{ t('diagToolsMenu', '排错工具') }}
+                <l-icon name="ChevronDown" :size="12" style="margin-left:3px;opacity:0.72;" />
+              </n-button>
+            </n-dropdown>
             <input ref="importDiagFileRef" type="file" accept=".json" style="display:none;" @change="onImportDiagFile" />
             <input ref="importBackupFileRef" type="file" accept=".json" style="display:none;" @change="onImportAllBackupFile" />
           </n-space>
@@ -6765,7 +6769,7 @@
           </div>
           <div style="min-width:0;flex:1;">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <button v-if="!detailModalItem.isNonUnique" class="ui-star" :class="{ on: detailModalItem.isCore }" :title="t('coreStarTitle', '切换是否为核心必拿')" @click="toggleCoreStar(detailModalItem)">
+              <button v-if="!detailModalItem.isNonUnique && !detailModalItem._isSaveFallback" class="ui-star" :class="{ on: detailModalItem.isCore }" :title="t('coreStarTitle', '切换是否为核心必拿')" @click="toggleCoreStar(detailModalItem)">
                 <svg width="15" height="15" viewBox="0 0 24 24" :fill="detailModalItem.isCore ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               </button>
               <span :class="'rarity-' + (detailModalItem.rarity || 'Common')" style="font-weight:700;font-size:16px;line-height:1.25;">{{ LItemName(detailModalItem) }}</span>
@@ -6838,26 +6842,27 @@
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px solid var(--bd-soft);">
           <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
             <span v-for="tg in detailModalItem.tags" :key="tg" class="ui-tag" :data-tone="getTagTone(tg)" style="margin:0;">{{ LTag(tg) }}</span>
-            <button v-if="!detailModalItem.isNonUnique" class="ui-edit-btn" style="margin-left:4px;" @click="openTagModal(detailModalItem)">
+            <button v-if="!detailModalItem.isNonUnique && !detailModalItem._isSaveFallback" class="ui-edit-btn" style="margin-left:4px;" @click="openTagModal(detailModalItem)">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
               {{ t('catEditTags', '编辑标注') }}
             </button>
           </div>
-          <span class="mono" style="color:var(--tx-dim);font-size:11px;">{{ detailModalItem.id }}</span>
+          <span v-if="showExtraMeta" class="mono" style="color:var(--tx-dim);font-size:11px;">{{ detailModalItem.id }}</span>
         </div>
       </div>
 
       <template #footer>
         <div v-if="detailModalItem" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;width:100%;">
           <div>
-            <label v-if="!detailModalItem._own.owned && detailModalItem.gearKind !== 'spell'" class="ui-chk">
+            <label v-if="!detailModalItem._own.owned && detailModalItem.gearKind !== 'spell' && !detailModalItem._isSaveFallback" class="ui-chk">
               <input type="checkbox" :checked="detailModalItem._manualDone" @change="setManualCheck('cat:' + detailModalItem.id, $event.target.checked)" />
               {{ t('markedManually', '手动标记已拿') }}
             </label>
-            <span v-if="detailModalItem.isNonUnique" style="font-size:11.5px;color:var(--tx-muted);">{{ t('detailNoMapNote', '通用/法术装备仅收录于 BD 配装器（无地图唯一标点）') }}</span>
+            <span v-if="detailModalItem._isSaveFallback" style="font-size:11.5px;color:var(--tx-muted);">{{ t('itemDetailGenericNote', '存档背包内已检测到该装备（未收录进 563 件唯一装备图鉴）') }}</span>
+            <span v-else-if="detailModalItem.isNonUnique" style="font-size:11.5px;color:var(--tx-muted);">{{ t('detailNoMapNote', '通用/法术装备仅收录于 BD 配装器（无地图唯一标点）') }}</span>
           </div>
           <n-space :size="8">
-            <n-button v-if="!detailModalItem.isNonUnique" size="small" secondary @click="jumpFromDetailToCatalog">{{ t('itemDetailOpenCatalog', '去图鉴查看 ↗') }}</n-button>
+            <n-button v-if="!detailModalItem.isNonUnique && !detailModalItem._isSaveFallback" size="small" secondary @click="jumpFromDetailToCatalog">{{ t('itemDetailOpenCatalog', '去图鉴查看 ↗') }}</n-button>
             <n-button size="small" type="primary" @click="itemDetailModal.open = false">{{ t('itemDetailClose', '关闭') }}</n-button>
           </n-space>
         </div>
@@ -6866,21 +6871,14 @@
 
     <!-- Tag / Source / Effect Editor Modal -->
     <n-modal v-model:show="modal.open" preset="card" :title="t('modalTagTitle', '编辑装备标注：{name}', { name: lang === 'en' ? (modal.en || modal.zh) : modal.zh })" style="width: 580px; max-width: 95vw;">
-      <div class="mono" style="color:var(--tx-muted);margin-bottom:12px;">{{ modal.id }}</div>
       <n-form label-placement="top" size="small">
         <n-form-item :label="t('modalTagCoreLabel', '核心评级')">
           <n-checkbox v-model:checked="modal.core">
             <span style="color:var(--tx-gold);font-weight:600;">{{ t('modalTagCoreCheck', '标记为核心必拿 (T0 / 关键质变)') }}</span>
           </n-checkbox>
         </n-form-item>
-        <n-form-item :label="t('modalTagRegionLabel', '所属阶段 / 地区')">
-          <n-select v-model:value="modal.region" :options="regionEditOptions" filterable />
-        </n-form-item>
-        <n-form-item :label="t('modalTagSourceLabel', '来源出处（留空恢复图鉴默认）')">
-          <n-input v-model:value="modal.source" :placeholder="t('modalTagSourcePh', '例如：Act 1 散塔林会勃姆商店购买...')" clearable />
-        </n-form-item>
-        <n-form-item :label="t('modalTagEffectLabel', '效果 / 属性描述补充（留空恢复解包默认）')">
-          <n-input v-model:value="modal.effect" type="textarea" :rows="2" :placeholder="t('modalTagEffectPh', '可补充或覆盖效果说明...')" />
+        <n-form-item :label="t('modalTagNoteLabel', '个人备注 / 获取路线提示')">
+          <n-input v-model:value="modal.note" type="textarea" :rows="2" :placeholder="t('modalTagNotePh', '写点自己习惯的获取方法或搭配备注...')" />
         </n-form-item>
         <n-form-item :label="t('modalTagTagsLabel', '流派 / 用途标签')">
           <div style="width:100%;">
@@ -6895,9 +6893,20 @@
             </n-input-group>
           </div>
         </n-form-item>
-        <n-form-item :label="t('modalTagNoteLabel', '个人备注 / 获取路线提示')">
-          <n-input v-model:value="modal.note" type="textarea" :rows="2" :placeholder="t('modalTagNotePh', '写点自己习惯的获取方法或搭配备注...')" />
-        </n-form-item>
+        <details style="margin-top:4px;padding:8px 10px;border-radius:6px;background:var(--bg-deep);border:1px solid var(--bd-soft);">
+          <summary style="cursor:pointer;font-size:12px;color:var(--tx-sub);font-weight:600;user-select:none;">{{ t('tagModalAdvancedTitle', '进阶：覆盖图鉴默认地区 / 出处 / 词条') }}</summary>
+          <div style="margin-top:10px;">
+            <n-form-item :label="t('modalTagRegionLabel', '所属阶段 / 地区')">
+              <n-select v-model:value="modal.region" :options="regionEditOptions" filterable />
+            </n-form-item>
+            <n-form-item :label="t('modalTagSourceLabel', '来源出处（留空恢复图鉴默认）')">
+              <n-input v-model:value="modal.source" :placeholder="t('modalTagSourcePh', '例如：Act 1 散塔林会勃姆商店购买...')" clearable />
+            </n-form-item>
+            <n-form-item :label="t('modalTagEffectLabel', '效果 / 属性描述补充（留空恢复解包默认）')" style="margin-bottom:0;">
+              <n-input v-model:value="modal.effect" type="textarea" :rows="2" :placeholder="t('modalTagEffectPh', '可补充或覆盖效果说明...')" />
+            </n-form-item>
+          </div>
+        </details>
       </n-form>
       <template #footer>
         <n-space justify="end">
@@ -8050,7 +8059,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "3.0.2";
+  const APP_FALLBACK_VERSION = "3.0.3";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -8524,7 +8533,7 @@
         const kw = kwFilter.value.trim().toLowerCase();
         if (!kw) return [];
         const _lang = lang.value;
-        const mapNameById = Object.fromEntries((props.maps || []).map(m => [m.id, LMap(m)]));
+        const mapNameById = Object.fromEntries((props.maps || []).map(m => [m.id, LMap(m).name]));
         return (props.pins || [])
           .filter(p => String(p._search || "").toLowerCase().includes(kw))
           .slice(0, 18)
@@ -8542,7 +8551,7 @@
         if (!st || !mp) return;
         const rect = st.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
-        const pad = 28;
+        const pad = 42;
         const sc = Math.min((rect.width - pad * 2) / mp.w, (rect.height - pad * 2) / mp.h, 1.35);
         view.scale = Math.max(0.25, sc);
         view.x = (rect.width - mp.w * view.scale) / 2;
@@ -8998,13 +9007,6 @@
 
       const isMobile = ref(typeof window !== "undefined" ? window.innerWidth <= 768 : false);
       const isCompactViewport = ref(typeof window !== "undefined" ? window.innerWidth < 1200 : false);
-      const compactHeader = ref((() => {
-        try { return localStorage.getItem("bg3_workbench_compact_header_v1") === "1"; } catch { return false; }
-      })());
-      function toggleCompactHeader() {
-        compactHeader.value = !compactHeader.value;
-        try { localStorage.setItem("bg3_workbench_compact_header_v1", compactHeader.value ? "1" : "0"); } catch {}
-      }
       const bdPresetsOpen = ref((() => {
         try { return localStorage.getItem("bg3_bd_presets_open_v1") !== "0"; } catch { return true; }
       })());
@@ -9835,6 +9837,7 @@
       const invSlotFilter = ref("ALL");
       const invTagFilter = ref("ALL");
       const invCoreOnly = ref(false);
+      const invShowStatsId = ref(false);
       const invViewMode = ref("cards"); // 'cards' | 'table'
 
       const modal = reactive({
@@ -9873,12 +9876,37 @@
         value: s.path
       })));
 
+      const SUBREGION_FALLBACK_ZH = {
+        CAMP_SUB: "营地",
+        GOB_ThroneRoom_SUB: "破碎圣所",
+        FOR_Cellar_SUB: "染疫村落地下室",
+        WLD_HagLair_SUB: "鬼婆巢穴",
+        SCL_LastLight_SUB: "终焉光芒旅店",
+        SCL_Moonrise_SUB: "月出之塔",
+        SCL_Gauntlet_SUB: "莎尔的试炼场",
+        CTY_Sewers_SUB: "下城区下水道"
+      };
+      const SUBREGION_FALLBACK_EN = {
+        CAMP_SUB: "Camp",
+        GOB_ThroneRoom_SUB: "Shattered Sanctum",
+        FOR_Cellar_SUB: "Blighted Village Cellar",
+        WLD_HagLair_SUB: "Auntie Ethel's Lair",
+        SCL_LastLight_SUB: "Last Light Inn",
+        SCL_Moonrise_SUB: "Moonrise Towers",
+        SCL_Gauntlet_SUB: "Gauntlet of Shar",
+        CTY_Sewers_SUB: "Lower City Sewers"
+      };
       const partySubregion = computed(() => {
         const d = currentSave.value;
         const p0 = d && d.party && d.party[0];
         if (!p0) return "";
-        if (lang.value === "en") return p0.subregionEn || LRegion(p0.subregionZh) || p0.subregionZh || "";
-        return p0.subregionZh || "";
+        const rawSub = String(p0.subregion || "").trim();
+        if (lang.value === "en") {
+          const enVal = p0.subregionEn || SUBREGION_FALLBACK_EN[rawSub] || LRegion(p0.subregionZh) || p0.subregionZh || "";
+          return /^[A-Z0-9_]+(?:_SUB|_Main_[A-Z0-9]+)$/.test(enVal) ? "" : enVal;
+        }
+        const zhVal = SUBREGION_FALLBACK_ZH[p0.subregionZh] || SUBREGION_FALLBACK_ZH[rawSub] || p0.subregionZh || "";
+        return /^[A-Z0-9_]+(?:_SUB|_Main_[A-Z0-9]+)$/.test(zhVal) ? "" : zhVal;
       });
 
       async function persistUserTags() {
@@ -10136,6 +10164,25 @@
         let owners = toArr(ownMap[itemId]);
         if (owners.length === 0 && d.ownedItems) {
           owners = Array.from(new Set(toArr(d.ownedItems).filter(x => x.stats === itemId).map(x => x.owner)));
+        }
+        if (owners.length === 0 && itemId === "DEN_VoloOperation_ErsatzEye") {
+          const voloOwners = [];
+          for (const pm of toArr(d.party)) {
+            const rawSt = toArr(pm && pm.rawStatuses);
+            const permaSt = toArr(pm && pm.permaStatuses);
+            if (rawSt.some(st => /^(VOLO_ERSATZ_EYE|DEN_VOLO_ERSATZEYE)$/i.test(st)) || permaSt.some(ps => /瓦罗|Volo/i.test(ps))) {
+              if (pm.name) voloOwners.push(pm.name);
+            }
+          }
+          if (voloOwners.length > 0) {
+            owners = voloOwners;
+          } else {
+            const voloPerma = toArr(d.permaBonuses).find(pb => pb && pb.id === "volo_eye" && pb.acquired);
+            if (voloPerma) {
+              const p0 = toArr(d.party)[0];
+              owners = [p0 && p0.name ? p0.name : t("mapDefaultParty", "当前小队")];
+            }
+          }
         }
         return { owned: owners.length > 0, owners, world: toArr(wMap[itemId]) };
       }
@@ -10666,21 +10713,38 @@
           return;
         }
         focusSeq++;
+        const inModal = !!(itemDetailModal.open || bdGuideModal.open || mechanicsModalOpen.value);
+        const routeFocus = (req, title, jumpLabel) => {
+          if (inModal) {
+            mapModal.title = title;
+            mapModal.focusReq = req;
+            mapModal.open = true;
+            return;
+          }
+          commitNavTransition(() => {
+            tabMapFocus.value = req;
+            activeTab.value = "worldmap";
+          }, { jumpReason: jumpLabel, scrollToTop: true });
+        };
         if (opts.kind === "item" && opts.itemId) {
           const hit = mapAllPins.value.find(p => p.uid === "item:" + opts.itemId);
           if (hit) {
-            mapModal.title = t("mapModalTitleSuffix", `${hit.name} · 互动大地图定位`, { title: hit.name });
-            mapModal.focusReq = { pinUid: hit.uid, seq: focusSeq };
-            mapModal.open = true;
+            routeFocus(
+              { pinUid: hit.uid, seq: focusSeq },
+              t("mapModalTitleSuffix", `${hit.name} · 互动大地图定位`, { title: hit.name }),
+              t("returnBarJumpMap", `地图定位：${hit.name}`, { name: hit.name })
+            );
             return;
           }
         }
         if (opts.kind === "mat" && opts.matId) {
           const hit = mapAllPins.value.find(p => p.uid === "mat:" + opts.matId);
           if (hit) {
-            mapModal.title = t("mapModalTitleSuffix", `${hit.name} · 互动大地图定位`, { title: hit.name });
-            mapModal.focusReq = { pinUid: hit.uid, seq: focusSeq };
-            mapModal.open = true;
+            routeFocus(
+              { pinUid: hit.uid, seq: focusSeq },
+              t("mapModalTitleSuffix", `${hit.name} · 互动大地图定位`, { title: hit.name }),
+              t("returnBarJumpMap", `地图定位：${hit.name}`, { name: hit.name })
+            );
             return;
           }
         }
@@ -10697,18 +10761,20 @@
           mp = maps.find(m => m.level === lv && m.primary) || maps.find(m => m.level === lv) || maps[0];
         }
         const fallbackTitle = opts.title || t("mapCoordLabel", "坐标定位");
-        mapModal.title = t("mapModalTitleSuffix", `${fallbackTitle} · 互动大地图`, { title: fallbackTitle });
-        mapModal.focusReq = {
-          mapId: mp.id,
-          x: xy.x,
-          y: xy.y,
-          coords: opts.coords,
-          title: opts.title || t("mapCoordPointTitle", "坐标点位"),
-          act: opts.act || mp.act,
-          source: opts.source || "",
-          seq: focusSeq
-        };
-        mapModal.open = true;
+        routeFocus(
+          {
+            mapId: mp.id,
+            x: xy.x,
+            y: xy.y,
+            coords: opts.coords,
+            title: opts.title || t("mapCoordPointTitle", "坐标点位"),
+            act: opts.act || mp.act,
+            source: opts.source || "",
+            seq: focusSeq
+          },
+          t("mapModalTitleSuffix", `${fallbackTitle} · 互动大地图`, { title: fallbackTitle }),
+          t("returnBarJumpMap", `地图定位：${fallbackTitle}`, { name: fallbackTitle })
+        );
       }
       provide("openCoordMap", openCoordMap);
 
@@ -11420,10 +11486,14 @@
         }, { jumpReason: dispKw ? t("returnBarJumpItem", "已定位装备：{kw}", { kw: dispKw }) : "", scrollToTop: true });
       }
 
-      const itemDetailModal = reactive({ open: false, itemId: "" });
+      const itemDetailModal = reactive({ open: false, itemId: "", fallbackItem: null });
       const detailModalItem = computed(() => {
-        if (!itemDetailModal.open || !itemDetailModal.itemId) return null;
-        return plannerById.value.get(itemDetailModal.itemId) || null;
+        if (!itemDetailModal.open) return null;
+        if (itemDetailModal.itemId) {
+          const hit = plannerById.value.get(itemDetailModal.itemId);
+          if (hit) return hit;
+        }
+        return itemDetailModal.fallbackItem || null;
       });
       function findCatalogItemByKey(idOrName) {
         const key = String(idOrName || "").trim();
@@ -11437,13 +11507,42 @@
           LItemName(x).toLowerCase() === low
         ) || null;
       }
-      function openItemDetail(idOrName) {
+      function openItemDetail(idOrName, rawFallback) {
         const hit = findCatalogItemByKey(idOrName);
         if (!hit) {
+          if (rawFallback && (rawFallback.zh || rawFallback.en || rawFallback.stats)) {
+            hideSpellTip();
+            const ownerStr = rawFallback.owner ? LOwner(rawFallback.owner, rawFallback.ownerEn) : "";
+            const slotStr = rawFallback.equipSlot || inferFallbackSlotFromItem(rawFallback) || "装备";
+            const spr = Array.isArray(rawFallback.spr) ? rawFallback.spr : getFallbackSprByItem(rawFallback);
+            itemDetailModal.itemId = "";
+            itemDetailModal.fallbackItem = {
+              id: rawFallback.stats || rawFallback.zh || "",
+              zh: rawFallback.zh || rawFallback.stats || "",
+              en: rawFallback.en || "",
+              rarity: rawFallback.rarity || "Common",
+              slot: slotStr,
+              act: currentSaveActLabel.value || "第一幕",
+              region: "",
+              source: ownerStr
+                ? t("itemDetailSaveHolderSrc", `当前持有者：${ownerStr}`, { owner: ownerStr })
+                : t("invHeader", "全队装备与旅人箱汇总"),
+              effect: "",
+              desc: "",
+              tags: [],
+              spr,
+              _own: { owned: true, owners: rawFallback.owner ? [rawFallback.owner] : [], world: [] },
+              _manualDone: false,
+              _isSaveFallback: true
+            };
+            itemDetailModal.open = true;
+            return;
+          }
           jumpToItem(idOrName);
           return;
         }
         hideSpellTip();
+        itemDetailModal.fallbackItem = null;
         itemDetailModal.itemId = hit.id;
         itemDetailModal.open = true;
       }
@@ -11592,7 +11691,12 @@
             if (it.isCore) { g.coreTotal++; if (isOwned) g.coreOwned++; }
           });
         });
-        return Array.from(map.values()).sort((a, b) => a.actOrder - b.actOrder || b.coreTotal - a.coreTotal);
+        return Array.from(map.values()).sort((a, b) => {
+          const doneA = a.owned >= a.items.length ? 1 : 0;
+          const doneB = b.owned >= b.items.length ? 1 : 0;
+          if (doneA !== doneB) return doneA - doneB;
+          return a.actOrder - b.actOrder || b.coreTotal - a.coreTotal;
+        });
       });
 
       function isVendorExpanded(vName) {
@@ -11628,7 +11732,7 @@
           if (it.isCore) coreTotal++;
           if (it._own.owned || it._manualDone) ownedTotal++;
         });
-        return { coreTotal, ownedTotal };
+        return { uniqueCount: seen.size, coreTotal, ownedTotal };
       });
 
       const groupedCatalog = computed(() => {
@@ -12010,18 +12114,24 @@
         });
       });
 
+      function isNotableOwnedItem(it, catIt) {
+        if (!it) return false;
+        const c = catIt !== undefined ? catIt : catalogById.value.get(it.stats);
+        return !!(c || it.rarity || /^(MAG_|UNI_|ORI_|DEN_|GOB_|PLA_|FOR_|UND_|CRE_|SHA_|WYR_|LOW_|SCL_|TWN_|HAV_|MOO_|ACT1_|QUEST_|HAG_)/.test(it.stats || ""));
+      }
+
       const invCounts = computed(() => {
         const d = currentSave.value;
         const list = (d && d.ownedItems) ? d.ownedItems : [];
         let equipped = 0, bag = 0, campChest = 0, campComp = 0;
         list.forEach(it => {
-          const catIt = catalogById.value.get(it.stats);
-          const isNotable = !!catIt || !!it.rarity || /^(MAG_|PLA_|CHA_|UND_|CRE_|SCL_|SHA_|WYR_|LOW_)/.test(it.stats || "");
-          if (!isNotable) return;
-          if (it.equipped === true) equipped++;
-          if (it.container === "camp_chest" || it.ownerKind === "camp_chest") campChest++;
-          else if (it.container === "camp_companion" || (it.ownerKind === "camp_companion" && it.equipped !== true)) campComp++;
-          else if (it.equipped !== true) bag++;
+          if (!isNotableOwnedItem(it)) return;
+          const isCampChest = it.container === "camp_chest" || it.ownerKind === "camp_chest";
+          const isCampComp = it.ownerKind === "camp_companion" || it.container === "camp_companion";
+          if (isCampChest) campChest++;
+          else if (isCampComp) campComp++;
+          else if (it.equipped === true) equipped++;
+          else bag++;
         });
         return { total: equipped + bag + campChest + campComp, equipped, bag, campChest, campComp };
       });
@@ -12031,6 +12141,7 @@
         const list = (d && d.ownedItems) || [];
         const map = new Map();
         list.forEach(i => {
+          if (!isNotableOwnedItem(i)) return;
           if (i.owner && !map.has(i.owner)) map.set(i.owner, i.ownerEn || "");
         });
         return [{ label: t("invAllOwners", `全部持有者 (${map.size})`, { n: map.size }), value: "ALL" }].concat(
@@ -12045,10 +12156,10 @@
         return d.ownedItems
           .map(it => ({ ...it, _cat: catalogById.value.get(it.stats) || null }))
           .filter(it => {
-            if (!it._cat && !it.rarity && !/^(MAG_|PLA_|CHA_|UND_|CRE_|SCL_|SHA_|WYR_|LOW_)/.test(it.stats || "")) return false;
-            if (invScope.value === "EQUIPPED" && it.equipped !== true) return false;
+            if (!isNotableOwnedItem(it, it._cat)) return false;
+            if (invScope.value === "EQUIPPED" && (it.equipped !== true || it.ownerKind === "camp_companion")) return false;
             if (invScope.value === "IDLE" && (it.equipped === true || it.ownerKind === "camp_companion")) return false;
-            if (invScope.value === "CAMP_COMP" && it.ownerKind !== "camp_companion") return false;
+            if (invScope.value === "CAMP_COMP" && it.ownerKind !== "camp_companion" && it.container !== "camp_companion") return false;
             if (invOwner.value !== "ALL" && it.owner !== invOwner.value) return false;
             if (invSlotFilter.value !== "ALL" && (!it._cat || it._cat.slot !== invSlotFilter.value)) return false;
             if (invTagFilter.value !== "ALL" && (!it._cat || !Array.isArray(it._cat.tags) || !it._cat.tags.includes(invTagFilter.value))) return false;
@@ -12113,7 +12224,7 @@
 
       const invColumns = computed(() => {
         const _lang = lang.value;
-        return [
+        const cols = [
           { title: t("invColOwner", "持有者"), key: "owner", width: 130, render: row => h("strong", LOwner(row.owner, row.ownerEn)) },
           {
             title: t("invColWhere", "状态 / 槽位"),
@@ -12138,16 +12249,17 @@
               const boxCls = "mini-icon-box rarity-box-" + ((catIt && catIt.rarity) || row.rarity || "Common");
               const dispName = catIt ? LItemName(catIt) : (_lang === "en" && row.en ? row.en : row.zh);
               const children = [];
-              if (catIt && catIt.spr) {
+              const iconStyle = resolveOwnedItemIconStyle(row, 20);
+              if (iconStyle) {
                 children.push(h("span", { class: boxCls, style: "width:22px;height:22px;border-radius:4px;" }, [
-                  h("span", { class: "mini-icon-img", style: { ...(getIconStyle(catIt, 20) || {}), width: "20px", height: "20px" } })
+                  h("span", { class: "mini-icon-img", style: { ...iconStyle, width: "20px", height: "20px" } })
                 ]));
               }
               children.push(h("span", {
                 class: rCls,
-                style: catIt ? "font-weight:700;cursor:pointer;text-decoration:underline dotted rgba(212,167,84,0.45);text-underline-offset:3px;" : "font-weight:700;",
-                title: catIt ? t("itemClickDetail", "点击查看装备详情") : "",
-                onClick: catIt ? () => openItemDetail(catIt.id) : undefined
+                style: "font-weight:700;cursor:pointer;text-decoration:underline dotted rgba(212,167,84,0.45);text-underline-offset:3px;",
+                title: t("itemClickDetail", "点击查看装备详情"),
+                onClick: () => openItemDetail((catIt && catIt.id) || row.stats || row.zh, row)
               }, dispName));
               return h("div", { style: "display:inline-flex;align-items:center;gap:7px;" }, children);
             }
@@ -12161,13 +12273,16 @@
               const r = (catIt && catIt.rarity) || row.rarity || "";
               return h("span", { class: "rarity-" + (r || "Common"), style: "font-size:12px;font-weight:600;" }, r ? LRarity(r) : t("invRarityCommon", "普通/剧情"));
             }
-          },
-          {
+          }
+        ];
+        if (invShowStatsId.value) {
+          cols.push({
             title: "Stats ID",
             key: "stats",
             render: row => h("span", { class: "mono notranslate", translate: "no", style: "color:var(--tx-muted);" }, row.stats)
-          }
-        ];
+          });
+        }
+        return cols;
       });
 
       function getSaveFingerprintFromList(lsvPath) {
@@ -13669,6 +13784,7 @@
         });
 
         let updated = 0;
+        const changes = [];
         const isOwnedUnused = (id) => {
           if (!id || used.has(id)) return false;
           const c = catalogById.value.get(id);
@@ -13714,6 +13830,9 @@
               if (fallback) pickId = fallback.id;
             }
             if (pickId) {
+              const pickedCat = catalogById.value.get(pickId);
+              const pickedName = pickedCat ? LItemName(pickedCat) : pickId;
+              changes.push(`${LMemberName(m.name)} ${LSlot(sl.label)} → ${pickedName}`);
               m.slots[sl.key] = pickId;
               used.add(pickId);
               if (sl.key === "main" && isTwoHandedItem(pickId) && m.slots.off) delete m.slots.off;
@@ -13726,8 +13845,12 @@
         });
 
         persistLoadout();
-        if (updated > 0) message.success(t("toastFilledFromOwned", `已从当前已拥有装备库存中智能补全/替换 ${updated} 个槽位`, { n: updated }));
-        else message.info(t("toastAlreadyOwnedOrNoMatch", "当前 4 人配装已全部由现有库存覆盖（或暂无更多可替换的同槽位已拥有装备）"));
+        if (updated > 0) {
+          const preview = changes.slice(0, 3).join(" · ") + (changes.length > 3 ? ` 等 ${changes.length} 处` : "");
+          message.success(t("toastFilledFromOwnedDetail", `已从库存补全/替换 ${updated} 个槽位：${preview}`, { n: updated, list: preview }), { duration: 5000 });
+        } else {
+          message.info(t("toastAlreadyOwnedOrNoMatch", "当前 4 人配装已全部由现有库存覆盖（或暂无更多可替换的同槽位已拥有装备）"));
+        }
       }
 
       function onLoadoutStageChange(stage) {
@@ -16085,7 +16208,9 @@
 
       watch([activeAct, filterBdOnly, filterKeyword, filterRegion, filterTag, filterTier, filterSlot, filterOwn, catalogViewMode], () => {
         if (catalogViewMode.value === "vendor") {
-          if (hasActiveFilter.value || activeAct.value !== "ALL") {
+          if (filterBdOnly.value || filterOwn.value === "MISSING") {
+            expandedVendors.value = vendorGroups.value.filter(v => v.owned < v.items.length).map(v => v.vendor);
+          } else if (hasActiveFilter.value || activeAct.value !== "ALL") {
             expandedVendors.value = vendorGroups.value.map(v => v.vendor);
           } else {
             expandedVendors.value = vendorGroups.value.slice(0, 3).map(v => v.vendor);
@@ -16297,7 +16422,7 @@
           ok: true, fail: false, tagType: "success",
           badge: t("auditValidBadge", "资格有效"),
           label: t("auditValidLabel", "金骰子资格完好 ✓"),
-          sub: t("auditValidSub", "RulesetHonour 有效") + modWarn
+          sub: t("auditValidSub", "荣誉模式规则有效") + modWarn
         };
       });
 
@@ -16323,9 +16448,9 @@
               if (hs.ok) { state = "ok"; tagType = "success"; statusText = t("auditFoeOk", "✓ 金骰子资格完好"); }
               else if (hs.fail) { state = "fail"; tagType = "error"; statusText = t("auditFoeFail", "⚠ 已掉出荣誉模式"); }
               else { state = "none"; tagType = "info"; statusText = t("auditFoeNone", "非荣誉存档"); }
-              const rulesVal = s.isHonour ? "RulesetHonour" : (diffs.join(", ") || t("auditDiffCustom", "普通"));
+              const rulesVal = s.isHonour ? t("honourModeLabel", "荣誉模式 (Honour)") : (diffs.join(", ") || t("auditDiffCustom", "普通"));
               detailLines.push(t("auditFoeLineRules", `规则集：${rulesVal}`, { val: rulesVal }));
-              detailLines.push(t("auditFoeLineSingle", `单存档铁人保护：${s.disabledSingleSave ? "❌ 已失效" : "✓ 完好"}`, { val: s.disabledSingleSave ? t("auditFoeLineSingleBad", "❌ 已失效 (DisabledSingleSave=True)") : t("auditFoeLineSingleOk", "✓ 完好") }));
+              detailLines.push(t("auditFoeLineSingle", `单存档铁人保护：${s.disabledSingleSave ? "❌ 已失效" : "✓ 完好"}`, { val: s.disabledSingleSave ? t("auditFoeLineSingleBad", "❌ 已失效（单存档保护已解除）") : t("auditFoeLineSingleOk", "✓ 完好") }));
               detailLines.push(t("auditFoeLineMods", `第三方 Mod 状态：`, { val: (s.modded || s.hasUnofficialMods) ? t("auditFoeLineModsWarn", "⚠ 检测到已加载 Mod（需确认成就解锁补丁生效）") : t("auditFoeLineModsClean", "✓ 原版纯净") }));
             } else if (au.kind === "tactician") {
               const hard = diffs.includes("DifficultyHard") || !!s.isHonour;
@@ -16367,7 +16492,7 @@
               } else {
                 tagType = achChecks[au.id] ? "success" : "default";
                 statusText = achChecks[au.id] ? manualLbl : t("auditShovelPending", "待手动确认");
-                detailLines.push(t("auditShovelManualSub", "召唤出夸塞魔「小趴铲」并对话一次即可弹成就；不改名再由法师/术士/邪术师对话可永久学会（游戏将学到的召唤技能存在二进制组件中，HAS_SHOVEL 仅代表携带铁铲，请对照技能栏手动勾选）。"));
+                detailLines.push(t("auditShovelManualSub", "召唤出夸塞魔「小趴铲」并对话一次即可弹成就；不改名再由法师/术士/邪术师对话可永久学会（该法术存在角色底层二进制技能栏中，普通铁铲仅是触发媒介，请对照技能栏手动勾选）。"));
               }
             } else if (au.kind === "karlach") {
               const inParty = party.some(p => p.origin === "Karlach" || p.name === "卡菈克");
@@ -17401,11 +17526,11 @@
 
       function LTieflingRow(tf) {
         if (!tf) return { name: "", levelLabel: "", note: "", evidence: "", statusLabel: "" };
-        if (lang.value !== "en") return { ...tf, levelLabel: tf.levelZh || "" };
+        if (lang.value !== "en") return { ...tf, name: tf.zh || tf.name || "", levelLabel: tf.levelZh || "" };
         const mon = I18N_EN.achievements && I18N_EN.achievements.tieflingTrack && I18N_EN.achievements.tieflingTrack.monitored15 && I18N_EN.achievements.tieflingTrack.monitored15[tf.key || tf.id];
         return {
           ...tf,
-          name: (mon && mon.zh) || tf.nameEn || tf.name || "",
+          name: (mon && mon.zh) || tf.en || tf.nameEn || tf.name || "",
           levelLabel: tf.levelEn || LRegion(tf.levelZh) || tf.levelZh || "",
           note: tf.noteEn || (mon && mon.note) || tf.note || "",
           evidence: tf.evidenceEn || tf.evidence || "",
@@ -17437,7 +17562,7 @@
         lang, setLang, toggleLang, langDropdownOptions, onSelectLang, t, LAct, LSlot, LRarity, LRegion, LTag, getTagTone, LVendor, LClass, LClassCombo, LOwner, LElixir, LPermaStatus, LItemName, LItemMeta, LSpell, LMap, LRouteTag, LSaveType, LMemberName, DEFAULT_MEMBER_EN,
         LQuestGuide, LQuestDisplay, LPermaBonus, LMilestone, LBossTip, LFatalChoice, LGate, LTeamPreset, LPermaMeta, LBuild, LStoryComp, LStoryNight, LCompThresh, LApprovalTier, LRomanceLabel, LActiveCamp, LCampSlot, LAchTrack, LAchStep, LAchAudit, LAchChall, LMat, LTieflingRow, LEvidence,
         isLightTheme, toggleTheme,
-        isMobile, isCompactViewport, compactHeader, toggleCompactHeader, bdPresetsOpen, toggleBdPresetsOpen, headerToolsDropdownOptions, onSelectHeaderTool, isDemoMode, isLocalBrowserSave, hasStaticDemo, toggleStaticSaveMode,
+        isMobile, isCompactViewport, bdPresetsOpen, toggleBdPresetsOpen, headerToolsDropdownOptions, onSelectHeaderTool, isDemoMode, isLocalBrowserSave, hasStaticDemo, toggleStaticSaveMode,
         localLsvFileRef, wasmLoading, wasmProgressText, wasmTimeoutNotice, retryLastWasmLoad, dragOverlayActive, showSavePathHelper, savePathsList,
         copySavePath, triggerLocalLsvPicker, onSelectLocalLsvFile,
         isDiagReplay, diagReplayMeta, lastDiagError, importDiagFileRef,
@@ -17464,7 +17589,7 @@
         persistLoadout, syncPartyNamesToLoadout, applyBuildPresetToLoadout, clearLoadout, exportLoadoutJson, triggerImportLoadout, onImportLoadoutFile, exportCleanHtmlReport,
         questGuidesDb, questFilter, questActFilter, questActOptions, questSearch, showQuestTech, expandedQuestSteps, toggleQuestSteps,
         currentSaveActLabel, questStats, missedSideQuests, missedScopeLabel, filteredMissedQuests, msFilter, activeBuildIdx,
-        diffPathA, diffPathB, diffLoading, diffResult, invOwner, invSearch, invScope, invSlotFilter, invTagFilter, invCoreOnly, invViewMode, invCounts, invColumns,
+        diffPathA, diffPathB, diffLoading, diffResult, invOwner, invSearch, invScope, invSlotFilter, invTagFilter, invCoreOnly, invShowStatsId, invViewMode, invCounts, invColumns,
         modal, subHeaderText, connTagType, connPillText, saveOptions, partySubregion,
         overviewStats, actSummaryList, regionFilterOptions, tagFilterOptions, tierFilterOptions, renderTierLabel, renderTagLabel,
         slotFilterOptions, ownFilterOptions, regionEditOptions, allAvailableTags,

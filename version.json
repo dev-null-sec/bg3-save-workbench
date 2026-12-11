@@ -1,26 +1,34 @@
 {
-    "version":  "3.0.2",
-    "tag":  "v3.0.2",
+    "version":  "3.0.3",
+    "tag":  "v3.0.3",
     "releasedAt":  "2026-12-11",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "补齐双手武器与预设替补、修复中英文地图定位与重名消歧",
-    "titleEn":  "Two-Handed List, Preset Fallbacks, Bilingual Map Routing \u0026 Duplicate Name Disambiguation (PR #13)",
+    "title":  "修复多处读档数据不一致、互动地图跨图搜索与页面减噪",
+    "titleEn":  "Fix Save Audit Mismatches, Cross-Map Search, and UI Noise Cleanup",
     "highlights":  [
-                       "补齐双手武器识别列表（隐形威胁长矛与染血巨斧），修复穿戴时 12 格装备区未显示双手副手虚影及 BD 规划器未自动隐藏副手槽的问题。",
-                       "补全 4 人整队预设在各幕的装备替补顺序（武僧、弓手、光耀牧、奥法/邪术近战、防护法、投掷野蛮人及通用 +1/+2 备选），大幅减少跨角色抢装导致的槽位留空。",
-                       "完善英文版地图区域与多阶段任务（如飞龙关、利文顿、铁王座与卡菈克线）的首段定位判定，同时将无底图的序章点位改为复制坐标并弹出提示。",
-                       "修正第二幕石匠公会地狱铁（X: -104, Y: 17）为「一楼后室工作台」以避免与地下室混淆，并为图鉴中 4 组中文与 2 组英文重名装备添加后缀区分，同步更新 382 处地图标点统计。"
+                       "修复「互动地图」跨图搜索结果显示原始配置文本的问题，现在正确显示中文地图名称；同步调整详情浮框高度与高处标点层级，避免遮挡右下角缩放按钮与顶部标点，从任务卡片点击坐标可直接定位到地图页。",
+                       "修复「15 名关键提夫林存活监测」在中文界面下仅显示英文名的问题，并补全邪念线由替补诗人顶替时的节点判定（不再与阿尔菲拉存活提示互相打架）。",
+                       "统一全局统计与物品归属口径：总览与任务页「进行中任务」计数一致；图鉴顶栏按实际 563 件装备去重统计；「瓦罗的魔眼」在检测到永久反隐状态后图鉴同步标为已获取；「装备与旅人箱汇总」准确计入留守营地同伴所穿戴的装备，且列表支持点击任意物品查看详情。",
+                       "优化采购与界面可读性：商人清单在开启 BD 或缺失筛选时自动将已买齐商人折叠沉底；用已有库存配装后提示具体替换明细；收起默认外露的内部区域代号与技术字段，「编辑标注」改为将覆盖出处/词条收进进阶折叠区；移除顶栏冗余的「精简」开关，改为窄屏自动隐藏副标题。"
                    ],
     "highlightsEn":  [
-                         "Added Unseen Menace and Blooded Greataxe to the two-handed weapon rules so 12-slot party cards show off-hand mirrors and the BD planner hides redundant off-hand slots.",
-                         "Expanded Act-by-Act fallback gear pools across 6 meta builds (including generic +1/+2 backups) to eliminate empty slots when team presets share contested uniques.",
-                         "Fixed English map routing and multi-stage quest location priority (Wyrm\u0027s Rock, Rivington, Iron Throne, Karlach), and updated Prologue coordinate badges to copy coords with a toast instead of misrouting.",
-                         "Corrected Act 2 Mason\u0027s Guild Infernal Iron (X: -104, Y: 17) to Ground Floor Workbench, disambiguated 4 Chinese and 2 English duplicate item names, and updated docs to 382 total map pins."
+                         "Fixed Interactive Map cross-map search displaying raw data text instead of map names, prevented pin popovers from covering bottom-right zoom controls, and routed task/card coordinate clicks directly to the Interactive Map tab.",
+                         "Fixed the 15-Tiefling survival tracker displaying English-only names in Chinese mode and added Dark Urge backup-bard recognition so Alfira\u0027s survival check matches the save state.",
+                         "Unified cross-tab counts: aligned Overview and Quests active task counts, deduplicated the Catalog header count to 563 unique items, synced Volo\u0027s Ersatz Eye ownership from the permanent status, and fixed Camp Companion equipped gear totals in Gear \u0026 Camp Stash (with clickable detail popups for non-catalog items).",
+                         "Cleaned up technical labels across Overview, Camp History, and Achievements, tucked catalog override inputs under an Advanced toggle in Tag Editor, auto-sunk and collapsed fully collected vendors when filtering, added swap summaries for Fill From Owned Gear, and removed the redundant Compact header button in favor of automatic narrow-screen subtitle hiding."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.0.2",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.0.2/bg3-save-workbench-v3.0.2-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.0.3",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.0.3/bg3-save-workbench-v3.0.3-win.zip",
     "history":  [
+                    {
+                        "version":  "3.0.3",
+                        "date":  "2026-12-11",
+                        "title":  "修复多处读档数据不一致、互动地图跨图搜索与页面减噪",
+                        "titleEn":  "Fix Save Audit Mismatches, Cross-Map Search, and UI Noise Cleanup",
+                        "summary":  "统一提夫林/瓦罗魔眼/任务与图鉴统计口径，修复互动地图跨图搜索乱码及营地装备统计，清理外露技术字段并移除顶栏精简按钮。",
+                        "summaryEn":  "Unified Tiefling/Volo Eye/quest/catalog counts, fixed cross-map search \u0026 camp stash totals, cleaned technical labels, and removed the redundant compact header toggle."
+                    },
                     {
                         "version":  "3.0.2",
                         "date":  "2026-12-11",
@@ -505,18 +513,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  982275,
-                      "sha256":  "47c04a6c9f80d699b6ab18e4901b9917fd782db35d0da780ba6281a977a92141"
+                      "size":  988662,
+                      "sha256":  "1bf86a32b7c5ae10d60ea29dd9d1dd2e016fb3ed407cb7f5e10550f489fac5f7"
                   },
                   {
                       "path":  "README.md",
                       "size":  20862,
-                      "sha256":  "e34e006211dfa127a0e9ae22b3061152c5b296c1eebe61bccc9db677cda73af6"
+                      "sha256":  "47ec239e046cd13efda230a92301cce96e9c2e0e537756b52b7788ed82f414b8"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  19641,
-                      "sha256":  "aeb5acf442299f9f068f7c9643795dce3f0132b50c3d48e0b355384a868cc74b"
+                      "sha256":  "e45c278292a4c0816642b6c4b967b3aa48c1d2059fc7e26426930b00c683e23e"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -540,8 +548,8 @@
                   },
                   {
                       "path":  "bin/parse_save.ps1",
-                      "size":  115763,
-                      "sha256":  "92b11b29d0fa7771a26f02c852e55521b28f9d45cdeb4e3c5a4da680eae302b0"
+                      "size":  116543,
+                      "sha256":  "caa52726b0948199a3262411f907d904ae28dc0456531873da3356edd4bdce56"
                   },
                   {
                       "path":  "bin/server.ps1",
@@ -550,13 +558,13 @@
                   },
                   {
                       "path":  "data/achievements.js",
-                      "size":  93208,
-                      "sha256":  "062d2dba66b19e97a46d68777bda9f1158154b33f8dd7be1cd34e4a14bcaa682"
+                      "size":  93306,
+                      "sha256":  "b2f4b681f4ffc2ec06bee95614142bfe9c30258610498a20bf94aa1c76ca8281"
                   },
                   {
                       "path":  "data/achievements.json",
-                      "size":  93177,
-                      "sha256":  "b3e12c09ce894b5fd0b3dedcb63555c9050f3a65d45c4d86e4653b0e7dc660b5"
+                      "size":  93275,
+                      "sha256":  "6120c83a5f40cfa251bb56ab4c3d7628ee3eeb734f5e5d30c741bd7b8533796a"
                   },
                   {
                       "path":  "data/builds_db.js",
@@ -595,13 +603,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  812927,
-                      "sha256":  "2d51ec69302d6d9bff50f069c6764fbf7227ba055dbf911bfde3a4b2989156b6"
+                      "size":  813440,
+                      "sha256":  "8ef6f85b0c0a3d66d1d67e62a043b627b1c68b27e208bf07b60b8f711090b34b"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  812901,
-                      "sha256":  "88b4845630d4931b99586cd27d9687a2048c976824ae7886e3c45b79400b32fd"
+                      "size":  813414,
+                      "sha256":  "fd092d7f897bba91a6440407035505fdc8d12f821a7c7980c39a215bb40257d7"
                   },
                   {
                       "path":  "data/item_catalog.json",

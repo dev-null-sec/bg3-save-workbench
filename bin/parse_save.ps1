@@ -835,24 +835,40 @@ $LevelEnMap = @{
 }
 
 $SubregionZhMap = @{
+    "CAMP_SUB" = "营地"
     "PLA_ZhentDungeon_SUB" = "散塔林会地下室"
     "PLA_Main_A" = "晋升之路"
     "DEN_Main_A" = "翠绿林地"
     "FOR_Main_A" = "染疫村落"
+    "FOR_Cellar_SUB" = "染疫村落地下室"
     "GOB_Main_A" = "地精营地"
+    "GOB_ThroneRoom_SUB" = "破碎圣所"
     "UND_Main_A" = "幽暗地域"
     "UND_AdamantineForge" = "复仇之炉"
     "HAG_Main_A" = "阳谷湿地"
+    "WLD_HagLair_SUB" = "鬼婆巢穴"
+    "SCL_LastLight_SUB" = "终焉光芒旅店"
+    "SCL_Moonrise_SUB" = "月出之塔"
+    "SCL_Gauntlet_SUB" = "莎尔的试炼场"
+    "CTY_Sewers_SUB" = "下城区下水道"
 }
 $SubregionEnMap = @{
+    "CAMP_SUB" = "Camp"
     "PLA_ZhentDungeon_SUB" = "Zhentarim Hideout"
     "PLA_Main_A" = "The Risen Road"
     "DEN_Main_A" = "Emerald Grove"
     "FOR_Main_A" = "Blighted Village"
+    "FOR_Cellar_SUB" = "Blighted Village Cellar"
     "GOB_Main_A" = "Goblin Camp"
+    "GOB_ThroneRoom_SUB" = "Shattered Sanctum"
     "UND_Main_A" = "The Underdark"
     "UND_AdamantineForge" = "Grymforge"
     "HAG_Main_A" = "Sunlit Wetlands"
+    "WLD_HagLair_SUB" = "Auntie Ethel's Lair"
+    "SCL_LastLight_SUB" = "Last Light Inn"
+    "SCL_Moonrise_SUB" = "Moonrise Towers"
+    "SCL_Gauntlet_SUB" = "Gauntlet of Shar"
+    "CTY_Sewers_SUB" = "Lower City Sewers"
 }
 
 $WaypointZhMap = @{
@@ -1112,7 +1128,7 @@ function Parse-SingleSave {
     if ((-not $ForceParse) -and (Test-Path $parsedJsonPath)) {
         try {
             $cachedObj = [System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json
-            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 25) {
+            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 26) {
                 return $cachedObj
             }
         } catch {}
@@ -2196,7 +2212,7 @@ function Parse-SingleSaveLegacyFallback {
     $honourIntact = $isHonourRule -and (-not $disabledSingleSave) -and (-not $hasDishonor)
 
     $result = [ordered]@{
-        schemaVersion = 24
+        schemaVersion = 26
         hasEquippedDetection = $hasEquippedDetection
         cacheKey = $key
         saveName = $saveInfo."Save Name"
@@ -2240,9 +2256,9 @@ function Parse-SingleSaveLegacyFallback {
         waypointsTotal = [Math]::Max($wpByGuid.Count, 40)
         quests = $questsList
         questStats = [ordered]@{
-            total = $questsList.Count
-            completed = @($questsList | Where-Object { $_.status -eq "completed" }).Count
-            active = @($questsList | Where-Object { $_.status -eq "active" }).Count
+            total = @($questsList | Where-Object { $_.id -notlike "HIDDEN_*" }).Count
+            completed = @($questsList | Where-Object { $_.id -notlike "HIDDEN_*" -and $_.status -eq "completed" }).Count
+            active = @($questsList | Where-Object { $_.id -notlike "HIDDEN_*" -and $_.status -eq "active" }).Count
         }
         ownedItems = @($ownedItems)
         ownedOwnersMap = $ownedOwnersMap
