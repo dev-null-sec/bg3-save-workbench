@@ -39,16 +39,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=3.0.3"></script>
-  <script src="data/guide_checklist.js?v=3.0.3"></script>
-  <script src="data/builds_db.js?v=3.0.3"></script>
-  <script src="data/quest_guides.js?v=3.0.3"></script>
-  <script src="data/achievements.js?v=3.0.3"></script>
-  <script src="data/maps_meta.js?v=3.0.3"></script>
-  <script src="data/story_romance.js?v=3.0.3"></script>
-  <script src="data/i18n_en.js?v=3.0.3"></script>
-  <script src="data/version.js?v=3.0.3"></script>
-  <script src="data/demo_snapshot.js?v=3.0.3"></script>
+  <script src="data/catalog.js?v=3.0.4"></script>
+  <script src="data/guide_checklist.js?v=3.0.4"></script>
+  <script src="data/builds_db.js?v=3.0.4"></script>
+  <script src="data/quest_guides.js?v=3.0.4"></script>
+  <script src="data/achievements.js?v=3.0.4"></script>
+  <script src="data/maps_meta.js?v=3.0.4"></script>
+  <script src="data/story_romance.js?v=3.0.4"></script>
+  <script src="data/i18n_en.js?v=3.0.4"></script>
+  <script src="data/version.js?v=3.0.4"></script>
+  <script src="data/demo_snapshot.js?v=3.0.4"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -1140,8 +1140,14 @@
       margin-left: auto !important;
       margin-top: 1px;
     }
+    .n-modal {
+      background-color: var(--bg-card) !important;
+    }
+    html.theme-light .n-modal {
+      background-color: #ffffff !important;
+    }
     .n-modal-mask {
-      background-color: rgba(0, 0, 0, 0.56) !important;
+      background-color: rgba(0, 0, 0, 0.68) !important;
     }
     .ver-pill-btn { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; margin-left: 7px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; background: rgba(212,167,84,0.16); color: #fde4a8; border: 1px solid rgba(212,167,84,0.45); transition: all 0.15s ease; }
     .ver-pill-btn:hover { background: rgba(212,167,84,0.28); border-color: #d4a754; }
@@ -1331,7 +1337,7 @@
     .mech-nav-btn.is-active { background: rgba(212, 167, 84, 0.10); border-left-color: #d4a754; color: var(--tx-gold-hi); font-weight: 700; }
     .mech-nav-cnt { font-size: 11px; color: var(--tx-muted); font-variant-numeric: tabular-nums; font-weight: 600; }
     .mech-nav-btn.is-active .mech-nav-cnt { color: var(--tx-gold-hi); }
-    .mech-stage { flex: 1 1 0%; min-width: 0; height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 18px 24px 28px; display: flex; flex-direction: column; gap: 18px; }
+    .mech-stage { flex: 1 1 0%; min-width: 0; height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 18px 24px 28px; display: flex; flex-direction: column; gap: 18px; background: var(--bg-card); }
     .mech-stage::-webkit-scrollbar { width: 6px; }
     .mech-stage::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
     .mech-stage::-webkit-scrollbar-thumb:hover { background: rgba(212, 167, 84, 0.55); }
@@ -1371,6 +1377,19 @@
     .mech-myth-pill { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: rgba(239, 68, 68, 0.13); color: #f87171; flex-shrink: 0; }
     .mech-myth-verdict { margin-left: 20px; padding-left: 12px; border-left: 2px solid rgba(52, 211, 153, 0.58); font-size: 12.5px; line-height: 1.65; color: var(--tx-body); }
     .mech-myth-verdict-tag { font-size: 11px; font-weight: 700; color: #34d399; margin-right: 6px; }
+    .bd-help-dot { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 50%; border: 1px solid rgba(212, 167, 84, 0.45); background: rgba(212, 167, 84, 0.12); color: var(--tx-gold-hi); font-size: 11px; font-weight: 700; line-height: 1; cursor: pointer; padding: 0; font-family: inherit; transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease; }
+    .bd-help-dot:hover { background: rgba(212, 167, 84, 0.25); border-color: #d4a754; transform: translateY(-0.5px); }
+    .bd-slot-hidden-note { margin-top: 6px; padding: 5px 8px; border-radius: 6px; background: var(--bg-inset); border: 1px dashed var(--bd-soft); font-size: 11px; line-height: 1.45; color: var(--tx-muted); display: flex; align-items: center; gap: 6px; }
+    .guide-list { display: flex; flex-direction: column; gap: 7px; }
+    .guide-q-item { background: var(--bg-inset); border: 1px solid var(--bd-soft); border-radius: 8px; overflow: hidden; transition: border-color 0.16s ease, background 0.16s ease; }
+    .guide-q-item:hover { border-color: rgba(212, 167, 84, 0.42); }
+    .guide-q-item.is-open, .guide-q-item.is-focus { border-color: rgba(212, 167, 84, 0.72); background: rgba(212, 167, 84, 0.06); }
+    .guide-q-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 13px; background: transparent; border: none; color: var(--tx-title); font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; font-family: inherit; line-height: 1.45; }
+    .guide-q-item.is-open .guide-q-btn { color: var(--tx-gold-hi); font-weight: 700; }
+    .guide-q-btn-meta { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .guide-q-chev { color: var(--tx-muted); transition: transform 0.16s ease, color 0.16s ease; flex-shrink: 0; }
+    .guide-q-item.is-open .guide-q-chev { transform: rotate(90deg); color: var(--tx-gold-hi); }
+    .guide-q-ans { padding: 0 13px 12px; font-size: 12.5px; line-height: 1.65; color: var(--tx-body); border-top: 1px dashed var(--bd-soft); padding-top: 9px; }
     /* Interactive BD One-Pager Infographic Modal (Bounded 2-Column Editorial Layout) */
     .bd-op-shell { display: grid; grid-template-columns: minmax(330px, 405px) minmax(0, 1fr); width: 100%; height: min(72vh, 610px); max-height: 72vh; overflow: hidden; border-top: 1px solid var(--bd-soft); }
     .bd-op-left { height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--bg-deep); border-right: 1px solid var(--bd-soft); padding: 14px 16px 24px; display: flex; flex-direction: column; gap: 12px; }
@@ -2129,6 +2148,13 @@
     html.theme-light .mech-myth-pill { background: rgba(220, 38, 38, 0.10); color: #b91c1c; }
     html.theme-light .mech-myth-verdict { border-left-color: #059669; }
     html.theme-light .mech-myth-verdict-tag { color: #047857; }
+    html.theme-light .bd-help-dot { background: rgba(180, 128, 36, 0.12); border-color: rgba(180, 128, 36, 0.42); color: #7c4d08; }
+    html.theme-light .bd-help-dot:hover { background: rgba(180, 128, 36, 0.22); border-color: #b58024; }
+    html.theme-light .guide-q-item:hover { border-color: rgba(180, 128, 36, 0.45); }
+    html.theme-light .guide-q-item.is-open, html.theme-light .guide-q-item.is-focus { border-color: rgba(180, 128, 36, 0.72); background: rgba(180, 128, 36, 0.07); }
+    .guide-card { background: var(--bg-inset); border: 1px solid var(--bd-soft); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+    .guide-card-k { font-size: 12.5px; font-weight: 700; color: var(--tx-gold-hi); }
+    .guide-card-v { font-size: 12px; line-height: 1.6; color: var(--tx-body); }
     html.theme-light .sr-comp-card {
       background: #f7f9fc;
       border-color: rgba(15, 23, 42, 0.10);
@@ -3050,6 +3076,16 @@
           <n-text depth="3" class="wb-brand-sub" style="font-size:12.5px;">{{ subHeaderText }}</n-text>
         </div>
         <div class="wb-header-utils">
+          <button
+            type="button"
+            class="wb-util-btn"
+            @click="openGuideModal('save')"
+            :title="t('guideHeaderTip', '搜索存档路径、BD 操作、图鉴判定与防剧透等具体问题')"
+            :aria-label="t('guideHeaderBtn', '使用答疑')"
+          >
+            <l-icon name="BookOpen" :size="14" />
+            <span>{{ t('guideHeaderBtn', '使用答疑') }}</span>
+          </button>
           <n-dropdown
             trigger="click"
             placement="bottom-end"
@@ -5090,7 +5126,7 @@
                 <template #icon><l-icon name="Sparkles" :size="14" /></template>
                 {{ t('bdAutoMatch', '按当前存档职业自动匹配') }}
               </n-button>
-              <n-button size="small" secondary :title="t('bdFillOwnedTip', '保留已有推荐装，并将空槽或未拿到的槽位优先替换为当前存档/手动已拥有的可用装备')" @click="fillPartyFromOwnedInventory">
+              <n-button size="small" secondary :title="t('bdFillOwnedTip', '保留已拿到的推荐装，仅将空槽或未拿到的槽位优先替换为当前存档/手动已拥有的可用装备（不会覆盖已持有的推荐装）')" @click="fillPartyFromOwnedInventory">
                 <template #icon><l-icon name="Backpack" :size="14" /></template>
                 {{ t('bdFillOwnedBtn', '用已有库存配装') }}
               </n-button>
@@ -5105,6 +5141,10 @@
               <n-button size="small" secondary @click="openPosterStudio('party')">
                 <template #icon><l-icon name="Download" :size="14" /></template>
                 {{ t('bdExportPartyPng', '导出 4 人备忘图') }}
+              </n-button>
+              <n-button size="small" secondary :title="t('bdGuideEntryTip', '搜索并查看 BD 操作、切幕、藏槽与算力模式等具体疑问')" @click="openGuideModal('bd')">
+                <template #icon><l-icon name="BookOpen" :size="14" /></template>
+                {{ t('bdGuideEntryBtn', '配装答疑') }}
               </n-button>
               <n-dropdown
                 trigger="click"
@@ -5148,7 +5188,16 @@
           <!-- Permanent Bonus Calculation Mode + Patch 8 Tier Guide Trigger -->
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding:6px 10px;background:var(--bg-inset);border:1px solid var(--bd-soft);border-radius:7px;margin-bottom:6px;">
             <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-              <span style="font-size:12px;font-weight:700;color:var(--tx-title);">{{ t('bdPermaModeTitle', '⚖️ 永久增益算力模式：') }}</span>
+              <div style="display:inline-flex;align-items:center;gap:5px;">
+                <span style="font-size:12px;font-weight:700;color:var(--tx-title);">{{ t('bdPermaModeTitle', '⚖️ 永久增益算力模式：') }}</span>
+                <button
+                  type="button"
+                  class="bd-help-dot"
+                  :title="t('bdPermaModeHelpTip', '这里决定上方 4 张卡的「开局属性加点」怎么算，并与页面底部的「全队永久增益智能分配」联动（点击查看详细说明）')"
+                  :aria-label="t('bdPermaModeHelpTip', '查看永久增益算力模式说明')"
+                  @click="openGuideModal('bd', 'guide-bd-perma')"
+                >?</button>
+              </div>
               <n-radio-group v-model:value="permaCalcMode" size="tiny" class="bd-perma-rg" @update:value="persistPermaPlan">
                 <n-radio-button value="linked">{{ t('bdPermaModeLinked', '按全队分配联动') }}</n-radio-button>
                 <n-radio-button value="none">{{ t('bdPermaModeNone', '纯裸无增益') }}</n-radio-button>
@@ -5220,10 +5269,11 @@
                     size="tiny"
                     type="primary"
                     secondary
+                    :title="getBuildById(member.buildId) ? t('bdOnePagerTip', '查看 1–12 级升级时间轴、法表、实战循环与四幕装备矩阵') : ''"
                     @click="getBuildById(member.buildId) ? openBdGuideModal(mIdx) : openPosterStudio('single', mIdx, '__custom__')"
                   >
                     <template #icon><l-icon name="LayoutList" :size="12" /></template>
-                    {{ getBuildById(member.buildId) ? t('bdOnePagerBtn', '参考流派') : t('bdExportMemoSingle', '导出备忘图') }}
+                    {{ getBuildById(member.buildId) ? t('bdOnePagerBtn', '升级与配装攻略') : t('bdExportMemoSingle', '导出备忘图') }}
                   </n-button>
                 </div>
               </template>
@@ -5356,6 +5406,10 @@
                   <span v-else-if="member.slots[sl.key] && loadoutItemStatus(member.slots[sl.key]).owned" class="ui-pill ui-pill-done">{{ t('bdSlotOwnedPill', '已有') }}</span>
                   <span v-else-if="member.slots[sl.key]" class="ui-pill ui-pill-miss">{{ t('bdSlotMissPill', '未拿') }}</span>
                 </div>
+              </div>
+              <div v-if="getMemberHiddenSlotHint(member)" class="bd-slot-hidden-note">
+                <l-icon name="Info" :size="12" style="flex-shrink:0;" />
+                <span>{{ getMemberHiddenSlotHint(member) }}</span>
               </div>
             </n-card>
           </div>
@@ -6329,8 +6383,10 @@
         </div>
         <n-space :size="6" align="center" wrap>
           <a :href="cnbReleasesUrl" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
-            <n-button size="small" type="success" secondary>
-              <template #icon><l-icon name="Download" :size="13" /></template>
+            <n-button size="small" secondary>
+              <template #icon>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="13" height="13" fill="none" style="display:inline-block;vertical-align:-0.125em;"><path d="M228.906 40.2412C229.882 37.5108 228.906 34.3903 226.759 32.44C219.342 26.004 200.799 12.3519 173.082 10.4016C141.852 8.06121 122.528 16.4475 112.769 22.6885C108.474 25.4189 108.279 31.4649 112.183 34.3903L191.625 96.2149C198.652 101.676 208.997 98.5553 211.729 90.169L228.711 40.2412H228.906Z" fill="#FF6200"/><path d="M32.9381 223.564C29.6199 225.71 28.2536 229.805 29.2295 233.511C32.1573 244.432 41.3312 266.861 66.9009 287.534C92.4706 308.012 122.725 310.353 135.607 309.963C139.511 309.963 142.829 307.427 144 303.722L194.945 142.627C198.653 130.925 185.576 121.173 175.426 127.999L32.9381 223.564Z" fill="#FF6200"/><path d="M70.2169 53.4955C67.6794 52.5203 64.9468 52.7153 62.6045 53.8855C53.2355 58.9563 29.032 74.7538 16.54 107.324C6.78054 132.288 10.0987 159.982 12.8314 173.439C13.6121 177.925 18.2967 180.46 22.5908 178.705L175.424 119.026C186.354 114.735 186.354 99.3276 175.424 95.0369L70.2169 53.4955Z" fill="#FF6200"/><path d="M297.03 168.968C301.519 171.893 307.57 169.358 308.351 164.092C310.303 150.05 312.06 125.866 304.057 107.338C293.321 82.9591 274.974 67.7468 266.19 61.7008C263.458 59.7505 259.749 59.9456 257.212 62.2859L218.564 96.4162C212.318 102.072 212.904 112.019 219.931 116.699L297.03 168.968Z" fill="#FF6200"/><path d="M189.089 299.428C188.699 303.914 192.603 307.814 197.092 307.229C211.731 305.669 241.79 299.818 264.237 278.365C286.098 257.496 293.32 232.728 295.272 222.781C295.858 220.051 295.272 217.32 293.515 215.175L225.98 131.897C218.758 122.925 204.119 127.411 203.143 138.918L189.089 299.233V299.428Z" fill="#FF6200"/></svg>
+              </template>
               {{ t('cnbMirrorBtn', 'CNB 国内下载') }}
             </n-button>
           </a>
@@ -6462,12 +6518,78 @@
                 <l-icon name="ChevronDown" :size="12" style="margin-left:3px;opacity:0.72;" />
               </n-button>
             </n-dropdown>
+            <n-button size="small" quaternary @click="openBugReportModal">
+              <template #icon><l-icon name="AlertTriangle" :size="13" /></template>
+              {{ t('reportBugShortBtn', '反馈 Bug') }}
+            </n-button>
             <input ref="importDiagFileRef" type="file" accept=".json" style="display:none;" @change="onImportDiagFile" />
             <input ref="importBackupFileRef" type="file" accept=".json" style="display:none;" @change="onImportAllBackupFile" />
           </n-space>
           <n-button size="small" type="primary" secondary @click="closeUpdateModal">{{ t('gotIt', '知道了') }}</n-button>
         </div>
       </template>
+    </n-modal>
+
+    <!-- Bug Report & GitHub Issue Guide Modal -->
+    <n-modal
+      v-model:show="bugReportModalOpen"
+      preset="card"
+      :auto-focus="false"
+      :title="t('bugModalTitle', '反馈问题 / 提交 GitHub Issue')"
+      style="width: min(94vw, 660px);"
+    >
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="font-size:12.5px;color:var(--tx-sub);line-height:1.55;">
+          {{ t('bugModalIntro', '遇到读档识别误差、任务/成就判定漏检或界面异常时，建议按以下 3 步附上脱敏诊断包提交 Issue，方便快速定位复现：') }}
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-card-k">{{ t('bugStep1Title', '1. 导出脱敏诊断包（可选但强烈推荐）') }}</div>
+          <div class="guide-card-v">{{ t('bugStep1Desc', '诊断包会自动剔除本机用户名、绝对路径等隐私字段，仅保留版本号、报错与当前脱敏存档摘要。') }}</div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;">
+            <n-button size="small" type="warning" secondary @click="exportDiagForBugReport">
+              <template #icon><l-icon name="Download" :size="13" /></template>
+              {{ t('bugExportDiagBtn', '导出脱敏诊断包 (.json)') }}
+            </n-button>
+            <n-tag v-if="bugDiagExported" size="tiny" type="success" :bordered="false">{{ t('bugDiagDoneTag', '✓ 已生成下载，稍后可直接拖入 Issue 编辑框') }}</n-tag>
+          </div>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-card-k">{{ t('bugStep2Title', '2. 填写或复制基础 Issue 文案格式（已自动填入当前版本与环境）') }}</div>
+          <n-input
+            v-model:value="bugIssueDraft"
+            type="textarea"
+            :autosize="{ minRows: 8, maxRows: 13 }"
+            style="margin-top:4px;font-size:12px;"
+          />
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;">
+            <n-button size="small" secondary @click="copyBugIssueTemplate">
+              <template #icon><l-icon name="Copy" :size="13" /></template>
+              {{ t('bugCopyTemplateBtn', '复制 Issue 文案') }}
+            </n-button>
+            <n-button size="small" quaternary @click="resetBugIssueTemplate">{{ t('bugResetTemplateBtn', '重置基础格式') }}</n-button>
+          </div>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-card-k">{{ t('bugStep3Title', '3. 前往 GitHub 提交 Issue') }}</div>
+          <div class="guide-card-v">{{ t('bugStep3Desc', '点击下方按钮会携带当前草稿打开 GitHub 新建 Issue 页面；如附带了 .json 诊断包或截图，直接拖进编辑框即可上传。') }}</div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;">
+            <a :href="githubNewIssueUrl" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+              <n-button size="small" type="primary">
+                <template #icon>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" style="display:inline-block;vertical-align:-0.125em;"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                </template>
+                {{ t('bugOpenGithubBtn', '前往 GitHub 新建 Issue ↗') }}
+              </n-button>
+            </a>
+            <a :href="githubRepoUrl + '/issues'" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+              <n-button size="small" secondary>{{ t('bugBrowseIssuesBtn', '查看已有 Issues') }}</n-button>
+            </a>
+          </div>
+        </div>
+      </div>
     </n-modal>
 
     <!-- Visual Equipment Picker Modal (for Smart BD Planner) -->
@@ -6541,6 +6663,10 @@
           <span style="font-size:11.5px;color:var(--tx-muted);">{{ t('bdPickerCount', '共 {n} 件可选', { n: pickerFilteredItems.length }) }}</span>
           <n-button v-if="slotPicker.currentId" size="tiny" type="error" secondary @click="pickSlotItem('')">{{ t('bdSlotClearTitle', '清空此槽位') }}</n-button>
         </n-space>
+      </div>
+
+      <div style="font-size:11px;color:var(--tx-muted);margin-bottom:8px;line-height:1.4;">
+        {{ t('bdPickerTipLine', '💡 小贴士：在队伍卡片点击槽位左侧小图标可直接查看物品详情；开启右上角「⏭ 连续配装」可连续挑选整套槽位。') }}
       </div>
 
       <n-empty v-if="pickerFilteredItems.length === 0" :description="t('bdPickerEmpty', '没有匹配的装备，试试清空搜索词或放宽筛选')" style="padding:24px 0;" />
@@ -6990,6 +7116,107 @@
       </div>
       <div style="margin-top:12px;font-size:11.5px;color:var(--tx-muted);text-align:center;">
         {{ t('onboardFooter', '选择会记在本地浏览器中，之后随时可点页面顶部的「🛡 防剧透」按钮一键切换。') }}
+      </div>
+    </n-modal>
+
+    <!-- Searchable Concrete Q&A Modal (Reuses Editorial Split Shell) -->
+    <n-modal
+      v-model:show="guideModalOpen"
+      class="mech-modal guide-modal"
+      preset="card"
+      :auto-focus="false"
+      :title="t('guideModalTitle', '📖 使用答疑与常见问题')"
+      style="width: min(92vw, 880px);"
+      :content-style="{ padding: 0 }"
+    >
+      <div class="mech-shell">
+        <aside class="mech-rail">
+          <n-input
+            v-model:value="guideSearch"
+            size="small"
+            clearable
+            :placeholder="t('guideSearchPlaceholder', '搜问题：路径 / 手弩 / 切幕 / 缓存...')"
+          />
+          <div class="mech-rail-kicker">{{ t('guideRailKicker', 'FAQ · 分类') }}</div>
+          <div class="mech-nav-list">
+            <button
+              v-for="ch in guideChapters"
+              :key="ch.id"
+              type="button"
+              class="mech-nav-btn"
+              :class="{ 'is-active': !guideSearch.trim() && guideSection === ch.id }"
+              @click="selectGuideSection(ch.id)"
+            >
+              <span>{{ lang === 'en' ? ch.en : ch.zh }}</span>
+              <span class="mech-nav-cnt">{{ ch.count }}</span>
+            </button>
+          </div>
+          <div style="margin-top:auto;padding-top:8px;border-top:1px solid var(--bd-soft);">
+            <n-button size="tiny" quaternary style="width:100%;justify-content:flex-start;" @click="() => { guideModalOpen = false; openBugReportModal(); }">
+              <template #icon><l-icon name="AlertTriangle" :size="12" /></template>
+              {{ t('guideNotFoundBugBtn', '没解决？去反馈 Bug →') }}
+            </n-button>
+          </div>
+        </aside>
+
+        <section class="mech-stage">
+          <template v-if="guideSearch.trim()">
+            <div class="mech-stage-hd">
+              <div class="mech-stage-title">
+                <l-icon name="Search" :size="15" style="color:var(--tx-gold-hi);" />
+                <span>{{ t('guideSearchHeading', '匹配的问题解答 ({n})', { n: guideFilteredFaqs.length }) }}</span>
+              </div>
+              <div class="mech-stage-sub">{{ t('guideSearchSub', '点击左侧分类可切回按场景浏览，没找到的问题可点左下角「反馈 Bug」。') }}</div>
+            </div>
+            <div v-if="guideFilteredFaqs.length === 0" style="padding:36px 16px;text-align:center;font-size:13px;color:var(--tx-muted);display:flex;flex-direction:column;align-items:center;gap:10px;">
+              <span>{{ t('guideNoMatch', '没有找到相关答疑，试试换个词（如「路径」「切幕」「手弩」「算力」「剧透」「缓存」）。') }}</span>
+              <n-button size="tiny" secondary @click="guideSearch = ''">{{ t('guideClearSearchBtn', '清空搜索') }}</n-button>
+            </div>
+            <div v-else class="guide-list">
+              <div
+                v-for="faq in guideFilteredFaqs"
+                :key="faq.id"
+                :id="faq.anchor || undefined"
+                class="guide-q-item"
+                :class="{ 'is-open': guideActiveFaqId === faq.id, 'is-focus': faq.anchor && guideFocusKey === faq.anchor }"
+              >
+                <button type="button" class="guide-q-btn" @click="toggleGuideFaq(faq.id)">
+                  <span>{{ lang === 'en' ? faq.kEn : faq.kZh }}</span>
+                  <span class="guide-q-btn-meta">
+                    <span class="ui-pill ui-pill-slot" style="font-size:10px;">{{ lang === 'en' ? faq.catEn : faq.catZh }}</span>
+                    <l-icon name="ChevronRight" :size="14" class="guide-q-chev" />
+                  </span>
+                </button>
+                <div v-if="guideActiveFaqId === faq.id" class="guide-q-ans">{{ lang === 'en' ? faq.vEn : faq.vZh }}</div>
+              </div>
+            </div>
+          </template>
+
+          <template v-else>
+            <div class="mech-stage-hd">
+              <div class="mech-stage-title">
+                <l-icon :name="activeGuideChapter.icon" :size="15" style="color:var(--tx-gold-hi);" />
+                <span>{{ lang === 'en' ? activeGuideChapter.titleEn : activeGuideChapter.titleZh }}</span>
+              </div>
+              <div class="mech-stage-sub">{{ lang === 'en' ? activeGuideChapter.subEn : activeGuideChapter.subZh }}</div>
+            </div>
+            <div class="guide-list">
+              <div
+                v-for="faq in activeGuideItems"
+                :key="faq.id"
+                :id="faq.anchor || undefined"
+                class="guide-q-item"
+                :class="{ 'is-open': guideActiveFaqId === faq.id, 'is-focus': faq.anchor && guideFocusKey === faq.anchor }"
+              >
+                <button type="button" class="guide-q-btn" @click="toggleGuideFaq(faq.id)">
+                  <span>{{ lang === 'en' ? faq.kEn : faq.kZh }}</span>
+                  <l-icon name="ChevronRight" :size="14" class="guide-q-chev" />
+                </button>
+                <div v-if="guideActiveFaqId === faq.id" class="guide-q-ans">{{ lang === 'en' ? faq.vEn : faq.vZh }}</div>
+              </div>
+            </div>
+          </template>
+        </section>
       </div>
     </n-modal>
 
@@ -8059,7 +8286,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "3.0.3";
+  const APP_FALLBACK_VERSION = "3.0.4";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -9021,12 +9248,14 @@
         }
         opts.push({ key: "exportReport", label: t("exportReport", "导出纯净战报") });
         opts.push({ key: "exportDiag", label: t("exportDiag", "导出诊断包") });
+        opts.push({ key: "reportBug", label: t("reportBugMenuBtn", "反馈 Bug / 提 Issue") });
         return opts;
       });
       function onSelectHeaderTool(key) {
         if (key === "reparse") { forceReparse(); return; }
         if (key === "exportReport") { exportCleanHtmlReport(); return; }
-        if (key === "exportDiag") { exportDiagnosticBundle(); }
+        if (key === "exportDiag") { exportDiagnosticBundle(); return; }
+        if (key === "reportBug") { openBugReportModal(); }
       }
       const isLive = ref(false);
       const isLocalBrowserSave = ref(false);
@@ -9304,6 +9533,96 @@
         updateState.modalOpen = false;
         if (!updateState.hasUpdate) markCurrentVersionSeen();
       }
+
+      // Bug Report & GitHub Issue Assistant
+      const bugReportModalOpen = ref(false);
+      const bugDiagExported = ref(false);
+      const bugIssueDraft = ref("");
+      function buildBugIssueTemplate() {
+        const d = currentSave.value;
+        const modeLabel = isLive.value
+          ? (lang.value === "en" ? "Local Desktop Server" : "Windows 本地读档版")
+          : (isLocalBrowserSave.value
+              ? (lang.value === "en" ? "Web Browser Local .lsv" : "网页版纯本地解析 .lsv")
+              : (isDemoMode.value
+                  ? (lang.value === "en" ? "Web Demo Save" : "网页示例存档")
+                  : (lang.value === "en" ? "Blank Catalog Mode" : "纯空白图鉴模式")));
+        const saveInfo = d
+          ? `${d.gameVersion || "?"} | Modded=${d.modded ? "True" : "False"} | ${d.isHonour ? "Honour" : "Normal"} | Lv.${d.level || "?"}`
+          : (lang.value === "en" ? "No save loaded" : "未载入存档");
+        const errLine = lastDiagError.value ? `\n- ${lang.value === "en" ? "Last Error" : "最近报错"}：${lastDiagError.value}` : "";
+        if (lang.value === "en") {
+          return [
+            "## What happened",
+            "(Briefly describe the bug, wrong check, or UI glitch)",
+            "",
+            "## Steps to reproduce",
+            "1. ",
+            "2. ",
+            "",
+            "## Expected behavior",
+            "(What should have happened / what your actual in-game state is)",
+            "",
+            "## Environment (auto-filled)",
+            `- Workbench Version: v${localVersion.value}`,
+            `- Mode: ${modeLabel}`,
+            `- Active Tab: ${activeTab.value}`,
+            `- Save Info: ${saveInfo}${errLine}`,
+            "",
+            "## Attachments",
+            "- [ ] Drag & drop the exported `bg3_diag_*.json` diagnostic bundle (or screenshots) here"
+          ].join("\n");
+        }
+        return [
+          "## 问题描述",
+          "（请简述遇到了什么问题、哪里判定不准或哪一步操作异常）",
+          "",
+          "## 复现步骤",
+          "1. ",
+          "2. ",
+          "",
+          "## 期望表现",
+          "（本来应该显示什么 / 你在游戏里的实际状态是什么）",
+          "",
+          "## 运行环境与存档信息（自动生成）",
+          `- 工作台版本：v${localVersion.value}`,
+          `- 运行方式：${modeLabel}`,
+          `- 当前页面：${activeTab.value}`,
+          `- 存档信息：${saveInfo}${errLine}`,
+          "",
+          "## 诊断包 / 截图附件",
+          "- [ ] 请将导出的 `bg3_diag_*.json` 脱敏诊断包直接拖入此处上传（或附上报错截图）"
+        ].join("\n");
+      }
+      function openBugReportModal() {
+        bugDiagExported.value = false;
+        bugIssueDraft.value = buildBugIssueTemplate();
+        bugReportModalOpen.value = true;
+      }
+      async function exportDiagForBugReport() {
+        await exportDiagnosticBundle();
+        bugDiagExported.value = true;
+      }
+      function copyBugIssueTemplate() {
+        const txt = bugIssueDraft.value || buildBugIssueTemplate();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt)
+            .then(() => message.success(t("toastBugTemplateCopied", "已复制 Issue 基础文案，可直接粘贴到 GitHub")))
+            .catch(() => message.warning(t("toastCopyFailed", "剪贴板权限受限，请全选上方文本框手动复制")));
+        } else {
+          message.warning(t("toastCopyFailed", "剪贴板权限受限，请全选上方文本框手动复制"));
+        }
+      }
+      function resetBugIssueTemplate() {
+        bugIssueDraft.value = buildBugIssueTemplate();
+      }
+      const githubNewIssueUrl = computed(() => {
+        const title = lang.value === "en"
+          ? `[Bug] v${localVersion.value}: `
+          : `[Bug] v${localVersion.value} 反馈：`;
+        const body = (bugIssueDraft.value || buildBugIssueTemplate()).slice(0, 1800);
+        return `${githubRepoUrl.value}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+      });
       async function checkForUpdates(manual = false) {
         if (!isLive.value) {
           if (manual) message.info(t("toastWebAutoLatest", "在线网页版刷新页面即自动保持最新"));
@@ -11132,6 +11451,205 @@
         nextTick(() => {
           const st = document.querySelector(".mech-stage");
           if (st) st.scrollTop = 0;
+        });
+      }
+
+      // Searchable Concrete Q&A Modal
+      const guideModalOpen = ref(false);
+      const guideSection = ref("save");
+      const guideSearch = ref("");
+      const guideFocusKey = ref("");
+      const guideActiveFaqId = ref("");
+      const GUIDE_FAQ_ITEMS = [
+        // Save & Sync
+        {
+          id: "save-paths",
+          cat: "save", catZh: "读档与同步", catEn: "Save & Sync",
+          kw: "路径 文件夹 lsv windows mac macos steam deck linux 找不到 存档在哪",
+          kZh: "网页版 / 不同系统的 .lsv 存档文件夹具体在哪？",
+          kEn: "Where is the .lsv save folder on Windows, macOS, and Steam Deck?",
+          vZh: "可直接把 .lsv 文件拖进网页，或点「导入 .lsv 存档」定位到对应目录：Windows：%LOCALAPPDATA%\\Larian Studios\\Baldur's Gate 3\\PlayerProfiles\\Public\\Savegames\\Story；macOS：~/Library/Application Support/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story；Steam Deck / Linux：~/.local/share/Steam/steamapps/compatdata/1086940/pfx/drive_c/users/steamuser/AppData/Local/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story。",
+          vEn: "Drag any .lsv onto the page or browse to: Windows (%LOCALAPPDATA%\\Larian Studios\\Baldur's Gate 3\\PlayerProfiles\\Public\\Savegames\\Story), macOS (~/Library/Application Support/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story), or Steam Deck/Linux (~/.local/share/Steam/steamapps/compatdata/1086940/pfx/drive_c/users/steamuser/AppData/Local/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story)."
+        },
+        {
+          id: "save-f5",
+          cat: "save", catZh: "读档与同步", catEn: "Save & Sync",
+          kw: "f5 自动 刷新 跟进 历史 旧档 没更新",
+          kZh: "本地版按了 F5 快速存档，为什么页面没有自动切过去？",
+          kEn: "Why didn't the local app auto-switch after pressing F5 in-game?",
+          vZh: "只有当顶栏显示「F5 自动跟进」且你当前正在查看最新存档时才会自动切换。如果你在下拉框切去对比了之前的历史旧档，系统会自动锁定在旧档并显示「查看旧档中」，避免打断对照；切回最新档或点一下状态按钮即可恢复。若游戏刚写入一半，稍等 1~2 秒防抖完成或点「刷新存档」即可。",
+          vEn: "Auto-follow only switches when you are currently viewing the latest save with F5 Auto-Follow enabled. If you selected an older historical save, the app locks onto it ('Viewing Old Save') so your comparison isn't interrupted; switch back to the latest save or click Refresh."
+        },
+        {
+          id: "save-wasm-timeout",
+          cat: "save", catZh: "读档与同步", catEn: "Save & Sync",
+          kw: "网页 引擎 超时 卡住 加载 404 下载 本地版 cnb",
+          kZh: "网页版导入 .lsv 一直卡在加载解析引擎或提示超时怎么办？",
+          kEn: "Web .lsv import times out while loading the parser engine — what should I do?",
+          vZh: "网页版首次解析需从 GitHub 拉取约 18 MB 的 WASM 引擎与词库分片，直连网络波动或部分 App 内置浏览器可能会超时。可尝试：① 点提示条里的「重试加载」；② 换系统 Chrome / Edge 浏览器并开启代理；③ 点版本号进入更新弹窗，从「CNB 国内下载」直接下 Windows 免安装桌面版（纯本地读取，无需拉取引擎）。",
+          vEn: "First-time web parsing fetches ~18 MB of WASM runtime + dictionary shards from GitHub. Try clicking Retry Load, switching to desktop Chrome/Edge, or downloading the offline Windows bundle from Releases / CNB Mirror."
+        },
+        {
+          id: "save-reparse",
+          cat: "save", catZh: "读档与同步", catEn: "Save & Sync",
+          kw: "重解析 缓存 判定 不准 升级 更新",
+          kZh: "升级新版工作台后，怀疑旧档识别还是老结果，怎么清掉解析缓存？",
+          kEn: "How do I force a save to re-parse after updating?",
+          vZh: "Windows 本地版会把解包结果缓存在 cache/ 目录。点顶栏「更多工具」→「重解析」，会强制重新读取当前 .lsv 存档而不使用旧缓存；网页版则每次拖入/选择 .lsv 都会直接实时解析。",
+          vEn: "Desktop mode caches parsed saves under cache/. Open Tools -> Reparse in the top bar to force a fresh read of the active .lsv file; web mode always parses freshly on file selection."
+        },
+        // BD Planner Operations
+        {
+          id: "bd-fill-owned",
+          cat: "bd", catZh: "BD 配装操作", catEn: "BD Operations",
+          kw: "库存 配装 覆盖 推荐装 替换 已有",
+          kZh: "点「用已有库存配装」会把我原本配好的毕业装全覆盖掉吗？",
+          kEn: "Will 'Fill From Owned Gear' overwrite recommended items I already own?",
+          vZh: "不会。它会先保留你已经拿到的本 BD 推荐装，只针对「空槽位」或「当前还没拿到的槽位」，从你存档/手动已拥有的当前阶段可用装备里挑合适的补上，并弹出明细提示具体替补了哪几件。",
+          vEn: "No. It keeps every recommended item you already own and only fills empty or unowned slots using usable gear from your inventory/catalog, then shows a summary toast of what changed."
+        },
+        {
+          id: "bd-stage-inherit",
+          cat: "bd", catZh: "BD 配装操作", catEn: "BD Operations",
+          kw: "切幕 act 1 2 3 独立 手动微调 继承 预设 变了",
+          kZh: "为什么切到 Act 2 / Act 3 后，刚才在 Act 1 手动换的装备不见了？",
+          kEn: "Why did my manual swaps disappear after switching to Act 2 / Act 3?",
+          vZh: "BD 页按 Act 1 / 1.5 / 2 / 3 四幕各自独立保存配装。某一幕只要手动改过装备，就会记为「本幕已手动微调」而不影响其他幕；如果想把上一幕手调好的方案带到当前幕，点角色卡槽位上方的「继承 Act X 配装」即可；想退回推荐模板则点「恢复本幕预设」。",
+          vEn: "Each stage (Act 1, 1.5, 2, 3) stores its own gear map. Editing one stage marks only that stage as tuned; click 'Inherit Prev Stage' above the slots to copy your previous act's setup forward, or 'Reset Stage' to revert."
+        },
+        {
+          id: "bd-hidden-slots",
+          cat: "bd", catZh: "BD 配装操作", catEn: "BD Operations",
+          kw: "副手 盾 手弩 隐藏 不见 少了 双手 武僧 散打",
+          kZh: "为什么有的角色看不到「副手/盾」或「副手手弩」槽位？",
+          kEn: "Why are Off-Hand or Ranged Off-Hand slots missing on some heroes?",
+          vZh: "槽位按游戏双持规则动态显示：① 主手装备「双手武器」时，近战「副手/盾」槽会自动隐藏（卡片底部会有淡灰提示）；② 「副手手弩」槽只有在远程主槽装备了「手弩」时才会出现，装长弓/重弩时默认隐藏；③ 散打武僧流派可留空主副手武器槽做空手输出。",
+          vEn: "Slots follow dual-wield rules: equipping a Two-Handed weapon hides Melee Off-Hand; Ranged Off-Hand appears only when a Hand Crossbow is in the main ranged slot; Open Hand Monks can leave melee slots blank."
+        },
+        {
+          id: "bd-perma-calc",
+          anchor: "guide-bd-perma",
+          cat: "bd", catZh: "BD 配装操作", catEn: "BD Operations",
+          kw: "永久增益 算力 16 17 头皮 鬼婆 力量药 镜子 联动 属性 加点",
+          kZh: "「永久增益算力模式」到底改了什么？为什么卡片开局属性有时显示 16 有时 17？",
+          kEn: "What does 'Perma-Bonus Calc' change and why do stats flip between 16 and 17?",
+          vZh: "这 3 个开关只重新计算上方 4 张卡片显示的「开局属性加点」，并与页面最底部的「全队永久增益智能分配」联动：①「按全队分配联动」：谁在页底分到了鬼婆头皮 (+1)，开局主属性就按 17 奇数起手（凑整 18/20），没分到的队友自动改成 16 偶数起手不浪费点数；②「纯裸无增益」：全部按 0 增益算 16 起手；③「全员满配毕业」：按每人吃满自身理想永久增益算目标面板。",
+          vEn: "It recalculates Starting Stats on the 4 hero cards above, synced with the bottom Perma-Bonus Allocator: 'Linked' gives 17 odd starts to whoever gets Hag's Hair (+1) and drops others to clean 16 even starts; 'No Perma Buffs' assumes 16 even for all; 'All Caps Maxed' shows full-bonus targets."
+        },
+        {
+          id: "bd-picker-detail",
+          cat: "bd", catZh: "BD 配装操作", catEn: "BD Operations",
+          kw: "详情 换装 图标 连续配装 冲突 替补",
+          kZh: "在 BD 卡片里怎么看单件装备出处？怎么最快连配整身或消解撞车？",
+          kEn: "How do I inspect an item's location, batch-equip slots, or fix conflicts?",
+          vZh: "同一行槽位有两个点击区：点左侧小图标直接弹「装备详情」（看商人/坐标与词条），点中间装备名打开「换装弹窗」。在换装弹窗右上角打开「⏭ 连续配装」，选完一件会自动跳到下一槽；遇到多个人抢同一件唯一装时，点顶部黄色「一键智能消解冲突」或行尾「换替补」即可按顺位替换。",
+          vEn: "Click a slot's left icon to open Item Details (vendor/coords); click the slot bar to pick gear. Toggle ⏭ Continuous inside the picker to advance through slots automatically, or click Auto-Resolve Conflicts / Swap Alt when unique gear overlaps."
+        },
+        {
+          id: "bd-leveling-guide",
+          cat: "bd", catZh: "BD 配装操作", catEn: "BD Operations",
+          kw: "升级 路线 专长 法表 洗点 1-12 备忘图 导出",
+          kZh: "1–12 级怎么升级、什么时候找守墓人洗点、法表选什么在哪看？",
+          kEn: "Where can I see Lv 1–12 leveling paths, respec timing, and spell picks?",
+          vZh: "每张预设流派卡右上角点「升级与配装攻略」，即可看完整的 1–12 级升级时间轴、核心法表/超魔、战前洗点防坑与四幕装备矩阵；点「导出 4 人备忘图」则可生成高清长图存到本地对照着玩。",
+          vEn: "Click 'Leveling & Gear Guide' on any preset hero card to view its Lv 1–12 timeline, spell/metamagic picks, respec pitfalls, and 4-act matrix, or export a 4-hero PNG reference sheet."
+        },
+        // Catalog, Spoiler & Backup
+        {
+          id: "cat-ownership",
+          cat: "catalog", catZh: "图鉴、剧透与备份", catEn: "Catalog, Spoiler & Backup",
+          kw: "未持有 已拥有 旅人箱 营地 同伴 瓦罗 魔眼 背包 汇总",
+          kZh: "东西放在旅人箱或营地没出战的队友包里，图鉴和汇总怎么算？",
+          kEn: "Do items in the Camp Chest or on benched companions count as Owned?",
+          vZh: "算的。自动读档会扫描出战 4 人穿戴/背包、营地旅人箱以及留守营地的其他同伴装备，统一标为已持有；《瓦罗的人造眼》在检测到永久「识破隐形」状态后也会同步标为已获取。但注意「装备与旅人箱汇总」页签只统计魔法装备与乐器，不包含任务杂物/书信/染料。",
+          vEn: "Yes. Save parsing scans active party gear/bags, the Camp Chest, and companions waiting at camp; Volo's Ersatz Eye also syncs from its permanent See Invisibility status. Note that Gear & Camp Stash lists equipment/instruments only (not quest junk/letters/dyes)."
+        },
+        {
+          id: "cat-nonunique",
+          cat: "catalog", catZh: "图鉴、剧透与备份", catEn: "Catalog, Spoiler & Backup",
+          kw: "暗影刃 搜不到 图鉴 地图 标点 通用 法术装备 563",
+          kZh: "为什么《暗影刃》或一些 +1/+2 通用白板装在图鉴和互动地图里搜不到？",
+          kEn: "Why don't Shadow Blade or generic +1/+2 items appear in the Catalog or Map?",
+          vZh: "图鉴与互动大地图只收录全三幕 563 件唯一名称与固定出处的装备/武器。《暗影刃》属于法术召唤武器，通用 +1/+2 装备属于商店随机刷新的非唯一制式装，它们只在「智能 BD 规划」换装弹窗的「✦ 通用/法术装备」分类里提供配装使用，没有固定地图坐标。",
+          vEn: "Catalog & Interactive Map track the 563 unique fixed-source items. Summoned gear (like Shadow Blade) and generic +1/+2 pieces appear only inside Party Builds' picker under 'Generic / Spell Gear' without map pins."
+        },
+        {
+          id: "cat-spoiler-peek",
+          cat: "catalog", catZh: "图鉴、剧透与备份", catEn: "Catalog, Spoiler & Backup",
+          kw: "防剧透 偷看 遮蔽 长休 任务 隐藏",
+          kZh: "开了「一周目防剧透」，但只想单独查看某一条任务或待播长休怎么办？",
+          kEn: "How do I check one blocked quest or camp night without turning off Spoiler-Safe?",
+          vZh: "不用关闭全局防剧透——在被遮蔽的任务步骤、永久增益阶段或待播长休卡片上，直接点「👁 偷看...」按钮即可临时展开这一条，看完再点「🙈 收起」即可。",
+          vEn: "You don't have to turn off Spoiler-Safe globally — click the '👁 Peek' button on any masked quest step, perma-bonus stage, or queued camp night to reveal just that item."
+        },
+        {
+          id: "cat-tiefling-alfira",
+          cat: "catalog", catZh: "图鉴、剧透与备份", catEn: "Catalog, Spoiler & Backup",
+          kw: "提夫林 无人掉队 阿尔菲拉 奎尔 邪念 待确认 成就",
+          kZh: "邪念线已经打晕阿尔菲拉（让奎尔顶替），为什么某些提夫林节点还显示待确认？",
+          kEn: "Dark Urge knocked out Alfira (Quil took her place) — why do checks vary?",
+          vZh: "工作台已兼容邪念敲晕阿尔菲拉或由替补诗人奎尔触发营地事件的判定标志；如果「无人掉队」下仍有极个别跨幕节点显示「待确认」，通常是因为当前存档还没推进到下一幕（例如得进第二幕旅店或第三幕城市后，前序存活标志才会在存档里最终结算落盘）。",
+          vEn: "Dark Urge knockout/Quil substitution flags are recognized, though some multi-act survival checks only finalize in the save file after transitioning into Act 2 or Act 3."
+        },
+        {
+          id: "cat-backup-storage",
+          cat: "catalog", catZh: "图鉴、剧透与备份", catEn: "Catalog, Spoiler & Backup",
+          kw: "保存 缓存 localstorage 备份 换电脑 导入 星标 丢了",
+          kZh: "手动勾选的已有、星标备注和 BD 配装保存在哪？清浏览器缓存或换电脑会丢吗？",
+          kEn: "Where are my manual checks, stars, and builds saved? Will clearing cache wipe them?",
+          vZh: "在网页版（包括静态预览）这些数据都存在当前浏览器的 localStorage 里，清理浏览器站点数据/换浏览器会清空；Windows 本地桌面版则会自动同步保存在软件目录的 data/ 文件夹里。无论哪种模式，换电脑或大清理前都建议点版本弹窗底部的「💾 导出全部个人备份」，留一份 JSON 随时导入恢复。",
+          vEn: "In web mode they live in browser localStorage (clearing site data wipes them); desktop mode syncs them into the local data/ folder. Click '💾 Export Full Backup' in the version modal footer before switching PCs or clearing browser data."
+        }
+      ];
+      const guideChapters = computed(() => {
+        const defs = [
+          { id: "save", zh: "读档与同步", en: "Save & Sync", icon: "FolderOpen", titleZh: "读档、路径与缓存同步疑问", titleEn: "Save Paths, F5 Watch & Parser Issues", subZh: "Windows / macOS / Steam Deck 存档路径与解析常见问题。", subEn: "Exact save folders, auto-follow lock behavior, and parser troubleshooting." },
+          { id: "bd", zh: "BD 配装操作", en: "BD Operations", icon: "Users", titleZh: "智能 BD 配装具体操作答疑", titleEn: "Party Builds: Rules & Operation FAQ", subZh: "库存补装、分幕继承、隐藏槽位与永久增益算力联动说明。", subEn: "Owned gear fill, per-act overrides, dynamic slots, and stat calc rules." },
+          { id: "catalog", zh: "图鉴、剧透与备份", en: "Catalog, Spoiler & Backup", icon: "BookOpen", titleZh: "图鉴口径、防剧透与个人备份疑问", titleEn: "Catalog Ownership, Spoiler Peek & Backups", subZh: "持有判定边界、法术召唤装、单条偷看与本地数据持久化。", subEn: "Camp chest counting, summoned gear, single-item peek, and backup exports." }
+        ];
+        return defs.map(d => ({ ...d, count: GUIDE_FAQ_ITEMS.filter(x => x.cat === d.id).length }));
+      });
+      const activeGuideChapter = computed(() => guideChapters.value.find(c => c.id === guideSection.value) || guideChapters.value[0]);
+      const activeGuideItems = computed(() => GUIDE_FAQ_ITEMS.filter(x => x.cat === guideSection.value));
+      const guideFilteredFaqs = computed(() => {
+        const q = (guideSearch.value || "").trim().toLowerCase();
+        if (!q) return [];
+        const tokens = q.split(/\s+/).filter(Boolean);
+        return GUIDE_FAQ_ITEMS.filter(item => {
+          const hay = [item.kZh, item.vZh, item.kEn, item.vEn, item.kw, item.catZh, item.catEn].join(" ").toLowerCase();
+          return tokens.every(tk => hay.includes(tk));
+        });
+      });
+      function toggleGuideFaq(id) {
+        guideActiveFaqId.value = guideActiveFaqId.value === id ? "" : id;
+      }
+      function openGuideModal(section = "save", focusAnchor = "") {
+        guideSearch.value = "";
+        guideSection.value = section || "save";
+        guideFocusKey.value = focusAnchor || "";
+        const anchorHit = focusAnchor ? GUIDE_FAQ_ITEMS.find(x => x.anchor === focusAnchor) : null;
+        guideActiveFaqId.value = anchorHit ? anchorHit.id : "";
+        guideModalOpen.value = true;
+        nextTick(() => {
+          const stage = document.querySelector(".guide-modal .mech-stage");
+          if (focusAnchor) {
+            const el = document.getElementById(focusAnchor);
+            if (el) {
+              el.scrollIntoView({ behavior: "smooth", block: "center" });
+              return;
+            }
+          }
+          if (stage) stage.scrollTop = 0;
+        });
+      }
+      function selectGuideSection(id) {
+        guideSearch.value = "";
+        guideSection.value = id;
+        guideFocusKey.value = "";
+        guideActiveFaqId.value = "";
+        nextTick(() => {
+          const el = document.querySelector(".guide-modal .mech-stage");
+          if (el) el.scrollTop = 0;
         });
       }
 
@@ -12979,6 +13497,17 @@
       }
       function getVisibleMemberSlots(member) {
         return getVisibleSlotsForMap(member && member.slots);
+      }
+      function getMemberHiddenSlotHint(member) {
+        if (!member) return "";
+        const s = member.slots || {};
+        if (s.main && isTwoHandedItem(s.main)) {
+          return t("bdSlotHidden2H", "已装双手武器，近战副手槽位已自动隐藏");
+        }
+        if (member.buildId === "tb_oh_monk" && !s.main && !s.off) {
+          return t("bdSlotHiddenMonk", "空手散打流派推荐留空武器槽（可留空，也可按需自选）");
+        }
+        return "";
       }
       function getVisibleMatrixSlots(buildObj) {
         const stages = buildObj && buildObj.stages;
@@ -17567,7 +18096,7 @@
         copySavePath, triggerLocalLsvPicker, onSelectLocalLsvFile,
         isDiagReplay, diagReplayMeta, lastDiagError, importDiagFileRef,
         exportDiagnosticBundle, triggerImportDiag, onImportDiagFile, exitDiagReplay,
-        LOADOUT_SLOTS, getVisibleMemberSlots, getVisibleMatrixSlots, isStageCustomized, getInheritSourceStage, getStageShortLabel, hasMultiActCustomStages, inheritMemberStage, resetMemberStageToPreset,
+        LOADOUT_SLOTS, getVisibleMemberSlots, getMemberHiddenSlotHint, getVisibleMatrixSlots, isStageCustomized, getInheritSourceStage, getStageShortLabel, hasMultiActCustomStages, inheritMemberStage, resetMemberStageToPreset,
         catalog, catalogViewMode, showExtraMeta, filterBdOnly, loadoutDemandIds, spellTip, isLive, loadingSave, forceLoading, saves, selectedSavePath, currentSave, thumbUrl,
         manualChecks, activeTab, navBackStack, activeJumpBanner, canNavBack, navBackTabLabel,
         switchTab, goBackNav, dismissJumpBanner, jumpToMilestones,
@@ -17597,7 +18126,7 @@
         milestoneData, filteredMilestones,
         invOwnerOptions, filteredInvItems, groupedInvItems,
         getXpPercent, getXpLabel,
-        getWikiUrl, copyCoord, openCoordMap, mapsMeta, spoilerMapsMeta, mapAllPins, mapRemainingCount, mapPartyInfo, tabMapFocus, mapModal, toggleTagQuickFilter, getIconStyle, formatEffectHtml, formatTipHtml, formatAnnouncementHtml, showSpellTip, hideSpellTip, toggleSpellTip, mechanicsModalOpen, mechSection, mechSearch, mechChapters, mechRuleStrip, mechCcRows, mechAccRows, mechElemRows, mechFilteredLexicon, mechFilteredMyths, openMechanicsModal, selectMechSection, isGateExpanded, toggleGate, jumpToItem, isVendorExpanded, toggleSingleVendor,
+        getWikiUrl, copyCoord, openCoordMap, mapsMeta, spoilerMapsMeta, mapAllPins, mapRemainingCount, mapPartyInfo, tabMapFocus, mapModal, toggleTagQuickFilter, getIconStyle, formatEffectHtml, formatTipHtml, formatAnnouncementHtml, showSpellTip, hideSpellTip, toggleSpellTip, mechanicsModalOpen, mechSection, mechSearch, mechChapters, mechRuleStrip, mechCcRows, mechAccRows, mechElemRows, mechFilteredLexicon, mechFilteredMyths, openMechanicsModal, selectMechSection, guideModalOpen, guideSection, guideSearch, guideFocusKey, guideActiveFaqId, guideChapters, activeGuideChapter, activeGuideItems, guideFilteredFaqs, openGuideModal, selectGuideSection, toggleGuideFaq, isGateExpanded, toggleGate, jumpToItem, isVendorExpanded, toggleSingleVendor,
         getPartyNotableItems, getPartyFixedEquipGrid, getPartyEquipName, getPartyEquipIconStyle, getEquipSlotBadge, jumpToAct, onActChange, isRegionExpanded, toggleSingleRegion, toggleAllRegions, toggleCoreStar,
         setManualCheck, openTagModal, addCustomTag, saveModal, resetModalOverride,
         exportUserTags, triggerImportTags, onImportTagsFile,
@@ -17607,6 +18136,7 @@
         msPermaStats, filteredPermaBonuses, msSpecialList, msSpecialStats, filteredSpecialItems, matchingSpecialItemsForSearch, jumpToSpecialItems, LSpecialItem, msNodeStats, filteredMilestonesByAct,
         filteredMaterialsIron, filteredMaterialsTadpole, isTadpoleWorldMatch, isMouldOwned, msMatStats, msAllBossTips, filteredBossTips, selectedBossId, activeBossIndex, activeBossTip, groupedBossTips, stepBossTip, getBossDangerTone, splitTacticSteps, msAllFatalChoices, filteredFatalChoices,
         localVersion, localVersionMeta, updateState, showWhatsNewBanner, activeAnnouncement, githubRepoUrl, githubReleasesUrl, cnbRepoUrl, cnbReleasesUrl,
+        bugReportModalOpen, bugDiagExported, bugIssueDraft, githubNewIssueUrl, openBugReportModal, exportDiagForBugReport, copyBugIssueTemplate, resetBugIssueTemplate,
         updateProgressLabel, updateProgressSizeText,
         openUpdateModal, closeUpdateModal, dismissUpdateBanner, markCurrentVersionSeen,
         checkForUpdates, applyOnlineUpdate, reloadAfterUpdate,

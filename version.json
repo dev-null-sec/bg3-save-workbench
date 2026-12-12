@@ -1,26 +1,34 @@
 {
-    "version":  "3.0.3",
-    "tag":  "v3.0.3",
-    "releasedAt":  "2026-12-11",
+    "version":  "3.0.4",
+    "tag":  "v3.0.4",
+    "releasedAt":  "2026-12-12",
     "requiresFullZip":  false,
-    "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "修复多处读档数据不一致、互动地图跨图搜索与页面减噪",
-    "titleEn":  "Fix Save Audit Mismatches, Cross-Map Search, and UI Noise Cleanup",
+    "minOnlineUpdateVersion":  "2.1.2",
+    "title":  "内置可搜索使用答疑、BD 易用性微调、灵吸怪能力正名与 Bug 反馈入口",
+    "titleEn":  "Searchable FAQ, BD Planner Clarity Tweaks, Illithid Name Fixes, and Bug Report Assistant",
     "highlights":  [
-                       "修复「互动地图」跨图搜索结果显示原始配置文本的问题，现在正确显示中文地图名称；同步调整详情浮框高度与高处标点层级，避免遮挡右下角缩放按钮与顶部标点，从任务卡片点击坐标可直接定位到地图页。",
-                       "修复「15 名关键提夫林存活监测」在中文界面下仅显示英文名的问题，并补全邪念线由替补诗人顶替时的节点判定（不再与阿尔菲拉存活提示互相打架）。",
-                       "统一全局统计与物品归属口径：总览与任务页「进行中任务」计数一致；图鉴顶栏按实际 563 件装备去重统计；「瓦罗的魔眼」在检测到永久反隐状态后图鉴同步标为已获取；「装备与旅人箱汇总」准确计入留守营地同伴所穿戴的装备，且列表支持点击任意物品查看详情。",
-                       "优化采购与界面可读性：商人清单在开启 BD 或缺失筛选时自动将已买齐商人折叠沉底；用已有库存配装后提示具体替换明细；收起默认外露的内部区域代号与技术字段，「编辑标注」改为将覆盖出处/词条收进进阶折叠区；移除顶栏冗余的「精简」开关，改为窄屏自动隐藏副标题。"
+                       "新增「使用答疑」与「配装答疑」弹窗：支持顶部实时关键词搜索，收录读档与同步、BD 配装操作、图鉴与备份三大类共 15 条具体常见问题；默认收起为单行问题按钮，点击对应问题才展开解答，不堆积长篇说明。",
+                       "优化「智能 BD 规划」交互细节：人物卡「参考流派」改名为「升级与配装攻略」，在「永久增益算力模式」旁增加「?」直达跳转按钮，完善「用已有库存配装」不覆盖已持有推荐装的提示；换装弹窗新增图标详情与「连续配装」提示，主手装双手武器隐藏近战副手或散打武僧留空武器槽时在卡片底部显示淡灰提示行。",
+                       "修正全库 24 套 BD 的灵吸怪蝌蚪能力中文正名：将「运气不佳」修正为「异界强运」（14 套）、将「弱者淘汰」统一为「恃强凌弱」（24 套）、将「灵能反冲」统一为「心灵反冲」（5 套）、「传输生命」改为「灌注生命」、「飞翔」统一为「飞行」，并清理 3 处误混入该栏的装备被动条目。",
+                       "更新与反馈体验改进：为版本弹窗内的「CNB 国内下载」更换官方五瓣图标并与 GitHub 按钮统一中性样式；在「更多工具」及更新弹窗底栏新增「反馈 Bug / 提 Issue」入口，引导一键导出脱敏诊断包、自动生成带环境信息的 Issue 基础文案并直达 GitHub 新建页面。"
                    ],
     "highlightsEn":  [
-                         "Fixed Interactive Map cross-map search displaying raw data text instead of map names, prevented pin popovers from covering bottom-right zoom controls, and routed task/card coordinate clicks directly to the Interactive Map tab.",
-                         "Fixed the 15-Tiefling survival tracker displaying English-only names in Chinese mode and added Dark Urge backup-bard recognition so Alfira\u0027s survival check matches the save state.",
-                         "Unified cross-tab counts: aligned Overview and Quests active task counts, deduplicated the Catalog header count to 563 unique items, synced Volo\u0027s Ersatz Eye ownership from the permanent status, and fixed Camp Companion equipped gear totals in Gear \u0026 Camp Stash (with clickable detail popups for non-catalog items).",
-                         "Cleaned up technical labels across Overview, Camp History, and Achievements, tucked catalog override inputs under an Advanced toggle in Tag Editor, auto-sunk and collapsed fully collected vendors when filtering, added swap summaries for Fill From Owned Gear, and removed the redundant Compact header button in favor of automatic narrow-screen subtitle hiding."
+                         "Added a searchable, progressive FAQ modal (\"FAQ\" in the top bar and \"BD FAQ\" in Party Builds) covering 15 concrete questions across Save \u0026 Sync, BD Operations, and Catalog/Spoiler/Backups—collapsed into clickable question buttons by default and expanding one answer on click.",
+                         "Improved Party Builds clarity without removing features: renamed \"Build One-Pager\" to \"Leveling \u0026 Gear Guide\", added a direct \"?\" jump next to Perma-Bonus Calc Mode, clarified non-overwrite behavior on \"Fill From Owned Gear\", added a picker tip for icon inspection / Continuous Mode, and added subtle card footer hints when Two-Handed weapons hide Off-Hand or Open Hand Monk leaves melee slots blank.",
+                         "Fixed Chinese Illithid power names across all 24 builds in builds_db.json (Luck of the Far Realms, Cull the Weak, Psionic Backlash, Transfuse Health, Fly) and removed 3 misplaced non-Illithid gear passives.",
+                         "Updated the \"CNB Mirror (CN)\" button in the Version modal with the official CNB SVG mark and unified neutral button styling, and added a 3-step \"Report Bug / Open GitHub Issue\" assistant (sanitized diagnostic export, auto-filled template, and pre-filled GitHub New Issue link) under Tools and the Update modal footer."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.0.3",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.0.3/bg3-save-workbench-v3.0.3-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.0.4",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.0.4/bg3-save-workbench-v3.0.4-win.zip",
     "history":  [
+                    {
+                        "version":  "3.0.4",
+                        "date":  "2026-12-12",
+                        "title":  "内置可搜索使用答疑、BD 易用性微调、灵吸怪能力正名与 Bug 反馈入口",
+                        "titleEn":  "Searchable FAQ, BD Planner Clarity Tweaks, Illithid Name Fixes, and Bug Report Assistant",
+                        "summary":  "新增可搜索折叠式使用答疑与 3 步反馈 Bug 入口，修正 24 套 BD 灵吸怪能力中文正名，补齐 BD 操作提示与 CNB 下载图标。",
+                        "summaryEn":  "Added searchable collapsible FAQ and 3-step GitHub Issue assistant, fixed Chinese Illithid power names across 24 builds, refined BD Planner clarity, and updated the CNB mirror icon."
+                    },
                     {
                         "version":  "3.0.3",
                         "date":  "2026-12-11",
@@ -513,18 +521,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  988662,
-                      "sha256":  "1bf86a32b7c5ae10d60ea29dd9d1dd2e016fb3ed407cb7f5e10550f489fac5f7"
+                      "size":  1029658,
+                      "sha256":  "c70f92045585dfebe57eda5d5de2534be4f1669d600506eb60f47b85909bf453"
                   },
                   {
                       "path":  "README.md",
                       "size":  20862,
-                      "sha256":  "47ec239e046cd13efda230a92301cce96e9c2e0e537756b52b7788ed82f414b8"
+                      "sha256":  "e9715f968ad88699b4f3fd6e569460520027e307485c043cd46ba345cbb50d0f"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  19641,
-                      "sha256":  "e45c278292a4c0816642b6c4b967b3aa48c1d2059fc7e26426930b00c683e23e"
+                      "sha256":  "33711ccae3f33ee7dad9039d1fe7cac1f52aee380159b23625baade9a5572e3e"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -568,13 +576,13 @@
                   },
                   {
                       "path":  "data/builds_db.js",
-                      "size":  733644,
-                      "sha256":  "16c2d29d431d8ddeb62b7c4438c93f89bc80ad4b6b2f8ab1f464216681918ef3"
+                      "size":  733523,
+                      "sha256":  "6c0daacb25989e74e6a1aaea6048b5ebead244118ebc543fd4556931c45be5e5"
                   },
                   {
                       "path":  "data/builds_db.json",
-                      "size":  733616,
-                      "sha256":  "92b0ebf63cbf1d0cdcb73412cf813f637a2363b7259a7b8a040726d0aac1d72b"
+                      "size":  733495,
+                      "sha256":  "df94bb296c777436520a883b63a9bafe4a0e7668d99975c7e4080fafdc949a8a"
                   },
                   {
                       "path":  "data/catalog.js",
@@ -603,13 +611,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  813440,
-                      "sha256":  "8ef6f85b0c0a3d66d1d67e62a043b627b1c68b27e208bf07b60b8f711090b34b"
+                      "size":  816124,
+                      "sha256":  "ba87f248514a2de902b1edafeea88e75a3c19fea1ad0ce014ffe36f33519ae24"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  813414,
-                      "sha256":  "fd092d7f897bba91a6440407035505fdc8d12f821a7c7980c39a215bb40257d7"
+                      "size":  816098,
+                      "sha256":  "ca016c7dea0d784cd206b3d77d72f9a5617b9171056f6c2f02b795021ccc3dfa"
                   },
                   {
                       "path":  "data/item_catalog.json",
