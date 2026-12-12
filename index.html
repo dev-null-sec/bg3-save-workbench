@@ -39,16 +39,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=3.0.4"></script>
-  <script src="data/guide_checklist.js?v=3.0.4"></script>
-  <script src="data/builds_db.js?v=3.0.4"></script>
-  <script src="data/quest_guides.js?v=3.0.4"></script>
-  <script src="data/achievements.js?v=3.0.4"></script>
-  <script src="data/maps_meta.js?v=3.0.4"></script>
-  <script src="data/story_romance.js?v=3.0.4"></script>
-  <script src="data/i18n_en.js?v=3.0.4"></script>
-  <script src="data/version.js?v=3.0.4"></script>
-  <script src="data/demo_snapshot.js?v=3.0.4"></script>
+  <script src="data/catalog.js?v=3.0.5"></script>
+  <script src="data/guide_checklist.js?v=3.0.5"></script>
+  <script src="data/builds_db.js?v=3.0.5"></script>
+  <script src="data/quest_guides.js?v=3.0.5"></script>
+  <script src="data/achievements.js?v=3.0.5"></script>
+  <script src="data/maps_meta.js?v=3.0.5"></script>
+  <script src="data/story_romance.js?v=3.0.5"></script>
+  <script src="data/i18n_en.js?v=3.0.5"></script>
+  <script src="data/version.js?v=3.0.5"></script>
+  <script src="data/demo_snapshot.js?v=3.0.5"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -520,6 +520,124 @@
     .item-card:hover .item-icon-box {
       transform: scale(1.03);
     }
+    .cat-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cat-compact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      align-items: stretch;
+    }
+    @media (max-width: 1240px) {
+      .cat-compact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 860px) {
+      .cat-compact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 540px) {
+      .cat-compact-grid { grid-template-columns: 1fr; }
+    }
+    .cat-mini-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #131823;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: 3px solid rgba(255, 255, 255, 0.14);
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+      min-width: 0;
+    }
+    .cat-mini-card:hover {
+      transform: translateY(-1px);
+      background: #171e2c;
+      border-color: rgba(212, 167, 84, 0.42);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.25);
+    }
+    .cat-mini-card.is-core-miss { border-left-color: #d4a754; }
+    .cat-mini-card.is-world { border-left-color: #60a5fa; }
+    .cat-mini-card.is-owned {
+      border-color: rgba(52, 211, 153, 0.48);
+      border-left: 4px solid #10b981;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.06) 72%, #0f1e19);
+    }
+    .cat-mini-card.is-owned:hover {
+      border-color: rgba(52, 211, 153, 0.72);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.20), rgba(16, 185, 129, 0.08) 72%, #122620);
+    }
+    .cat-mini-card .item-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      margin-top: 0;
+    }
+    .cat-mini-card .item-icon-img {
+      width: 34px;
+      height: 34px;
+      border-radius: 4.5px;
+    }
+    .cat-mini-card .item-icon-chk {
+      width: 15px;
+      height: 15px;
+      font-size: 9.5px;
+      right: -4px;
+      bottom: -4px;
+      border-width: 1.5px;
+    }
+    .cat-mini-mid {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .cat-mini-hd {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+    .cat-mini-name {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .cat-mini-sub {
+      font-size: 11px;
+      color: var(--tx-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .cat-mini-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .cat-mini-chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      color: var(--tx-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .cat-mini-chk input { margin: 0; accent-color: #10b981; cursor: pointer; }
     .item-icon-box.rarity-box-Legendary {
       border-color: rgba(251, 191, 36, 0.85);
       box-shadow: 0 0 12px rgba(245, 158, 11, 0.28), inset 0 0 8px rgba(251, 191, 36, 0.14);
@@ -1779,6 +1897,27 @@
       color: #ffffff;
       border: 1px solid #047857;
       box-shadow: 0 1px 4px rgba(5, 150, 105, 0.22);
+    }
+    html.theme-light .cat-mini-card {
+      background: #f7f9fc;
+      border-color: rgba(15, 23, 42, 0.10);
+      border-left-color: rgba(15, 23, 42, 0.18);
+    }
+    html.theme-light .cat-mini-card:hover {
+      background: #ffffff;
+      border-color: rgba(180, 128, 36, 0.48);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+    html.theme-light .cat-mini-card.is-core-miss { border-left-color: #c28722; background: #ffffff; }
+    html.theme-light .cat-mini-card.is-world { border-left-color: #3b82f6; background: #ffffff; }
+    html.theme-light .cat-mini-card.is-owned {
+      border-color: rgba(5, 150, 105, 0.44);
+      border-left: 4px solid #059669;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.06) 72%, #ebf7f1);
+    }
+    html.theme-light .cat-mini-card.is-owned:hover {
+      border-color: rgba(5, 150, 105, 0.68);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.20), rgba(16, 185, 129, 0.08) 72%, #e4f4ec);
     }
     html.theme-light .item-icon-box,
     html.theme-light .mini-icon-box,
@@ -3709,6 +3848,9 @@
               <div v-if="catalogViewMode === 'vendor'" style="font-size:12.5px;color:var(--tx-muted);margin-top:2px;" class="tabular">
                 {{ t('catCountVendors', '当前筛选 {vendors} 位商人共 {total} 件商品（含 {core} 件核心必拿 · 已持有/手动标记 {owned} 件）', { vendors: vendorGroups.length, total: vendorStats.total, core: vendorStats.coreTotal, owned: vendorStats.ownedTotal }) }}
               </div>
+              <div v-else-if="catalogViewMode === 'grid'" style="font-size:12.5px;color:var(--tx-muted);margin-top:2px;" class="tabular">
+                {{ t('catCountGrid', '当前筛选 {total} 件装备（含 {core} 件核心必拿 · 已持有/手动标记 {owned} 件）· 点击卡片看详情', { total: filteredStats.uniqueCount, core: filteredStats.coreTotal, owned: filteredStats.ownedTotal }) }}
+              </div>
               <div v-else style="font-size:12.5px;color:var(--tx-muted);margin-top:2px;" class="tabular">
                 <template v-if="filteredCatalog.length > filteredStats.uniqueCount">
                   {{ t('catCountItemsAlt', '当前筛选 {total} 件装备 · {entries} 条途径展示（含 {core} 件核心必拿 · 已持有/手动标记 {owned} 件）', { total: filteredStats.uniqueCount, entries: filteredCatalog.length, core: filteredStats.coreTotal, owned: filteredStats.ownedTotal }) }}
@@ -3719,9 +3861,10 @@
               </div>
             </div>
             <n-space :size="8" wrap align="center">
-              <n-radio-group v-model:value="catalogViewMode" size="small">
-                <n-radio-button value="region">{{ t('catModeRegion', '按地区图鉴') }}</n-radio-button>
-                <n-radio-button value="vendor">{{ t('catModeVendor', '按商人采购清单') }}</n-radio-button>
+              <n-radio-group v-model:value="catalogViewMode" size="small" @update:value="onCatalogViewModeChange">
+                <n-radio-button value="grid">{{ t('catModeGrid', '精简全览') }}</n-radio-button>
+                <n-radio-button value="region">{{ t('catModeRegion', '按地区') }}</n-radio-button>
+                <n-radio-button value="vendor">{{ t('catModeVendor', '按商人') }}</n-radio-button>
               </n-radio-group>
               <n-button
                 v-if="loadoutDemandIds.size > 0"
@@ -3733,30 +3876,22 @@
                 <template #icon><l-icon name="Crosshair" :size="14" /></template>
                 {{ t('catBdOnly', '按本队BD筛选 ({n})', { n: loadoutDemandIds.size }) }}
               </n-button>
-              <n-button size="small" :type="showExtraMeta ? 'primary' : 'default'" secondary @click="showExtraMeta = !showExtraMeta">
-                <template #icon><l-icon :name="showExtraMeta ? 'Eye' : 'EyeOff'" :size="14" /></template>
-                {{ showExtraMeta ? t('detailsCollapse', '隐藏背景与ID') : t('catShowExtra', '显示背景与ID') }}
-              </n-button>
-              <n-button v-if="hasActiveFilter" size="small" type="warning" secondary @click="resetCatalogFilters">
-                <template #icon><l-icon name="RotateCcw" :size="14" /></template>
-                {{ t('catReset', '重置筛选') }}
-              </n-button>
-              <n-button size="small" secondary @click="toggleAllRegions">
+              <n-button v-if="catalogViewMode !== 'grid'" size="small" secondary @click="toggleAllRegions">
                 <template #icon><l-icon name="FolderOpen" :size="14" /></template>
                 {{ allExpanded ? t('catCollapseAll', '全部折叠') : t('catExpandAll', '全部展开') }}
               </n-button>
-              <n-button size="small" secondary @click="openMechanicsModal('stacks')">
-                <template #icon><l-icon name="BookOpen" :size="14" /></template>
-                {{ t('mechQuickBtn', '机制速查') }}
-              </n-button>
-              <n-button size="small" quaternary @click="exportUserTags">
-                <template #icon><l-icon name="Download" :size="14" /></template>
-                {{ t('catExportTags', '导出标注') }}
-              </n-button>
-              <n-button size="small" quaternary @click="triggerImportTags">
-                <template #icon><l-icon name="Upload" :size="14" /></template>
-                {{ t('catImportTags', '导入标注') }}
-              </n-button>
+              <n-dropdown
+                trigger="click"
+                placement="bottom-end"
+                :options="catToolsDropdownOptions"
+                @select="onSelectCatTool"
+              >
+                <n-button size="small" secondary>
+                  <template #icon><l-icon name="Settings2" :size="14" /></template>
+                  {{ t('catMoreBtn', '更多') }}
+                  <l-icon name="ChevronDown" :size="12" style="margin-left:3px;opacity:0.72;" />
+                </n-button>
+              </n-dropdown>
               <input ref="importFileRef" type="file" accept=".json" style="display:none;" @change="onImportTagsFile" />
             </n-space>
           </div>
@@ -3770,18 +3905,24 @@
             <n-tab name="第三幕" :tab="spoilerSafeMode && !isActWithinSpoilerCap('第三幕') ? ('🔒 ' + LAct('第三幕')) : LAct('第三幕')" :disabled="spoilerSafeMode && !isActWithinSpoilerCap('第三幕')" />
           </n-tabs>
 
-          <n-grid :x-gap="8" :y-gap="8" cols="1 s:2 m:6" responsive="screen">
-            <n-gi :class="{ 'filter-engaged': filterRegion !== 'ALL' }"><n-select v-model:value="filterRegion" :options="regionFilterOptions" size="small" filterable :consistent-menu-width="false" /></n-gi>
-            <n-gi :class="{ 'filter-engaged': filterTag !== 'ALL' }"><n-select v-model:value="filterTag" :options="tagFilterOptions" :render-label="renderTagLabel" size="small" filterable :consistent-menu-width="false" /></n-gi>
-            <n-gi :class="{ 'filter-engaged': filterTier !== 'ALL' }"><n-select v-model:value="filterTier" :options="tierFilterOptions" :render-label="renderTierLabel" size="small" :consistent-menu-width="false" /></n-gi>
-            <n-gi :class="{ 'filter-engaged': filterSlot !== 'ALL' }"><n-select v-model:value="filterSlot" :options="slotFilterOptions" size="small" :consistent-menu-width="false" /></n-gi>
-            <n-gi :class="{ 'filter-engaged': filterOwn !== 'ALL' }"><n-select v-model:value="filterOwn" :options="ownFilterOptions" size="small" :consistent-menu-width="false" /></n-gi>
-            <n-gi :class="{ 'filter-engaged': !!(filterKeyword && filterKeyword.trim()) }">
-              <n-input v-model:value="filterKeyword" size="small" clearable :placeholder="t('catSearchPlaceholder', '搜装备 / 拼音 / 出处')">
-                <template #prefix><l-icon name="Search" :size="13" /></template>
-              </n-input>
-            </n-gi>
-          </n-grid>
+          <div class="cat-filter-row">
+            <n-grid :x-gap="8" :y-gap="8" cols="1 s:2 m:6" responsive="screen" style="flex:1;min-width:0;">
+              <n-gi :class="{ 'filter-engaged': filterRegion !== 'ALL' }"><n-select v-model:value="filterRegion" :options="regionFilterOptions" size="small" filterable :consistent-menu-width="false" /></n-gi>
+              <n-gi :class="{ 'filter-engaged': filterTag !== 'ALL' }"><n-select v-model:value="filterTag" :options="tagFilterOptions" :render-label="renderTagLabel" size="small" filterable :consistent-menu-width="false" /></n-gi>
+              <n-gi :class="{ 'filter-engaged': filterTier !== 'ALL' }"><n-select v-model:value="filterTier" :options="tierFilterOptions" :render-label="renderTierLabel" size="small" :consistent-menu-width="false" /></n-gi>
+              <n-gi :class="{ 'filter-engaged': filterSlot !== 'ALL' }"><n-select v-model:value="filterSlot" :options="slotFilterOptions" size="small" :consistent-menu-width="false" /></n-gi>
+              <n-gi :class="{ 'filter-engaged': filterOwn !== 'ALL' }"><n-select v-model:value="filterOwn" :options="ownFilterOptions" size="small" :consistent-menu-width="false" /></n-gi>
+              <n-gi :class="{ 'filter-engaged': !!(filterKeyword && filterKeyword.trim()) }">
+                <n-input v-model:value="filterKeyword" size="small" clearable :placeholder="t('catSearchPlaceholder', '搜装备 / 拼音 / 出处')">
+                  <template #prefix><l-icon name="Search" :size="13" /></template>
+                </n-input>
+              </n-gi>
+            </n-grid>
+            <n-button v-if="hasActiveFilter" size="small" type="warning" secondary :title="t('catReset', '重置筛选')" @click="resetCatalogFilters">
+              <template #icon><l-icon name="RotateCcw" :size="13" /></template>
+              {{ t('catResetShort', '重置') }}
+            </n-button>
+          </div>
         </n-card>
 
         <n-alert v-if="matchingSpecialItemsForSearch.length > 0" type="info" :bordered="false" style="margin-bottom:12px;">
@@ -3795,7 +3936,62 @@
           </div>
         </n-alert>
 
-        <n-card v-if="catalogViewMode === 'region' && groupedCatalog.length === 0" size="large">
+        <!-- Compact Multi-Column Overview Grid -->
+        <template v-if="catalogViewMode === 'grid'">
+          <n-card v-if="flatCompactCatalog.length === 0" size="large">
+            <n-empty :description="spoilerSafeMode ? t('catEmptySpoiler', '🛡 防剧透已开启（当前上限 Act {act}）：后续幕次装备已隐藏，或当前筛选无匹配项', { act: spoilerCapAct }) : t('catEmpty', '当前筛选条件下没有匹配装备')" />
+          </n-card>
+          <div v-else class="cat-compact-grid">
+            <div
+              v-for="it in flatCompactCatalog"
+              :key="'grid::' + it.id"
+              class="cat-mini-card"
+              :class="{
+                'is-owned': it._own.owned || it._manualDone,
+                'is-core-miss': !it._own.owned && !it._manualDone && it.isCore,
+                'is-world': !it._own.owned && !it._manualDone && !it.isCore && it._own.world.length > 0
+              }"
+              @click="openItemDetail(it.id)"
+            >
+              <div class="item-icon-box" :class="'rarity-box-' + (it.rarity || 'Common')">
+                <span v-if="it.spr" class="item-icon-img" :style="getIconStyle(it, 34)"></span>
+                <span v-else class="item-icon-fallback">{{ (LSlot(it.slot) || 'Gear').slice(0, 2) }}</span>
+                <span v-if="it._own.owned || it._manualDone" class="item-icon-chk" :title="t('itemIconChk', '已获取')">✓</span>
+              </div>
+              <div class="cat-mini-mid">
+                <div class="cat-mini-hd">
+                  <button
+                    type="button"
+                    class="ui-star"
+                    :class="{ on: it.isCore }"
+                    style="padding:0;"
+                    :title="t('coreStarTitle', '切换是否为核心必拿')"
+                    @click.stop="toggleCoreStar(it)"
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" :fill="it.isCore ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  </button>
+                  <span class="cat-mini-name" :class="'rarity-' + (it.rarity || 'Common')" :title="LItemName(it)">{{ LItemName(it) }}</span>
+                  <span v-if="it.isCore" class="ui-pill ui-pill-core" style="font-size:10px;padding:0 4px;">{{ t('coreTag', '核心') }}</span>
+                </div>
+                <div class="cat-mini-sub">
+                  {{ LAct(it.act) }} · {{ LSlot(it.slot) }}<template v-if="it.gp"> · {{ it.gp }} gp</template>
+                </div>
+              </div>
+              <div class="cat-mini-right">
+                <span v-if="it._own.owned" class="ui-pill ui-pill-done" style="font-size:10.5px;padding:1px 6px;">{{ t('catMiniOwned', '✓ 已有') }}</span>
+                <span v-else-if="it._manualDone" class="ui-pill ui-pill-done" style="font-size:10.5px;padding:1px 6px;">{{ t('pillManualDone', '✓ 手动') }}</span>
+                <span v-else-if="it._own.world.length > 0" class="ui-pill ui-pill-world" style="font-size:10.5px;padding:1px 6px;" :title="t('pillWorldTitle', '已在当前存档世界生成实体（可能在 NPC 身上、宝箱、地上或剧情奖励容器中），尚未进入小队或旅人箱')">{{ t('catMiniWorld', '● 世界') }}</span>
+                <span v-else class="ui-pill ui-pill-miss" style="font-size:10.5px;padding:1px 6px;">{{ t('catMiniMiss', '未拿') }}</span>
+                <label v-if="!it._own.owned" class="cat-mini-chk" @click.stop>
+                  <input type="checkbox" :checked="it._manualDone" @change="setManualCheck('cat:' + it.id, $event.target.checked)" />
+                  <span>{{ t('catMiniChk', '已拿') }}</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <n-card v-else-if="catalogViewMode === 'region' && groupedCatalog.length === 0" size="large">
           <n-empty :description="spoilerSafeMode ? t('catEmptySpoiler', '🛡 防剧透已开启（当前上限 Act {act}）：后续幕次装备已隐藏，或当前筛选无匹配项', { act: spoilerCapAct }) : t('catEmpty', '当前筛选条件下没有匹配装备')" />
         </n-card>
 
@@ -8097,6 +8293,7 @@
   const LS_ACH_KEY = "bg3_workbench_achievements_v1";
   const LS_ACH_PINS_KEY = "bg3_workbench_ach_pins_v1";
   const LS_SEEN_VER_KEY = "bg3_workbench_seen_ver_v1";
+  const LS_CATALOG_VIEW_KEY = "bg3_workbench_cat_view_v1";
   const LS_THEME_KEY = "bg3_workbench_theme_v1";
   const LS_LANG_KEY = "bg3_lang_v1";
   const isLightTheme = ref((() => {
@@ -8286,7 +8483,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "3.0.4";
+  const APP_FALLBACK_VERSION = "3.0.5";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -9981,8 +10178,35 @@
           restoreNavSnapshot(target.snap, null);
         }
       }
-      const catalogViewMode = ref("region");
+      const catalogViewMode = ref((() => {
+        try {
+          const saved = localStorage.getItem(LS_CATALOG_VIEW_KEY);
+          if (saved === "grid" || saved === "region" || saved === "vendor") return saved;
+        } catch {}
+        return "grid";
+      })());
+      function onCatalogViewModeChange(val) {
+        if (val !== "grid" && val !== "region" && val !== "vendor") return;
+        try { localStorage.setItem(LS_CATALOG_VIEW_KEY, val); } catch {}
+      }
       const showExtraMeta = ref(false);
+      const catToolsDropdownOptions = computed(() => [
+        {
+          key: "toggleExtra",
+          label: t("catShowExtra", "显示背景与ID"),
+          icon: () => showExtraMeta.value ? h(LIcon, { name: "Check", size: 13, style: "color:var(--tx-gold-hi);" }) : null
+        },
+        { key: "mechanics", label: t("mechQuickBtn", "机制速查") },
+        { type: "divider", key: "d1" },
+        { key: "exportTags", label: t("catExportTags", "导出标注") },
+        { key: "importTags", label: t("catImportTags", "导入标注") }
+      ]);
+      function onSelectCatTool(key) {
+        if (key === "toggleExtra") { showExtraMeta.value = !showExtraMeta.value; return; }
+        if (key === "mechanics") { openMechanicsModal("stacks"); return; }
+        if (key === "exportTags") { exportUserTags(); return; }
+        if (key === "importTags") { triggerImportTags(); }
+      }
       const filterBdOnly = ref(false);
       const gateToggles = reactive({});
       const spellTip = reactive({ visible: false, name: "", desc: "", meta: "", x: 0, y: 0 });
@@ -12251,6 +12475,17 @@
           if (it._own.owned || it._manualDone) ownedTotal++;
         });
         return { uniqueCount: seen.size, coreTotal, ownedTotal };
+      });
+
+      const flatCompactCatalog = computed(() => {
+        const byId = new Map();
+        filteredCatalog.value.forEach(it => {
+          const prev = byId.get(it.id);
+          if (!prev || (prev._isAltRoute && !it._isAltRoute)) {
+            byId.set(it.id, it);
+          }
+        });
+        return Array.from(byId.values());
       });
 
       const groupedCatalog = computed(() => {
@@ -16736,6 +16971,7 @@
       }, { immediate: true });
 
       watch([activeAct, filterBdOnly, filterKeyword, filterRegion, filterTag, filterTier, filterSlot, filterOwn, catalogViewMode], () => {
+        if (catalogViewMode.value === "grid") return;
         if (catalogViewMode.value === "vendor") {
           if (filterBdOnly.value || filterOwn.value === "MISSING") {
             expandedVendors.value = vendorGroups.value.filter(v => v.owned < v.items.length).map(v => v.vendor);
@@ -18097,7 +18333,7 @@
         isDiagReplay, diagReplayMeta, lastDiagError, importDiagFileRef,
         exportDiagnosticBundle, triggerImportDiag, onImportDiagFile, exitDiagReplay,
         LOADOUT_SLOTS, getVisibleMemberSlots, getMemberHiddenSlotHint, getVisibleMatrixSlots, isStageCustomized, getInheritSourceStage, getStageShortLabel, hasMultiActCustomStages, inheritMemberStage, resetMemberStageToPreset,
-        catalog, catalogViewMode, showExtraMeta, filterBdOnly, loadoutDemandIds, spellTip, isLive, loadingSave, forceLoading, saves, selectedSavePath, currentSave, thumbUrl,
+        catalog, catalogViewMode, onCatalogViewModeChange, showExtraMeta, catToolsDropdownOptions, onSelectCatTool, filterBdOnly, loadoutDemandIds, spellTip, isLive, loadingSave, forceLoading, saves, selectedSavePath, currentSave, thumbUrl,
         manualChecks, activeTab, navBackStack, activeJumpBanner, canNavBack, navBackTabLabel,
         switchTab, goBackNav, dismissJumpBanner, jumpToMilestones,
         itemDetailModal, detailModalItem, openItemDetail, jumpFromDetailToCatalog, formatItemLocationLabel, getVendorCoords, resolveOwnedItemIconStyle, getOwnedItemFallbackLabel,
@@ -18122,7 +18358,7 @@
         modal, subHeaderText, connTagType, connPillText, saveOptions, partySubregion,
         overviewStats, actSummaryList, regionFilterOptions, tagFilterOptions, tierFilterOptions, renderTierLabel, renderTagLabel,
         slotFilterOptions, ownFilterOptions, regionEditOptions, allAvailableTags,
-        filteredCatalog, filteredStats, vendorStats, groupedCatalog, evaluatedGates, vendorGroups, filteredQuests, hasActiveFilter, resetCatalogFilters, toggleFilterBdOnly,
+        filteredCatalog, flatCompactCatalog, filteredStats, vendorStats, groupedCatalog, evaluatedGates, vendorGroups, filteredQuests, hasActiveFilter, resetCatalogFilters, toggleFilterBdOnly,
         milestoneData, filteredMilestones,
         invOwnerOptions, filteredInvItems, groupedInvItems,
         getXpPercent, getXpLabel,

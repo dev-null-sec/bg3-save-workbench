@@ -1,26 +1,32 @@
 {
-    "version":  "3.0.4",
-    "tag":  "v3.0.4",
-    "releasedAt":  "2026-12-12",
+    "version":  "3.0.5",
+    "tag":  "v3.0.5",
+    "releasedAt":  "2026-12-13",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "内置可搜索使用答疑、BD 易用性微调、灵吸怪能力正名与 Bug 反馈入口",
-    "titleEn":  "Searchable FAQ, BD Planner Clarity Tweaks, Illithid Name Fixes, and Bug Report Assistant",
+    "title":  "图鉴默认精简全览视图与顶部工具栏降噪",
+    "titleEn":  "Default Compact Grid Catalog View and Toolbar Declutter",
     "highlights":  [
-                       "新增「使用答疑」与「配装答疑」弹窗：支持顶部实时关键词搜索，收录读档与同步、BD 配装操作、图鉴与备份三大类共 15 条具体常见问题；默认收起为单行问题按钮，点击对应问题才展开解答，不堆积长篇说明。",
-                       "优化「智能 BD 规划」交互细节：人物卡「参考流派」改名为「升级与配装攻略」，在「永久增益算力模式」旁增加「?」直达跳转按钮，完善「用已有库存配装」不覆盖已持有推荐装的提示；换装弹窗新增图标详情与「连续配装」提示，主手装双手武器隐藏近战副手或散打武僧留空武器槽时在卡片底部显示淡灰提示行。",
-                       "修正全库 24 套 BD 的灵吸怪蝌蚪能力中文正名：将「运气不佳」修正为「异界强运」（14 套）、将「弱者淘汰」统一为「恃强凌弱」（24 套）、将「灵能反冲」统一为「心灵反冲」（5 套）、「传输生命」改为「灌注生命」、「飞翔」统一为「飞行」，并清理 3 处误混入该栏的装备被动条目。",
-                       "更新与反馈体验改进：为版本弹窗内的「CNB 国内下载」更换官方五瓣图标并与 GitHub 按钮统一中性样式；在「更多工具」及更新弹窗底栏新增「反馈 Bug / 提 Issue」入口，引导一键导出脱敏诊断包、自动生成带环境信息的 Issue 基础文案并直达 GitHub 新建页面。"
+                       "图鉴新增「精简全览」视图并设为默认：取消按地区折叠分组，以桌面 4 列（窄屏自适应 1~3 列）紧凑卡片平铺全部已去重装备，单卡仅保留图标、星标、按品质着色名称、幕数/槽位/底价、持有状态与「已拿」快捷勾选，点击卡片任意位置直接弹出装备详情查看完整出处、坐标与词条。",
+                       "精简图鉴视图名称与切换逻辑：顶部切换条统一精简为「精简全览 / 按地区 / 按商人」并本地记住个人偏好；处于「精简全览」时自动隐藏「全部展开/全部折叠」按钮；从任务或总览等处跳转定位具体装备时仍自动切去「按地区」展示完整出处。",
+                       "图鉴顶部工具栏降噪：将「显示背景与 ID」（带勾选态）、「机制速查」、「导出标注」与「导入标注」统一收进右侧「更多」下拉菜单；将「重置」筛选按钮下移至筛选栏右侧，仅在启用筛选条件时显示。"
                    ],
     "highlightsEn":  [
-                         "Added a searchable, progressive FAQ modal (\"FAQ\" in the top bar and \"BD FAQ\" in Party Builds) covering 15 concrete questions across Save \u0026 Sync, BD Operations, and Catalog/Spoiler/Backups—collapsed into clickable question buttons by default and expanding one answer on click.",
-                         "Improved Party Builds clarity without removing features: renamed \"Build One-Pager\" to \"Leveling \u0026 Gear Guide\", added a direct \"?\" jump next to Perma-Bonus Calc Mode, clarified non-overwrite behavior on \"Fill From Owned Gear\", added a picker tip for icon inspection / Continuous Mode, and added subtle card footer hints when Two-Handed weapons hide Off-Hand or Open Hand Monk leaves melee slots blank.",
-                         "Fixed Chinese Illithid power names across all 24 builds in builds_db.json (Luck of the Far Realms, Cull the Weak, Psionic Backlash, Transfuse Health, Fly) and removed 3 misplaced non-Illithid gear passives.",
-                         "Updated the \"CNB Mirror (CN)\" button in the Version modal with the official CNB SVG mark and unified neutral button styling, and added a 3-step \"Report Bug / Open GitHub Issue\" assistant (sanitized diagnostic export, auto-filled template, and pre-filled GitHub New Issue link) under Tools and the Update modal footer."
+                         "Added a flat multi-column \"Compact Grid\" catalog view and set it as the default (4 columns on wide desktop, scaling down cleanly on smaller screens), deduplicated across unique items; each mini card shows icon, core star, rarity-colored name, act/slot/price, ownership badge, and quick Got checkbox while opening full Item Details on click.",
+                         "Shortened catalog view labels to \"Compact Grid / By Region / By Merchant\" with local preference persistence, hid \"Expand/Collapse All\" while in Compact Grid mode, and kept cross-tab item jumps routing to \"By Region\" for full source context.",
+                         "Decluttered the catalog toolbar by moving \"Item Details \u0026 IDs\" (with active checkmark), \"Mechanics\", \"Export Tags\", and \"Import Tags\" into a \"More\" menu, and relocating the conditional \"Reset\" button next to the filter row."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.0.4",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.0.4/bg3-save-workbench-v3.0.4-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.0.5",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.0.5/bg3-save-workbench-v3.0.5-win.zip",
     "history":  [
+                    {
+                        "version":  "3.0.5",
+                        "date":  "2026-12-13",
+                        "title":  "图鉴默认精简全览视图与顶部工具栏降噪",
+                        "titleEn":  "Default Compact Grid Catalog View and Toolbar Declutter",
+                        "summary":  "图鉴新增「精简全览」多列网格作为默认视图，精简切换按钮并将低频工具收进「更多」菜单与筛选重置区。",
+                        "summaryEn":  "Made the flat multi-column Compact Grid the default catalog view and consolidated low-frequency catalog actions into a More menu."
+                    },
                     {
                         "version":  "3.0.4",
                         "date":  "2026-12-12",
@@ -521,18 +527,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  1029658,
-                      "sha256":  "c70f92045585dfebe57eda5d5de2534be4f1669d600506eb60f47b85909bf453"
+                      "size":  1039886,
+                      "sha256":  "d2d2db0b39ad3f32bb54445b34c06a5bf8ff0fdc40a13807da1943dc88610e09"
                   },
                   {
                       "path":  "README.md",
                       "size":  20862,
-                      "sha256":  "e9715f968ad88699b4f3fd6e569460520027e307485c043cd46ba345cbb50d0f"
+                      "sha256":  "cb627330e8e448e223201833a9143fee3c2651e98ba7d09a4062c7a3ded4fb30"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  19641,
-                      "sha256":  "33711ccae3f33ee7dad9039d1fe7cac1f52aee380159b23625baade9a5572e3e"
+                      "sha256":  "1c16cd1bd0341a27dd87a7aaced4291b91303b6a16f55b160b508f8071a24dfc"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -611,13 +617,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  816124,
-                      "sha256":  "ba87f248514a2de902b1edafeea88e75a3c19fea1ad0ce014ffe36f33519ae24"
+                      "size":  816432,
+                      "sha256":  "df3fa45b2fe477d2b221334f32f49f660974d50cdffc90e7d5594b8712ccd4e6"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  816098,
-                      "sha256":  "ca016c7dea0d784cd206b3d77d72f9a5617b9171056f6c2f02b795021ccc3dfa"
+                      "size":  816406,
+                      "sha256":  "552eac3b109972a1bef76333b8baa1b399b1a3869fb24d883db1e3084dfb3663"
                   },
                   {
                       "path":  "data/item_catalog.json",
