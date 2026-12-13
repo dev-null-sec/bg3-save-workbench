@@ -1,24 +1,34 @@
 {
-    "version":  "3.0.5",
-    "tag":  "v3.0.5",
+    "version":  "3.0.6",
+    "tag":  "v3.0.6",
     "releasedAt":  "2026-12-13",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "图鉴默认精简全览视图与顶部工具栏降噪",
-    "titleEn":  "Default Compact Grid Catalog View and Toolbar Declutter",
+    "title":  "全库 24 套 BD 开卡点购校验、Lv1–12 逐级引导与机制纠偏",
+    "titleEn":  "27-Point-Buy Audit Across All 24 Builds, Lv1-12 Leveling Stepper, and Mechanics Corrections",
     "highlights":  [
-                       "图鉴新增「精简全览」视图并设为默认：取消按地区折叠分组，以桌面 4 列（窄屏自适应 1~3 列）紧凑卡片平铺全部已去重装备，单卡仅保留图标、星标、按品质着色名称、幕数/槽位/底价、持有状态与「已拿」快捷勾选，点击卡片任意位置直接弹出装备详情查看完整出处、坐标与词条。",
-                       "精简图鉴视图名称与切换逻辑：顶部切换条统一精简为「精简全览 / 按地区 / 按商人」并本地记住个人偏好；处于「精简全览」时自动隐藏「全部展开/全部折叠」按钮；从任务或总览等处跳转定位具体装备时仍自动切去「按地区」展示完整出处。",
-                       "图鉴顶部工具栏降噪：将「显示背景与 ID」（带勾选态）、「机制速查」、「导出标注」与「导入标注」统一收进右侧「更多」下拉菜单；将「重置」筛选按钮下移至筛选栏右侧，仅在启用筛选条件时显示。"
+                       "校对全库 24 套 BD 开卡加点并统一配平为 27 点购点方案：修正「古贤守护圣卫帕」「10/1/1 剑舞控场射手」部分分支无法捏出的三 16 非法点法、「孢子死灵招魂流」误从月德复制三维的错乱，以及「纯弓战士」「巨人蛮投掷手」等 10 套流派少分配 2~5 点的遗漏，并同步修正英文版加点与半专长(+1 属性)终值统计。",
+                       "重构 BD 攻略弹窗左侧「开卡与 Lv1–12 逐级路线」面板：将冗长说明收拢为「Lv1 初始职业 / 种族 / 背景」3 枚短标签与 6 格可视点购方卡（随永久增益方案自动标出 +2 / +1 加成），并为全部 24 套 BD 补齐 Lv1→12 逐级胶囊路线（支持一键切换「仅看关键级」，并在剑咏、诗弓、猎人等关键洗点等级亮出洗点顺序提醒）。",
+                       "修正多处原版机制与专长等级误差：更正「11火龙术/1邪魔锁」中《元素宗师(火)》穿透火焰免疫与《威能长袍》加成《灼热射线》的错误说法，对齐散打盗僧 8/4 三专长等级（Lv4/11/12）、火龙术双专长（Lv4/9）、奥法轰雷战（Lv9/12）、星辰光辉牧（Lv10）及诗弓 Lv8 洗点顺序。",
+                       "配装总览矩阵替补装备支持直接点击：分幕装备表下方的顺位替补装备改为可点击按钮，悬停可预览效果、已持有时自动绿框打勾，点击可直接打开图鉴详情与拿法。"
                    ],
     "highlightsEn":  [
-                         "Added a flat multi-column \"Compact Grid\" catalog view and set it as the default (4 columns on wide desktop, scaling down cleanly on smaller screens), deduplicated across unique items; each mini card shows icon, core star, rarity-colored name, act/slot/price, ownership badge, and quick Got checkbox while opening full Item Details on click.",
-                         "Shortened catalog view labels to \"Compact Grid / By Region / By Merchant\" with local preference persistence, hid \"Expand/Collapse All\" while in Compact Grid mode, and kept cross-tab item jumps routing to \"By Region\" for full source context.",
-                         "Decluttered the catalog toolbar by moving \"Item Details \u0026 IDs\" (with active checkmark), \"Mechanics\", \"Export Tags\", and \"Import Tags\" into a \"More\" menu, and relocating the conditional \"Reset\" button next to the filter row."
+                         "Audited all 24 builds for legal BG3 27-point-buy spreads across all permanent-buff presets: fixed impossible triple-16 arrays on Oath of the Ancients Tank and Swords Bard Archer (non-Hair/Mirror), replaced Moon Druid copy-pasted stats on Spore/Necro Druid, and reallocated missing 2-5 starting points across 10 builds plus half-feat (+1) final calculations.",
+                         "Redesigned the Build Guide left pane with 3 compact Lv1 creation tags (Starting Class / Race / Background), a live 6-stat point-buy grid showing +2/+1 racial splits, and a structured Lv1-to-Lv12 level-by-level stepper for all 24 builds (with a \"Milestones Only\" toggle and highlighted Withers respec order banners).",
+                         "Corrected multiple mechanics and feat-level errors: clarified that Elemental Adept (Fire) bypasses Fire Resistance only (not Fire Immunity on Grym or Raphael) and Potent Robe boosts Cantrips rather than Scorching Ray, fixed 8 Monk / 4 Rogue three-feat timing (Lv4/11/12), Fire Sorlock Lv4/9 feats, EK/Hexblade Lv9/12 milestones, Stars/Light Cleric Lv10 feat, and Swords Bard Lv8 respec order.",
+                         "Made substitute gear entries clickable inside the 4-stage Build Progression matrix: hover for item effects, spot owned alternatives with green checkmarks, and click any substitute to open its Item Details \u0026 acquisition guide."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.0.5",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.0.5/bg3-save-workbench-v3.0.5-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.0.6",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.0.6/bg3-save-workbench-v3.0.6-win.zip",
     "history":  [
+                    {
+                        "version":  "3.0.6",
+                        "date":  "2026-12-13",
+                        "title":  "全库 24 套 BD 开卡点购校验、Lv1–12 逐级引导与机制纠偏",
+                        "titleEn":  "27-Point-Buy Audit Across All 24 Builds, Lv1-12 Leveling Stepper, and Mechanics Corrections",
+                        "summary":  "配平全库 24 套 BD 27 点购点，上线 6 格点购卡与 Lv1–12 逐级路线，修正火免/专长等级误差并支持替补装备点击。",
+                        "summaryEn":  "Fixed all 24 builds to strict 27-point-buy, added visual +2/+1 point-buy grid and Lv1-12 leveling stepper, corrected mechanics/feat notes, and made substitute gear clickable."
+                    },
                     {
                         "version":  "3.0.5",
                         "date":  "2026-12-13",
@@ -527,18 +537,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  1039886,
-                      "sha256":  "d2d2db0b39ad3f32bb54445b34c06a5bf8ff0fdc40a13807da1943dc88610e09"
+                      "size":  1057327,
+                      "sha256":  "72c9874b8f7d82e17d34eeda8de816c73572e0d5e95badca4116c1122365acc7"
                   },
                   {
                       "path":  "README.md",
                       "size":  20862,
-                      "sha256":  "cb627330e8e448e223201833a9143fee3c2651e98ba7d09a4062c7a3ded4fb30"
+                      "sha256":  "4d5496d5d3ae6126ced81d61ddc42691b65cb323ad34087acc75cdf56cfc63c8"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  19641,
-                      "sha256":  "1c16cd1bd0341a27dd87a7aaced4291b91303b6a16f55b160b508f8071a24dfc"
+                      "sha256":  "54a92c100becf475ee1305f287e263bfb70e27faa8d899025d4461d38d3b5183"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -582,13 +592,13 @@
                   },
                   {
                       "path":  "data/builds_db.js",
-                      "size":  733523,
-                      "sha256":  "6c0daacb25989e74e6a1aaea6048b5ebead244118ebc543fd4556931c45be5e5"
+                      "size":  399246,
+                      "sha256":  "be5b5293fb72643669b532bd122b298093e2fe46e60eab3a6cebd3156b710371"
                   },
                   {
                       "path":  "data/builds_db.json",
-                      "size":  733495,
-                      "sha256":  "df94bb296c777436520a883b63a9bafe4a0e7668d99975c7e4080fafdc949a8a"
+                      "size":  399218,
+                      "sha256":  "83d5020b103d537cffae308d0ad839cd39900b9544656139b5aab6cafae514e1"
                   },
                   {
                       "path":  "data/catalog.js",
@@ -617,13 +627,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  816432,
-                      "sha256":  "df3fa45b2fe477d2b221334f32f49f660974d50cdffc90e7d5594b8712ccd4e6"
+                      "size":  889196,
+                      "sha256":  "5e655a1fa00e63a8977435eb2e73188bb37669f3e5b9f13413321f0905e89bf8"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  816406,
-                      "sha256":  "552eac3b109972a1bef76333b8baa1b399b1a3869fb24d883db1e3084dfb3663"
+                      "size":  889170,
+                      "sha256":  "b2b61a28c71092ced80f0ec35a6927db0ad6e62452e9240420a829d9eb00bd9b"
                   },
                   {
                       "path":  "data/item_catalog.json",

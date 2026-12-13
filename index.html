@@ -39,16 +39,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=3.0.5"></script>
-  <script src="data/guide_checklist.js?v=3.0.5"></script>
-  <script src="data/builds_db.js?v=3.0.5"></script>
-  <script src="data/quest_guides.js?v=3.0.5"></script>
-  <script src="data/achievements.js?v=3.0.5"></script>
-  <script src="data/maps_meta.js?v=3.0.5"></script>
-  <script src="data/story_romance.js?v=3.0.5"></script>
-  <script src="data/i18n_en.js?v=3.0.5"></script>
-  <script src="data/version.js?v=3.0.5"></script>
-  <script src="data/demo_snapshot.js?v=3.0.5"></script>
+  <script src="data/catalog.js?v=3.0.6"></script>
+  <script src="data/guide_checklist.js?v=3.0.6"></script>
+  <script src="data/builds_db.js?v=3.0.6"></script>
+  <script src="data/quest_guides.js?v=3.0.6"></script>
+  <script src="data/achievements.js?v=3.0.6"></script>
+  <script src="data/maps_meta.js?v=3.0.6"></script>
+  <script src="data/story_romance.js?v=3.0.6"></script>
+  <script src="data/i18n_en.js?v=3.0.6"></script>
+  <script src="data/version.js?v=3.0.6"></script>
+  <script src="data/demo_snapshot.js?v=3.0.6"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -1509,14 +1509,52 @@
     .guide-q-item.is-open .guide-q-chev { transform: rotate(90deg); color: var(--tx-gold-hi); }
     .guide-q-ans { padding: 0 13px 12px; font-size: 12.5px; line-height: 1.65; color: var(--tx-body); border-top: 1px dashed var(--bd-soft); padding-top: 9px; }
     /* Interactive BD One-Pager Infographic Modal (Bounded 2-Column Editorial Layout) */
-    .bd-op-shell { display: grid; grid-template-columns: minmax(330px, 405px) minmax(0, 1fr); width: 100%; height: min(72vh, 610px); max-height: 72vh; overflow: hidden; border-top: 1px solid var(--bd-soft); }
+    .bd-op-shell { display: grid; grid-template-columns: minmax(345px, 415px) minmax(0, 1fr); width: 100%; height: min(74vh, 630px); max-height: 74vh; overflow: hidden; border-top: 1px solid var(--bd-soft); }
     .bd-op-left { height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--bg-deep); border-right: 1px solid var(--bd-soft); padding: 14px 16px 24px; display: flex; flex-direction: column; gap: 12px; }
     .bd-op-right { height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 18px 24px; display: flex; flex-direction: column; gap: 10px; }
     .bd-op-left::-webkit-scrollbar, .bd-op-right::-webkit-scrollbar { width: 6px; }
     .bd-op-left::-webkit-scrollbar-thumb, .bd-op-right::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
-    .bd-op-card { background: var(--bg-inset); border: 1px solid var(--bd-soft); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .bd-op-card { background: var(--bg-inset); border: 1px solid var(--bd-soft); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; }
     .bd-op-sec-hd { font-size: 11.5px; font-weight: 700; letter-spacing: 0.03em; color: var(--tx-gold-hi); display: flex; align-items: center; gap: 6px; }
-    .bd-op-kv { font-size: 12px; line-height: 1.58; color: var(--tx-body); }
+    .bd-op-sec-hd.is-between { justify-content: space-between; gap: 8px; }
+    .bd-op-init-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .bd-op-init-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; line-height: 1.35; padding: 3px 8px; border-radius: 6px; background: var(--bg-card); border: 1px solid var(--bd-soft); color: var(--tx-body); }
+    .bd-op-init-tag b { color: var(--tx-muted); font-weight: 600; font-size: 10px; }
+    .bd-op-init-tag.is-cls { background: rgba(212, 167, 84, 0.12); border-color: rgba(212, 167, 84, 0.34); color: var(--tx-gold-hi); font-weight: 600; }
+    .bd-op-init-tag.is-cls b { color: var(--tx-gold); }
+    .bd-op-stat-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+    .bd-op-stat-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 5px 3px; border-radius: 7px; background: var(--bg-card); border: 1px solid var(--bd-soft); gap: 1px; }
+    .bd-op-stat-cell.is-bonus { border-color: rgba(212, 167, 84, 0.45); background: rgba(212, 167, 84, 0.08); }
+    .bd-op-stat-cell.is-prim { border-color: rgba(212, 167, 84, 0.72); box-shadow: inset 0 0 0 1px rgba(212, 167, 84, 0.2); }
+    .bd-op-stat-cell.is-dump { opacity: 0.72; }
+    .bd-op-stat-lbl { font-size: 10px; font-weight: 700; color: var(--tx-muted); line-height: 1.1; }
+    .bd-op-stat-cell.is-prim .bd-op-stat-lbl { color: var(--tx-gold-hi); }
+    .bd-op-stat-val { font-size: 15px; font-weight: 800; line-height: 1.15; color: var(--tx-title); font-variant-numeric: tabular-nums; }
+    .bd-op-stat-sub { font-size: 9.5px; font-weight: 600; line-height: 1.1; color: var(--tx-muted); white-space: nowrap; }
+    .bd-op-stat-cell.is-bonus .bd-op-stat-sub { color: var(--tx-gold-hi); }
+    .bd-op-toggle-btn { font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--bd-soft); background: var(--bg-card); color: var(--tx-sub); cursor: pointer; transition: all 0.14s ease; }
+    .bd-op-toggle-btn:hover { border-color: rgba(212, 167, 84, 0.5); color: var(--tx-gold-hi); }
+    .bd-op-toggle-btn.is-on { background: rgba(212, 167, 84, 0.16); border-color: rgba(212, 167, 84, 0.48); color: var(--tx-gold-hi); }
+    .bd-op-stepper { display: flex; flex-direction: column; gap: 5px; }
+    .bd-op-lv-row { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 8px; align-items: start; padding: 6px 8px; border-radius: 7px; background: var(--bg-card); border: 1px solid var(--bd-soft); }
+    .bd-op-lv-row.is-respec { background: rgba(245, 158, 11, 0.10); border-color: rgba(245, 158, 11, 0.45); border-left: 3px solid #f59e0b; }
+    .bd-op-lv-row.is-feat { border-color: rgba(212, 167, 84, 0.36); }
+    .bd-op-lv-row.is-dip { border-color: rgba(192, 132, 252, 0.34); }
+    .bd-op-lv-badge { font-size: 10.5px; font-weight: 800; text-align: center; padding: 2px 0; border-radius: 5px; background: rgba(148, 163, 184, 0.12); color: var(--tx-sub); font-variant-numeric: tabular-nums; margin-top: 1px; }
+    .bd-op-lv-row.is-feat .bd-op-lv-badge, .bd-op-lv-row.is-spike .bd-op-lv-badge { background: rgba(212, 167, 84, 0.18); color: var(--tx-gold-hi); }
+    .bd-op-lv-row.is-respec .bd-op-lv-badge { background: rgba(245, 158, 11, 0.24); color: #fbbf24; }
+    .bd-op-lv-row.is-dip .bd-op-lv-badge { background: rgba(192, 132, 252, 0.18); color: #d8b4fe; }
+    .bd-op-lv-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .bd-op-lv-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .bd-op-lv-cls { font-size: 11.8px; font-weight: 700; color: var(--tx-title); }
+    .bd-op-lv-tag { font-size: 9.5px; font-weight: 700; padding: 0 5px; line-height: 1.5; border-radius: 4px; background: rgba(56, 189, 248, 0.13); color: #7dd3fc; }
+    .bd-op-lv-tag.is-respec { background: rgba(245, 158, 11, 0.22); color: #fbbf24; }
+    .bd-op-lv-tag.is-dip { background: rgba(192, 132, 252, 0.18); color: #d8b4fe; }
+    .bd-op-lv-tag.is-spike { background: rgba(52, 211, 153, 0.15); color: #6ee7b7; }
+    .bd-op-lv-feat { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: rgba(212, 167, 84, 0.18); border: 1px solid rgba(212, 167, 84, 0.36); color: var(--tx-gold-hi); }
+    .bd-op-lv-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+    .bd-op-lv-chip { font-size: 10.5px; line-height: 1.35; padding: 1px 6px; border-radius: 4px; background: var(--bg-inset); border: 1px solid var(--bd-soft); color: var(--tx-sub); }
+    .bd-op-kv { font-size: 12px; line-height: 1.55; color: var(--tx-body); }
     .bd-op-kv b { color: var(--tx-title); font-weight: 600; }
     .bd-op-pills { display: flex; flex-wrap: wrap; gap: 5px; }
     .bd-op-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(212, 167, 84, 0.12); border: 1px solid rgba(212, 167, 84, 0.28); color: var(--tx-gold-hi); }
@@ -1531,7 +1569,7 @@
     .bd-op-cls { font-size: 12px; font-weight: 700; color: var(--tx-title); }
     .bd-op-pick { font-size: 11.5px; line-height: 1.5; color: var(--tx-sub); }
     .bd-op-warn { background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.28); border-left: 3px solid #f59e0b; border-radius: 0 7px 7px 0; padding: 8px 10px; font-size: 11.5px; line-height: 1.55; color: var(--tx-body); }
-    .bd-op-stage-tbl { width: 100%; min-width: 620px; border-collapse: collapse; table-layout: fixed; font-size: 11.5px; }
+    .bd-op-stage-tbl { width: 100%; min-width: 560px; border-collapse: collapse; table-layout: fixed; font-size: 11.5px; }
     .bd-op-stage-tbl th { position: sticky; top: 0; z-index: 2; background: var(--bg-card); padding: 8px 8px; text-align: left; font-size: 11.5px; font-weight: 700; color: var(--tx-gold-hi); border-bottom: 2px solid var(--bd-soft); }
     .bd-op-stage-tbl td { padding: 6px 6px; border-bottom: 1px solid var(--bd-soft); vertical-align: top; }
     .bd-op-stage-tbl tr:hover td { background: rgba(255, 255, 255, 0.02); }
@@ -1541,7 +1579,12 @@
     .bd-op-item-btn.is-owned { border-color: rgba(52, 211, 153, 0.42); background: rgba(52, 211, 153, 0.06); }
     .bd-op-item-txt { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 1px; }
     .bd-op-item-nm { font-size: 11.5px; font-weight: 600; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .bd-op-item-alt { font-size: 10px; color: var(--tx-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 3px; padding-left: 2px; }
+    .bd-op-item-alt { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; font-size: 10px; color: var(--tx-muted); margin-top: 4px; padding-left: 1px; }
+    .bd-op-alt-lbl { flex-shrink: 0; font-size: 10px; color: var(--tx-muted); }
+    .bd-op-alt-btn { display: inline-flex; align-items: center; gap: 2px; max-width: 100%; padding: 1px 5px; border-radius: 4px; background: var(--bg-inset); border: 1px solid var(--bd-soft); color: var(--tx-sub); font-size: 10px; line-height: 1.3; cursor: pointer; text-align: left; transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease; }
+    .bd-op-alt-btn:hover { border-color: rgba(212, 167, 84, 0.65); color: var(--tx-gold-hi); background: rgba(212, 167, 84, 0.08); }
+    .bd-op-alt-btn.is-owned { border-color: rgba(52, 211, 153, 0.42); background: rgba(52, 211, 153, 0.06); }
+    .bd-op-alt-nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .bd-onepager-modal > .n-card__content { padding: 0 !important; }
     .bd-op-empty { font-size: 11px; color: var(--tx-dim); font-style: italic; padding: 4px 2px; }
     /* Personal Reference Sheet Export Modal (Clean Inspector + Matte PNG Canvas) */
@@ -2059,7 +2102,23 @@
     html.theme-light .bd-op-pill.is-blue { background: rgba(2, 132, 199, 0.10); border-color: rgba(2, 132, 199, 0.28); color: #0369a1; }
     html.theme-light .bd-op-pill.is-purple { background: rgba(126, 34, 206, 0.10); border-color: rgba(126, 34, 206, 0.28); color: #7e22ce; }
     html.theme-light .bd-op-pill.is-green { background: rgba(21, 128, 61, 0.10); border-color: rgba(21, 128, 61, 0.28); color: #15803d; }
-    html.theme-light .bd-op-item-btn.is-owned { background: rgba(21, 128, 61, 0.08); border-color: rgba(21, 128, 61, 0.35); }
+    html.theme-light .bd-op-init-tag.is-cls { background: rgba(180, 128, 36, 0.12); border-color: rgba(180, 128, 36, 0.36); color: #7c4d08; }
+    html.theme-light .bd-op-stat-cell.is-bonus { background: rgba(180, 128, 36, 0.09); border-color: rgba(180, 128, 36, 0.38); }
+    html.theme-light .bd-op-stat-cell.is-bonus .bd-op-stat-sub,
+    html.theme-light .bd-op-stat-cell.is-prim .bd-op-stat-lbl { color: #80530a; }
+    html.theme-light .bd-op-lv-row.is-respec { background: rgba(217, 119, 6, 0.08); border-color: rgba(217, 119, 6, 0.38); }
+    html.theme-light .bd-op-lv-row.is-respec .bd-op-lv-badge,
+    html.theme-light .bd-op-lv-tag.is-respec { background: rgba(217, 119, 6, 0.15); color: #9a3412; }
+    html.theme-light .bd-op-lv-tag { background: rgba(2, 132, 199, 0.10); color: #0369a1; }
+    html.theme-light .bd-op-lv-tag.is-dip,
+    html.theme-light .bd-op-lv-row.is-dip .bd-op-lv-badge { background: rgba(126, 34, 206, 0.10); color: #6b21a8; }
+    html.theme-light .bd-op-lv-tag.is-spike { background: rgba(21, 128, 61, 0.12); color: #15803d; }
+    html.theme-light .bd-op-lv-feat,
+    html.theme-light .bd-op-lv-row.is-feat .bd-op-lv-badge,
+    html.theme-light .bd-op-lv-row.is-spike .bd-op-lv-badge { background: rgba(180, 128, 36, 0.14); color: #7c4d08; border-color: rgba(180, 128, 36, 0.35); }
+    html.theme-light .bd-op-item-btn.is-owned,
+    html.theme-light .bd-op-alt-btn.is-owned { background: rgba(21, 128, 61, 0.08); border-color: rgba(21, 128, 61, 0.35); }
+    html.theme-light .bd-op-alt-btn:hover { border-color: rgba(180, 128, 36, 0.58); color: #80530a; background: rgba(180, 128, 36, 0.10); }
     html.theme-light .bd-op-stage-tbl tr:hover td { background: rgba(15, 23, 42, 0.025); }
     html.theme-light .bd-swap-btn {
       background: rgba(180, 128, 36, 0.13);
@@ -6971,9 +7030,14 @@
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
             <span class="ps-field-lbl" style="margin-bottom:0;">{{ t('bdCustStatsHint', '开卡 6 维起点 (点击属性名设为主属性 · 终值自动含头皮/药水/镜子/专长)') }}</span>
-            <span style="font-size:10.5px;font-weight:600;" :style="getMemberStatMeta(bdCustomModal.mIdx).pbOk ? 'color:var(--tx-green);' : 'color:#f59e0b;'">
-              {{ getMemberStatMeta(bdCustomModal.mIdx).pbLabel }}
-            </span>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span style="font-size:10.5px;font-weight:600;" :style="getMemberStatMeta(bdCustomModal.mIdx).pbOk ? 'color:var(--tx-green);' : 'color:#f59e0b;'">
+                {{ getMemberStatMeta(bdCustomModal.mIdx).pbLabel }}
+              </span>
+              <span v-if="getMemberStatMeta(bdCustomModal.mIdx).pbSplitText" style="font-size:10.5px;color:var(--tx-muted);">
+                · {{ t('bdPbSplitHint', '点购+2/+1:') }} {{ getMemberStatMeta(bdCustomModal.mIdx).pbSplitText }}
+              </span>
+            </div>
           </div>
           <div class="bd-stat-grid">
             <div
@@ -7669,21 +7733,47 @@
         <!-- Left Pane: Character Blueprint (Stats, Skills, Level Timeline, Spells & Choices, Pitfalls) -->
         <aside class="bd-op-left">
           <div class="bd-op-card">
-            <div class="bd-op-sec-hd"><l-icon name="UserCheck" :size="13" /><span>{{ t('bdOpSecIntro', '构筑定位与开卡属性') }}</span></div>
+            <div class="bd-op-sec-hd is-between">
+              <span style="display:inline-flex;align-items:center;gap:6px;"><l-icon name="UserCheck" :size="13" /><span>{{ t('bdOpSecIntro', '构筑定位与开卡属性') }}</span></span>
+              <span v-if="activeBdGuideStatMeta" class="bd-op-pill is-green" style="font-size:10px;padding:1px 7px;">
+                {{ activeBdGuideStatMeta.pbOk ? `${activeBdGuideStatMeta.minCost}/27` : t('bdPbOver', '超出27点') }}
+              </span>
+            </div>
             <div class="bd-op-kv">{{ activeBdGuideBuild.role }}</div>
-            <div v-if="activeBdGuideBuild.buildGuide && activeBdGuideBuild.buildGuide.raceBackground" class="bd-op-kv">
+
+            <!-- 3 Compact Creation Tags (Lv1 Class + Race + Background) -->
+            <div v-if="activeBdGuideBuild.buildGuide && activeBdGuideBuild.buildGuide.lv1Card" class="bd-op-init-row">
+              <span class="bd-op-init-tag is-cls"><b>{{ t('bdOpInitCls', 'Lv1 初始') }}</b>{{ activeBdGuideBuild.buildGuide.lv1Card.cls }}</span>
+              <span class="bd-op-init-tag"><b>{{ t('bdOpRaceShort', '种族') }}</b>{{ activeBdGuideBuild.buildGuide.lv1Card.race }}</span>
+              <span class="bd-op-init-tag"><b>{{ t('bdOpBgShort', '背景') }}</b>{{ activeBdGuideBuild.buildGuide.lv1Card.bg }}</span>
+            </div>
+            <div v-else-if="activeBdGuideBuild.buildGuide && activeBdGuideBuild.buildGuide.raceBackground" class="bd-op-kv">
               <b>{{ t('bdOpRaceBg', '推荐种族/背景：') }}</b>{{ activeBdGuideBuild.buildGuide.raceBackground }}
             </div>
-            <div class="bd-op-kv">
+
+            <!-- 6-Column Visual Point-Buy Ability Grid (+2 / +1 live badges) -->
+            <div v-if="activeBdGuideStatMeta && activeBdGuideStatMeta.cells && activeBdGuideStatMeta.cells.length === 6" class="bd-op-stat-grid">
+              <div
+                v-for="cell in activeBdGuideStatMeta.cells"
+                :key="cell.key"
+                class="bd-op-stat-cell"
+                :class="{ 'is-bonus': cell.bonus > 0, 'is-prim': cell.isPrim, 'is-dump': cell.val <= 8 }"
+              >
+                <span class="bd-op-stat-lbl">{{ cell.lbl }}{{ cell.isPrim ? '★' : '' }}</span>
+                <span class="bd-op-stat-val">{{ cell.val }}</span>
+                <span class="bd-op-stat-sub">{{ cell.bonus > 0 ? `${cell.base}+${cell.bonus}` : cell.val }}</span>
+              </div>
+            </div>
+            <div v-else class="bd-op-kv">
               <b>{{ t('bdOpStartStat', '当前开局六维：') }}</b>
               <span style="color:var(--tx-gold-hi);font-weight:600;">{{ activeBdGuidePerm.startStats }}</span>
             </div>
+
+            <div class="bd-op-kv"><b>{{ t('bdOpFeats', '专长路线：') }}</b>{{ activeBdGuidePerm.feats }}</div>
             <div v-if="activeBdGuidePerm.capTarget && activeBdGuidePerm.capTarget !== '-'" class="bd-op-kv">
               <b>{{ t('bdOpCapTarget', '毕业上限：') }}</b>{{ activeBdGuidePerm.capTarget }}
             </div>
-            <div class="bd-op-kv"><b>{{ t('bdOpFeats', '专长路线：') }}</b>{{ activeBdGuidePerm.feats }}</div>
             <div class="bd-op-kv"><b>{{ t('bdOpElixir', '核心灵药：') }}</b>{{ LQuickElixir(activeBdGuideBuild.elixir) }}</div>
-            <div v-if="activeBdGuidePerm.route" class="bd-op-kv" style="color:var(--tx-sub);">{{ activeBdGuidePerm.route }}</div>
           </div>
 
           <div v-if="activeBdGuideBuild.buildGuide" class="bd-op-card">
@@ -7693,7 +7783,55 @@
             </div>
           </div>
 
-          <div v-if="activeBdGuideBuild.buildGuide && (activeBdGuideBuild.buildGuide.levelTimeline || []).length > 0" class="bd-op-card">
+          <!-- Level-by-Level Lv1 -> Lv12 Stepper (with Milestone Filter & Respec Callouts) -->
+          <div v-if="activeBdGuideSteps.length > 0" class="bd-op-card">
+            <div class="bd-op-sec-hd is-between">
+              <span style="display:inline-flex;align-items:center;gap:6px;"><l-icon name="TrendingUp" :size="13" /><span>{{ t('bdOpStepTitle', 'Lv1 → Lv12 逐级加点路线') }}</span></span>
+              <button
+                type="button"
+                class="bd-op-toggle-btn"
+                :class="{ 'is-on': bdGuideOnlyKeyLevels }"
+                @click="bdGuideOnlyKeyLevels = !bdGuideOnlyKeyLevels"
+              >
+                {{ bdGuideOnlyKeyLevels ? t('bdOpStepShowAll', '展开全部 12 级') : t('bdOpStepOnlyKey', '仅看关键级') }}
+              </button>
+            </div>
+            <div class="bd-op-stepper">
+              <div
+                v-for="st in activeBdGuideSteps"
+                :key="st.lv"
+                class="bd-op-lv-row"
+                :class="{
+                  'is-respec': st.respec,
+                  'is-feat': !!st.feat,
+                  'is-dip': st.tag === '兼职' || st.tag === 'Dip',
+                  'is-spike': st.tag === '质变' || st.tag === 'Spike'
+                }"
+              >
+                <span class="bd-op-lv-badge">Lv {{ st.lv }}</span>
+                <div class="bd-op-lv-body">
+                  <div class="bd-op-lv-top">
+                    <span class="bd-op-lv-cls">{{ st.cls }}</span>
+                    <span
+                      v-if="st.tag"
+                      class="bd-op-lv-tag"
+                      :class="{
+                        'is-respec': st.respec,
+                        'is-dip': st.tag === '兼职' || st.tag === 'Dip',
+                        'is-spike': st.tag === '质变' || st.tag === 'Spike'
+                      }"
+                    >{{ st.respec ? ('🔄 ' + st.tag) : st.tag }}</span>
+                    <span v-if="st.feat" class="bd-op-lv-feat">★ {{ t('bdOpFeatBadge', '专长') }}: {{ st.feat }}</span>
+                  </div>
+                  <div v-if="(st.picks || []).length > 0" class="bd-op-lv-chips">
+                    <span v-for="(pk, pIdx) in st.picks" :key="pIdx" class="bd-op-lv-chip">{{ pk }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div v-else-if="activeBdGuideBuild.buildGuide && (activeBdGuideBuild.buildGuide.levelTimeline || []).length > 0" class="bd-op-card">
             <div class="bd-op-sec-hd"><l-icon name="TrendingUp" :size="13" /><span>{{ t('bdOpSecTimeline', '1–12 级升级与洗点时间轴') }}</span></div>
             <div class="bd-op-timeline">
               <div v-for="(step, sIdx) in activeBdGuideBuild.buildGuide.levelTimeline" :key="sIdx" class="bd-op-step">
@@ -7800,7 +7938,19 @@
                         <span v-if="getBuildStageSlotItems(activeBdGuideBuild, stName, sl.key)[0].owned" style="color:var(--tx-green);font-size:10px;font-weight:700;flex-shrink:0;">✓</span>
                       </button>
                       <div v-if="getBuildStageSlotItems(activeBdGuideBuild, stName, sl.key).length > 1" class="bd-op-item-alt">
-                        {{ t('bdOpAltPrefix', '替: ') }}{{ getBuildStageSlotItems(activeBdGuideBuild, stName, sl.key).slice(1, 3).map(x => x.displayName).join(' / ') }}
+                        <span class="bd-op-alt-lbl">{{ t('bdOpAltPrefix', '替: ') }}</span>
+                        <button
+                          v-for="alt in getBuildStageSlotItems(activeBdGuideBuild, stName, sl.key).slice(1, 4)"
+                          :key="alt.id"
+                          type="button"
+                          class="bd-op-alt-btn"
+                          :class="{ 'is-owned': alt.owned }"
+                          :title="`${alt.displayName}${alt.effect ? ' — ' + alt.effect : ''}`"
+                          @click="openItemDetail(alt.id)"
+                        >
+                          <span class="bd-op-alt-nm">{{ alt.displayName }}</span>
+                          <span v-if="alt.owned" style="color:var(--tx-green);font-weight:700;flex-shrink:0;">✓</span>
+                        </button>
                       </div>
                     </template>
                     <div v-else class="bd-op-empty">
@@ -8483,7 +8633,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "3.0.5";
+  const APP_FALLBACK_VERSION = "3.0.6";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -14821,7 +14971,7 @@
         const hasThay = (st.owners.necromancy_thay === "all" || st.owners.necromancy_thay === mIdx) && (rawB.permaNeeds || []).some(n => n.id === "necromancy_thay");
 
         const rawStat = pc.primaryStat || (rawB.permCalc && rawB.permCalc.primaryStat) || "";
-        const statObj = BD_STAT_KEYS.find(s => s.zh === rawStat || s.en === rawStat || s.key === rawStat);
+        const statObj = BD_STAT_KEYS.find(s => s.zh === rawStat || s.en === rawStat || s.key === rawStat || (rawStat && String(rawStat).startsWith(s.zh)));
         const statLbl = statObj ? LStatLabel(statObj) : rawStat;
         const tags = [];
         if (hasHag) tags.push(t("permaTagHair", `鬼婆头皮 +1${statLbl}`, { stat: statLbl }));
@@ -14867,13 +15017,93 @@
 
       function inferPrimaryZhFromStats(rawB, statsMap) {
         const pc = rawB && rawB.permCalc && rawB.permCalc.primaryStat;
-        if (pc && BD_STAT_KEYS.some(s => s.zh === pc)) return pc;
+        const pcHit = pc ? BD_STAT_KEYS.find(s => s.zh === pc || s.en === pc || s.key === pc || String(pc).startsWith(s.zh)) : null;
+        if (pcHit) return pcHit.zh;
         let bestZh = "敏", bestVal = -1;
         BD_STAT_KEYS.forEach(s => {
           const v = (statsMap && statsMap[s.key]) || 8;
           if (v > bestVal) { bestVal = v; bestZh = s.zh; }
         });
         return bestZh;
+      }
+
+      function inferAsiAndHalfFeats(featsStr, primaryKey) {
+        const s = String(featsStr || "");
+        const plusMatches = s.match(/(?:\+2\s*(?:主属性|STR|DEX|CON|INT|WIS|CHA)|(?:主属性|Primary|力|敏|体|智|感|魅|力量|敏捷|体质|智力|感知|魅力)\s*\+2)/gi) || [];
+        let asi = plusMatches.length >= 2 ? 4 : (plusMatches.length === 1 ? 2 : 0);
+        const halfByKey = { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 };
+        if (/(?:\(|（|\s)(?:力|力量|STR)\s*\+1|重甲大师|Heavy Armour Master/i.test(s)) halfByKey.str = 1;
+        if (/(?:\(|（|\s)(?:敏|敏捷|DEX)\s*\+1/i.test(s)) halfByKey.dex = 1;
+        if (/(?:\(|（|\s)(?:体|体质|CON)\s*\+1/i.test(s)) halfByKey.con = 1;
+        if (/(?:\(|（|\s)(?:智|智力|INT)\s*\+1/i.test(s)) halfByKey.int = 1;
+        if (/(?:\(|（|\s)(?:感|感知|WIS)\s*\+1/i.test(s)) halfByKey.wis = 1;
+        if (/(?:\(|（|\s)(?:魅|魅力|CHA)\s*\+1/i.test(s)) halfByKey.cha = 1;
+        if (primaryKey && halfByKey[primaryKey]) {
+          asi = Math.min(4, asi + halfByKey[primaryKey]);
+          halfByKey[primaryKey] = 0;
+        }
+        return { asi, halfByKey };
+      }
+
+      function computePointBuyMeta(stMap, primaryKey) {
+        const costTbl = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 };
+        const primIdx = Math.max(0, BD_STAT_KEYS.findIndex(s => s.key === primaryKey));
+        let minCost = 999, bestP2 = -1, bestP1 = -1;
+        for (let p2 = 0; p2 < 6; p2++) {
+          for (let p1 = 0; p1 < 6; p1++) {
+            if (p2 === p1) continue;
+            let ok = true, sum = 0;
+            for (let i = 0; i < 6; i++) {
+              const raw = Number(stMap[BD_STAT_KEYS[i].key]) || 8;
+              const bonus = (i === p2 ? 2 : (i === p1 ? 1 : 0));
+              const base = (bonus > 0 && raw >= 8 + bonus) ? (raw - bonus) : raw;
+              if (base < 8 || base > 15 || costTbl[base] === undefined) { ok = false; break; }
+              sum += costTbl[base];
+            }
+            if (ok) {
+              const rawP2 = Number(stMap[BD_STAT_KEYS[p2].key]) || 8;
+              const rawBestP2 = bestP2 >= 0 ? (Number(stMap[BD_STAT_KEYS[bestP2].key]) || 8) : -1;
+              const betterTie = sum === minCost && (
+                (p2 === primIdx && bestP2 !== primIdx) ||
+                ((p2 === primIdx) === (bestP2 === primIdx) && rawP2 > rawBestP2)
+              );
+              if (sum < minCost || betterTie) {
+                minCost = sum;
+                bestP2 = p2;
+                bestP1 = p1;
+              }
+            }
+          }
+        }
+        let pbSplitText = "";
+        const cells = BD_STAT_KEYS.map((sk, i) => {
+          const raw = Number(stMap[sk.key]) || 8;
+          const bonus = (minCost <= 27 && bestP2 >= 0) ? (i === bestP2 ? 2 : (i === bestP1 ? 1 : 0)) : 0;
+          const lbl = lang.value === "en" ? sk.en : sk.zh;
+          return {
+            key: sk.key,
+            lbl,
+            val: raw,
+            base: bonus > 0 ? (raw - bonus) : raw,
+            bonus,
+            isPrim: i === primIdx
+          };
+        });
+        if (minCost <= 27 && bestP2 >= 0) {
+          const parts = [];
+          const order = [bestP2, bestP1, 0, 1, 2, 3, 4, 5].filter((idx, pos, arr) => arr.indexOf(idx) === pos);
+          order.forEach(i => {
+            const sk = BD_STAT_KEYS[i];
+            const raw = Number(stMap[sk.key]) || 8;
+            if (raw <= 8) return;
+            const lbl = lang.value === "en" ? `${sk.en} ` : sk.zh;
+            if (i === bestP2) parts.push(`${lbl}${raw - 2}(+2)`);
+            else if (i === bestP1) parts.push(`${lbl}${raw - 1}(+1)`);
+            else parts.push(`${lbl}${raw}`);
+          });
+          pbSplitText = parts.join(" · ");
+        }
+        return { minCost, pbOk: minCost <= 27, pbSplitText, cells };
       }
 
       function buildMemberCustomSnapshot(mIdx) {
@@ -14885,12 +15115,13 @@
         const perm = getMemberPermSpec(mIdx);
         const stats = lb ? parseStatStringToMap(perm.startStats || lb.abilityStats) : { str: 8, dex: 8, con: 8, int: 8, wis: 8, cha: 8 };
         const primaryStat = inferPrimaryZhFromStats(rawB, stats);
+        const pKeyObj = BD_STAT_KEYS.find(s => s.zh === primaryStat) || BD_STAT_KEYS[1];
         const baseFeats = (perm && perm.feats) || (lb && lb.feats) || "";
-        const hasAsi = /\+2|主属性/.test(baseFeats);
+        const { asi } = inferAsiAndHalfFeats(baseFeats, pKeyObj.key);
         return {
           classSplit: lb ? lb.name : t("bdCustomDefaultSplit", "自定义 12 级构筑"),
           primaryStat,
-          asiBonus: hasAsi ? 2 : 0,
+          asiBonus: asi,
           stats,
           feats: baseFeats,
           elixir: lb ? (lb.elixir || "") : "",
@@ -15030,33 +15261,21 @@
           ? m.custom.primaryStat
           : inferPrimaryZhFromStats(rawB, stMap);
         const pKeyObj = BD_STAT_KEYS.find(s => s.zh === primaryZh) || BD_STAT_KEYS[1];
+        const featsStr = (m && m.custom && m.custom.feats !== undefined) ? m.custom.feats : (getMemberPermSpec(mIdx).feats || "");
+        const inferred = inferAsiAndHalfFeats(featsStr, pKeyObj.key);
         const asi = (m && m.custom && typeof m.custom.asiBonus === "number")
           ? m.custom.asiBonus
-          : ((/\+2|主属性/.test((m && m.custom && m.custom.feats) || getMemberPermSpec(mIdx).feats || "")) ? 2 : 0);
+          : inferred.asi;
 
         // Compute BG3 27-point-buy validity (supports unallocated 8-base stats as well as +2 / +1 racial splits)
-        const costTbl = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 };
-        let minCost = 999;
-        for (let p2 = 0; p2 < 6; p2++) {
-          for (let p1 = 0; p1 < 6; p1++) {
-            if (p2 === p1) continue;
-            let ok = true, sum = 0;
-            for (let i = 0; i < 6; i++) {
-              const raw = Number(stMap[BD_STAT_KEYS[i].key]) || 8;
-              const bonus = (i === p2 ? 2 : (i === p1 ? 1 : 0));
-              const base = (bonus > 0 && raw >= 8 + bonus) ? (raw - bonus) : raw;
-              if (base < 8 || base > 15 || costTbl[base] === undefined) { ok = false; break; }
-              sum += costTbl[base];
-            }
-            if (ok && sum < minCost) minCost = sum;
-          }
-        }
-        const pbOk = minCost <= 27;
+        const pb = computePointBuyMeta(stMap, pKeyObj.key);
+        const minCost = pb.minCost;
+        const pbOk = pb.pbOk;
         const pbLabel = pbOk
           ? (minCost === 27 ? t("bdPbExact", "开卡点购 27/27") : t("bdPbLeft", `开卡已用 ${minCost}/27 点`, { used: minCost }))
           : t("bdPbOver", "当前数值超出常规27点上限");
 
-        // Compute 12-level final stats incorporating assigned permanent buffs + ASI
+        // Compute 12-level final stats incorporating assigned permanent buffs + ASI + secondary half-feats
         const st = resolvedPermaState.value;
         const wants = (rawB && rawB.permCalc && rawB.permCalc.wants) || {};
         const explicitMode = !(m && m.custom);
@@ -15071,6 +15290,8 @@
             if (hasHag) v += 1;
             if (hasMirror) v += 2;
             v += asi;
+          } else if (inferred.halfByKey[sk.key]) {
+            v += inferred.halfByKey[sk.key];
           }
           if (sk.key === "str" && hasAraj) v += 2;
           finals[sk.key] = Math.min(24, v);
@@ -15079,7 +15300,7 @@
         const oddTip = (primFinal >= 13 && primFinal % 2 === 1)
           ? t("bdOddWaste", `${LStatLabel(pKeyObj)}终值 ${primFinal} 为单数`, { stat: LStatLabel(pKeyObj), val: primFinal })
           : "";
-        return { pbOk, pbLabel, finals, primKey: pKeyObj.key, primZh: pKeyObj.zh, primFinal, oddTip, hasHag, hasAraj, hasMirror, hasBoooal: !!st.boooal };
+        return { minCost, pbOk, pbLabel, pbSplitText: pb.pbSplitText, cells: pb.cells, finals, primKey: pKeyObj.key, primZh: pKeyObj.zh, primFinal, oddTip, hasHag, hasAraj, hasMirror, hasBoooal: !!st.boooal };
       }
 
       function getMemberDisplaySpec(mIdx) {
@@ -15306,6 +15527,7 @@
 
       // === Interactive BD One-Pager Modal & Pure Canvas PNG Infographic Exporter ===
       const bdGuideModal = reactive({ open: false, mIdx: -1, buildId: "", memberName: "" });
+      const bdGuideOnlyKeyLevels = ref(false);
 
       function buildCustomSyntheticBuild(mIdx) {
         const m = loadoutParty[mIdx];
@@ -15374,6 +15596,28 @@
         };
       });
 
+      const activeBdGuideStatMeta = computed(() => {
+        const _lang = lang.value;
+        if (bdGuideModal.mIdx >= 0 && loadoutParty[bdGuideModal.mIdx] && (loadoutParty[bdGuideModal.mIdx].buildId === bdGuideModal.buildId || bdGuideModal.buildId === CUSTOM_BUILD_ID)) {
+          return getMemberStatMeta(bdGuideModal.mIdx);
+        }
+        const b = activeBdGuideBuild.value;
+        if (!b) return null;
+        const stMap = parseStatStringToMap(activeBdGuidePerm.value.startStats || b.abilityStats);
+        const pk = inferPrimaryZhFromStats(b, stMap);
+        const pkObj = BD_STAT_KEYS.find(s => s.zh === pk) || BD_STAT_KEYS[1];
+        return computePointBuyMeta(stMap, pkObj.key);
+      });
+
+      const activeBdGuideSteps = computed(() => {
+        const _lang = lang.value;
+        const b = activeBdGuideBuild.value;
+        const steps = (b && b.buildGuide && Array.isArray(b.buildGuide.levelSteps)) ? b.buildGuide.levelSteps : [];
+        if (!steps.length) return [];
+        if (!bdGuideOnlyKeyLevels.value) return steps;
+        return steps.filter(s => s.lv === 1 || s.lv === 12 || s.respec || s.feat || s.tag);
+      });
+
       function getBuildStageSlotItems(buildObj, stageName, slotKey) {
         if (!buildObj || !buildObj.stages) return [];
         const bKey = BUILD_SLOT_MAP[slotKey] || slotKey;
@@ -15426,15 +15670,18 @@
           return { startStats: b.abilityStats, capTarget: "-", feats: b.feats, route: "" };
         })();
         const bg = b.buildGuide || {};
+        const stepLines = (Array.isArray(bg.levelSteps) && bg.levelSteps.length)
+          ? bg.levelSteps.map(st => `• Lv.${st.lv} ${st.cls}${st.feat ? " [专长:" + st.feat + "]" : ""}${st.respec ? " [洗点]" : ""}: ${(st.picks || []).join(" · ")}`)
+          : (bg.levelTimeline || []).map(st => `• [${st.lv}] ${st.cls}: ${st.pick}`);
         const lines = [
           `【${b.tier}】${b.name}`,
           `${b.role}`,
-          bg.raceBackground ? `种族/背景: ${bg.raceBackground}` : "",
+          bg.lv1Card ? `Lv1 建号: ${bg.lv1Card.cls} | ${bg.lv1Card.race} | ${bg.lv1Card.bg}` : (bg.lv1Setup ? `Lv1 建号指引: ${bg.lv1Setup}` : ""),
           `开局属性: ${spec.startStats}${spec.capTarget && spec.capTarget !== "-" ? " (上限: " + spec.capTarget + ")" : ""}`,
           `专长路线: ${spec.feats}`,
           `推荐灵药: ${b.elixir}`,
           (bg.skills && bg.skills.length) ? `技能熟练: ${bg.skills.join(" / ")}` : "",
-          ...(bg.levelTimeline || []).map(st => `• [${st.lv}] ${st.cls}: ${st.pick}`),
+          ...stepLines,
           (bg.gearSynergy && bg.gearSynergy.coreEngine) ? `实战引擎: ${bg.gearSynergy.coreEngine}` : ""
         ].filter(Boolean);
         navigator.clipboard.writeText(lines.join("\n")).then(() => {
@@ -16247,7 +16494,7 @@
           if (isSingle && (b || spec)) {
             const bg = (b && b.buildGuide) || {};
             const c1Items = [
-              bg.raceBackground ? { kind: "kv", k: isEn ? "Race/BG" : "种族背景", v: bg.raceBackground, color: th.title } : null,
+              bg.lv1Card ? { kind: "kv", k: isEn ? "Lv1 Start" : "Lv1 建号", v: `${bg.lv1Card.cls} · ${bg.lv1Card.race} · ${bg.lv1Card.bg}`, color: th.title } : (bg.raceBackground ? { kind: "kv", k: isEn ? "Race/BG" : "种族背景", v: bg.raceBackground, color: th.title } : null),
               spec.capTarget && spec.capTarget !== "-" ? { kind: "kv", k: isEn ? "Stat Cap" : "毕业终值", v: spec.capTarget, color: th.body } : null,
               spec.feats ? { kind: "kv", k: isEn ? "Feats" : "专长路线", v: spec.feats, color: th.title } : null,
               spec.elixir ? { kind: "kv", k: isEn ? "Elixir" : "常驻灵药", v: LQuickElixir(spec.elixir), color: th.body } : null,
@@ -18340,7 +18587,7 @@
         activeAct, filterRegion, filterTag, filterTier, filterSlot,
         filterOwn, filterKeyword, expandedRegions, expandedVendors, allExpanded, importFileRef, importLoadoutFileRef,
         loadoutParty, loadoutStage, bdSheetOpen, tierGuideOpen, permaCalcMode, permaPlan,
-        bdGuideModal, openBdGuideModal, activeBdGuideBuild, activeBdGuidePerm, getBuildStageSlotItems, getEmptySlotReason, copyBuildGuideText, exportBuildInfographicPng, exportPartyInfographicPng,
+        bdGuideModal, bdGuideOnlyKeyLevels, openBdGuideModal, activeBdGuideBuild, activeBdGuidePerm, activeBdGuideStatMeta, activeBdGuideSteps, getBuildStageSlotItems, getEmptySlotReason, copyBuildGuideText, exportBuildInfographicPng, exportPartyInfographicPng,
         posterPreviewCanvasRef, posterStudio, openPosterStudio, onPosterModeSwitch, schedulePosterPreview, downloadPosterPng, copyPosterPng,
         CUSTOM_BUILD_ID, BD_STAT_KEYS, BD_QUICK_FEATS, BD_QUICK_ELIXIRS, BD_QUICK_SKILLS, bdCustOpen, bdCustomModal, activeBdCustomView, bdPrimaryStatOptions, bdAsiBonusOptions, bdManageDropdownOptions, onSelectBdManageAction, LStatLabel, LQuickFeat, LQuickElixir, LQuickSkill,
         openMemberCustomModal, setMemberCustField, toggleMemberCustomDrawer, resetMemberCustom, nudgeMemberStat, isQuickFeatOn, toggleMemberCustomFeat, isQuickElixirOn, selectMemberCustomElixir, isQuickSkillOn, toggleMemberCustomSkill, getMemberStatMeta, getMemberDisplaySpec, fillPartyFromOwnedInventory,
