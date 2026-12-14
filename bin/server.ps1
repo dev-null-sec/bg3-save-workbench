@@ -671,7 +671,20 @@ try {
                 $catPath = Join-Path $RootDir "data\item_catalog.json"
                 $tagPath = Join-Path $RootDir "data\user_tags.json"
                 $catJson = if (Test-Path $catPath) { [System.IO.File]::ReadAllText($catPath, $Utf8NoBom) } else { "[]" }
-                $tagJson = if (Test-Path $tagPath) { [System.IO.File]::ReadAllText($tagPath, $Utf8NoBom) } else { '{"items":{},"customTags":[]}' }
+                $tagJson = '{"items":{},"customTags":[]}'
+                if (Test-Path $tagPath) {
+                    try {
+                        $tagRaw = [System.IO.File]::ReadAllText($tagPath, $Utf8NoBom)
+                        if (-not [string]::IsNullOrWhiteSpace($tagRaw)) {
+                            $parsedTag = $tagRaw | ConvertFrom-Json
+                            if ($null -ne $parsedTag) {
+                                $tagJson = ($parsedTag | ConvertTo-Json -Depth 6 -Compress)
+                            }
+                        }
+                    } catch {
+                        $tagJson = '{"items":{},"customTags":[]}'
+                    }
+                }
                 $rawJson = '{"ok":true,"catalog":' + $catJson + ',"userTags":' + $tagJson + '}'
                 Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/json; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes($rawJson))
             }

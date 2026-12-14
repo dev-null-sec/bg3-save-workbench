@@ -1,24 +1,32 @@
 {
-    "version":  "3.0.9",
-    "tag":  "v3.0.9",
+    "version":  "3.1.0",
+    "tag":  "v3.1.0",
     "releasedAt":  "2026-12-14",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "修复本地存档缓存失效 Bug、写配置原子替换与 CI 编译测试",
-    "titleEn":  "Save Cache Fix, Atomic Config Writes, and CI Build/Invariant Checks",
+    "title":  "网页解析进度条、本地标签容错与核心逻辑自动化回归测试",
+    "titleEn":  "Browser Engine Progress Bar, Tag Fault Tolerance \u0026 Automated Regression Tests",
     "highlights":  [
-                       "修复 Windows 本地读档缓存版本条件错位 Bug：解析脚本之前要求缓存版本号 ≥ 26，但内置引擎产出为 25，导致每次读档与存档对比都在穿透缓存重扫 .lsv；对齐后已解析存档切换恢复毫秒级缓存命中。",
-                       "加固本地配置写入与脚本加载：个人标签与档案保存改用临时文件原子替换（避免异常中断写坏 JSON），本地服务改为原生脚本加载而不再使用字符串截断拼接。",
-                       "清理工程引用与多余调试产物：移除 C# 工程中 3 个不存在的幽灵 DLL 引用并删除废弃的 .il 调试文件；CI 流水线新增源码编译校验与 24 套中英文 BD 27 点购点自动检查。"
+                       "网页端首次加载内置解析引擎时新增真实文件数与下载体积进度条，同步将体积提示校准为约 10 MB / 71 份核心文件",
+                       "增强本地自定义标签读取容错：即使手动误改标签文件导致格式损坏，装备图鉴与目录仍可正常回退加载",
+                       "合并前端重复的装备图标配置并消除旧版图片缓存后缀，同时补充 27 点购点、营地队列与二进制解包自动化回归测试，降低后续版本引入隐性回退的风险"
                    ],
     "highlightsEn":  [
-                         "Fixed a Windows local cache-miss bug where parse_save.ps1 required cached schemaVersion \u003e= 26 while the save engine emits 25—restoring instant cache hits when switching or diffing already-parsed saves.",
-                         "Hardened local config persistence and script loading: user tags and profile writes now use atomic temp-file replacement, and server.ps1 dot-sources parse_save.ps1 cleanly instead of string-slicing with Invoke-Expression.",
-                         "Cleaned up C# project files (removed 3 dangling DLL references and stale Bg3SaveTool.il) and expanded CI to run dotnet build, PowerShell 5.1 SelfTest, JS syntax checks, and 27-point-buy invariants across all 24 ZH/EN builds."
+                         "Added a real file-count and MB download progress bar for first-time browser engine initialization (updating timeout copy to ~10 MB across 71 runtime files)",
+                         "Hardened local custom-tag loading so malformed custom tag edits fall back cleanly instead of breaking the item catalog",
+                         "Consolidated duplicate item-sprite settings and legacy image cache strings, and added automated regression tests for 27-point-buy, camp event queues, and save parsing"
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.0.9",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.0.9/bg3-save-workbench-v3.0.9-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.1.0",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.1.0/bg3-save-workbench-v3.1.0-win.zip",
     "history":  [
+                    {
+                        "version":  "3.1.0",
+                        "date":  "2026-12-14",
+                        "title":  "网页解析进度条、本地标签容错与核心逻辑自动化回归测试",
+                        "titleEn":  "Browser Engine Progress Bar, Tag Fault Tolerance \u0026 Automated Regression Tests",
+                        "summary":  "网页端 WASM 加载支持真实文件与字节进度条，增强自定义标签损坏容错，清理图标配置并补齐前后端自动化回归测试。",
+                        "summaryEn":  "Added live file/byte download progress for browser engine loading, hardened custom tag loading fallback, consolidated sprite versioning, and added automated regression tests."
+                    },
                     {
                         "version":  "3.0.9",
                         "date":  "2026-12-14",
@@ -559,28 +567,28 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  853183,
-                      "sha256":  "c7162cda2df591baccbf509026d575ad8d0297228f236997ea43b33c6b00969d"
+                      "size":  847986,
+                      "sha256":  "cd5fc5848a5dec4684d5ca8681779db4f6d7d61ffa4a0729641a47704ce436fb"
                   },
                   {
                       "path":  "README.md",
                       "size":  20862,
-                      "sha256":  "400deb4e8f20bfcfeec17bc5584ce8e587852742738be976299313ba79ad8a94"
+                      "sha256":  "23b428dd52604d97edb7787d2200c5495ab3fc764edc5f65462c39c4557c0700"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  19641,
-                      "sha256":  "f9c65cb98b82c8359ccd9c8de0a6a9f1826af2d7cff3a8c521b3544ef735af09"
+                      "sha256":  "2397eb459615c82b474efa028820bbce2f7e9e9505ab4fd0af2227a9e1ddf872"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
                       "size":  135168,
-                      "sha256":  "ecddabdabdb63be44e9b52f8b5de793ef8a8896c0500bcf9d7d3b4ab84d3c594"
+                      "sha256":  "3c5676221b0103bbd1a7a7a49960564dd7608e15333e0d067a4e04efc529bd1f"
                   },
                   {
                       "path":  "bin/Bg3SaveTool.dll",
                       "size":  10752,
-                      "sha256":  "08962182405afedb261a2e061f6dcbdb523bc8bb03cbe80e17096c846d30d6d7"
+                      "sha256":  "c5a817d40be522094bbaefee28c56c321ab02db83965e11052e1962f774b0dd9"
                   },
                   {
                       "path":  "bin/Bg3SaveTool.deps.json",
@@ -599,8 +607,8 @@
                   },
                   {
                       "path":  "bin/server.ps1",
-                      "size":  61560,
-                      "sha256":  "1f63f729e1162d27de7a3eb5b5e0c49df00297307442a35a4fb83d2f51b0633a"
+                      "size":  62107,
+                      "sha256":  "a6a0833f91cb21168137a9a308788647c431143f3c73a0ad8cae35b4ff30a4b5"
                   },
                   {
                       "path":  "data/achievements.js",
@@ -649,13 +657,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  890274,
-                      "sha256":  "73f59db310e0aaa7bcefeb8e111c4d2fbd9139c1942fed61eb5f6283e0cc269a"
+                      "size":  890293,
+                      "sha256":  "8abbc1eb4520dd710c09885ba1e44a83b7e2103ec7fdaafc525586cc897cd1fc"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  890248,
-                      "sha256":  "d9ac21ae146da3e7aba23a9d0ee5da69a5b0ca94a46d83615896bb4c58c372fa"
+                      "size":  890267,
+                      "sha256":  "6e71b121a5fdd11f818dcfeedb62b9a9012cace233795748b581af4ba17d8e7a"
                   },
                   {
                       "path":  "data/item_catalog.json",
@@ -701,6 +709,11 @@
                       "path":  "data/story_romance.json",
                       "size":  46151,
                       "sha256":  "ca767b06b47abd47a55b4867d8d2ac380b0af2baef56270abeb184889970b673"
+                  },
+                  {
+                      "path":  "data/workbench_core.js",
+                      "size":  7886,
+                      "sha256":  "1fe7a629eca6f2128ddafe30b0c4c236dd8f1547b984edbd8ea281ddfcd29f11"
                   },
                   {
                       "path":  "vendor/workbench.css",
@@ -1294,8 +1307,8 @@
                   },
                   {
                       "path":  "wasm/worker.js",
-                      "size":  2392,
-                      "sha256":  "7c14fe2ecf290e79eb6de6a11f919073cc3c709beef4ac8ed79c3ab4ca431b39"
+                      "size":  4284,
+                      "sha256":  "f149d6bb32540d8c9661dacd62d4eb1b5b4c9787e3a19541e8bac6254ebcafae"
                   }
               ]
 }

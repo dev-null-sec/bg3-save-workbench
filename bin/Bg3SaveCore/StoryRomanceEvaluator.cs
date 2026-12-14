@@ -143,12 +143,18 @@ public static class StoryRomanceEvaluator
 
     public static JObject BuildSummary(Story? story, JObject? srData, string levelId)
     {
-        if (story == null || srData == null)
+        var dbs = story != null ? ExtractWantedDbs(story) : null;
+        return BuildSummaryFromDbs(dbs, srData, levelId);
+    }
+
+    public static JObject BuildSummaryFromDbs(Dictionary<string, List<List<object?>>>? dbs, JObject? srData, string levelId)
+    {
+        if (dbs == null || srData == null)
         {
             return new JObject
             {
                 ["available"] = false,
-                ["reason"] = story == null ? "存档未导出 StorySave.json（请确认使用最新版本重扫此存档）" : "缺少 story_romance.json 剧情数据库",
+                ["reason"] = dbs == null ? "存档未导出 StorySave.json（请确认使用最新版本重扫此存档）" : "缺少 story_romance.json 剧情数据库",
                 ["longRestCount"] = 0,
                 ["estimatedRestsNeeded"] = 0,
                 ["activeCamp"] = "",
@@ -165,8 +171,6 @@ public static class StoryRomanceEvaluator
                 ["storyFlags"] = new JArray(),
             };
         }
-
-        var dbs = ExtractWantedDbs(story);
 
         var globalFlags = new HashSet<string>(StringComparer.Ordinal);
         foreach (var r in GetDbRows(dbs, "DB_GlobalFlag")) { var v = AsStr(r.ElementAtOrDefault(0)); if (v.Length > 0) globalFlags.Add(v); }

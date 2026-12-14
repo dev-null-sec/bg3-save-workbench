@@ -39,17 +39,18 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=3.0.9"></script>
-  <script src="data/guide_checklist.js?v=3.0.9"></script>
-  <script src="data/builds_db.js?v=3.0.9"></script>
-  <script src="data/quest_guides.js?v=3.0.9"></script>
-  <script src="data/achievements.js?v=3.0.9"></script>
-  <script src="data/maps_meta.js?v=3.0.9"></script>
-  <script src="data/story_romance.js?v=3.0.9"></script>
-  <script src="data/i18n_en.js?v=3.0.9"></script>
-  <script src="data/mechanics_db.js?v=3.0.9"></script>
-  <script src="data/version.js?v=3.0.9"></script>
-  <script src="data/demo_snapshot.js?v=3.0.9"></script>
+  <script src="data/catalog.js?v=3.1.0"></script>
+  <script src="data/guide_checklist.js?v=3.1.0"></script>
+  <script src="data/builds_db.js?v=3.1.0"></script>
+  <script src="data/quest_guides.js?v=3.1.0"></script>
+  <script src="data/achievements.js?v=3.1.0"></script>
+  <script src="data/maps_meta.js?v=3.1.0"></script>
+  <script src="data/story_romance.js?v=3.1.0"></script>
+  <script src="data/i18n_en.js?v=3.1.0"></script>
+  <script src="data/mechanics_db.js?v=3.1.0"></script>
+  <script src="data/workbench_core.js?v=3.1.0"></script>
+  <script src="data/version.js?v=3.1.0"></script>
+  <script src="data/demo_snapshot.js?v=3.1.0"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -64,7 +65,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="vendor/workbench.css?v=3.0.9" />
+  <link rel="stylesheet" href="vendor/workbench.css?v=3.1.0" />
 </head>
 <body translate="no" class="notranslate">
 <div id="app" v-cloak translate="no" class="notranslate"></div>
@@ -225,12 +226,28 @@
 
     <!-- WASM Local .lsv Parsing Progress Banner -->
     <div v-if="wasmLoading" class="update-banner" style="border-color:rgba(212,167,84,0.55);background:rgba(212,167,84,0.08);">
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0;">
-        <n-spin size="small" />
-        <strong>{{ wasmProgressText || t('wasmPhaseParsingDefault', '正在浏览器本地解析 .lsv 存档...') }}</strong>
-        <span style="font-size:12px;color:var(--tx-sub);">
-          {{ t('wasmPrivacyNote', '全程纯本地运算，你的存档文件不会上传至任何服务器') }}
-        </span>
+      <div style="display:flex;flex-direction:column;gap:6px;width:100%;min-width:0;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;min-width:0;">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0;">
+            <n-spin size="small" />
+            <strong>{{ wasmProgressText || t('wasmPhaseParsingDefault', '正在浏览器本地解析 .lsv 存档...') }}</strong>
+            <span v-if="wasmTotalFiles > 0 && wasmLoadedFiles > 0 && wasmCurrentPhase !== 'parsing'" class="mini-tag tabular" style="font-size:11px;color:var(--tx-gold-hi);border-color:rgba(212,167,84,0.38);">
+              {{ wasmLoadedFiles }}/{{ wasmTotalFiles }}<template v-if="wasmLoadedBytes > 0"> · {{ (wasmLoadedBytes / 1048576).toFixed(1) }} MB</template>
+            </span>
+          </div>
+          <span style="font-size:12px;color:var(--tx-sub);">
+            {{ t('wasmPrivacyNote', '全程纯本地运算，你的存档文件不会上传至任何服务器') }}
+          </span>
+        </div>
+        <n-progress
+          v-if="wasmTotalFiles > 0 && wasmCurrentPhase !== 'parsing'"
+          type="line"
+          :percentage="wasmProgressPct"
+          :show-indicator="false"
+          :height="5"
+          color="#d4a754"
+          rail-color="rgba(255,255,255,0.08)"
+        />
       </div>
     </div>
 
@@ -242,7 +259,7 @@
           <span class="mini-tag" style="font-size:11px;color:var(--tx-sub);">{{ t('wasmTimeoutStageBadge', '耗时 {sec} 秒', { sec: wasmTimeoutNotice.elapsedSec || 28 }) }}</span>
         </div>
         <div style="font-size:12px;color:var(--tx-body);line-height:1.55;">
-          {{ t('wasmTimeoutDesc', '网页端首次解析需从 GitHub 拉取约 18 MB 解析引擎与词库文件（74 个分片）。国内直连网络波动、未开代理，或使用 App 内置浏览器 / 部分兼容内核时容易卡在加载中。') }}
+          {{ t('wasmTimeoutDesc', '网页端首次解析需从 GitHub 拉取约 10 MB 解析引擎（71 个组件）与游戏词库文件。国内直连网络波动、未开代理，或使用 App 内置浏览器 / 部分兼容内核时容易卡在加载中。') }}
         </div>
         <div style="font-size:12px;color:var(--tx-gold);line-height:1.5;">
           {{ t('wasmTimeoutTips', '建议：① 点「重试加载」再拉一次；② 换用系统 Chrome / Edge 浏览器或开启代理后刷新；③ 直接下载 Windows 本地压缩包（解压双击运行，不用等网页加载）。') }}
@@ -5452,7 +5469,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "3.0.9";
+  const APP_FALLBACK_VERSION = "3.1.0";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -5624,7 +5641,7 @@
   }
 
   const ICON_PX = 46;
-  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=2.1.0" };
+  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.1.0" };
   function getIconStyleGlobal(it, sizePx = ICON_PX) {
     if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
     const cols = SPRITE_META.cols || 24;
@@ -5633,7 +5650,7 @@
     const r = it.spr[1] || 0;
     const px = sizePx || ICON_PX;
     return {
-      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=2.1.0'}")`,
+      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.1.0'}")`,
       backgroundSize: `${cols * px}px ${rows * px}px`,
       backgroundPosition: `${-c * px}px ${-r * px}px`
     };
@@ -6435,6 +6452,13 @@
       const wasmLoading = ref(false);
       const wasmProgressText = ref("");
       const wasmCurrentPhase = ref("");
+      const wasmLoadedFiles = ref(0);
+      const wasmTotalFiles = ref(0);
+      const wasmLoadedBytes = ref(0);
+      const wasmProgressPct = computed(() => {
+        if (wasmTotalFiles.value <= 0) return 0;
+        return Math.min(100, Math.max(0, Math.round((wasmLoadedFiles.value / wasmTotalFiles.value) * 100)));
+      });
       const wasmTimeoutNotice = reactive({ active: false, phase: "", elapsedSec: 28, fileName: "", errorDetail: "" });
       const dragOverlayActive = ref(false);
       const showSavePathHelper = ref(false);
@@ -8294,21 +8318,7 @@
         filterTag.value = filterTag.value === tagName ? "ALL" : tagName;
       }
 
-      const ICON_PX = 46;
-      const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=2.1.0" };
-      function getIconStyle(it, sizePx = ICON_PX) {
-        if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
-        const cols = SPRITE_META.cols || 24;
-        const rows = SPRITE_META.rows || 18;
-        const c = it.spr[0] || 0;
-        const r = it.spr[1] || 0;
-        const px = sizePx || ICON_PX;
-        return {
-          backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=2.1.0'}")`,
-          backgroundSize: `${cols * px}px ${rows * px}px`,
-          backgroundPosition: `${-c * px}px ${-r * px}px`
-        };
-      }
+      const getIconStyle = getIconStyleGlobal;
 
       const _MECH_DB = window.__BG3_MECHANICS_DB__ || {};
       const FX_GLOSSARY = _MECH_DB.FX_GLOSSARY || {};
@@ -9607,9 +9617,14 @@
           const d = e.data || {};
           if (d.type === "progress") {
             wasmCurrentPhase.value = d.phase || wasmCurrentPhase.value;
-            if (d.phase === "init_runtime") wasmProgressText.value = t("wasmPhaseRuntime", "正在加载浏览器解析引擎（首次约需几秒，后续秒开）...");
-            else if (d.phase === "init_dict") wasmProgressText.value = t("wasmPhaseDict", "正在加载 2,600+ 装备与剧情数据库...");
-            else if (d.phase === "parsing") {
+            if (typeof d.loadedFiles === "number") wasmLoadedFiles.value = d.loadedFiles;
+            if (typeof d.totalFiles === "number") wasmTotalFiles.value = d.totalFiles;
+            if (typeof d.loadedBytes === "number") wasmLoadedBytes.value = d.loadedBytes;
+            if (d.phase === "init_runtime") {
+              wasmProgressText.value = t("wasmPhaseRuntime", "正在加载浏览器解析引擎（首次约需几秒，后续秒开）...");
+            } else if (d.phase === "init_dict") {
+              wasmProgressText.value = t("wasmPhaseDict", "正在加载 2,600+ 装备与剧情数据库...");
+            } else if (d.phase === "parsing") {
               wasmRuntimeReady = true;
               clearWasmInitTimer();
               wasmProgressText.value = t("wasmPhaseParsing", "正在本地解包并体检存档数据...");
@@ -10144,8 +10159,9 @@
         const raw = (currentSave.value && Array.isArray(currentSave.value.party)) ? currentSave.value.party : [];
         return raw.filter(isPlayableHero);
       });
+      const _WC = window.__BG3_WORKBENCH_CORE__ || {};
       const CUSTOM_BUILD_ID = "__custom__";
-      const BD_STAT_KEYS = [
+      const BD_STAT_KEYS = _WC.BD_STAT_KEYS || [
         { key: "str", zh: "力", en: "STR" },
         { key: "dex", zh: "敏", en: "DEX" },
         { key: "con", zh: "体", en: "CON" },
@@ -11215,116 +11231,23 @@
       }
 
       function parseStatStringToMap(str) {
-        const s = String(str || "");
-        const res = { str: 8, dex: 16, con: 14, int: 8, wis: 12, cha: 14 };
-        const patterns = [
-          ["str", /(?:力|STR)\s*(\d+)/i],
-          ["dex", /(?:敏|DEX)\s*(\d+)/i],
-          ["con", /(?:体|CON)\s*(\d+)/i],
-          ["int", /(?:智|INT)\s*(\d+)/i],
-          ["wis", /(?:感|WIS)\s*(\d+)/i],
-          ["cha", /(?:魅|CHA)\s*(\d+)/i]
-        ];
-        patterns.forEach(([k, re]) => {
-          const m = s.match(re);
-          if (m) res[k] = Math.max(8, Math.min(17, Number(m[1]) || 8));
-        });
-        return res;
+        return _WC.parseStatStringToMap ? _WC.parseStatStringToMap(str) : { str: 8, dex: 16, con: 14, int: 8, wis: 12, cha: 14 };
       }
 
       function formatStatMap(stMap) {
-        return BD_STAT_KEYS.map(sk => `${lang.value === "en" ? sk.en + " " : sk.zh}${(stMap && stMap[sk.key]) || 8}`).join(" ");
+        return _WC.formatStatMap ? _WC.formatStatMap(stMap, lang.value) : "";
       }
 
       function inferPrimaryZhFromStats(rawB, statsMap) {
-        const pc = rawB && rawB.permCalc && rawB.permCalc.primaryStat;
-        const pcHit = pc ? BD_STAT_KEYS.find(s => s.zh === pc || s.en === pc || s.key === pc || String(pc).startsWith(s.zh)) : null;
-        if (pcHit) return pcHit.zh;
-        let bestZh = "敏", bestVal = -1;
-        BD_STAT_KEYS.forEach(s => {
-          const v = (statsMap && statsMap[s.key]) || 8;
-          if (v > bestVal) { bestVal = v; bestZh = s.zh; }
-        });
-        return bestZh;
+        return _WC.inferPrimaryZhFromStats ? _WC.inferPrimaryZhFromStats(rawB, statsMap) : "敏";
       }
 
       function inferAsiAndHalfFeats(featsStr, primaryKey) {
-        const s = String(featsStr || "");
-        const plusMatches = s.match(/(?:\+2\s*(?:主属性|STR|DEX|CON|INT|WIS|CHA)|(?:主属性|Primary|力|敏|体|智|感|魅|力量|敏捷|体质|智力|感知|魅力)\s*\+2)/gi) || [];
-        let asi = plusMatches.length >= 2 ? 4 : (plusMatches.length === 1 ? 2 : 0);
-        const halfByKey = { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 };
-        if (/(?:\(|（|\s)(?:力|力量|STR)\s*\+1|重甲大师|Heavy Armour Master/i.test(s)) halfByKey.str = 1;
-        if (/(?:\(|（|\s)(?:敏|敏捷|DEX)\s*\+1/i.test(s)) halfByKey.dex = 1;
-        if (/(?:\(|（|\s)(?:体|体质|CON)\s*\+1/i.test(s)) halfByKey.con = 1;
-        if (/(?:\(|（|\s)(?:智|智力|INT)\s*\+1/i.test(s)) halfByKey.int = 1;
-        if (/(?:\(|（|\s)(?:感|感知|WIS)\s*\+1/i.test(s)) halfByKey.wis = 1;
-        if (/(?:\(|（|\s)(?:魅|魅力|CHA)\s*\+1/i.test(s)) halfByKey.cha = 1;
-        if (primaryKey && halfByKey[primaryKey]) {
-          asi = Math.min(4, asi + halfByKey[primaryKey]);
-          halfByKey[primaryKey] = 0;
-        }
-        return { asi, halfByKey };
+        return _WC.inferAsiAndHalfFeats ? _WC.inferAsiAndHalfFeats(featsStr, primaryKey) : { asi: 0, halfByKey: {} };
       }
 
       function computePointBuyMeta(stMap, primaryKey) {
-        const costTbl = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 };
-        const primIdx = Math.max(0, BD_STAT_KEYS.findIndex(s => s.key === primaryKey));
-        let minCost = 999, bestP2 = -1, bestP1 = -1;
-        for (let p2 = 0; p2 < 6; p2++) {
-          for (let p1 = 0; p1 < 6; p1++) {
-            if (p2 === p1) continue;
-            let ok = true, sum = 0;
-            for (let i = 0; i < 6; i++) {
-              const raw = Number(stMap[BD_STAT_KEYS[i].key]) || 8;
-              const bonus = (i === p2 ? 2 : (i === p1 ? 1 : 0));
-              const base = (bonus > 0 && raw >= 8 + bonus) ? (raw - bonus) : raw;
-              if (base < 8 || base > 15 || costTbl[base] === undefined) { ok = false; break; }
-              sum += costTbl[base];
-            }
-            if (ok) {
-              const rawP2 = Number(stMap[BD_STAT_KEYS[p2].key]) || 8;
-              const rawBestP2 = bestP2 >= 0 ? (Number(stMap[BD_STAT_KEYS[bestP2].key]) || 8) : -1;
-              const betterTie = sum === minCost && (
-                (p2 === primIdx && bestP2 !== primIdx) ||
-                ((p2 === primIdx) === (bestP2 === primIdx) && rawP2 > rawBestP2)
-              );
-              if (sum < minCost || betterTie) {
-                minCost = sum;
-                bestP2 = p2;
-                bestP1 = p1;
-              }
-            }
-          }
-        }
-        let pbSplitText = "";
-        const cells = BD_STAT_KEYS.map((sk, i) => {
-          const raw = Number(stMap[sk.key]) || 8;
-          const bonus = (minCost <= 27 && bestP2 >= 0) ? (i === bestP2 ? 2 : (i === bestP1 ? 1 : 0)) : 0;
-          const lbl = lang.value === "en" ? sk.en : sk.zh;
-          return {
-            key: sk.key,
-            lbl,
-            val: raw,
-            base: bonus > 0 ? (raw - bonus) : raw,
-            bonus,
-            isPrim: i === primIdx
-          };
-        });
-        if (minCost <= 27 && bestP2 >= 0) {
-          const parts = [];
-          const order = [bestP2, bestP1, 0, 1, 2, 3, 4, 5].filter((idx, pos, arr) => arr.indexOf(idx) === pos);
-          order.forEach(i => {
-            const sk = BD_STAT_KEYS[i];
-            const raw = Number(stMap[sk.key]) || 8;
-            if (raw <= 8) return;
-            const lbl = lang.value === "en" ? `${sk.en} ` : sk.zh;
-            if (i === bestP2) parts.push(`${lbl}${raw - 2}(+2)`);
-            else if (i === bestP1) parts.push(`${lbl}${raw - 1}(+1)`);
-            else parts.push(`${lbl}${raw}`);
-          });
-          pbSplitText = parts.join(" · ");
-        }
-        return { minCost, pbOk: minCost <= 27, pbSplitText, cells };
+        return _WC.computePointBuyMeta ? _WC.computePointBuyMeta(stMap, primaryKey, lang.value) : { minCost: 0, pbOk: true, pbSplitText: "", cells: [] };
       }
 
       function buildMemberCustomSnapshot(mIdx) {
@@ -11923,7 +11846,7 @@
             const img = new Image();
             img.onload = () => resolve(img);
             img.onerror = () => resolve(null);
-            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=2.1.0";
+            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.1.0";
           });
         }
         return _spriteImgPromise;
@@ -14632,50 +14555,13 @@
       });
 
       function LStoryNight(qn) {
-        if (!qn) return { title: "", window: "" };
-        const stripped = qn.nightId
-          ? String(qn.nightId).replace(/_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "")
-          : "";
-        if (lang.value !== "en") {
-          const metaMap = storyNightMetaMap.value || {};
-          const zhTr = (qn.key && metaMap[qn.key])
-            || (qn.nightId && metaMap[qn.nightId])
-            || (stripped && metaMap[stripped])
-            || (qn.id && metaMap[qn.id]);
-          return zhTr
-            ? { ...qn, title: zhTr.title || qn.title, window: zhTr.window !== undefined ? zhTr.window : qn.window }
-            : qn;
-        }
-        const campNights = (I18N_EN.story && I18N_EN.story.campNights) || {};
-        const tr = (qn.key && campNights[qn.key])
-          || (qn.nightId && campNights[qn.nightId])
-          || (stripped && campNights[stripped])
-          || (qn.id && campNights[qn.id]);
-        if (tr) return { ...qn, ...tr };
-        const rawTitle = String(qn.title || "");
-        const fallbackTitle = /^营地事件[：:]\s*/.test(rawTitle)
-          ? ("Camp Event: " + rawTitle.replace(/^营地事件[：:]\s*/, ""))
-          : (rawTitle || (qn.key ? ("Camp Event: " + String(qn.key).replace(/^(?:NIGHT|CAMP)_/, "").replace(/_/g, " ").trim()) : ""));
-        return { ...qn, title: fallbackTitle };
+        return _WC.localizeStoryNight
+          ? _WC.localizeStoryNight(qn, lang.value, storyNightMetaMap.value, I18N_EN.story && I18N_EN.story.campNights)
+          : (qn || { title: "", window: "" });
       }
 
       function LEvidence(ev) {
-        const s = String(ev || "");
-        if (!s || lang.value !== "en") return s;
-        if (s.startsWith("任务节点:")) return "Quest Step: " + s.slice(5);
-        if (s.startsWith("任务完成:")) return "Completed: " + s.slice(5);
-        if (s.startsWith("任务:")) return "Quest: " + s.slice(3);
-        if (s.startsWith("持有:")) {
-          const owners = s.slice(3).split(",").map(o => LOwner(o.trim())).filter(Boolean).join(", ");
-          return "Held: " + owners;
-        }
-        if (s.startsWith("全队增益:")) {
-          const owners = s.slice(5).split(",").map(o => LOwner(o.trim())).filter(Boolean).join(", ");
-          return "Party Bonus: " + owners;
-        }
-        if (s.startsWith("世界:")) return "World: " + s.slice(3);
-        if (s.startsWith("永久状态:")) return "Permanent Status: " + s.slice(5);
-        return s.replace(/^任务已完成\s*/, "Completed ").replace(/^进行中\s*/, "Active ");
+        return _WC.localizeEvidence ? _WC.localizeEvidence(ev, lang.value, LOwner) : String(ev || "");
       }
 
       function LCompThresh(c, th) {
@@ -14808,7 +14694,7 @@
         LQuestGuide, LQuestDisplay, LPermaBonus, LMilestone, LBossTip, LFatalChoice, LGate, LTeamPreset, LPermaMeta, LBuild, LStoryComp, LStoryNight, LCompThresh, LApprovalTier, LRomanceLabel, LActiveCamp, LCampSlot, LAchTrack, LAchStep, LAchAudit, LAchChall, LMat, LTieflingRow, LEvidence,
         isLightTheme, toggleTheme,
         isMobile, isCompactViewport, bdPresetsOpen, toggleBdPresetsOpen, headerToolsDropdownOptions, onSelectHeaderTool, isDemoMode, isLocalBrowserSave, hasStaticDemo, toggleStaticSaveMode,
-        localLsvFileRef, wasmLoading, wasmProgressText, wasmTimeoutNotice, retryLastWasmLoad, dragOverlayActive, showSavePathHelper, savePathsList,
+        localLsvFileRef, wasmLoading, wasmProgressText, wasmCurrentPhase, wasmLoadedFiles, wasmTotalFiles, wasmLoadedBytes, wasmProgressPct, wasmTimeoutNotice, retryLastWasmLoad, dragOverlayActive, showSavePathHelper, savePathsList,
         copySavePath, triggerLocalLsvPicker, onSelectLocalLsvFile,
         isDiagReplay, diagReplayMeta, lastDiagError, importDiagFileRef,
         exportDiagnosticBundle, triggerImportDiag, onImportDiagFile, exitDiagReplay,

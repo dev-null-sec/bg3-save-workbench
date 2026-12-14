@@ -5,32 +5,79 @@ async function ensureReady(ver) {
   if (initPromise) return initPromise;
   initPromise = (async () => {
     const q = ver ? `?v=${encodeURIComponent(ver)}` : "";
-    self.postMessage({ type: "progress", phase: "init_runtime" });
+    let totalFiles = 72;
+    let bootCount = 69;
+    try {
+      const bootUrl = new URL("./_framework/blazor.boot.json" + q, import.meta.url).href;
+      const bootRes = await fetch(bootUrl);
+      if (bootRes.ok) {
+        const boot = await bootRes.json();
+        const resObj = (boot && boot.resources) || {};
+        bootCount =
+          Object.keys(resObj.jsModuleNative || {}).length +
+          Object.keys(resObj.jsModuleRuntime || {}).length +
+          Object.keys(resObj.wasmNative || {}).length +
+          Object.keys(resObj.assembly || {}).length;
+        if (bootCount > 0) totalFiles = bootCount + 3;
+      }
+    } catch {}
 
-    const { dotnet } = await import("./_framework/dotnet.js");
-    const fetchJson = async (rel) => {
-      const u = new URL(rel + q, import.meta.url).href;
-      const r = await fetch(u);
-      if (!r.ok) throw new Error(`HTTP ${r.status} fetching ${rel}`);
-      return await r.text();
+    let loadedFiles = 0;
+    let loadedBytes = 0;
+    const seenUrls = new Set();
+    self.postMessage({ type: "progress", phase: "init_runtime", loadedFiles, totalFiles, loadedBytes });
+
+    const origFetch = self.fetch.bind(self);
+    self.fetch = async (input, init) => {
+      const resp = await origFetch(input, init);
+      try {
+        const urlStr = typeof input === "string" ? input : (input && input.url ? input.url : "");
+        const cleanUrl = urlStr.split("?")[0];
+        if (resp && resp.ok && cleanUrl && !seenUrls.has(cleanUrl) && /(\/_framework\/|\/data\/.+\.json$)/i.test(cleanUrl)) {
+          seenUrls.add(cleanUrl);
+          loadedFiles = Math.min(totalFiles, loadedFiles + 1);
+          const lenHdr = Number(resp.headers && resp.headers.get ? (resp.headers.get("content-length") || 0) : 0);
+          if (lenHdr > 0) loadedBytes += lenHdr;
+          self.postMessage({
+            type: "progress",
+            phase: /\/data\/.+\.json$/i.test(cleanUrl) ? "init_dict" : "init_runtime",
+            loadedFiles,
+            totalFiles,
+            loadedBytes
+          });
+        }
+      } catch {}
+      return resp;
     };
 
-    const [runtime, dictText, guideText, storyText] = await Promise.all([
-      dotnet.create(),
-      fetchJson("../data/game_dict.json"),
-      fetchJson("../data/guide_checklist.json"),
-      fetchJson("../data/story_romance.json")
-    ]);
+    try {
+      const { dotnet } = await import("./_framework/dotnet.js");
+      const fetchJson = async (rel) => {
+        const u = new URL(rel + q, import.meta.url).href;
+        const r = await self.fetch(u);
+        if (!r.ok) throw new Error(`HTTP ${r.status} fetching ${rel}`);
+        return await r.text();
+      };
 
-    self.postMessage({ type: "progress", phase: "init_dict" });
-    const config = runtime.getConfig();
-    const exports = await runtime.getAssemblyExports(config.mainAssemblyName);
-    const initResRaw = exports.SaveWasmBridge.InitRefData(dictText, guideText, storyText);
-    const initRes = JSON.parse(initResRaw);
-    if (!initRes || !initRes.ok) {
-      throw new Error((initRes && initRes.error) || "WASM InitRefData failed");
+      const [runtime, dictText, guideText, storyText] = await Promise.all([
+        dotnet.create(),
+        fetchJson("../data/game_dict.json"),
+        fetchJson("../data/guide_checklist.json"),
+        fetchJson("../data/story_romance.json")
+      ]);
+
+      self.postMessage({ type: "progress", phase: "init_dict", loadedFiles: totalFiles, totalFiles, loadedBytes });
+      const config = runtime.getConfig();
+      const exports = await runtime.getAssemblyExports(config.mainAssemblyName);
+      const initResRaw = exports.SaveWasmBridge.InitRefData(dictText, guideText, storyText);
+      const initRes = JSON.parse(initResRaw);
+      if (!initRes || !initRes.ok) {
+        throw new Error((initRes && initRes.error) || "WASM InitRefData failed");
+      }
+      return exports;
+    } finally {
+      self.fetch = origFetch;
     }
-    return exports;
   })();
 
   try {

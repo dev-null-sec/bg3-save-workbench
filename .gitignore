@@ -19,3 +19,5 @@ Thumbs.db
 # .NET / WASM build intermediates
 bin/*/obj/
 bin/*/bin/
+tests/*/obj/
+tests/*/bin/

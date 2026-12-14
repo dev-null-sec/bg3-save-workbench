@@ -107,7 +107,7 @@ window.__BG3_I18N_EN__ = {
     "slotGhost2HTip": "Occupied by two-handed weapon (click for details): {name}",
     "wasmTimeoutTitle": "⚠ GitHub Parser Engine Download Timed Out (Network or Browser Compatibility)",
     "wasmTimeoutStageBadge": "Elapsed {sec}s",
-    "wasmTimeoutDesc": "First-time web parsing fetches ~18 MB (74 runtime & database files) from GitHub Pages. Unstable connections without a proxy or embedded in-app browsers may stall here.",
+    "wasmTimeoutDesc": "First-time web parsing fetches ~10 MB of parser runtime (71 files) plus game databases from GitHub Pages. Unstable connections without a proxy or embedded in-app browsers may stall here.",
     "wasmTimeoutTips": "Next steps: ① Click Retry; ② Switch to Chrome / Edge or enable a proxy and reload; ③ Download the Windows offline ZIP package to run locally without waiting.",
     "wasmTimeoutRetryBtn": "Retry",
     "wasmTimeoutCnbBtn": "CNB Fast Zip (CN) ↗",
