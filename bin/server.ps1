@@ -173,10 +173,34 @@ $funcOnly = $parseScript -replace '(?s)^param\(.*?\)\s*', ''
 $funcOnly = $funcOnly -replace '(?s)if \(\$ListSaves\) \{.*', ''
 Invoke-Expression $funcOnly
 
-# Warm up dictionaries once at server start
-$null = Get-GameDict
-$null = Get-GuideChecklist
-$null = Get-StoryRomanceData
+function Test-LocalOriginAllowed {
+    param([System.Net.HttpListenerRequest]$Req)
+    $secSite = $Req.Headers["Sec-Fetch-Site"]
+    if ($secSite -and $secSite -eq "cross-site") { return $false }
+    $origin = $Req.Headers["Origin"]
+    if ($origin) {
+        return ($origin -match '^https?://(127\.0\.0\.1|localhost)(:\d+)?$')
+    }
+    return $true
+}
+
+function Resolve-AllowedSavePath {
+    param([string]$RawPath)
+    if ([string]::IsNullOrWhiteSpace($RawPath) -or $RawPath -notmatch '\.lsv$') { return $null }
+    try {
+        $targetFull = [System.IO.Path]::GetFullPath($RawPath)
+    } catch { return $null }
+    $saves = Get-SavesList
+    foreach ($s in $saves) {
+        try {
+            if ([System.String]::Equals([System.IO.Path]::GetFullPath($s.path), $targetFull, [System.StringComparison]::OrdinalIgnoreCase)) {
+                if (Test-Path $s.path -PathType Leaf) { return $s }
+                return $null
+            }
+        } catch {}
+    }
+    return $null
+}
 
 function Get-LatestSaveWatchState {
     $saves = Get-SavesList
@@ -291,7 +315,6 @@ function Send-Response {
     $resp.StatusCode = $StatusCode
     $resp.ContentType = $ContentType
     $resp.Headers.Add("Cache-Control", $CacheControl)
-    $resp.Headers.Add("Access-Control-Allow-Origin", "*")
     if ($ExtraHeaders) {
         foreach ($hk in $ExtraHeaders.Keys) {
             $resp.Headers.Add($hk, [string]$ExtraHeaders[$hk])
@@ -338,11 +361,20 @@ try {
 
             if ($req.HttpMethod -eq "OPTIONS") {
                 $resp = $ctx.Response
+                if (-not (Test-LocalOriginAllowed $req)) {
+                    $resp.StatusCode = 403
+                    $resp.Close()
+                    continue
+                }
                 $resp.StatusCode = 204
-                $resp.Headers.Add("Access-Control-Allow-Origin", "*")
                 $resp.Headers.Add("Access-Control-Allow-Methods", "GET, HEAD, POST, OPTIONS")
                 $resp.Headers.Add("Access-Control-Allow-Headers", "Content-Type")
                 $resp.Close()
+                continue
+            }
+
+            if ($req.HttpMethod -eq "POST" -and -not (Test-LocalOriginAllowed $req)) {
+                Send-Json -Ctx $ctx -Code 403 -Obj ([ordered]@{ ok = $false; error = "Forbidden cross-origin POST request" })
                 continue
             }
 
@@ -685,7 +717,12 @@ try {
                     if ($saves.Count -eq 0) { throw "未找到任何存档" }
                     $lsv = $saves[0].path
                 }
-                if ($lsv -notmatch '\.lsv$') { throw "仅允许解析 .lsv 存档文件" }
+                $allowedEntry = Resolve-AllowedSavePath $lsv
+                if (-not $allowedEntry) {
+                    Send-Json -Ctx $ctx -Code 403 -Obj ([ordered]@{ ok = $false; error = "仅允许解析已知存档目录内的 .lsv 存档文件" })
+                    continue
+                }
+                $lsv = $allowedEntry.path
                 $parsed = $null
                 $lastErr = $null
                 for ($attempt = 0; $attempt -lt 4; $attempt++) {
@@ -704,15 +741,14 @@ try {
             }
             elseif ($path -eq "/api/save-bytes") {
                 $lsv = $qp["path"]
-                $saves = Get-SavesList
-                if (-not $lsv -and $saves.Count -gt 0) { $lsv = $saves[0].path }
-                if (-not $lsv -or $lsv -notmatch '\.lsv$') {
-                    Send-Response -Ctx $ctx -StatusCode 400 -ContentType "text/plain" -Bytes ($Utf8NoBom.GetBytes("Invalid save path"))
-                    continue
+                if (-not $lsv) {
+                    $saves = Get-SavesList
+                    if ($saves.Count -gt 0) { $lsv = $saves[0].path }
                 }
-                $allowedEntry = $saves | Where-Object { $_.path -eq $lsv } | Select-Object -First 1
-                if (-not $allowedEntry -or -not (Test-Path $allowedEntry.path -PathType Leaf)) {
-                    Send-Response -Ctx $ctx -StatusCode 404 -ContentType "text/plain" -Bytes ($Utf8NoBom.GetBytes("Save not found"))
+                $allowedEntry = Resolve-AllowedSavePath $lsv
+                if (-not $allowedEntry) {
+                    $status = if (-not $lsv -or $lsv -notmatch '\.lsv$') { 400 } else { 403 }
+                    Send-Response -Ctx $ctx -StatusCode $status -ContentType "text/plain" -Bytes ($Utf8NoBom.GetBytes("Save path not allowed or not found"))
                     continue
                 }
                 $bytes = [System.IO.File]::ReadAllBytes($allowedEntry.path)
@@ -735,9 +771,14 @@ try {
                 $pathA = $qp["a"]
                 $pathB = $qp["b"]
                 if (-not $pathA -or -not $pathB) { throw "Missing a or b save path" }
-                if ($pathA -notmatch '\.lsv$' -or $pathB -notmatch '\.lsv$') { throw "仅允许对比 .lsv 存档文件" }
-                $a = Parse-SingleSave -LsvFile $pathA
-                $b = Parse-SingleSave -LsvFile $pathB
+                $entryA = Resolve-AllowedSavePath $pathA
+                $entryB = Resolve-AllowedSavePath $pathB
+                if (-not $entryA -or -not $entryB) {
+                    Send-Json -Ctx $ctx -Code 403 -Obj ([ordered]@{ ok = $false; error = "仅允许对比已知存档目录内的 .lsv 存档文件" })
+                    continue
+                }
+                $a = Parse-SingleSave -LsvFile $entryA.path
+                $b = Parse-SingleSave -LsvFile $entryB.path
 
                 $aComp = @{}
                 foreach ($q in $a.quests) { if ($q.status -eq "completed") { $aComp[$q.id] = $true } }
@@ -842,7 +883,6 @@ try {
                     $resp.ContentType = "application/x-ndjson; charset=utf-8"
                     $resp.SendChunked = $true
                     $resp.Headers.Add("Cache-Control", "no-store")
-                    $resp.Headers.Add("Access-Control-Allow-Origin", "*")
                     $outStream = $resp.OutputStream
                 }
                 $emitEvent = {

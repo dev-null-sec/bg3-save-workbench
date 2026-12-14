@@ -1,0 +1,108 @@
+name: Validate Data & Manifest
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate JSON/.js mirrors, LF/BOM, version.json SHA-256 manifest, and guards
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $utf8 = [System.Text.UTF8Encoding]::new($false)
+          $ver = (Get-Content 'version.json' -Raw -Encoding UTF8) | ConvertFrom-Json
+          $targetVer = [string]$ver.version
+          if (-not $targetVer) { throw 'version.json missing version' }
+
+          $catalog = (Get-Content 'data/item_catalog.json' -Raw -Encoding UTF8) | ConvertFrom-Json
+          $readme = Get-Content 'README.md' -Raw -Encoding UTF8
+          if ($readme -notmatch "$($catalog.Count)\s*件|$($catalog.Count)\s*原版图标") {
+            throw "README.md item count mismatch (catalog=$($catalog.Count))"
+          }
+
+          $html = Get-Content 'index.html' -Raw -Encoding UTF8
+          if ($html -notmatch "APP_FALLBACK_VERSION\s*=\s*`"$([regex]::Escape($targetVer))`"") {
+            throw "index.html APP_FALLBACK_VERSION != $targetVer"
+          }
+          foreach ($s in @('catalog.js','guide_checklist.js','builds_db.js','quest_guides.js','achievements.js','maps_meta.js','story_romance.js','i18n_en.js','mechanics_db.js','version.js','demo_snapshot.js')) {
+            if ($html -notmatch [regex]::Escape("src=`"data/$s`?v=$targetVer`"")) {
+              throw "index.html data/$s?v= mismatch (expected $targetVer)"
+            }
+          }
+          if ($html -notmatch [regex]::Escape("href=`"vendor/workbench.css`?v=$targetVer`"")) {
+            throw "index.html vendor/workbench.css?v= mismatch (expected $targetVer)"
+          }
+
+          foreach ($pair in @(
+            @{ json = 'data/achievements.json';    js = 'data/achievements.js';    var = 'window.__BG3_ACHIEVEMENTS__' },
+            @{ json = 'data/guide_checklist.json'; js = 'data/guide_checklist.js'; var = 'window.__BG3_GUIDE_CHECKLIST__' },
+            @{ json = 'data/builds_db.json';       js = 'data/builds_db.js';       var = 'window.__BG3_BUILDS_DB__' },
+            @{ json = 'data/item_catalog.json';    js = 'data/catalog.js';         var = 'window.__BG3_CATALOG__' },
+            @{ json = 'data/maps_meta.json';       js = 'data/maps_meta.js';       var = 'window.__BG3_MAPS_META__' },
+            @{ json = 'data/quest_guides.json';    js = 'data/quest_guides.js';    var = 'window.__BG3_QUEST_GUIDES__' },
+            @{ json = 'data/story_romance.json';   js = 'data/story_romance.js';   var = 'window.__BG3_STORY_ROMANCE__' },
+            @{ json = 'data/i18n_en.json';         js = 'data/i18n_en.js';         var = 'window.__BG3_I18N_EN__' }
+          )) {
+            $jRaw = (Get-Content $pair.json -Raw -Encoding UTF8).Trim()
+            $jCompact = (($jRaw | ConvertFrom-Json) | ConvertTo-Json -Depth 100 -Compress)
+            $jsRaw = Get-Content $pair.js -Raw -Encoding UTF8
+            if (-not $jsRaw.StartsWith("$($pair.var) = ")) { throw "$($pair.js) missing global var" }
+            $jsBody = $jsRaw.Substring(("$($pair.var) = ").Length).Trim().TrimEnd(';')
+            if ($jRaw.StartsWith('[') -and -not $jsBody.StartsWith('[')) { throw "$($pair.js) root must be JSON Array" }
+            if ($jsRaw.Contains('"value":[{')) { throw "$($pair.js) contains PowerShell ConvertTo-Json array wrapper" }
+            $jsCompact = (($jsBody | ConvertFrom-Json) | ConvertTo-Json -Depth 100 -Compress)
+            if ($jCompact -ne $jsCompact) {
+              throw "$($pair.js) is out of sync with $($pair.json) (run sync_data.ps1)"
+            }
+          }
+
+          $i18n = (Get-Content 'data/i18n_en.json' -Raw -Encoding UTF8) | ConvertFrom-Json
+          foreach ($it in $catalog) {
+            foreach ($tg in @($it.tags)) {
+              if ($null -eq $i18n.enums.tags.PSObject.Properties["$tg"]) {
+                throw "Missing EN tag translation in i18n_en.json: $tg"
+              }
+            }
+          }
+
+          $demoRaw = Get-Content 'data/demo_snapshot.js' -Raw -Encoding UTF8
+          if ($demoRaw -match 'C:\\Users|AppData\\Local|Larian Studios') {
+            throw 'data/demo_snapshot.js leaks local filesystem paths'
+          }
+
+          $csRaw = Get-Content 'bin/Bg3SaveCore/SaveAnalyzer.cs' -Raw -Encoding UTF8
+          if (-not ($csRaw.Contains('QuestUnlockedSteps') -and $csRaw.Contains('["steps"]'))) {
+            throw 'SaveAnalyzer.cs missing QuestUnlockedSteps / steps handling'
+          }
+
+          $srvRaw = Get-Content 'bin/server.ps1' -Raw -Encoding UTF8
+          if ($srvRaw.Contains('Access-Control-Allow-Origin", "*"') -or -not ($srvRaw.Contains('Resolve-AllowedSavePath') -and $srvRaw.Contains('Test-LocalOriginAllowed'))) {
+            throw 'bin/server.ps1 security guard check failed'
+          }
+
+          foreach ($f in $ver.files) {
+            if (-not (Test-Path $f.path)) { throw "Missing tracked file: $($f.path)" }
+            if ($f.path -notmatch '\.(jpg|png|dll|exe|wasm)$') {
+              $bytes = [IO.File]::ReadAllBytes($f.path)
+              $hasBom = ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF)
+              if ($f.path -match '\.ps1$') {
+                if (-not $hasBom) { throw "Missing UTF-8 BOM in $($f.path) (required by Windows PowerShell 5.1)" }
+              } elseif ($hasBom) {
+                throw "UTF-8 BOM in $($f.path)"
+              }
+              if ($utf8.GetString($bytes).Contains("`r`n")) { throw "CRLF in $($f.path)" }
+            }
+            $len = (Get-Item $f.path).Length
+            $sha = (Get-FileHash $f.path -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($len -ne $f.size) { throw "Size mismatch $($f.path): $len vs $($f.size)" }
+            if ($sha -ne $f.sha256) { throw "SHA mismatch $($f.path): $sha vs $($f.sha256)" }
+          }
+          Write-Host "CI Validation OK: version=$targetVer, catalog=$($catalog.Count) items, $($ver.files.Count) files verified."
