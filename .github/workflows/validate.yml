@@ -203,9 +203,9 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          dotnet build bin/Bg3SaveCore/Bg3SaveCore.csproj -c Release -o "${{ runner.temp }}/core-out" --no-restore --no-incremental
+          dotnet build bin/Bg3SaveCore/Bg3SaveCore.csproj -c Release -o "${{ runner.temp }}/core-out" --no-incremental
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          dotnet build bin/Bg3SaveTool.src/Bg3SaveTool.csproj -c Release -o "${{ runner.temp }}/tool-out" --no-restore --no-incremental
+          dotnet build bin/Bg3SaveTool.src/Bg3SaveTool.csproj -c Release -o "${{ runner.temp }}/tool-out" --no-incremental
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Server SelfTest & Save Scanner Smoke Test
