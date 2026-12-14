@@ -39,16 +39,16 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=3.0.6"></script>
-  <script src="data/guide_checklist.js?v=3.0.6"></script>
-  <script src="data/builds_db.js?v=3.0.6"></script>
-  <script src="data/quest_guides.js?v=3.0.6"></script>
-  <script src="data/achievements.js?v=3.0.6"></script>
-  <script src="data/maps_meta.js?v=3.0.6"></script>
-  <script src="data/story_romance.js?v=3.0.6"></script>
-  <script src="data/i18n_en.js?v=3.0.6"></script>
-  <script src="data/version.js?v=3.0.6"></script>
-  <script src="data/demo_snapshot.js?v=3.0.6"></script>
+  <script src="data/catalog.js?v=3.0.7"></script>
+  <script src="data/guide_checklist.js?v=3.0.7"></script>
+  <script src="data/builds_db.js?v=3.0.7"></script>
+  <script src="data/quest_guides.js?v=3.0.7"></script>
+  <script src="data/achievements.js?v=3.0.7"></script>
+  <script src="data/maps_meta.js?v=3.0.7"></script>
+  <script src="data/story_romance.js?v=3.0.7"></script>
+  <script src="data/i18n_en.js?v=3.0.7"></script>
+  <script src="data/version.js?v=3.0.7"></script>
+  <script src="data/demo_snapshot.js?v=3.0.7"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -8565,7 +8565,7 @@
     const campM = raw.match(/^(.+?)\s*\(营地\)$/);
     if (campM) return `${map[campM[1].trim()] || campM[1].trim()} (Camp)`;
     const hireM = raw.match(/^(.+?)\s*\(雇佣兵\)$/);
-    if (hireM) return `${hireM[1].trim()} (Hireling)`;
+    if (hireM) return `${map[hireM[1].trim()] || hireM[1].trim()} (Hireling)`;
     return raw;
   }
   function LElixir(zh, en) {
@@ -8633,7 +8633,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "3.0.6";
+  const APP_FALLBACK_VERSION = "3.0.7";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -15670,19 +15670,22 @@
           return { startStats: b.abilityStats, capTarget: "-", feats: b.feats, route: "" };
         })();
         const bg = b.buildGuide || {};
+        const enMode = isEn();
         const stepLines = (Array.isArray(bg.levelSteps) && bg.levelSteps.length)
-          ? bg.levelSteps.map(st => `• Lv.${st.lv} ${st.cls}${st.feat ? " [专长:" + st.feat + "]" : ""}${st.respec ? " [洗点]" : ""}: ${(st.picks || []).join(" · ")}`)
+          ? bg.levelSteps.map(st => `• Lv.${st.lv} ${st.cls}${st.feat ? (enMode ? " [Feat: " : " [专长:") + st.feat + "]" : ""}${st.respec ? (enMode ? " [Respec]" : " [洗点]") : ""}: ${(st.picks || []).join(" · ")}`)
           : (bg.levelTimeline || []).map(st => `• [${st.lv}] ${st.cls}: ${st.pick}`);
         const lines = [
-          `【${b.tier}】${b.name}`,
+          `${enMode ? `[${b.tier}]` : `【${b.tier}】`}${enMode ? " " : ""}${b.name}`,
           `${b.role}`,
-          bg.lv1Card ? `Lv1 建号: ${bg.lv1Card.cls} | ${bg.lv1Card.race} | ${bg.lv1Card.bg}` : (bg.lv1Setup ? `Lv1 建号指引: ${bg.lv1Setup}` : ""),
-          `开局属性: ${spec.startStats}${spec.capTarget && spec.capTarget !== "-" ? " (上限: " + spec.capTarget + ")" : ""}`,
-          `专长路线: ${spec.feats}`,
-          `推荐灵药: ${b.elixir}`,
-          (bg.skills && bg.skills.length) ? `技能熟练: ${bg.skills.join(" / ")}` : "",
+          bg.lv1Card
+            ? `${enMode ? "Lv1 Start" : "Lv1 建号"}: ${bg.lv1Card.cls} | ${bg.lv1Card.race} | ${bg.lv1Card.bg}`
+            : (bg.lv1Setup ? `${enMode ? "Lv1 Setup" : "Lv1 建号指引"}: ${bg.lv1Setup}` : ""),
+          `${enMode ? "Starting Stats" : "开局属性"}: ${spec.startStats}${spec.capTarget && spec.capTarget !== "-" ? (enMode ? " (Cap: " : " (上限: ") + spec.capTarget + ")" : ""}`,
+          `${enMode ? "Feats" : "专长路线"}: ${spec.feats}`,
+          `${enMode ? "Elixir" : "推荐灵药"}: ${LQuickElixir(b.elixir)}`,
+          (bg.skills && bg.skills.length) ? `${enMode ? "Skills" : "技能熟练"}: ${bg.skills.map(sk => LQuickSkill(sk)).join(" / ")}` : "",
           ...stepLines,
-          (bg.gearSynergy && bg.gearSynergy.coreEngine) ? `实战引擎: ${bg.gearSynergy.coreEngine}` : ""
+          (bg.gearSynergy && bg.gearSynergy.coreEngine) ? `${enMode ? "Combat Loop" : "实战引擎"}: ${bg.gearSynergy.coreEngine}` : ""
         ].filter(Boolean);
         navigator.clipboard.writeText(lines.join("\n")).then(() => {
           message.success(t("toastBdGuideCopied", "已复制该流派构筑全套文本攻略"));
@@ -18427,7 +18430,12 @@
           || (qn.nightId && campNights[qn.nightId])
           || (stripped && campNights[stripped])
           || (qn.id && campNights[qn.id]);
-        return tr ? { ...qn, ...tr } : qn;
+        if (tr) return { ...qn, ...tr };
+        const rawTitle = String(qn.title || "");
+        const fallbackTitle = /^营地事件[：:]\s*/.test(rawTitle)
+          ? ("Camp Event: " + rawTitle.replace(/^营地事件[：:]\s*/, ""))
+          : (rawTitle || (qn.key ? ("Camp Event: " + String(qn.key).replace(/^(?:NIGHT|CAMP)_/, "").replace(/_/g, " ").trim()) : ""));
+        return { ...qn, title: fallbackTitle };
       }
 
       function LEvidence(ev) {
@@ -18439,6 +18447,10 @@
         if (s.startsWith("持有:")) {
           const owners = s.slice(3).split(",").map(o => LOwner(o.trim())).filter(Boolean).join(", ");
           return "Held: " + owners;
+        }
+        if (s.startsWith("全队增益:")) {
+          const owners = s.slice(5).split(",").map(o => LOwner(o.trim())).filter(Boolean).join(", ");
+          return "Party Bonus: " + owners;
         }
         if (s.startsWith("世界:")) return "World: " + s.slice(3);
         if (s.startsWith("永久状态:")) return "Permanent Status: " + s.slice(5);

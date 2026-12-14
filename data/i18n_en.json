@@ -91,7 +91,7 @@
     "heroCoreOwned": "Core BiS Gear",
     "heroAllOwned": "Total Catalog",
     "heroDemoAlert": "Viewing <b>Online Sample Honour Save</b> (Act 1 · Zhentarim Hideout, sanitized). Switch to Blank Catalog above to plan from scratch, or use the Windows local reader for your own <code>.lsv</code> saves.",
-    "heroStaticAlert": "Offline snapshot mode. Run <b>启动存档工作台.bat</b> on Windows for live <code>.lsv</code> parsing and multi-save switching.",
+    "heroStaticAlert": "Offline snapshot mode. Run <b>Launch_BG3_Save_Companion.bat</b> on Windows for live <code>.lsv</code> loading, or drag &amp; drop a <code>.lsv</code> save onto this page.",
     "backupLiveOn": "💾 Local Auto-Backup Active: Checkmarks, achievements, builds & settings auto-sync to <code>data/user_profile.json</code> (survives browser cache clears)",
     "backupStaticWarn": "⚠️ Checkmarks & builds are stored in browser storage only (export a backup before clearing site data)",
     "exportBackupBtn": "💾 Export Backup",
@@ -852,7 +852,7 @@
     "updateDescOffline": "Update server unreachable right now; all local read-only inspection features remain fully operational.",
     "updateDescWeb": "Web Edition always serves the latest release on page refresh.",
     "updateAppliedTitle": "Successfully updated to v{ver}!",
-    "updateNeedsRestart": "Local server scripts were updated—close the terminal window and re-launch <b>启动存档工作台.bat</b> to apply.",
+    "updateNeedsRestart": "Local server scripts were updated—close the terminal window and re-launch <b>Launch_BG3_Save_Companion.bat</b> for changes to take effect.",
     "updateHotReloadReady": "Page and catalog data hot-updated! Click right to reload now.",
     "updateReloadBtn": "Reload Now",
     "updateRequiresZip": "This release adds new tracked files; please download the full release archive from GitHub Releases.",
@@ -939,7 +939,7 @@
     "toastAutoFollowPaused": "F5 Auto-Follow enabled (paused while inspecting older save)",
     "toastAutoFollowOff": "F5 Auto-Follow disabled",
     "toastOfflineSingleSave": "Drop multiple .lsv files onto the page anytime to switch or compare them",
-    "toastNeedLocalService": "Start the local service via 启动存档工作台.bat first",
+    "toastNeedLocalService": "Start the local service via Launch_BG3_Save_Companion.bat first",
     "toastSavesRefreshed": "Save list refreshed",
     "toastNoSaves": "No .lsv saves found in save directory",
     "toastDiffNeedLocal": "Drop two .lsv files sequentially, or run the Windows launcher for full save folder diffing",
@@ -3487,10 +3487,10 @@
             ]
           },
           "gearSynergy": {
-            "respecPitfall": "战争牧师 1 级必须留在 12 级再兼，切忌 5 级前提前兼职拖慢 5 级二打和 11 级三打；若喝云巨人药就别拿《山丘短棒》，直接拿《狂想曲》+《地脉迷城之王》。",
-            "downgradeRule": "懒得在商店刷《多靶箭》《屠戮箭》时，直接转去玩《12奥术射手》用自带魔法箭；没有《泰坦弦弓》时，第三幕改用《恶毒短弓》或《致命一击》。",
-            "virtualSlotNote": "Act 3 如选《恶毒短弓》走双持多洛短剑（《多洛的凄凉》×2 + 巴尔甲）配《屠夫的甜心》可实现一箭稳定+42穿刺真伤。",
-            "coreEngine": "前排穿《巴尔信徒护甲》贴脸（或自己穿《敏捷之铠》让近战队友带巴尔甲）提供 2 倍穿刺易伤，射《多靶箭》在敌阵弹射4次+《嗜血灵药》+《泰坦弦弓》力量加伤，暴击套配合《屠戮箭》单回合蒸发千血 Boss。"
+            "coreEngine": "Have a frontline ally wear Bhaalist Armour in melee range (or wear Armour of Agility yourself while an ally brings Bhaalist Armour) for 2x Piercing vulnerability, then unleash Arrow of Many Targets (4 ricochets) + Elixir of Bloodlust + Titanstring Bow STR damage; switch to Arrow of Slaying with crit gear to delete 1,000+ HP bosses in one turn.",
+            "virtualSlotNote": "If running Vicious Shortbow in Act 3, dual-wield Dolor Amarus ×2 (+ Bhaalist Armour + Killer's Sweetheart) to add a flat +42 guaranteed Piercing damage per arrow.",
+            "respecPitfall": "Keep the 1 War Cleric dip for Lv 12 so you never delay Lv 5 Extra Attack or Lv 11 Improved Extra Attack. If drinking Cloud Giant Elixirs, skip Club of Hill Giant Strength and dual-wield Rhapsody + Knife of the Undermountain King.",
+            "downgradeRule": "If you don't want to farm Arrow of Many Targets / Arrow of Slaying from vendors, swap to 12 Arcane Archer for built-in Arcane Shots; without Titanstring Bow, upgrade to Vicious Shortbow or The Dead Shot in Act 3."
           },
           "lv1Setup": "Lv1 Start: Fighter (Archery +2 attack style at Lv1; pure Fighter 1-11, dip 1 War Cleric at Lv12) | Half-Orc / Wood Elf · Soldier / Outlander | +2/+1: DEX 15(+2), CON 15(+1)",
           "lv1Card": {
@@ -3692,10 +3692,10 @@
             ]
           },
           "gearSynergy": {
-            "respecPitfall": "⚠️ 兼职顺序铁律：先 1–7 战士再兼 1 咒剑，最后 8–11 级继续升级战士不会改变「最后新兼职职业」——只要确保战士与咒剑都走好对应属性，通常 1战士→1咒剑→全战士即可稳吃魅力判定。",
-            "downgradeRule": "未拿《暗影刃》前(1-6级)或面对机械免疫怪：切单手《生离死别》/《闪电压附魔》配盾牌打稳健奥法近战。",
-            "virtualSlotNote": "走双手长矛穿刺路线（《莎尔的黄昏短矛》+《巴尔甲》+《巨武器大师》）时，需腾空副手不带盾牌；走《暗影刃》路线则稳稳单手举盾拿满生存。",
-            "coreEngine": "长休先招2环《暗影刃》并做咒剑契约绑定，再带《共鸣石》进场；主动作三打里用《轰雷剑》起手触发奥法7级《战争魔法》再追一刀，配合《奥术协同王冠/戒指》把魅力二次叠到每刀面板上。"
+            "coreEngine": "Cast upcast Lv 2 Shadow Blade after each Long Rest, bind it with Hexblade's Bind Hexed Weapon, and carry Resonance Stone (Steeped in Bliss) for 2x Psychic damage. Open your 3-attack Action with Booming Blade to trigger Eldritch Knight Lv 7 War Magic for a 4th Bonus Action strike, stacking CHA via Diadem/Ring of Arcane Synergy.",
+            "virtualSlotNote": "For the 2H Piercing route (Shar's Spear of Evening + Bhaalist Armour + Great Weapon Master), keep the off-hand empty; for the Shadow Blade route, equip a shield in your off-hand for maximum durability.",
+            "respecPitfall": "Strict multiclass order: take Fighter 1–7, dip 1 Hexblade at Lv 8, then continue Fighter 8–11. Returning to Fighter after a dip does NOT change your last new class for scrolls/items—just follow the Lv 8 dip route cleanly.",
+            "downgradeRule": "Before acquiring Shadow Blade (Lv 1–6) or against Psychic-immune Constructs: swap to 1H Phalar Aluve or Lightning Jabber + Shield for steady Eldritch Knight frontline damage."
           },
           "lv1Setup": "Lv1 Start: Fighter (Defence/Dueling at Lv1, Eldritch Knight at Lv3; dip 1 Hexblade at Lv8 for CHA attacks) | Githyanki / Wood Elf · Noble / Soldier | +2/+1: CHA 15(+2), CON 15(+1)",
           "lv1Card": {
@@ -3902,10 +3902,10 @@
             ]
           },
           "gearSynergy": {
-            "respecPitfall": "⚠️ 若兼 1 级法师抄《闪电链》，必须走「1术 → 2牧 → 1法(智最后)」主堆智力、洗掉魅力（牧师只带不吃感知的造水/庇护/祝福）！如果不会洗点控属性，老老实实 2牧10术纯魅力+买《闪电链》卷轴更强（卷轴吃自身最高属性魅力）。",
-            "downgradeRule": "未集齐《玛科赫什基》前，第三幕可先用《法术火花》+《虔诚护符》(白嫖第2次引导神力满伤！) 照样单回合炸穿全场。",
-            "virtualSlotNote": "1级风暴术/牧师拿重甲+盾，因此 Act 1~2 主手《法术火花》副手拿《精金/凯瑟里克盾牌》最稳，到第三幕拿齐双传奇法杖后再点《双持客》。",
-            "coreEngine": "自己或队友用《造水术》给全场挂上「潮湿」(电/冷2倍易伤)，随后术士《成双》或《瞬发》打出《闪电束》/玛科赫什基自带《闪电链》，开引导神力强制取满骰，直接清屏秒 Boss。"
+            "coreEngine": "Apply Wet (2x Lightning/Cold vulnerability) via Create Water (self or ally), then Twinned or Quickened Spell Lightning Bolt / Markoheshkir's Chain Lightning and pop Destructive Wrath (Channel Divinity) to force max-rolled damage and wipe entire encounters in one burst.",
+            "virtualSlotNote": "Starting 1 Storm Sorcerer + Tempest Cleric grants Heavy Armour and Shield proficiency. Carry The Spellsparkler + Adamantine/Ketheric's Shield through Acts 1–2, then take Dual Wielder in Act 3 once you have both legendary staves.",
+            "respecPitfall": "If dipping 1 Wizard to scribe Chain Lightning, you MUST level in order 1 Sorcerer -> 2 Cleric -> 1 Wizard (INT last) and dump CHA (Cleric only prepares Wet/Sanctuary/Bless). If you prefer not to manage INT respecs, pure 2 Cleric / 10 Sorcerer maxing CHA + Chain Lightning scrolls is even stronger (scrolls scale with Sorcerer's CHA).",
+            "downgradeRule": "Before Markoheshkir in Act 3, pair The Spellsparkler with Amulet of the Devout (+1 Channel Divinity charge for a second maximized burst) to keep one-rounding encounters."
           },
           "lv1Setup": "Lv1 Start: Storm Sorcerer (MUST start Sorcerer Lv1 for CON save proficiency! Dip 2 Tempest Cleric at Lv2-3) | High Elf / Half-Elf (Shield prof) · Noble / Acolyte | +2/+1: CHA 15(+2), CON 15(+1)",
           "lv1Card": {
@@ -4317,10 +4317,10 @@
             ]
           },
           "gearSynergy": {
-            "respecPitfall": "不刷药流玩家在 Act 1 幽暗地域拿到《山丘巨人力量短棒》后，可放进副手把主手空出来（先副手装短棒、主手拿任意轻武器再卸下主手武器，或直接洗高敏走传统敏僧），无需强刷巨人药。",
-            "downgradeRule": "懒得刷巨人药时，力量药流自动切为「力8 敏17 感16」，4级不点酒馆、改点敏捷+2与机动性打流血拳；不过体验会比喝药酒馆流低两档。",
-            "virtualSlotNote": "主手与副手必须全程【空手】！千万别误点任何剑杖；远程弓槽位只插《狩猎短弓》(优势)或《警觉短弓》(+1先攻)，绝不拿来射箭。",
-            "coreEngine": "喝《山丘/云巨人力量药》(21/27力)配《酒馆殴斗者》白拿 +10~+16 命中与徒手伤害，再穿《不羁库席戈之靴》把「感知调整值」加到每一拳上，配上《灵魂捕捉手套》每拳回血兼加 1d10 力场，短休一次就能无限满血打穿全程。"
+            "coreEngine": "Drink Elixir of Hill/Cloud Giant Strength (21/27 STR) with Tavern Brawler for massive Attack and Unarmed damage bonuses, equip Boots of Uninhibited Kushigo to add WIS modifier to every punch, and finish with Gloves of Soul Catching (+1d10 Force & healing per hit) to steamroll fights on Short Rests.",
+            "virtualSlotNote": "Keep BOTH Main Hand and Off-Hand completely EMPTY at all times (never equip a melee stick by accident). Use the Ranged slot solely as a stat-stick for Hunting Shortbow or Bow of Awareness (+1 Initiative)—never shoot it.",
+            "respecPitfall": "If you prefer not to farm Strength Elixirs, equip Club of Hill Giant Strength (Act 1 Underdark) in your OFF-HAND while keeping your Main Hand empty (equip any light weapon in Main Hand, Club in Off-Hand, then unequip Main Hand), or respec to high-DEX.",
+            "downgradeRule": "Without Strength Elixirs, respec to STR 8 / DEX 17 / CON 14 / WIS 16, skip Tavern Brawler at Lv 4 for +2 DEX / Athlete / Mobility, and play pure DEX Open Hand Monk (still clears Honour Mode cleanly, though lower burst)."
           },
           "lv1Setup": "Lv1 Start: Monk (Open Hand at Lv3; Lv4 TB CON+1 rounds 15 CON to 16; Giant Elixirs or Act 1 Hill Giant Club) | Githyanki / Wood Elf · Urchin / Soldier | +2/+1: WIS 15(+2), DEX 15(+1)",
           "lv1Card": {
@@ -4527,10 +4527,10 @@
             ]
           },
           "gearSynergy": {
-            "respecPitfall": "与【11猎人游侠】定位完全不同！刺客千万别等到11级才洗点，1-5幽追本身就是第一幕最强的T0开荒杀手之一，单挑鬼婆/地精营地无伤点名。",
-            "downgradeRule": "如果没有拿《泰坦弦弓》也不想喝力量药，第三幕用《恶毒短弓》比任何普通长弓都契合刺客（双多洛+恶毒弓每发必暴额外+21穿刺伤）。",
-            "virtualSlotNote": "⚠️ 必须战前「潜行开战」触发受惊(Surprise)才能发挥刺客 100% 实力；对于免疫受惊的个别剧情强制对话 Boss（如拉斐尔/奥林单挑），记得开战前把《屠夫的甜心》戒指叠好保底必暴。",
-            "coreEngine": "刺客核心不靠持续站桩，靠的是「隐身偷袭受惊 = 100% 必暴」。第三幕拿《恶毒短弓》+ 双持《多洛的凄凉》+《沙洛佛克角盔》，在必定暴击的受惊回合里每发特种箭暴击附带双倍多洛固定增伤与穿刺易伤。"
+            "coreEngine": "This build wins via Surprise + Stealth, not sustained brawling: initiate from Stealth to trigger Surprised (100% auto-crits for Assassin), then pair Vicious Shortbow + dual Dolor Amarus + Sarevok's Horned Helmet so every Special Arrow auto-crit multiplies flat Dolor damage and Bhaalist Piercing vulnerability.",
+            "virtualSlotNote": "Always initiate from Stealth outside dialogue to inflict Surprised. Against dialogue-forced bosses immune to Surprise (e.g., Raphael or Orin duel), pre-stack Killer's Sweetheart before entering the fight for a guaranteed opener crit.",
+            "respecPitfall": "Unlike 11 Hunter Ranger, do NOT wait until Lv 11 to shine—Lv 1–5 Gloom Stalker is already a top-tier Act 1 solo opener capable of picking off the Hag and Goblin Camp cleanly.",
+            "downgradeRule": "If you skipped Titanstring Bow and don't use Strength Elixirs, Vicious Shortbow in Act 3 outperforms any standard longbow on Assassin (2x Dolor + Vicious Shortbow adds +21 flat Piercing damage on every auto-crit)."
           },
           "lv1Setup": "Lv1 Start: Ranger (Gloom Stalker at Lv3; multiclass Assassin at Lv6-9, Fighter at Lv10-12) | Half-Orc / Wood Elf · Urchin | +2/+1: DEX 15(+2), WIS 15(+1)",
           "lv1Card": {
@@ -4742,10 +4742,10 @@
             ]
           },
           "gearSynergy": {
-            "respecPitfall": "⚠️ 兼职顺序不可乱：1白龙术 → 2风暴牧 → 3-12防护法（最终新兼职停在法师，完美吃满高智力）。每日长休后对《艾嘉西斯之铠》升环施放即可顺带回满守御层数。",
-            "downgradeRule": "多人开黑或队友脆时，6级起多用「投影守御」反应帮队友把伤害吃成0；《造水术》可交给队里水电工/光牧代放。",
-            "virtualSlotNote": "⚠️ 极其反直觉的一点：不要把 AC 堆到 24+！AC 太高游戏 AI 会判定「命中率太低」转而绕开去打你脆皮队友。16-18 AC 配固定减伤才是最完美诱饵。",
-            "coreEngine": "20层《奥术守御》减免前20点全额伤害 +《精金板条甲》/《护卫纽带》再减2点，配合5环《艾嘉西斯之铠》(25点寒冰反弹)与牧师《造水术》湿润翻倍，只要怪敢A你一下自己就反扣 50 点冰伤，盾纹丝不动。"
+            "coreEngine": "20 stacks of Arcane Ward reduce incoming damage by 20 before Adamantine Splint Armour / Warding Bond shave off even more—keeping your 5th-level Armour of Agathys intact (25 Cold thorns, doubled to 50 on Wet targets). Anything that swings at you deletes itself while taking 0 real HP off you.",
+            "virtualSlotNote": "Counter-intuitively, DO NOT stack AC to 24+! If AC is too high, enemy AI deems your hit chance too low and ignores you to chase your squishy allies. Sweet-spot 16–18 AC baits every melee attack onto your Agathys thorns.",
+            "respecPitfall": "Keep strict class order: 1 White Draconic Sorcerer -> 2 Tempest Cleric -> 3–12 Abjuration Wizard (last new class stays Wizard for INT scaling). Recast upcast Armour of Agathys after every Long Rest to top off Arcane Ward stacks.",
+            "downgradeRule": "In co-op or fragile squads, actively spend Lv 6 Projected Ward reactions to reduce allies' incoming damage to 0; leave Create Water to a Tempest/Light Cleric teammate when conserving Wizard slots."
           },
           "lv1Setup": "Lv1 Start: White Draconic Sorcerer (MUST start White Sorc for Armor of Agathys + CON save, Lv2 Tempest Cleric, Lv3+ Abjuration Wiz) | High Elf / Half-High Elf · Sage / Noble | +2/+1: INT 15(+2), CON 15(+1)",
           "lv1Card": {
@@ -4950,10 +4950,10 @@
             ]
           },
           "gearSynergy": {
-            "respecPitfall": "⚠️ 巨龙形态虽保底10点专注，但别忘记「倒伏/震慑/麻痹」状态仍会强制打断专注！所以第三幕或第二幕强烈建议带一枚《自由动作戒指》防定身滑倒。",
-            "downgradeRule": "如果不想兼2级星辰德鲁伊，也可以走「1风暴术+11光明牧」靠1级术士体质豁免+重甲稳专注，但会少一个附赠动作白嫖的光耀吐息。",
-            "virtualSlotNote": "Act 1 幽暗地域(塞伦涅哨站旁隐藏墙)即可直接捡到毕业胸甲《发光护甲》，无需等后期！",
-            "coreEngine": "《发光护甲》+《发光手套》+《光明戒指》+《喧嚣风暴之靴》+《圣枪头盔》构成光耀法球+残响双减速防线：开着《灵体卫士》用大步奔行跑遍战场一圈，全场小怪身上挂满 10 层光耀法球(-10命中)与 5 层残响(直接震倒伏)，全队躺赢。"
+            "coreEngine": "Luminous Armour + Luminous Gloves + Coruscation Ring + Boots of Stormy Clamour + Holy Lance Helm create a Radiating Orb + Reverberation lockdown aura: pop Spirit Guardians + Longstrider and sprint across the battlefield to stack 10 Radiating Orbs (-10 Attack) and 5 Reverberation (knockdown Prone) on every enemy.",
+            "virtualSlotNote": "You can grab the endgame chestpiece Luminous Armour as early as Act 1 behind the hidden wall in the Selûnite Outpost (Underdark)—no need to wait until late game.",
+            "respecPitfall": "Starry Form: Dragon guarantees a minimum roll of 10 on Concentration saves, but Prone, Stunned, and Paralysed STILL break Concentration immediately! Wear Ring of Free Action from Act 2/3 onward.",
+            "downgradeRule": "If you prefer skipping the 2 Stars Druid dip, run 1 Storm Sorcerer / 11 Light Cleric for CON save proficiency + Heavy Armour—trading the free Bonus Action radiant breath for earlier Lv 6 spell progression."
           },
           "lv1Setup": "Lv1 Start: Light Domain Cleric (pure Light Cleric 1-5, dip 2 Circle of Stars Druid at Lv6-7 for Dragon concentration floor) | Wood Elf / Dwarf / Half-High Elf · Acolyte / Folk Hero | +2/+1: WIS 15(+2), CON 15(+1)",
           "lv1Card": {
@@ -5152,10 +5152,10 @@
             ]
           },
           "gearSynergy": {
-            "respecPitfall": "复仇圣武士自带《仇敌誓言》对自己放可实现 bug 级全目标 10 回合攻击优势（完美抵消巨武器大师 -5 命中惩罚），开 Boss 前记得给自己来一口。",
-            "downgradeRule": "如果不想喝力量药又想穿高敏轻甲/巴尔甲，7级挂1级咒剑邪术师绑定双手长矛直接全吃魅力！",
-            "virtualSlotNote": "⚠️ 本流派核心专长是《巨武器大师》，请全程双手挥舞武器，【副手保持腾空】切勿强行拿盾牌，否则吃不到 +10 伤害加成！",
-            "coreEngine": "吃满《巨武器大师》+10 固定伤配双手武器（如Act 2《警觉长戟》→ Act 3《反抗尖矛》/《巨人杀手》或配合巴尔甲拿《莎尔的黄昏短矛》双手握持），再把 3/4/5 环法术位全灌进反应《至圣斩》，单刀暴击瞬间破 200+。"
+            "coreEngine": "Stack Great Weapon Master (+10 flat damage) on two-handed weapons (Act 2 Halberd of Vigilance -> Act 3 Breaching Pikestaff / Balduran's Giantslayer, or Shar's Spear of Evening + Bhaalist Armour), then dump Lv 3/4/5 slots into Reaction Divine Smites for 200+ single-crit bursts.",
+            "virtualSlotNote": "Core feat is Great Weapon Master—always wield your weapon two-handed with an EMPTY off-hand. Equipping a shield disables GWM's +10 All-In damage and Bonus Action cleave.",
+            "respecPitfall": "Oath of Vengeance's Vow of Enmity can be cast on YOURSELF to grant 10 turns of Advantage against ALL targets (completely offsetting GWM's -5 Attack penalty)—pop it before major boss rounds.",
+            "downgradeRule": "If you want to skip Strength Elixirs and wear DEX/Bhaalist light armour, dip 1 Hexblade Warlock at Lv 7 and bind your 2H spear/greatsword to scale entirely off CHA."
           },
           "lv1Setup": "Lv1 Start: Paladin (Oath of Vengeance prevents easy Oathbreaking; dip 1 Hexblade after Lv6 Aura or start 1 Hexblade for pure CHA) | Half-Orc / Zariel Tiefling · Soldier / Noble | +2/+1: CHA 15(+2), CON 15(+1)",
           "lv1Card": {
@@ -5351,10 +5351,10 @@
             ]
           },
           "gearSynergy": {
-            "respecPitfall": "⚠️ 务必每天长休完第一步先对当前武器施展【绑定邪契武器】！忘记绑定会导致用8点力量空挥，命中率瞬间暴跌到20%。",
-            "downgradeRule": "在第二幕拿到《共鸣石》后《暗影刃》伤害翻倍；打机械/免疫心灵怪时改绑定《威能战锤》或《决斗者的特权》(+2反应偷刺)。",
-            "virtualSlotNote": "⚠️ 相比上面的【光环术帕】，本 BD 主打单手(或召唤暗影刃)+《哨兵盾牌》高先攻高生存，短休恢复法术位，最适合低长休队伍。",
-            "coreEngine": "邪术师自带中甲盾牌熟练度且武器只看魅力，完全不吃力量药！3 级起每天长休用邪术师升环槽召出《暗影刃》(3/5环4d8)，配《魔鬼视界》站进《黑暗术》单向屠杀，12级《食命魔剑》再给每刀额外叠+5~+7暗蚀真伤。"
+            "coreEngine": "Hexblade grants Medium Armour + Shield proficiency while attacking purely with CHA (zero Strength Elixir dependency). From Lv 3, summon upcast Shadow Blade after each Long Rest (4d8 at Lv 5 slots), combine Devil's Sight + Darkness for one-sided advantage, and add Lifedrinker at Lv 12 for extra Necrotic damage per hit.",
+            "virtualSlotNote": "Compared to the Sorcadin above, Pure Hexblade leans into 1H/Shadow Blade + Sentinel Shield for high Initiative and Short-Rest spell slot recovery—ideal for low-rest parties.",
+            "respecPitfall": "ALWAYS cast Bind Hexed Weapon on your equipped weapon right after every Long Rest! Forgetting to bind leaves you swinging with 8 STR instead of CHA.",
+            "downgradeRule": "Shadow Blade doubles in Act 2 once you acquire Resonance Stone; against Psychic-immune Constructs or Steel Watch, bind Charge-Bound Warhammer or Duellist's Prerogative instead."
           },
           "lv1Setup": "Lv1 Start: Warlock (Hexblade patron at Lv1; bind Hexed Weapon every day after Long Rest!) | Half-Elf / Tiefling / Drow · Charlatan / Noble | +2/+1: CHA 15(+2), CON 15(+1)",
           "lv1Card": {
@@ -5562,10 +5562,10 @@
             ]
           },
           "gearSynergy": {
-            "respecPitfall": "⚠️ 务必走「邪恶巴尔线（或第三幕偷扒守墓人前的瓦莱里娅/阿斯卡洛）」拿到《巴尔信徒护甲》才质变！善良线拒杀警长会导致第三幕完全买不到巴尔甲，少整整一半伤害。",
-            "downgradeRule": "如果走善良线拿不到巴尔甲，建议第三幕穿《敏捷之铠》+《移位斗篷》，武器维持高附伤单挑暴击流或直接洗回《10/1/1诗弓》。",
-            "virtualSlotNote": "邪念玩家在第一幕林地/营地剧情即可白拿神级隐身披风《死亡追踪者斗篷》，每次杀怪自动隐身换目标连斩。",
-            "coreEngine": "第三幕穿上核心《巴尔信徒护甲》(2米内敌人穿刺2倍易伤)，主手《猩红诡计》+副手《多洛的凄凉》，先手隐身背刺触发受惊必暴，每一刀不仅基伤×2，连《凶蛮打手》重骰的多洛暴击真伤与《偷袭》骰子也统统翻倍！"
+            "coreEngine": "Equip Bhaalist Armour in Act 3 (2x Piercing vulnerability within 2m), wield Crimson Mischief + Dolor Amarus, and open from Stealth for Surprised auto-crits—doubling weapon base dice, Savage Attacker rerolls, Dolor's flat crit riders, and Sneak Attack dice all at once.",
+            "virtualSlotNote": "Dark Urge protagonists unlock The Deathstalker Mantle right in Act 1, granting automatic Invisibility on kill to chain Stealth assassinations target by target.",
+            "respecPitfall": "Power spike hinges on unlocking Bhaalist Armour via the Murder Tribunal evil path (or pickpocketing Echo of Abazigal while avoiding Valeria's kill—or stealing before dialogue). Skipping Bhaalist Armour cuts Piercing burst in half.",
+            "downgradeRule": "On a strictly good run without Bhaalist Armour, wear Armour of Agility + Cloak of Displacement with high-rider finesse crit gear, or respec into 10/1/1 Control Swords Bard Archer."
           },
           "lv1Setup": "Lv1 Start: Ranger (Gloom Stalker at Lv3, Assassin Rogue at Lv6-9, Fighter at Lv10-12) | Dark Urge (Act 1 Deathstalker Mantle) / Half-Orc / Duergar · Haunted One / Urchin | +2/+1: DEX 15(+2), WIS 15(+1)",
           "lv1Card": {
@@ -5771,10 +5771,10 @@
             ]
           },
           "gearSynergy": {
-            "respecPitfall": "⚠️ 室内低天花板大坑！《回旋长矛》《尼鲁纳》在低矮室内高抛弧线常被顶棚挡住「路径受阻」，包里务必常备一两把普通标枪/轻锤应急，且《尼鲁纳》爆炸会误伤队友，贴脸近距离改丢《矮人投手》！",
-            "downgradeRule": "全队《永恒活力药水》+2力量优先喂给原生力量流狂战；如果嫌长休补药麻烦可直接喝云巨人药把点数省下来加敏体。",
-            "virtualSlotNote": "⚠️ Act 1–2 主手拿双手《回旋长矛》时【副手必须空着】，千万别强装备盾牌；若想举盾只能拿单手《闪电混语》(需奥法绑定)或第三幕换单手《尼鲁纳》/《矮人投手》。",
-            "coreEngine": "《酒馆殴斗者》让投掷命中与伤害吃「双倍力量调整值」，配上 Act 1 哥布林营地买的《回旋长矛》+《不羁库席戈的手套》+《投掷之戒》，高地投掷不仅自带重力坠落追加伤，还享受附赠动作无限免费必中击倒。"
+            "coreEngine": "Tavern Brawler adds 2x STR modifier to both Throw Attack and Throw Damage. Pair Returning Pike (Goblin Camp) + Gloves of Uninhibited Kushigo + Ring of Flinging: high-ground throws add crushing gravity bonus damage alongside free Bonus Action Enraged Throw knockdowns (Prone, no save).",
+            "virtualSlotNote": "Keep the off-hand EMPTY while throwing 2H Returning Pike in Acts 1–2 (never equip a shield with it). Only add a shield when throwing 1H weapons like Lightning Jabber (requires EK bind), Dwarven Thrower, or Nyrulna.",
+            "respecPitfall": "Watch out for low indoor ceilings! Returning Pike and Nyrulna use a high arc that hits 'Path Interrupted' in tight caves/rooms—always keep spare mundane Javelins/Light Hammers in your bag, and throw Dwarven Thrower in melee-adjacent fights to avoid Nyrulna friendly-fire AoE.",
+            "downgradeRule": "Give the Act 2 Potion of Everlasting Vigour (+2 STR) to this natural-STR Berserker first; if you'd rather drink Cloud Giant Elixirs all game, drop natural STR to 8 and pump DEX/CON instead."
           },
           "lv1Setup": "Lv1 Start: Barbarian (Berserker at Lv3, Lv6-8 Thief Rogue, Lv9-12 Fighter) | Duergar / Half-Orc / High Elf · Outlander / Soldier | +2/+1: STR 15(+2), CON 15(+1)",
           "lv1Card": {
@@ -5977,10 +5977,10 @@
             ]
           },
           "gearSynergy": {
-            "respecPitfall": "⚠️ 巨人蛮狂暴后体型变大，某些极其狭窄的山洞/门框可能会卡位，或者大体型丢出去的武器更容易碰到天花板，包里备几把备用轻锤/匕首。",
-            "downgradeRule": "4-5级阶段没有元素战刃前，先用《回旋长矛》照抄传统投掷蛮过渡即可。",
-            "virtualSlotNote": "Act 1-2 拿《回旋长矛》时同样不要装盾牌；直到用上单手武器开《元素战刃》或第三幕拿《尼鲁纳》后副手再举盾。",
-            "coreEngine": "比狂战晚2级成型但后期玩法极花：6级起不局限于《回旋长矛》与《尼鲁纳》，拿上高面板长戟/巨剑（如《闪电混语》《塞伦涅短矛》《冰晶武器》）开《元素战刃》同样自动飞回手里，配合队里《造水术》挂潮湿丢寒冰/闪电附魔伤害直接翻倍！"
+            "coreEngine": "Comes online 2 levels later than Berserker but turns ANY heavy melee weapon into a returning elemental thrown weapon via Lv 6 Elemental Cleaver (Lightning Jabber, Selûne's Spear, high-base halberds/greatswords)—and pairs cleanly with Create Water (Wet) to double Cold/Lightning thrown cleaver hits.",
+            "virtualSlotNote": "Keep your off-hand empty with 2H Returning Pike in Acts 1–2; equip a shield once you switch to 1H weapons with Elemental Cleaver or Nyrulna in Act 3.",
+            "respecPitfall": "Giant's Rage increases character size—occasionally snagging on narrow doorways or raising weapon throw arcs against low ceilings. Keep a few lightweight backup throwing hammers/daggers in inventory.",
+            "downgradeRule": "At Lv 4–5 before unlocking Elemental Cleaver, simply throw Returning Pike using the exact same Tavern Brawler setup as Berserker."
           },
           "lv1Setup": "Lv1 Start: Barbarian (Patch 8 Path of the Giant at Lv3, Lv7-10 Thief Rogue, Lv11-12 Fighter) | Duergar / Half-Orc · Outlander / Soldier | +2/+1: STR 15(+2), CON 15(+1) (Elixir route: CON 15(+2), DEX 15(+1))",
           "lv1Card": {
@@ -6162,7 +6162,7 @@
             }
           ],
           "skills": [
-            "Persuasion(Expertise口才)",
+            "Persuasion (Expertise)",
             "Intimidation",
             "Deception",
             "Arcana"
@@ -6184,10 +6184,10 @@
             ]
           },
           "gearSynergy": {
-            "respecPitfall": "⚠️ 若要救下月出之塔提夫林并从阿尔菲拉手里拿到最关键胸甲《威能长袍》，Act 1 千万别屠杀提夫林难民！邪念玩家记得第一幕长休阿尔菲拉来营地前用【非致命击晕】换NPC替死！",
-            "downgradeRule": "如果邪念误杀了阿尔菲拉痛失《威能长袍》，魔能爆伤害直接少 40%，强烈建议改走其他法师 BD。",
-            "virtualSlotNote": "⚠️ 远程弓槽在第三幕务必放《致命一击》(哪怕不用来射箭，它被动减全系攻击/法术暴击门槛 -1！)。",
-            "coreEngine": "零法术位消耗的永动机炮台：把低环术士法术位全揉成《术法点》来放《瞬发魔能爆》。《威能长袍》+《苦痛魔爆》给每束光波附带两次魅力(+12~+14)保底固伤，叠满暴击门槛后每束魔爆都在触发《旧日恐吓》控场。"
+            "coreEngine": "Spell-slot-free perpetual artillery: convert lower Sorcerer slots into Sorcery Points for Quickened Eldritch Blast. Potent Robe + Agonising Blast add 2x CHA (+12 to +14) flat damage to every single beam, while crit-threshold gear procs Great Old One's Mortal Reminder AoE Frighten.",
+            "virtualSlotNote": "Slot The Dead Shot in your Ranged weapon slot in Act 3—even without firing arrows, its passive reduces the critical hit roll threshold by 1 for all weapon AND spell attacks.",
+            "respecPitfall": "To rescue the Moonrise Tieflings and earn Potent Robe from Alfira in Act 2, DO NOT raid the Grove in Act 1. If playing Dark Urge, toggle Non-Lethal Attacks and knock out Alfira at the Grove overlook before crossing the Blighted Village river so Quil takes her place.",
+            "downgradeRule": "If Dark Urge kills Alfira and loses Potent Robe, Eldritch Blast loses ~40% of its damage—strongly consider respec'ing to a Wizard or Storm/Frost Sorcerer build instead."
           },
           "lv1Setup": "Lv1 Start: Warlock (Great Old One at Lv1, Agonizing + Repelling Blast at Lv2; Lv3-8 Sorcerer, Lv9-12 Champion) | Human / Half-Elf (Shield+Light Armor) · Noble / Charlatan | +2/+1: CHA 15(+2), DEX 15(+1)",
           "lv1Card": {
@@ -6385,10 +6385,10 @@
             ]
           },
           "gearSynergy": {
-            "respecPitfall": "古贤圣武士极易因为杀非敌对NPC(如未进入战斗状态直接偷袭暗杀)导致【破誓】！一旦破誓就会立刻失去7级《守卫光环》，需要找营地破誓骑士花1000金币赎罪。",
-            "downgradeRule": "第二幕即可穿《精金板条甲》配《凯瑟里克盾牌》稳吃暴击免疫与摇晃减益。",
-            "virtualSlotNote": "定位偏全队保命+前排扛压；如想要自己输出也爆炸，推荐转去玩上方的【复仇术帕】或【11奥法1咒剑】。",
-            "coreEngine": "真正的铁桶救命神位：7级双光环让队友豁免+5且法术直伤减半，配《地狱骑士的骄傲/复苏之手》+《轻声承诺》用群体小治疗白嫖全队「剑伤/钝伤/穿刺物理全抗性 + 祝福术」！"
+            "coreEngine": "Ultimate Honour Mode safety net: Lv 7 Aura of Protection (+CHA to all saves) + Aura of Warding (50% spell damage reduction) combined with Hellrider's Pride / The Reviving Hands + The Whispering Promise lets one AoE Bonus Action heal grant the whole party Blade Ward (Physical Resistance) + Bless.",
+            "virtualSlotNote": "Role-focused on party survival and frontline anchoring; if you want personal burst damage as well, switch to the Vengeance Sorcadin or 11 EK / 1 Hexblade builds above.",
+            "respecPitfall": "Oath of the Ancients easily breaks if you initiate lethal ambush attacks on non-hostile NPCs before combat starts! Breaking Oath disables Lv 7 Aura of Warding until you pay 1,000g to the Oathbreaker Knight.",
+            "downgradeRule": "Equip Adamantine Splint Armour + Ketheric's Shield in Act 2 for crit immunity and Reeling stacks right out of the box."
           },
           "lv1Setup": "Lv1 Start: Paladin (Oath of the Ancients at Lv1; avoid breaking Oath via unprovoked non-hostile kills; Lv8-12 Swords Bard or Sorc) | Gold Dwarf / Wood Elf / Half-High Elf · Acolyte / Noble | +2/+1: STR 14(+2), CHA 15(+1)",
           "lv1Card": {
@@ -6579,10 +6579,10 @@
             ]
           },
           "gearSynergy": {
-            "respecPitfall": "上限不如吃满商店特种箭的【11/1巴尔甲弓战】和【10/1/1诗弓】，但前期开荒爽度、低长休续航和放逐控场完全对得起懒人玩家。",
-            "downgradeRule": "若懒得拿副手《山丘力量棒》喂《泰坦弦弓》，Act 1 用《哈罗德》(挂灾祸降豁免帮放逐箭更稳)、Act 3 用《锻神旋涡》效果极佳。",
-            "virtualSlotNote": "⚠️ 奥术射手的魔法箭 DC 吃【智力】！因此 Act 1 推荐先戴《弯曲的智力头带》(锁定17智)，到中后期再用自身 16 智或敏锐头叠满 DC。",
-            "coreEngine": "极度舒适的懒人纯弓手：不用蹲商人刷《多靶箭》！靠 11 级三打配《奥术敏锐头盔》2箭叠高《奥术敏锐》直接把魔法箭的 DC 拉到敌人绝望（100%《放逐箭》直接清走大怪！）。"
+            "coreEngine": "Low-maintenance pure archer with zero vendor arrow-farming: Lv 11 Improved Extra Attack (3 shots/action) + Helmet of Arcane Acuity ramps Arcane Shot save DC after just 2 arrows, making Banishing Arrow near-100% reliable to erase priority threats.",
+            "virtualSlotNote": "Arcane Shot DCs scale off INT! Equip Warped Headband of Intellect (locks INT to 17) in Act 1, then rely on natural 16 INT + Helmet of Arcane Acuity later.",
+            "respecPitfall": "Late-game ceiling sits slightly below consumable-heavy 11/1 Bhaalist Archer and 10/1/1 Control Swords Bard, but Act 1–2 comfort, Short-Rest sustainability, and Banishing control are unmatched for low-micromanagement runs.",
+            "downgradeRule": "If you skip off-handing Club of Hill Giant Strength with Titanstring Bow, use Harold (Bane lowers saves for Banishing Arrow) in Act 1 and upgrade to Gontr Mael in Act 3."
           },
           "lv1Setup": "Lv1 Start: Fighter (Archery +2 at Lv1, Patch 8 Arcane Archer at Lv3, pure 12 Fighter for 4 feats) | High Elf / Githyanki · Sage / Soldier | +2/+1: DEX 15(+2), INT 15(+1)",
           "lv1Card": {
@@ -6781,10 +6781,10 @@
             ]
           },
           "gearSynergy": {
-            "respecPitfall": "与刺客玩法截然不同：刺客赌首回合受惊，11猎人赌「黑洞聚怪+无限齐射清屏」，千万别傻乎乎1级直接用猎人坐牢十级！",
-            "downgradeRule": "如果队里已有《10/1/1诗弓》抢走了《泰坦弦弓》，猎人全程稳握《女妖之弓》打群体恐慌或第三幕拿《锻神旋涡》照样爽打。",
-            "virtualSlotNote": "⚠️ 《齐射》完美触发武器自带全屏特效：如《女妖之弓》让被炸中的一群怪统统过恐慌豁免；配《巴尔甲》+《锻神旋涡》直接集体双倍穿刺蒸发。",
-            "coreEngine": "队友或自己先手用《黑洞》聚怪，猎人主动作连放两发无消耗《齐射》——只要圈内站了5只怪，一轮就相当于免费打出 10~15 发普攻！配上《女妖之弓》(全团群体恐慌！)或《闪电/光耀戒指》直接把整场战斗变成割草。"
+            "coreEngine": "Have an ally (or yourself) pull enemies together with Illithid Black Hole, then fire two resource-free Volley actions—with 5 enemies in the radius, that equals 10–15 weapon attacks per turn! Pair with Bow of the Banshee (AoE Frighten) or Bhaalist Armour + Gontr Mael to shred packs instantly.",
+            "virtualSlotNote": "Volley applies weapon on-hit riders to EVERY enemy in the AoE: Bow of the Banshee rolls Frighten on the whole cluster, and Callous Glow / Lightning riders multiply across targets.",
+            "respecPitfall": "Unlike Gloom Assassin (Act 1 burst), Hunter doesn't unlock Volley until Lv 11—play as Gloom Stalker through Lv 1–10 and respec to 11 Hunter + 1 War Cleric at Lv 11–12.",
+            "downgradeRule": "If your 10/1/1 Swords Bard already claimed Titanstring Bow, stay on Bow of the Banshee for crowd-control Frighten or swap to Gontr Mael in Act 3."
           },
           "lv1Setup": "Lv1 Start: Ranger (play Gloom Stalker Lv1-10, respec to Hunter at Lv11 for unlimited Volley; dip 1 War Cleric at Lv12) | Wood Elf / Half-High Elf · Outlander / Folk Hero | +2/+1: DEX 15(+2), WIS 15(+1)",
           "lv1Card": {
@@ -6978,10 +6978,10 @@
             ]
           },
           "gearSynergy": {
-            "respecPitfall": "吃掉《永恒活力药水》+2力与第三幕《失落之镜》+2力的原生力量战士无需喝巨人药，药水槽可以直接喝《嗜血灵药》(杀敌多一动作=变相9刀！)。",
-            "downgradeRule": "若走【8战师+4风流剑客】变体，需要换用灵巧武器（如《生死离别》长剑或《决斗者特权》/《舞蹈微风长刀》）才能触发偷袭与甩腕。",
-            "virtualSlotNote": "⚠️ 第1.5幕山隘桥头对百夫长沃斯放《命令术·丢弃》(或熊蜜爪拍掉)可提前白嫖第三幕橙装《星界银剑》；不打算逃课走正常流程时，Act 1 老老实实用《正义神剑》或《碎魂者巨剑》。",
-            "coreEngine": "最简单粗暴的物理天花板：拿全游戏最高白字大剑《博德安的巨人杀手》(+双倍力量伤！喝云巨人27力额外每刀+16)或《星界银剑》(吉斯人专属1d6)，先手《摔绊攻击》击倒再开《巨武器大师》+《凶蛮打手》砍完6刀。"
+            "coreEngine": "Cleanest physical ceiling in the game: swing Balduran's Giantslayer (adds 2x STR modifier—+16 extra damage per hit at 27 Cloud Giant STR!) or Silver Sword of the Astral Plane (Githyanki 1d6 Psychic), open with Trip Attack for prone advantage, and cleave 6+ times with GWM + Savage Attacker.",
+            "virtualSlotNote": "In Act 1.5 Mountain Pass, Command: Drop (or Bear Honeyed Paws) on Kith'rak Voss lets you steal Act 3 legendary Silver Sword of the Astral Plane early; playing naturally, use Sword of Justice / Soulbreaker Greatsword in Act 1.",
+            "respecPitfall": "A natural-STR Fighter eating Potion of Everlasting Vigour (+2 STR) and Mirror of Loss (+2 STR) hits 24 STR without Giant Elixirs—freeing the elixir slot for Elixir of Bloodlust (effectively 9 swings on kill!).",
+            "downgradeRule": "If running the 8 Battle Master / 4 Swashbuckler variant, swap to Finesse weapons (Phalar Aluve, Duellist's Prerogative, or The Dancing Breeze) to enable Sneak Attack and Flick o' the Wrist."
           },
           "lv1Setup": "Lv1 Start: Fighter (Defence/GWF at Lv1, Battle Master at Lv3; or 8 Fighter / 4 Swashbuckler Rogue) | Githyanki (Silver Sword +1d6 Psychic) / Half-Orc · Soldier | +2/+1: STR 15(+2), CON 15(+1)",
           "lv1Card": {
@@ -7177,10 +7177,10 @@
             ]
           },
           "gearSynergy": {
-            "respecPitfall": "⚠️ 千万别被误导去点双持在 1-3 级！法师本身需要等 4/8 级点完《双持客》才能双拿双法杖（高精灵/半精灵可先持盾过渡）。",
-            "downgradeRule": "也可混「1风暴牧+1术+10塑能法」或「2旧日+10塑能法」拿重甲、反制、或是高爆发；不混兼职则12塑能稳拿3个专长(双持客+智+2+警觉)。",
-            "virtualSlotNote": "⚠️ 必须警惕会放《护盾术》免疫魔法飞弹的敌方施法者（如幽影之主/法师怪）——可以先让队友用反制或先打掉反应后再倾泻飞弹！",
-            "coreEngine": "《魔法飞弹》天生 100% 必中、无视一切高 AC 与高闪避！靠《心灵火花》(多1发飞弹) + 《强效塑能》(每发+6) + 《法威手套/狂想曲》(+3伤) + 《无情光芒之戒》(+2光耀伤+叠光球) + 《生离死别·尖啸》(+1d4)，6环一发打出8颗导弹稳稳 200+ 零失误斩杀 Boss。"
+            "coreEngine": "Magic Missile is 100% guaranteed to hit—ignoring all AC and Evasion. Stack Psychic Spark (+1 missile) + Lv 10 Empowered Evocation (+INT per dart) + Spellmight Gloves / Rhapsody (+damage per dart) + Callous Glow Ring (+2 Radiant + Radiating Orb) + Phalar Aluve: Shriek (+1d4) for 200+ zero-miss Lv 6 boss kills.",
+            "virtualSlotNote": "Watch out for enemy casters with Reactions ready to cast Shield (which makes them completely immune to Magic Missile)—bait their Reaction or Counterspell them first before unloading missiles!",
+            "respecPitfall": "Never take Dual Wielder at Lv 1–3! Wait for Lv 4/8 ASI & Dual Wielder once you actually own two endgame staves (Humans / Half-Elves can hold a shield until then).",
+            "downgradeRule": "Can also multiclass 1 Tempest Cleric / 1 Sorcerer / 10 Evocation Wizard (Heavy Armour + CON saves + Counterspell) or stay pure 12 Evocation Wizard for all 3 Feats (Dual Wielder + INT +2 + Alert)."
           },
           "lv1Setup": "Lv1 Start: Wizard (Evocation school at Lv2; pick Magic Missile + Shield; pure 12 Wizard) | High Elf / Half-High Elf (Shield+Light Armor) · Sage / Scholar | +2/+1: INT 15(+2), DEX 15(+1)",
           "lv1Card": {
@@ -7368,10 +7368,10 @@
             ]
           },
           "gearSynergy": {
-            "respecPitfall": "与【水电工】是绝配双核，共享《造水术》提供的潮湿 2 倍易伤，但注意别带火系《灼热》装备以免把《覆霜》提前融化解除冻结！",
-            "downgradeRule": "第二幕没拿到《威能长袍》时伤害会少约 35%，可暂时先用《冰噬长袍》+高环《冰风暴》过渡。",
-            "virtualSlotNote": "⚠️ 全队记得穿好防滑倒鞋（《分崩离析的伏形夜影》或《白霜之靴》），防止自己家前排踩在冰面上尴尬滑倒打断专注！",
-            "coreEngine": "造水挂「潮湿」(冰系 2 倍易伤) → 佩戴《威能长袍》+《元素强化项链》+ 6级白龙亲和 +《悼霜》，让 0 消耗的戏法《冷冻射线》一束射出 60~80 冰伤，靠《成双超魔》一回合炸两只，并用《雪花迸射》+《寒冬之握》铺满全图冰面把冲过来的近战怪全部滑倒强制跳过回合！"
+            "coreEngine": "Apply Wet (2x Cold vulnerability) -> equip Potent Robe + Necklace of Elemental Augmentation + Lv 6 White Draconic Elemental Affinity + Mourning Frost so resource-free Ray of Frost cantrips hit for 60–80 Cold damage (Twinned onto two targets), while Snowburst Ring + Winter's Clutches coat the floor in ice to trip rushing melee enemies.",
+            "virtualSlotNote": "Make sure frontline allies wear slip-immune boots (Disintegrating Night Walkers or Hoarfrost Boots) so they don't slip on your own ice patches and break Concentration!",
+            "respecPitfall": "Pairs phenomenally with Tempest Storm Sorcerer (sharing Wet 2x vulnerability), but DO NOT equip Heat/Fire riders that accidentally melt Encrusted with Frost / Frozen!",
+            "downgradeRule": "If you miss Potent Robe in Act 2 (~35% less cantrip damage), switch to Icebite Robe + upcast Ice Storm until Act 3."
           },
           "lv1Setup": "Lv1 Start: Sorcerer (White Draconic bloodline at Lv1 grants Armor of Agathys; pure 12 Sorcerer) | Human / Half-Elf (Shield prof) · Noble / Sage | +2/+1: CHA 15(+2), DEX 15(+1)",
           "lv1Card": {

@@ -1,26 +1,32 @@
 {
-    "version":  "3.0.6",
-    "tag":  "v3.0.6",
-    "releasedAt":  "2026-12-13",
+    "version":  "3.0.7",
+    "tag":  "v3.0.7",
+    "releasedAt":  "2026-12-14",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "全库 24 套 BD 开卡点购校验、Lv1–12 逐级引导与机制纠偏",
-    "titleEn":  "27-Point-Buy Audit Across All 24 Builds, Lv1-12 Leveling Stepper, and Mechanics Corrections",
+    "title":  "英文界面营地事件兜底与 BD 攻略文本本地化补全",
+    "titleEn":  "English Camp Event Fallback and Full Build Guide Localization",
     "highlights":  [
-                       "校对全库 24 套 BD 开卡加点并统一配平为 27 点购点方案：修正「古贤守护圣卫帕」「10/1/1 剑舞控场射手」部分分支无法捏出的三 16 非法点法、「孢子死灵招魂流」误从月德复制三维的错乱，以及「纯弓战士」「巨人蛮投掷手」等 10 套流派少分配 2~5 点的遗漏，并同步修正英文版加点与半专长(+1 属性)终值统计。",
-                       "重构 BD 攻略弹窗左侧「开卡与 Lv1–12 逐级路线」面板：将冗长说明收拢为「Lv1 初始职业 / 种族 / 背景」3 枚短标签与 6 格可视点购方卡（随永久增益方案自动标出 +2 / +1 加成），并为全部 24 套 BD 补齐 Lv1→12 逐级胶囊路线（支持一键切换「仅看关键级」，并在剑咏、诗弓、猎人等关键洗点等级亮出洗点顺序提醒）。",
-                       "修正多处原版机制与专长等级误差：更正「11火龙术/1邪魔锁」中《元素宗师(火)》穿透火焰免疫与《威能长袍》加成《灼热射线》的错误说法，对齐散打盗僧 8/4 三专长等级（Lv4/11/12）、火龙术双专长（Lv4/9）、奥法轰雷战（Lv9/12）、星辰光辉牧（Lv10）及诗弓 Lv8 洗点顺序。",
-                       "配装总览矩阵替补装备支持直接点击：分幕装备表下方的顺位替补装备改为可点击按钮，悬停可预览效果、已持有时自动绿框打勾，点击可直接打开图鉴详情与拿法。"
+                       "修复英文模式下未收录或 Mod 营地长休事件显示中文「营地事件：...」兜底前缀的问题（如 Camp Event Overhaul 新增的 NIGHT_HT_Ceremorphosis3b），统一转为 Camp Event: ... 展示。",
+                       "补齐英文库中此前遗留的 19 套 BD 实战循环、槽位注意、洗点红线与降级预案英文翻译，以及魔能爆锁技能熟练和更新弹窗的英文指引。",
+                       "修正英文模式下「复制构筑文本」硬编码中文标签，并补齐全队永久增益来源（全队增益:）的前缀本地化。"
                    ],
     "highlightsEn":  [
-                         "Audited all 24 builds for legal BG3 27-point-buy spreads across all permanent-buff presets: fixed impossible triple-16 arrays on Oath of the Ancients Tank and Swords Bard Archer (non-Hair/Mirror), replaced Moon Druid copy-pasted stats on Spore/Necro Druid, and reallocated missing 2-5 starting points across 10 builds plus half-feat (+1) final calculations.",
-                         "Redesigned the Build Guide left pane with 3 compact Lv1 creation tags (Starting Class / Race / Background), a live 6-stat point-buy grid showing +2/+1 racial splits, and a structured Lv1-to-Lv12 level-by-level stepper for all 24 builds (with a \"Milestones Only\" toggle and highlighted Withers respec order banners).",
-                         "Corrected multiple mechanics and feat-level errors: clarified that Elemental Adept (Fire) bypasses Fire Resistance only (not Fire Immunity on Grym or Raphael) and Potent Robe boosts Cantrips rather than Scorching Ray, fixed 8 Monk / 4 Rogue three-feat timing (Lv4/11/12), Fire Sorlock Lv4/9 feats, EK/Hexblade Lv9/12 milestones, Stars/Light Cleric Lv10 feat, and Swords Bard Lv8 respec order.",
-                         "Made substitute gear entries clickable inside the 4-stage Build Progression matrix: hover for item effects, spot owned alternatives with green checkmarks, and click any substitute to open its Item Details \u0026 acquisition guide."
+                         "Fixed unmapped and mod-added camp nights (such as NIGHT_HT_Ceremorphosis3b from Camp Event Overhaul) leaking the Chinese fallback prefix in English UI; they now render cleanly as \"Camp Event: ...\".",
+                         "Completed English translations for the remaining 19 builds\u0027 Combat Engine, Slot Notes, Respec Pitfalls, and Fallback rules (plus Eldritch Blast Sorlock skill label and English launcher script hints).",
+                         "Localized the \"Copy Text Guide\" clipboard output labels and \"Party Bonus:\" permanent-buff evidence prefix in English mode."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.0.6",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.0.6/bg3-save-workbench-v3.0.6-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.0.7",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.0.7/bg3-save-workbench-v3.0.7-win.zip",
     "history":  [
+                    {
+                        "version":  "3.0.7",
+                        "date":  "2026-12-14",
+                        "title":  "英文界面营地事件兜底与 BD 攻略文本本地化补全",
+                        "titleEn":  "English Camp Event Fallback and Full Build Guide Localization",
+                        "summary":  "修复英文模式下 Mod/未收录营地事件前缀泄漏，补齐 19 套 BD 实战避坑英文与构筑文本复制本地化。",
+                        "summaryEn":  "Fixed unmapped/mod camp event Chinese fallback prefix in English UI, translated 19 remaining BD combat loop and pitfall guides, and localized build text export and Party Bonus evidence."
+                    },
                     {
                         "version":  "3.0.6",
                         "date":  "2026-12-13",
@@ -537,18 +543,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  1057327,
-                      "sha256":  "72c9874b8f7d82e17d34eeda8de816c73572e0d5e95badca4116c1122365acc7"
+                      "size":  1058340,
+                      "sha256":  "3091aeb7371d1fa15421d0a3f0998f72b5bb44daa7aaec679ac9976ba73e234e"
                   },
                   {
                       "path":  "README.md",
                       "size":  20862,
-                      "sha256":  "4d5496d5d3ae6126ced81d61ddc42691b65cb323ad34087acc75cdf56cfc63c8"
+                      "sha256":  "c803c960ffb906b0f351444974555b6c15ef0b88be3430499fe0df62c24ab2eb"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  19641,
-                      "sha256":  "54a92c100becf475ee1305f287e263bfb70e27faa8d899025d4461d38d3b5183"
+                      "sha256":  "ac3027ef3542c3a41b6f0deb991bca09787efa0789f9378b4c4d8fa203c142bc"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -627,13 +633,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  889196,
-                      "sha256":  "5e655a1fa00e63a8977435eb2e73188bb37669f3e5b9f13413321f0905e89bf8"
+                      "size":  890274,
+                      "sha256":  "73f59db310e0aaa7bcefeb8e111c4d2fbd9139c1942fed61eb5f6283e0cc269a"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  889170,
-                      "sha256":  "b2b61a28c71092ced80f0ec35a6927db0ad6e62452e9240420a829d9eb00bd9b"
+                      "size":  890248,
+                      "sha256":  "d9ac21ae146da3e7aba23a9d0ee5da69a5b0ca94a46d83615896bb4c58c372fa"
                   },
                   {
                       "path":  "data/item_catalog.json",
