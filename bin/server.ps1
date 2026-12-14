@@ -164,14 +164,28 @@ function Invoke-UpdateFetchWithFallback {
     throw $lastErr
 }
 
-# Dot-source parse_save functions by wrapping or importing? Wait: parse_save.ps1 has param() + script body, so let's import its functions cleanly via scriptblock or invoke helper.
-# Better: source functions cleanly if $NoRun isn't needed - let's load parse_save functions in-memory or call via helper!
-# Actually, let's check: in-process is 10x faster because $DictCache & $ChecklistCache stay warm in RAM!
-$parseScript = Get-Content (Join-Path $BinDir "parse_save.ps1") -Raw -Encoding UTF8
-# Strip the top param(...) and bottom CLI dispatch so we can dot-source functions in-memory cleanly!
-$funcOnly = $parseScript -replace '(?s)^param\(.*?\)\s*', ''
-$funcOnly = $funcOnly -replace '(?s)if \(\$ListSaves\) \{.*', ''
-Invoke-Expression $funcOnly
+. (Join-Path $BinDir "parse_save.ps1")
+
+function Write-Utf8Atomic {
+    param([string]$TargetPath, [string]$Content)
+    $dir = Split-Path -Parent $TargetPath
+    if ($dir -and -not (Test-Path $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }
+    $tmp = "$TargetPath.tmp.$([Guid]::NewGuid().ToString('N').Substring(0, 8))"
+    try {
+        [System.IO.File]::WriteAllText($tmp, $Content, $Utf8NoBom)
+        if (Test-Path $TargetPath) {
+            try {
+                [System.IO.File]::Replace($tmp, $TargetPath, $null, $true)
+            } catch {
+                Move-Item -Path $tmp -Destination $TargetPath -Force
+            }
+        } else {
+            Move-Item -Path $tmp -Destination $TargetPath -Force
+        }
+    } finally {
+        if (Test-Path $tmp) { Remove-Item $tmp -Force -ErrorAction SilentlyContinue }
+    }
+}
 
 function Test-LocalOriginAllowed {
     param([System.Net.HttpListenerRequest]$Req)
@@ -669,7 +683,7 @@ try {
                     $srBody.Dispose()
                     # Validate valid JSON
                     $parsedTags = $body | ConvertFrom-Json
-                    [System.IO.File]::WriteAllText($tagPath, ($parsedTags | ConvertTo-Json -Depth 6 -Compress), $Utf8NoBom)
+                    Write-Utf8Atomic -TargetPath $tagPath -Content ($parsedTags | ConvertTo-Json -Depth 6 -Compress)
                     Send-Json -Ctx $ctx -Obj ([ordered]@{ ok = $true })
                 } else {
                     $tagData = if (Test-Path $tagPath) { [System.IO.File]::ReadAllText($tagPath, $Utf8NoBom) | ConvertFrom-Json } else { @{ items = @{}; customTags = @() } }
@@ -684,7 +698,7 @@ try {
                     $srBody.Dispose()
                     $parsedProf = $body | ConvertFrom-Json
                     $profJson = ($parsedProf | ConvertTo-Json -Depth 10 -Compress) -replace "`r`n", "`n"
-                    [System.IO.File]::WriteAllText($profPath, $profJson, $Utf8NoBom)
+                    Write-Utf8Atomic -TargetPath $profPath -Content $profJson
                     Send-Json -Ctx $ctx -Obj ([ordered]@{ ok = $true })
                 } else {
                     $profData = if (Test-Path $profPath) { [System.IO.File]::ReadAllText($profPath, $Utf8NoBom) | ConvertFrom-Json } else { $null }
@@ -1046,9 +1060,9 @@ try {
                         }
                     }
                     # Write updated version.json and data/version.js last
-                    [System.IO.File]::WriteAllText((Join-Path $RootDir "version.json"), $remoteText, $Utf8NoBom)
+                    Write-Utf8Atomic -TargetPath (Join-Path $RootDir "version.json") -Content $remoteText
                     $vJs = "window.__BG3_VERSION__ = " + ($remoteMeta | ConvertTo-Json -Depth 10 -Compress) + ";"
-                    [System.IO.File]::WriteAllText((Join-Path $RootDir "data\version.js"), $vJs, $Utf8NoBom)
+                    Write-Utf8Atomic -TargetPath (Join-Path $RootDir "data\version.js") -Content $vJs
                     $needsRestart = ($updateMode -eq "zip") -or ($updatedRels -contains "bin/server.ps1") -or ($updatedRels -contains "bin/parse_save.ps1") -or [bool]($updatedRels | Where-Object { $_ -match '^bin/.*\.(dll|exe|ps1)$' })
                     $canAutoRestart = $needsRestart -and ($env:BG3_MANAGED_BY_BAT -eq '1')
                     if ($canAutoRestart) { $Script:RestartRequested = $true }

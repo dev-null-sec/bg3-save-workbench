@@ -88,7 +88,7 @@ function Parse-SingleSave {
     if ((-not $ForceParse) -and (Test-Path $parsedJsonPath)) {
         try {
             $cachedObj = [System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json
-            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 26) {
+            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 25) {
                 return $cachedObj
             }
         } catch {}
@@ -133,39 +133,41 @@ function Parse-SingleSave {
     return ([System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json)
 }
 
-if ($ListSaves) {
-    $list = Get-SavesList
-    Write-Output ($list | ConvertTo-Json -Depth 4)
-    exit 0
-}
+if ($MyInvocation.InvocationName -ne '.') {
+    if ($ListSaves) {
+        $list = Get-SavesList
+        Write-Output ($list | ConvertTo-Json -Depth 4)
+        exit 0
+    }
 
-if ($GenerateSnapshot) {
-    $list = Get-SavesList
-    if ($list.Count -eq 0) { throw "No saves found in $DefaultSaveRoot" }
-    $latest = Parse-SingleSave -LsvFile $list[0].path -ForceParse:$Force
-    $thumbFile = Join-Path (Join-Path $CacheDir $latest.cacheKey) "thumb.webp"
-    $thumbB64 = ""
-    if (Test-Path $thumbFile) {
-        $thumbB64 = "data:image/webp;base64," + [Convert]::ToBase64String([System.IO.File]::ReadAllBytes($thumbFile))
+    if ($GenerateSnapshot) {
+        $list = Get-SavesList
+        if ($list.Count -eq 0) { throw "No saves found in $DefaultSaveRoot" }
+        $latest = Parse-SingleSave -LsvFile $list[0].path -ForceParse:$Force
+        $thumbFile = Join-Path (Join-Path $CacheDir $latest.cacheKey) "thumb.webp"
+        $thumbB64 = ""
+        if (Test-Path $thumbFile) {
+            $thumbB64 = "data:image/webp;base64," + [Convert]::ToBase64String([System.IO.File]::ReadAllBytes($thumbFile))
+        }
+        $snapObj = [ordered]@{
+            generatedAt = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
+            saves = $list
+            current = $latest
+            thumbDataUrl = $thumbB64
+        }
+        $js = "window.__BG3_SNAPSHOT__ = " + ($snapObj | ConvertTo-Json -Depth 10 -Compress) + ";"
+        [System.IO.File]::WriteAllText((Join-Path $DataDir "snapshot.js"), $js, $Utf8NoBom)
+        $catPath = Join-Path $DataDir "item_catalog.json"
+        if (Test-Path $catPath) {
+            $catRaw = [System.IO.File]::ReadAllText($catPath, $Utf8NoBom)
+            [System.IO.File]::WriteAllText((Join-Path $DataDir "catalog.js"), "window.__BG3_CATALOG__ = $catRaw;", $Utf8NoBom)
+        }
+        Write-Output "Snapshot written for: $($latest.saveName) (Party=$($latest.party.Count), Quests=$($latest.questStats.total), OwnedNotable=$($latest.ownedItems.Count))"
+        exit 0
     }
-    $snapObj = [ordered]@{
-        generatedAt = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
-        saves = $list
-        current = $latest
-        thumbDataUrl = $thumbB64
-    }
-    $js = "window.__BG3_SNAPSHOT__ = " + ($snapObj | ConvertTo-Json -Depth 10 -Compress) + ";"
-    [System.IO.File]::WriteAllText((Join-Path $DataDir "snapshot.js"), $js, $Utf8NoBom)
-    $catPath = Join-Path $DataDir "item_catalog.json"
-    if (Test-Path $catPath) {
-        $catRaw = [System.IO.File]::ReadAllText($catPath, $Utf8NoBom)
-        [System.IO.File]::WriteAllText((Join-Path $DataDir "catalog.js"), "window.__BG3_CATALOG__ = $catRaw;", $Utf8NoBom)
-    }
-    Write-Output "Snapshot written for: $($latest.saveName) (Party=$($latest.party.Count), Quests=$($latest.questStats.total), OwnedNotable=$($latest.ownedItems.Count))"
-    exit 0
-}
 
-if ($SavePath) {
-    $res = Parse-SingleSave -LsvFile $SavePath -ForceParse:$Force
-    Write-Output ($res | ConvertTo-Json -Depth 10)
+    if ($SavePath) {
+        $res = Parse-SingleSave -LsvFile $SavePath -ForceParse:$Force
+        Write-Output ($res | ConvertTo-Json -Depth 10)
+    }
 }

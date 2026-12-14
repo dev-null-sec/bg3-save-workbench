@@ -1,4 +1,4 @@
-name: Validate Data & Manifest
+name: Validate Data, Manifest & C# Build
 
 on:
   push:
@@ -82,10 +82,23 @@ jobs:
           if (-not ($csRaw.Contains('QuestUnlockedSteps') -and $csRaw.Contains('["steps"]'))) {
             throw 'SaveAnalyzer.cs missing QuestUnlockedSteps / steps handling'
           }
+          if ($csRaw -notmatch '\["schemaVersion"\]\s*=\s*(\d+)') {
+            throw 'SaveAnalyzer.cs missing schemaVersion assignment'
+          }
+          $csSchema = [int]$Matches[1]
+
+          $psRaw = Get-Content 'bin/parse_save.ps1' -Raw -Encoding UTF8
+          if ($psRaw -notmatch '\$cachedObj\.schemaVersion\s*-ge\s*(\d+)') {
+            throw 'bin/parse_save.ps1 missing cached schemaVersion check'
+          }
+          $psSchema = [int]$Matches[1]
+          if ($psSchema -gt $csSchema) {
+            throw "schemaVersion mismatch: parse_save.ps1 expects >= $psSchema while SaveAnalyzer.cs writes $csSchema"
+          }
 
           $srvRaw = Get-Content 'bin/server.ps1' -Raw -Encoding UTF8
-          if ($srvRaw.Contains('Access-Control-Allow-Origin", "*"') -or -not ($srvRaw.Contains('Resolve-AllowedSavePath') -and $srvRaw.Contains('Test-LocalOriginAllowed'))) {
-            throw 'bin/server.ps1 security guard check failed'
+          if ($srvRaw.Contains('Access-Control-Allow-Origin", "*"') -or $srvRaw.Contains('Invoke-Expression $funcOnly') -or -not ($srvRaw.Contains('Resolve-AllowedSavePath') -and $srvRaw.Contains('Test-LocalOriginAllowed') -and $srvRaw.Contains('Write-Utf8Atomic'))) {
+            throw 'bin/server.ps1 security/loader/atomic-write guard check failed'
           }
 
           foreach ($f in $ver.files) {
@@ -105,4 +118,102 @@ jobs:
             if ($len -ne $f.size) { throw "Size mismatch $($f.path): $len vs $($f.size)" }
             if ($sha -ne $f.sha256) { throw "SHA mismatch $($f.path): $sha vs $($f.sha256)" }
           }
-          Write-Host "CI Validation OK: version=$targetVer, catalog=$($catalog.Count) items, $($ver.files.Count) files verified."
+          Write-Host "Manifest & Guard Validation OK: version=$targetVer, catalog=$($catalog.Count) items, $($ver.files.Count) files verified."
+
+      - name: JS syntax, 27-point-buy invariant, and EN i18n checks
+        run: |
+          node -e '
+            const fs = require("fs"), vm = require("vm");
+            const mech = fs.readFileSync("data/mechanics_db.js", "utf8");
+            const sb = { window: {} };
+            vm.runInNewContext(mech, sb);
+            if (!sb.window.__BG3_MECHANICS_DB__ || !sb.window.__BG3_MECHANICS_DB__.FX_GLOSSARY) throw new Error("mechanics_db invalid");
+
+            const html = fs.readFileSync("index.html", "utf8");
+            const lines = html.split("\n");
+            const s = lines.findIndex((l, i) => i > 4000 && l.includes("<script>"));
+            const e = lines.findLastIndex(l => l.includes("</script>"));
+            new vm.Script(lines.slice(s + 1, e).join("\n"));
+
+            const costTbl = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 };
+            function minPbCost(vals) {
+              let best = 999;
+              for (let p2 = 0; p2 < 6; p2++) {
+                for (let p1 = 0; p1 < 6; p1++) {
+                  if (p2 === p1) continue;
+                  let ok = true, sum = 0;
+                  for (let i = 0; i < 6; i++) {
+                    const b = vals[i] - (i === p2 ? 2 : (i === p1 ? 1 : 0));
+                    if (b < 8 || b > 15 || costTbl[b] === undefined) { ok = false; break; }
+                    sum += costTbl[b];
+                  }
+                  if (ok && sum < best) best = sum;
+                }
+              }
+              return best;
+            }
+            function parseStats(str) {
+              const keys = [/(?:力|STR)\s*(\d+)/i, /(?:敏|DEX)\s*(\d+)/i, /(?:体|CON)\s*(\d+)/i, /(?:智|INT)\s*(\d+)/i, /(?:感|WIS)\s*(\d+)/i, /(?:魅|CHA)\s*(\d+)/i];
+              return keys.map(re => {
+                const m = String(str || "").match(re);
+                return m ? Number(m[1]) : 8;
+              });
+            }
+
+            const builds = JSON.parse(fs.readFileSync("data/builds_db.json", "utf8")).builds || [];
+            const i18n = JSON.parse(fs.readFileSync("data/i18n_en.json", "utf8"));
+            const enBuilds = (i18n.builds && i18n.builds.builds) || {};
+            if (builds.length < 24) throw new Error("Expected >= 24 builds");
+            for (const b of builds) {
+              const cost = minPbCost(parseStats(b.abilityStats));
+              if (cost !== 27) throw new Error(`ZH ${b.id} abilityStats cost=${cost} (${b.abilityStats})`);
+              const eb = enBuilds[b.id];
+              if (!eb) throw new Error(`Missing EN build ${b.id}`);
+              const eCost = minPbCost(parseStats(eb.abilityStats));
+              if (eCost !== 27) throw new Error(`EN ${b.id} abilityStats cost=${eCost} (${eb.abilityStats})`);
+              if (!Array.isArray(b.buildGuide?.levelSteps) || b.buildGuide.levelSteps.length !== 12) throw new Error(`ZH ${b.id} levelSteps != 12`);
+              if (!Array.isArray(eb.buildGuide?.levelSteps) || eb.buildGuide.levelSteps.length !== 12) throw new Error(`EN ${b.id} levelSteps != 12`);
+            }
+
+            function findCjk(o, p = "") {
+              let out = [];
+              if (typeof o === "string") {
+                if (/[\u4e00-\u9fff]/.test(o) && !p.startsWith("brand.zh") && p !== "ui.switchLangTitle") out.push(p);
+              } else if (Array.isArray(o)) o.forEach((v, i) => out.push(...findCjk(v, `${p}[${i}]`)));
+              else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) out.push(...findCjk(v, p ? `${p}.${k}` : k));
+              return out;
+            }
+            const leaks = findCjk(i18n);
+            if (leaks.length > 0) throw new Error("CJK leak in i18n_en.json: " + leaks.join(", "));
+            console.log(`Node invariants OK: ${builds.length} ZH/EN builds at strict 27/27 point-buy, 0 CJK leaks.`);
+          '
+
+  build-csharp:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build Bg3SaveCore & Bg3SaveTool
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          dotnet build bin/Bg3SaveCore/Bg3SaveCore.csproj -c Release -o "${{ runner.temp }}/core-out" --no-restore --no-incremental
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build bin/Bg3SaveTool.src/Bg3SaveTool.csproj -c Release -o "${{ runner.temp }}/tool-out" --no-restore --no-incremental
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Server SelfTest & Save Scanner Smoke Test
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          powershell -NoProfile -ExecutionPolicy Bypass -File bin/server.ps1 -SelfTest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $savesJson = powershell -NoProfile -ExecutionPolicy Bypass -File bin/parse_save.ps1 -ListSaves
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Write-Host "Windows PowerShell 5.1 server & parser smoke test OK."

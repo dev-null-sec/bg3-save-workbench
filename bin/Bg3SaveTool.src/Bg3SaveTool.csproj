@@ -20,17 +20,8 @@
     <Reference Include="K4os.Hash.xxHash">
       <HintPath>$(MSBuildThisFileDirectory)..\K4os.Hash.xxHash.dll</HintPath>
     </Reference>
-    <Reference Include="LZ4">
-      <HintPath>$(MSBuildThisFileDirectory)..\LZ4.dll</HintPath>
-    </Reference>
-    <Reference Include="LZ4pn">
-      <HintPath>$(MSBuildThisFileDirectory)..\LZ4pn.dll</HintPath>
-    </Reference>
     <Reference Include="Newtonsoft.Json">
       <HintPath>$(MSBuildThisFileDirectory)..\Newtonsoft.Json.dll</HintPath>
-    </Reference>
-    <Reference Include="SharpCompress">
-      <HintPath>$(MSBuildThisFileDirectory)..\SharpCompress.dll</HintPath>
     </Reference>
     <Reference Include="System.IO.Hashing">
       <HintPath>$(MSBuildThisFileDirectory)..\System.IO.Hashing.dll</HintPath>

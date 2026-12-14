@@ -1,26 +1,32 @@
 {
-    "version":  "3.0.8",
-    "tag":  "v3.0.8",
+    "version":  "3.0.9",
+    "tag":  "v3.0.9",
     "releasedAt":  "2026-12-14",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "本地服务安全加固、解析脚本瘦身与静态样式数据拆离",
-    "titleEn":  "Local Server Hardening, Parser Cleanup, and Static Asset Extraction",
+    "title":  "修复本地存档缓存失效 Bug、写配置原子替换与 CI 编译测试",
+    "titleEn":  "Save Cache Fix, Atomic Config Writes, and CI Build/Invariant Checks",
     "highlights":  [
-                       "本地服务安全加固：本地读档与存档对比接口统一校验存档目录白名单，并拦截第三方网页对本机工具数据的跨站读写。",
-                       "精简本地解析脚本：移除已全面由内置解析引擎接管的 2,100 余行历史兼容旧代码，避免双份维护口径不一致。",
-                       "静态样式与百科数据拆分：将样式表与原版机制/答疑词库拆分至独立的样式与数据脚本文件，页面主文件缩减约 23%，仍支持双击本地直开与在线增量更新。",
-                       "接入仓库自动校验流程：每次推送或合并请求自动校验全套词库镜像、文件完整性签名与安全守卫。"
+                       "修复 Windows 本地读档缓存版本条件错位 Bug：解析脚本之前要求缓存版本号 ≥ 26，但内置引擎产出为 25，导致每次读档与存档对比都在穿透缓存重扫 .lsv；对齐后已解析存档切换恢复毫秒级缓存命中。",
+                       "加固本地配置写入与脚本加载：个人标签与档案保存改用临时文件原子替换（避免异常中断写坏 JSON），本地服务改为原生脚本加载而不再使用字符串截断拼接。",
+                       "清理工程引用与多余调试产物：移除 C# 工程中 3 个不存在的幽灵 DLL 引用并删除废弃的 .il 调试文件；CI 流水线新增源码编译校验与 24 套中英文 BD 27 点购点自动检查。"
                    ],
     "highlightsEn":  [
-                         "Hardened local server safety: enforced the save-directory allowlist on all local parse/diff endpoints and blocked cross-site browser access to local workbench data.",
-                         "Removed ~2,100 lines of obsolete legacy fallback parsing code now fully replaced by the compiled save engine.",
-                         "Extracted static styles and mechanics/FAQ reference data into standalone vendor/data files, shrinking index.html by ~23% without breaking offline file:// opening or incremental updates.",
-                         "Added an automated repository validation workflow covering all 8 data mirrors, manifest checksums, line endings, and regression guards."
+                         "Fixed a Windows local cache-miss bug where parse_save.ps1 required cached schemaVersion \u003e= 26 while the save engine emits 25—restoring instant cache hits when switching or diffing already-parsed saves.",
+                         "Hardened local config persistence and script loading: user tags and profile writes now use atomic temp-file replacement, and server.ps1 dot-sources parse_save.ps1 cleanly instead of string-slicing with Invoke-Expression.",
+                         "Cleaned up C# project files (removed 3 dangling DLL references and stale Bg3SaveTool.il) and expanded CI to run dotnet build, PowerShell 5.1 SelfTest, JS syntax checks, and 27-point-buy invariants across all 24 ZH/EN builds."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.0.8",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.0.8/bg3-save-workbench-v3.0.8-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.0.9",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.0.9/bg3-save-workbench-v3.0.9-win.zip",
     "history":  [
+                    {
+                        "version":  "3.0.9",
+                        "date":  "2026-12-14",
+                        "title":  "修复本地存档缓存失效 Bug、写配置原子替换与 CI 编译测试",
+                        "titleEn":  "Save Cache Fix, Atomic Config Writes, and CI Build/Invariant Checks",
+                        "summary":  "修复 schemaVersion 缓存错位导致的重复全量解析，改用原生点源加载与原子写盘，并接入 C# 编译及 27 点购点 CI 检查。",
+                        "summaryEn":  "Fixed schemaVersion 25 vs 26 disk-cache miss, switched to native dot-sourcing and atomic JSON writes, cleaned dangling C# refs, and added dotnet build + 27-point-buy CI gates."
+                    },
                     {
                         "version":  "3.0.8",
                         "date":  "2026-12-14",
@@ -554,17 +560,17 @@
                   {
                       "path":  "index.html",
                       "size":  853183,
-                      "sha256":  "1363c6316e841ceeee8e84c37296315433c2fe256d49770a03b40a9b7da91e6b"
+                      "sha256":  "c7162cda2df591baccbf509026d575ad8d0297228f236997ea43b33c6b00969d"
                   },
                   {
                       "path":  "README.md",
                       "size":  20862,
-                      "sha256":  "b20c89ac9b59ddf8046c7037a52e720fcfcce89f7e68bfedaed6392a596b958e"
+                      "sha256":  "400deb4e8f20bfcfeec17bc5584ce8e587852742738be976299313ba79ad8a94"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  19641,
-                      "sha256":  "99be3d222566a07bc26df12773e31ca300df63cf7d3e5dbdfd116cd70081890a"
+                      "sha256":  "f9c65cb98b82c8359ccd9c8de0a6a9f1826af2d7cff3a8c521b3544ef735af09"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -588,13 +594,13 @@
                   },
                   {
                       "path":  "bin/parse_save.ps1",
-                      "size":  7512,
-                      "sha256":  "87b991a5e9ef7e229406526c8b7d90d9254ccb38303d192d2369e79f66a05f3d"
+                      "size":  7694,
+                      "sha256":  "71d8febec2f0e9b56d7851104315e78dcadb83f2f10006ed3095113cb2067e82"
                   },
                   {
                       "path":  "bin/server.ps1",
-                      "size":  61478,
-                      "sha256":  "7b7421df8c00786fe390bd92b3bd707e7304731e8cf25a43a38d7407a8794661"
+                      "size":  61560,
+                      "sha256":  "1f63f729e1162d27de7a3eb5b5e0c49df00297307442a35a4fb83d2f51b0633a"
                   },
                   {
                       "path":  "data/achievements.js",
