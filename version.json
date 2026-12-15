@@ -1,6 +1,6 @@
 {
-    "version":  "3.4.0",
-    "tag":  "v3.4.0",
+    "version":  "3.3.1",
+    "tag":  "v3.3.1",
     "releasedAt":  "2026-12-16",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
@@ -16,11 +16,11 @@
                          "Streamlined copy across Header and all tabs: hides the redundant subtitle once a save is loaded, tightens local-save and act summary notices, and removes repetitive catalog, merchant, quest, and mechanics filler banners.",
                          "Cleaned up BD Planner text density: removed redundant top header paragraphs and repeated permanent-bonus explanations (keeping detailed rules in the ? guide modal) while shortening quick preset and conflict status bars."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.4.0",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.4.0/bg3-save-workbench-v3.4.0-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.3.1",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.3.1/bg3-save-workbench-v3.3.1-win.zip",
     "history":  [
                     {
-                        "version":  "3.4.0",
+                        "version":  "3.3.1",
                         "date":  "2026-12-16",
                         "title":  "全站字号比例放大与全局文案精简",
                         "titleEn":  "Larger UI Typography Scale \u0026 Streamlined Copy Across All Tabs",
@@ -592,17 +592,17 @@
                   {
                       "path":  "index.html",
                       "size":  907876,
-                      "sha256":  "c80d69b057f5505d85851e68ab8200bf6bea94a7e01159d2afabf302831c3f29"
+                      "sha256":  "aece6851f22cc08b5a553f3b1c55af0a6aa022b8bcdd641bd167a582555dbfe3"
                   },
                   {
                       "path":  "README.md",
                       "size":  20862,
-                      "sha256":  "51df99d14326ccaa45fdaa72916d8826d4e484206f7bfb2d0a25071c8f45bd6c"
+                      "sha256":  "fc9442819455606ead43c87a842f2a7745d5831467ce4b4c25ea3e2f293e35b9"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  19641,
-                      "sha256":  "144c496c4164129eaf35c354d02359d914cab73860d25906e2c425cb0082701c"
+                      "sha256":  "8b9e7a3b2ca472b43fb16c8e34098522d6b6a2d85ddfe4be6ec1aaf863750acc"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
