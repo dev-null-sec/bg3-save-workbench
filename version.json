@@ -4,17 +4,15 @@
     "releasedAt":  "2026-12-16",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "修复英文机制速查中文残留与更新文档及操作演示",
-    "titleEn":  "Fix English Mechanics Compendium Leaks \u0026 Refresh README Demos",
+    "title":  "修复英文界面「机制速查」中文残留",
+    "titleEn":  "Fix Chinese Text Leaks in English Mechanics Compendium",
     "highlights":  [
-                       "修复英文界面「机制速查」弹窗的多处中文残留：移除英文模式下词条副标题、控制与元素状态对照表、俗称别名中的中文显示，并补全 18 条「Common gear」示例装备的英文原名映射。",
-                       "按当前版本实际界面重录全部中英文实拍截图，并新增 3 组 24 fps 鼠标引导与关键点位聚焦缩放操作演示动图。",
-                       "重排中英文 README 介绍文档，围绕玩家实际查漏、地图定位、长休与配装对照流程精简说明文案。"
+                       "清理英文版「机制速查」弹窗的中文残留：切换至 English 界面后，词条副标题、控制与元素状态对照表、俗称别名及 18 条常见装备出处已全部改为纯英文显示，5 个分栏与搜索结果均不再混出中文。",
+                       "中文界面保留原有的双语词条对照与别名提示不变。"
                    ],
     "highlightsEn":  [
-                         "Fixed remaining Chinese text leaks inside the English BG3 Mechanics \u0026 Status Compendium modal across all five tabs and search results, including term subtitles, status tables, alias notes, and English gear names for all 18 Common gear examples.",
-                         "Updated all bilingual UI screenshots to the current layout and added 3 cursor-guided 24 fps walkthrough GIF demos.",
-                         "Rewrote both Chinese and English READMEs around practical player workflows instead of technical internals."
+                         "Removed remaining Chinese text across all 5 tabs and search in the English BG3 Mechanics \u0026 Status Compendium modal, including term subtitles, status comparison tables, alias notes, and all 18 Common gear examples.",
+                         "The Chinese interface keeps its existing bilingual term hints unchanged."
                      ],
     "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.3.2",
     "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.3.2/bg3-save-workbench-v3.3.2-win.zip",
@@ -22,10 +20,10 @@
                     {
                         "version":  "3.3.2",
                         "date":  "2026-12-16",
-                        "title":  "修复英文机制速查中文残留与更新文档及操作演示",
-                        "titleEn":  "Fix English Mechanics Compendium Leaks \u0026 Refresh README Demos",
-                        "summary":  "修复英文「机制速查」弹窗多处中文残留，更新中英文界面截图、操作演示动图与玩家向 README 说明。",
-                        "summaryEn":  "Fixed Chinese text leaks in the English Mechanics Compendium and refreshed bilingual screenshots, GIF demos, and README guides."
+                        "title":  "修复英文界面「机制速查」中文残留",
+                        "titleEn":  "Fix Chinese Text Leaks in English Mechanics Compendium",
+                        "summary":  "清理英文版「机制速查」弹窗全部 5 个分栏及搜索中的中文残留，补全 18 条常见装备英文原名。",
+                        "summaryEn":  "Cleaned up remaining Chinese text across all 5 tabs and search in the English Mechanics Compendium."
                     },
                     {
                         "version":  "3.3.1",
