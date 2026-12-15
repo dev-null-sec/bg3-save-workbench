@@ -39,18 +39,18 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=3.3.0"></script>
-  <script src="data/guide_checklist.js?v=3.3.0"></script>
-  <script src="data/builds_db.js?v=3.3.0"></script>
-  <script src="data/quest_guides.js?v=3.3.0"></script>
-  <script src="data/achievements.js?v=3.3.0"></script>
-  <script src="data/maps_meta.js?v=3.3.0"></script>
-  <script src="data/story_romance.js?v=3.3.0"></script>
-  <script src="data/i18n_en.js?v=3.3.0"></script>
-  <script src="data/mechanics_db.js?v=3.3.0"></script>
-  <script src="data/workbench_core.js?v=3.3.0"></script>
-  <script src="data/version.js?v=3.3.0"></script>
-  <script src="data/demo_snapshot.js?v=3.3.0"></script>
+  <script src="data/catalog.js?v=3.4.0"></script>
+  <script src="data/guide_checklist.js?v=3.4.0"></script>
+  <script src="data/builds_db.js?v=3.4.0"></script>
+  <script src="data/quest_guides.js?v=3.4.0"></script>
+  <script src="data/achievements.js?v=3.4.0"></script>
+  <script src="data/maps_meta.js?v=3.4.0"></script>
+  <script src="data/story_romance.js?v=3.4.0"></script>
+  <script src="data/i18n_en.js?v=3.4.0"></script>
+  <script src="data/mechanics_db.js?v=3.4.0"></script>
+  <script src="data/workbench_core.js?v=3.4.0"></script>
+  <script src="data/version.js?v=3.4.0"></script>
+  <script src="data/demo_snapshot.js?v=3.4.0"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -65,7 +65,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="vendor/workbench.css?v=3.3.0" />
+  <link rel="stylesheet" href="vendor/workbench.css?v=3.4.0" />
 </head>
 <body translate="no" class="notranslate">
 <div id="app" v-cloak translate="no" class="notranslate"></div>
@@ -91,7 +91,7 @@
               {{ lang === 'en' ? '🔔 Update v' : '🔔 新版 v' }}{{ updateState.remoteVersion }}
             </button>
           </h1>
-          <n-text depth="3" class="wb-brand-sub" style="font-size:12.5px;">{{ subHeaderText }}</n-text>
+          <n-text v-if="!currentSave && subHeaderText" depth="3" class="wb-brand-sub">{{ subHeaderText }}</n-text>
         </div>
         <div class="wb-header-utils">
           <button
@@ -377,7 +377,7 @@
     </div>
     <div v-else-if="showWhatsNewBanner" class="update-banner">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
-        <strong>{{ t('whatsNewTitle', '📢 v{ver} 更新公告', { ver: localVersion }) }}</strong>
+        <strong>{{ t('whatsNewTitle', 'v{ver}', { ver: localVersion }) }}</strong>
         <span style="color:var(--tx-gold);">{{ (lang === 'en' && localVersionMeta && localVersionMeta.titleEn) ? localVersionMeta.titleEn : (localVersionMeta && localVersionMeta.title ? localVersionMeta.title : t('updateBannerText', '成就防漏独立 Tab、地狱铁全坐标与在线更新已上线')) }}</span>
       </div>
       <n-space :size="6" align="center">
@@ -485,13 +485,13 @@
                   <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
                     <span style="flex:1;min-width:220px;">
                       <template v-if="isLocalBrowserSave">
-                        <span v-html="t('overviewHeroWasmRich', '✅ 已在浏览器内直读你的本机 <code>.lsv</code> 存档（全程纯本地计算，文件从未离开你的设备）。随时可点击顶部<b>「导入 .lsv 存档」</b>或直接把新存档拖进页面刷新体检。')"></span>
+                        <span v-html="t('overviewHeroWasmRich', '✅ 纯本地直读 <code>.lsv</code>（文件不上传），拖入新存档可随时刷新')"></span>
                       </template>
                       <template v-else-if="isDemoMode">
-                        <span v-html="t('overviewHeroDemoRich', '当前为 <b>在线示例荣誉存档</b>。Mac / Linux / Steam Deck / Windows 玩家均可直接点击顶部<b>「导入 .lsv 存档」</b>或把本地 <code>.lsv</code> 文件拖进页面立即体检你的进度（纯本地计算不上传）；亦可切到纯空白图鉴手动规划。')"></span>
+                        <span v-html="t('overviewHeroDemoRich', '当前为<b>在线示例荣誉档</b> · 点击或拖入本地 <code>.lsv</code> 即可查自己进度（纯本地计算不上传）')"></span>
                       </template>
                       <template v-else>
-                        <span v-html="t('overviewHeroStaticRich', '当前为离线快照模式。Mac / Linux / Windows 玩家均可直接拖入 <code>.lsv</code> 存档文件进行本地体检，或运行 Windows 版 <b>启动存档工作台.bat</b> 自动同步全部存档。')"></span>
+                        <span v-html="t('overviewHeroStaticRich', '离线快照模式 · 可拖入 <code>.lsv</code> 本地体检，或运行 <b>启动存档工作台.bat</b> 自动同步全部存档')"></span>
                       </template>
                     </span>
                     <n-button size="tiny" secondary @click="showSavePathHelper = !showSavePathHelper">
@@ -511,9 +511,9 @@
                   </div>
                 </n-alert>
                 <div style="margin-top:8px;padding:6px 10px;border-radius:6px;background:var(--bg-deep);border:1px solid var(--bd-soft);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-                  <span style="font-size:11.5px;color:var(--tx-sub);">
-                    <template v-if="isLive"><span>{{ t('overviewBackupLiveRich', '💾 本地自动保存已开启：手动勾选、成就打卡、BD 配装与防剧透设置将自动同步到本地文件（清浏览器缓存不会丢失）') }}</span></template>
-                    <template v-else>{{ t('overviewBackupStaticRich', '⚠️ 当前个人勾选与 BD 仅暂存于浏览器缓存（跨设备或清理浏览器前建议导出备份）') }}</template>
+                  <span style="font-size:12.5px;color:var(--tx-sub);">
+                    <template v-if="isLive"><span>{{ t('overviewBackupLiveRich', '💾 本地自动保存已开启（防清缓存丢失）') }}</span></template>
+                    <template v-else>{{ t('overviewBackupStaticRich', '⚠️ 当前进度仅存浏览器缓存，清理前建议导出备份') }}</template>
                   </span>
                   <n-space :size="6">
                     <n-button size="tiny" secondary @click="exportAllUserBackupJson">{{ t('exportBackupBtn', '💾 导出全部备份') }}</n-button>
@@ -527,7 +527,6 @@
           <!-- Act Progress -->
           <n-card size="small" style="margin-bottom: 14px;">
             <template #header>{{ t('actOverviewTitle', '分幕核心 & 全图鉴收集总览') }}</template>
-            <template #header-extra><n-text depth="3" style="font-size:12px;">{{ t('actOverviewHint', '点击任意一幕直接跳转查漏（全图鉴 {total} 件 / 核心 {core} 件）', { total: overviewStats.total, core: overviewStats.coreTotal }) }}</n-text></template>
             <n-grid :x-gap="10" :y-gap="10" cols="1 s:2 m:5" responsive="screen">
               <n-gi v-for="act in actSummaryList" :key="act.name">
                 <n-card size="small" class="act-summary-card" @click="jumpToAct(act.name)">
@@ -536,7 +535,7 @@
                     <n-tag type="warning" size="tiny" :bordered="false" class="tabular">{{ t('actCoreBadge', '核心 {owned}/{total}', { owned: act.coreOwned, total: act.coreTotal }) }}</n-tag>
                   </n-space>
                   <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <n-text depth="3" style="font-size:12px;" class="tabular">{{ t('actOwnedBadge', '全装备已拿 {owned} / {total}', { owned: act.owned, total: act.total }) }}</n-text>
+                    <n-text depth="3" style="font-size:12.5px;" class="tabular">{{ t('actOwnedBadge', '已拿 {owned} / {total}', { owned: act.owned, total: act.total }) }}</n-text>
                     <span class="act-jump-hint">{{ t('actJumpHint', '查漏 →') }}</span>
                   </div>
                   <n-progress
@@ -555,8 +554,8 @@
 
           <!-- Party Grid & Deep Inspection -->
           <n-card size="small" style="margin-bottom: 14px;">
-            <template #header>{{ t('partyInspectTitle', '当前出战小队体检 · Buff / 灵药 / 蝌蚪与营地同行') }}</template>
-            <template #header-extra><n-text depth="3" style="font-size:12px;">{{ t('partyInspectSub', '点击任意穿戴格子查详情 · 未穿戴装备请至「装备与旅人箱汇总」') }}</n-text></template>
+            <template #header>{{ t('partyInspectTitle', '出战小队实况') }}</template>
+            <template #header-extra><n-text depth="3" style="font-size:12.5px;">{{ t('partyInspectSub', '点击装备查看详情') }}</n-text></template>
 
             <n-space v-if="currentSave.partyInspection || (currentSave.campCompanions && currentSave.campCompanions.length)" :size="[8,6]" wrap style="margin-bottom:12px;padding:8px 10px;background:var(--bg-inset);border-radius:6px;border:1px solid var(--bd-soft);">
               <n-tag size="small" type="info" :bordered="false">
@@ -581,11 +580,11 @@
               <div v-for="p in playableParty" :key="p.name">
                 <n-card size="small" class="party-card">
                   <n-space justify="space-between" align="center" style="margin-bottom:4px;">
-                    <strong style="font-size:14.5px;color:var(--tx-title);">{{ LOwner(p.name, p.nameEn) }}</strong>
+                    <strong style="font-size:15.5px;color:var(--tx-title);">{{ LOwner(p.name, p.nameEn) }}</strong>
                     <n-tag type="info" size="small" :bordered="false" class="tabular">Lv.{{ p.level }}</n-tag>
                   </n-space>
-                  <div style="font-size:12px;color:var(--tx-gold);font-weight:600;margin-bottom:4px;">{{ LClassCombo(p.classes, p.classesEn) }}</div>
-                  <div style="font-size:11.5px;color:var(--tx-muted);margin-bottom:6px;" class="tabular">{{ getXpLabel(p) }}</div>
+                  <div style="font-size:13px;color:var(--tx-gold);font-weight:600;margin-bottom:4px;">{{ LClassCombo(p.classes, p.classesEn) }}</div>
+                  <div style="font-size:12.5px;color:var(--tx-muted);margin-bottom:6px;" class="tabular">{{ getXpLabel(p) }}</div>
                   <n-progress
                     type="line"
                     :percentage="getXpPercent(p)"
@@ -738,22 +737,19 @@
 
         <n-card size="small" style="margin-bottom: 12px;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
-            <div>
-              <strong style="font-size:15px;color:var(--tx-title);">{{ t('catHeroTitle', '全游戏装备图鉴 · 阶段地区查漏与自定义标注') }}</strong>
-              <div v-if="catalogViewMode === 'vendor'" style="font-size:12.5px;color:var(--tx-muted);margin-top:2px;" class="tabular">
-                {{ t('catCountVendors', '当前筛选 {vendors} 位商人共 {total} 件商品（含 {core} 件核心必拿 · 已持有/手动标记 {owned} 件）', { vendors: vendorGroups.length, total: vendorStats.total, core: vendorStats.coreTotal, owned: vendorStats.ownedTotal }) }}
-              </div>
-              <div v-else-if="catalogViewMode === 'grid'" style="font-size:12.5px;color:var(--tx-muted);margin-top:2px;" class="tabular">
-                {{ t('catCountGrid', '当前筛选 {total} 件装备（含 {core} 件核心必拿 · 已持有/手动标记 {owned} 件）· 点击卡片看详情', { total: filteredStats.uniqueCount, core: filteredStats.coreTotal, owned: filteredStats.ownedTotal }) }}
-              </div>
-              <div v-else style="font-size:12.5px;color:var(--tx-muted);margin-top:2px;" class="tabular">
-                <template v-if="filteredCatalog.length > filteredStats.uniqueCount">
-                  {{ t('catCountItemsAlt', '当前筛选 {total} 件装备 · {entries} 条途径展示（含 {core} 件核心必拿 · 已持有/手动标记 {owned} 件）', { total: filteredStats.uniqueCount, entries: filteredCatalog.length, core: filteredStats.coreTotal, owned: filteredStats.ownedTotal }) }}
-                </template>
-                <template v-else>
-                  {{ t('catCountItems', '当前筛选 {total} 件装备（含 {core} 件核心必拿 · 已持有/手动标记 {owned} 件）', { total: filteredStats.uniqueCount, core: filteredStats.coreTotal, owned: filteredStats.ownedTotal }) }}
-                </template>
-              </div>
+            <div style="font-size:13.5px;color:var(--tx-sub);font-weight:600;" class="tabular">
+              <template v-if="catalogViewMode === 'vendor'">
+                {{ t('catCountVendors', '{vendors} 位商人 · 共 {total} 件（核心 {core} · 已拿 {owned} · 标价为底价）', { vendors: vendorGroups.length, total: vendorStats.total, core: vendorStats.coreTotal, owned: vendorStats.ownedTotal }) }}
+              </template>
+              <template v-else-if="catalogViewMode === 'grid'">
+                {{ t('catCountGrid', '筛选 {total} 件（核心 {core} · 已拿 {owned}）· 点击卡片看详情', { total: filteredStats.uniqueCount, core: filteredStats.coreTotal, owned: filteredStats.ownedTotal }) }}
+              </template>
+              <template v-else-if="filteredCatalog.length > filteredStats.uniqueCount">
+                {{ t('catCountItemsAlt', '筛选 {total} 件 · {entries} 条途径（核心 {core} · 已拿 {owned}）', { total: filteredStats.uniqueCount, entries: filteredCatalog.length, core: filteredStats.coreTotal, owned: filteredStats.ownedTotal }) }}
+              </template>
+              <template v-else>
+                {{ t('catCountItems', '筛选 {total} 件（核心 {core} · 已拿 {owned}）', { total: filteredStats.uniqueCount, core: filteredStats.coreTotal, owned: filteredStats.ownedTotal }) }}
+              </template>
             </div>
             <n-space :size="8" wrap align="center">
               <n-radio-group v-model:value="catalogViewMode" size="small" @update:value="onCatalogViewModeChange">
@@ -951,12 +947,12 @@
                       <div class="item-card-body">
                         <div class="meta-row" style="margin-bottom:0;">
                           <span class="meta-k meta-k-src">{{ t('metaSource', '出处') }}</span>
-                          <span style="color:var(--tx-body);font-size:12.5px;">{{ LItemMeta(it).source || t('metaSourceMissing', '暂未标明具体点位（点击下方编辑补充）') }}</span>
+                          <span style="color:var(--tx-body);font-size:13.5px;">{{ LItemMeta(it).source || t('metaSourceMissing', '暂未标明具体点位（点击下方编辑补充）') }}</span>
                           <coord-badge kind="item" :item-id="it.id" :coords="it.coords" :title="LItemName(it)" :act="it.act" :source="LItemMeta(it).source" />
                         </div>
                         <div v-if="LItemMeta(it).effect" class="meta-row" style="margin-bottom:0;">
                           <span class="meta-k meta-k-fx">{{ t('metaEffect', '词条') }}</span>
-                          <span style="color:var(--tx-body);font-size:12.5px;" v-html="formatEffectHtml(LItemMeta(it).effect)"></span>
+                          <span style="color:var(--tx-body);font-size:13.5px;" v-html="formatEffectHtml(LItemMeta(it).effect)"></span>
                         </div>
                         <div v-if="it.spells && it.spells.length > 0" class="meta-row" style="margin-bottom:0;align-items:center;">
                           <span class="meta-k" style="background:rgba(139,92,246,0.16);color:var(--tx-purple);border:1px solid rgba(167,139,250,0.36);margin-top:0;">{{ t('metaSpell', '法术') }}</span>
@@ -1003,9 +999,6 @@
         <div v-else>
           <n-card v-if="vendorGroups.length === 0" size="large"><n-empty :description="spoilerSafeMode ? t('vendorEmptySpoiler', '🛡 防剧透已开启（当前上限 Act {act}）：后续幕次商人已隐藏，或当前筛选无匹配项', { act: spoilerCapAct }) : t('vendorEmpty', '当前筛选条件下没有匹配的商人售卖装备')" /></n-card>
           <div v-else>
-            <n-alert type="info" size="small" :show-icon="false" style="margin-bottom:10px;">
-              <span v-html="t('vendorBannerRich', '按商人聚合当前阶段共 <strong>{n}</strong> 位主要商人，可结合顶部筛选「尚未入手 (查漏)」+「仅看核心必拿」一键列好入城前血拼清单（价格为底价 gp）。', { n: vendorGroups.length })"></span>
-            </n-alert>
             <div v-for="vg in vendorGroups" :key="vg.vendor" class="region-panel">
               <div class="region-panel-hd" @click="toggleSingleVendor(vg.vendor)">
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -1064,12 +1057,12 @@
                         <div class="item-card-body">
                           <div class="meta-row" style="margin-bottom:0;">
                             <span class="meta-k meta-k-src">{{ t('metaSource', '出处') }}</span>
-                            <span style="color:var(--tx-body);font-size:12.5px;">{{ LItemMeta(it).source }}</span>
+                            <span style="color:var(--tx-body);font-size:13.5px;">{{ LItemMeta(it).source }}</span>
                             <coord-badge kind="item" :item-id="it.id" :coords="it.coords" :title="LItemName(it)" :act="it.act" :source="LItemMeta(it).source" />
                           </div>
                           <div v-if="LItemMeta(it).effect" class="meta-row" style="margin-bottom:0;">
                             <span class="meta-k meta-k-fx">{{ t('metaEffect', '词条') }}</span>
-                            <span style="color:var(--tx-body);font-size:12.5px;" v-html="formatEffectHtml(LItemMeta(it).effect)"></span>
+                            <span style="color:var(--tx-body);font-size:13.5px;" v-html="formatEffectHtml(LItemMeta(it).effect)"></span>
                           </div>
                           <div v-if="it.spells && it.spells.length > 0" class="meta-row" style="margin-bottom:0;align-items:center;">
                             <span class="meta-k" style="background:rgba(139,92,246,0.16);color:var(--tx-purple);border:1px solid rgba(167,139,250,0.36);margin-top:0;">{{ t('metaSpell', '法术') }}</span>
@@ -1150,24 +1143,24 @@
         <!-- Unified Clickable KPI Filter Strip (Acts as Both Dashboard & Tab Switcher) -->
         <div class="quest-kpi-grid">
           <div class="quest-kpi-box" :class="{ active: questFilter === 'urgent' }" @click="questFilter = 'urgent'">
-            <div style="font-size:11.5px;color:var(--tx-red);">{{ t('questKpiUrgent', '⚠️ 绝版紧迫 / 关口必清') }}</div>
-            <div style="font-size:20px;font-weight:800;color:var(--tx-red);margin-top:2px;" class="tabular">{{ questStats.urgent }}</div>
+            <div style="font-size:12.5px;color:var(--tx-red);">{{ t('questKpiUrgent', '⚠️ 绝版紧迫 / 关口必清') }}</div>
+            <div style="font-size:22px;font-weight:800;color:var(--tx-red);margin-top:2px;" class="tabular">{{ questStats.urgent }}</div>
           </div>
           <div class="quest-kpi-box" :class="{ active: questFilter === 'active' }" @click="questFilter = 'active'">
-            <div style="font-size:11.5px;color:var(--tx-blue);">{{ t('questKpiActive', '进行中任务') }}</div>
-            <div style="font-size:20px;font-weight:800;color:var(--tx-blue);margin-top:2px;" class="tabular">{{ questStats.active }}</div>
+            <div style="font-size:12.5px;color:var(--tx-blue);">{{ t('questKpiActive', '进行中任务') }}</div>
+            <div style="font-size:22px;font-weight:800;color:var(--tx-blue);margin-top:2px;" class="tabular">{{ questStats.active }}</div>
           </div>
           <div class="quest-kpi-box" :class="{ active: questFilter === 'missed' }" @click="questFilter = 'missed'">
-            <div style="font-size:11.5px;color:var(--tx-gold-hi);">{{ currentSave ? t('questKpiMissedSave', '未触发高价值支线') : (spoilerSafeMode ? t('questKpiMissedBlank', '已解锁支线攻略库') : t('questKpiMissedAll', '全周目高价值攻略库')) }}</div>
-            <div style="font-size:20px;font-weight:800;color:var(--tx-gold-hi);margin-top:2px;" class="tabular">{{ currentSave ? missedSideQuests.length : visibleQuestGuideTotal }}</div>
+            <div style="font-size:12.5px;color:var(--tx-gold-hi);">{{ currentSave ? t('questKpiMissedSave', '未触发高价值支线') : (spoilerSafeMode ? t('questKpiMissedBlank', '已解锁支线攻略库') : t('questKpiMissedAll', '全周目高价值攻略库')) }}</div>
+            <div style="font-size:22px;font-weight:800;color:var(--tx-gold-hi);margin-top:2px;" class="tabular">{{ currentSave ? missedSideQuests.length : visibleQuestGuideTotal }}</div>
           </div>
           <div class="quest-kpi-box" :class="{ active: questFilter === 'completed' }" @click="questFilter = 'completed'">
-            <div style="font-size:11.5px;color:var(--tx-green);">{{ t('questKpiCompleted', '已完成任务') }}</div>
-            <div style="font-size:20px;font-weight:800;color:var(--tx-green);margin-top:2px;" class="tabular">{{ questStats.completed }}</div>
+            <div style="font-size:12.5px;color:var(--tx-green);">{{ t('questKpiCompleted', '已完成任务') }}</div>
+            <div style="font-size:22px;font-weight:800;color:var(--tx-green);margin-top:2px;" class="tabular">{{ questStats.completed }}</div>
           </div>
           <div class="quest-kpi-box" :class="{ active: questFilter === 'all' }" @click="questFilter = 'all'">
-            <div style="font-size:11.5px;color:var(--tx-sub);">{{ t('questTabAll', '全部任务') }}</div>
-            <div style="font-size:20px;font-weight:800;color:var(--tx-title);margin-top:2px;" class="tabular">{{ questStats.active + questStats.completed }}</div>
+            <div style="font-size:12.5px;color:var(--tx-sub);">{{ t('questTabAll', '全部任务') }}</div>
+            <div style="font-size:22px;font-weight:800;color:var(--tx-title);margin-top:2px;" class="tabular">{{ questStats.active + questStats.completed }}</div>
           </div>
         </div>
 
@@ -1198,13 +1191,8 @@
               </n-button>
             </n-space>
           </div>
-          <div style="font-size:12px;color:var(--tx-muted);">
-            <template v-if="spoilerSafeMode">
-              {{ t('questSpoilerSub', '🛡 防剧透模式已生效（当前解锁 {n} 条 · Act {act}）：已自动遮蔽后续步骤指引、跨幕截止线与避坑剧透（保留游戏内已解锁进度与装备奖励防漏），需要时可点单张任务卡的「查看提示」。', { n: visibleQuestGuideTotal, act: spoilerCapAct }) }}
-            </template>
-            <template v-else>
-              {{ t('questNormalSub', '已内置 {n} 条主支线与同伴攻略（覆盖全部实装任务）及装备奖励关联；仅当前幕临近截止的任务会标红提醒，点击装备芯片可直接跳转图鉴。', { n: (questGuidesDb.guides || []).length }) }}
-            </template>
+          <div v-if="spoilerSafeMode" style="font-size:12.5px;color:var(--tx-muted);">
+            {{ t('questSpoilerSub', '🛡 防剧透中（上限 Act {act} · 已解锁 {n} 条）：已隐藏后续步骤与剧透，单卡可点「查看提示」。', { n: visibleQuestGuideTotal, act: spoilerCapAct }) }}
           </div>
         </n-card>
 
@@ -1382,7 +1370,7 @@
                 <n-tag size="tiny" :type="msPermaStats.done === msPermaStats.total ? 'success' : 'warning'" :bordered="false">{{ t('msKpiPermaBadge', '全周目核心') }}</n-tag>
               </div>
               <div class="ach-kpi-val">{{ msPermaStats.done }} / {{ msPermaStats.total }}</div>
-              <div class="ach-kpi-sub">{{ t('msKpiPermaSub', '头皮 / 瓦罗 / 鱼人 / 觉醒 / 死灵书 / 活力 / 精神屏障 / 雕塑 / 圣所 / 镜子') }}</div>
+              <div class="ach-kpi-sub">{{ t('msKpiPermaSub', '全周目 10 项永久属性与被动') }}</div>
             </div>
 
             <div
@@ -1395,7 +1383,7 @@
                 <n-tag size="tiny" :type="msSpecialStats.done === msSpecialStats.total ? 'success' : 'info'" :bordered="false">{{ t('msKpiSpecialBadge', '光环 / 召唤') }}</n-tag>
               </div>
               <div class="ach-kpi-val">{{ msSpecialStats.done }} / {{ msSpecialStats.total }}</div>
-              <div class="ach-kpi-sub">{{ t('msKpiSpecialSub', '共鸣石 / 离愁魔杖 / 铁烧瓶 / 符文桶 / 召唤我们') }}</div>
+              <div class="ach-kpi-sub">{{ t('msKpiSpecialSub', '共鸣石 / 铁烧瓶 / 符文桶等') }}</div>
             </div>
 
             <div
@@ -1407,7 +1395,7 @@
                 <span class="kpi-hd-icon"><l-icon name="Compass" :size="13" style="color:var(--tx-blue);" />{{ t('msKpiNodesClean', '高价值易漏节点') }}</span>
               </div>
               <div class="ach-kpi-val">{{ msNodeStats.done }} / {{ msNodeStats.total }}</div>
-              <div class="ach-kpi-sub">{{ t('msKpiNodesSub', '自动关联存档任务与核心物品核验') }}</div>
+              <div class="ach-kpi-sub">{{ t('msKpiNodesSub', '任务与核心物品自动核验') }}</div>
             </div>
 
             <div
@@ -1451,13 +1439,10 @@
               <div class="ach-kpi-sub">{{ t('msKpiFatalSub', '维拉基斯许愿 / 符文桶 / 哈勒普 / 君主...') }}</div>
             </div>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:-4px 0 12px;padding:6px 11px;border-radius:7px;background:var(--bg-deep);border:1px solid var(--bd-soft);">
-            <span style="font-size:12px;color:var(--tx-sub);">
-              {{ t('msMechHint', '高地/低地、残响/敏锐/灼热趋同叠层公式、控制对比表与兼职施法属性坑点一览：') }}
-            </span>
-            <n-button size="tiny" type="warning" secondary @click="openMechanicsModal('myths')">
-              <template #icon><l-icon name="BookOpen" :size="13" /></template>
-              {{ t('msMechBtn', '打开原版机制速查 & 7 大误区') }}
+          <div style="display:flex;justify-content:flex-end;margin:-6px 0 10px;">
+            <n-button size="small" type="warning" secondary @click="openMechanicsModal('myths')">
+              <template #icon><l-icon name="BookOpen" :size="14" /></template>
+              {{ t('msMechBtn', '原版机制速查 & 7 大误区') }}
             </n-button>
           </div>
 
@@ -2059,7 +2044,7 @@
           </div>
 
           <n-card size="small" style="margin-bottom: 14px;">
-            <template #header>{{ t('invHeader', '全队装备与旅人箱汇总（魔法与特殊装备）') }}</template>
+            <template #header>{{ t('invHeader', '全队物品明细') }}</template>
             <template #header-extra>
               <n-space :size="6" wrap align="center">
                 <label v-if="invViewMode === 'table'" class="ui-chk" style="margin-right:4px;">
@@ -2199,13 +2184,7 @@
 
         <!-- Control Center -->
         <n-card size="small" style="margin-bottom: 12px;">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;">
-            <div>
-              <strong style="font-size:15px;color:var(--tx-title);">{{ t('bdHeroTitle', '4人自由 BD 配装台 · 模板/自定义构筑 & 存档实时查漏') }}</strong>
-              <div style="font-size:12.5px;color:var(--tx-muted);margin-top:2px;">
-                {{ t('bdHeroSub', '预设流派仅作模板起点：每名队友均可自由微调职业配比、6 维加点、专长与灵药，并直接结合当前存档库存换装。') }}
-              </div>
-            </div>
+          <div style="margin-bottom:10px;">
             <div class="bd-toolbar-wrap">
               <n-radio-group v-model:value="loadoutStage" size="small" class="bd-stage-rg" @update:value="onLoadoutStageChange">
                 <n-radio-button value="Act 1">{{ t('bdStage1', 'Act 1 (1–4级)') }}</n-radio-button>
@@ -2264,8 +2243,8 @@
           <!-- 4 Curated Team Presets -->
           <div style="margin-bottom:8px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px;">
-              <span style="font-size:11.5px;color:var(--tx-muted);">
-                {{ bdPresetsOpen ? t('bdPresetHint', '整队快捷推荐组合（点击一键套用至 4 人 · 也可下方单人自由混搭）：') : t('bdPresetCollapsedHint', '已收起 5 套整队快捷模板，可直接专注于下方 4 人装备槽位') }}
+              <span style="font-size:12.5px;color:var(--tx-muted);">
+                {{ bdPresetsOpen ? t('bdPresetHint', '快捷阵容（一键套用至 4 人）：') : t('bdPresetCollapsedHint', '已收起 5 套快捷阵容') }}
               </span>
               <n-button size="tiny" quaternary @click="toggleBdPresetsOpen">
                 {{ bdPresetsOpen ? t('bdHidePresetsBtn', '收起快捷模板 ▲') : t('bdShowPresetsBtn', '展开 5 套快捷模板 ▾') }}
@@ -2302,8 +2281,7 @@
                 <n-radio-button value="none">{{ t('bdPermaModeNone', '纯裸无增益') }}</n-radio-button>
                 <n-radio-button value="full">{{ t('bdPermaModeFull', '全员满配毕业') }}</n-radio-button>
               </n-radio-group>
-              <span style="font-size:11px;color:var(--tx-muted);">{{ t('bdPermaModeNote', '没分到头皮/活力药时会自动转为 16 偶数起手避免属性浪费') }}</span>
-              <span v-if="currentSave && bdWorkspaceBadgeText" class="ui-pill ui-pill-info" style="font-size:10.5px;">🗂️ {{ bdWorkspaceBadgeText }}</span>
+              <span v-if="currentSave && bdWorkspaceBadgeText" class="ui-pill ui-pill-info" style="font-size:11.5px;">🗂️ {{ bdWorkspaceBadgeText }}</span>
             </div>
             <n-button size="tiny" :type="tierGuideOpen ? 'primary' : 'default'" secondary @click="tierGuideOpen = !tierGuideOpen">
               {{ t('bdTierBtn', '🏆 Patch 8 荣誉强度榜 & 开荒洗点/硬核差异') }} {{ tierGuideOpen ? '▴' : '▾' }}
@@ -2333,10 +2311,10 @@
             </div>
           </n-alert>
           <n-alert v-else-if="loadoutSummary.assigned === 0 && loadoutSummary.savePreviewed > 0" type="info" size="small" :show-icon="false" style="margin-top:4px;">
-            {{ t('bdSavePreviewBanner', '当前按存档实穿展示（{pCount} 人出战 · 已识别 {previewed} / {total} 槽位在身装备）：可在卡片内点「✨ 匹配推荐攻略」对照配装，或点「↩ 转为自定义 BD」记录当前方案。', { pCount: loadoutSummary.partyCount, previewed: loadoutSummary.savePreviewed, total: loadoutSummary.totalSlots }) }}
+            {{ t('bdSavePreviewBanner', '当前按实穿展示（{pCount} 人 · 在身 {previewed}/{total}）：卡片内可点「✨ 匹配攻略」或「↩ 转为自定义 BD」', { pCount: loadoutSummary.partyCount, previewed: loadoutSummary.savePreviewed, total: loadoutSummary.totalSlots }) }}
           </n-alert>
           <n-alert v-else type="success" size="small" :show-icon="false" style="margin-top:4px;">
-            {{ t('bdHealthyBannerDynamic', '✓ 当前 {pCount} 人配装方案无唯一装备撞车冲突（已分配 {assigned} / {total} 槽位 · 存档/手动已拥有 {owned} 件 · 待收集 {missing} 件）。', { pCount: loadoutSummary.partyCount, assigned: loadoutSummary.assigned, total: loadoutSummary.totalSlots, owned: loadoutSummary.owned, missing: loadoutSummary.missingUnique }) }}
+            {{ t('bdHealthyBannerDynamic', '✓ {pCount} 人无唯一装冲突 · 已配 {assigned}/{total} · 已有 {owned} · 待拿 {missing}', { pCount: loadoutSummary.partyCount, assigned: loadoutSummary.assigned, total: loadoutSummary.totalSlots, owned: loadoutSummary.owned, missing: loadoutSummary.missingUnique }) }}
           </n-alert>
         </n-card>
 
@@ -2385,47 +2363,47 @@
               <template v-if="getMemberDisplaySpec(mIdx)">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
                   <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
-                    <span v-if="getMemberDisplaySpec(mIdx).isCustom" class="ui-pill ui-pill-warning" style="font-size:10.5px;">
+                    <span v-if="getMemberDisplaySpec(mIdx).isCustom" class="ui-pill ui-pill-warning" style="font-size:11.5px;">
                       {{ t('bdCustomBadge', '已自定义') }}
                     </span>
                     <span v-else class="ui-pill" :class="getMemberDisplaySpec(mIdx).tier === 'T0' ? 'ui-pill-warning' : (getMemberDisplaySpec(mIdx).tier === 'T1' ? 'ui-pill-info' : 'ui-pill-miss')">
                       {{ getMemberDisplaySpec(mIdx).tier }}
                     </span>
-                    <span v-if="getMemberDisplaySpec(mIdx).classSplit" class="ui-pill ui-pill-slot" style="font-size:10.5px;">
+                    <span v-if="getMemberDisplaySpec(mIdx).classSplit" class="ui-pill ui-pill-slot" style="font-size:11.5px;">
                       {{ getMemberDisplaySpec(mIdx).classSplit }}
                     </span>
-                    <span v-for="pt in getMemberDisplaySpec(mIdx).tags" :key="pt" class="ui-pill ui-pill-done" style="font-size:10.5px;">
+                    <span v-for="pt in getMemberDisplaySpec(mIdx).tags" :key="pt" class="ui-pill ui-pill-done" style="font-size:11.5px;">
                       {{ pt }}
                     </span>
-                    <span v-if="getMemberDisplaySpec(mIdx).tags.length === 0" class="ui-pill ui-pill-miss" style="font-size:10.5px;">
+                    <span v-if="getMemberDisplaySpec(mIdx).tags.length === 0" class="ui-pill ui-pill-miss" style="font-size:11.5px;">
                       {{ t('bdNoPermaTag', '无永久增益') }}
                     </span>
                   </div>
-                  <span style="font-size:11px;color:var(--tx-gold);font-weight:600;">{{ getMemberDisplaySpec(mIdx).startStats }}</span>
+                  <span style="font-size:12.5px;color:var(--tx-gold);font-weight:600;">{{ getMemberDisplaySpec(mIdx).startStats }}</span>
                 </div>
-                <div v-if="getMemberDisplaySpec(mIdx).subDesc" style="font-size:11.5px;color:var(--tx-muted);margin-bottom:5px;line-height:1.45;">
+                <div v-if="getMemberDisplaySpec(mIdx).subDesc" style="font-size:12.5px;color:var(--tx-muted);margin-bottom:5px;line-height:1.5;">
                   {{ getMemberDisplaySpec(mIdx).subDesc }}
                 </div>
-                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:8px;font-size:11px;color:var(--tx-sub);">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:8px;font-size:12.5px;color:var(--tx-sub);">
                   <span v-if="getMemberDisplaySpec(mIdx).feats"><b>{{ t('bdCardFeatsLbl', '专长:') }}</b> {{ getMemberDisplaySpec(mIdx).feats }}</span>
                   <span v-if="getMemberDisplaySpec(mIdx).elixir" style="color:var(--tx-muted);">· {{ LQuickElixir(getMemberDisplaySpec(mIdx).elixir) }}</span>
                   <span v-if="getMemberDisplaySpec(mIdx).effectiveNote" style="color:var(--tx-gold);font-weight:600;">· {{ getMemberDisplaySpec(mIdx).effectiveNote }}</span>
                   <span v-if="getMemberDisplaySpec(mIdx).oddTip" style="color:#f59e0b;font-weight:600;">· ⚠ {{ getMemberDisplaySpec(mIdx).oddTip }}</span>
                 </div>
-                <div v-if="getMemberSaveComparison(mIdx)" style="display:flex;flex-direction:column;gap:5px;padding:7px 9px;margin-bottom:8px;border-radius:6px;background:var(--bg-inset);border:1px solid var(--bd-soft);font-size:11px;">
+                <div v-if="getMemberSaveComparison(mIdx)" style="display:flex;flex-direction:column;gap:6px;padding:8px 10px;margin-bottom:8px;border-radius:6px;background:var(--bg-inset);border:1px solid var(--bd-soft);font-size:12.5px;">
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
                     <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
                       <span
                         v-if="getMemberSaveComparison(mIdx).audit"
                         class="ui-pill"
-                        style="font-size:10.5px;font-weight:700;"
+                        style="font-size:11.5px;font-weight:700;"
                         :class="getMemberSaveComparison(mIdx).audit.overall === 'ok' ? 'ui-pill-done' : (getMemberSaveComparison(mIdx).audit.overall === 'warn' ? 'ui-pill-warning' : '')"
                         :style="getMemberSaveComparison(mIdx).audit.overall === 'bad' ? 'background:rgba(248,113,113,0.2);color:var(--tx-red);border:1px solid rgba(248,113,113,0.45);' : ''"
                       >{{ getMemberSaveComparison(mIdx).audit.verdictText }}</span>
                       <span style="color:var(--tx-title);font-weight:600;">
                         Lv{{ getMemberSaveComparison(mIdx).level }} {{ getMemberSaveComparison(mIdx).classText }}
                       </span>
-                      <span v-for="sb in getMemberSaveComparison(mIdx).statusBadges" :key="sb" class="ui-pill ui-pill-slot" style="font-size:10px;padding:0 5px;">
+                      <span v-for="sb in getMemberSaveComparison(mIdx).statusBadges" :key="sb" class="ui-pill ui-pill-slot" style="font-size:11px;padding:1px 6px;">
                         {{ sb }}
                       </span>
                     </div>
@@ -2449,7 +2427,7 @@
                       v-for="c in getMemberSaveComparison(mIdx).audit.cells"
                       :key="c.key"
                       :title="c.hint"
-                      style="display:inline-flex;align-items:center;gap:2px;padding:1px 6px;border-radius:4px;font-size:10.5px;border:1px solid var(--bd-soft);cursor:help;"
+                      style="display:inline-flex;align-items:center;gap:2px;padding:2px 7px;border-radius:4px;font-size:12px;border:1px solid var(--bd-soft);cursor:help;"
                       :style="c.status === 'bad'
                         ? 'background:rgba(248,113,113,0.16);border-color:rgba(248,113,113,0.55);color:var(--tx-red);font-weight:700;'
                         : (c.status === 'warn'
@@ -2472,21 +2450,21 @@
                   </div>
                 </div>
                 <div v-if="getMemberDisplaySpec(mIdx).skills.length > 0" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:8px;">
-                  <span style="font-size:10.5px;color:var(--tx-gold-hi);font-weight:600;">{{ t('bdQuickSkillsLbl', '技能:') }}</span>
-                  <span v-for="sk in getMemberDisplaySpec(mIdx).skills.slice(0, 4)" :key="sk" class="ui-pill ui-pill-slot" style="font-size:10px;padding:0 5px;">{{ LQuickSkill(sk) }}</span>
+                  <span style="font-size:12px;color:var(--tx-gold-hi);font-weight:600;">{{ t('bdQuickSkillsLbl', '技能:') }}</span>
+                  <span v-for="sk in getMemberDisplaySpec(mIdx).skills.slice(0, 4)" :key="sk" class="ui-pill ui-pill-slot" style="font-size:11.5px;padding:1px 6px;">{{ LQuickSkill(sk) }}</span>
                 </div>
               </template>
               <div
                 v-else-if="getMemberSaveComparison(mIdx)"
-                style="display:flex;flex-direction:column;gap:5px;padding:7px 9px;margin-bottom:8px;border-radius:6px;background:var(--bg-inset);border:1px solid var(--bd-soft);font-size:11px;"
+                style="display:flex;flex-direction:column;gap:6px;padding:8px 10px;margin-bottom:8px;border-radius:6px;background:var(--bg-inset);border:1px solid var(--bd-soft);font-size:12.5px;"
               >
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
                   <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
-                    <span class="ui-pill ui-pill-info" style="font-size:10.5px;font-weight:700;">{{ t('bdSaveLiveBadge', '存档实况') }}</span>
+                    <span class="ui-pill ui-pill-info" style="font-size:11.5px;font-weight:700;">{{ t('bdSaveLiveBadge', '存档实况') }}</span>
                     <span style="color:var(--tx-title);font-weight:700;">
                       Lv{{ getMemberSaveComparison(mIdx).level }} {{ getMemberSaveComparison(mIdx).classText }}
                     </span>
-                    <span v-for="sb in getMemberSaveComparison(mIdx).statusBadges" :key="sb" class="ui-pill ui-pill-slot" style="font-size:10px;padding:0 5px;">
+                    <span v-for="sb in getMemberSaveComparison(mIdx).statusBadges" :key="sb" class="ui-pill ui-pill-slot" style="font-size:11px;padding:1px 6px;">
                       {{ sb }}
                     </span>
                   </div>
@@ -2510,7 +2488,7 @@
                     v-for="sc in getMemberSaveComparison(mIdx).liveCells"
                     :key="sc.key"
                     :title="sc.hint"
-                    style="display:inline-flex;align-items:center;gap:2px;padding:1px 6px;border-radius:4px;font-size:10.5px;border:1px solid var(--bd-soft);cursor:help;"
+                    style="display:inline-flex;align-items:center;gap:2px;padding:2px 7px;border-radius:4px;font-size:12px;border:1px solid var(--bd-soft);cursor:help;"
                     :style="sc.isBoosted ? 'background:rgba(96,165,250,0.12);border-color:rgba(96,165,250,0.4);color:var(--tx-title);font-weight:600;' : 'background:rgba(255,255,255,0.03);color:var(--tx-sub);'"
                   >
                     {{ sc.lbl }}{{ sc.val }}{{ sc.isBoosted ? '*' : '' }}
@@ -2577,7 +2555,7 @@
 
               <!-- Dynamic Equipment Slots with Real BG3 Icons + Visual Picker Trigger -->
               <div v-for="sl in getVisibleMemberSlots(member)" :key="sl.key" class="sandbox-slot-row" :class="{ conflict: isLoadoutSlotConflicted(member.slots[sl.key]) }">
-                <div style="font-size:11.5px;font-weight:600;color:var(--tx-sub);">{{ LSlot(sl.label) }}</div>
+                <div style="font-size:12.5px;font-weight:600;color:var(--tx-sub);">{{ LSlot(sl.label) }}</div>
                 <div
                   class="mini-icon-box"
                   :class="member.slots[sl.key] ? ('rarity-box-' + (getSlotDisplayItem(member.slots[sl.key], mIdx)?.rarity || 'Common')) : (getSlotSavePreviewItem(mIdx, sl.key) ? ('rarity-box-' + (getSlotSavePreviewItem(mIdx, sl.key)?.rarity || 'Common')) : 'empty')"
@@ -2658,7 +2636,7 @@
 
         <!-- Permanent Bonus Allocation Advisor (Interactive & Linked to Stat Calculation) -->
         <n-card v-if="permaAllocationList.length > 0" size="small" style="margin-bottom:14px;">
-          <template #header>{{ t('bdPermaSectionHeader', '全队永久增益智能分配与加点联动（点击切换归属，上方 4 卡属性/专长实时重算）') }}</template>
+          <template #header>{{ t('bdPermaSectionHeader', '全队永久增益分配') }}</template>
           <template #header-extra>
             <n-button v-if="currentSave" size="tiny" type="primary" secondary @click="syncPermaPlanFromSave(false)">
               {{ t('bdPermaSyncFromSaveBtn', '🔄 从存档同步永久增益') }}
@@ -5681,7 +5659,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "3.3.0";
+  const APP_FALLBACK_VERSION = "3.4.0";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -5853,7 +5831,7 @@
   }
 
   const ICON_PX = 46;
-  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.3.0" };
+  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.4.0" };
   function getIconStyleGlobal(it, sizePx = ICON_PX) {
     if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
     const cols = SPRITE_META.cols || 24;
@@ -5862,7 +5840,7 @@
     const r = it.spr[1] || 0;
     const px = sizePx || ICON_PX;
     return {
-      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.3.0'}")`,
+      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.4.0'}")`,
       backgroundSize: `${cols * px}px ${rows * px}px`,
       backgroundPosition: `${-c * px}px ${-r * px}px`
     };
@@ -7634,8 +7612,8 @@
       });
 
       const subHeaderText = computed(() => {
-        if (currentSave.value) return t("subHeaderWithSave", "全量装备地区图鉴 · 核心必拿 & 多流派标签体系 · 任务进度 & 存档查漏对比");
-        return t("subHeaderBlank", `纯图鉴与手动规划模式（未检测到本地存档或处于静态预览）；${catalog.value.length} 件全装备图鉴、流派标签与手动勾选均可直接使用。`, { count: catalog.value.length });
+        if (currentSave.value) return "";
+        return t("subHeaderBlank", `纯图鉴规划模式 · ${catalog.value.length} 件装备支持流派筛选与手动标记`, { count: catalog.value.length });
       });
       const connTagType = computed(() => {
         if (isDiagReplay.value) return "info";
@@ -12889,7 +12867,7 @@
             const img = new Image();
             img.onload = () => resolve(img);
             img.onerror = () => resolve(null);
-            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.3.0";
+            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.4.0";
           });
         }
         return _spriteImgPromise;
@@ -15819,6 +15797,11 @@
     setup() {
       const darkThemeOverrides = {
         common: {
+          fontSize: "14.5px",
+          fontSizeMedium: "14.5px",
+          fontSizeSmall: "13.5px",
+          fontSizeMini: "12.5px",
+          fontSizeLarge: "15.5px",
           primaryColor: "#d4a754",
           primaryColorHover: "#e4bc6f",
           primaryColorPressed: "#b88a3a",
@@ -15831,6 +15814,13 @@
           inputColor: "#0d1017",
           borderRadius: "6px",
           borderColor: "rgba(255, 255, 255, 0.08)"
+        },
+        Descriptions: {
+          fontSize: "13.5px"
+        },
+        Tag: {
+          fontSizeTiny: "11.5px",
+          fontSizeSmall: "12.5px"
         },
         Card: {
           borderColor: "rgba(255, 255, 255, 0.08)",
@@ -15863,6 +15853,11 @@
       };
       const lightThemeOverrides = {
         common: {
+          fontSize: "14.5px",
+          fontSizeMedium: "14.5px",
+          fontSizeSmall: "13.5px",
+          fontSizeMini: "12.5px",
+          fontSizeLarge: "15.5px",
           primaryColor: "#a8741a",
           primaryColorHover: "#bc8522",
           primaryColorPressed: "#8c5e12",
@@ -15886,11 +15881,16 @@
           titleTextColor: "#18202c"
         },
         Descriptions: {
+          fontSize: "13.5px",
           thColor: "#eaedf3",
           tdColor: "#f5f7fa",
           thTextColor: "#4f5b6e",
           tdTextColor: "#18202c",
           borderColor: "rgba(15, 23, 42, 0.09)"
+        },
+        Tag: {
+          fontSizeTiny: "11.5px",
+          fontSizeSmall: "12.5px"
         },
         Table: {
           tdColor: "#f4f6f9",

@@ -1,26 +1,32 @@
 {
-    "version":  "3.3.0",
-    "tag":  "v3.3.0",
+    "version":  "3.4.0",
+    "tag":  "v3.4.0",
     "releasedAt":  "2026-12-16",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "独狼与实穿直显 BD 首屏改版、Patch 8 后记与失落之镜实档直读",
-    "titleEn":  "Save-Live BD First-Load UX, Solo Party Support \u0026 Epilogue/Mirror Detection",
+    "title":  "全站字号比例放大与全局文案精简",
+    "titleEn":  "Larger UI Typography Scale \u0026 Streamlined Copy Across All Tabs",
     "highlights":  [
-                       "升级初始 BD 沙盘首屏展示：加载独狼或未满编存档时自动收起多余空位卡片，未选模板前即可直接看到每名角色当前实穿装备的真实图标、品质颜色与「已穿」标记，并展示当前等级、开卡裸属性、已选专长及「✨ 匹配攻略 / ↩ 转为自定义 BD」快捷入口。",
-                       "补全 Patch 8 后记营地与三项永久增益判定：将「终章 · 后记营地」归入第 3 幕并清空已结束的营地长休队列，新增对第 3 幕「失落之镜（+2 自选属性 / +1 贵族记忆魅力）」、第 2 幕「永恒活力药水（+2 力量）」与「养育间觉醒」的实档读取，并与全队永久增益联动同步。",
-                       "优化 BD 查漏审计文案与单数属性判断：精简洗点对照表的中文表述，持「贵族记忆 +1 魅力」凑成 21 魅力时不再误报单数浪费；修复第一幕「劝留罗兰」在跨幕后被误标为进行中的问题。",
-                       "建立 Patch 8 实档回归数据集与双端构建同步：收录首份 77 小时 Patch 8 独狼后记荣誉模式存档基线（覆盖后记营地、失落之镜、阿拉杰活力药水与 11 件毕业实穿校对），同步更新本地桌面与网页浏览器解析核心。"
+                       "整体字号与阅读比例放大：将全局正文字号与控件基准上调，并同步放大页头标题、9 栏导航、小队穿戴格、BD 装备行与各类状态标签；桌面外框同步适度加宽，字号放大后仍保持原有列数与对齐。",
+                       "精简全页冗余说明文案：读档后自动隐藏主标题下的长副标题，压缩更新横幅、本地保存条与分幕总览文字，去掉图鉴大标题、按商人说明框、任务常规指引与机制入口赘述，让关键数据更直接。",
+                       "精简 BD 配装台文本密度：去掉顶部大段背景介绍与重复的增益说明长句，缩短快捷阵容切换栏与状态横幅，把完整计算细则收进帮助弹窗。"
                    ],
     "highlightsEn":  [
-                         "Upgraded initial BD planner UX: Solo and under-4-hero saves now collapse unused bench slots automatically, while unassigned hero cards preview equipped save gear with real sprite icons, rarity colors, Worn pills, creation stats, chosen feats, and one-click Match Build / Adopt Custom BD buttons.",
-                         "Added Patch 8 Epilogue \u0026 permanent bonus detection: maps Epilogue Reunion Camp cleanly to Act 3 with cleared camp queues, and reads per-hero Mirror of Loss (+2 Stat \u0026 +1 Patriar CHA), Araj\u0027s Potion of Everlasting Vigour (+2 STR), and Zaith\u0027isk Awakened buff directly from save binaries.",
-                         "Polished stat audit copy \u0026 fixed Act 1 Rolan milestone false-active state: avoids false odd-stat warnings on 21 CHA with Patriar\u0027s Memory (+1 CHA) and ensures BD permanent-buff cards reflect Araj\u0027s Potion \u0026 Necromancy of Thay accurately.",
-                         "Archived the first Patch 8 Save Regression Dataset (77h Solo Honour Epilogue baseline covering Mirror of Loss, Araj potion, and 11-slot loadout verification) and synced both desktop and browser WASM analyzers."
+                         "Scaled up typography and spacing across the entire UI: raised base text, navigation items, card headers, item cards, squad equipment slots, BD gear rows, and small status pills while widening the desktop container cleanly.",
+                         "Streamlined copy across Header and all tabs: hides the redundant subtitle once a save is loaded, tightens local-save and act summary notices, and removes repetitive catalog, merchant, quest, and mechanics filler banners.",
+                         "Cleaned up BD Planner text density: removed redundant top header paragraphs and repeated permanent-bonus explanations (keeping detailed rules in the ? guide modal) while shortening quick preset and conflict status bars."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.3.0",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.3.0/bg3-save-workbench-v3.3.0-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.4.0",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.4.0/bg3-save-workbench-v3.4.0-win.zip",
     "history":  [
+                    {
+                        "version":  "3.4.0",
+                        "date":  "2026-12-16",
+                        "title":  "全站字号比例放大与全局文案精简",
+                        "titleEn":  "Larger UI Typography Scale \u0026 Streamlined Copy Across All Tabs",
+                        "summary":  "放大全站字号、徽章与页面容器比例，精简页头及各模块冗余说明文案。",
+                        "summaryEn":  "Scaled up typography and layout proportions across all views while streamlining repetitive UI copy."
+                    },
                     {
                         "version":  "3.3.0",
                         "date":  "2026-12-16",
@@ -585,18 +591,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  911444,
-                      "sha256":  "b81e78dc80b707e42ee396ef527a61e0ada3395fd91c00105d7acde83ac44468"
+                      "size":  907876,
+                      "sha256":  "c80d69b057f5505d85851e68ab8200bf6bea94a7e01159d2afabf302831c3f29"
                   },
                   {
                       "path":  "README.md",
                       "size":  20862,
-                      "sha256":  "a12065475d0ba201eda214e861f2684531c1883ff259591c689dc9165b19769b"
+                      "sha256":  "51df99d14326ccaa45fdaa72916d8826d4e484206f7bfb2d0a25071c8f45bd6c"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  19641,
-                      "sha256":  "c5fdddeed8e74ca78b05a61fdfcde3a4febcd127a11d57c0c1ada97c626cadf7"
+                      "sha256":  "144c496c4164129eaf35c354d02359d914cab73860d25906e2c425cb0082701c"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -675,13 +681,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  894649,
-                      "sha256":  "4bdf1b657ad0861403de0551bd77f82f7ca5f35ba25e66c22473cefefadf17b3"
+                      "size":  893309,
+                      "sha256":  "bc516c4be6cfaebe1003d2d7bb2b59ce79658614fd8d22f08508d764d7251aa8"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  894623,
-                      "sha256":  "8aea9e58dc49b35fa3c25c271b42919a63ed65441788eea53683893a739b5c88"
+                      "size":  893283,
+                      "sha256":  "c5642271ea8974b396b0b3d4fdac2e3621b84aaf06ced9ebfe036ce0f7104ff7"
                   },
                   {
                       "path":  "data/item_catalog.json",
@@ -735,8 +741,8 @@
                   },
                   {
                       "path":  "vendor/workbench.css",
-                      "size":  139129,
-                      "sha256":  "2d080adb9a0f2c9caf4559a7be4220aa64aa25fe3a0db4c98881fd9266cb7f9d"
+                      "size":  139282,
+                      "sha256":  "c0dd84ecdcb4a0dd096e8f2debfefe41a33b03959ec340a2832ee68c93dcfd63"
                   },
                   {
                       "path":  "data/maps/bgo_ansur.jpg",
