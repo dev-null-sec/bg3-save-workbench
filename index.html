@@ -39,18 +39,18 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=3.3.1"></script>
-  <script src="data/guide_checklist.js?v=3.3.1"></script>
-  <script src="data/builds_db.js?v=3.3.1"></script>
-  <script src="data/quest_guides.js?v=3.3.1"></script>
-  <script src="data/achievements.js?v=3.3.1"></script>
-  <script src="data/maps_meta.js?v=3.3.1"></script>
-  <script src="data/story_romance.js?v=3.3.1"></script>
-  <script src="data/i18n_en.js?v=3.3.1"></script>
-  <script src="data/mechanics_db.js?v=3.3.1"></script>
-  <script src="data/workbench_core.js?v=3.3.1"></script>
-  <script src="data/version.js?v=3.3.1"></script>
-  <script src="data/demo_snapshot.js?v=3.3.1"></script>
+  <script src="data/catalog.js?v=3.3.2"></script>
+  <script src="data/guide_checklist.js?v=3.3.2"></script>
+  <script src="data/builds_db.js?v=3.3.2"></script>
+  <script src="data/quest_guides.js?v=3.3.2"></script>
+  <script src="data/achievements.js?v=3.3.2"></script>
+  <script src="data/maps_meta.js?v=3.3.2"></script>
+  <script src="data/story_romance.js?v=3.3.2"></script>
+  <script src="data/i18n_en.js?v=3.3.2"></script>
+  <script src="data/mechanics_db.js?v=3.3.2"></script>
+  <script src="data/workbench_core.js?v=3.3.2"></script>
+  <script src="data/version.js?v=3.3.2"></script>
+  <script src="data/demo_snapshot.js?v=3.3.2"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -65,7 +65,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="vendor/workbench.css?v=3.3.1" />
+  <link rel="stylesheet" href="vendor/workbench.css?v=3.3.2" />
 </head>
 <body translate="no" class="notranslate">
 <div id="app" v-cloak translate="no" class="notranslate"></div>
@@ -4558,7 +4558,7 @@
                 <div class="mech-lex-hd">
                   <div class="mech-lex-left">
                     <span class="mech-lex-term">{{ lang === 'en' ? item.en : item.zh }}</span>
-                    <span class="mech-lex-en">{{ lang === 'en' ? item.zh : item.en }}</span>
+                    <span v-if="lang !== 'en'" class="mech-lex-en">{{ item.en }}</span>
                     <span class="mech-lex-meta">{{ lang === 'en' ? item.metaEn : item.metaZh }}</span>
                   </div>
                   <span v-if="item.aliasNote" class="mech-lex-alias">{{ item.aliasNote }}</span>
@@ -4612,7 +4612,7 @@
                   </thead>
                   <tbody>
                     <tr v-for="row in mechCcRows" :key="row.en">
-                      <td style="white-space:nowrap;"><strong>{{ lang === 'en' ? row.en : row.zh }}</strong><div class="mech-lex-en">{{ lang === 'en' ? row.zh : row.en }}</div></td>
+                      <td style="white-space:nowrap;"><strong>{{ lang === 'en' ? row.en : row.zh }}</strong><div v-if="lang !== 'en'" class="mech-lex-en">{{ row.en }}</div></td>
                       <td><span class="mech-badge" :class="row.tone">{{ lang === 'en' ? row.tierEn : row.tierZh }}</span></td>
                       <td>{{ lang === 'en' ? row.actEn : row.actZh }}</td>
                       <td>{{ lang === 'en' ? row.atkEn : row.atkZh }}</td>
@@ -4661,7 +4661,7 @@
                   </thead>
                   <tbody>
                     <tr v-for="row in mechElemRows" :key="row.en">
-                      <td style="white-space:nowrap;"><strong>{{ lang === 'en' ? row.en : row.zh }}</strong><div class="mech-lex-en">{{ row.en }}</div></td>
+                      <td style="white-space:nowrap;"><strong>{{ lang === 'en' ? row.en : row.zh }}</strong><div v-if="lang !== 'en'" class="mech-lex-en">{{ row.en }}</div></td>
                       <td v-html="formatEffectHtml(lang === 'en' ? row.vulnEn : row.vulnZh)"></td>
                       <td v-html="formatEffectHtml(lang === 'en' ? row.comboEn : row.comboZh)"></td>
                     </tr>
@@ -4685,7 +4685,7 @@
                 <div class="mech-lex-hd">
                   <div class="mech-lex-left">
                     <span class="mech-lex-term">{{ lang === 'en' ? item.en : item.zh }}</span>
-                    <span class="mech-lex-en">{{ lang === 'en' ? item.zh : item.en }}</span>
+                    <span v-if="lang !== 'en'" class="mech-lex-en">{{ item.en }}</span>
                     <span class="mech-lex-meta">{{ lang === 'en' ? item.metaEn : item.metaZh }}</span>
                   </div>
                   <span v-if="item.aliasNote" class="mech-lex-alias">{{ item.aliasNote }}</span>
@@ -5659,7 +5659,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "3.3.1";
+  const APP_FALLBACK_VERSION = "3.3.2";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -5831,7 +5831,7 @@
   }
 
   const ICON_PX = 46;
-  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.3.1" };
+  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.3.2" };
   function getIconStyleGlobal(it, sizePx = ICON_PX) {
     if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
     const cols = SPRITE_META.cols || 24;
@@ -5840,7 +5840,7 @@
     const r = it.spr[1] || 0;
     const px = sizePx || ICON_PX;
     return {
-      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.3.1'}")`,
+      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.3.2'}")`,
       backgroundSize: `${cols * px}px ${rows * px}px`,
       backgroundPosition: `${-c * px}px ${-r * px}px`
     };
@@ -8681,6 +8681,7 @@
 
       const MECH_CATEGORY_MAP = _MECH_DB.MECH_CATEGORY_MAP || { stacks: [], cc: [], buffs: [] };
       const FX_LEXICON_EXAMPLES = _MECH_DB.FX_LEXICON_EXAMPLES || {};
+      const FX_LEXICON_EXAMPLES_EN = _MECH_DB.FX_LEXICON_EXAMPLES_EN || {};
       const mechChapters = computed(() => [
         { id: "matrices", zh: "核心法则与对比矩阵", en: "Matrices & Core Rules", count: 3 },
         { id: "stacks", zh: "叠层与流派资源", en: "Stackable Engines", count: MECH_CATEGORY_MAP.stacks.length },
@@ -8705,15 +8706,16 @@
         return keys.map(k => {
           const e = FX_GLOSSARY[k];
           if (!e) return null;
-          const extraAliases = [];
-          if ((e.aliasesZh || []).length > 1) extraAliases.push(e.aliasesZh.slice(1).join(" / "));
-          if ((e.aliasesEn || []).length > 1) extraAliases.push(e.aliasesEn.slice(1).join(" / "));
-          const aliasNote = extraAliases.length ? ((lang.value === "en" ? "Also: " : "俗称/别名：") + extraAliases.join(", ")) : "";
-          return { key: k, ...e, aliasNote, eg: FX_LEXICON_EXAMPLES[k] || "" };
+          const isEn = lang.value === "en";
+          const aliasList = isEn ? (e.aliasesEn || []) : (e.aliasesZh || []);
+          const aliasNote = aliasList.length > 1 ? ((isEn ? "Also: " : "俗称/别名：") + aliasList.slice(1).join(" / ")) : "";
+          const eg = isEn ? (FX_LEXICON_EXAMPLES_EN[k] || "") : (FX_LEXICON_EXAMPLES[k] || "");
+          return { key: k, ...e, aliasNote, eg };
         }).filter(it => {
           if (!it) return false;
           if (!kw) return true;
-          const hay = `${it.zh} ${it.en} ${(it.aliasesZh || []).join(" ")} ${(it.aliasesEn || []).join(" ")} ${it.metaZh} ${it.metaEn} ${it.descZh} ${it.descEn} ${it.eg}`.toLowerCase();
+          const egPair = `${FX_LEXICON_EXAMPLES[it.key] || ""} ${FX_LEXICON_EXAMPLES_EN[it.key] || ""}`;
+          const hay = `${it.zh} ${it.en} ${(it.aliasesZh || []).join(" ")} ${(it.aliasesEn || []).join(" ")} ${it.metaZh} ${it.metaEn} ${it.descZh} ${it.descEn} ${egPair}`.toLowerCase();
           return hay.includes(kw);
         });
       });
@@ -12867,7 +12869,7 @@
             const img = new Image();
             img.onload = () => resolve(img);
             img.onerror = () => resolve(null);
-            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.3.1";
+            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.3.2";
           });
         }
         return _spriteImgPromise;

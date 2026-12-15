@@ -1,24 +1,32 @@
 {
-    "version":  "3.3.1",
-    "tag":  "v3.3.1",
+    "version":  "3.3.2",
+    "tag":  "v3.3.2",
     "releasedAt":  "2026-12-16",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "全站字号比例放大与全局文案精简",
-    "titleEn":  "Larger UI Typography Scale \u0026 Streamlined Copy Across All Tabs",
+    "title":  "修复英文机制速查中文残留与更新文档及操作演示",
+    "titleEn":  "Fix English Mechanics Compendium Leaks \u0026 Refresh README Demos",
     "highlights":  [
-                       "整体字号与阅读比例放大：将全局正文字号与控件基准上调，并同步放大页头标题、9 栏导航、小队穿戴格、BD 装备行与各类状态标签；桌面外框同步适度加宽，字号放大后仍保持原有列数与对齐。",
-                       "精简全页冗余说明文案：读档后自动隐藏主标题下的长副标题，压缩更新横幅、本地保存条与分幕总览文字，去掉图鉴大标题、按商人说明框、任务常规指引与机制入口赘述，让关键数据更直接。",
-                       "精简 BD 配装台文本密度：去掉顶部大段背景介绍与重复的增益说明长句，缩短快捷阵容切换栏与状态横幅，把完整计算细则收进帮助弹窗。"
+                       "修复英文界面「机制速查」弹窗的多处中文残留：移除英文模式下词条副标题、控制与元素状态对照表、俗称别名中的中文显示，并补全 18 条「Common gear」示例装备的英文原名映射。",
+                       "按当前版本实际界面重录全部中英文实拍截图，并新增 3 组 24 fps 鼠标引导与关键点位聚焦缩放操作演示动图。",
+                       "重排中英文 README 介绍文档，围绕玩家实际查漏、地图定位、长休与配装对照流程精简说明文案。"
                    ],
     "highlightsEn":  [
-                         "Scaled up typography and spacing across the entire UI: raised base text, navigation items, card headers, item cards, squad equipment slots, BD gear rows, and small status pills while widening the desktop container cleanly.",
-                         "Streamlined copy across Header and all tabs: hides the redundant subtitle once a save is loaded, tightens local-save and act summary notices, and removes repetitive catalog, merchant, quest, and mechanics filler banners.",
-                         "Cleaned up BD Planner text density: removed redundant top header paragraphs and repeated permanent-bonus explanations (keeping detailed rules in the ? guide modal) while shortening quick preset and conflict status bars."
+                         "Fixed remaining Chinese text leaks inside the English BG3 Mechanics \u0026 Status Compendium modal across all five tabs and search results, including term subtitles, status tables, alias notes, and English gear names for all 18 Common gear examples.",
+                         "Updated all bilingual UI screenshots to the current layout and added 3 cursor-guided 24 fps walkthrough GIF demos.",
+                         "Rewrote both Chinese and English READMEs around practical player workflows instead of technical internals."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.3.1",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.3.1/bg3-save-workbench-v3.3.1-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.3.2",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.3.2/bg3-save-workbench-v3.3.2-win.zip",
     "history":  [
+                    {
+                        "version":  "3.3.2",
+                        "date":  "2026-12-16",
+                        "title":  "修复英文机制速查中文残留与更新文档及操作演示",
+                        "titleEn":  "Fix English Mechanics Compendium Leaks \u0026 Refresh README Demos",
+                        "summary":  "修复英文「机制速查」弹窗多处中文残留，更新中英文界面截图、操作演示动图与玩家向 README 说明。",
+                        "summaryEn":  "Fixed Chinese text leaks in the English Mechanics Compendium and refreshed bilingual screenshots, GIF demos, and README guides."
+                    },
                     {
                         "version":  "3.3.1",
                         "date":  "2026-12-16",
@@ -591,18 +599,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  907876,
-                      "sha256":  "aece6851f22cc08b5a553f3b1c55af0a6aa022b8bcdd641bd167a582555dbfe3"
+                      "size":  908013,
+                      "sha256":  "0839070c7d194165ce82052a1bc2ebdb6717f85c69fc148464e6aecce63ebeed"
                   },
                   {
                       "path":  "README.md",
-                      "size":  20862,
-                      "sha256":  "fc9442819455606ead43c87a842f2a7745d5831467ce4b4c25ea3e2f293e35b9"
+                      "size":  12930,
+                      "sha256":  "1fa167788658c1377fc4967312da1d2d1e08184092ea595271f838ffcc7d4088"
                   },
                   {
                       "path":  "README.en.md",
-                      "size":  19641,
-                      "sha256":  "8b9e7a3b2ca472b43fb16c8e34098522d6b6a2d85ddfe4be6ec1aaf863750acc"
+                      "size":  11837,
+                      "sha256":  "6e37491d15e08cfe283ced4f908131fab48da99c3e67899606798fcb5b4047fb"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -711,8 +719,8 @@
                   },
                   {
                       "path":  "data/mechanics_db.js",
-                      "size":  48231,
-                      "sha256":  "bc4d2bd40a7eb9ca0b44b5928bf000c1578036aa8da9a21bb65b1303edb06cae"
+                      "size":  49435,
+                      "sha256":  "49edaa34ad6a12a5ebe1f41bfa2155c818bfa887ec8e21df5c058b56b8bbcea6"
                   },
                   {
                       "path":  "data/quest_guides.js",
