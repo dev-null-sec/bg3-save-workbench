@@ -3,12 +3,18 @@ using System.Text;
 namespace Bg3SaveCore;
 
 public sealed record EquipSlotMeta(string Zh, string En, string Key, int Order);
+public sealed record ClassSplitMeta(string ClassGuid, string SubclassGuid, int Level);
+public sealed record ChosenFeatMeta(int Level, string FeatGuid, int[] AbilityAdds);
 
 public sealed class NewAgeData
 {
     public Dictionary<string, Queue<EquipSlotMeta>> EquippedByEntityAndItem { get; } = new(StringComparer.OrdinalIgnoreCase);
     public Dictionary<string, Queue<EquipSlotMeta>> EquippedByOwnerAndItem { get; } = new(StringComparer.OrdinalIgnoreCase);
     public Dictionary<string, string> DisplayNamesByEntityGuid { get; } = new(StringComparer.OrdinalIgnoreCase);
+    public Dictionary<string, int[]> StatsByEntityGuid { get; } = new(StringComparer.OrdinalIgnoreCase);
+    public Dictionary<string, int[]> BaseAbilitiesByEntityGuid { get; } = new(StringComparer.OrdinalIgnoreCase);
+    public Dictionary<string, List<ClassSplitMeta>> ClassSplitsByEntityGuid { get; } = new(StringComparer.OrdinalIgnoreCase);
+    public Dictionary<string, List<ChosenFeatMeta>> ChosenFeatsByEntityGuid { get; } = new(StringComparer.OrdinalIgnoreCase);
 }
 
 public static class LsmfReader
@@ -71,6 +77,11 @@ public static class LsmfReader
                 "game.inventory.v0.MemberComponent",
                 "game.display_names.v2.Component",
                 "game.character_creation.v1.CharacterCreationStatsComponent",
+                "game.character_creation.v2.AbilityBonusSelector",
+                "game.character_creation.v2.AbilitySelector",
+                "game.progression.v3.LevelUpComponent",
+                "game.stats.v3.StatsComponent",
+                "game.stats.v0.ClassesComponent",
             };
 
             var compByName = new Dictionary<string, CompMeta>(StringComparer.Ordinal);
@@ -152,6 +163,19 @@ public static class LsmfReader
             }
 
             var result = new NewAgeData();
+            static bool IsUsableCustomName(string? txt)
+            {
+                if (string.IsNullOrWhiteSpace(txt)) return false;
+                string s = txt.Trim();
+                if (s.Equals("Generic", StringComparison.OrdinalIgnoreCase) ||
+                    s.Equals("Custom", StringComparison.OrdinalIgnoreCase) ||
+                    s.Equals("Custom Character", StringComparison.OrdinalIgnoreCase) ||
+                    s.Equals("DarkUrge", StringComparison.OrdinalIgnoreCase))
+                    return false;
+                if (s.Length >= 10 && s[0] == 'h' && s.Contains('g') && System.Text.RegularExpressions.Regex.IsMatch(s, @"^h[0-9a-f]{8}g[0-9a-f]{4}g", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+                    return false;
+                return true;
+            }
 
             // Extract DisplayNameTS spans for character/entity custom names (Co-op Player 2..4 disambiguation)
             if (compByName.TryGetValue("game.display_names.v2.Component", out var dnComp) &&
@@ -179,7 +203,7 @@ public static class LsmfReader
                             if (strAbs >= 0 && strAbs + strLen <= b.Length)
                             {
                                 string txt = Encoding.UTF8.GetString(b, (int)strAbs, (int)strLen).TrimEnd('\0').Trim();
-                                if (!string.IsNullOrEmpty(txt))
+                                if (IsUsableCustomName(txt))
                                 {
                                     result.DisplayNamesByEntityGuid[g] = txt;
                                     break;
@@ -210,7 +234,7 @@ public static class LsmfReader
                         if (strAbs >= 0 && strAbs + strLen <= b.Length)
                         {
                             string txt = Encoding.UTF8.GetString(b, (int)strAbs, (int)strLen).TrimEnd('\0').Trim();
-                            if (!string.IsNullOrEmpty(txt))
+                            if (IsUsableCustomName(txt))
                                 result.DisplayNamesByEntityGuid[g] = txt;
                         }
                     }
@@ -255,6 +279,185 @@ public static class LsmfReader
                     result.EquippedByOwnerAndItem[tplKey] = tq;
                 }
                 tq.Enqueue(slotMeta);
+            }
+
+            // Extract live 6-stat ability scores [STR, DEX, CON, INT, WIS, CHA] + proficiency bonus
+            if (compByName.TryGetValue("game.stats.v3.StatsComponent", out var stComp) &&
+                stComp.ElementSize >= 36 &&
+                compEntities.TryGetValue(stComp.Idx, out int[]? stOwners))
+            {
+                for (int k = 0; k < stComp.Count && k < stOwners.Length; k++)
+                {
+                    int ent = stOwners[k];
+                    if (!entToGuid.TryGetValue(ent, out string? g) || string.IsNullOrEmpty(g)) continue;
+                    int p = stComp.DataOff + k * stComp.ElementSize;
+                    if (p + 36 > b.Length) break;
+                    int[] vals = new int[7];
+                    bool sane = true;
+                    for (int a = 0; a < 6; a++)
+                    {
+                        int v = BitConverter.ToInt32(b, p + 8 + a * 4);
+                        if (v < 1 || v > 40) { sane = false; break; }
+                        vals[a] = v;
+                    }
+                    if (!sane) continue;
+                    int prof = BitConverter.ToInt32(b, p + 32);
+                    vals[6] = (prof >= 1 && prof <= 10) ? prof : 2;
+                    result.StatsByEntityGuid[g] = vals;
+                }
+            }
+
+            // Extract exact per-class level splits (40 bytes per entry: ClassGuid(16), SubclassGuid(16), Level(int32))
+            if (compByName.TryGetValue("game.stats.v0.ClassesComponent", out var clComp) &&
+                clComp.ElementSize >= 16 &&
+                compEntities.TryGetValue(clComp.Idx, out int[]? clOwners))
+            {
+                for (int k = 0; k < clComp.Count && k < clOwners.Length; k++)
+                {
+                    int ent = clOwners[k];
+                    if (!entToGuid.TryGetValue(ent, out string? g) || string.IsNullOrEmpty(g)) continue;
+                    int p = clComp.DataOff + k * clComp.ElementSize;
+                    if (p + 16 > b.Length) break;
+                    long startOff = BaseOffset + (long)BitConverter.ToUInt64(b, p);
+                    long endOff = BaseOffset + (long)BitConverter.ToUInt64(b, p + 8);
+                    if (startOff < BaseOffset || endOff <= startOff || endOff > b.Length) continue;
+                    var list = new List<ClassSplitMeta>();
+                    for (long q = startOff; q + 40 <= endOff; q += 40)
+                    {
+                        string cg = ReadLsmfGuidStr(b, (int)q);
+                        string sg = ReadLsmfGuidStr(b, (int)q + 16);
+                        int cLv = BitConverter.ToInt32(b, (int)q + 32);
+                        if (!string.IsNullOrEmpty(cg) && cLv >= 1 && cLv <= 20)
+                            list.Add(new ClassSplitMeta(cg, sg, cLv));
+                    }
+                    if (list.Count > 0) result.ClassSplitsByEntityGuid[g] = list;
+                }
+            }
+
+            // Extract exact Lv1 point-buy opening stats (CharacterCreationStatsComponent + AbilityBonusSelector)
+            var baseStatsByEnt = new Dictionary<int, int[]>();
+            if (compByName.TryGetValue("game.character_creation.v1.CharacterCreationStatsComponent", out var ccStatsComp) &&
+                ccStatsComp.ElementSize >= 80 &&
+                compEntities.TryGetValue(ccStatsComp.Idx, out int[]? ccStatsOwners))
+            {
+                for (int k = 0; k < ccStatsComp.Count && k < ccStatsOwners.Length; k++)
+                {
+                    int p = ccStatsComp.DataOff + k * ccStatsComp.ElementSize;
+                    if (p + 80 > b.Length) break;
+                    long s2 = BaseOffset + (long)BitConverter.ToUInt64(b, p + 72);
+                    if (s2 < BaseOffset || s2 + 28 > b.Length) continue;
+                    var arr = new int[6];
+                    bool sane = true;
+                    for (int a = 0; a < 6; a++)
+                    {
+                        int v = 8 + BitConverter.ToInt32(b, (int)s2 + (a + 1) * 4);
+                        if (v < 8 || v > 17) { sane = false; break; }
+                        arr[a] = v;
+                    }
+                    if (sane) baseStatsByEnt[ccStatsOwners[k]] = arr;
+                }
+            }
+
+            // Extract CC +2/+1 racial bonuses & per-level chosen Feats + ASI increases (LevelUpComponent -> LevelUpComponentData)
+            compByName.TryGetValue("game.character_creation.v2.AbilityBonusSelector", out var abBonusComp);
+            long abBonusStart = abBonusComp != null ? abBonusComp.DataOff : 0;
+            long abBonusEnd = abBonusComp != null ? abBonusStart + (long)abBonusComp.Count * abBonusComp.ElementSize : 0;
+            compByName.TryGetValue("game.character_creation.v2.AbilitySelector", out var abSelComp);
+            long abSelStart = abSelComp != null ? abSelComp.DataOff : 0;
+            long abSelEnd = abSelComp != null ? abSelStart + (long)abSelComp.Count * abSelComp.ElementSize : 0;
+
+            if (compByName.TryGetValue("game.progression.v3.LevelUpComponent", out var luComp) &&
+                luComp.ElementSize >= 16 &&
+                compEntities.TryGetValue(luComp.Idx, out int[]? luOwners))
+            {
+                for (int k = 0; k < luComp.Count && k < luOwners.Length; k++)
+                {
+                    int ent = luOwners[k];
+                    if (!entToGuid.TryGetValue(ent, out string? g) || string.IsNullOrEmpty(g)) continue;
+                    int p = luComp.DataOff + k * luComp.ElementSize;
+                    if (p + 16 > b.Length) break;
+                    long sO = BaseOffset + (long)BitConverter.ToUInt64(b, p);
+                    long eO = BaseOffset + (long)BitConverter.ToUInt64(b, p + 8);
+                    if (sO < BaseOffset || eO <= sO || eO > b.Length || eO - sO > 8 * 24) continue;
+
+                    var featList = new List<ChosenFeatMeta>();
+                    int curLv = 1;
+                    for (long q = sO; q + 8 <= eO; q += 8, curLv++)
+                    {
+                        long dAbs = BaseOffset + (long)BitConverter.ToUInt64(b, (int)q);
+                        if (dAbs < BaseOffset || dAbs + 96 > b.Length) continue;
+
+                        string featG = ReadLsmfGuidStr(b, (int)dAbs + 32);
+                        bool hasFeat = !string.IsNullOrEmpty(featG) && featG != "00000000-0000-0000-0000-000000000000";
+                        long selAbs = BaseOffset + (long)BitConverter.ToUInt64(b, (int)dAbs + 72);
+
+                        // sel+16 -> AbilityBonusSelector (CC +2/+1 ability split)
+                        if (selAbs >= BaseOffset && selAbs + 112 <= b.Length && abBonusComp != null)
+                        {
+                            long bsS = BaseOffset + (long)BitConverter.ToUInt64(b, (int)selAbs + 16);
+                            long bsE = BaseOffset + (long)BitConverter.ToUInt64(b, (int)selAbs + 24);
+                            if (bsS >= BaseOffset && bsE > bsS && bsE <= b.Length && bsE - bsS <= 32 &&
+                                baseStatsByEnt.TryGetValue(ent, out int[]? bArr))
+                            {
+                                for (long r = bsS; r + 8 <= bsE; r += 8)
+                                {
+                                    long ptr = BaseOffset + (long)BitConverter.ToUInt64(b, (int)r);
+                                    if (ptr < abBonusStart || ptr + 56 > abBonusEnd || ptr + 56 > b.Length) continue;
+                                    long slotS = BaseOffset + (long)BitConverter.ToUInt64(b, (int)ptr + 24);
+                                    long slotE = BaseOffset + (long)BitConverter.ToUInt64(b, (int)ptr + 32);
+                                    long valS = BaseOffset + (long)BitConverter.ToUInt64(b, (int)ptr + 40);
+                                    long valE = BaseOffset + (long)BitConverter.ToUInt64(b, (int)ptr + 48);
+                                    if (slotS < BaseOffset || slotE <= slotS || slotE > b.Length || valS < BaseOffset || valE <= valS || valE > b.Length) continue;
+                                    for (long u = slotS, vq = valS; u + 8 <= slotE && vq + 4 <= valE; u += 8, vq += 4)
+                                    {
+                                        long idPtr = BaseOffset + (long)BitConverter.ToUInt64(b, (int)u);
+                                        if (idPtr < BaseOffset || idPtr + 4 > b.Length) continue;
+                                        int abId = BitConverter.ToInt32(b, (int)idPtr);
+                                        int amt = BitConverter.ToInt32(b, (int)vq);
+                                        if (abId >= 1 && abId <= 6 && amt >= 1 && amt <= 4)
+                                            bArr[abId - 1] += amt;
+                                    }
+                                }
+                            }
+                        }
+
+                        // sel+0 -> AbilitySelector (ASI +2 or Half-Feat +1 picks)
+                        var featAdds = new int[6];
+                        if (selAbs >= BaseOffset && selAbs + 112 <= b.Length && abSelComp != null)
+                        {
+                            long asS = BaseOffset + (long)BitConverter.ToUInt64(b, (int)selAbs);
+                            long asE = BaseOffset + (long)BitConverter.ToUInt64(b, (int)selAbs + 8);
+                            if (asS >= BaseOffset && asE > asS && asE <= b.Length && asE - asS <= 32)
+                            {
+                                for (long r = asS; r + 8 <= asE; r += 8)
+                                {
+                                    long ptr = BaseOffset + (long)BitConverter.ToUInt64(b, (int)r);
+                                    if (ptr < abSelStart || ptr + 40 > abSelEnd || ptr + 40 > b.Length) continue;
+                                    long slotS = BaseOffset + (long)BitConverter.ToUInt64(b, (int)ptr + 24);
+                                    long slotE = BaseOffset + (long)BitConverter.ToUInt64(b, (int)ptr + 32);
+                                    if (slotS < BaseOffset || slotE <= slotS || slotE > b.Length || slotE - slotS > 32) continue;
+                                    for (long u = slotS; u + 8 <= slotE; u += 8)
+                                    {
+                                        long idPtr = BaseOffset + (long)BitConverter.ToUInt64(b, (int)u);
+                                        if (idPtr < BaseOffset || idPtr + 4 > b.Length) continue;
+                                        int abId = BitConverter.ToInt32(b, (int)idPtr);
+                                        if (abId >= 1 && abId <= 6) featAdds[abId - 1] += 1;
+                                    }
+                                }
+                            }
+                        }
+
+                        if (hasFeat)
+                            featList.Add(new ChosenFeatMeta(curLv, featG, featAdds));
+                    }
+                    if (featList.Count > 0) result.ChosenFeatsByEntityGuid[g] = featList;
+                }
+            }
+
+            foreach (var kv in baseStatsByEnt)
+            {
+                if (entToGuid.TryGetValue(kv.Key, out string? g) && !string.IsNullOrEmpty(g))
+                    result.BaseAbilitiesByEntityGuid[g] = kv.Value;
             }
 
             return result;

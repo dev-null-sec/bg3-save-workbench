@@ -805,6 +805,8 @@ public static class StoryRomanceEvaluator
 
             if (cn.Key == "NIGHT_AstarionHungerA" && biteCTriggered && st != "completed" && st != "queued") continue;
             if (cn.Key == "NIGHT_AstarionHungerC_Bite" && biteATriggered && st != "completed" && st != "queued") continue;
+            if (cn.Key == "NIGHT_AstarionHungerC_SneakOff" && (biteATriggered || biteCTriggered) && st != "completed" && st != "queued") continue;
+            if (st != "completed" && st != "queued" && cancelledByMap.TryGetValue(cn.Key, out var cbNights) && cbNights.Any(doneNights.Contains)) continue;
 
             milestonesArr.Add(new JObject
             {

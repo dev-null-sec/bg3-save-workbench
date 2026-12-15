@@ -49,21 +49,40 @@
     return bestZh;
   }
 
-  function inferAsiAndHalfFeats(featsStr, primaryKey) {
-    const s = String(featsStr || "");
-    const plusMatches = s.match(/(?:\+2\s*(?:主属性|STR|DEX|CON|INT|WIS|CHA)|(?:主属性|Primary|力|敏|体|智|感|魅|力量|敏捷|体质|智力|感知|魅力)\s*\+2)/gi) || [];
-    let asi = plusMatches.length >= 2 ? 4 : (plusMatches.length === 1 ? 2 : 0);
-    const halfByKey = { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 };
-    if (/(?:\(|（|\s)(?:力|力量|STR)\s*\+1|重甲大师|Heavy Armour Master/i.test(s)) halfByKey.str = 1;
-    if (/(?:\(|（|\s)(?:敏|敏捷|DEX)\s*\+1/i.test(s)) halfByKey.dex = 1;
-    if (/(?:\(|（|\s)(?:体|体质|CON)\s*\+1/i.test(s)) halfByKey.con = 1;
-    if (/(?:\(|（|\s)(?:智|智力|INT)\s*\+1/i.test(s)) halfByKey.int = 1;
-    if (/(?:\(|（|\s)(?:感|感知|WIS)\s*\+1/i.test(s)) halfByKey.wis = 1;
-    if (/(?:\(|（|\s)(?:魅|魅力|CHA)\s*\+1/i.test(s)) halfByKey.cha = 1;
-    if (primaryKey && halfByKey[primaryKey]) {
-      asi = Math.min(4, asi + halfByKey[primaryKey]);
-      halfByKey[primaryKey] = 0;
+  function stripAlternativeFeatNotes(str) {
+    return String(str || "")
+      .replace(/(?:（|\()(?:或|若|无增益改|无头皮改|喝药改|9\/3|or\b|otherwise\b)[^）)]*(?:）|\))/gi, " ")
+      .trim();
+  }
+
+  function parseStatAddsFromText(str, primaryKey) {
+    const cleaned = stripAlternativeFeatNotes(str);
+    const adds = { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 };
+    const asiPat = /(?:\+2\s*(主属性|STR|DEX|CON|INT|WIS|CHA)|(主属性|Primary(?:\s*Stat)?|力|敏|体|智|感|魅|力量|敏捷|体质|智力|感知|魅力|STR|DEX|CON|INT|WIS|CHA)\s*\+2)/gi;
+    let mAsi;
+    while ((mAsi = asiPat.exec(cleaned)) !== null) {
+      const tok = String(mAsi[1] || mAsi[2] || "").trim().toLowerCase();
+      if (!tok || tok === "主属性" || tok.startsWith("primary")) {
+        if (primaryKey) adds[primaryKey] += 2;
+      } else {
+        const hit = BD_STAT_KEYS.find(sk => tok.startsWith(sk.zh) || tok === sk.en.toLowerCase() || tok === sk.key);
+        if (hit) adds[hit.key] += 2;
+      }
     }
+    if (/(?:\(|（|\s)(?:力|力量|STR)\s*\+1|重甲大师|Heavy Armour Master/i.test(cleaned)) adds.str += 1;
+    if (/(?:\(|（|\s)(?:敏|敏捷|DEX)\s*\+1/i.test(cleaned)) adds.dex += 1;
+    if (/(?:\(|（|\s)(?:体|体质|CON)\s*\+1/i.test(cleaned)) adds.con += 1;
+    if (/(?:\(|（|\s)(?:智|智力|INT)\s*\+1/i.test(cleaned)) adds.int += 1;
+    if (/(?:\(|（|\s)(?:感|感知|WIS)\s*\+1/i.test(cleaned)) adds.wis += 1;
+    if (/(?:\(|（|\s)(?:魅|魅力|CHA)\s*\+1/i.test(cleaned)) adds.cha += 1;
+    return adds;
+  }
+
+  function inferAsiAndHalfFeats(featsStr, primaryKey) {
+    const adds = parseStatAddsFromText(featsStr, primaryKey);
+    const asi = primaryKey ? (adds[primaryKey] || 0) : 0;
+    const halfByKey = { ...adds };
+    if (primaryKey) halfByKey[primaryKey] = 0;
     return { asi, halfByKey };
   }
 
@@ -182,13 +201,805 @@
     return s.replace(/^任务已完成\s*/, "Completed ").replace(/^进行中\s*/, "Active ");
   }
 
+  const GEAR_STAT_EFFECTS = {
+    FOR_OgresForHire_HeadbandOfIntellect: { type: "set", key: "int", value: 17, zh: "弯曲的智力头带", en: "Warped Headband of Intellect" },
+    MAG_BG_OfDexterity_Gloves: { type: "set", key: "dex", value: 18, zh: "敏捷手套", en: "Gloves of Dexterity" },
+    UND_StrengthChair_Leg: { type: "set", key: "str", value: 19, zh: "山丘巨人力量短棒", en: "Club of Hill Giant Strength" },
+    MAG_Viconia_Mace: { type: "set", key: "str", value: 18, zh: "侍女硬头锤", en: "Handmaiden's Mace" },
+    MAG_ofGreaterHealth_Amulet: { type: "set", key: "con", value: 23, zh: "高等生命护符", en: "Amulet of Greater Health" },
+    UNI_ARM_OfGiantHillStrength_Gloves: { type: "set", key: "str", value: 23, zh: "霜巨人力量拳套", en: "Gauntlets of Frost Giant Strength" },
+    MAG_BarbMonk_Defensive_Cloth: { type: "add", key: "dex", delta: 2, cap: 20, zh: "优雅布衣", en: "The Graceful Cloth" },
+    MAG_BarbMonk_Offensive_Cloth: { type: "add", key: "str", delta: 2, cap: 20, zh: "力量布衣", en: "The Mighty Cloth" },
+    ARM_Splint_Body_Dwarven: { type: "add", key: "con", delta: 2, cap: 20, zh: "矮人板条甲", en: "Dwarven Splintmail" },
+    MAG_GleamingSorcery_Hat: { type: "add", key: "cha", delta: 2, cap: 22, zh: "天赋神权", en: "Birthright" },
+    SCE_KhalidsGift: { type: "add", key: "wis", delta: 1, cap: 21, zh: "卡利德的礼物", en: "Khalid's Gift" },
+    MAG_WYRM_Commander_Longsword: { type: "add", key: "cha", delta: 2, cap: 24, zh: "雷文伽德公爵的长剑", en: "Duke Ravengard's Longsword" },
+    PLA_SmugglerRing: { type: "add", key: "cha", delta: -1, floor: 1, zh: "走私犯之戒", en: "Smuggler's Ring" },
+    MAG_BG_Harmonium_Halberd: {
+      type: "multi",
+      zh: "风琴长戟",
+      en: "Harmonium Halberd",
+      changes: [
+        { key: "str", delta: 2, cap: 23, hasPenalty: true },
+        { key: "int", delta: -1, floor: 1 },
+        { key: "wis", delta: -1, floor: 1 }
+      ]
+    }
+  };
+
+  function parseElixirStatEffect(elixirStr) {
+    const s = String(elixirStr || "").trim();
+    if (!s) return null;
+    if (/云巨人|Cloud Giant/i.test(s)) return { key: "str", value: 27, labelZh: "云巨人药", labelEn: "Cloud Giant" };
+    if (/山丘巨人|Hill Giant/i.test(s)) return { key: "str", value: 21, labelZh: "山丘药", labelEn: "Hill Giant" };
+    return null;
+  }
+
+  function computeMemberStatBreakdown(opts) {
+    const o = opts || {};
+    const stMap = o.stMap || {};
+    const primaryKey = o.primaryKey || "dex";
+    const asiBonus = Number(o.asiBonus) || 0;
+    const halfByKey = o.halfByKey || {};
+    const hasHag = !!o.hasHag;
+    const hasAraj = !!o.hasAraj;
+    const hasMirror = !!o.hasMirror;
+    const hasMirrorMinorCha = !!o.hasMirrorMinorCha;
+    const slotItemIds = Array.isArray(o.slotItemIds) ? o.slotItemIds.filter(Boolean) : [];
+    const elixirEffect = parseElixirStatEffect(o.elixirStr);
+
+    const addChanges = [];
+    const setCandidates = {};
+    slotItemIds.forEach(id => {
+      const eff = GEAR_STAT_EFFECTS[id];
+      if (!eff) return;
+      if (eff.type === "set") {
+        if (!setCandidates[eff.key] || eff.value > setCandidates[eff.key].value) {
+          setCandidates[eff.key] = { value: eff.value, source: "gear", itemId: id };
+        }
+      } else if (eff.type === "add") {
+        addChanges.push({ key: eff.key, delta: eff.delta, cap: eff.cap || 24, floor: 1, itemId: id });
+      } else if (eff.type === "multi" && Array.isArray(eff.changes)) {
+        eff.changes.forEach(ch => addChanges.push({ ...ch, cap: ch.cap || 24, floor: ch.floor || 1, itemId: id }));
+      }
+    });
+    if (o.race === "Gnome" && slotItemIds.includes("MAG_BG_Nimblefinger_Gloves")) {
+      addChanges.push({ key: "dex", delta: 2, cap: 20, floor: 1, itemId: "MAG_BG_Nimblefinger_Gloves" });
+    } else if ((o.race === "Halfling" || o.race === "Dwarf") && slotItemIds.includes("MAG_BG_Nimblefinger_Gloves")) {
+      addChanges.push({ key: "dex", delta: 1, cap: 20, floor: 1, itemId: "MAG_BG_Nimblefinger_Gloves" });
+    }
+    if (elixirEffect) {
+      if (!setCandidates[elixirEffect.key] || elixirEffect.value > setCandidates[elixirEffect.key].value) {
+        setCandidates[elixirEffect.key] = { value: elixirEffect.value, source: "elixir", labelZh: elixirEffect.labelZh, labelEn: elixirEffect.labelEn };
+      }
+    }
+
+    const finals = {};
+    const naturalFinals = {};
+    const gearAddTotals = {};
+    const overCappedNatural = {};
+    const lockedByKey = {};
+
+    BD_STAT_KEYS.forEach(sk => {
+      const k = sk.key;
+      const startVal = Number(stMap[k]) || 8;
+      const asiAdd = k === primaryKey ? asiBonus : 0;
+      const halfAdd = Number(halfByKey[k]) || 0;
+      const hagAdd = (k === primaryKey && hasHag) ? 1 : 0;
+      const rawNatural = startVal + asiAdd + halfAdd + hagAdd;
+      // BG3 natural stat + feat ASI + Hag's Hair cannot exceed 20
+      let natVal = Math.min(20, rawNatural);
+      if (rawNatural > 20) overCappedNatural[k] = rawNatural - 20;
+
+      // Apply Araj (+2 STR up to 24) and Mirror of Loss (+2 Primary, +1 Patriar CHA up to 24)
+      let permaVal = natVal;
+      if (k === "str" && hasAraj) permaVal = Math.min(24, permaVal + 2);
+      if (k === primaryKey && hasMirror) permaVal = Math.min(24, permaVal + 2);
+      if (k === "cha" && hasMirrorMinorCha) permaVal = Math.min(24, permaVal + 1);
+      naturalFinals[k] = permaVal;
+
+      // Apply gear additive effects respecting BG3 item caps on top of character base+perma
+      let withGear = permaVal;
+      let gDelta = 0;
+      addChanges.filter(ch => ch.key === k).forEach(ch => {
+        const before = withGear;
+        if (ch.delta >= 0) withGear = Math.max(withGear, Math.min(ch.cap || 24, withGear + ch.delta));
+        else withGear = Math.max(ch.floor || 1, withGear + ch.delta);
+        gDelta += (withGear - before);
+      });
+      const finalWithAdd = withGear;
+      gearAddTotals[k] = gDelta;
+
+      const setInfo = setCandidates[k];
+      if (setInfo && setInfo.value > finalWithAdd) {
+        finals[k] = setInfo.value;
+        lockedByKey[k] = setInfo;
+      } else {
+        finals[k] = finalWithAdd;
+      }
+    });
+
+    return { finals, naturalFinals, gearAddTotals, lockedByKey, overCappedNatural, elixirEffect };
+  }
+
+  function getArmorShieldProficiency(classText, raceText) {
+    const cls = String(classText || "");
+    const race = String(raceText || "");
+    const heavy = /(?:战士|圣武士|Fighter|Paladin|奥法骑|Eldritch|冠军|Champion|战师|BattleMaster|圣卫|古贤|复仇|破誓|生命领域|风暴领域|战争领域|自然领域|风暴牧|生命牧|战争牧|Life Domain|Tempest Domain|War Domain|Nature Domain|Tempest)/i.test(cls);
+    const medium = heavy || /(?:野蛮人|Barbarian|游侠|Ranger|牧师|Cleric|德鲁伊|Druid|剑舞|勇气|咒剑|Swords|Valour|Valor|Hexblade|幽追|Gloom|巨人蛮|狂战|Berserker|星辰|Stars)/i.test(cls) || /(?:吉斯洋基|矮人|Githyanki|Dwarf)/i.test(race);
+    const light = medium || /(?:游荡者|Rogue|吟游诗人|Bard|邪术师|Warlock|刺客|Assassin|盗贼|Thief|风流|Swashbuckler|人类|半精灵|精灵|卓尔|Human|Half-Elf|Elf|Drow)/i.test(cls + " " + race);
+    const shield = /(?:战士|圣武士|牧师|德鲁伊|游侠|野蛮人|勇气|咒剑|Fighter|Paladin|Cleric|Druid|Ranger|Barbarian|Valour|Valor|Hexblade|风暴牧|光明牧|生命牧|星辰)/i.test(cls) || /(?:人类|半精灵|Human|Half-Elf)/i.test(race);
+    return { heavy, medium, light, shield };
+  }
+
+  function canEquipFallbackItem(item, prof) {
+    if (!item || !prof) return true;
+    const slot = String(item.slot || "");
+    const eff = String(item.effect || "");
+    if (slot === "盾牌") return !!prof.shield;
+    if (slot === "护甲/服装") {
+      if (/\(\s*服装/.test(eff) || /视为熟练|熟练项|Auto.?Proficien/i.test(eff) || item.id === "MAG_Infernal_Plate_Armor" || item.id === "ARM_Elven_Chain") {
+        return true;
+      }
+      if (/\(\s*重甲/.test(eff)) return !!prof.heavy;
+      if (/\(\s*中甲/.test(eff)) return !!prof.medium;
+      if (/\(\s*轻甲/.test(eff)) return !!prof.light;
+    }
+    return true;
+  }
+
+  const ZH_TO_EN_CLASS = {
+    "战士": "Fighter", "圣武士": "Paladin", "游侠": "Ranger", "野蛮人": "Barbarian",
+    "吟游诗人": "Bard", "游荡者": "Rogue", "法师": "Wizard", "术士": "Sorcerer",
+    "邪术师": "Warlock", "牧师": "Cleric", "德鲁伊": "Druid", "武僧": "Monk"
+  };
+
+  function parseFeatTimelineEntries(featsStr, primaryKey) {
+    const raw = String(featsStr || "").trim();
+    if (!raw) return [];
+    const chunks = raw.split(/\s*(?:→|->|\||;|·)\s*/).filter(Boolean);
+    const entries = [];
+    chunks.forEach((chunk, idx) => {
+      const mLv = chunk.match(/(?:Lv\.?\s*(\d+)|(\d+)\s*级)/i);
+      const triggerLv = mLv ? Number(mLv[1] || mLv[2]) : (idx === 0 ? 4 : (idx === 1 ? 8 : 12));
+      const cleaned = stripAlternativeFeatNotes(chunk);
+      const adds = parseStatAddsFromText(cleaned, primaryKey);
+      entries.push({ triggerLv, text: cleaned, adds });
+    });
+    return entries;
+  }
+
+  function countSaveEarnedFeats(classSplits, totalLevel) {
+    if (Array.isArray(classSplits) && classSplits.length > 0) {
+      let feats = 0;
+      classSplits.forEach(cs => {
+        const lv = Number(cs && cs.level) || 0;
+        const k = String((cs && cs.key) || "").toLowerCase();
+        if (lv >= 4) feats += 1;
+        if (lv >= 8) feats += 1;
+        if (lv >= 12) feats += 1;
+        if (lv >= 16) feats += 1;
+        if (lv >= 19) feats += 1;
+        if (k === "fighter" && lv >= 6) feats += 1;
+        if (k === "fighter" && lv >= 14) feats += 1;
+        if (k === "rogue" && lv >= 10) feats += 1;
+      });
+      return feats;
+    }
+    const lv = Number(totalLevel) || 1;
+    if (lv >= 19) return 5;
+    if (lv >= 16) return 4;
+    return lv >= 12 ? 3 : (lv >= 8 ? 2 : (lv >= 4 ? 1 : 0));
+  }
+
+  function auditSaveMemberAgainstBd(opts) {
+    const o = opts || {};
+    const pm = o.saveMember;
+    if (!pm || !pm.abilities || typeof pm.abilities !== "object") return null;
+    const isEn = !!o.isEn;
+    const lblOf = (k) => {
+      const sk = BD_STAT_KEYS.find(x => x.key === k) || BD_STAT_KEYS[1];
+      return isEn ? sk.en : sk.zh;
+    };
+    const stMap = o.stMap || { str: 8, dex: 16, con: 14, int: 8, wis: 12, cha: 14 };
+    const primaryKey = o.primaryKey || "dex";
+    const saveLv = Number(pm.level) || 1;
+    const isModOver12 = saveLv > 12;
+    const saveAb = pm.abilities;
+    const baseAb = (pm.baseAbilities && typeof pm.baseAbilities === "object") ? pm.baseAbilities : null;
+    const saveFeats = Array.isArray(pm.saveFeats) ? pm.saveFeats : [];
+    const saveEarnedFeats = countSaveEarnedFeats(pm.classSplits, saveLv);
+    const featEntries = parseFeatTimelineEntries(o.featsStr || "", primaryKey);
+
+    // Sum actual feat stat additions recorded inside save binary (if available)
+    const actualFeatAdds = { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 };
+    const actualHalfKeys = new Set();
+    saveFeats.forEach(sf => {
+      const adds = sf && sf.adds;
+      if (!adds || typeof adds !== "object") return;
+      BD_STAT_KEYS.forEach(sk => {
+        const v = Number(adds[sk.key]) || 0;
+        if (v > 0) {
+          actualFeatAdds[sk.key] += v;
+          if (v % 2 === 1) actualHalfKeys.add(sk.key);
+        }
+      });
+    });
+
+    // Apply feats unlocked by current save feat slots (handles out-of-order multiclass dips accurately)
+    // Also track total planned primary/stat adds across all 12 levels so taking a planned +2 ASI early (e.g. Lv4 CHA+2 instead of Dual Wielder) counts as valid trajectory.
+    const totalPlannedAdds = { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 };
+    const earnedFeatAdds = { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 };
+    const futureHalfKeys = new Set();
+    featEntries.forEach((ent, entIdx) => {
+      const hasAnyAdd = Object.values(ent.adds).some(v => v > 0);
+      Object.keys(ent.adds).forEach(k => { totalPlannedAdds[k] += ent.adds[k]; });
+      if (entIdx < saveEarnedFeats) {
+        Object.keys(ent.adds).forEach(k => { earnedFeatAdds[k] += ent.adds[k]; });
+      } else if (hasAnyAdd) {
+        Object.keys(ent.adds).forEach(k => { if (ent.adds[k] === 1) futureHalfKeys.add(k); });
+      }
+    });
+    if (typeof o.explicitAsi === "number" && o.explicitAsi >= 0) {
+      totalPlannedAdds[primaryKey] = Math.max(totalPlannedAdds[primaryKey], o.explicitAsi);
+      if (saveEarnedFeats > 0) {
+        const parsedPrimAsi = featEntries.reduce((s, e) => s + (e.adds[primaryKey] || 0), 0);
+        if (featEntries.length === 0 || o.explicitAsi !== parsedPrimAsi) {
+          earnedFeatAdds[primaryKey] = Math.min(o.explicitAsi, saveEarnedFeats * 2);
+        }
+      }
+    }
+
+    // Collect save-active gear & elixir effects
+    const saveEquippedIds = Array.isArray(o.saveEquippedIds) ? Array.from(new Set(o.saveEquippedIds)) : [];
+    const saveGearAdds = { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 };
+    const saveGearAddList = [];
+    const saveLocked = {};
+    const saveLockSources = {};
+    const pushLockSource = (statKey, srcObj) => {
+      if (!saveLockSources[statKey]) saveLockSources[statKey] = [];
+      saveLockSources[statKey].push(srcObj);
+      if (!saveLocked[statKey] || srcObj.value > saveLocked[statKey].value) {
+        saveLocked[statKey] = srcObj;
+      }
+    };
+    const raceStr = String(pm.race || "");
+    saveEquippedIds.forEach(id => {
+      const eff = GEAR_STAT_EFFECTS[id];
+      if (!eff) return;
+      if (eff.type === "set") {
+        pushLockSource(eff.key, { value: eff.value, source: "gear", itemId: id, labelZh: eff.zh || id, labelEn: eff.en || id });
+      } else if (eff.type === "add") {
+        saveGearAddList.push({ key: eff.key, delta: eff.delta, cap: eff.cap || 24, floor: 1, labelZh: eff.zh || id, labelEn: eff.en || id, hasPenalty: !!eff.hasPenalty });
+      } else if (eff.type === "multi" && Array.isArray(eff.changes)) {
+        eff.changes.forEach(ch => saveGearAddList.push({ ...ch, cap: ch.cap || 24, floor: ch.floor || 1, labelZh: eff.zh || id, labelEn: eff.en || id, hasPenalty: !!ch.hasPenalty }));
+      }
+    });
+    if (/Gnome|侏儒/i.test(raceStr) && saveEquippedIds.includes("MAG_BG_Nimblefinger_Gloves")) {
+      saveGearAddList.push({ key: "dex", delta: 2, cap: 20, floor: 1 });
+    } else if (/Halfling|Dwarf|半身人|矮人/i.test(raceStr) && saveEquippedIds.includes("MAG_BG_Nimblefinger_Gloves")) {
+      saveGearAddList.push({ key: "dex", delta: 1, cap: 20, floor: 1 });
+    }
+    const saveElixirEff = parseElixirStatEffect(pm.elixir);
+    if (saveElixirEff) {
+      pushLockSource(saveElixirEff.key, { value: saveElixirEff.value, source: "elixir", labelZh: saveElixirEff.labelZh, labelEn: saveElixirEff.labelEn });
+    }
+
+    const saveHagKey = String(pm.hagHairStat || "").toLowerCase();
+    const arajForSelf = !!(o.savePermaAcquired && o.savePermaAcquired.arajForSelf);
+    const pendingHag = !!(o.hasHagPlanned && !(o.savePermaAcquired && o.savePermaAcquired.hagHair) && !saveHagKey);
+
+    const issues = [];
+    const respecSteps = [];
+    const cells = [];
+    const inferredBaseMap = {};
+    const lateralDiffs = [];
+
+    // First pass: evaluate raw expected vs save per ability and reconstruct inferredBaseMap
+    const rawEval = BD_STAT_KEYS.map(sk => {
+      const k = sk.key;
+      const lbl = isEn ? sk.en : sk.zh;
+      const planStart = Number(stMap[k]) || 8;
+      const saveVal = Number(saveAb[k]);
+      const baseActual = (baseAb && Number.isFinite(Number(baseAb[k]))) ? Number(baseAb[k]) : null;
+      const lockInfo = saveLocked[k] || null;
+      const hasExplicitFeats = saveFeats.length > 0;
+      const usedFeatAddOnK = hasExplicitFeats ? actualFeatAdds[k] : earnedFeatAdds[k];
+
+      // Build expected runtime score from planned opening + feats (prefer actual save feats if present so weird/early ASIs aren't flagged as stat errors)
+      const natPlanExp = Math.min(20, planStart + earnedFeatAdds[k] + (saveHagKey === k ? 1 : 0)) + ((k === "str" && arajForSelf) ? 2 : 0);
+      const natTruthExp = (baseActual !== null)
+        ? (Math.min(20, baseActual + usedFeatAddOnK + (saveHagKey === k ? 1 : 0)) + ((k === "str" && arajForSelf) ? 2 : 0))
+        : natPlanExp;
+
+      // Apply save gear additives onto both planned and actual-truth expectations
+      const applyGearAdds = (startV) => {
+        let cur = startV;
+        let d = 0;
+        saveGearAddList.filter(ch => ch.key === k).forEach(ch => {
+          const b = cur;
+          if (ch.delta >= 0) cur = Math.max(cur, Math.min(ch.cap || 24, cur + ch.delta));
+          else cur = Math.max(ch.floor || 1, cur + ch.delta);
+          d += (cur - b);
+        });
+        return { val: cur, delta: d };
+      };
+      const gearPlan = applyGearAdds(natPlanExp);
+      const gearTruth = (baseActual !== null) ? applyGearAdds(natTruthExp) : gearPlan;
+      saveGearAdds[k] = gearTruth.delta;
+
+      const withGearExp = gearPlan.val;
+      const expectedBeforeMirror = (lockInfo && lockInfo.value > withGearExp) ? lockInfo.value : withGearExp;
+      const mirrorExtra = (!lockInfo && !pm.isWhiteShadowheart && saveLv >= 10)
+        ? ((k === primaryKey && o.plannedMirror ? 2 : 0) + (k === "cha" && o.plannedMirrorMinorCha ? 1 : 0))
+        : 0;
+      const expectedWithMirror = mirrorExtra > 0 ? Math.min(24, withGearExp + mirrorExtra) : expectedBeforeMirror;
+      const mirrorMatched = mirrorExtra > 0 && Number.isFinite(saveVal) && (
+        saveVal === expectedWithMirror ||
+        (k === "cha" && o.plannedMirrorMinorCha && saveVal === Math.min(24, withGearExp + 1)) ||
+        (k === primaryKey && o.plannedMirror && saveVal === Math.min(24, withGearExp + 2))
+      );
+
+      // Check whether difference came cleanly from an actual chosen Feat (including 17+half-feat vs clean 16+utility-feat, or 15 base + Resilient +1 -> 16)
+      const featDelta = hasExplicitFeats ? ((actualFeatAdds[k] || 0) - (earnedFeatAdds[k] || 0)) : 0;
+      const isCleanSwapBaseVsHalfFeat = (k === primaryKey) && featDelta < 0 &&
+        baseActual !== null && baseActual >= 16 && planStart >= 16 &&
+        baseActual % 2 === 0 && Math.abs(planStart - baseActual) <= 1;
+      const isCleanHalfFeatBase = (k !== primaryKey) && featDelta > 0 &&
+        baseActual !== null && (baseActual + (actualFeatAdds[k] || 0)) >= 12 &&
+        ((baseActual + (actualFeatAdds[k] || 0)) % 2 === 0);
+      const allowFeatBaseDiff = (baseActual === null || baseActual === planStart || isCleanSwapBaseVsHalfFeat || isCleanHalfFeatBase);
+      const featBaseVal = baseActual !== null ? baseActual : planStart;
+      const featCap = isModOver12 ? 26 : 20;
+      const featExplainedDelta = hasExplicitFeats && featDelta !== 0 && !lockInfo && Number.isFinite(saveVal) &&
+        allowFeatBaseDiff &&
+        (saveVal === Math.min(20, featBaseVal + actualFeatAdds[k] + (saveHagKey === k ? 1 : 0)) + ((k === "str" && arajForSelf) ? 2 : 0) + gearTruth.delta ||
+         (isModOver12 && saveVal === Math.min(featCap, featBaseVal + actualFeatAdds[k] + (saveHagKey === k ? 1 : 0)) + ((k === "str" && arajForSelf) ? 2 : 0) + gearTruth.delta));
+
+      const extraAvailableAdd = Math.max(0, (totalPlannedAdds[k] || 0) - (earnedFeatAdds[k] || 0));
+      const earlyMaxNat = Math.min(20, planStart + Math.min(saveEarnedFeats * 2, (earnedFeatAdds[k] || 0) + extraAvailableAdd) + (saveHagKey === k ? 1 : 0)) + ((k === "str" && arajForSelf) ? 2 : 0);
+      const earlyMatched = !lockInfo && !mirrorMatched && (
+        featExplainedDelta ||
+        (extraAvailableAdd > 0 && Number.isFinite(saveVal) && saveVal > expectedBeforeMirror && saveVal <= (earlyMaxNat + gearPlan.delta) &&
+        ((saveVal - expectedBeforeMirror) === 2 || (saveVal - expectedBeforeMirror) === 1))
+      );
+
+      // Check true opening-stat odd waste on baseActual (if available) rather than blaming Smuggler's Ring -1!
+      const effectiveOddCheckVal = baseActual !== null
+        ? (baseActual + usedFeatAddOnK + (saveHagKey === k ? 1 : 0))
+        : saveVal;
+      const intentionalOdd = (k === primaryKey && pendingHag && effectiveOddCheckVal === 17) ||
+        (k === "cha" && !!o.plannedMirrorMinorCha && mirrorMatched && saveVal % 2 === 1 && saveVal >= 21) ||
+        (baseActual === null && saveGearAdds[k] !== 0 && (saveVal - saveGearAdds[k]) % 2 === 0) ||
+        (baseActual === null && saveVal === planStart && futureHalfKeys.has(k)) ||
+        (baseActual !== null && futureHalfKeys.has(k) && actualFeatAdds[k] === 0 && baseActual === planStart);
+      const isOddWaste = !lockInfo && Number.isFinite(effectiveOddCheckVal) && effectiveOddCheckVal >= 9 && effectiveOddCheckVal % 2 === 1 && !intentionalOdd;
+
+      // Also check whether baseActual itself matches planStart + gearDelta even when feat/smuggler changes runtime
+      const expectedAtSave = mirrorMatched ? saveVal : expectedBeforeMirror;
+      const delta = Number.isFinite(saveVal) ? (saveVal - expectedAtSave) : 0;
+
+      const mirrorUsedDelta = mirrorMatched ? Math.max(0, saveVal - withGearExp) : 0;
+      const earlyUsedDelta = earlyMatched ? Math.max(0, saveVal - expectedBeforeMirror) : 0;
+      if (baseActual !== null) {
+        inferredBaseMap[k] = baseActual;
+      } else if (lockInfo) {
+        inferredBaseMap[k] = planStart;
+      } else if (Number.isFinite(saveVal)) {
+        const rev = saveVal - earnedFeatAdds[k] - earlyUsedDelta - (saveHagKey === k ? 1 : 0) - saveGearAdds[k] - ((k === "str" && arajForSelf) ? 2 : 0) - mirrorUsedDelta;
+        inferredBaseMap[k] = Math.max(8, Math.min(17, rev));
+      } else {
+        inferredBaseMap[k] = planStart;
+      }
+      return { k, lbl, planStart, baseActual, saveVal, expectedAtSave, delta, lockInfo, lockSources: saveLockSources[k] || [], natTruthExp, mirrorMatched, earlyMatched, featExplainedDelta, featDelta, gearDelta: gearTruth.delta, usedFeatAddOnK, isOddWaste };
+    });
+
+    const basePb = computePointBuyMeta(inferredBaseMap, primaryKey, isEn ? "en" : "zh");
+    const wantsGiantForStr = !!o.dumpStrElixir || ((parseElixirStatEffect(o.plannedElixir) || {}).key === "str");
+
+    rawEval.forEach(ev => {
+      const { k, lbl, planStart, baseActual, saveVal, expectedAtSave, delta, lockInfo, lockSources, natTruthExp, mirrorMatched, earlyMatched, featExplainedDelta, featDelta, gearDelta, usedFeatAddOnK, isOddWaste } = ev;
+      let status = "ok";
+      let hint = "";
+      if (lockInfo) {
+        const lockLabel = isEn ? (lockInfo.labelEn || "gear") : (lockInfo.labelZh || "装备");
+        const statNaturallyBeatsLock = natTruthExp > lockInfo.value;
+        const lockWarns = [];
+
+        // 0) Redundant lock when natural score already beats lock floor (e.g. 22 natural STR + 21 Hill Giant Elixir)
+        if (statNaturallyBeatsLock) {
+          const msg = isEn
+            ? `Natural ${lbl} (${natTruthExp}) already exceeds ${lockLabel} (${lockInfo.value}); elixir/gear lock has no effect`
+            : `当前天然${lbl}已达 ${natTruthExp}，${lockLabel}(${lockInfo.value}) 已失去保底效果（建议改喝嗜血/警觉灵药或换云巨人药）`;
+          issues.push({ severity: "warn", code: "lock_exceeded_by_natural", key: k, msg });
+          lockWarns.push(msg);
+        } else {
+          // 1) Base opening stat not dumped to 8
+          if (baseActual !== null && baseActual > 8) {
+            const msg = (!wantsGiantForStr && k === primaryKey)
+              ? (isEn
+                ? `Locked at ${lockInfo.value} by ${lockLabel}, while save base ${lbl} is ${baseActual} (respec ${lbl} to 8 if sticking to elixirs, or switch elixir)`
+                : `已激活${lockLabel}覆盖 ${lockInfo.value}，建号裸${lbl}=${baseActual}（若长期吃药可洗回 8 转投体/敏，否则改喝嗜血/警觉灵药即可）`)
+              : (isEn
+                ? `Locked at ${lockInfo.value} by ${lockLabel}, but save base ${lbl} is ${baseActual} (respec base ${lbl} to 8)`
+                : `已激活${lockLabel}覆盖 ${lockInfo.value}，但实测建号裸${lbl}=${baseActual}（可洗回 8 把购点转投体/敏）`);
+            issues.push({ severity: "warn", code: "un_dumped_base", key: k, msg });
+            respecSteps.push(isEn ? `Base ${lbl}: ${baseActual} → 8` : `建号裸${lbl} ${baseActual} → 8`);
+            lockWarns.push(msg);
+          } else if (baseActual === null && planStart > 8 && (o.dumpStrElixir || k === "str" || k === "dex")) {
+            const msg = isEn
+              ? `Locked at ${lockInfo.value} by ${lockLabel}; planned dump is 8 (verify base isn't overinvested)`
+              : `受${lockLabel}锁定为 ${lockInfo.value}；规划开卡为 ${planStart}（高于 8 的部分建议转投体/敏）`;
+            issues.push({ severity: "warn", code: "un_dumped_base", key: k, msg });
+            lockWarns.push(msg);
+          }
+
+          // 2) Feat ASIs / Half-feats wasted under active lock (high value, low false-positive)
+          const wastedFeats = (actualFeatAdds[k] || 0) > 0
+            ? saveFeats.filter(sf => sf.adds && Number(sf.adds[k]) > 0)
+            : [];
+          if (wastedFeats.length > 0 && natTruthExp <= lockInfo.value) {
+            const featNames = wastedFeats.map(sf => `L${sf.level} ${isEn ? (sf.en || sf.zh || sf.key) : (sf.zh || sf.en || sf.key)}(${lbl}+${sf.adds[k]})`).join(" / ");
+            const msg = isEn
+              ? `${lockLabel} locks ${lbl} at ${lockInfo.value}, overriding feat ${featNames} (respec to CON/DEX or utility feat)`
+              : `已激活${lockLabel}锁定 ${lbl}=${lockInfo.value}，专长「${featNames}」加的点数被覆盖无收益，建议洗点改投体/敏或换功能专长`;
+            issues.push({ severity: "warn", code: "feat_wasted_under_lock", key: k, msg });
+            respecSteps.push(isEn ? `Respec feat: ${featNames}` : `重选专长：将「${featNames}」改投其它属性或功能专长`);
+            lockWarns.push(msg);
+          }
+
+          // 3) Multiple fixed lock sources overlapping on the same stat (e.g. Hill Giant 21 + Giant Club 19, or 23 Gloves + 21 Elixir)
+          if (lockSources.length > 1) {
+            const sorted = [...lockSources].sort((a, b) => b.value - a.value);
+            const overridden = sorted.slice(1).map(s => `${isEn ? s.labelEn : s.labelZh}(${s.value})`).join(" / ");
+            const msg = isEn
+              ? `${lockLabel} (${lockInfo.value}) overrides ${overridden} on ${lbl}; swap the redundant gear/elixir slot`
+              : `当前${lockLabel}(${lockInfo.value})已覆盖「${overridden}」的锁定词条，白占武器/装备或灵药栏位，建议换其它配装/灵药`;
+            issues.push({ severity: "warn", code: "redundant_lock_source", key: k, msg });
+            lockWarns.push(msg);
+          }
+
+          // 4) Additive stat gear swallowed by active lock (e.g. Mighty Cloth +2, Harmonium Halberd +2 w/ -1 INT/-1 WIS)
+          const posGearAdds = saveGearAddList.filter(ch => ch.key === k && ch.delta > 0);
+          if (posGearAdds.length > 0) {
+            posGearAdds.forEach(ch => {
+              const gLbl = isEn ? (ch.labelEn || "gear") : (ch.labelZh || "装备");
+              const capNote = ch.cap && ch.cap < lockInfo.value ? (isEn ? ` (cap ${ch.cap})` : `，上限仅${ch.cap}`) : "";
+              if (ch.hasPenalty) {
+                const msg = isEn
+                  ? `${gLbl} (+${ch.delta} ${lbl}${capNote}) is overridden by ${lockLabel} (${lockInfo.value}) while still applying stat penalties — swap weapon`
+                  : `「${gLbl}」的 +${ch.delta}${lbl} 词条${capNote}已被${lockLabel}(${lockInfo.value})覆盖未生效，且白吃智/感减值，建议换回常规武器`;
+                issues.push({ severity: "warn", code: "gear_add_swallowed_by_lock", key: k, msg });
+                lockWarns.push(msg);
+              } else {
+                const msg = isEn
+                  ? `${gLbl} (+${ch.delta} ${lbl}${capNote}) stat bonus is superseded while ${lockLabel} (${lockInfo.value}) is active`
+                  : `「${gLbl}」的 +${ch.delta}${lbl} 词条${capNote}暂被${lockLabel}(${lockInfo.value})覆盖未生效（若非看重其它特效可换装备）`;
+                issues.push({ severity: "info", code: "gear_add_swallowed_by_lock", key: k, msg });
+              }
+            });
+          }
+
+          // 5) Permanent STR/primary buffs (Araj +2, Hag Hair +1 on same stat) under active lock
+          const lockPermaNames = [];
+          if (k === "str" && arajForSelf) lockPermaNames.push(isEn ? "Potion of Everlasting Vigour (+2 STR)" : "活力药水 (+2力)");
+          if (saveHagKey === k && k === primaryKey) lockPermaNames.push(isEn ? "Auntie Ethel's Hair (+1)" : "鬼婆头皮 (+1)");
+          if (lockPermaNames.length > 0) {
+            const permaText = lockPermaNames.join(isEn ? " + " : "、");
+            const isPermanentDumpRoute = (k === "str" && !!o.dumpStrElixir) ||
+              (lockInfo.source === "gear" && planStart === 8 && (totalPlannedAdds[k] || 0) === 0) ||
+              (k !== primaryKey && planStart === 8 && (totalPlannedAdds[k] || 0) === 0);
+            if (isPermanentDumpRoute) {
+              const msg = isEn
+                ? `${permaText} is wasted on a permanently ${lbl}-dumped build using ${lockLabel} (${lockInfo.value})`
+                : `所选 BD 毕业仍靠${lockLabel}(${lockInfo.value})锁死${lbl}，身上的${permaText}等于直接浪费（建议改配天然高${lbl}队友或换天然路线）`;
+              issues.push({ severity: "warn", code: "perma_wasted_by_lock", key: k, msg });
+              lockWarns.push(msg);
+            } else {
+              issues.push({
+                severity: "info",
+                code: "perma_superseded_by_lock",
+                key: k,
+                msg: isEn
+                  ? `${lockLabel} (${lockInfo.value}) temporarily supersedes ${permaText}; it takes effect once you drop the lock and build natural ${lbl}`
+                  : `当前${lockLabel}(${lockInfo.value})暂覆盖了${permaText}；后期洗回天然高${lbl}并改喝嗜血/警觉灵药后会自动生效`
+              });
+            }
+          }
+        }
+
+        if (lockWarns.length > 0) {
+          status = "warn";
+          hint = lockWarns[0];
+        } else {
+          status = "lock";
+          hint = (baseActual === 8)
+            ? (isEn
+              ? `Active ${lockLabel} sets ${lbl} to ${lockInfo.value} (verified base ${lbl}=8 ✓)`
+              : `已激活${lockLabel}覆盖 ${lockInfo.value}（已核验建号裸${lbl}=8，零浪费 ✓）`)
+            : (isEn
+              ? `Active ${lockLabel} sets ${lbl} to ${lockInfo.value} (make sure naked ${lbl} is ${planStart})`
+              : `已激活${lockLabel}覆盖为 ${lockInfo.value}（洗点时确认裸${lbl}=${planStart}）`);
+        }
+      } else if (delta === 0) {
+        if (isOddWaste) {
+          status = "warn";
+          hint = isEn ? `${lbl} ${saveVal} is odd (1 wasted modifier point)` : `${lbl} ${saveVal} 为单数（少 1 点属性调整值，可顺手调成偶数）`;
+          issues.push({ severity: "warn", code: "odd_waste", key: k, msg: hint });
+          respecSteps.push(isEn ? `${lbl}: ${saveVal} → ${saveVal - 1} or ${saveVal + 1}` : `${lbl} ${saveVal} → 建议调成偶数 (${saveVal - 1}/${saveVal + 1})`);
+        } else {
+          status = "ok";
+          hint = mirrorMatched
+            ? (isEn ? `Aligned with Lv${saveLv} (+Mirror of Loss)` : `与当前 Lv${saveLv} 对齐（已含失落之镜加成）`)
+            : (gearDelta < 0
+              ? (isEn ? `${lbl} ${saveVal} (base ${baseActual !== null ? baseActual : saveVal - gearDelta}, ${gearDelta} from equipped gear)` : `${lbl} 实测 ${saveVal}（建号原值 ${baseActual !== null ? baseActual : saveVal - gearDelta}，穿戴装备 ${gearDelta}）`)
+              : (isEn ? `Aligned with Lv${saveLv} path (${expectedAtSave})` : `与当前 Lv${saveLv} 进度对齐 (${expectedAtSave})`));
+        }
+      } else if (earlyMatched) {
+        status = "ok";
+        if (featExplainedDelta && featDelta < 0) {
+          const diffMissing = (earnedFeatAdds[k] || 0) - (actualFeatAdds[k] || 0);
+          const featsStrLower = String(o.featsStr || "").toLowerCase();
+          const altFeats = saveFeats.filter(sf => !sf.adds || !sf.adds[k]);
+          const customAltFeats = altFeats.filter(sf => {
+            const zh = String(sf.zh || "").toLowerCase();
+            const en = String(sf.en || "").toLowerCase();
+            return !((zh && featsStrLower.includes(zh)) || (en && featsStrLower.includes(en)));
+          });
+          const pickedAlt = customAltFeats.length > 0 ? customAltFeats : altFeats;
+          const altNames = pickedAlt.map(sf => `L${sf.level} ${isEn ? (sf.en || sf.zh || sf.key) : (sf.zh || sf.en || sf.key)}`);
+          const altParen = altNames.length ? `（${altNames.join(" / ")}）` : "";
+          const altParenEn = altNames.length ? ` (${altNames.join(" / ")})` : "";
+          hint = (baseActual !== null && baseActual !== planStart)
+            ? (isEn
+              ? `${lbl} ${saveVal} (template ${expectedAtSave}): save opened clean even ${baseActual} and picked utility feat${altParenEn} instead of template ${planStart} + half-feat/ASI path`
+              : `${lbl} ${saveVal}（模板原期 ${expectedAtSave}）：存档以零浪费偶数 ${baseActual} 开卡并改选了功能专长${altParen}，未走模板「开卡 ${planStart} + 半专长/加值」路线，后续专长位可补回`)
+            : (isEn
+              ? `${lbl} ${saveVal} (template ${expectedAtSave}): save picked utility feat${altParenEn} instead of +${diffMissing} ${lbl} (can catch up later)`
+              : `${lbl} ${saveVal}（模板原期 ${expectedAtSave}）：存档当前改选了功能专长${altParen}替代 ${lbl}+${diffMissing}，可在后续专长位补回`);
+          issues.push({ severity: "info", code: "feat_swapped_for_utility", key: k, msg: hint });
+        } else if (featExplainedDelta) {
+          const isWithinPlanTotal = (actualFeatAdds[k] || 0) <= (totalPlannedAdds[k] || 0);
+          hint = isWithinPlanTotal
+            ? (isEn
+              ? `${lbl} ${saveVal}: save feat picked +${actualFeatAdds[k]} ${lbl} early (roadmap swap only, legal)`
+              : `${lbl} ${saveVal}：存档专长已提前自选 ${lbl}+${actualFeatAdds[k]}（仅专长顺序对调，后续补回模板功能专长即可）`)
+            : (isEn
+              ? `${lbl} ${saveVal}: custom save feat chose +${actualFeatAdds[k]} ${lbl} instead of template utility feat`
+              : `${lbl} ${saveVal}：存档实选了 +${actualFeatAdds[k]} ${lbl}专长替代模板功能专长（注意后续终值勿超上限）`);
+          issues.push({ severity: "info", code: "early_asi", key: k, msg: hint });
+        } else {
+          hint = isEn
+            ? `${lbl} ${saveVal}: planned +${delta} ASI taken early (no waste)`
+            : `${lbl} ${saveVal}：已提前点出规划内的 +${delta} 属性专长（顺序对调，后续补回其他专长即可）`;
+          issues.push({ severity: "info", code: "early_asi", key: k, msg: hint });
+        }
+      } else {
+        const isPrim = k === primaryKey;
+        const absD = Math.abs(delta);
+        const effBase = (baseActual !== null ? baseActual : saveVal);
+        const isLegalEvenSecondary = effBase % 2 === 0 && expectedAtSave % 2 === 0 &&
+          ((effBase >= 12 && expectedAtSave >= 12) || (k !== "con" && effBase >= 8 && effBase <= 12 && expectedAtSave >= 8 && expectedAtSave <= 12));
+        const isValidLateralSwap = !isPrim && !isOddWaste && basePb.pbOk && isLegalEvenSecondary;
+        const isModOver12Upgrade = isModOver12 && !isOddWaste && delta > 0 && delta % 2 === 0 && saveVal <= 26;
+        if (isValidLateralSwap) {
+          status = "ok";
+          const gearNote = gearDelta !== 0
+            ? (isEn ? ` [${gearDelta > 0 ? "+" + gearDelta : gearDelta} from gear]` : ` [含当前装备 ${gearDelta > 0 ? "+" + gearDelta : gearDelta}]`)
+            : "";
+          hint = isEn
+            ? `${lbl} ${saveVal} vs template ${expectedAtSave} (valid even 27pt lateral split)${gearNote}`
+            : `${lbl} ${saveVal} vs 模板 ${expectedAtSave}（无奇数浪费的常规属性微调，无需洗点）${gearNote}`;
+          lateralDiffs.push({ lbl, saveVal: baseActual !== null && gearDelta !== 0 ? `${saveVal}(底${baseActual})` : saveVal, expectedAtSave });
+        } else if (isModOver12Upgrade) {
+          status = "ok";
+          hint = isEn
+            ? `${lbl} ${saveVal}: Mod Lv${saveLv} post-12 ASI growth (+${delta})`
+            : `${lbl} ${saveVal}：超 12 级 Mod 存档额外加点 (+${delta}，自动放行)`;
+          issues.push({ severity: "info", code: "mod_over_12_asi", key: k, msg: hint });
+        } else if (gearDelta !== 0 && baseActual === planStart && !isOddWaste) {
+          status = "ok";
+          hint = isEn
+            ? `${lbl} ${saveVal} (base ${baseActual} aligned, ${gearDelta > 0 ? "+" + gearDelta : gearDelta} from equipped gear)`
+            : `${lbl} 实测 ${saveVal}（建号 ${baseActual} 完全对齐，差值来自当前穿戴装备 ${gearDelta > 0 ? "+" + gearDelta : gearDelta}）`;
+          issues.push({ severity: "info", code: "gear_delta", key: k, msg: hint });
+        } else if (isPrim && delta < 0 && absD >= 2) {
+          status = "bad";
+          hint = isEn
+            ? `Primary ${lbl}: expected ${expectedAtSave} at Lv${saveLv}, save is ${saveVal} (${delta})`
+            : `主属性${lbl}偏低：Lv${saveLv} 期望 ${expectedAtSave}，实测 ${saveVal} (${delta})`;
+          issues.push({ severity: "bad", code: "primary_mismatch", key: k, msg: hint });
+          respecSteps.push(isEn ? `${lbl}: ${saveVal} → ${expectedAtSave}` : `${lbl} ${saveVal} → ${expectedAtSave} (期望开卡 ${planStart})`);
+        } else {
+          status = isPrim && absD >= 2 ? "bad" : "warn";
+          const oddSuffix = isOddWaste ? (isEn ? " (odd waste)" : " · 单数浪费1点") : "";
+          hint = isEn
+            ? `${lbl}: expected ${expectedAtSave}, save is ${saveVal} (${delta > 0 ? "+" + delta : delta})${oddSuffix}`
+            : `${lbl} 期望 ${expectedAtSave} → 实测 ${saveVal} (${delta > 0 ? "+" + delta : delta})${oddSuffix}`;
+          issues.push({ severity: status, code: isOddWaste ? "odd_waste" : "stat_delta", key: k, msg: hint });
+          respecSteps.push(isEn ? `${lbl}: ${saveVal} → ${expectedAtSave}` : `${lbl} ${saveVal} → ${expectedAtSave}`);
+        }
+      }
+
+      cells.push({
+        key: k,
+        lbl,
+        planStart,
+        baseActual,
+        expectedAtSave: earlyMatched ? saveVal : expectedAtSave,
+        saveVal: Number.isFinite(saveVal) ? saveVal : expectedAtSave,
+        delta: earlyMatched ? 0 : delta,
+        isLocked: !!lockInfo,
+        isOddWaste,
+        earnedFeatAdd: usedFeatAddOnK,
+        saveGearAdd: gearDelta,
+        status,
+        hint
+      });
+    });
+
+    if (baseAb && !basePb.pbOk) {
+      issues.push({
+        severity: "warn",
+        code: "base_pb_over",
+        msg: isEn ? `Save base point-buy exceeds 27 (${basePb.minCost}/27)` : `存档建号购点超出常规 27 点 (${basePb.minCost}/27)`
+      });
+    } else if (baseAb && basePb.minCost < 27) {
+      issues.push({
+        severity: "info",
+        code: "base_pb_under",
+        msg: isEn ? `Save creation used ${basePb.minCost}/27 points (${27 - basePb.minCost} unspent)` : `存档建号仅用了 ${basePb.minCost}/27 购点（还剩 ${27 - basePb.minCost} 点可补）`
+      });
+    }
+
+    if (saveFeats.length > 0) {
+      const featSummary = saveFeats.map(sf => {
+        const nm = isEn ? (sf.en || sf.zh || sf.key) : (sf.zh || sf.en || sf.key);
+        const addsList = sf.adds ? BD_STAT_KEYS.filter(sk => sf.adds[sk.key]).map(sk => `${isEn ? sk.en : sk.zh}+${sf.adds[sk.key]}`) : [];
+        return addsList.length > 0 ? `L${sf.level} ${nm}(${addsList.join("/")})` : `L${sf.level} ${nm}`;
+      }).join(" · ");
+      issues.push({
+        severity: "info",
+        code: "save_feats_summary",
+        msg: isEn ? `Save feats: ${featSummary}` : `实选专长：${featSummary}`
+      });
+    }
+
+    if (lateralDiffs.length > 0) {
+      const gotStr = lateralDiffs.map(d => `${d.lbl}${d.saveVal}`).join("/");
+      const expStr = lateralDiffs.map(d => `${d.lbl}${d.expectedAtSave}`).join("/");
+      issues.push({
+        severity: "info",
+        code: "lateral_swap",
+        msg: isEn
+          ? `Secondary split preference (${gotStr} vs template ${expStr}; legal even point-buy, no respec needed)`
+          : `次要属性侧重微调（实测 ${gotStr} vs 模板 ${expStr}，均无奇数浪费，无需洗点）`
+      });
+    }
+
+    // Hag Hair checks
+    if (o.hasHagPlanned && o.savePermaAcquired && o.savePermaAcquired.hagHair && !o.savePermaAcquired.hagOwnerIsSelf) {
+      issues.push({
+        severity: "warn",
+        code: "hag_taken_by_other",
+        msg: isEn ? "Auntie Ethel's Hair is on another party member — consider switching to No-Hag route" : "鬼婆头皮已被其他队友吃掉，可切「无头皮」路线或重调分配"
+      });
+    }
+    if (saveHagKey && saveHagKey !== primaryKey) {
+      issues.push({
+        severity: "bad",
+        code: "hag_wrong_stat",
+        msg: isEn
+          ? `Save has Hag's Hair on ${lblOf(saveHagKey)}, conflicting with BD primary ${lblOf(primaryKey)}`
+          : `存档鬼婆头皮(+1)吃在${lblOf(saveHagKey)}，与所选BD主属性(${lblOf(primaryKey)})不一致`
+      });
+    }
+
+    // Class & Early-Multiclass trajectory checks
+    const splits = Array.isArray(pm.classSplits) ? pm.classSplits : [];
+    const classHints = Array.isArray(o.classHints) ? o.classHints : [];
+    if (classHints.length > 0 && (splits.length > 0 || pm.classes)) {
+      const actualClsBlob = [
+        pm.classes || "",
+        pm.classesEn || "",
+        ...splits.map(s => `${s.zh || ""} ${s.en || ""} ${s.key || ""}`)
+      ].join(" ").toLowerCase();
+      const hasMatch = classHints.some(ch => {
+        const en = ZH_TO_EN_CLASS[ch] || "";
+        return actualClsBlob.includes(String(ch).toLowerCase()) || (en && actualClsBlob.includes(en.toLowerCase()));
+      });
+      if (!hasMatch) {
+        issues.push({
+          severity: "bad",
+          code: "class_mismatch",
+          msg: isEn
+            ? `Save class (${pm.classes || "-"}) does not match planned template (${o.buildName || "-"})`
+            : `存档职业「${pm.classes || "-"}」与所选模板「${o.buildName || "-"}」跨度较大，建议匹配对应BD或找守墓人洗点`
+        });
+      }
+    }
+    if (splits.length > 1 && saveLv >= 5 && saveLv <= 6) {
+      const expectsCasterOrBardExtra = /(剑舞|剑咏|Swords|Bladesing)/i.test(String(o.buildName || ""));
+      const expectsMartialExtra = expectsCasterOrBardExtra || /(战士|游侠|野蛮人|武僧|圣武士|Fighter|Ranger|Barbarian|Monk|Paladin)/i.test(classHints.join(" "));
+      if (expectsMartialExtra) {
+        const needSingleLv = expectsCasterOrBardExtra ? 6 : 5;
+        const maxClsLv = Math.max(...splits.map(s => Number(s.level) || 0));
+        if (maxClsLv < needSingleLv) {
+          issues.push({
+            severity: "bad",
+            code: "delayed_extra_attack",
+            msg: isEn
+              ? `Lv${saveLv} multiclassed early (max single class Lv${maxClsLv} < Lv${needSingleLv} Extra Attack)`
+              : `Lv${saveLv} 过早兼职（当前最高单职 ${maxClsLv} 级，会拖慢 ${needSingleLv} 级二打质变）`
+          });
+        }
+      }
+    }
+
+    // Elixir synergy check
+    const plannedElx = String(o.plannedElixir || "");
+    const plannedElxEff = parseElixirStatEffect(plannedElx);
+    const wantsGiant = !!o.dumpStrElixir || (plannedElxEff && plannedElxEff.key === "str");
+    if (wantsGiant && saveLv >= 4 && !pm.elixir) {
+      issues.push({
+        severity: "info",
+        code: "missing_elixir",
+        msg: isEn ? `No active elixir (recommended: ${plannedElx})` : `当前未喝灵药（推荐常驻：${plannedElx}）`
+      });
+    } else if (saveElixirEff && saveElixirEff.key === "str" && !wantsGiant && primaryKey !== "str" && !saveEquippedIds.includes("MAG_StrongString_Longbow")) {
+      issues.push({
+        severity: "warn",
+        code: "elixir_mismatch",
+        msg: isEn
+          ? `Using ${saveElixirEff.labelEn} on non-STR build (usually Bloodlust or Vigilance is better)`
+          : `当前喝了${saveElixirEff.labelZh}，但此流派非力量依赖，通常改喝嗜血/警觉灵药更优`
+      });
+    }
+
+    const hasBad = issues.some(x => x.severity === "bad");
+    if (isModOver12 && !issues.some(x => x.code === "mod_over_12_asi")) {
+      issues.push({
+        severity: "info",
+        code: "mod_over_12",
+        msg: isEn ? `Modded Lv${saveLv} (>12 cap) detected — extra progression tolerated` : `检测到超 12 级 Mod 存档 (Lv${saveLv})，13 级后额外专长与属性已自动放行`
+      });
+    }
+    const hasWarn = issues.some(x => x.severity === "warn");
+    const overall = hasBad ? "bad" : (hasWarn ? "warn" : "ok");
+    const verdictText = overall === "ok"
+      ? (isEn ? `Aligned (Lv${saveLv})` : `✓ Lv${saveLv} 完全对齐`)
+      : (overall === "bad"
+        ? (isEn ? `${issues.filter(x => x.severity !== "info").length} Critical Drift` : `🔴 建议洗点 (${issues.filter(x => x.severity !== "info").length} 项偏移)`)
+        : (isEn ? `${issues.filter(x => x.severity !== "info").length} Optimization Tip` : `⚠ ${issues.filter(x => x.severity !== "info").length} 处优化提醒`));
+
+    return {
+      overall,
+      verdictText,
+      saveLevel: saveLv,
+      saveEarnedFeats,
+      cells,
+      issues,
+      respecSteps,
+      inferredBaseMap,
+      pendingHag
+    };
+  }
+
   const api = {
     BD_STAT_KEYS,
+    GEAR_STAT_EFFECTS,
     parseStatStringToMap,
+    parseElixirStatEffect,
     formatStatMap,
     inferPrimaryZhFromStats,
     inferAsiAndHalfFeats,
+    parseFeatTimelineEntries,
+    countSaveEarnedFeats,
     computePointBuyMeta,
+    computeMemberStatBreakdown,
+    auditSaveMemberAgainstBd,
+    getArmorShieldProficiency,
+    canEquipFallbackItem,
     localizeStoryNight,
     localizeEvidence
   };

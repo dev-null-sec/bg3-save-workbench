@@ -143,6 +143,8 @@ Test("LsmfReader.Parse decodes synthetic LSMF equipped slots and Co-op display n
         "game.inventory.v0.WieldingComponent",
         "game.inventory.v0.MemberComponent",
         "game.display_names.v2.Component",
+        "game.stats.v3.StatsComponent",
+        "game.stats.v0.ClassesComponent",
     ];
     int nameBaseRel = cursor;
     var nameOffs = new int[compNames.Length];
@@ -191,7 +193,9 @@ Test("LsmfReader.Parse decodes synthetic LSMF equipped slots and Co-op display n
     WriteOwnerMapEntry(1, omItemOnlyRel, 3, 1);
     WriteOwnerMapEntry(2, omItemOnlyRel, 4, 1);
     WriteOwnerMapEntry(3, omWearerOnlyRel, 5, 1);
-    cursor += 4 * 32;
+    WriteOwnerMapEntry(4, omWearerOnlyRel, 6, 1);
+    WriteOwnerMapEntry(5, omWearerOnlyRel, 7, 1);
+    cursor += 6 * 32;
     int omEndRel = cursor;
 
     // Data blobs for each component:
@@ -244,7 +248,29 @@ Test("LsmfReader.Parse decodes synthetic LSMF equipped slots and Co-op display n
     BitConverter.GetBytes((ulong)tsEndRel).CopyTo(buf, BaseOffset + dnDataRel + 8);
     cursor += 16;
 
-    // Write 6 x 48-byte CompMeta entries
+    // Comp 6: StatsComponent (36 bytes per entity: +8=6 ints [STR..CHA], +32=profBonus)
+    int statsDataRel = cursor;
+    int[] expectedStats = [21, 18, 14, 8, 10, 16, 4];
+    for (int a = 0; a < 7; a++)
+        BitConverter.GetBytes(expectedStats[a]).CopyTo(buf, BaseOffset + statsDataRel + 8 + a * 4);
+    cursor += 36;
+
+    // Comp 7: ClassesComponent (16-byte span pointing to 2 x 40-byte entries)
+    Guid bardGuid = Guid.Parse("92cd50b6-eb1b-4824-8adb-853e90c34c90");
+    Guid fighterGuid = Guid.Parse("721dfac3-92d4-41f5-b773-b7072a86232f");
+    int clsStartRel = cursor;
+    WriteGuidSwapped(buf, BaseOffset + clsStartRel, bardGuid);
+    BitConverter.GetBytes(10).CopyTo(buf, BaseOffset + clsStartRel + 32);
+    WriteGuidSwapped(buf, BaseOffset + clsStartRel + 40, fighterGuid);
+    BitConverter.GetBytes(2).CopyTo(buf, BaseOffset + clsStartRel + 72);
+    cursor += 80;
+    int clsEndRel = cursor;
+    int clsDataRel = cursor;
+    BitConverter.GetBytes((ulong)clsStartRel).CopyTo(buf, BaseOffset + clsDataRel);
+    BitConverter.GetBytes((ulong)clsEndRel).CopyTo(buf, BaseOffset + clsDataRel + 8);
+    cursor += 16;
+
+    // Write 8 x 48-byte CompMeta entries
     void WriteCompMeta(int idx, int esz, int ecnt, int doffRel)
     {
         int p = BaseOffset + compBaseRel + idx * 48;
@@ -260,6 +286,8 @@ Test("LsmfReader.Parse decodes synthetic LSMF equipped slots and Co-op display n
     WriteCompMeta(3, 8, 1, wgcDataRel);
     WriteCompMeta(4, 8, 1, mcDataRel);
     WriteCompMeta(5, 16, 1, dnDataRel);
+    WriteCompMeta(6, 36, 1, statsDataRel);
+    WriteCompMeta(7, 16, 1, clsDataRel);
 
     // Patch header (16: blockOff, 32: nameSz, 36: cnt)
     BitConverter.GetBytes((ulong)nameBaseRel).CopyTo(buf, 16);
@@ -275,6 +303,12 @@ Test("LsmfReader.Parse decodes synthetic LSMF equipped slots and Co-op display n
         "EquippedByOwnerAndItem missing main hand slot");
     Assert(parsed.DisplayNamesByEntityGuid.TryGetValue(wearerGuid.ToString(), out var dn) && dn == "TavCoop",
         $"Expected Co-op display name 'TavCoop', got '{dn}'");
+    Assert(parsed.StatsByEntityGuid.TryGetValue(wearerGuid.ToString(), out var parsedStats) &&
+           parsedStats.SequenceEqual(expectedStats),
+        "StatsByEntityGuid mismatch");
+    Assert(parsed.ClassSplitsByEntityGuid.TryGetValue(wearerGuid.ToString(), out var splits) &&
+           splits.Count == 2 && splits[0].Level == 10 && splits[1].Level == 2,
+        "ClassSplitsByEntityGuid mismatch");
 });
 
 Test("StoryRomanceEvaluator simulates queue order, mod camp fallback, and approval accurately", () =>
@@ -312,10 +346,16 @@ Test("StoryRomanceEvaluator simulates queue order, mod camp fallback, and approv
     Assert(sh != null && sh["approval"]?.Value<int>() == 35, "Shadowheart approval mismatch");
 });
 
-Test("Mappings sanity checks cover 14+ origins and camp templates", () =>
+Test("Mappings sanity checks cover 14+ origins, 12 classes, and exact BG3 perma statuses", () =>
 {
     Assert(Mappings.OriginZh.ContainsKey("DarkUrge") && Mappings.OriginEn.ContainsKey("DarkUrge"), "Origin map missing DarkUrge");
     Assert(Mappings.KnownCompTpls.Count >= 14, "KnownCompTpls unexpectedly small");
+    Assert(Mappings.ClassGuidMap.Count == 12, $"Expected 12 classes in ClassGuidMap, got {Mappings.ClassGuidMap.Count}");
+    Assert(Mappings.FeatGuidMap.Count >= 41, $"Expected >=41 feats in FeatGuidMap, got {Mappings.FeatGuidMap.Count}");
+    var permaIds = new HashSet<string>(Mappings.PermaStatuses.Select(x => x.Id), StringComparer.Ordinal);
+    Assert(permaIds.Contains("HAG_HAIR_DEX") && permaIds.Contains("CAMP_VOLO_ERSATZEYE") &&
+           permaIds.Contains("GOB_CALMNESS_IN_PAIN") && permaIds.Contains("LOW_SORCEROUSSUNDRIES_THARCHIATEABILITY"),
+        "PermaStatuses missing verified runtime IDs");
 });
 
 Console.WriteLine($"Bg3SaveCore.Tests PASSED ({passed} tests).");

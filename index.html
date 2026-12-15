@@ -39,18 +39,18 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=3.1.0"></script>
-  <script src="data/guide_checklist.js?v=3.1.0"></script>
-  <script src="data/builds_db.js?v=3.1.0"></script>
-  <script src="data/quest_guides.js?v=3.1.0"></script>
-  <script src="data/achievements.js?v=3.1.0"></script>
-  <script src="data/maps_meta.js?v=3.1.0"></script>
-  <script src="data/story_romance.js?v=3.1.0"></script>
-  <script src="data/i18n_en.js?v=3.1.0"></script>
-  <script src="data/mechanics_db.js?v=3.1.0"></script>
-  <script src="data/workbench_core.js?v=3.1.0"></script>
-  <script src="data/version.js?v=3.1.0"></script>
-  <script src="data/demo_snapshot.js?v=3.1.0"></script>
+  <script src="data/catalog.js?v=3.2.0"></script>
+  <script src="data/guide_checklist.js?v=3.2.0"></script>
+  <script src="data/builds_db.js?v=3.2.0"></script>
+  <script src="data/quest_guides.js?v=3.2.0"></script>
+  <script src="data/achievements.js?v=3.2.0"></script>
+  <script src="data/maps_meta.js?v=3.2.0"></script>
+  <script src="data/story_romance.js?v=3.2.0"></script>
+  <script src="data/i18n_en.js?v=3.2.0"></script>
+  <script src="data/mechanics_db.js?v=3.2.0"></script>
+  <script src="data/workbench_core.js?v=3.2.0"></script>
+  <script src="data/version.js?v=3.2.0"></script>
+  <script src="data/demo_snapshot.js?v=3.2.0"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -65,7 +65,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="vendor/workbench.css?v=3.1.0" />
+  <link rel="stylesheet" href="vendor/workbench.css?v=3.2.0" />
 </head>
 <body translate="no" class="notranslate">
 <div id="app" v-cloak translate="no" class="notranslate"></div>
@@ -620,7 +620,7 @@
                       ]"
                       :disabled="!slotRow.item"
                       :title="(lang === 'en' ? slotRow.en : slotRow.zh) + ' · ' + (slotRow.isGhost ? t('slotGhost2HTip', '由双手武器占用（点击查看详情）：{name}', { name: getPartyEquipName(slotRow.item) }) : (slotRow.item ? getPartyEquipName(slotRow.item) : t('slotEmptyTip', '未穿戴特殊魔法装备')))"
-                      @click="slotRow.item && openItemDetail(slotRow.item.stats || slotRow.item.zh)"
+                      @click="slotRow.item && openItemDetail(slotRow.item.stats || slotRow.item.zh, slotRow.item)"
                     >
                       <span
                         class="mini-icon-box party-eq-icon"
@@ -632,7 +632,7 @@
                       </span>
                       <span class="party-eq-info">
                         <span class="party-eq-slot-lbl">
-                          {{ lang === 'en' ? slotRow.en : slotRow.zh }}<template v-if="slotRow.isGhost"> · {{ t('slotTwoHandTag', '双手') }}</template>
+                          {{ lang === 'en' ? slotRow.en : slotRow.zh }}<template v-if="slotRow.isGhost"> · {{ t('slotTwoHandTag', '双手') }}</template><span v-if="slotRow.item && slotRow.item.inCatalog === false" class="ui-pill ui-pill-slot" style="font-size:9px;padding:0 3px;margin-left:3px;opacity:0.85;">MOD</span>
                         </span>
                         <span v-if="slotRow.item" class="party-eq-name" :class="'rarity-' + (slotRow.item.rarity || 'Common')">{{ getPartyEquipName(slotRow.item) }}</span>
                         <span v-else class="party-eq-name is-empty">{{ t('slotEmptyShort', '空') }}</span>
@@ -2213,9 +2213,17 @@
                 <n-radio-button value="Act 2">{{ t('bdStage2', 'Act 2 成型') }}</n-radio-button>
                 <n-radio-button value="Act 3">{{ t('bdStage3', 'Act 3 毕业') }}</n-radio-button>
               </n-radio-group>
+              <n-button v-if="currentSave && playableParty.length > loadoutParty.length" size="small" type="info" secondary @click="expandLoadoutToSaveParty">
+                <template #icon><l-icon name="Users" :size="14" /></template>
+                {{ t('bdExpandPartyBtn', '展开全队 ({n}人)', { n: playableParty.length }) }}
+              </n-button>
               <n-button v-if="currentSave" size="small" type="primary" @click="autoMatchPartyBuilds">
                 <template #icon><l-icon name="Sparkles" :size="14" /></template>
                 {{ t('bdAutoMatch', '按当前存档职业自动匹配') }}
+              </n-button>
+              <n-button v-if="currentSave && currentSave.hasEquippedDetection" size="small" secondary :title="t('bdSyncEquippedTip', '直接读取当前存档出战队员正在穿戴的装备同步进 BD 沙盘')" @click="syncEquippedFromSaveToLoadout">
+                <template #icon><l-icon name="Download" :size="14" /></template>
+                {{ t('bdSyncEquippedBtn', '同步存档实穿') }}
               </n-button>
               <n-button size="small" secondary :title="t('bdFillOwnedTip', '保留已拿到的推荐装，仅将空槽或未拿到的槽位优先替换为当前存档/手动已拥有的可用装备（不会覆盖已持有的推荐装）')" @click="fillPartyFromOwnedInventory">
                 <template #icon><l-icon name="Backpack" :size="14" /></template>
@@ -2295,6 +2303,7 @@
                 <n-radio-button value="full">{{ t('bdPermaModeFull', '全员满配毕业') }}</n-radio-button>
               </n-radio-group>
               <span style="font-size:11px;color:var(--tx-muted);">{{ t('bdPermaModeNote', '没分到头皮/活力药时会自动转为 16 偶数起手避免属性浪费') }}</span>
+              <span v-if="currentSave && bdWorkspaceBadgeText" class="ui-pill ui-pill-info" style="font-size:10.5px;">🗂️ {{ bdWorkspaceBadgeText }}</span>
             </div>
             <n-button size="tiny" :type="tierGuideOpen ? 'primary' : 'default'" secondary @click="tierGuideOpen = !tierGuideOpen">
               {{ t('bdTierBtn', '🏆 Patch 8 荣誉强度榜 & 开荒洗点/硬核差异') }} {{ tierGuideOpen ? '▴' : '▾' }}
@@ -2324,7 +2333,7 @@
             </div>
           </n-alert>
           <n-alert v-else type="success" size="small" :show-icon="false" style="margin-top:4px;">
-            {{ t('bdHealthyBanner', '✓ 当前 4 人配装方案无唯一装备撞车冲突（已分配 {assigned} / {total} 槽位 · 存档/手动已拥有 {owned} 件 · 待收集 {missing} 件）。', { assigned: loadoutSummary.assigned, total: loadoutSummary.totalSlots, owned: loadoutSummary.owned, missing: loadoutSummary.missingUnique }) }}
+            {{ t('bdHealthyBannerDynamic', '✓ 当前 {pCount} 人配装方案无唯一装备撞车冲突（已分配 {assigned} / {total} 槽位 · 存档/手动已拥有 {owned} 件 · 待收集 {missing} 件）。', { pCount: loadoutParty.length, assigned: loadoutSummary.assigned, total: loadoutSummary.totalSlots, owned: loadoutSummary.owned, missing: loadoutSummary.missingUnique }) }}
           </n-alert>
         </n-card>
 
@@ -2397,7 +2406,67 @@
                 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:8px;font-size:11px;color:var(--tx-sub);">
                   <span v-if="getMemberDisplaySpec(mIdx).feats"><b>{{ t('bdCardFeatsLbl', '专长:') }}</b> {{ getMemberDisplaySpec(mIdx).feats }}</span>
                   <span v-if="getMemberDisplaySpec(mIdx).elixir" style="color:var(--tx-muted);">· {{ LQuickElixir(getMemberDisplaySpec(mIdx).elixir) }}</span>
+                  <span v-if="getMemberDisplaySpec(mIdx).effectiveNote" style="color:var(--tx-gold);font-weight:600;">· {{ getMemberDisplaySpec(mIdx).effectiveNote }}</span>
                   <span v-if="getMemberDisplaySpec(mIdx).oddTip" style="color:#f59e0b;font-weight:600;">· ⚠ {{ getMemberDisplaySpec(mIdx).oddTip }}</span>
+                </div>
+                <div v-if="getMemberSaveComparison(mIdx)" style="display:flex;flex-direction:column;gap:5px;padding:7px 9px;margin-bottom:8px;border-radius:6px;background:var(--bg-inset);border:1px solid var(--bd-soft);font-size:11px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                    <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                      <span
+                        v-if="getMemberSaveComparison(mIdx).audit"
+                        class="ui-pill"
+                        style="font-size:10.5px;font-weight:700;"
+                        :class="getMemberSaveComparison(mIdx).audit.overall === 'ok' ? 'ui-pill-done' : (getMemberSaveComparison(mIdx).audit.overall === 'warn' ? 'ui-pill-warning' : '')"
+                        :style="getMemberSaveComparison(mIdx).audit.overall === 'bad' ? 'background:rgba(248,113,113,0.2);color:var(--tx-red);border:1px solid rgba(248,113,113,0.45);' : ''"
+                      >{{ getMemberSaveComparison(mIdx).audit.verdictText }}</span>
+                      <span style="color:var(--tx-title);font-weight:600;">
+                        Lv{{ getMemberSaveComparison(mIdx).level }} {{ getMemberSaveComparison(mIdx).classText }}
+                      </span>
+                      <span v-for="sb in getMemberSaveComparison(mIdx).statusBadges" :key="sb" class="ui-pill ui-pill-slot" style="font-size:10px;padding:0 5px;">
+                        {{ sb }}
+                      </span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
+                      <button
+                        type="button"
+                        class="bd-swap-btn"
+                        @click="openMemberCustomModal(mIdx)"
+                      >{{ t('bdAuditInspectBtn', '洗点对照') }}</button>
+                      <button
+                        v-if="getMemberSaveComparison(mIdx).audit && getMemberSaveComparison(mIdx).audit.overall !== 'ok'"
+                        type="button"
+                        class="bd-swap-btn"
+                        :title="t('bdAdoptSaveTip', '按当前存档的职业、实际基础属性与灵药反写此成员 BD（之后按你的真实路线查漏）')"
+                        @click="adoptSaveToMemberCustom(mIdx)"
+                      >{{ t('bdAdoptSaveBtn', '↩ 按存档反写') }}</button>
+                    </div>
+                  </div>
+                  <div v-if="getMemberSaveComparison(mIdx).audit" style="display:flex;flex-wrap:wrap;gap:4px;">
+                    <span
+                      v-for="c in getMemberSaveComparison(mIdx).audit.cells"
+                      :key="c.key"
+                      :title="c.hint"
+                      style="display:inline-flex;align-items:center;gap:2px;padding:1px 6px;border-radius:4px;font-size:10.5px;border:1px solid var(--bd-soft);cursor:help;"
+                      :style="c.status === 'bad'
+                        ? 'background:rgba(248,113,113,0.16);border-color:rgba(248,113,113,0.55);color:var(--tx-red);font-weight:700;'
+                        : (c.status === 'warn'
+                          ? 'background:rgba(245,158,11,0.14);border-color:rgba(245,158,11,0.5);color:#f59e0b;font-weight:700;'
+                          : (c.status === 'lock'
+                            ? 'background:rgba(96,165,250,0.12);border-color:rgba(96,165,250,0.4);color:var(--tx-title);'
+                            : 'background:rgba(74,222,128,0.08);border-color:rgba(74,222,128,0.28);color:var(--tx-sub);'))"
+                    >
+                      {{ c.lbl }}{{ c.saveVal }}{{ c.isLocked ? '*' : (c.status === 'bad' || c.status === 'warn' ? '!' : (c.planStart !== c.expectedAtSave ? '✓' : '')) }}
+                    </span>
+                  </div>
+                  <div v-if="getMemberSaveComparison(mIdx).audit && getMemberSaveComparison(mIdx).audit.issues.length > 0" style="display:flex;flex-direction:column;gap:2px;line-height:1.45;">
+                    <div
+                      v-for="(iss, iIdx) in getMemberSaveComparison(mIdx).audit.issues.slice(0, 3)"
+                      :key="iIdx"
+                      :style="iss.severity === 'bad' ? 'color:var(--tx-red);font-weight:600;' : (iss.severity === 'warn' ? 'color:#f59e0b;' : 'color:var(--tx-muted);')"
+                    >
+                      {{ iss.severity === 'bad' ? '• ' : (iss.severity === 'warn' ? '• ' : '· ') }}{{ iss.msg }}
+                    </div>
+                  </div>
                 </div>
                 <div v-if="getMemberDisplaySpec(mIdx).skills.length > 0" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:8px;">
                   <span style="font-size:10.5px;color:var(--tx-gold-hi);font-weight:600;">{{ t('bdQuickSkillsLbl', '技能:') }}</span>
@@ -2452,27 +2521,31 @@
                 <div style="font-size:11.5px;font-weight:600;color:var(--tx-sub);">{{ LSlot(sl.label) }}</div>
                 <div
                   class="mini-icon-box"
-                  :class="member.slots[sl.key] ? ('rarity-box-' + (getCatalogItem(member.slots[sl.key])?.rarity || 'Common')) : 'empty'"
-                  :title="member.slots[sl.key] ? t('bdSlotClickDetail', '点击查看装备详情：{name}', { name: LItemName(getCatalogItem(member.slots[sl.key])) || member.slots[sl.key] }) : t('bdSlotClickPick', '点击右侧挑选装备')"
-                  @click="member.slots[sl.key] ? openItemDetail(member.slots[sl.key]) : openSlotPicker(mIdx, sl)"
+                  :class="member.slots[sl.key] ? ('rarity-box-' + (getSlotDisplayItem(member.slots[sl.key], mIdx)?.rarity || 'Common')) : 'empty'"
+                  :title="member.slots[sl.key] ? t('bdSlotClickDetail', '点击查看装备详情：{name}', { name: LItemName(getSlotDisplayItem(member.slots[sl.key], mIdx)) || member.slots[sl.key] }) : t('bdSlotClickPick', '点击右侧挑选装备')"
+                  @click="member.slots[sl.key] ? openItemDetail(member.slots[sl.key], getSlotDisplayItem(member.slots[sl.key], mIdx)) : openSlotPicker(mIdx, sl)"
                 >
                   <span
-                    v-if="member.slots[sl.key] && getCatalogItem(member.slots[sl.key])?.spr"
+                    v-if="member.slots[sl.key] && getSlotDisplayItem(member.slots[sl.key], mIdx)?.spr"
                     class="mini-icon-img"
-                    :style="getIconStyle(getCatalogItem(member.slots[sl.key]), 24)"
+                    :style="getIconStyle(getSlotDisplayItem(member.slots[sl.key], mIdx), 24)"
                   ></span>
-                  <span v-else style="font-size:10px;color:var(--tx-sub);">{{ member.slots[sl.key] ? (getCatalogItem(member.slots[sl.key])?.gearKind === 'spell' ? '✦' : '❖') : '·' }}</span>
+                  <span v-else style="font-size:10px;color:var(--tx-sub);">{{ member.slots[sl.key] ? (getSlotDisplayItem(member.slots[sl.key], mIdx)?.gearKind === 'spell' ? '✦' : '❖') : '·' }}</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:5px;min-width:0;">
                   <button
                     type="button"
                     class="bd-slot-pick"
-                    :title="member.slots[sl.key] ? (LItemMeta(getCatalogItem(member.slots[sl.key])).effect || '') : t('bdSlotClickPick', '点击搜索并挑选装备')"
+                    :title="member.slots[sl.key] ? (LItemMeta(getSlotDisplayItem(member.slots[sl.key], mIdx)).effect || '') : (saveEquippedItemForSlot(mIdx, sl.key) ? t('bdSlotSaveWearingHint', '存档当前实穿：{name}', { name: getPartyEquipName(saveEquippedItemForSlot(mIdx, sl.key)) }) : t('bdSlotClickPick', '点击搜索并挑选装备'))"
                     @click="openSlotPicker(mIdx, sl)"
                   >
-                    <span v-if="member.slots[sl.key]" class="bd-slot-name" :class="'rarity-' + (getCatalogItem(member.slots[sl.key])?.rarity || 'Common')">
-                      {{ LItemName(getCatalogItem(member.slots[sl.key])) || member.slots[sl.key] }}
-                      <span class="bd-slot-act-tag" style="font-size:10.5px;font-weight:400;color:var(--tx-muted);margin-left:3px;">· {{ LAct(getCatalogItem(member.slots[sl.key])?.act || '') }}</span>
+                    <span v-if="member.slots[sl.key]" class="bd-slot-name" :class="'rarity-' + (getSlotDisplayItem(member.slots[sl.key], mIdx)?.rarity || 'Common')">
+                      {{ LItemName(getSlotDisplayItem(member.slots[sl.key], mIdx)) || member.slots[sl.key] }}
+                      <span v-if="getSlotDisplayItem(member.slots[sl.key], mIdx)?._isModFallback" class="bd-slot-act-tag" style="font-size:10px;font-weight:600;color:var(--tx-muted);margin-left:3px;">· MOD</span>
+                      <span v-else class="bd-slot-act-tag" style="font-size:10.5px;font-weight:400;color:var(--tx-muted);margin-left:3px;">· {{ LAct(getSlotDisplayItem(member.slots[sl.key], mIdx)?.act || '') }}</span>
+                    </span>
+                    <span v-else-if="saveEquippedItemForSlot(mIdx, sl.key)" class="bd-slot-name" style="color:var(--tx-sub);font-weight:400;">
+                      {{ t('bdSlotSaveWearingHint', '存档实穿：{name}', { name: getPartyEquipName(saveEquippedItemForSlot(mIdx, sl.key)) }) }}
                     </span>
                     <span v-else class="bd-slot-name" style="color:var(--tx-dim);font-weight:400;">{{ t('bdSlotPickPrefix', '点击挑选 {slot}...', { slot: LSlot(sl.label) }) }}</span>
                     <span class="bd-slot-chevron">▾</span>
@@ -2492,9 +2565,10 @@
                   >
                     {{ t('bdSlotFallbackBtn', '换替补') }}
                   </button>
-                  <span v-else-if="member.slots[sl.key] && loadoutItemStatus(member.slots[sl.key]).conflict" class="ui-pill" style="background:rgba(248,113,113,0.18);color:var(--tx-red);">{{ t('bdSlotConflictPill', '冲突') }}</span>
-                  <span v-else-if="member.slots[sl.key] && loadoutItemStatus(member.slots[sl.key]).isSpell" class="ui-pill ui-pill-info">{{ t('bdSlotSpellPill', '法术') }}</span>
-                  <span v-else-if="member.slots[sl.key] && loadoutItemStatus(member.slots[sl.key]).owned" class="ui-pill ui-pill-done">{{ t('bdSlotOwnedPill', '已有') }}</span>
+                  <span v-else-if="member.slots[sl.key] && loadoutItemStatus(member.slots[sl.key], mIdx).conflict" class="ui-pill" style="background:rgba(248,113,113,0.18);color:var(--tx-red);">{{ t('bdSlotConflictPill', '冲突') }}</span>
+                  <span v-else-if="member.slots[sl.key] && loadoutItemStatus(member.slots[sl.key], mIdx).isSpell" class="ui-pill ui-pill-info">{{ t('bdSlotSpellPill', '法术') }}</span>
+                  <span v-else-if="member.slots[sl.key] && loadoutItemStatus(member.slots[sl.key], mIdx).wearing" class="ui-pill ui-pill-done" :title="t('bdSlotWearingTip', '该角色在当前存档中正穿戴此装备')">{{ t('bdSlotWearingPill', '已穿') }}</span>
+                  <span v-else-if="member.slots[sl.key] && loadoutItemStatus(member.slots[sl.key], mIdx).owned" class="ui-pill ui-pill-done" :title="t('bdSlotInBagTip', '背包或旅人箱中已拥有，可在游戏里换上')">{{ t('bdSlotOwnedPill', '已有') }}</span>
                   <span v-else-if="member.slots[sl.key]" class="ui-pill ui-pill-miss">{{ t('bdSlotMissPill', '未拿') }}</span>
                 </div>
               </div>
@@ -2509,6 +2583,11 @@
         <!-- Permanent Bonus Allocation Advisor (Interactive & Linked to Stat Calculation) -->
         <n-card v-if="permaAllocationList.length > 0" size="small" style="margin-bottom:14px;">
           <template #header>{{ t('bdPermaSectionHeader', '全队永久增益智能分配与加点联动（点击切换归属，上方 4 卡属性/专长实时重算）') }}</template>
+          <template #header-extra>
+            <n-button v-if="currentSave" size="tiny" type="primary" secondary @click="syncPermaPlanFromSave(false)">
+              {{ t('bdPermaSyncFromSaveBtn', '🔄 从存档同步永久增益') }}
+            </n-button>
+          </template>
           <div class="bd-perma-grid">
             <div v-for="pa in permaAllocationList" :key="pa.id" style="background:var(--bg-inset);border:1px solid var(--bd-soft);border-radius:7px;padding:9px 12px;height:100%;">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap;">
@@ -2535,14 +2614,24 @@
                   <button type="button" class="bd-swap-btn" :style="permaPlan.owners[pa.id] === -1 ? 'background:rgba(248,113,113,0.18);border-color:rgba(248,113,113,0.5);' : ''" @click="setPermaSingleOwner(pa.id, -1)">{{ t('bdPermaSkipBtn', '均不拿') }}</button>
                 </div>
                 <div v-else-if="pa.id === 'mirror_of_loss'" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">
-                  <button
-                    v-for="(m, idx) in loadoutParty"
-                    :key="idx"
-                    type="button"
-                    class="bd-swap-btn"
-                    :style="permaPlan.mirrors[idx] ? 'background:rgba(74,222,128,0.22);border-color:rgba(74,222,128,0.65);color:var(--tx-green);' : 'opacity:0.6;'"
-                    @click="togglePermaMirror(idx)"
-                  >{{ LMemberName(m.name) }} {{ permaPlan.mirrors[idx] ? '✓+2' : t('bdMirrorNo', '×无') }}</button>
+                  <div v-for="(m, idx) in loadoutParty" :key="idx" style="display:inline-flex;align-items:center;gap:2px;">
+                    <button
+                      type="button"
+                      class="bd-swap-btn"
+                      :disabled="savePermaFacts.whiteShadowheartIdx === idx"
+                      :title="savePermaFacts.whiteShadowheartIdx === idx ? t('bdWhiteShMirrorLockTip', '白毛影心叛莎尔线无法获取失落之镜奖励') : ''"
+                      :style="savePermaFacts.whiteShadowheartIdx === idx ? 'opacity:0.45;cursor:not-allowed;text-decoration:line-through;' : (permaPlan.mirrors[idx] ? 'background:rgba(74,222,128,0.22);border-color:rgba(74,222,128,0.65);color:var(--tx-green);' : 'opacity:0.6;')"
+                      @click="togglePermaMirror(idx)"
+                    >{{ LMemberName(m.name) }} {{ savePermaFacts.whiteShadowheartIdx === idx ? t('bdMirrorBlocked', '🚫叛莎尔') : (permaPlan.mirrors[idx] ? '✓+2' : t('bdMirrorNo', '×无')) }}</button>
+                    <button
+                      v-if="savePermaFacts.whiteShadowheartIdx !== idx"
+                      type="button"
+                      class="bd-swap-btn"
+                      :title="t('bdMirrorMinorChaTip', '贵族记忆：第一轮献祭可额外刷永久 +1 魅力（上限24）')"
+                      :style="permaPlan.mirrorMinorCha[idx] ? 'background:rgba(212,167,84,0.28);border-color:rgba(212,167,84,0.75);color:var(--tx-gold-hi);' : 'opacity:0.5;'"
+                      @click="togglePermaMirrorMinorCha(idx)"
+                    >+1魅</button>
+                  </div>
                 </div>
                 <div v-else-if="pa.id === 'boooal_benediction'" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">
                   <button type="button" class="bd-swap-btn" :style="permaPlan.boooal ? 'background:rgba(74,222,128,0.22);border-color:rgba(74,222,128,0.65);color:var(--tx-green);' : ''" @click="togglePermaBoooal(true)">{{ t('bdBoooalOn', '出战4人已拿') }}</button>
@@ -3892,10 +3981,56 @@
               </div>
               <span
                 class="bd-stat-fin"
-                :class="{ 'is-odd': activeBdCustomView.primaryStat === sk.zh && getMemberStatMeta(bdCustomModal.mIdx).finals[sk.key] >= 13 && getMemberStatMeta(bdCustomModal.mIdx).finals[sk.key] % 2 === 1 }"
+                :class="{ 'is-odd': activeBdCustomView.primaryStat === sk.zh && !getMemberStatMeta(bdCustomModal.mIdx).lockedByKey[sk.key] && getMemberStatMeta(bdCustomModal.mIdx).finals[sk.key] >= 13 && getMemberStatMeta(bdCustomModal.mIdx).finals[sk.key] % 2 === 1 }"
+                :title="getMemberStatMeta(bdCustomModal.mIdx).lockedByKey[sk.key] ? t('bdGearOverrideTip', '受当前BD装备/灵药覆盖提升') : ''"
               >
-                {{ t('bdFinalWord', '终') }} {{ getMemberStatMeta(bdCustomModal.mIdx).finals[sk.key] }}
+                <template v-if="getMemberStatMeta(bdCustomModal.mIdx).finals[sk.key] !== getMemberStatMeta(bdCustomModal.mIdx).naturalFinals[sk.key]">
+                  {{ t('bdFinalWord', '终') }} {{ getMemberStatMeta(bdCustomModal.mIdx).naturalFinals[sk.key] }}→<b>{{ getMemberStatMeta(bdCustomModal.mIdx).finals[sk.key] }}</b>
+                </template>
+                <template v-else>
+                  {{ t('bdFinalWord', '终') }} {{ getMemberStatMeta(bdCustomModal.mIdx).finals[sk.key] }}
+                </template>
               </span>
+            </div>
+          </div>
+          <div v-if="getMemberSaveComparison(bdCustomModal.mIdx) && getMemberSaveComparison(bdCustomModal.mIdx).audit" style="margin-top:8px;padding:8px 10px;border-radius:6px;background:var(--bg-inset);border:1px solid var(--bd-soft);font-size:11px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span style="font-weight:700;color:var(--tx-title);">{{ t('bdAuditModalHdr', '存档 Lv{lv} 实时对齐体检', { lv: getMemberSaveComparison(bdCustomModal.mIdx).level }) }}</span>
+                <span
+                  class="ui-pill"
+                  style="font-size:10px;"
+                  :class="getMemberSaveComparison(bdCustomModal.mIdx).audit.overall === 'ok' ? 'ui-pill-done' : (getMemberSaveComparison(bdCustomModal.mIdx).audit.overall === 'warn' ? 'ui-pill-warning' : '')"
+                  :style="getMemberSaveComparison(bdCustomModal.mIdx).audit.overall === 'bad' ? 'background:rgba(248,113,113,0.2);color:var(--tx-red);' : ''"
+                >{{ getMemberSaveComparison(bdCustomModal.mIdx).audit.verdictText }}</span>
+              </div>
+              <button
+                type="button"
+                class="bd-swap-btn"
+                @click="adoptSaveToMemberCustom(bdCustomModal.mIdx)"
+              >{{ t('bdAdoptSaveFullBtn', '↩ 按存档现状反写开卡与职业') }}</button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;text-align:center;margin-bottom:6px;">
+              <div
+                v-for="c in getMemberSaveComparison(bdCustomModal.mIdx).audit.cells"
+                :key="c.key"
+                :title="c.hint"
+                style="padding:4px 3px;border-radius:4px;border:1px solid var(--bd-soft);"
+                :style="c.status === 'bad' ? 'border-color:rgba(248,113,113,0.6);background:rgba(248,113,113,0.12);' : (c.status === 'warn' ? 'border-color:rgba(245,158,11,0.55);background:rgba(245,158,11,0.1);' : '')"
+              >
+                <div style="font-weight:700;color:var(--tx-title);">{{ c.lbl }}</div>
+                <div v-if="c.baseActual !== null && c.baseActual !== undefined && c.baseActual !== c.saveVal" style="color:var(--tx-muted);font-size:10px;">{{ t('bdAuditBaseLbl', '裸') }} {{ c.baseActual }}</div>
+                <div style="color:var(--tx-muted);">{{ t('bdAuditExpLbl', '期') }} {{ c.expectedAtSave }}</div>
+                <div :style="c.status === 'bad' ? 'color:var(--tx-red);font-weight:700;' : (c.status === 'warn' ? 'color:#f59e0b;font-weight:700;' : 'color:var(--tx-green);font-weight:700;')">
+                  {{ t('bdAuditRealLbl', '实') }} {{ c.saveVal }}{{ c.isLocked ? '*' : '' }}
+                </div>
+              </div>
+            </div>
+            <div v-if="getMemberSaveComparison(bdCustomModal.mIdx).audit.respecSteps.length > 0" style="color:var(--tx-gold);margin-bottom:4px;">
+              <b>{{ t('bdAuditRespecHdr', '守墓人洗点对照：') }}</b>{{ getMemberSaveComparison(bdCustomModal.mIdx).audit.respecSteps.join(' · ') }}
+            </div>
+            <div v-for="(iss, idx) in getMemberSaveComparison(bdCustomModal.mIdx).audit.issues" :key="idx" :style="iss.severity === 'bad' ? 'color:var(--tx-red);' : (iss.severity === 'warn' ? 'color:#f59e0b;' : 'color:var(--tx-muted);')">
+              • {{ iss.msg }}
             </div>
           </div>
         </div>
@@ -5276,6 +5411,7 @@
   const LS_LOADOUT_KEY = "bg3_workbench_loadout_v1";
   const LS_LOADOUT_STAGE_KEY = "bg3_workbench_loadout_stage_v1";
   const LS_PERMA_PLAN_KEY = "bg3_workbench_perma_plan_v1";
+  const LS_BD_WORKSPACES_KEY = "bg3_workbench_bd_workspaces_v1";
   const LS_ACH_KEY = "bg3_workbench_achievements_v1";
   const LS_ACH_PINS_KEY = "bg3_workbench_ach_pins_v1";
   const LS_SEEN_VER_KEY = "bg3_workbench_seen_ver_v1";
@@ -5469,7 +5605,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "3.1.0";
+  const APP_FALLBACK_VERSION = "3.2.0";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -5641,7 +5777,7 @@
   }
 
   const ICON_PX = 46;
-  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.1.0" };
+  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.2.0" };
   function getIconStyleGlobal(it, sizePx = ICON_PX) {
     if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
     const cols = SPRITE_META.cols || 24;
@@ -5650,7 +5786,7 @@
     const r = it.spr[1] || 0;
     const px = sizePx || ICON_PX;
     return {
-      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.1.0'}")`,
+      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.2.0'}")`,
       backgroundSize: `${cols * px}px ${rows * px}px`,
       backgroundPosition: `${-c * px}px ${-r * px}px`
     };
@@ -7221,10 +7357,11 @@
       const importFileRef = ref(null);
       const importLoadoutFileRef = ref(null);
       const savedLoadout = loadJsonLS(LS_LOADOUT_KEY, null);
-      const initLoadout = Array.isArray(savedLoadout) && savedLoadout.length === 4 ? savedLoadout : DEFAULT_LOADOUT_PARTY();
+      const initLoadout = Array.isArray(savedLoadout) && savedLoadout.length >= 4 ? savedLoadout : DEFAULT_LOADOUT_PARTY();
       initLoadout.forEach((m, idx) => {
         if (/夸塞魔|小铲子|小趴铲/.test(String(m && m.name || ""))) {
-          m.name = DEFAULT_LOADOUT_PARTY()[idx].name;
+          const def = DEFAULT_LOADOUT_PARTY()[idx];
+          m.name = def ? def.name : `队员 ${idx + 1}`;
         }
       });
       const loadoutParty = reactive(initLoadout);
@@ -7342,16 +7479,46 @@
           astarion_str: (savedPermaPlan && savedPermaPlan.owners && savedPermaPlan.owners.astarion_str !== undefined) ? savedPermaPlan.owners.astarion_str : null,
           necromancy_thay: (savedPermaPlan && savedPermaPlan.owners && savedPermaPlan.owners.necromancy_thay !== undefined) ? savedPermaPlan.owners.necromancy_thay : null
         },
-        mirrors: (savedPermaPlan && Array.isArray(savedPermaPlan.mirrors) && savedPermaPlan.mirrors.length === 4) ? savedPermaPlan.mirrors : [true, true, true, true],
+        mirrors: (savedPermaPlan && Array.isArray(savedPermaPlan.mirrors) && savedPermaPlan.mirrors.length >= 4) ? savedPermaPlan.mirrors.map(x => !!x) : initLoadout.map(() => true),
+        mirrorMinorCha: (savedPermaPlan && Array.isArray(savedPermaPlan.mirrorMinorCha) && savedPermaPlan.mirrorMinorCha.length >= 4) ? savedPermaPlan.mirrorMinorCha.map(x => !!x) : initLoadout.map(() => false),
         boooal: (savedPermaPlan && typeof savedPermaPlan.boooal === "boolean") ? savedPermaPlan.boooal : true
       });
+      const activeBdWorkspaceKey = ref("__default__");
+      const bdWorkspaceBadgeText = computed(() => {
+        if (!currentSave.value) return "";
+        if (isDemoMode.value) return t("bdWsDemo", "示例沙盘方案");
+        const p0 = playableParty.value[0];
+        const nm = (p0 && p0.name) || currentSave.value.leaderName || currentSave.value.saveName || "";
+        return t("bdWsBoundFmt", "已隔离绑定存档：{name}", { name: LMemberName(nm) });
+      });
+      function persistBdWorkspaceSnapshot(wsKey) {
+        if (!wsKey) return;
+        try {
+          const all = loadJsonLS(LS_BD_WORKSPACES_KEY, {});
+          const map = (all && typeof all === "object" && !Array.isArray(all)) ? all : {};
+          map[wsKey] = {
+            stage: loadoutStage.value,
+            party: JSON.parse(JSON.stringify(loadoutParty)),
+            permaPlan: {
+              mode: permaCalcMode.value,
+              owners: { ...permaPlan.owners },
+              mirrors: [...permaPlan.mirrors],
+              mirrorMinorCha: [...permaPlan.mirrorMinorCha],
+              boooal: !!permaPlan.boooal
+            }
+          };
+          localStorage.setItem(LS_BD_WORKSPACES_KEY, JSON.stringify(map));
+        } catch {}
+      }
       function persistPermaPlan() {
         localStorage.setItem(LS_PERMA_PLAN_KEY, JSON.stringify({
           mode: permaCalcMode.value,
           owners: { ...permaPlan.owners },
           mirrors: [...permaPlan.mirrors],
+          mirrorMinorCha: [...permaPlan.mirrorMinorCha],
           boooal: !!permaPlan.boooal
         }));
+        persistBdWorkspaceSnapshot(activeBdWorkspaceKey.value);
         if (profileHydrated) schedulePersistProfile();
       }
 
@@ -7480,6 +7647,7 @@
             mode: permaCalcMode.value,
             owners: { ...permaPlan.owners },
             mirrors: [...permaPlan.mirrors],
+            mirrorMinorCha: [...permaPlan.mirrorMinorCha],
             boooal: !!permaPlan.boooal
           },
           userTags: {
@@ -7548,11 +7716,12 @@
                 touched = true;
               }
             }
-        if (Array.isArray(src.loadoutParty) && src.loadoutParty.length === 4) {
+        if (Array.isArray(src.loadoutParty) && src.loadoutParty.length >= 4) {
           let hasLS = false;
           try { hasLS = localStorage.getItem(LS_LOADOUT_KEY) !== null; } catch {}
           if (!mergeMissing || !hasLS) {
-            for (let i = 0; i < 4; i++) {
+            ensureLoadoutSize(src.loadoutParty.length, playableParty.value);
+            for (let i = 0; i < src.loadoutParty.length; i++) {
               const m = src.loadoutParty[i];
               if (!m || typeof m !== "object") continue;
               loadoutParty[i].name = String(m.name || loadoutParty[i].name);
@@ -7567,6 +7736,7 @@
               ensureMemberStageState(loadoutParty[i], loadoutStage.value);
               normalizeMemberCustomLang(loadoutParty[i], lang.value);
             }
+            if (loadoutParty.length > src.loadoutParty.length) loadoutParty.splice(src.loadoutParty.length);
             try { localStorage.setItem(LS_LOADOUT_KEY, JSON.stringify(loadoutParty)); } catch {}
             touched = true;
           }
@@ -7581,13 +7751,16 @@
               permaPlan.owners.astarion_str = src.permaPlan.owners.astarion_str ?? null;
               permaPlan.owners.necromancy_thay = src.permaPlan.owners.necromancy_thay ?? null;
             }
-            if (Array.isArray(src.permaPlan.mirrors) && src.permaPlan.mirrors.length === 4) {
+            if (Array.isArray(src.permaPlan.mirrors) && src.permaPlan.mirrors.length >= 4) {
               permaPlan.mirrors = src.permaPlan.mirrors.map(x => !!x);
+            }
+            if (Array.isArray(src.permaPlan.mirrorMinorCha) && src.permaPlan.mirrorMinorCha.length >= 4) {
+              permaPlan.mirrorMinorCha = src.permaPlan.mirrorMinorCha.map(x => !!x);
             }
             if (typeof src.permaPlan.boooal === "boolean") permaPlan.boooal = src.permaPlan.boooal;
             try {
               localStorage.setItem(LS_PERMA_PLAN_KEY, JSON.stringify({
-                mode: permaCalcMode.value, owners: { ...permaPlan.owners }, mirrors: [...permaPlan.mirrors], boooal: !!permaPlan.boooal
+                mode: permaCalcMode.value, owners: { ...permaPlan.owners }, mirrors: [...permaPlan.mirrors], mirrorMinorCha: [...permaPlan.mirrorMinorCha], boooal: !!permaPlan.boooal
               }));
             } catch {}
             touched = true;
@@ -7776,15 +7949,35 @@
       function getXpLabel(p) {
         if (!p) return "";
         const lvl = Number(p.level) || 1;
-        if (lvl >= 12) return t("xpMax", `已满级 (Lv.12 MAX) · 累计 ${p.xpTotal || 0}`, { xp: p.xpTotal || 0 });
+        if (lvl > 12) return t("xpModOverCap", `已突破上限 (Lv.${lvl} Mod) · 累计 ${p.xpTotal || 0}`, { lvl, xp: p.xpTotal || 0 });
+        if (lvl === 12) return t("xpMax", `已满级 (Lv.12 MAX) · 累计 ${p.xpTotal || 0}`, { xp: p.xpTotal || 0 });
         const need = BG3_XP_NEXT[lvl] || 3800;
         return t("xpProgress", `本级经验 ${p.xpLevel || 0} / ${need} · 累计 ${p.xpTotal || 0}`, { cur: p.xpLevel || 0, need, xp: p.xpTotal || 0 });
+      }
+
+      function formatModDisplayName(itOrStats) {
+        const raw = typeof itOrStats === "string"
+          ? itOrStats
+          : String((itOrStats && (itOrStats.zh || itOrStats.en || itOrStats.stats)) || "");
+        if (!raw) return "";
+        const trimmed = raw.trim();
+        const mPref = trimmed.match(/^([A-Za-z0-9]{1,8})_(.+)$/);
+        if (mPref && (trimmed.includes("_") || itOrStats?.inCatalog === false)) {
+          const prefix = mPref[1];
+          const cleaned = mPref[2]
+            .replace(/^(?:ARM|WPN|EQP|ITM|MAG|UNI|ACC)_/i, "")
+            .replace(/[_-]+/g, " ")
+            .replace(/([a-z])([A-Z])/g, "$1 $2")
+            .trim();
+          if (cleaned) return `${cleaned} [${prefix}]`;
+        }
+        return trimmed;
       }
 
       function getPartyNotableItems(ownerName) {
         const d = currentSave.value;
         if (!d || !d.ownedItems) return [];
-        const list = d.ownedItems.filter(x => x.owner === ownerName && (x.rarity || /^(MAG_|PLA_|CHA_|UND_|CRE_|SCL_|SHA_|WYR_|LOW_)/.test(x.stats || "")));
+        const list = d.ownedItems.filter(x => x.owner === ownerName && (x.equipped === true || x.rarity || /^(MAG_|PLA_|CHA_|UND_|CRE_|SCL_|SHA_|WYR_|LOW_)/.test(x.stats || "")));
         const hasEquipFlag = !!d.hasEquippedDetection || list.some(x => x.equipped === true || x.equipped === false);
         if (hasEquipFlag) {
           return list
@@ -7872,7 +8065,9 @@
         if (!it) return "";
         const cat = findCatalogItemByKey(it.stats || it.zh);
         if (cat) return LItemName(cat);
-        return LItemName(it);
+        const nm = LItemName(it);
+        if (!nm || (it.stats && nm === it.stats)) return formatModDisplayName(it);
+        return nm;
       }
 
       function getFallbackSprByItem(it) {
@@ -10310,6 +10505,96 @@
         return id ? (plannerById.value.get(id) || null) : null;
       }
 
+      function makeEmptyLoadoutMember(idx, name, role) {
+        const defs = DEFAULT_LOADOUT_PARTY();
+        const fb = defs[idx];
+        return {
+          name: name || (fb ? fb.name : `队员 ${idx + 1}`),
+          role: role || (fb ? fb.role : ""),
+          buildId: "",
+          custom: null,
+          slots: {},
+          stageSlots: {},
+          customStages: {}
+        };
+      }
+
+      function ensureLoadoutSize(targetLen, partyRef) {
+        const want = Math.max(4, Number(targetLen) || 4);
+        const pList = Array.isArray(partyRef) ? partyRef : [];
+        while (loadoutParty.length < want) {
+          const i = loadoutParty.length;
+          const pm = pList[i];
+          loadoutParty.push(makeEmptyLoadoutMember(i, pm ? pm.name : "", pm ? pm.classes : ""));
+          bdCustOpen[i] = false;
+          bdSheetOpen[i] = false;
+        }
+        while (permaPlan.mirrors.length < loadoutParty.length) permaPlan.mirrors.push(true);
+        while (permaPlan.mirrorMinorCha.length < loadoutParty.length) permaPlan.mirrorMinorCha.push(false);
+      }
+
+      function trimExtraLoadoutSlots(targetLen) {
+        const want = Math.max(4, Number(targetLen) || 4);
+        if (loadoutParty.length > want) loadoutParty.splice(want);
+        if (permaPlan.mirrors.length > want) permaPlan.mirrors.splice(want);
+        if (permaPlan.mirrorMinorCha.length > want) permaPlan.mirrorMinorCha.splice(want);
+      }
+
+      function expandLoadoutToSaveParty() {
+        const p = playableParty.value;
+        if (p.length <= loadoutParty.length) return;
+        ensureLoadoutSize(p.length, p);
+        for (let i = 4; i < p.length; i++) {
+          if (p[i]) {
+            loadoutParty[i].name = p[i].name;
+            if (!loadoutParty[i].role) loadoutParty[i].role = p[i].classes || "";
+          }
+        }
+        persistLoadout();
+        persistPermaPlan();
+        message.success(t("toastPartyExpanded", `已扩展 BD 沙盘至全部 ${p.length} 名出战队员`, { n: p.length }));
+      }
+
+      const saveEquippedItemsById = computed(() => {
+        const m = new Map();
+        const sv = currentSave.value;
+        if (!sv || !Array.isArray(sv.ownedItems)) return m;
+        sv.ownedItems.forEach(it => {
+          if (!it || !it.equipped || !it.stats) return;
+          if (!m.has(it.stats)) m.set(it.stats, it);
+        });
+        return m;
+      });
+
+      function getSlotDisplayItem(id, mIdx) {
+        if (!id) return null;
+        const cat = plannerById.value.get(id);
+        if (cat) return cat;
+        const eq = (typeof mIdx === "number" && saveEquippedByMemberMap.value[mIdx]) ? saveEquippedByMemberMap.value[mIdx] : null;
+        const raw = (eq && eq.itemsById && eq.itemsById.get(id)) || saveEquippedItemsById.value.get(id);
+        if (!raw) return null;
+        const disp = getPartyEquipName(raw);
+        return {
+          id,
+          zh: disp,
+          en: disp,
+          rarity: raw.rarity || "Common",
+          slot: raw.equipSlot || "",
+          act: currentSaveActLabel.value || "第一幕",
+          spr: getFallbackSprByItem(raw),
+          stats: raw.stats,
+          owner: raw.owner,
+          ownerEn: raw.ownerEn,
+          equipSlot: raw.equipSlot,
+          _isModFallback: true
+        };
+      }
+
+      function saveEquippedItemForSlot(mIdx, slotKey) {
+        const eq = (typeof mIdx === "number" && saveEquippedByMemberMap.value[mIdx]) ? saveEquippedByMemberMap.value[mIdx] : null;
+        return (eq && eq.itemsBySlot && eq.itemsBySlot[slotKey]) ? eq.itemsBySlot[slotKey] : null;
+      }
+
       const loadoutUsageMap = computed(() => {
         const usage = new Map();
         loadoutParty.forEach((m, mIdx) => {
@@ -10438,7 +10723,7 @@
             const c = plannerById.value.get(itemId);
             if (c && c.gearKind === "spell") {
               // Conjured spell weapons do not require looting a physical item
-            } else if (c && (c._own.owned || c._manualDone)) {
+            } else if ((c && (c._own.owned || c._manualDone)) || saveEquippedItemsById.value.has(itemId)) {
               owned++;
             } else {
               missingSet.add(itemId);
@@ -10452,12 +10737,43 @@
         return !!(itemId && loadoutConflictIds.value.has(itemId));
       }
 
-      function loadoutItemStatus(itemId) {
-        if (!itemId) return { conflict: false, owned: false, isSpell: false, isNonUnique: false };
+      const saveEquippedByMemberMap = computed(() => {
+        const sv = currentSave.value;
+        const p = playableParty.value;
+        const empty = () => ({ bySlot: {}, itemsBySlot: {}, itemsById: new Map(), allIds: new Set() });
+        const totalSlots = Math.max(4, p.length, loadoutParty.length);
+        const result = Array.from({ length: totalSlots }, empty);
+        if (!sv || !sv.hasEquippedDetection || !Array.isArray(sv.ownedItems) || p.length === 0) return result;
+        const idxByOwner = new Map();
+        for (let i = 0; i < p.length; i++) {
+          const nm = String(p[i].name || "").trim();
+          const en = String(p[i].nameEn || "").trim();
+          if (nm) idxByOwner.set(nm, i);
+          if (en) idxByOwner.set(en, i);
+        }
+        sv.ownedItems.forEach(it => {
+          if (!it || !it.equipped || !it.stats) return;
+          const mIdx = idxByOwner.get(String(it.owner || "").trim()) ?? idxByOwner.get(String(it.ownerEn || "").trim());
+          if (mIdx === undefined || !result[mIdx]) return;
+          result[mIdx].allIds.add(it.stats);
+          result[mIdx].itemsById.set(it.stats, it);
+          if (it.equipSlotKey) {
+            result[mIdx].bySlot[it.equipSlotKey] = it.stats;
+            result[mIdx].itemsBySlot[it.equipSlotKey] = it;
+          }
+        });
+        return result;
+      });
+
+      function loadoutItemStatus(itemId, mIdx) {
+        if (!itemId) return { conflict: false, owned: false, wearing: false, isSpell: false, isNonUnique: false };
         const c = plannerById.value.get(itemId);
+        const eq = (typeof mIdx === "number" && saveEquippedByMemberMap.value[mIdx]) ? saveEquippedByMemberMap.value[mIdx] : null;
+        const isWearing = !!(eq && eq.allIds.has(itemId));
         return {
           conflict: loadoutConflictIds.value.has(itemId),
-          owned: !!(c && (c._own.owned || c._manualDone)),
+          owned: !!(c && (c._own.owned || c._manualDone)) || isWearing,
+          wearing: isWearing,
           isSpell: !!(c && c.gearKind === "spell"),
           isNonUnique: !!(c && c.isNonUnique)
         };
@@ -10942,10 +11258,13 @@
           return !!(c && (c._own.owned || c._manualDone) && getCatalogMinActLevel(c) <= stageLimit);
         };
 
-        loadoutParty.forEach(m => {
+        loadoutParty.forEach((m, mIdx) => {
           if (!m.slots) m.slots = {};
           let memberTouched = false;
           const b = getBuildById(m.buildId);
+          const pm = playableParty.value[mIdx];
+          const clsHintText = `${(m.custom && m.custom.classSplit) || ""} ${(b && Array.isArray(b.classHints) ? b.classHints.join(" ") : "")} ${(b && b.name) || ""} ${(pm && pm.classes) || ""}`;
+          const prof = _WC.getArmorShieldProficiency ? _WC.getArmorShieldProficiency(clsHintText, (pm && pm.race) || "") : null;
           const isUnarmedMonk = m.buildId === "tb_oh_monk";
           const stOrder = [loadoutStage.value, "Act 3", "Act 2", "Act 1.5", "Act 1"]
             .filter((v, i, a) => a.indexOf(v) === i && (STAGE_LIMIT_MAP[v] || 99) <= stageLimit);
@@ -10970,10 +11289,11 @@
                 if (hit) { pickId = hit; break; }
               }
             }
-            // 2) Fallback: pick best unused owned item matching slot in catalog
+            // 2) Fallback: pick best unused owned item matching slot AND member armor/shield proficiency
             if (!pickId) {
               const fallback = ownedList.find(it => {
                 if (used.has(it.id)) return false;
+                if (prof && _WC.canEquipFallbackItem && !_WC.canEquipFallbackItem(it, prof)) return false;
                 if (sl.key === "off") return it.slot === "盾牌" || (it.slot === "近战武器" && !isTwoHandedItem(it.id));
                 if (sl.key === "rangedOff") return isHandCrossbow(it.id);
                 return it.slot === sl.catSlot;
@@ -11073,24 +11393,83 @@
         message.success(t("toastPresetApplied", `已一键套用「${ltp.name}」(${loadoutStage.value} · 已自动避开冲突)`, { preset: ltp.name, stage: loadoutStage.value }));
       }
 
+      function syncEquippedFromSaveToLoadout() {
+        const sv = currentSave.value;
+        const p = playableParty.value;
+        if (!sv || p.length === 0) {
+          message.warning(t("toastSyncEquipNeedSave", "请先加载存档后再同步实穿装备"));
+          return;
+        }
+        if (!sv.hasEquippedDetection) {
+          message.warning(t("toastSyncEquipUnsupported", "当前存档解析结果不含实穿槽位数据，请重新解析存档"));
+          return;
+        }
+        ensureLoadoutSize(p.length, p);
+        const eqMap = saveEquippedByMemberMap.value;
+        let syncedCount = 0;
+        for (let i = 0; i < p.length; i++) {
+          const pm = p[i];
+          const found = eqMap[i] && eqMap[i].bySlot;
+          loadoutParty[i].name = pm.name;
+          if (!found) continue;
+          const next = { ...(loadoutParty[i].slots || {}) };
+          Object.entries(found).forEach(([slotKey, itemId]) => {
+            if (!itemId) return;
+            if (next[slotKey] !== itemId) syncedCount++;
+            next[slotKey] = itemId;
+          });
+          loadoutParty[i].slots = sanitizeSlotsMap(next);
+          syncMemberActiveStage(loadoutParty[i], true);
+        }
+        persistLoadout();
+        if (syncedCount > 0) {
+          message.success(t("toastSyncEquipOk", `已从存档同步 ${syncedCount} 个实穿装备槽位至 BD 沙盘`, { n: syncedCount }));
+        } else {
+          message.info(t("toastSyncEquipSame", `当前 ${p.length} 名队员沙盘装备已与存档实穿一致`, { n: p.length }));
+        }
+      }
+
+      function inferStageFromSave(sv, party) {
+        if (!sv) return "Act 1";
+        let rank = 1;
+        const lvl = sv.level || "";
+        if (lvl === "CRE_Main_A") rank = Math.max(rank, 2);
+        else if (lvl === "SCL_Main_A") rank = Math.max(rank, 3);
+        else if (["BGO_Main_A", "CTY_Main_A", "IRN_Main_A", "END_Main"].includes(lvl)) rank = Math.max(rank, 4);
+        const wps = Array.isArray(sv.waypoints) ? sv.waypoints : [];
+        if (wps.some(w => /(?:^|_)CRE_/.test(w))) rank = Math.max(rank, 2);
+        if (wps.some(w => /(?:^|_)SCL_/.test(w))) rank = Math.max(rank, 3);
+        if (wps.some(w => /(?:^|_)(?:BGO|CTY|IRN|END)_/.test(w))) rank = Math.max(rank, 4);
+        const pList = Array.isArray(party) ? party : [];
+        if (pList.length > 0) {
+          const avgLv = pList.reduce((acc, x) => acc + (Number(x.level) || 1), 0) / pList.length;
+          if (avgLv >= 10) rank = Math.max(rank, 4);
+          else if (avgLv >= 7) rank = Math.max(rank, 3);
+          else if (avgLv >= 5) rank = Math.max(rank, 2);
+        }
+        return rank >= 4 ? "Act 3" : (rank === 3 ? "Act 2" : (rank === 2 ? "Act 1.5" : "Act 1"));
+      }
+
       function autoMatchPartyBuilds() {
         const p = playableParty.value;
         if (p.length === 0) {
           message.warning(t("toastAutoMatchNeedSave", "请先加载存档后再按职业自动匹配"));
           return;
         }
-        const lvl = currentSave.value.level || "";
-        loadoutStage.value = lvl === "CRE_Main_A" ? "Act 1.5" : (lvl === "SCL_Main_A" ? "Act 2" : (["BGO_Main_A", "CTY_Main_A", "IRN_Main_A", "END_Main"].includes(lvl) ? "Act 3" : "Act 1"));
+        loadoutStage.value = inferStageFromSave(currentSave.value, p);
         activeLoadoutStageRef = loadoutStage.value;
         localStorage.setItem(LS_LOADOUT_STAGE_KEY, loadoutStage.value);
+        ensureLoadoutSize(p.length, p);
+        if (p.length <= 4 && loadoutParty.length > 4) trimExtraLoadoutSlots(4);
         const pickedBuilds = new Set();
         const usedItems = new Set();
         const allBuilds = buildsDb.builds || [];
         const defs = DEFAULT_LOADOUT_PARTY();
-        for (let i = 0; i < 4; i++) {
+        const matchTotal = Math.max(4, p.length);
+        for (let i = 0; i < matchTotal; i++) {
           const pm = p[i];
           if (!pm) {
-            loadoutParty[i].name = defs[i].name;
+            loadoutParty[i].name = defs[i] ? defs[i].name : `队员 ${i + 1}`;
             loadoutParty[i].role = "";
             loadoutParty[i].buildId = "";
             loadoutParty[i].custom = null;
@@ -11101,6 +11480,12 @@
             continue;
           }
           const clsTxt = String(pm.classes || "");
+          const ab = pm.abilities || {};
+          const eq = saveEquippedByMemberMap.value[i];
+          const eqMain = eq && eq.bySlot ? eq.bySlot.main : "";
+          const eqRanged = eq && eq.bySlot ? eq.bySlot.ranged : "";
+          const hasStrElixir = !!(pm.elixir && /巨人|Giant/i.test(pm.elixir));
+          const hasTwoHandedMelee = !!(eqMain && isTwoHandedItem(eqMain));
           loadoutParty[i].name = pm.name;
           loadoutParty[i].custom = null;
           loadoutParty[i].stageSlots = {};
@@ -11115,6 +11500,18 @@
             (b.subHints || []).forEach(sh => {
               if (clsTxt.includes(sh)) sc += 8;
             });
+            const bPrim = b.permCalc && b.permCalc.primaryStat;
+            if (!hasStrElixir && Number.isFinite(ab.str) && Number.isFinite(ab.dex)) {
+              if (bPrim === "力量" && ab.str >= 15 && ab.dex <= 14) sc += 6;
+              if (bPrim === "敏捷" && ab.dex >= 16 && ab.str <= 14) sc += 5;
+              if (bPrim === "敏捷" && ab.str >= 16 && ab.dex <= 14) sc -= 6;
+              if (bPrim === "力量" && ab.dex >= 16 && ab.str <= 12) sc -= 6;
+            }
+            if (hasTwoHandedMelee) {
+              if (b.category === "物理远程") sc -= 5;
+              else if (b.category === "前排爆发") sc += 4;
+            }
+            if (eqRanged === "MAG_StrongString_Longbow" && b.category === "物理远程") sc += 4;
             if (b.tier === "T0") sc += 3;
             else if (b.tier === "T1") sc += 1;
             if (pickedBuilds.has(b.id)) sc -= 10;
@@ -11128,11 +11525,60 @@
           }
         }
         persistLoadout();
-        const cnt = Math.min(4, p.length);
+        const cnt = p.length;
         message.success(t("toastAutoMatched", `已为 ${cnt} 名英雄自动匹配 BD (已自动跳过召唤物 · ${loadoutStage.value})`, { n: cnt, stage: loadoutStage.value }));
       }
 
+      const savePermaFacts = computed(() => {
+        const sv = currentSave.value;
+        const p = playableParty.value;
+        const byId = {};
+        if (sv && Array.isArray(sv.permaBonuses)) {
+          sv.permaBonuses.forEach(pb => {
+            if (pb && pb.id) byId[pb.id] = pb;
+          });
+        }
+        let whiteShadowheartIdx = -1;
+        const hagHairStatByMember = {};
+        for (let i = 0; i < p.length; i++) {
+          const pm = p[i];
+          if (pm && pm.isWhiteShadowheart) whiteShadowheartIdx = i;
+          if (pm && pm.hagHairStat) hagHairStatByMember[i] = String(pm.hagHairStat).toLowerCase();
+          else {
+            const st = byId.hag_hair;
+            if (st && st.acquired && Array.isArray(st.ownerIndexes) && st.ownerIndexes.includes(i)) {
+              hagHairStatByMember[i] = "";
+            }
+          }
+        }
+        return { byId, whiteShadowheartIdx, hagHairStatByMember };
+      });
+
+      function resolveSaveOwnerIdx(pid) {
+        const sv = currentSave.value;
+        if (!sv) return null;
+        const mapChecklistId = { hag_hair: "hag_hair", astarion_str: "araj_potion", necromancy_thay: "thay_book" };
+        const cid = mapChecklistId[pid];
+        if (!cid) return null;
+        const facts = savePermaFacts.value.byId[cid];
+        if (!facts || !facts.acquired) return null;
+        const pLen = Math.max(4, playableParty.value.length, loadoutParty.length);
+        if (Array.isArray(facts.ownerIndexes) && facts.ownerIndexes.length > 0) {
+          const idx = Number(facts.ownerIndexes[0]);
+          if (Number.isInteger(idx) && idx >= 0 && idx < pLen) return idx;
+        }
+        const owners = Array.isArray(facts.owners) ? facts.owners : [];
+        const p = playableParty.value;
+        for (const oname of owners) {
+          const idx = p.findIndex(pm => pm.name === oname || pm.nameEn === oname);
+          if (idx >= 0 && idx < pLen) return idx;
+        }
+        return null;
+      }
+
       function computeBestOwnerIdx(pid) {
+        const saveOwner = resolveSaveOwnerIdx(pid);
+        if (saveOwner !== null) return saveOwner;
         let bestIdx = -1, bestPrio = 0;
         loadoutParty.forEach((m, idx) => {
           const b = getBuildById(m.buildId);
@@ -11148,17 +11594,21 @@
 
       const resolvedPermaState = computed(() => {
         const mode = permaCalcMode.value;
+        const whIdx = savePermaFacts.value.whiteShadowheartIdx;
+        const maskWhiteSh = (arr) => arr.map((v, i) => (i === whIdx ? false : !!v));
         if (mode === "none") {
           return {
             owners: { hag_hair: -1, astarion_str: -1, necromancy_thay: -1 },
             mirrors: [false, false, false, false],
+            mirrorMinorCha: [false, false, false, false],
             boooal: false
           };
         }
         if (mode === "full") {
           return {
             owners: { hag_hair: "all", astarion_str: "all", necromancy_thay: "all" },
-            mirrors: [true, true, true, true],
+            mirrors: maskWhiteSh([true, true, true, true]),
+            mirrorMinorCha: maskWhiteSh([...permaPlan.mirrorMinorCha]),
             boooal: true
           };
         }
@@ -11169,10 +11619,54 @@
         });
         return {
           owners,
-          mirrors: [...permaPlan.mirrors],
+          mirrors: maskWhiteSh(permaPlan.mirrors),
+          mirrorMinorCha: maskWhiteSh(permaPlan.mirrorMinorCha),
           boooal: !!permaPlan.boooal
         };
       });
+
+      function syncPermaPlanFromSave(silent) {
+        const sv = currentSave.value;
+        if (!sv) {
+          if (!silent) message.warning(t("toastPermaSyncNeedSave", "请先加载存档后再同步永久增益状态"));
+          return;
+        }
+        const facts = savePermaFacts.value;
+        const updates = [];
+        const hagOwner = resolveSaveOwnerIdx("hag_hair");
+        if (hagOwner !== null) {
+          permaPlan.owners.hag_hair = hagOwner;
+          updates.push(`${t("permaSyncHag", "鬼婆头皮")}→${LMemberName(loadoutParty[hagOwner]?.name || "")}`);
+        } else if (facts.byId.hag_hair && !facts.byId.hag_hair.acquired && permaPlan.owners.hag_hair === -1) {
+          permaPlan.owners.hag_hair = null;
+        }
+        const arajOwner = resolveSaveOwnerIdx("astarion_str");
+        if (arajOwner !== null) {
+          permaPlan.owners.astarion_str = arajOwner;
+          updates.push(`${t("permaSyncAraj", "活力药")}→${LMemberName(loadoutParty[arajOwner]?.name || "")}`);
+        }
+        const thayOwner = resolveSaveOwnerIdx("necromancy_thay");
+        if (thayOwner !== null) {
+          permaPlan.owners.necromancy_thay = thayOwner;
+          updates.push(`${t("permaSyncThay", "死灵书")}→${LMemberName(loadoutParty[thayOwner]?.name || "")}`);
+        }
+        if (facts.byId.boooal_benediction) {
+          permaPlan.boooal = !!facts.byId.boooal_benediction.acquired;
+        }
+        if (facts.whiteShadowheartIdx >= 0 && facts.whiteShadowheartIdx < loadoutParty.length) {
+          permaPlan.mirrors[facts.whiteShadowheartIdx] = false;
+          permaPlan.mirrorMinorCha[facts.whiteShadowheartIdx] = false;
+          updates.push(t("permaSyncWhiteShLock", "白毛影心已禁用失落之镜"));
+        }
+        if (permaCalcMode.value !== "linked") permaCalcMode.value = "linked";
+        persistPermaPlan();
+        if (!silent) {
+          const msg = updates.length > 0
+            ? t("toastPermaSynced", `已从存档同步永久增益状态 (${updates.join(" · ")})`, { detail: updates.join(" · ") })
+            : t("toastPermaSyncedBasic", "已同步当前存档的布阿尔/镜子资格状态");
+          message.success(msg);
+        }
+      }
 
       function setPermaSingleOwner(pid, val) {
         permaPlan.owners[pid] = val;
@@ -11181,7 +11675,15 @@
       }
 
       function togglePermaMirror(mIdx) {
+        if (savePermaFacts.value.whiteShadowheartIdx === mIdx) return;
         permaPlan.mirrors[mIdx] = !permaPlan.mirrors[mIdx];
+        if (permaCalcMode.value !== "linked") permaCalcMode.value = "linked";
+        persistPermaPlan();
+      }
+
+      function togglePermaMirrorMinorCha(mIdx) {
+        if (savePermaFacts.value.whiteShadowheartIdx === mIdx) return;
+        permaPlan.mirrorMinorCha[mIdx] = !permaPlan.mirrorMinorCha[mIdx];
         if (permaCalcMode.value !== "linked") permaCalcMode.value = "linked";
         persistPermaPlan();
       }
@@ -11205,6 +11707,7 @@
         const hasHag = !!wants.hagHair && (st.owners.hag_hair === "all" || st.owners.hag_hair === mIdx);
         const hasAraj = !!wants.astarionStr && (st.owners.astarion_str === "all" || st.owners.astarion_str === mIdx);
         const hasMirror = !!wants.mirror && !!st.mirrors[mIdx];
+        const hasMirrorMinorCha = !!(st.mirrorMinorCha && st.mirrorMinorCha[mIdx]);
         const hasThay = (st.owners.necromancy_thay === "all" || st.owners.necromancy_thay === mIdx) && (rawB.permaNeeds || []).some(n => n.id === "necromancy_thay");
 
         const rawStat = pc.primaryStat || (rawB.permCalc && rawB.permCalc.primaryStat) || "";
@@ -11214,6 +11717,7 @@
         if (hasHag) tags.push(t("permaTagHair", `鬼婆头皮 +1${statLbl}`, { stat: statLbl }));
         if (hasAraj) tags.push(t("permaTagAraj", "活力药水 +2力"));
         if (hasMirror) tags.push(t("permaTagMirror", `失落之镜 +2${statLbl}`, { stat: statLbl }));
+        if (hasMirrorMinorCha) tags.push(t("permaTagMirrorCha", "贵族记忆 +1魅"));
         if (st.boooal) tags.push(t("permaTagBoooal", "布阿尔祝福(对流血优势)"));
         if (hasThay) tags.push(t("permaTagThay", "塞尔死灵书"));
 
@@ -11419,32 +11923,201 @@
           ? (minCost === 27 ? t("bdPbExact", "开卡点购 27/27") : t("bdPbLeft", `开卡已用 ${minCost}/27 点`, { used: minCost }))
           : t("bdPbOver", "当前数值超出常规27点上限");
 
-        // Compute 12-level final stats incorporating assigned permanent buffs + ASI + secondary half-feats
+        // Compute 12-level natural & effective final stats incorporating permanent buffs, ASI, feats, equipped gear, and elixirs
         const st = resolvedPermaState.value;
         const wants = (rawB && rawB.permCalc && rawB.permCalc.wants) || {};
         const explicitMode = !(m && m.custom);
         const hasHag = explicitMode ? (!!wants.hagHair && (st.owners.hag_hair === "all" || st.owners.hag_hair === mIdx)) : (st.owners.hag_hair === "all" || st.owners.hag_hair === mIdx);
         const hasAraj = explicitMode ? (!!wants.astarionStr && (st.owners.astarion_str === "all" || st.owners.astarion_str === mIdx)) : (st.owners.astarion_str === "all" || st.owners.astarion_str === mIdx);
         const hasMirror = explicitMode ? (!!wants.mirror && !!st.mirrors[mIdx]) : !!st.mirrors[mIdx];
+        const hasMirrorMinorCha = !!(st.mirrorMinorCha && st.mirrorMinorCha[mIdx]);
+        const slotItemIds = m ? getVisibleMemberSlots(m).map(sl => m.slots && m.slots[sl.key]).filter(Boolean) : [];
+        const elixirStr = (m && m.custom && m.custom.elixir !== undefined)
+          ? m.custom.elixir
+          : (rawB && rawB.elixir ? rawB.elixir : "");
+        const savePm = playableParty.value[mIdx];
 
-        const finals = {};
-        BD_STAT_KEYS.forEach(sk => {
-          let v = Number(stMap[sk.key]) || 8;
-          if (sk.key === pKeyObj.key) {
-            if (hasHag) v += 1;
-            if (hasMirror) v += 2;
-            v += asi;
-          } else if (inferred.halfByKey[sk.key]) {
-            v += inferred.halfByKey[sk.key];
-          }
-          if (sk.key === "str" && hasAraj) v += 2;
-          finals[sk.key] = Math.min(24, v);
-        });
+        const breakdown = _WC.computeMemberStatBreakdown
+          ? _WC.computeMemberStatBreakdown({
+              stMap,
+              primaryKey: pKeyObj.key,
+              asiBonus: asi,
+              halfByKey: inferred.halfByKey,
+              hasHag,
+              hasAraj,
+              hasMirror,
+              hasMirrorMinorCha,
+              slotItemIds,
+              elixirStr,
+              race: (savePm && savePm.race) || ""
+            })
+          : null;
+        const finals = breakdown ? breakdown.finals : { ...stMap };
+        const naturalFinals = breakdown ? breakdown.naturalFinals : finals;
+        const lockedByKey = breakdown ? breakdown.lockedByKey : {};
+        const overCappedNatural = breakdown ? breakdown.overCappedNatural : {};
+
         const primFinal = finals[pKeyObj.key];
-        const oddTip = (primFinal >= 13 && primFinal % 2 === 1)
-          ? t("bdOddWaste", `${LStatLabel(pKeyObj)}终值 ${primFinal} 为单数`, { stat: LStatLabel(pKeyObj), val: primFinal })
-          : "";
-        return { minCost, pbOk, pbLabel, pbSplitText: pb.pbSplitText, cells: pb.cells, finals, primKey: pKeyObj.key, primZh: pKeyObj.zh, primFinal, oddTip, hasHag, hasAraj, hasMirror, hasBoooal: !!st.boooal };
+        const primNatFinal = naturalFinals[pKeyObj.key];
+        let oddTip = "";
+        if (overCappedNatural[pKeyObj.key]) {
+          oddTip = t("bdCapOverflowWarn", `${LStatLabel(pKeyObj)}自然/专长/头皮已溢出 ${overCappedNatural[pKeyObj.key]} 点（上限20）`, { stat: LStatLabel(pKeyObj), n: overCappedNatural[pKeyObj.key] });
+        } else if (!lockedByKey[pKeyObj.key] && primNatFinal >= 13 && primNatFinal % 2 === 1) {
+          oddTip = t("bdOddWaste", `${LStatLabel(pKeyObj)}终值 ${primNatFinal} 为单数`, { stat: LStatLabel(pKeyObj), val: primNatFinal });
+        }
+
+        const boostNotes = [];
+        BD_STAT_KEYS.forEach(sk => {
+          if (lockedByKey[sk.key] && finals[sk.key] !== naturalFinals[sk.key]) {
+            boostNotes.push(`${LStatLabel(sk)}${naturalFinals[sk.key]}→${finals[sk.key]}`);
+          } else if (breakdown && breakdown.gearAddTotals && breakdown.gearAddTotals[sk.key]) {
+            const d = breakdown.gearAddTotals[sk.key];
+            boostNotes.push(`${LStatLabel(sk)}${d > 0 ? "+" + d : d}→${finals[sk.key]}`);
+          }
+        });
+        const effectiveNote = boostNotes.length > 0 ? t("bdGearStatActiveFmt", "装/药加成: {list}", { list: boostNotes.join(" ") }) : "";
+
+        return {
+          minCost, pbOk, pbLabel, pbSplitText: pb.pbSplitText, cells: pb.cells,
+          finals, naturalFinals, lockedByKey, overCappedNatural, effectiveNote,
+          primKey: pKeyObj.key, primZh: pKeyObj.zh, primFinal, oddTip,
+          hasHag, hasAraj, hasMirror, hasMirrorMinorCha, hasBoooal: !!st.boooal
+        };
+      }
+
+      function getMemberSaveComparison(mIdx) {
+        const sv = currentSave.value;
+        const pm = playableParty.value[mIdx];
+        const m = loadoutParty[mIdx];
+        if (!sv || !pm) return null;
+        const isEn = lang.value === "en";
+        let classText = "";
+        if (Array.isArray(pm.classSplits) && pm.classSplits.length > 0) {
+          classText = pm.classSplits.map(cs => isEn ? `${cs.level} ${cs.en || cs.zh}` : `${cs.level}级${cs.zh || cs.en}`).join(" / ");
+        } else {
+          classText = (isEn && pm.classesEn) ? pm.classesEn : (pm.classes || "");
+        }
+        const statusBadges = [];
+        if (pm.hagHairStat) {
+          const stObj = BD_STAT_KEYS.find(s => s.key === pm.hagHairStat);
+          const lbl = stObj ? LStatLabel(stObj) : String(pm.hagHairStat).toUpperCase();
+          statusBadges.push(t("bdSaveBadgeHag", `头皮+1${lbl}`, { stat: lbl }));
+        }
+        if (pm.hasBoooal) statusBadges.push(t("bdSaveBadgeBoooal", "布阿尔"));
+        if (pm.isWhiteShadowheart) statusBadges.push(t("bdSaveBadgeWhiteSh", "白毛影心(禁镜子)"));
+        if (pm.elixir) statusBadges.push(LElixir(pm.elixir));
+
+        const rawB = m ? getBuildById(m.buildId) : null;
+        const lb = rawB ? LBuild(rawB) : null;
+        const perm = lb ? getMemberPermSpec(mIdx) : null;
+        const sm = getMemberStatMeta(mIdx);
+        const stMap = (m && m.custom && m.custom.stats)
+          ? m.custom.stats
+          : parseStatStringToMap((perm && perm.startStats) || (lb && lb.abilityStats) || "");
+        const featsStr = (m && m.custom && m.custom.feats !== undefined)
+          ? m.custom.feats
+          : ((perm && perm.feats) || (lb && lb.feats) || "");
+        const plannedElixir = (m && m.custom && m.custom.elixir !== undefined)
+          ? m.custom.elixir
+          : ((lb && lb.elixir) || "");
+        const eq = saveEquippedByMemberMap.value[mIdx];
+        const facts = savePermaFacts.value;
+
+        const audit = (_WC.auditSaveMemberAgainstBd && (lb || (m && m.custom) || (m && m.buildId === CUSTOM_BUILD_ID)))
+          ? _WC.auditSaveMemberAgainstBd({
+              build: rawB,
+              stMap,
+              primaryKey: sm ? sm.primKey : "dex",
+              explicitAsi: (m && m.custom && typeof m.custom.asiBonus === "number") ? m.custom.asiBonus : null,
+              featsStr,
+              classHints: rawB && rawB.classHints,
+              buildName: (m && m.custom && m.custom.classSplit) || (lb && lb.name) || (m && m.role) || "",
+              plannedElixir,
+              dumpStrElixir: !!(rawB && rawB.permCalc && rawB.permCalc.dumpStrElixir),
+              hasHagPlanned: !!(sm && sm.hasHag),
+              plannedMirror: !!(sm && sm.hasMirror),
+              plannedMirrorMinorCha: !!(sm && sm.hasMirrorMinorCha),
+              saveMember: pm,
+              saveEquippedIds: eq ? Array.from(eq.allIds) : [],
+              savePermaAcquired: {
+                hagHair: !!(facts.byId.hag_hair && facts.byId.hag_hair.acquired),
+                hagOwnerIsSelf: resolveSaveOwnerIdx("hag_hair") === mIdx,
+                arajForSelf: resolveSaveOwnerIdx("astarion_str") === mIdx
+              },
+              isEn
+            })
+          : null;
+
+        return {
+          level: Number(pm.level) || 1,
+          classText,
+          statusBadges,
+          audit
+        };
+      }
+
+      function adoptSaveToMemberCustom(mIdx) {
+        const comp = getMemberSaveComparison(mIdx);
+        const pm = playableParty.value[mIdx];
+        if (!comp || !pm || !comp.audit) {
+          message.warning(t("toastAdoptSaveNeedData", "当前存档缺少属性数据，暂无法反写"));
+          return;
+        }
+        const hadClassMismatch = comp.audit.issues.some(i => i.code === "class_mismatch");
+        const c = ensureMemberCustom(mIdx);
+        if (!c) return;
+        c.classSplit = comp.classText || c.classSplit;
+        const formatSaveFeatsStr = () => {
+          const sfs = Array.isArray(pm.saveFeats) ? pm.saveFeats : [];
+          if (sfs.length === 0) return "";
+          const isEn = lang.value === "en";
+          return sfs.map(sf => {
+            const nm = isEn ? (sf.en || sf.zh || sf.key) : (sf.zh || sf.en || sf.key);
+            const addsList = sf.adds ? BD_STAT_KEYS.filter(sk => sf.adds[sk.key]).map(sk => `${isEn ? sk.en : sk.zh}+${sf.adds[sk.key]}`) : [];
+            const base = isEn ? `Lv${sf.level} ${nm}` : `${sf.level}级${nm}`;
+            return addsList.length > 0 ? `${base}(${addsList.join("/")})` : base;
+          }).join(" → ");
+        };
+        const hasBaseObj = pm.baseAbilities && typeof pm.baseAbilities === "object";
+        if (hasBaseObj) {
+          c.stats = {
+            str: Math.max(8, Math.min(17, Number(pm.baseAbilities.str) || 8)),
+            dex: Math.max(8, Math.min(17, Number(pm.baseAbilities.dex) || 8)),
+            con: Math.max(8, Math.min(17, Number(pm.baseAbilities.con) || 8)),
+            int: Math.max(8, Math.min(17, Number(pm.baseAbilities.int) || 8)),
+            wis: Math.max(8, Math.min(17, Number(pm.baseAbilities.wis) || 8)),
+            cha: Math.max(8, Math.min(17, Number(pm.baseAbilities.cha) || 8))
+          };
+        } else if (hadClassMismatch) {
+          const cleanStats = {};
+          comp.audit.cells.forEach(cell => {
+            if (cell.isLocked) {
+              cleanStats[cell.key] = 8;
+            } else {
+              const noTemplateFeat = (comp.audit.inferredBaseMap[cell.key] || 8) + (cell.earnedFeatAdd || 0);
+              cleanStats[cell.key] = Math.max(8, Math.min(17, noTemplateFeat));
+            }
+          });
+          c.stats = cleanStats;
+        } else {
+          c.stats = { ...comp.audit.inferredBaseMap };
+        }
+        const sfStr = formatSaveFeatsStr();
+        if (hadClassMismatch) {
+          c.primaryStat = inferPrimaryZhFromStats(null, c.stats);
+          c.feats = sfStr;
+          const pObj = BD_STAT_KEYS.find(s => s.zh === c.primaryStat) || BD_STAT_KEYS[1];
+          c.asiBonus = inferAsiAndHalfFeats(sfStr, pObj.key).asi;
+          loadoutParty[mIdx].buildId = CUSTOM_BUILD_ID;
+        } else if (sfStr && comp.audit.issues.some(i => i.code === "early_asi")) {
+          c.feats = sfStr;
+          const pObj = BD_STAT_KEYS.find(s => s.zh === c.primaryStat) || BD_STAT_KEYS[1];
+          c.asiBonus = inferAsiAndHalfFeats(sfStr, pObj.key).asi;
+        }
+        if (pm.elixir) c.elixir = LElixir(pm.elixir);
+        if (!loadoutParty[mIdx].buildId) loadoutParty[mIdx].buildId = CUSTOM_BUILD_ID;
+        persistLoadout();
+        message.success(t("toastAdoptedSaveToBd", `已按 ${LMemberName(pm.name)} 的当前存档职业与基础加点更新 BD 配置`, { name: LMemberName(pm.name) }));
       }
 
       function getMemberDisplaySpec(mIdx) {
@@ -11465,6 +12138,7 @@
         if (sm.hasHag) tags.push(t("permaTagHair", `鬼婆头皮 +1${primStatLbl}`, { stat: primStatLbl }));
         if (sm.hasAraj) tags.push(t("permaTagAraj", "活力药水 +2力"));
         if (sm.hasMirror) tags.push(t("permaTagMirror", `失落之镜 +2${primStatLbl}`, { stat: primStatLbl }));
+        if (sm.hasMirrorMinorCha) tags.push(t("permaTagMirrorCha", "贵族记忆 +1魅"));
         if (sm.hasBoooal) tags.push(t("permaTagBoooal", "布阿尔祝福(对流血优势)"));
         if (resolvedPermaState.value.owners.necromancy_thay === "all" || resolvedPermaState.value.owners.necromancy_thay === mIdx) {
           if (rawB && (rawB.permaNeeds || []).some(n => n.id === "necromancy_thay")) tags.push(t("permaTagThay", "塞尔死灵书"));
@@ -11490,7 +12164,8 @@
           tags: hasCust ? tags : perm.tags,
           startStats,
           finalSummary: lang.value === "en" ? `${primStatLbl} Final ${sm.primFinal}` : `${primStatLbl}终值 ${sm.primFinal}`,
-          oddTip: hasCust ? sm.oddTip : "",
+          effectiveNote: sm.effectiveNote || "",
+          oddTip: sm.oddTip || "",
           feats,
           elixir,
           skills,
@@ -11577,14 +12252,121 @@
         }, { jumpReason: t("returnBarJumpBdMissing", "已筛选：本队 BD 未入手装备"), scrollToTop: true });
       }
 
+      function computeSaveWorkspaceKey(sv) {
+        if (!sv) return "__default__";
+        if (isDemoMode.value) return "demo";
+        const p0 = (Array.isArray(sv.party) ? sv.party.find(isPlayableHero) : null) || null;
+        const guid = p0 && p0.entityGuid ? String(p0.entityGuid).trim() : "";
+        if (guid) return "guid:" + guid;
+        const fldPrefix = String(sv.folderName || "").split("__")[0].trim();
+        const ldr = String(sv.leaderName || (p0 && p0.name) || "").trim();
+        return "camp:" + (fldPrefix || ldr || "save") + ":" + String((p0 && p0.origin) || "Custom");
+      }
+
+      function applyBdWorkspaceObject(ws) {
+        if (!ws || typeof ws !== "object") return;
+        if (LOADOUT_STAGE_LIST.includes(ws.stage)) {
+          loadoutStage.value = ws.stage;
+          activeLoadoutStageRef = ws.stage;
+          try { localStorage.setItem(LS_LOADOUT_STAGE_KEY, ws.stage); } catch {}
+        }
+        if (Array.isArray(ws.party) && ws.party.length >= 4) {
+          ensureLoadoutSize(ws.party.length, playableParty.value);
+          for (let i = 0; i < ws.party.length; i++) {
+            const src = ws.party[i];
+            if (!src || typeof src !== "object") continue;
+            loadoutParty[i].name = String(src.name || loadoutParty[i].name);
+            loadoutParty[i].role = String(src.role || "");
+            loadoutParty[i].buildId = String(src.buildId || "");
+            loadoutParty[i].custom = src.custom ? JSON.parse(JSON.stringify(src.custom)) : null;
+            loadoutParty[i].slots = src.slots ? { ...src.slots } : {};
+            loadoutParty[i].stageSlots = src.stageSlots ? JSON.parse(JSON.stringify(src.stageSlots)) : {};
+            loadoutParty[i].customStages = src.customStages ? { ...src.customStages } : {};
+            ensureMemberStageState(loadoutParty[i], loadoutStage.value);
+            normalizeMemberCustomLang(loadoutParty[i], lang.value);
+          }
+          trimExtraLoadoutSlots(ws.party.length);
+          try { localStorage.setItem(LS_LOADOUT_KEY, JSON.stringify(loadoutParty)); } catch {}
+        }
+        if (ws.permaPlan && typeof ws.permaPlan === "object") {
+          if (["linked", "none", "full"].includes(ws.permaPlan.mode)) permaCalcMode.value = ws.permaPlan.mode;
+          if (ws.permaPlan.owners) {
+            permaPlan.owners.hag_hair = ws.permaPlan.owners.hag_hair ?? null;
+            permaPlan.owners.astarion_str = ws.permaPlan.owners.astarion_str ?? null;
+            permaPlan.owners.necromancy_thay = ws.permaPlan.owners.necromancy_thay ?? null;
+          }
+          if (Array.isArray(ws.permaPlan.mirrors) && ws.permaPlan.mirrors.length >= 4) {
+            permaPlan.mirrors = ws.permaPlan.mirrors.map(x => !!x);
+          }
+          if (Array.isArray(ws.permaPlan.mirrorMinorCha) && ws.permaPlan.mirrorMinorCha.length >= 4) {
+            permaPlan.mirrorMinorCha = ws.permaPlan.mirrorMinorCha.map(x => !!x);
+          }
+          if (typeof ws.permaPlan.boooal === "boolean") permaPlan.boooal = ws.permaPlan.boooal;
+          try {
+            localStorage.setItem(LS_PERMA_PLAN_KEY, JSON.stringify({
+              mode: permaCalcMode.value,
+              owners: { ...permaPlan.owners },
+              mirrors: [...permaPlan.mirrors],
+              mirrorMinorCha: [...permaPlan.mirrorMinorCha],
+              boooal: !!permaPlan.boooal
+            }));
+          } catch {}
+        }
+      }
+
+      watch(currentSave, (nextSv) => {
+        const nextKey = computeSaveWorkspaceKey(nextSv);
+        const prevKey = activeBdWorkspaceKey.value;
+        if (nextKey === prevKey) return;
+        persistBdWorkspaceSnapshot(prevKey);
+        const all = loadJsonLS(LS_BD_WORKSPACES_KEY, {});
+        const map = (all && typeof all === "object" && !Array.isArray(all)) ? all : {};
+        activeBdWorkspaceKey.value = nextKey;
+        if (map[nextKey]) {
+          applyBdWorkspaceObject(map[nextKey]);
+        } else if (nextKey !== "__default__" && nextKey !== "demo") {
+          const existingCampaignKeys = Object.keys(map).filter(k => k !== "__default__" && k !== "demo");
+          if (existingCampaignKeys.length > 0) {
+            // Fresh campaign workspace: keep isolated from other saved campaigns
+            const defs = DEFAULT_LOADOUT_PARTY();
+            const p = (Array.isArray(nextSv && nextSv.party) ? nextSv.party.filter(isPlayableHero) : []);
+            const wantCnt = Math.max(4, p.length);
+            ensureLoadoutSize(wantCnt, p);
+            trimExtraLoadoutSlots(wantCnt);
+            for (let i = 0; i < wantCnt; i++) {
+              loadoutParty[i].name = p[i] ? p[i].name : (defs[i] ? defs[i].name : `队员 ${i + 1}`);
+              loadoutParty[i].role = p[i] ? (p[i].classes || (defs[i] ? defs[i].role : "")) : (defs[i] ? defs[i].role : "");
+              loadoutParty[i].buildId = "";
+              loadoutParty[i].custom = null;
+              loadoutParty[i].slots = {};
+              loadoutParty[i].stageSlots = {};
+              loadoutParty[i].customStages = {};
+            }
+            loadoutStage.value = inferStageFromSave(nextSv, p);
+            activeLoadoutStageRef = loadoutStage.value;
+            permaCalcMode.value = "linked";
+            permaPlan.owners.hag_hair = null;
+            permaPlan.owners.astarion_str = null;
+            permaPlan.owners.necromancy_thay = null;
+            permaPlan.mirrors = loadoutParty.map(() => true);
+            permaPlan.mirrorMinorCha = loadoutParty.map(() => false);
+            permaPlan.boooal = true;
+          }
+          syncPermaPlanFromSave(true);
+          persistBdWorkspaceSnapshot(nextKey);
+        }
+      });
+
       function persistLoadout() {
         localStorage.setItem(LS_LOADOUT_KEY, JSON.stringify(loadoutParty));
+        persistBdWorkspaceSnapshot(activeBdWorkspaceKey.value);
         if (profileHydrated) schedulePersistProfile();
       }
 
       function syncPartyNamesToLoadout() {
         const p = playableParty.value;
-        for (let i = 0; i < Math.min(4, p.length); i++) {
+        ensureLoadoutSize(p.length, p);
+        for (let i = 0; i < p.length; i++) {
           loadoutParty[i].name = p[i].name;
           loadoutParty[i].role = p[i].classes || loadoutParty[i].role;
         }
@@ -11610,7 +12392,8 @@
         permaPlan.owners.hag_hair = -1;
         permaPlan.owners.astarion_str = -1;
         permaPlan.owners.necromancy_thay = -1;
-        permaPlan.mirrors = [false, false, false, false];
+        permaPlan.mirrors = loadoutParty.map(() => false);
+        permaPlan.mirrorMinorCha = loadoutParty.map(() => false);
         permaPlan.boooal = false;
         persistLoadout();
         persistPermaPlan();
@@ -11646,7 +12429,8 @@
               activeLoadoutStageRef = parsed.stage;
               localStorage.setItem(LS_LOADOUT_STAGE_KEY, parsed.stage);
             }
-            for (let i = 0; i < 4; i++) {
+            ensureLoadoutSize(arr.length, playableParty.value);
+            for (let i = 0; i < arr.length; i++) {
               const src = arr[i];
               if (!src) continue;
               loadoutParty[i].name = String(src.name || loadoutParty[i].name);
@@ -11659,8 +12443,9 @@
               loadoutParty[i].customStages = (src.customStages && typeof src.customStages === "object") ? { ...src.customStages } : {};
               ensureMemberStageState(loadoutParty[i], loadoutStage.value);
             }
+            trimExtraLoadoutSlots(arr.length);
             persistLoadout();
-            message.success(t("toastLoadoutImported", "已导入 4 人 BD 配装方案"));
+            message.success(t("toastLoadoutImported", `已导入 ${arr.length} 人 BD 配装方案`, { n: arr.length }));
           } catch (err) {
             message.error(t("toastLoadoutInvalid", "配装 JSON 格式无效: " + err.message, { err: err.message }));
           }
@@ -11846,7 +12631,7 @@
             const img = new Image();
             img.onload = () => resolve(img);
             img.onerror = () => resolve(null);
-            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.1.0";
+            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.2.0";
           });
         }
         return _spriteImgPromise;
@@ -14027,15 +14812,28 @@
         });
       });
 
-      function normalizeStoryMilestones(list) {
+      function normalizeStoryMilestones(list, completedNights) {
         if (!Array.isArray(list)) return [];
-        const hasTriggeredA = list.some(m => m && m.key === "NIGHT_AstarionHungerA" && (m.status === "completed" || m.status === "queued"));
-        const hasTriggeredC = list.some(m => m && m.key === "NIGHT_AstarionHungerC_Bite" && (m.status === "completed" || m.status === "queued"));
-        if (!hasTriggeredA && !hasTriggeredC) return list;
-        return list.filter(m => {
+        const completedKeys = new Set(
+          (Array.isArray(completedNights) ? completedNights : [])
+            .map(x => String((x && (x.key || x.nightId)) || "").trim())
+            .filter(Boolean)
+        );
+        const mapped = list.map(m => {
+          if (!m) return m;
+          if (completedKeys.has(m.key) && m.status !== "completed") {
+            return { ...m, status: "completed" };
+          }
+          return m;
+        });
+        const hasTriggeredA = mapped.some(m => m && m.key === "NIGHT_AstarionHungerA" && (m.status === "completed" || m.status === "queued"));
+        const hasTriggeredC = mapped.some(m => m && m.key === "NIGHT_AstarionHungerC_Bite" && (m.status === "completed" || m.status === "queued"));
+        if (!hasTriggeredA && !hasTriggeredC) return mapped;
+        return mapped.filter(m => {
           if (!m) return false;
           if (m.key === "NIGHT_AstarionHungerA" && hasTriggeredC && m.status !== "completed" && m.status !== "queued") return false;
           if (m.key === "NIGHT_AstarionHungerC_Bite" && hasTriggeredA && m.status !== "completed" && m.status !== "queued") return false;
+          if (m.key === "NIGHT_AstarionHungerC_SneakOff" && (hasTriggeredA || hasTriggeredC) && m.status !== "completed" && m.status !== "queued") return false;
           return true;
         });
       }
@@ -14046,7 +14844,7 @@
         if (live && live.available) {
           return {
             ...live,
-            milestones: normalizeStoryMilestones(live.milestones)
+            milestones: normalizeStoryMilestones(live.milestones, live.completedNights)
           };
         }
         const db = storyRomanceDb.value || { companions: [], campNights: [], camps: {} };
@@ -14709,9 +15507,9 @@
         bdGuideModal, bdGuideOnlyKeyLevels, openBdGuideModal, activeBdGuideBuild, activeBdGuidePerm, activeBdGuideStatMeta, activeBdGuideSteps, getBuildStageSlotItems, getEmptySlotReason, copyBuildGuideText, exportBuildInfographicPng, exportPartyInfographicPng,
         posterPreviewCanvasRef, posterStudio, openPosterStudio, onPosterModeSwitch, schedulePosterPreview, downloadPosterPng, copyPosterPng,
         CUSTOM_BUILD_ID, BD_STAT_KEYS, BD_QUICK_FEATS, BD_QUICK_ELIXIRS, BD_QUICK_SKILLS, bdCustOpen, bdCustomModal, activeBdCustomView, bdPrimaryStatOptions, bdAsiBonusOptions, bdManageDropdownOptions, onSelectBdManageAction, LStatLabel, LQuickFeat, LQuickElixir, LQuickSkill,
-        openMemberCustomModal, setMemberCustField, toggleMemberCustomDrawer, resetMemberCustom, nudgeMemberStat, isQuickFeatOn, toggleMemberCustomFeat, isQuickElixirOn, selectMemberCustomElixir, isQuickSkillOn, toggleMemberCustomSkill, getMemberStatMeta, getMemberDisplaySpec, fillPartyFromOwnedInventory,
-        buildsDb, teamPresetsList, buildSelectOptions, playableParty, getBuildById, getCatalogItem, getMemberPermSpec,
-        setPermaSingleOwner, togglePermaMirror, togglePermaBoooal, persistPermaPlan,
+        openMemberCustomModal, setMemberCustField, toggleMemberCustomDrawer, resetMemberCustom, nudgeMemberStat, isQuickFeatOn, toggleMemberCustomFeat, isQuickElixirOn, selectMemberCustomElixir, isQuickSkillOn, toggleMemberCustomSkill, getMemberStatMeta, getMemberDisplaySpec, getMemberSaveComparison, adoptSaveToMemberCustom, fillPartyFromOwnedInventory, syncEquippedFromSaveToLoadout,
+        buildsDb, teamPresetsList, buildSelectOptions, playableParty, getBuildById, getCatalogItem, getSlotDisplayItem, saveEquippedItemForSlot, expandLoadoutToSaveParty, getMemberPermSpec, savePermaFacts, bdWorkspaceBadgeText,
+        setPermaSingleOwner, togglePermaMirror, togglePermaMirrorMinorCha, togglePermaBoooal, syncPermaPlanFromSave, persistPermaPlan,
         selectMemberBuild, onLoadoutStageChange, applyTeamPreset, autoMatchPartyBuilds,
         loadoutConflicts, loadoutSummary,
         isLoadoutSlotConflicted, loadoutItemStatus, getSlotFallbackOption, swapMemberSlot, clearMemberSlot, applyConflictSuggestion, autoResolveAllConflicts,

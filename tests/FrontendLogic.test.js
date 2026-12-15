@@ -102,4 +102,469 @@ test("i18n_en.json has zero unintended CJK strings", () => {
   assert.deepStrictEqual(leaks, [], `CJK leaks found in i18n_en.json: ${leaks.join(", ")}`);
 });
 
+test("computeMemberStatBreakdown enforces natural 20 cap vs Araj/Mirror 24 cap and applies gear/elixir overrides", () => {
+  // 17 base + 1 Hag + 4 ASI => natural capped at 20, Mirror +2 => 22, Mirror +1 Patriar CHA => 23
+  const chaFull = core.computeMemberStatBreakdown({
+    stMap: { str: 8, dex: 16, con: 14, int: 8, wis: 10, cha: 17 },
+    primaryKey: "cha",
+    asiBonus: 4,
+    hasHag: true,
+    hasMirror: true,
+    hasMirrorMinorCha: true,
+    slotItemIds: ["MAG_GleamingSorcery_Hat"] // +2 CHA (cap 22)
+  });
+  assert.strictEqual(chaFull.naturalFinals.cha, 23, "17+1(Hag)+2(ASI->20)+2(Mirror)+1(Patriar) = 23");
+  assert.strictEqual(chaFull.overCappedNatural.cha, 2, "Overflow above 20 from extra ASI should be flagged");
+  assert.strictEqual(chaFull.finals.cha, 23, "Birthright (+2 cap 22) caps before Mirror +2/+1");
+
+  // 8 base DEX + Gloves of Dexterity => naturalFinals.dex = 8, finals.dex = 18 (locked)
+  const dexGlove = core.computeMemberStatBreakdown({
+    stMap: { str: 8, dex: 8, con: 16, int: 8, wis: 12, cha: 17 },
+    primaryKey: "cha",
+    asiBonus: 2,
+    slotItemIds: ["MAG_BG_OfDexterity_Gloves"],
+    elixirStr: "云巨人力量灵药 (27力)"
+  });
+  assert.strictEqual(dexGlove.naturalFinals.dex, 8);
+  assert.strictEqual(dexGlove.finals.dex, 18);
+  assert.strictEqual(dexGlove.lockedByKey.dex.source, "gear");
+  assert.strictEqual(dexGlove.finals.str, 27);
+  assert.strictEqual(dexGlove.lockedByKey.str.source, "elixir");
+
+  // Graceful Cloth (+2 DEX cap 20) without reaching 20 from natural/Mirror => reaches 20
+  const grace = core.computeMemberStatBreakdown({
+    stMap: { str: 8, dex: 16, con: 14, int: 8, wis: 12, cha: 14 },
+    primaryKey: "dex",
+    asiBonus: 2,
+    hasMirror: false,
+    slotItemIds: ["MAG_BarbMonk_Defensive_Cloth"]
+  });
+  assert.strictEqual(grace.naturalFinals.dex, 18);
+  assert.strictEqual(grace.finals.dex, 20);
+});
+
+test("Armor & shield proficiency filter protects casters/monks while allowing Elven/Helldusk and Human shields", () => {
+  const sorcProf = core.getArmorShieldProficiency("11火龙术/1邪魔锁", "");
+  assert.strictEqual(sorcProf.heavy, false);
+  assert.strictEqual(sorcProf.medium, false);
+  assert.strictEqual(core.canEquipFallbackItem({ id: "ARM_Plate_2", slot: "护甲/服装", effect: "基础AC 19 (重甲·板甲)" }, sorcProf), false);
+  assert.strictEqual(core.canEquipFallbackItem({ id: "MAG_Potent_Robe", slot: "护甲/服装", effect: "基础AC 10 (服装)" }, sorcProf), true);
+  assert.strictEqual(core.canEquipFallbackItem({ id: "MAG_Infernal_Plate_Armor", slot: "护甲/服装", effect: "基础AC 21 (重甲·板甲)；视为熟练" }, sorcProf), true);
+
+  const humanWiz = core.getArmorShieldProficiency("法师", "Human");
+  assert.strictEqual(humanWiz.shield, true);
+  assert.strictEqual(core.canEquipFallbackItem({ id: "SHD_Test", slot: "盾牌", effect: "AC+2" }, humanWiz), true);
+});
+
+test("auditSaveMemberAgainstBd detects Lv4 half-feat alignment, odd-stat waste, Titanstring+Elixir, and early multiclass", () => {
+  // 1) tb_oh_monk at Lv6: 15 CON + Lv4 Tavern Brawler (+1) = 16 aligned, Hill Giant 21 STR locked, CHA 9 odd waste
+  const monkAudit = core.auditSaveMemberAgainstBd({
+    stMap: { str: 8, dex: 16, con: 15, int: 8, wis: 16, cha: 10 },
+    primaryKey: "wis",
+    featsStr: "4级酒馆殴斗者(体+1) → 11级(8僧)感知+2 → 12级(4贼)警觉",
+    classHints: ["武僧", "游荡者"],
+    buildName: "散打盗僧",
+    plannedElixir: "云巨人力量灵药 (27力)",
+    dumpStrElixir: true,
+    saveMember: {
+      level: 6,
+      classes: "武僧(散打宗)",
+      classSplits: [{ key: "monk", zh: "武僧", level: 6 }],
+      elixir: "山丘巨人力量药水 (21力)",
+      hagHairStat: "",
+      abilities: { str: 21, dex: 16, con: 16, int: 8, wis: 16, cha: 9 }
+    }
+  });
+  assert.strictEqual(monkAudit.overall, "warn");
+  assert.strictEqual(monkAudit.cells.find(c => c.key === "con").status, "ok", "CON 15 + Lv4 TB(+1) should align with save 16");
+  assert.strictEqual(monkAudit.cells.find(c => c.key === "str").status, "lock", "Hill Giant Elixir 21 STR should show locked");
+  assert.ok(monkAudit.issues.some(i => i.code === "odd_waste" && i.key === "cha"), "Should flag CHA 9 odd waste");
+  assert.strictEqual(monkAudit.inferredBaseMap.con, 15, "Reverse inference should recover Lv1 CON 15");
+
+  // 2) Swords Bard Archer at Lv6 with Hag Hair DEX + Hill Giant Elixir + Titanstring Bow => valid!
+  const bardAudit = core.auditSaveMemberAgainstBd({
+    stMap: { str: 8, dex: 17, con: 14, int: 8, wis: 10, cha: 16 },
+    primaryKey: "dex",
+    featsStr: "4级神射手 → 10级诗人专长敏捷+2",
+    classHints: ["吟游诗人", "战士", "法师"],
+    buildName: "10/1/1 剑舞控场射手",
+    plannedElixir: "嗜血灵药",
+    dumpStrElixir: false,
+    hasHagPlanned: true,
+    saveEquippedIds: ["MAG_StrongString_Longbow"],
+    savePermaAcquired: { hagHair: true, hagOwnerIsSelf: true },
+    saveMember: {
+      level: 6,
+      classes: "吟游诗人(剑舞学院)",
+      classSplits: [{ key: "bard", zh: "吟游诗人", level: 6 }],
+      elixir: "山丘巨人力量药水 (21力)",
+      hagHairStat: "dex",
+      abilities: { str: 21, dex: 18, con: 14, int: 8, wis: 10, cha: 16 }
+    }
+  });
+  assert.strictEqual(bardAudit.overall, "ok", `Titanstring+Elixir+Hag DEX at Lv6 should be fully aligned, got: ${JSON.stringify(bardAudit.issues)}`);
+
+  // 3) Delayed Extra Attack at Lv5 (Barb 3 / Rogue 2) => bad
+  const delayAudit = core.auditSaveMemberAgainstBd({
+    stMap: { str: 17, dex: 14, con: 16, int: 8, wis: 10, cha: 8 },
+    primaryKey: "str",
+    featsStr: "4级酒馆殴斗者(力+1)",
+    classHints: ["野蛮人", "战士"],
+    buildName: "狂战投掷蛮",
+    saveMember: {
+      level: 5,
+      classes: "野蛮人(狂战士) / 游荡者",
+      classSplits: [{ key: "barbarian", zh: "野蛮人", level: 3 }, { key: "rogue", zh: "游荡者", level: 2 }],
+      abilities: { str: 17, dex: 14, con: 16, int: 8, wis: 10, cha: 8 }
+    }
+  });
+  assert.ok(delayAudit.issues.some(i => i.code === "delayed_extra_attack"));
+
+  // 4) Alternative feat notes stripped & split secondary ASI handled accurately
+  const bsAsi = core.inferAsiAndHalfFeats("4级凶蛮打手 → 12级警觉（或敏+2冲22敏）", "dex");
+  assert.strictEqual(bsAsi.asi, 0, "Alternative (或敏+2) should not add ASI to primary");
+  const aaAsi = core.inferAsiAndHalfFeats("4级神射手 → 6级敏捷+2 → 8级警觉 → 12级智力+2", "dex");
+  assert.strictEqual(aaAsi.asi, 2);
+  assert.strictEqual(aaAsi.halfByKey.int, 2);
+
+  // 5) Custom quick-feat chips don't misparse '+2' as 'Lv2'
+  const chipFeats = core.parseFeatTimelineEntries("警觉 · 凶蛮打手 · 主属性+2", "dex");
+  assert.deepStrictEqual(chipFeats.map(x => x.triggerLv), [4, 8, 12]);
+
+  // 6) Act 3 Lv12 Mirror of Loss (+2) aligns and reverses cleanly back to 16 start
+  const mirror12 = core.auditSaveMemberAgainstBd({
+    stMap: { str: 8, dex: 14, con: 14, int: 8, wis: 12, cha: 16 },
+    primaryKey: "cha",
+    featsStr: "4级双持客 → 8级魅力+2 → 12级魅力+2",
+    classHints: ["术士"],
+    buildName: "12白龙术",
+    plannedMirror: true,
+    saveMember: {
+      level: 12,
+      classes: "术士(龙族血脉)",
+      classSplits: [{ key: "sorcerer", zh: "术士", level: 12 }],
+      abilities: { str: 8, dex: 14, con: 14, int: 8, wis: 12, cha: 22 }
+    }
+  });
+  assert.strictEqual(mirror12.overall, "ok");
+  assert.strictEqual(mirror12.inferredBaseMap.cha, 16, "22 - 4(ASI) - 2(Mirror) should infer 16 base");
+
+  // 7) Real QuickSave_171 Gale case: 8/16/14/8/12/18 on fire_sorlock (took CHA+2 at Lv4 instead of Dual Wielder, 16 DEX / 14 CON lateral split)
+  const galeAudit = core.auditSaveMemberAgainstBd({
+    stMap: { str: 8, dex: 14, con: 16, int: 8, wis: 12, cha: 16 },
+    primaryKey: "cha",
+    featsStr: "4级双持客 → 9级(8术时)魅力+2",
+    classHints: ["术士", "邪术师"],
+    buildName: "11火龙术/1邪魔锁",
+    saveMember: {
+      level: 6,
+      classes: "术士(龙族血脉)",
+      classSplits: [{ key: "sorcerer", zh: "术士", level: 6 }],
+      abilities: { str: 8, dex: 16, con: 14, int: 8, wis: 12, cha: 18 }
+    }
+  });
+  assert.strictEqual(galeAudit.overall, "ok", `Early CHA+2 + even 16/14 DEX/CON tradeoff should be ok, got: ${JSON.stringify(galeAudit.issues)}`);
+
+  // 8) Save-native baseAbilities + saveFeats + PLA_SmugglerRing (-1 CHA): Astarion CHA=10 base (wearing ring -> 9 live) is ZERO odd waste!
+  const astarionTruth = core.auditSaveMemberAgainstBd({
+    stMap: { str: 8, dex: 16, con: 15, int: 8, wis: 16, cha: 10 },
+    primaryKey: "wis",
+    featsStr: "4级酒馆殴斗者(体+1) → 11级(8僧)感知+2 → 12级(4贼)警觉",
+    classHints: ["武僧", "游荡者"],
+    buildName: "散打盗僧",
+    plannedElixir: "云巨人力量灵药 (27力)",
+    dumpStrElixir: true,
+    saveEquippedIds: ["PLA_SmugglerRing"],
+    saveMember: {
+      level: 6,
+      classes: "武僧(散打宗)",
+      classSplits: [{ key: "monk", zh: "武僧", level: 6 }],
+      elixir: "山丘巨人力量药水 (21力)",
+      baseAbilities: { str: 8, dex: 16, con: 15, int: 8, wis: 16, cha: 10 },
+      saveFeats: [{ level: 4, key: "TavernBrawler", zh: "酒馆殴斗者", adds: { con: 1 } }],
+      abilities: { str: 21, dex: 16, con: 16, int: 8, wis: 16, cha: 9 }
+    }
+  });
+  assert.strictEqual(astarionTruth.overall, "ok", `Astarion with base CHA 10 + Smuggler's Ring -1 should have 0 warnings, got: ${JSON.stringify(astarionTruth.issues)}`);
+
+  // 9) Save-native un-dumped base STR=16 while drinking Hill Giant Elixir => flagged!
+  const unDumpedElixir = core.auditSaveMemberAgainstBd({
+    stMap: { str: 8, dex: 16, con: 15, int: 8, wis: 16, cha: 10 },
+    primaryKey: "wis",
+    featsStr: "4级酒馆殴斗者(体+1)",
+    classHints: ["武僧"],
+    buildName: "散打盗僧",
+    dumpStrElixir: true,
+    saveMember: {
+      level: 6,
+      classes: "武僧(散打宗)",
+      classSplits: [{ key: "monk", zh: "武僧", level: 6 }],
+      elixir: "山丘巨人力量药水 (21力)",
+      baseAbilities: { str: 16, dex: 14, con: 15, int: 8, wis: 14, cha: 8 },
+      saveFeats: [{ level: 4, key: "TavernBrawler", zh: "酒馆殴斗者", adds: { con: 1 } }],
+      abilities: { str: 21, dex: 14, con: 16, int: 8, wis: 14, cha: 8 }
+    }
+  });
+  assert.ok(unDumpedElixir.issues.some(i => i.code === "un_dumped_base" && i.key === "str"));
+
+  // 10) Lae'zel utility-feat swap (L6 Savage Attacker instead of STR+2) + legal 12/8 WIS/CHA mental lateral split
+  const laezelUtility = core.auditSaveMemberAgainstBd({
+    stMap: { str: 16, dex: 14, con: 16, int: 8, wis: 10, cha: 10 },
+    primaryKey: "str",
+    featsStr: "4级巨武器大师 → 6级力量+2 → 8级力量+2 → 12级凶蛮打手/警觉",
+    classHints: ["战士"],
+    buildName: "12战狂战士",
+    saveMember: {
+      level: 6,
+      classes: "战士(战斗大师)",
+      classSplits: [{ key: "fighter", zh: "战士", level: 6 }],
+      baseAbilities: { str: 16, dex: 14, con: 16, int: 8, wis: 12, cha: 8 },
+      saveFeats: [
+        { level: 4, key: "GreatWeaponMaster", zh: "巨武器大师", adds: {} },
+        { level: 6, key: "SavageAttacker", zh: "凶蛮打手", adds: {} }
+      ],
+      abilities: { str: 16, dex: 14, con: 16, int: 8, wis: 12, cha: 8 }
+    }
+  });
+  assert.strictEqual(laezelUtility.overall, "ok", `Lae'zel utility feat swap + 12/8 WIS/CHA should be ok, got: ${JSON.stringify(laezelUtility.issues)}`);
+  const utilIssue = laezelUtility.issues.find(i => i.code === "feat_swapped_for_utility");
+  assert.ok(utilIssue && utilIssue.msg.includes("凶蛮打手") && !utilIssue.msg.includes("+0"), `Expected SavageAttacker explanation without +0, got: ${JSON.stringify(laezelUtility.issues)}`);
+
+  // 11) Utility feat does NOT mask wrong base primary stat (base STR=14 when plan expects 16 -> bad)
+  const wrongBaseNotMasked = core.auditSaveMemberAgainstBd({
+    stMap: { str: 16, dex: 14, con: 16, int: 8, wis: 10, cha: 10 },
+    primaryKey: "str",
+    featsStr: "4级巨武器大师 → 6级力量+2",
+    classHints: ["战士"],
+    buildName: "12战狂战士",
+    saveMember: {
+      level: 6,
+      classes: "战士(战斗大师)",
+      classSplits: [{ key: "fighter", zh: "战士", level: 6 }],
+      baseAbilities: { str: 14, dex: 14, con: 16, int: 8, wis: 12, cha: 10 },
+      saveFeats: [
+        { level: 4, key: "GreatWeaponMaster", zh: "巨武器大师", adds: {} },
+        { level: 6, key: "SavageAttacker", zh: "凶蛮打手", adds: {} }
+      ],
+      abilities: { str: 14, dex: 14, con: 16, int: 8, wis: 12, cha: 10 }
+    }
+  });
+  assert.strictEqual(wrongBaseNotMasked.overall, "bad");
+  assert.ok(wrongBaseNotMasked.issues.some(i => i.code === "primary_mismatch"));
+
+  // 12) Real QuickSave_171 Lae'zel on bm_fighter (template opens 17 STR + Lv6 HAM(+1)=18; save opens clean even 16 STR + 12 WIS + L6 SavageAttacker)
+  const laezelRealBm = core.auditSaveMemberAgainstBd({
+    stMap: { str: 17, dex: 14, con: 16, int: 8, wis: 10, cha: 8 },
+    primaryKey: "str",
+    featsStr: "4级巨武器大师 → 6级重甲大师(力+1) → 8级力量+2 → 12级警觉",
+    classHints: ["战士"],
+    buildName: "纯战师 / 风流剑客",
+    saveMember: {
+      level: 6,
+      classes: "战士(战斗大师)",
+      classSplits: [{ key: "fighter", zh: "战士", level: 6 }],
+      baseAbilities: { str: 16, dex: 14, con: 16, int: 8, wis: 12, cha: 8 },
+      saveFeats: [
+        { level: 4, key: "GreatWeaponMaster", zh: "巨武器大师", adds: {} },
+        { level: 6, key: "SavageAttacker", zh: "凶蛮打手", adds: {} }
+      ],
+      abilities: { str: 16, dex: 14, con: 16, int: 8, wis: 12, cha: 8 }
+    }
+  });
+  assert.strictEqual(laezelRealBm.overall, "ok", `Real Lae'zel 16+SavageAttacker vs 17+HAM should be ok, got: ${JSON.stringify(laezelRealBm.issues)}`);
+  assert.ok(laezelRealBm.issues.some(i => i.code === "feat_swapped_for_utility" && i.msg.includes("凶蛮打手")));
+
+  // 13) Custom odd base 15 CON + L4 Resilient CON (+1) -> 16 even CON when template expected 14 + Alert
+  const resilientHalfFeat = core.auditSaveMemberAgainstBd({
+    stMap: { str: 8, dex: 16, con: 14, int: 8, wis: 12, cha: 16 },
+    primaryKey: "cha",
+    featsStr: "4级警觉",
+    classHints: ["术士"],
+    buildName: "纯火龙术",
+    saveMember: {
+      level: 6,
+      classes: "术士",
+      classSplits: [{ key: "sorcerer", zh: "术士", level: 6 }],
+      baseAbilities: { str: 8, dex: 16, con: 15, int: 8, wis: 10, cha: 16 },
+      saveFeats: [
+        { level: 4, key: "Resilient", zh: "坚韧：体质", adds: { con: 1 } }
+      ],
+      abilities: { str: 8, dex: 16, con: 16, int: 8, wis: 10, cha: 16 }
+    }
+  });
+  assert.strictEqual(resilientHalfFeat.overall, "ok", `15 CON + Resilient(+1) = 16 even should be ok, got: ${JSON.stringify(resilientHalfFeat.issues)}`);
+});
+
+test("stat-lock conflict & waste checks under Hill Giant / gear lock", () => {
+  const baseMonk = {
+    stMap: { str: 8, dex: 16, con: 15, int: 8, wis: 16, cha: 10 },
+    primaryKey: "wis",
+    featsStr: "4级酒馆殴斗者(体+1)",
+    classHints: ["武僧"],
+    buildName: "散打盗僧",
+    plannedElixir: "云巨人力量灵药 (27力)",
+    dumpStrElixir: true
+  };
+
+  // A) Base STR = 8, drinking Hill Giant 21, but picked Tavern Brawler (+1 STR) -> feat_wasted_under_lock warn
+  const featWasted = core.auditSaveMemberAgainstBd({
+    ...baseMonk,
+    saveMember: {
+      level: 6,
+      classes: "武僧(散打宗)",
+      classSplits: [{ key: "monk", zh: "武僧", level: 6 }],
+      elixir: "山丘巨人力量药水 (21力)",
+      baseAbilities: { str: 8, dex: 16, con: 15, int: 8, wis: 16, cha: 10 },
+      saveFeats: [{ level: 4, key: "TavernBrawler", zh: "酒馆殴斗者", adds: { str: 1 } }],
+      abilities: { str: 21, dex: 16, con: 15, int: 8, wis: 16, cha: 10 }
+    }
+  });
+  assert.strictEqual(featWasted.overall, "warn");
+  assert.ok(featWasted.issues.some(i => i.code === "feat_wasted_under_lock" && i.key === "str"));
+  assert.ok(featWasted.respecSteps.some(s => s.includes("酒馆殴斗者")));
+
+  // B) Hill Giant 21 + Club of Hill Giant Strength (19) equipped simultaneously -> redundant_lock_source warn (no Withers respec step)
+  const dualLock = core.auditSaveMemberAgainstBd({
+    ...baseMonk,
+    saveEquippedIds: ["UND_StrengthChair_Leg"],
+    saveMember: {
+      level: 6,
+      classes: "武僧(散打宗)",
+      classSplits: [{ key: "monk", zh: "武僧", level: 6 }],
+      elixir: "山丘巨人力量药水 (21力)",
+      baseAbilities: { str: 8, dex: 16, con: 15, int: 8, wis: 16, cha: 10 },
+      saveFeats: [{ level: 4, key: "TavernBrawler", zh: "酒馆殴斗者", adds: { con: 1 } }],
+      abilities: { str: 21, dex: 16, con: 16, int: 8, wis: 16, cha: 10 }
+    }
+  });
+  assert.strictEqual(dualLock.overall, "warn");
+  assert.ok(dualLock.issues.some(i => i.code === "redundant_lock_source" && i.msg.includes("山丘巨人力量短棒")));
+  assert.strictEqual(dualLock.respecSteps.length, 0);
+
+  // C) Additive gear under Hill Giant 21: Mighty Cloth -> calm info only; Harmonium Halberd (with -1 INT/-1 WIS) -> warn
+  const clothUnderLock = core.auditSaveMemberAgainstBd({
+    ...baseMonk,
+    saveEquippedIds: ["MAG_BarbMonk_Offensive_Cloth"],
+    saveMember: {
+      level: 6,
+      classes: "武僧(散打宗)",
+      classSplits: [{ key: "monk", zh: "武僧", level: 6 }],
+      elixir: "山丘巨人力量药水 (21力)",
+      baseAbilities: { str: 8, dex: 16, con: 15, int: 8, wis: 16, cha: 10 },
+      saveFeats: [{ level: 4, key: "TavernBrawler", zh: "酒馆殴斗者", adds: { con: 1 } }],
+      abilities: { str: 21, dex: 16, con: 16, int: 8, wis: 16, cha: 10 }
+    }
+  });
+  assert.strictEqual(clothUnderLock.overall, "ok");
+  assert.ok(clothUnderLock.issues.some(i => i.code === "gear_add_swallowed_by_lock" && i.severity === "info" && i.msg.includes("力量布衣")));
+
+  const halberdUnderLock = core.auditSaveMemberAgainstBd({
+    ...baseMonk,
+    saveEquippedIds: ["MAG_BG_Harmonium_Halberd"],
+    saveMember: {
+      level: 6,
+      classes: "武僧(散打宗)",
+      classSplits: [{ key: "monk", zh: "武僧", level: 6 }],
+      elixir: "山丘巨人力量药水 (21力)",
+      baseAbilities: { str: 8, dex: 16, con: 15, int: 8, wis: 16, cha: 10 },
+      saveFeats: [{ level: 4, key: "TavernBrawler", zh: "酒馆殴斗者", adds: { con: 1 } }],
+      abilities: { str: 21, dex: 16, con: 16, int: 7, wis: 15, cha: 10 }
+    }
+  });
+  assert.strictEqual(halberdUnderLock.overall, "warn");
+  assert.ok(halberdUnderLock.issues.some(i => i.code === "gear_add_swallowed_by_lock" && i.severity === "warn" && i.msg.includes("风琴长戟")));
+
+  // D) Permanent buff (Araj +2 STR) under Hill Giant 21:
+  // D1) Permanent STR-dumped graduate build (dumpStrElixir=true) -> warn perma_wasted_by_lock
+  const arajWastedOnDumpBuild = core.auditSaveMemberAgainstBd({
+    ...baseMonk,
+    savePermaAcquired: { hagHair: false, hagOwnerIsSelf: false, arajForSelf: true },
+    saveMember: {
+      level: 8,
+      classes: "武僧(散打宗)",
+      classSplits: [{ key: "monk", zh: "武僧", level: 8 }],
+      elixir: "山丘巨人力量药水 (21力)",
+      baseAbilities: { str: 8, dex: 16, con: 15, int: 8, wis: 16, cha: 10 },
+      saveFeats: [{ level: 4, key: "TavernBrawler", zh: "酒馆殴斗者", adds: { con: 1 } }, { level: 8, key: "AbilityScoreIncrease", zh: "属性值提升", adds: { wis: 2 } }],
+      abilities: { str: 21, dex: 16, con: 16, int: 8, wis: 18, cha: 10 }
+    }
+  });
+  assert.strictEqual(arajWastedOnDumpBuild.overall, "warn");
+  assert.ok(arajWastedOnDumpBuild.issues.some(i => i.code === "perma_wasted_by_lock" && i.msg.includes("活力药水")));
+
+  // D2) Transitional natural-STR Fighter (dumpStrElixir=false) temporarily drinking Hill Giant 21 after grabbing Araj +2 STR -> calm info only
+  const arajOkOnTransitionalFighter = core.auditSaveMemberAgainstBd({
+    stMap: { str: 17, dex: 14, con: 16, int: 8, wis: 10, cha: 8 },
+    primaryKey: "str",
+    featsStr: "4级巨武器大师 → 6级重甲大师(力+1) → 8级力量+2",
+    classHints: ["战士"],
+    buildName: "12战师",
+    dumpStrElixir: false,
+    savePermaAcquired: { hagHair: false, hagOwnerIsSelf: false, arajForSelf: true },
+    saveMember: {
+      level: 8,
+      classes: "战士(战斗大师)",
+      classSplits: [{ key: "fighter", zh: "战士", level: 8 }],
+      elixir: "山丘巨人力量药水 (21力)",
+      baseAbilities: { str: 8, dex: 14, con: 16, int: 8, wis: 12, cha: 10 },
+      saveFeats: [{ level: 4, key: "GreatWeaponMaster", zh: "巨武器大师", adds: {} }],
+      abilities: { str: 21, dex: 14, con: 16, int: 8, wis: 12, cha: 10 }
+    }
+  });
+  assert.strictEqual(arajOkOnTransitionalFighter.overall, "ok", `Transitional Fighter with Araj + Hill Giant should stay ok (info only), got: ${JSON.stringify(arajOkOnTransitionalFighter.issues)}`);
+  assert.ok(arajOkOnTransitionalFighter.issues.some(i => i.code === "perma_superseded_by_lock" && i.severity === "info"));
+
+  // E) 22 natural STR + drinking Hill Giant 21 -> lock_exceeded_by_natural warn (without telling player to dump to 8!)
+  const naturalBeatsHillGiant = core.auditSaveMemberAgainstBd({
+    stMap: { str: 17, dex: 14, con: 16, int: 8, wis: 10, cha: 8 },
+    primaryKey: "str",
+    featsStr: "4级巨武器大师 → 6级力量+2",
+    classHints: ["战士"],
+    buildName: "12战师",
+    dumpStrElixir: false,
+    hasHagPlanned: true,
+    savePermaAcquired: { hagHair: true, hagOwnerIsSelf: true, arajForSelf: true },
+    saveMember: {
+      level: 8,
+      classes: "战士(战斗大师)",
+      classSplits: [{ key: "fighter", zh: "战士", level: 8 }],
+      hagHairStat: "str",
+      elixir: "山丘巨人力量药水 (21力)",
+      baseAbilities: { str: 17, dex: 14, con: 16, int: 8, wis: 10, cha: 8 },
+      saveFeats: [{ level: 4, key: "GreatWeaponMaster", zh: "巨武器大师", adds: {} }, { level: 6, key: "AbilityScoreIncrease", zh: "属性值提升", adds: { str: 2 } }],
+      abilities: { str: 22, dex: 14, con: 16, int: 8, wis: 10, cha: 8 }
+    }
+  });
+  assert.strictEqual(naturalBeatsHillGiant.overall, "warn");
+  assert.ok(naturalBeatsHillGiant.issues.some(i => i.code === "lock_exceeded_by_natural"));
+  assert.ok(!naturalBeatsHillGiant.issues.some(i => i.code === "un_dumped_base"));
+});
+
+test("modded level > 12 (UnlockLevelCurve) tolerates extra ASIs & feats cleanly", () => {
+  const over12Audit = core.auditSaveMemberAgainstBd({
+    stMap: { str: 16, dex: 14, con: 16, int: 8, wis: 10, cha: 10 },
+    primaryKey: "str",
+    featsStr: "4级巨武器大师 → 6级力量+2 → 8级力量+2",
+    classHints: ["战士"],
+    buildName: "12战师",
+    saveMember: {
+      level: 16,
+      classes: "战士(战斗大师)",
+      classSplits: [{ key: "fighter", zh: "战士", level: 16 }],
+      baseAbilities: { str: 16, dex: 14, con: 16, int: 8, wis: 10, cha: 10 },
+      saveFeats: [
+        { level: 4, key: "GreatWeaponMaster", zh: "巨武器大师", adds: {} },
+        { level: 6, key: "AbilityScoreIncrease", zh: "属性值提升", adds: { str: 2 } },
+        { level: 8, key: "AbilityScoreIncrease", zh: "属性值提升", adds: { str: 2 } },
+        { level: 12, key: "SavageAttacker", zh: "凶蛮打手", adds: {} },
+        { level: 14, key: "AbilityScoreIncrease", zh: "属性值提升", adds: { con: 2 } },
+        { level: 16, key: "Alert", zh: "警觉", adds: {} }
+      ],
+      abilities: { str: 20, dex: 14, con: 18, int: 8, wis: 10, cha: 10 }
+    }
+  });
+  assert.strictEqual(over12Audit.overall, "ok", `Lv16 UnlockLevelCurve should pass cleanly, got: ${JSON.stringify(over12Audit.issues)}`);
+  assert.ok(over12Audit.issues.some(i => i.code === "mod_over_12" || i.code === "early_asi"));
+});
+
 console.log(`FrontendLogic.test.js PASSED (${passed} tests).`);

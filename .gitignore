@@ -21,3 +21,8 @@ bin/*/obj/
 bin/*/bin/
 tests/*/obj/
 tests/*/bin/
+
+# Local notification / reply watcher secrets & cursor state
+tools/watch_config.json
+tools/watch_state.json
+

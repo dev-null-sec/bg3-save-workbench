@@ -1,8 +1,11 @@
 name: Sync Release to Nexus Mods
 
 on:
-  release:
-    types: [published]
+  # Temporarily paused automatic sync on GitHub Release so Nexus Mods manual review
+  # is not overwritten back into quarantine on patch releases. Re-enable when ready,
+  # or trigger manually via Actions -> "Sync Release to Nexus Mods" (workflow_dispatch).
+  # release:
+  #   types: [published]
   workflow_dispatch:
     inputs:
       tag:

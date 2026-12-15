@@ -1,24 +1,34 @@
 {
-    "version":  "3.1.0",
-    "tag":  "v3.1.0",
-    "releasedAt":  "2026-12-14",
+    "version":  "3.2.0",
+    "tag":  "v3.2.0",
+    "releasedAt":  "2026-12-15",
     "requiresFullZip":  false,
-    "minOnlineUpdateVersion":  "2.1.2",
-    "title":  "网页解析进度条、本地标签容错与核心逻辑自动化回归测试",
-    "titleEn":  "Browser Engine Progress Bar, Tag Fault Tolerance \u0026 Automated Regression Tests",
+    "minOnlineUpdateVersion":  "2.4.0",
+    "title":  "BD 实档真值审计、多周目工作区隔离与 Mod 兼容支持",
+    "titleEn":  "Save-Truth BD Audit, Per-Save Workspaces \u0026 Mod Compatibility",
     "highlights":  [
-                       "网页端首次加载内置解析引擎时新增真实文件数与下载体积进度条，同步将体积提示校准为约 10 MB / 71 份核心文件",
-                       "增强本地自定义标签读取容错：即使手动误改标签文件导致格式损坏，装备图鉴与目录仍可正常回退加载",
-                       "合并前端重复的装备图标配置并消除旧版图片缓存后缀，同时补充 27 点购点、营地队列与二进制解包自动化回归测试，降低后续版本引入隐性回退的风险"
+                       "档案底层直读每位角色 Lv1 开卡裸属性与逐级实选专长，准确区分自选加点顺序、功能专长顺位替换、半专长凑偶与负属性装备，并对巨人药/固定装锁定下的误投专长、重复锁定与负面武器分级提醒",
+                       "支持按存档自动隔离不同周目/联机的 BD 沙盘与永久增益方案，BD 卡片新增「已穿 / 已有」标签、守墓人「裸/期/实」洗点对照、按存档反写与一键同步存档实穿装备",
+                       "补全 Mod 存档友好兼容：13 槽位实穿 Mod 装备无条件显示名称与 MOD 角标（不污染 563 原版收集率），BD 面板支持一键展开 \u003e4 人扩编队伍，兼容 Lv13+ 超等级上限经验条与专长审计",
+                       "修复联机自建角色偶现显示为 Generic 的名字回退问题，并完善阿斯代伦吸血夜与已完成长休历史互锁，减少错标「可能错过」"
                    ],
     "highlightsEn":  [
-                         "Added a real file-count and MB download progress bar for first-time browser engine initialization (updating timeout copy to ~10 MB across 71 runtime files)",
-                         "Hardened local custom-tag loading so malformed custom tag edits fall back cleanly instead of breaking the item catalog",
-                         "Consolidated duplicate item-sprite settings and legacy image cache strings, and added automated regression tests for 27-point-buy, camp event queues, and save parsing"
+                         "Reads true Lv1 creation abilities and actual chosen feats directly from save binaries to distinguish valid feat-order swaps, utility-feat trades, half-feats, and negative-stat gear, while flagging wasted ASIs, overlapping lock items/elixirs, and penalty gear under Giant Elixir or fixed-stat locks",
+                         "Isolates BD planner workspaces per campaign save, adds Wearing vs Owned slot pills, Withers respec comparison tables, one-click Save-to-BD adoption, and syncing equipped gear directly from loaded saves",
+                         "Adds lightweight Mod compatibility: preserves equipped modded gear across all 13 slots with clean MOD badges (without skewing the 563 vanilla catalog), unlocks \u003e4-hero expanded party expansion in the BD planner, and supports Lv13+ progression in XP bars and stat audits",
+                         "Improves Co-op custom character display name fallback (avoiding \"Generic\") and interlocks completed Astarion Bite Night variants with event history to avoid false missed-window flags"
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.1.0",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.1.0/bg3-save-workbench-v3.1.0-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.2.0",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.2.0/bg3-save-workbench-v3.2.0-win.zip",
     "history":  [
+                    {
+                        "version":  "3.2.0",
+                        "date":  "2026-12-15",
+                        "title":  "BD 实档真值审计、多周目工作区隔离与 Mod 兼容支持",
+                        "titleEn":  "Save-Truth BD Audit, Per-Save Workspaces \u0026 Mod Compatibility",
+                        "summary":  "存档直读 Lv1 开卡裸属性与实选专长，新增巨人药/锁定装冲突分级提醒、多周目工作区隔离、Mod 实穿显示与超 4 人/12 级兼容，修复联机命名与长休互锁。",
+                        "summaryEn":  "Added save-binary Lv1 base/feat BD audits, smart Giant Elixir/lock conflict checks, per-save isolated workspaces, Mod equipped gear \u0026 \u003e4 party/\u003e12 level support, plus Co-op name \u0026 Bite Night interlock fixes."
+                    },
                     {
                         "version":  "3.1.0",
                         "date":  "2026-12-14",
@@ -567,28 +577,28 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  847986,
-                      "sha256":  "cd5fc5848a5dec4684d5ca8681779db4f6d7d61ffa4a0729641a47704ce436fb"
+                      "size":  894419,
+                      "sha256":  "5c88289ee77fe32d46da521e418ec353d36004491edcbdb584956ab715d5b53a"
                   },
                   {
                       "path":  "README.md",
                       "size":  20862,
-                      "sha256":  "23b428dd52604d97edb7787d2200c5495ab3fc764edc5f65462c39c4557c0700"
+                      "sha256":  "9abca495b019261d481412ac3afed89d3c572b186533890f7e58a05f6bd11cfe"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  19641,
-                      "sha256":  "2397eb459615c82b474efa028820bbce2f7e9e9505ab4fd0af2227a9e1ddf872"
+                      "sha256":  "d180763c0c39b6f9720ec6559901a08babe3a3c1b2db723e4e89e0eceb3c9adf"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
-                      "size":  135168,
-                      "sha256":  "3c5676221b0103bbd1a7a7a49960564dd7608e15333e0d067a4e04efc529bd1f"
+                      "size":  156160,
+                      "sha256":  "56a30c70b4186d45ff8466bb01d635d51320e6d2059c6ab96a0f292899eabb52"
                   },
                   {
                       "path":  "bin/Bg3SaveTool.dll",
                       "size":  10752,
-                      "sha256":  "c5a817d40be522094bbaefee28c56c321ab02db83965e11052e1962f774b0dd9"
+                      "sha256":  "f6271bf55e60d479577b2143b390ac61d34b7dc4dcd12d1ef600acef9b29014f"
                   },
                   {
                       "path":  "bin/Bg3SaveTool.deps.json",
@@ -603,12 +613,12 @@
                   {
                       "path":  "bin/parse_save.ps1",
                       "size":  7694,
-                      "sha256":  "71d8febec2f0e9b56d7851104315e78dcadb83f2f10006ed3095113cb2067e82"
+                      "sha256":  "3707f387d5eecc89956a161bbbc450b1040589be91b016d2aab3c1605e9c7f86"
                   },
                   {
                       "path":  "bin/server.ps1",
                       "size":  62107,
-                      "sha256":  "a6a0833f91cb21168137a9a308788647c431143f3c73a0ad8cae35b4ff30a4b5"
+                      "sha256":  "dbb5fc7140a462488bbf78af061cdff03dd9637bd56d848c4c6b0a018ea8c1c9"
                   },
                   {
                       "path":  "data/achievements.js",
@@ -647,23 +657,23 @@
                   },
                   {
                       "path":  "data/guide_checklist.js",
-                      "size":  189809,
-                      "sha256":  "aa003115fd4286665a0c4dde63a64d6cce97f6e41f30c52538ed61ec27beb886"
+                      "size":  191299,
+                      "sha256":  "d82e942e2a59fef835856870b9ea9738fd61c84b1d3d44cd86395490adaa02d2"
                   },
                   {
                       "path":  "data/guide_checklist.json",
-                      "size":  189775,
-                      "sha256":  "d8eb36986d0efbd42095041b8ccb86c3cdc0803d69fe4b9b81130d251f954230"
+                      "size":  191265,
+                      "sha256":  "1c95b31149739e3fd0a11d766702b906f726a05422e18f3c78f9a55ee2faf662"
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  890293,
-                      "sha256":  "8abbc1eb4520dd710c09885ba1e44a83b7e2103ec7fdaafc525586cc897cd1fc"
+                      "size":  893306,
+                      "sha256":  "4aa86e7fe0f296b70cd94cbb1b57f9c17cb629ea42f1caeb4ef277efe120ae12"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  890267,
-                      "sha256":  "6e71b121a5fdd11f818dcfeedb62b9a9012cace233795748b581af4ba17d8e7a"
+                      "size":  893280,
+                      "sha256":  "6ded487d0fb0cada752e846e14b1670b138974e94ab4ede5b64530ced15e9e40"
                   },
                   {
                       "path":  "data/item_catalog.json",
@@ -712,8 +722,8 @@
                   },
                   {
                       "path":  "data/workbench_core.js",
-                      "size":  7886,
-                      "sha256":  "1fe7a629eca6f2128ddafe30b0c4c236dd8f1547b984edbd8ea281ddfcd29f11"
+                      "size":  54665,
+                      "sha256":  "6829328d7b3bb0cc7c65336a0354cf827e47fc0c41bbc0a64053bbbfd8132180"
                   },
                   {
                       "path":  "vendor/workbench.css",
@@ -957,18 +967,18 @@
                   },
                   {
                       "path":  "wasm/_framework/Bg3SaveCore.wasm",
-                      "size":  134933,
-                      "sha256":  "0c0357390ee6c4b59a657672f37c4326b2353ecc62e3f5869733fdaa4f2c0633"
+                      "size":  155925,
+                      "sha256":  "dbb31e0e508434de7024cfd9f5c600fcbdae4738050c7c23de4c247979e74b85"
                   },
                   {
                       "path":  "wasm/_framework/Bg3SaveWasm.wasm",
                       "size":  9493,
-                      "sha256":  "cf078593d85484d98c809552acf3a9600c20c4a804493eda36e3fdfceb00086a"
+                      "sha256":  "974d1c265e625b5f87a0223b2ab6ba2d106e7154c86ce22a5c6029f1eb503219"
                   },
                   {
                       "path":  "wasm/_framework/blazor.boot.json",
                       "size":  6652,
-                      "sha256":  "014aa3b85569cb54b816888c76190e796eed55d4a50730decb2f076912fc0321"
+                      "sha256":  "af8f4574a1707475e06f492434a769c8447686521328f1f0708c17d335f428d1"
                   },
                   {
                       "path":  "wasm/_framework/dotnet.js",
@@ -976,17 +986,17 @@
                       "sha256":  "63969fed0cf65aea6e9529dbaf4953efa60dfac49f8627bde03302dde0899a9d"
                   },
                   {
-                      "path":  "wasm/_framework/dotnet.native.8.0.34.t8myz6p9l2.js",
+                      "path":  "wasm/_framework/dotnet.native.8.0.34.nl5ue1ow0g.js",
                       "size":  151413,
                       "sha256":  "6cc4db5951ac4b138069e35b8658dcd1b2d0731b782ba4db951c10fef57783b0"
                   },
                   {
                       "path":  "wasm/_framework/dotnet.native.wasm",
-                      "size":  1429291,
-                      "sha256":  "0002b1c4484d0b08fc75d85febf0352958b1ec79fa121163aedc7f6d11fa4de2"
+                      "size":  1429212,
+                      "sha256":  "e2e8792ca19bd178f4c4060692fd40aabec10c8c112c654c44faca7ba8f7afd2"
                   },
                   {
-                      "path":  "wasm/_framework/dotnet.runtime.8.0.34.ex35tvvb1j.js",
+                      "path":  "wasm/_framework/dotnet.runtime.8.0.34.a2ut9b5jsk.js",
                       "size":  223202,
                       "sha256":  "c9f79917ee38b26e559a7b73c797095164d09eb7aa39ec35c0d24f208ec858fe"
                   },
@@ -1263,7 +1273,7 @@
                   {
                       "path":  "wasm/_framework/System.Text.RegularExpressions.wasm",
                       "size":  241429,
-                      "sha256":  "e3e918b0058c94ab3e5a0ab4321044dbc0ff266fb55056c0e0673d9088f154ea"
+                      "sha256":  "441e126613717d53a3bb3c96e0b1fc0c60bd094b64d96e30f1d080904b4751b1"
                   },
                   {
                       "path":  "wasm/_framework/System.Threading.Thread.wasm",

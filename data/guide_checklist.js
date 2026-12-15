@@ -16,7 +16,16 @@ window.__BG3_GUIDE_CHECKLIST__ = {
                                              },
                              "detectStats":  [
                                                  "Hag_MysteriousGift"
-                                             ]
+                                             ],
+                             "detectStatuses":  [
+                                                    "HAG_HAIR_STR",
+                                                    "HAG_HAIR_DEX",
+                                                    "HAG_HAIR_CON",
+                                                    "HAG_HAIR_INT",
+                                                    "HAG_HAIR_WIS",
+                                                    "HAG_HAIR_CHA",
+                                                    "HAG_HAIR"
+                                                ]
                          },
                          {
                              "id":  "durge_cloak",
@@ -53,7 +62,12 @@ window.__BG3_GUIDE_CHECKLIST__ = {
                                              },
                              "detectStats":  [
                                                  "DEN_VoloOperation_ErsatzEye"
-                                             ]
+                                             ],
+                             "detectStatuses":  [
+                                                    "CAMP_VOLO_ERSATZEYE",
+                                                    "VOLO_ERSATZ_EYE",
+                                                    "DEN_VOLO_ERSATZEYE"
+                                                ]
                          },
                          {
                              "id":  "loviatar_love",
@@ -70,7 +84,12 @@ window.__BG3_GUIDE_CHECKLIST__ = {
                                              },
                              "detectStats":  [
 
-                                             ]
+                                             ],
+                             "detectStatuses":  [
+                                                    "GOB_CALMNESS_IN_PAIN",
+                                                    "GOB_CALMNESS_IN_PAIN_ACTIVE",
+                                                    "LOVIATARS_LOVE"
+                                                ]
                          },
                          {
                              "id":  "boooal_benediction",
@@ -117,7 +136,11 @@ window.__BG3_GUIDE_CHECKLIST__ = {
                                              },
                              "detectStats":  [
                                                  "FOR_DangerousBook"
-                                             ]
+                                             ],
+                             "detectStatuses":  [
+                                                    "FOR_THAY_TOME_BUFF",
+                                                    "LOW_SORCEROUSSUNDRIES_THARCHIATEABILITY"
+                                                ]
                          },
                          {
                              "id":  "araj_potion",

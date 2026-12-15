@@ -516,6 +516,16 @@ public static class SaveAnalyzer
             string lsmfCustomName = "";
             if (matchedRc != null && !string.IsNullOrEmpty(matchedRc.EntityGuid) && newAgeData != null)
                 newAgeData.DisplayNamesByEntityGuid.TryGetValue(matchedRc.EntityGuid, out lsmfCustomName!);
+            if (string.IsNullOrEmpty(lsmfCustomName))
+            {
+                string saveCharName = (ch["Name"]?.Value<string>() ?? "").Trim();
+                if (!string.IsNullOrEmpty(saveCharName) &&
+                    !saveCharName.Equals("Generic", StringComparison.OrdinalIgnoreCase) &&
+                    !saveCharName.Equals("Custom", StringComparison.OrdinalIgnoreCase))
+                {
+                    lsmfCustomName = saveCharName;
+                }
+            }
 
             string zhName;
             string enName;
@@ -553,10 +563,98 @@ public static class SaveAnalyzer
             }
 
             string subreg = ch["Subregion"]?.Value<string>() ?? "";
+            string pmGuid = matchedRc?.EntityGuid ?? "";
+            JObject? abilitiesObj = null;
+            if (newAgeData != null && !string.IsNullOrEmpty(pmGuid) &&
+                newAgeData.StatsByEntityGuid.TryGetValue(pmGuid, out int[]? stArr) && stArr.Length >= 7)
+            {
+                abilitiesObj = new JObject
+                {
+                    ["str"] = stArr[0],
+                    ["dex"] = stArr[1],
+                    ["con"] = stArr[2],
+                    ["int"] = stArr[3],
+                    ["wis"] = stArr[4],
+                    ["cha"] = stArr[5],
+                    ["profBonus"] = stArr[6],
+                };
+            }
+            JObject? baseAbilitiesObj = null;
+            if (newAgeData != null && !string.IsNullOrEmpty(pmGuid) &&
+                newAgeData.BaseAbilitiesByEntityGuid.TryGetValue(pmGuid, out int[]? bArr) && bArr.Length >= 6)
+            {
+                baseAbilitiesObj = new JObject
+                {
+                    ["str"] = bArr[0],
+                    ["dex"] = bArr[1],
+                    ["con"] = bArr[2],
+                    ["int"] = bArr[3],
+                    ["wis"] = bArr[4],
+                    ["cha"] = bArr[5],
+                };
+            }
+            var saveFeatsArr = new JArray();
+            if (newAgeData != null && !string.IsNullOrEmpty(pmGuid) &&
+                newAgeData.ChosenFeatsByEntityGuid.TryGetValue(pmGuid, out var cfList) && cfList.Count > 0)
+            {
+                string[] abKeys = ["str", "dex", "con", "int", "wis", "cha"];
+                foreach (var cf in cfList)
+                {
+                    var fm = Mappings.FeatGuidMap.TryGetValue(cf.FeatGuid, out var fMeta)
+                        ? fMeta
+                        : (Key: cf.FeatGuid, Zh: cf.FeatGuid, En: cf.FeatGuid);
+                    var addsObj = new JObject();
+                    for (int ai = 0; ai < 6 && ai < cf.AbilityAdds.Length; ai++)
+                    {
+                        if (cf.AbilityAdds[ai] > 0) addsObj[abKeys[ai]] = cf.AbilityAdds[ai];
+                    }
+                    saveFeatsArr.Add(new JObject
+                    {
+                        ["level"] = cf.Level,
+                        ["featGuid"] = cf.FeatGuid,
+                        ["key"] = fm.Key,
+                        ["zh"] = fm.Zh,
+                        ["en"] = fm.En,
+                        ["adds"] = addsObj,
+                    });
+                }
+            }
+            var classSplitsArr = new JArray();
+            if (newAgeData != null && !string.IsNullOrEmpty(pmGuid) &&
+                newAgeData.ClassSplitsByEntityGuid.TryGetValue(pmGuid, out var csList) && csList.Count > 0)
+            {
+                foreach (var cs in csList)
+                {
+                    if (Mappings.ClassGuidMap.TryGetValue(cs.ClassGuid, out var cm))
+                    {
+                        classSplitsArr.Add(new JObject
+                        {
+                            ["key"] = cm.Key,
+                            ["zh"] = cm.Zh,
+                            ["en"] = cm.En,
+                            ["level"] = cs.Level,
+                            ["classGuid"] = cs.ClassGuid,
+                        });
+                    }
+                    else
+                    {
+                        classSplitsArr.Add(new JObject
+                        {
+                            ["key"] = "",
+                            ["zh"] = cs.ClassGuid,
+                            ["en"] = cs.ClassGuid,
+                            ["level"] = cs.Level,
+                            ["classGuid"] = cs.ClassGuid,
+                        });
+                    }
+                }
+            }
+
             var pmObj = new JObject
             {
                 ["index"] = idx,
                 ["origin"] = orig,
+                ["entityGuid"] = pmGuid,
                 ["name"] = zhName,
                 ["nameEn"] = enName,
                 ["race"] = ch["Race"]?.Value<string>() ?? "",
@@ -569,8 +667,12 @@ public static class SaveAnalyzer
                 ["classes"] = string.Join(" / ", clsList),
                 ["classesEn"] = string.Join(" / ", clsEnList),
                 ["baseClasses"] = new JArray(baseClsList),
+                ["classSplits"] = classSplitsArr,
+                ["saveFeats"] = saveFeatsArr,
                 ["pos"] = new JArray(pos[0], pos[1], pos[2]),
             };
+            if (abilitiesObj != null) pmObj["abilities"] = abilitiesObj;
+            if (baseAbilitiesObj != null) pmObj["baseAbilities"] = baseAbilitiesObj;
             partyList.Add(pmObj);
 
             partyAnchors.Add(new Anchor
@@ -744,32 +846,37 @@ public static class SaveAnalyzer
                 else if (it.Stats == "UNI_PUZ_MithralOre") mithralOreOwned += amt;
                 else if (it.Stats == "OBJ_Scroll_SummonQuasit") quasitScrollOwned += amt;
 
-                bool isNotable = (it.Type == "Unique") || NotableRarities.Contains(rarity) || NotableStatsRegex.IsMatch(it.Stats);
-                if (isNotable && !JunkStatsRegex.IsMatch(it.Stats))
+                bool isEq = false;
+                string eqSlot = "", eqSlotEn = "", eqKey = "";
+                int eqOrder = 99;
+                if (newAgeData != null && !string.IsNullOrEmpty(it.Tpl))
                 {
-                    bool isEq = false;
-                    string eqSlot = "", eqSlotEn = "", eqKey = "";
-                    int eqOrder = 99;
-                    if (newAgeData != null && !string.IsNullOrEmpty(it.Tpl))
+                    string iTplLow = it.Tpl.ToLowerInvariant();
+                    Queue<EquipSlotMeta>? slotQ = null;
+                    if (!string.IsNullOrEmpty(ownerEntityGuid))
+                        newAgeData.EquippedByEntityAndItem.TryGetValue($"{ownerEntityGuid}|{iTplLow}", out slotQ);
+                    else if (!string.IsNullOrEmpty(ownerTpl))
+                        newAgeData.EquippedByOwnerAndItem.TryGetValue($"{ownerTpl}|{iTplLow}", out slotQ);
+
+                    if (slotQ != null && slotQ.Count > 0)
                     {
-                        string iTplLow = it.Tpl.ToLowerInvariant();
-                        Queue<EquipSlotMeta>? slotQ = null;
-                        if (!string.IsNullOrEmpty(ownerEntityGuid))
-                            newAgeData.EquippedByEntityAndItem.TryGetValue($"{ownerEntityGuid}|{iTplLow}", out slotQ);
-                        else if (!string.IsNullOrEmpty(ownerTpl))
-                            newAgeData.EquippedByOwnerAndItem.TryGetValue($"{ownerTpl}|{iTplLow}", out slotQ);
-
-                        if (slotQ != null && slotQ.Count > 0)
-                        {
-                            var sm = slotQ.Dequeue();
-                            isEq = true;
-                            eqSlot = sm.Zh;
-                            eqSlotEn = sm.En;
-                            eqKey = sm.Key;
-                            eqOrder = sm.Order;
-                        }
+                        var sm = slotQ.Dequeue();
+                        isEq = true;
+                        eqSlot = sm.Zh;
+                        eqSlotEn = sm.En;
+                        eqKey = sm.Key;
+                        eqOrder = sm.Order;
                     }
+                }
 
+                bool inCatalog = itemsByStatsDict != null && itemsByStatsDict.ContainsKey(it.Stats);
+                bool isNotable = (it.Type == "Unique") || NotableRarities.Contains(rarity) || NotableStatsRegex.IsMatch(it.Stats);
+                bool keepEquippedGear = isEq && eqOrder < 16 &&
+                    !it.Stats.StartsWith("ARM_Camp_", StringComparison.OrdinalIgnoreCase) &&
+                    !it.Stats.StartsWith("ARM_Underwear_", StringComparison.OrdinalIgnoreCase);
+
+                if (keepEquippedGear || (isNotable && !JunkStatsRegex.IsMatch(it.Stats)))
+                {
                     string containerKind = isEq ? "equipped"
                         : ownerKind == "camp_chest" ? "camp_chest"
                         : ownerKind == "camp_companion" ? "camp_companion"
@@ -785,6 +892,7 @@ public static class SaveAnalyzer
                         ["ownerEn"] = ownerLabelEn,
                         ["ownerKind"] = ownerKind,
                         ["tpl"] = it.Tpl,
+                        ["inCatalog"] = inCatalog,
                         ["equipped"] = isEq,
                         ["equipSlot"] = eqSlot,
                         ["equipSlotEn"] = eqSlotEn,
@@ -1079,16 +1187,24 @@ public static class SaveAnalyzer
         var missingElixir = new List<string>();
         var partyRawStatuses = new List<HashSet<string>>(partyList.Count);
 
+        bool isShadowheartEnemyOfShar = storyFlagsSet.Any(f => f.Contains("EnemyOfShar", StringComparison.OrdinalIgnoreCase));
+
         foreach (var pm in partyList)
         {
             var posArr = (JArray)pm["pos"]!;
             double[] pPos = [posArr[0]!.Value<double>(), posArr[1]!.Value<double>(), posArr[2]!.Value<double>()];
-            RawChar? matchedChar = null;
-            double bestD = 0.45;
-            foreach (var rc in rawChars)
+            string pmGuid = pm["entityGuid"]?.Value<string>() ?? "";
+            RawChar? matchedChar = !string.IsNullOrEmpty(pmGuid)
+                ? rawChars.FirstOrDefault(rc => string.Equals(rc.EntityGuid, pmGuid, StringComparison.OrdinalIgnoreCase))
+                : null;
+            if (matchedChar == null)
             {
-                double d = Dist3(pPos, rc.Pos);
-                if (d < bestD) { bestD = d; matchedChar = rc; }
+                double bestD = 0.45;
+                foreach (var rc in rawChars)
+                {
+                    double d = Dist3(pPos, rc.Pos);
+                    if (d < bestD) { bestD = d; matchedChar = rc; }
+                }
             }
 
             var stList = matchedChar?.Statuses ?? [];
@@ -1137,6 +1253,22 @@ public static class SaveAnalyzer
                 ["freedom"] = hasFreedom,
                 ["wardingBond"] = hasWardingBond,
             };
+            string hagHairStat = "";
+            foreach (string statKey in new[] { "STR", "DEX", "CON", "INT", "WIS", "CHA" })
+            {
+                if (stSet.Contains("HAG_HAIR_" + statKey))
+                {
+                    hagHairStat = statKey.ToLowerInvariant();
+                    break;
+                }
+            }
+            bool hasBoooal = stSet.Contains("BOOOAL_BENEDICTION");
+            bool isWhiteShadowheart = string.Equals(pm["origin"]?.Value<string>(), "Shadowheart", StringComparison.OrdinalIgnoreCase) &&
+                                      isShadowheartEnemyOfShar;
+
+            pm["hagHairStat"] = hagHairStat;
+            pm["hasBoooal"] = hasBoooal;
+            pm["isWhiteShadowheart"] = isWhiteShadowheart;
             pm["permaStatuses"] = new JArray(permaHit.Distinct(StringComparer.Ordinal));
             pm["permaStatusesEn"] = new JArray(permaHitEn.Distinct(StringComparer.Ordinal));
             pm["rawStatuses"] = new JArray(stList.Where(s => !s.StartsWith("OUT_OF_COMBAT", StringComparison.Ordinal)));
@@ -1153,20 +1285,41 @@ public static class SaveAnalyzer
             if (rawPermaById.TryGetValue(ep.Id, out var pb) && pb["detectStatuses"] is JArray dsArr)
             {
                 var hitNames = new List<string>();
+                var hitIndexes = new List<int>();
                 for (int pi = 0; pi < partyList.Count; pi++)
                 {
                     foreach (var dsTok in dsArr)
                     {
                         string ds = dsTok.Value<string>() ?? "";
-                        if (!string.IsNullOrEmpty(ds) && partyRawStatuses[pi].Contains(ds))
+                        bool matchedStatus = false;
+                        if (!string.IsNullOrEmpty(ds))
+                        {
+                            if (ds.EndsWith("*", StringComparison.Ordinal))
+                            {
+                                string prefix = ds[..^1];
+                                matchedStatus = partyRawStatuses[pi].Any(s => s.StartsWith(prefix, StringComparison.Ordinal));
+                            }
+                            else
+                            {
+                                matchedStatus = partyRawStatuses[pi].Contains(ds);
+                            }
+                        }
+                        if (matchedStatus)
+                        {
                             hitNames.Add(partyList[pi]["name"]!.Value<string>()!);
+                            hitIndexes.Add(pi);
+                        }
                     }
                 }
                 if (hitNames.Count > 0)
                 {
-                    var evNew = ep.Evidence.Concat(["全队增益:" + string.Join(",", hitNames.Distinct(StringComparer.Ordinal))])
+                    var distinctNames = hitNames.Distinct(StringComparer.Ordinal).ToList();
+                    var distinctIndexes = hitIndexes.Distinct().ToList();
+                    var evNew = ep.Evidence.Concat(["全队增益:" + string.Join(",", distinctNames)])
                         .Distinct(StringComparer.Ordinal).ToList();
                     ep.Obj["acquired"] = true;
+                    ep.Obj["owners"] = new JArray(distinctNames);
+                    ep.Obj["ownerIndexes"] = new JArray(distinctIndexes);
                     ep.Obj["evidence"] = new JArray(evNew);
                     var updated = (ep.Id, ep.Name, true, evNew, ep.Obj);
                     evalPerma[i] = updated;
@@ -1411,7 +1564,7 @@ public static class SaveAnalyzer
 
         var parsed = new JObject
         {
-            ["schemaVersion"] = 25,
+            ["schemaVersion"] = 28,
             ["hasEquippedDetection"] = hasEquippedDetection,
             ["cacheKey"] = cacheKey,
             ["saveName"] = saveName,
