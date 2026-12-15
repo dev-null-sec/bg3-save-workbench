@@ -1,0 +1,21 @@
+{
+    "version":  1,
+    "localSavesDir":  "tests/local_saves",
+    "cases":  [
+                  {
+                      "id":  "patch8_solo_epilogue_honour",
+                      "localFile":  "patch8_solo_epilogue_honour.lsv",
+                      "sha256":  "2dbb98e4c731de87338b8d2a6196f1f6421fd6f7e80ad9ecc320d1d77e47d860",
+                      "sizeBytes":  14200583,
+                      "expectedFile":  "patch8_solo_epilogue_honour.expected.json",
+                      "tags":  [
+                                   "patch8",
+                                   "solo",
+                                   "honour",
+                                   "epilogue",
+                                   "dark_urge",
+                                   "mirror_of_loss"
+                               ]
+                  }
+              ]
+}

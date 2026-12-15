@@ -1,0 +1,167 @@
+{
+    "datasetId":  "patch8_solo_epilogue_honour",
+    "source":  "Xiaoheihe Patch 8 Solo Dark Urge Honour Epilogue",
+    "gameVersion":  "4.1.1.7631656",
+    "schemaVersionMin":  29,
+    "level":  "EPI_Main_A",
+    "levelZh":  "终章 · 后记营地",
+    "levelEn":  "Epilogue · Reunion Camp",
+    "honourIntact":  true,
+    "playSeconds":  278501,
+    "partyCount":  1,
+    "hero":  {
+                 "name":  "冷",
+                 "origin":  "DarkUrge",
+                 "level":  12,
+                 "classes":  "邪术师(咒剑) / 战士(战斗大师)",
+                 "classSplits":  [
+                                     {
+                                         "key":  "warlock",
+                                         "zh":  "邪术师",
+                                         "en":  "Warlock",
+                                         "level":  9,
+                                         "classGuid":  "b4225a4b-4bbe-4d97-9e3c-4719dbd1487c"
+                                     },
+                                     {
+                                         "key":  "fighter",
+                                         "zh":  "战士",
+                                         "en":  "Fighter",
+                                         "level":  3,
+                                         "classGuid":  "721dfac3-92d4-41f5-b773-b7072a86232f"
+                                     }
+                                 ],
+                 "baseAbilities":  {
+                                       "str":  8,
+                                       "dex":  16,
+                                       "con":  14,
+                                       "int":  8,
+                                       "wis":  10,
+                                       "cha":  17
+                                   },
+                 "abilities":  {
+                                   "str":  10,
+                                   "dex":  16,
+                                   "con":  23,
+                                   "int":  8,
+                                   "wis":  10,
+                                   "cha":  21,
+                                   "profBonus":  4
+                               },
+                 "saveFeats":  [
+                                   {
+                                       "level":  4,
+                                       "featGuid":  "f57bd72c-be64-4855-9e3a-bb7d7665e656",
+                                       "key":  "Alert",
+                                       "zh":  "警觉",
+                                       "en":  "Alert",
+                                       "adds":  {
+
+                                                }
+                                   },
+                                   {
+                                       "level":  10,
+                                       "featGuid":  "e061a323-3430-4cff-88d3-5eae7a1779a4",
+                                       "key":  "SavageAttacker",
+                                       "zh":  "凶蛮打手",
+                                       "en":  "Savage Attacker",
+                                       "adds":  {
+
+                                                }
+                                   }
+                               ],
+                 "hagHairStat":  "cha",
+                 "mirrorStat":  "cha",
+                 "hasMinorChaBoon":  true,
+                 "hasBoooal":  false,
+                 "equippedCount":  11,
+                 "equipped":  [
+                                  {
+                                      "stats":  "MAG_Infernal_Plate_Armor",
+                                      "zh":  "黯狱护甲",
+                                      "slot":  "护甲",
+                                      "rarity":  "Legendary"
+                                  },
+                                  {
+                                      "stats":  "MAG_Gish_PsychicDamageBonusWhileConcentrating_Ring",
+                                      "zh":  "奇异通道之戒",
+                                      "slot":  "戒指 2",
+                                      "rarity":  "Uncommon"
+                                  },
+                                  {
+                                      "stats":  "MAG_TheBulwark_Shield",
+                                      "zh":  "维康妮亚的行走堡垒",
+                                      "slot":  "副手",
+                                      "rarity":  "Legendary"
+                                  },
+                                  {
+                                      "stats":  "MAG_Arcanist_Gloves",
+                                      "zh":  "法威手套",
+                                      "slot":  "手套",
+                                      "rarity":  "VeryRare"
+                                  },
+                                  {
+                                      "stats":  "MAG_ofGreaterHealth_Amulet",
+                                      "zh":  "高等生命护符",
+                                      "slot":  "项链",
+                                      "rarity":  "VeryRare"
+                                  },
+                                  {
+                                      "stats":  "MAG_Critical_CriticalExecution_Ring",
+                                      "zh":  "屠夫的甜心",
+                                      "slot":  "戒指 1",
+                                      "rarity":  "VeryRare"
+                                  },
+                                  {
+                                      "stats":  "MAG_Gish_ArcaneSynergy_Circlet",
+                                      "zh":  "奥术协同王冠",
+                                      "slot":  "头盔",
+                                      "rarity":  "Rare"
+                                  },
+                                  {
+                                      "stats":  "MAG_Infernal_Metal_Boots",
+                                      "zh":  "黯狱之靴",
+                                      "slot":  "鞋子",
+                                      "rarity":  "VeryRare"
+                                  },
+                                  {
+                                      "stats":  "MAG_PHB_CloakOfDisplacement_Cloak",
+                                      "zh":  "移位斗篷",
+                                      "slot":  "披风",
+                                      "rarity":  "Rare"
+                                  },
+                                  {
+                                      "stats":  "MAG_OfAwareness_Bow",
+                                      "zh":  "警觉短弓",
+                                      "slot":  "远程",
+                                      "rarity":  "Uncommon"
+                                  },
+                                  {
+                                      "stats":  "LOW_OrphicHammer",
+                                      "zh":  "俄耳甫斯之锤",
+                                      "slot":  "主手",
+                                      "rarity":  "Legendary"
+                                  }
+                              ]
+             },
+    "permaAcquiredIds":  [
+                             "anointed_splendour",
+                             "araj_potion",
+                             "awakened_creche",
+                             "durge_cloak",
+                             "githzerai_mind_barrier",
+                             "hag_hair",
+                             "loviatar_love",
+                             "mirror_of_loss",
+                             "thay_book",
+                             "volo_eye"
+                         ],
+    "storyRomance":  {
+                         "currentAct":  3,
+                         "queuedNightsCount":  0
+                     },
+    "milestoneExpectations":  {
+                                  "ms_rolan_act1":  "pending",
+                                  "ms_act3_house_of_hope":  "completed",
+                                  "ms_act3_mirror_voss_final":  "completed"
+                              }
+}

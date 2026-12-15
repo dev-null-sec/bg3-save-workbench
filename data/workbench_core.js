@@ -610,7 +610,7 @@
         if (statNaturallyBeatsLock) {
           const msg = isEn
             ? `Natural ${lbl} (${natTruthExp}) already exceeds ${lockLabel} (${lockInfo.value}); elixir/gear lock has no effect`
-            : `当前天然${lbl}已达 ${natTruthExp}，${lockLabel}(${lockInfo.value}) 已失去保底效果（建议改喝嗜血/警觉灵药或换云巨人药）`;
+            : `天然${lbl}已达 ${natTruthExp}，${lockLabel}(${lockInfo.value})不再生效，建议改喝嗜血/警觉灵药或云巨人药`;
           issues.push({ severity: "warn", code: "lock_exceeded_by_natural", key: k, msg });
           lockWarns.push(msg);
         } else {
@@ -619,17 +619,17 @@
             const msg = (!wantsGiantForStr && k === primaryKey)
               ? (isEn
                 ? `Locked at ${lockInfo.value} by ${lockLabel}, while save base ${lbl} is ${baseActual} (respec ${lbl} to 8 if sticking to elixirs, or switch elixir)`
-                : `已激活${lockLabel}覆盖 ${lockInfo.value}，建号裸${lbl}=${baseActual}（若长期吃药可洗回 8 转投体/敏，否则改喝嗜血/警觉灵药即可）`)
+                : `${lockLabel}已将${lbl}固定为 ${lockInfo.value}，开卡点的 ${baseActual} 点被覆盖（长期吃药可洗回 8 转投体/敏，否则换嗜血/警觉灵药即可）`)
               : (isEn
                 ? `Locked at ${lockInfo.value} by ${lockLabel}, but save base ${lbl} is ${baseActual} (respec base ${lbl} to 8)`
-                : `已激活${lockLabel}覆盖 ${lockInfo.value}，但实测建号裸${lbl}=${baseActual}（可洗回 8 把购点转投体/敏）`);
+                : `${lockLabel}已将${lbl}固定为 ${lockInfo.value}，开卡点的 ${baseActual} 点被覆盖（建议洗回 8 转投体/敏）`);
             issues.push({ severity: "warn", code: "un_dumped_base", key: k, msg });
-            respecSteps.push(isEn ? `Base ${lbl}: ${baseActual} → 8` : `建号裸${lbl} ${baseActual} → 8`);
+            respecSteps.push(isEn ? `Base ${lbl}: ${baseActual} → 8` : `开卡${lbl} ${baseActual} → 8`);
             lockWarns.push(msg);
           } else if (baseActual === null && planStart > 8 && (o.dumpStrElixir || k === "str" || k === "dex")) {
             const msg = isEn
               ? `Locked at ${lockInfo.value} by ${lockLabel}; planned dump is 8 (verify base isn't overinvested)`
-              : `受${lockLabel}锁定为 ${lockInfo.value}；规划开卡为 ${planStart}（高于 8 的部分建议转投体/敏）`;
+              : `受${lockLabel}固定为 ${lockInfo.value}；攻略开卡为 ${planStart}（建议洗回 8 转投体/敏）`;
             issues.push({ severity: "warn", code: "un_dumped_base", key: k, msg });
             lockWarns.push(msg);
           }
@@ -639,12 +639,12 @@
             ? saveFeats.filter(sf => sf.adds && Number(sf.adds[k]) > 0)
             : [];
           if (wastedFeats.length > 0 && natTruthExp <= lockInfo.value) {
-            const featNames = wastedFeats.map(sf => `L${sf.level} ${isEn ? (sf.en || sf.zh || sf.key) : (sf.zh || sf.en || sf.key)}(${lbl}+${sf.adds[k]})`).join(" / ");
+            const featNames = wastedFeats.map(sf => `${sf.level}级 ${isEn ? (sf.en || sf.zh || sf.key) : (sf.zh || sf.en || sf.key)}(${lbl}+${sf.adds[k]})`).join(" / ");
             const msg = isEn
               ? `${lockLabel} locks ${lbl} at ${lockInfo.value}, overriding feat ${featNames} (respec to CON/DEX or utility feat)`
-              : `已激活${lockLabel}锁定 ${lbl}=${lockInfo.value}，专长「${featNames}」加的点数被覆盖无收益，建议洗点改投体/敏或换功能专长`;
+              : `${lockLabel}已将${lbl}固定为 ${lockInfo.value}，「${featNames}」所加点数被覆盖，建议洗点改投体/敏或换功能专长`;
             issues.push({ severity: "warn", code: "feat_wasted_under_lock", key: k, msg });
-            respecSteps.push(isEn ? `Respec feat: ${featNames}` : `重选专长：将「${featNames}」改投其它属性或功能专长`);
+            respecSteps.push(isEn ? `Respec feat: ${featNames}` : `重选专长：将「${featNames}」改投其他属性或功能专长`);
             lockWarns.push(msg);
           }
 
@@ -654,7 +654,7 @@
             const overridden = sorted.slice(1).map(s => `${isEn ? s.labelEn : s.labelZh}(${s.value})`).join(" / ");
             const msg = isEn
               ? `${lockLabel} (${lockInfo.value}) overrides ${overridden} on ${lbl}; swap the redundant gear/elixir slot`
-              : `当前${lockLabel}(${lockInfo.value})已覆盖「${overridden}」的锁定词条，白占武器/装备或灵药栏位，建议换其它配装/灵药`;
+              : `当前${lockLabel}(${lockInfo.value})已覆盖「${overridden}」，后者未生效且占用装备/灵药栏位，建议更换`;
             issues.push({ severity: "warn", code: "redundant_lock_source", key: k, msg });
             lockWarns.push(msg);
           }
@@ -664,17 +664,17 @@
           if (posGearAdds.length > 0) {
             posGearAdds.forEach(ch => {
               const gLbl = isEn ? (ch.labelEn || "gear") : (ch.labelZh || "装备");
-              const capNote = ch.cap && ch.cap < lockInfo.value ? (isEn ? ` (cap ${ch.cap})` : `，上限仅${ch.cap}`) : "";
+              const capNote = ch.cap && ch.cap < lockInfo.value ? (isEn ? ` (cap ${ch.cap})` : `，上限${ch.cap}`) : "";
               if (ch.hasPenalty) {
                 const msg = isEn
                   ? `${gLbl} (+${ch.delta} ${lbl}${capNote}) is overridden by ${lockLabel} (${lockInfo.value}) while still applying stat penalties — swap weapon`
-                  : `「${gLbl}」的 +${ch.delta}${lbl} 词条${capNote}已被${lockLabel}(${lockInfo.value})覆盖未生效，且白吃智/感减值，建议换回常规武器`;
+                  : `「${gLbl}」的 +${ch.delta}${lbl}${capNote}已被${lockLabel}(${lockInfo.value})覆盖未生效，且仍会扣除智/感，建议更换武器`;
                 issues.push({ severity: "warn", code: "gear_add_swallowed_by_lock", key: k, msg });
                 lockWarns.push(msg);
               } else {
                 const msg = isEn
                   ? `${gLbl} (+${ch.delta} ${lbl}${capNote}) stat bonus is superseded while ${lockLabel} (${lockInfo.value}) is active`
-                  : `「${gLbl}」的 +${ch.delta}${lbl} 词条${capNote}暂被${lockLabel}(${lockInfo.value})覆盖未生效（若非看重其它特效可换装备）`;
+                  : `「${gLbl}」的 +${ch.delta}${lbl}${capNote}暂被${lockLabel}(${lockInfo.value})覆盖未生效（若非需要其余特效可换装备）`;
                 issues.push({ severity: "info", code: "gear_add_swallowed_by_lock", key: k, msg });
               }
             });
@@ -692,7 +692,7 @@
             if (isPermanentDumpRoute) {
               const msg = isEn
                 ? `${permaText} is wasted on a permanently ${lbl}-dumped build using ${lockLabel} (${lockInfo.value})`
-                : `所选 BD 毕业仍靠${lockLabel}(${lockInfo.value})锁死${lbl}，身上的${permaText}等于直接浪费（建议改配天然高${lbl}队友或换天然路线）`;
+                : `当前 BD 毕业仍靠${lockLabel}(${lockInfo.value})固定${lbl}，${permaText}被覆盖未生效（建议改配给天然高${lbl}队友）`;
               issues.push({ severity: "warn", code: "perma_wasted_by_lock", key: k, msg });
               lockWarns.push(msg);
             } else {
@@ -702,7 +702,7 @@
                 key: k,
                 msg: isEn
                   ? `${lockLabel} (${lockInfo.value}) temporarily supersedes ${permaText}; it takes effect once you drop the lock and build natural ${lbl}`
-                  : `当前${lockLabel}(${lockInfo.value})暂覆盖了${permaText}；后期洗回天然高${lbl}并改喝嗜血/警觉灵药后会自动生效`
+                  : `当前${lockLabel}(${lockInfo.value})暂覆盖了${permaText}；后续停药并洗高天然${lbl}后会自动生效`
               });
             }
           }
@@ -716,24 +716,24 @@
           hint = (baseActual === 8)
             ? (isEn
               ? `Active ${lockLabel} sets ${lbl} to ${lockInfo.value} (verified base ${lbl}=8 ✓)`
-              : `已激活${lockLabel}覆盖 ${lockInfo.value}（已核验建号裸${lbl}=8，零浪费 ✓）`)
+              : `已通过${lockLabel}固定为 ${lockInfo.value}（开卡${lbl}=8，无点数浪费 ✓）`)
             : (isEn
               ? `Active ${lockLabel} sets ${lbl} to ${lockInfo.value} (make sure naked ${lbl} is ${planStart})`
-              : `已激活${lockLabel}覆盖为 ${lockInfo.value}（洗点时确认裸${lbl}=${planStart}）`);
+              : `已通过${lockLabel}固定为 ${lockInfo.value}（洗点确认开卡${lbl}=${planStart}）`);
         }
       } else if (delta === 0) {
         if (isOddWaste) {
           status = "warn";
-          hint = isEn ? `${lbl} ${saveVal} is odd (1 wasted modifier point)` : `${lbl} ${saveVal} 为单数（少 1 点属性调整值，可顺手调成偶数）`;
+          hint = isEn ? `${lbl} ${saveVal} is odd (1 wasted modifier point)` : `${lbl} ${saveVal} 为单数（少 1 点调整值，建议调成偶数）`;
           issues.push({ severity: "warn", code: "odd_waste", key: k, msg: hint });
-          respecSteps.push(isEn ? `${lbl}: ${saveVal} → ${saveVal - 1} or ${saveVal + 1}` : `${lbl} ${saveVal} → 建议调成偶数 (${saveVal - 1}/${saveVal + 1})`);
+          respecSteps.push(isEn ? `${lbl}: ${saveVal} → ${saveVal - 1} or ${saveVal + 1}` : `${lbl} ${saveVal} → 调成偶数 (${saveVal - 1}/${saveVal + 1})`);
         } else {
           status = "ok";
           hint = mirrorMatched
-            ? (isEn ? `Aligned with Lv${saveLv} (+Mirror of Loss)` : `与当前 Lv${saveLv} 对齐（已含失落之镜加成）`)
+            ? (isEn ? `Aligned with Lv${saveLv} (+Mirror of Loss)` : `${saveLv}级 属性对齐（已含失落之镜加成）`)
             : (gearDelta < 0
-              ? (isEn ? `${lbl} ${saveVal} (base ${baseActual !== null ? baseActual : saveVal - gearDelta}, ${gearDelta} from equipped gear)` : `${lbl} 实测 ${saveVal}（建号原值 ${baseActual !== null ? baseActual : saveVal - gearDelta}，穿戴装备 ${gearDelta}）`)
-              : (isEn ? `Aligned with Lv${saveLv} path (${expectedAtSave})` : `与当前 Lv${saveLv} 进度对齐 (${expectedAtSave})`));
+              ? (isEn ? `${lbl} ${saveVal} (base ${baseActual !== null ? baseActual : saveVal - gearDelta}, ${gearDelta} from equipped gear)` : `${lbl} 当前 ${saveVal}（开卡 ${baseActual !== null ? baseActual : saveVal - gearDelta}，穿戴装备 ${gearDelta}）`)
+              : (isEn ? `Aligned with Lv${saveLv} path (${expectedAtSave})` : `${saveLv}级 属性对齐 (${expectedAtSave})`));
         }
       } else if (earlyMatched) {
         status = "ok";
@@ -747,31 +747,31 @@
             return !((zh && featsStrLower.includes(zh)) || (en && featsStrLower.includes(en)));
           });
           const pickedAlt = customAltFeats.length > 0 ? customAltFeats : altFeats;
-          const altNames = pickedAlt.map(sf => `L${sf.level} ${isEn ? (sf.en || sf.zh || sf.key) : (sf.zh || sf.en || sf.key)}`);
+          const altNames = pickedAlt.map(sf => `${sf.level}级 ${isEn ? (sf.en || sf.zh || sf.key) : (sf.zh || sf.en || sf.key)}`);
           const altParen = altNames.length ? `（${altNames.join(" / ")}）` : "";
           const altParenEn = altNames.length ? ` (${altNames.join(" / ")})` : "";
           hint = (baseActual !== null && baseActual !== planStart)
             ? (isEn
-              ? `${lbl} ${saveVal} (template ${expectedAtSave}): save opened clean even ${baseActual} and picked utility feat${altParenEn} instead of template ${planStart} + half-feat/ASI path`
-              : `${lbl} ${saveVal}（模板原期 ${expectedAtSave}）：存档以零浪费偶数 ${baseActual} 开卡并改选了功能专长${altParen}，未走模板「开卡 ${planStart} + 半专长/加值」路线，后续专长位可补回`)
+              ? `${lbl} ${saveVal} (guide ${expectedAtSave}): opened even ${baseActual} and picked ${altNames.join(" / ") || "utility feat"} instead of ${planStart} + half-feat`
+              : `${lbl} ${saveVal}（攻略当前 ${expectedAtSave}）：按 ${baseActual} 偶数开卡并改选了${altNames.length ? `「${altNames.join(" / ")}」` : "功能专长"}，后续补回 ${lbl}+2 即可`)
             : (isEn
-              ? `${lbl} ${saveVal} (template ${expectedAtSave}): save picked utility feat${altParenEn} instead of +${diffMissing} ${lbl} (can catch up later)`
-              : `${lbl} ${saveVal}（模板原期 ${expectedAtSave}）：存档当前改选了功能专长${altParen}替代 ${lbl}+${diffMissing}，可在后续专长位补回`);
+              ? `${lbl} ${saveVal} (guide ${expectedAtSave}): picked ${altNames.join(" / ") || "utility feat"} instead of +${diffMissing} ${lbl} (catch up later)`
+              : `${lbl} ${saveVal}（攻略当前 ${expectedAtSave}）：改选了功能专长${altParen}替代 ${lbl}+${diffMissing}，后续补回即可`);
           issues.push({ severity: "info", code: "feat_swapped_for_utility", key: k, msg: hint });
         } else if (featExplainedDelta) {
           const isWithinPlanTotal = (actualFeatAdds[k] || 0) <= (totalPlannedAdds[k] || 0);
           hint = isWithinPlanTotal
             ? (isEn
-              ? `${lbl} ${saveVal}: save feat picked +${actualFeatAdds[k]} ${lbl} early (roadmap swap only, legal)`
-              : `${lbl} ${saveVal}：存档专长已提前自选 ${lbl}+${actualFeatAdds[k]}（仅专长顺序对调，后续补回模板功能专长即可）`)
+              ? `${lbl} ${saveVal}: picked +${actualFeatAdds[k]} ${lbl} feat early (order swap only)`
+              : `${lbl} ${saveVal}：提前点了 ${lbl}+${actualFeatAdds[k]}（仅专长顺序调整，后续补选功能专长即可）`)
             : (isEn
-              ? `${lbl} ${saveVal}: custom save feat chose +${actualFeatAdds[k]} ${lbl} instead of template utility feat`
-              : `${lbl} ${saveVal}：存档实选了 +${actualFeatAdds[k]} ${lbl}专长替代模板功能专长（注意后续终值勿超上限）`);
+              ? `${lbl} ${saveVal}: picked +${actualFeatAdds[k]} ${lbl} feat instead of guide utility feat`
+              : `${lbl} ${saveVal}：自选了 ${lbl}+${actualFeatAdds[k]} 替代推荐功能专长（注意后续勿超 20 上限）`);
           issues.push({ severity: "info", code: "early_asi", key: k, msg: hint });
         } else {
           hint = isEn
-            ? `${lbl} ${saveVal}: planned +${delta} ASI taken early (no waste)`
-            : `${lbl} ${saveVal}：已提前点出规划内的 +${delta} 属性专长（顺序对调，后续补回其他专长即可）`;
+            ? `${lbl} ${saveVal}: planned +${delta} ASI taken early`
+            : `${lbl} ${saveVal}：提前点了 ${lbl}+${delta}（仅专长顺序调整，后续补选其他专长即可）`;
           issues.push({ severity: "info", code: "early_asi", key: k, msg: hint });
         }
       } else {
@@ -785,37 +785,37 @@
         if (isValidLateralSwap) {
           status = "ok";
           const gearNote = gearDelta !== 0
-            ? (isEn ? ` [${gearDelta > 0 ? "+" + gearDelta : gearDelta} from gear]` : ` [含当前装备 ${gearDelta > 0 ? "+" + gearDelta : gearDelta}]`)
+            ? (isEn ? ` [${gearDelta > 0 ? "+" + gearDelta : gearDelta} from gear]` : ` [含装备 ${gearDelta > 0 ? "+" + gearDelta : gearDelta}]`)
             : "";
           hint = isEn
-            ? `${lbl} ${saveVal} vs template ${expectedAtSave} (valid even 27pt lateral split)${gearNote}`
-            : `${lbl} ${saveVal} vs 模板 ${expectedAtSave}（无奇数浪费的常规属性微调，无需洗点）${gearNote}`;
-          lateralDiffs.push({ lbl, saveVal: baseActual !== null && gearDelta !== 0 ? `${saveVal}(底${baseActual})` : saveVal, expectedAtSave });
+            ? `${lbl} ${saveVal} vs guide ${expectedAtSave} (valid even split)${gearNote}`
+            : `${lbl} ${saveVal}（攻略 ${expectedAtSave}，偶数分配不影响加成，无需洗点）${gearNote}`;
+          lateralDiffs.push({ lbl, saveVal: baseActual !== null && gearDelta !== 0 ? `${saveVal}(开卡${baseActual})` : saveVal, expectedAtSave });
         } else if (isModOver12Upgrade) {
           status = "ok";
           hint = isEn
             ? `${lbl} ${saveVal}: Mod Lv${saveLv} post-12 ASI growth (+${delta})`
-            : `${lbl} ${saveVal}：超 12 级 Mod 存档额外加点 (+${delta}，自动放行)`;
+            : `${lbl} ${saveVal}：超 12 级 Mod 额外加点 (+${delta})`;
           issues.push({ severity: "info", code: "mod_over_12_asi", key: k, msg: hint });
         } else if (gearDelta !== 0 && baseActual === planStart && !isOddWaste) {
           status = "ok";
           hint = isEn
             ? `${lbl} ${saveVal} (base ${baseActual} aligned, ${gearDelta > 0 ? "+" + gearDelta : gearDelta} from equipped gear)`
-            : `${lbl} 实测 ${saveVal}（建号 ${baseActual} 完全对齐，差值来自当前穿戴装备 ${gearDelta > 0 ? "+" + gearDelta : gearDelta}）`;
+            : `${lbl} 当前 ${saveVal}（开卡 ${baseActual} 对齐，差值来自装备 ${gearDelta > 0 ? "+" + gearDelta : gearDelta}）`;
           issues.push({ severity: "info", code: "gear_delta", key: k, msg: hint });
         } else if (isPrim && delta < 0 && absD >= 2) {
           status = "bad";
           hint = isEn
-            ? `Primary ${lbl}: expected ${expectedAtSave} at Lv${saveLv}, save is ${saveVal} (${delta})`
-            : `主属性${lbl}偏低：Lv${saveLv} 期望 ${expectedAtSave}，实测 ${saveVal} (${delta})`;
+            ? `Primary ${lbl}: guide ${expectedAtSave} at Lv${saveLv}, save is ${saveVal} (${delta})`
+            : `主属性${lbl}偏低：${saveLv}级推荐 ${expectedAtSave}，当前 ${saveVal} (${delta})`;
           issues.push({ severity: "bad", code: "primary_mismatch", key: k, msg: hint });
-          respecSteps.push(isEn ? `${lbl}: ${saveVal} → ${expectedAtSave}` : `${lbl} ${saveVal} → ${expectedAtSave} (期望开卡 ${planStart})`);
+          respecSteps.push(isEn ? `${lbl}: ${saveVal} → ${expectedAtSave}` : `${lbl} ${saveVal} → ${expectedAtSave} (攻略开卡 ${planStart})`);
         } else {
           status = isPrim && absD >= 2 ? "bad" : "warn";
-          const oddSuffix = isOddWaste ? (isEn ? " (odd waste)" : " · 单数浪费1点") : "";
+          const oddSuffix = isOddWaste ? (isEn ? " (odd)" : " · 单数少1点加成") : "";
           hint = isEn
-            ? `${lbl}: expected ${expectedAtSave}, save is ${saveVal} (${delta > 0 ? "+" + delta : delta})${oddSuffix}`
-            : `${lbl} 期望 ${expectedAtSave} → 实测 ${saveVal} (${delta > 0 ? "+" + delta : delta})${oddSuffix}`;
+            ? `${lbl}: guide ${expectedAtSave}, save is ${saveVal} (${delta > 0 ? "+" + delta : delta})${oddSuffix}`
+            : `${lbl} 推荐 ${expectedAtSave} → 当前 ${saveVal} (${delta > 0 ? "+" + delta : delta})${oddSuffix}`;
           issues.push({ severity: status, code: isOddWaste ? "odd_waste" : "stat_delta", key: k, msg: hint });
           respecSteps.push(isEn ? `${lbl}: ${saveVal} → ${expectedAtSave}` : `${lbl} ${saveVal} → ${expectedAtSave}`);
         }
@@ -842,13 +842,13 @@
       issues.push({
         severity: "warn",
         code: "base_pb_over",
-        msg: isEn ? `Save base point-buy exceeds 27 (${basePb.minCost}/27)` : `存档建号购点超出常规 27 点 (${basePb.minCost}/27)`
+        msg: isEn ? `Save creation point-buy exceeds 27 (${basePb.minCost}/27)` : `开卡加点超出常规 27 点 (${basePb.minCost}/27)`
       });
     } else if (baseAb && basePb.minCost < 27) {
       issues.push({
         severity: "info",
         code: "base_pb_under",
-        msg: isEn ? `Save creation used ${basePb.minCost}/27 points (${27 - basePb.minCost} unspent)` : `存档建号仅用了 ${basePb.minCost}/27 购点（还剩 ${27 - basePb.minCost} 点可补）`
+        msg: isEn ? `Save creation used ${basePb.minCost}/27 points (${27 - basePb.minCost} unspent)` : `开卡加点仅用了 ${basePb.minCost}/27 点（还剩 ${27 - basePb.minCost} 点未分配）`
       });
     }
 
@@ -856,12 +856,13 @@
       const featSummary = saveFeats.map(sf => {
         const nm = isEn ? (sf.en || sf.zh || sf.key) : (sf.zh || sf.en || sf.key);
         const addsList = sf.adds ? BD_STAT_KEYS.filter(sk => sf.adds[sk.key]).map(sk => `${isEn ? sk.en : sk.zh}+${sf.adds[sk.key]}`) : [];
-        return addsList.length > 0 ? `L${sf.level} ${nm}(${addsList.join("/")})` : `L${sf.level} ${nm}`;
+        const lvTxt = isEn ? `L${sf.level}` : `${sf.level}级`;
+        return addsList.length > 0 ? `${lvTxt} ${nm}(${addsList.join("/")})` : `${lvTxt} ${nm}`;
       }).join(" · ");
       issues.push({
         severity: "info",
         code: "save_feats_summary",
-        msg: isEn ? `Save feats: ${featSummary}` : `实选专长：${featSummary}`
+        msg: isEn ? `Save feats: ${featSummary}` : `已选专长：${featSummary}`
       });
     }
 
@@ -872,8 +873,8 @@
         severity: "info",
         code: "lateral_swap",
         msg: isEn
-          ? `Secondary split preference (${gotStr} vs template ${expStr}; legal even point-buy, no respec needed)`
-          : `次要属性侧重微调（实测 ${gotStr} vs 模板 ${expStr}，均无奇数浪费，无需洗点）`
+          ? `Secondary split (${gotStr} vs guide ${expStr}; even stats, no respec needed)`
+          : `副属性调整：当前 ${gotStr}（攻略 ${expStr}），偶数分配不影响加成，无需洗点`
       });
     }
 

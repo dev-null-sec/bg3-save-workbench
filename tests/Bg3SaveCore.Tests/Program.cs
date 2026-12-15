@@ -354,8 +354,139 @@ Test("Mappings sanity checks cover 14+ origins, 12 classes, and exact BG3 perma 
     Assert(Mappings.FeatGuidMap.Count >= 41, $"Expected >=41 feats in FeatGuidMap, got {Mappings.FeatGuidMap.Count}");
     var permaIds = new HashSet<string>(Mappings.PermaStatuses.Select(x => x.Id), StringComparer.Ordinal);
     Assert(permaIds.Contains("HAG_HAIR_DEX") && permaIds.Contains("CAMP_VOLO_ERSATZEYE") &&
-           permaIds.Contains("GOB_CALMNESS_IN_PAIN") && permaIds.Contains("LOW_SORCEROUSSUNDRIES_THARCHIATEABILITY"),
+           permaIds.Contains("GOB_CALMNESS_IN_PAIN") && permaIds.Contains("LOW_SORCEROUSSUNDRIES_THARCHIATEABILITY") &&
+           permaIds.Contains("MOO_POTION_BLOODOPTION_ASTARION") && permaIds.Contains("CRE_GITHINFIRMARY_AWAKENED"),
         "PermaStatuses missing verified runtime IDs");
+    Assert(Mappings.LevelZh.TryGetValue("EPI_Main_A", out var epiZh) && epiZh.Contains("后记"),
+        "LevelZh missing EPI_Main_A");
+    Assert(Mappings.LevelEn.TryGetValue("EPI_Main_A", out var epiEn) && epiEn.Contains("Epilogue"),
+        "LevelEn missing EPI_Main_A");
+});
+
+Test("StoryRomanceEvaluator treats EPI_Main_A as Act 3 and clears queued campaign camp nights", () =>
+{
+    string repoRoot = FindRepoRoot();
+    var srData = JObject.Parse(File.ReadAllText(Path.Combine(repoRoot, "data", "story_romance.json"), Encoding.UTF8));
+    string avGuid = "S_Player_DarkUrge_11111111-1111-1111-1111-111111111111";
+    string astNight = "NIGHT_Astarion_Mirror_6c3d2d1d-8aa7-4876-bf02-52e31b2b3461";
+    var dbs = new Dictionary<string, List<List<object?>>>(StringComparer.Ordinal)
+    {
+        ["DB_Avatars"] = [[avGuid]],
+        ["DB_CampNight"] = [[astNight, 1020L]],
+    };
+    JObject epi = StoryRomanceEvaluator.BuildSummaryFromDbs(dbs, srData, "EPI_Main_A");
+    Assert(Math.Abs((epi["currentAct"]?.Value<double>() ?? 0) - 3.0) < 0.01,
+        $"Expected EPI_Main_A currentAct == 3, got {epi["currentAct"]}");
+    var qNights = epi["queuedNights"] as JArray;
+    Assert(qNights != null && qNights.Count == 0,
+        $"Expected 0 queued nights in Epilogue EPI_Main_A, got {qNights?.Count}");
+});
+
+Test("LsmfReader.Parse decodes ScriptPassivesComponent Mirror of Loss +2 and Minor +1 CHA boons", () =>
+{
+    var heroGuid = Guid.Parse("aaaaaaaa-1111-2222-3333-444444444444");
+    byte[] buf = new byte[4096];
+    Encoding.ASCII.GetBytes("LSMF").CopyTo(buf, 0);
+    const int BaseOffset = 48;
+
+    string[] compNames =
+    [
+        "core.v0.Level",
+        "core.v0.EntityId",
+        "game.templates.v0.TemplateComponent",
+        "game.inventory.v0.WieldingComponent",
+        "game.inventory.v0.MemberComponent",
+        "game.passives.v0.ScriptPassivesComponent",
+    ];
+    int nameBaseRel = 200;
+    int cur = BaseOffset + nameBaseRel;
+    var nameOffs = new List<(int off, int len)>();
+    foreach (var cn in compNames)
+    {
+        int nRel = cur - (BaseOffset + nameBaseRel);
+        byte[] nb = Encoding.ASCII.GetBytes(cn);
+        nb.CopyTo(buf, cur);
+        nameOffs.Add((nRel, nb.Length));
+        cur += nb.Length + 1;
+    }
+    int nameSz = cur - (BaseOffset + nameBaseRel);
+    int compMetaRel = cur - BaseOffset;
+    cur += compNames.Length * 48;
+
+    int eidDataRel = cur - BaseOffset;
+    WriteGuidSwapped(buf, cur, heroGuid);
+    cur += 16;
+
+    int tcDataRel = cur - BaseOffset;
+    cur += 16;
+
+    string p1 = "LOW_SharGrotto_Mirror_CharismaBoon_Passive";
+    string p2 = "LOW_SharGrotto_Mirror_MinorCharismaBoon_Passive";
+    int p1Abs = cur; Encoding.ASCII.GetBytes(p1).CopyTo(buf, cur); cur += p1.Length + 1;
+    int p2Abs = cur; Encoding.ASCII.GetBytes(p2).CopyTo(buf, cur); cur += p2.Length + 1;
+
+    int fsArrAbs = cur;
+    BitConverter.GetBytes((ulong)(p1Abs - BaseOffset)).CopyTo(buf, cur);
+    BitConverter.GetBytes(p1.Length).CopyTo(buf, cur + 8);
+    cur += 16;
+    BitConverter.GetBytes((ulong)(p2Abs - BaseOffset)).CopyTo(buf, cur);
+    BitConverter.GetBytes(p2.Length).CopyTo(buf, cur + 8);
+    cur += 16;
+
+    int spDataRel = cur - BaseOffset;
+    BitConverter.GetBytes((ulong)(fsArrAbs - BaseOffset)).CopyTo(buf, cur);
+    BitConverter.GetBytes((ulong)(cur - BaseOffset)).CopyTo(buf, cur + 8);
+    cur += 16;
+
+    int omStartRel = cur - BaseOffset;
+    void WriteOwnerMap(int idxStart, int compIdx, int eCnt)
+    {
+        BitConverter.GetBytes((ulong)idxStart).CopyTo(buf, cur);
+        BitConverter.GetBytes((ulong)compIdx).CopyTo(buf, cur + 16);
+        BitConverter.GetBytes((ulong)eCnt).CopyTo(buf, cur + 24);
+        cur += 32;
+    }
+    WriteOwnerMap(0, 1, 1); // EntityId: ent 0
+    WriteOwnerMap(0, 2, 1); // Template: ent 0
+    WriteOwnerMap(0, 3, 1); // WieldingComponent: ent 0
+    WriteOwnerMap(0, 4, 1); // MemberComponent: ent 0
+    WriteOwnerMap(0, 5, 1); // ScriptPassivesComponent: ent 0
+    int omEndRel = cur - BaseOffset;
+
+    int dummyZeroRel = cur - BaseOffset;
+    cur += 16;
+
+    int lvlDataRel = cur - BaseOffset;
+    BitConverter.GetBytes((ulong)omStartRel).CopyTo(buf, cur + 16);
+    BitConverter.GetBytes((ulong)omEndRel).CopyTo(buf, cur + 24);
+    cur += 32;
+
+    void WriteCompMeta(int idx, int esz, int ecnt, int doffRel)
+    {
+        int p = BaseOffset + compMetaRel + idx * 48;
+        BitConverter.GetBytes((ulong)nameOffs[idx].off).CopyTo(buf, p);
+        BitConverter.GetBytes((uint)nameOffs[idx].len).CopyTo(buf, p + 8);
+        BitConverter.GetBytes((uint)esz).CopyTo(buf, p + 24);
+        BitConverter.GetBytes((ulong)ecnt).CopyTo(buf, p + 32);
+        BitConverter.GetBytes((ulong)doffRel).CopyTo(buf, p + 40);
+    }
+    WriteCompMeta(0, 32, 1, lvlDataRel);
+    WriteCompMeta(1, 16, 1, eidDataRel);
+    WriteCompMeta(2, 16, 1, tcDataRel);
+    WriteCompMeta(3, 8, 1, dummyZeroRel);
+    WriteCompMeta(4, 8, 1, dummyZeroRel);
+    WriteCompMeta(5, 16, 1, spDataRel);
+
+    BitConverter.GetBytes((ulong)nameBaseRel).CopyTo(buf, 16);
+    BitConverter.GetBytes((uint)nameSz).CopyTo(buf, 32);
+    BitConverter.GetBytes((ushort)compNames.Length).CopyTo(buf, 36);
+
+    var parsed = LsmfReader.Parse(buf);
+    Assert(parsed != null, "LsmfReader.Parse returned null for ScriptPassives test");
+    Assert(parsed!.ScriptPassivesByEntityGuid.TryGetValue(heroGuid.ToString(), out var passives) && passives != null,
+        "ScriptPassivesByEntityGuid missing hero");
+    Assert(passives!.Contains(p1) && passives.Contains(p2),
+        $"Expected both Mirror passives, got: {string.Join(", ", passives)}");
 });
 
 Console.WriteLine($"Bg3SaveCore.Tests PASSED ({passed} tests).");

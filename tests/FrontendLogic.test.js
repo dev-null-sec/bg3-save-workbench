@@ -567,4 +567,44 @@ test("modded level > 12 (UnlockLevelCurve) tolerates extra ASIs & feats cleanly"
   assert.ok(over12Audit.issues.some(i => i.code === "mod_over_12" || i.code === "early_asi"));
 });
 
+test("Patch 8 save dataset fixture (Solo Epilogue Honour) audits CHA 21 & CON 23 cleanly", () => {
+  const fixturePath = path.join(rootDir, "tests", "datasets", "patch8_solo_epilogue_honour.expected.json");
+  const fx = JSON.parse(fs.readFileSync(fixturePath, "utf8"));
+  assert.strictEqual(fx.level, "EPI_Main_A");
+  assert.strictEqual(fx.partyCount, 1);
+  assert.strictEqual(fx.hero.mirrorStat, "cha");
+  assert.strictEqual(fx.hero.hasMinorChaBoon, true);
+  assert.strictEqual(fx.hero.equippedCount, 11);
+
+  const audit = core.auditSaveMemberAgainstBd({
+    stMap: { ...fx.hero.baseAbilities },
+    primaryKey: "cha",
+    asiBonus: 0,
+    featsStr: "4级警觉 → 10级凶蛮打手",
+    classHints: ["邪术师", "战士"],
+    buildName: "9级邪术师 / 3级战士",
+    hasHagPlanned: true,
+    plannedMirror: true,
+    plannedMirrorMinorCha: true,
+    savePermaAcquired: { hagHair: true, hagOwnerIsSelf: true, arajForSelf: true },
+    saveEquippedIds: fx.hero.equipped.map(e => e.stats),
+    saveMember: {
+      level: fx.hero.level,
+      classes: fx.hero.classes,
+      classSplits: fx.hero.classSplits,
+      hagHairStat: fx.hero.hagHairStat,
+      mirrorStat: fx.hero.mirrorStat,
+      hasMinorChaBoon: fx.hero.hasMinorChaBoon,
+      baseAbilities: fx.hero.baseAbilities,
+      saveFeats: fx.hero.saveFeats,
+      abilities: fx.hero.abilities
+    }
+  });
+  assert.strictEqual(audit.overall, "warn", `Expected only CON override warn for CHA 21 + CON 23, got: ${JSON.stringify(audit.issues)}`);
+  const chaCell = audit.cells.find(c => c.key === "cha");
+  assert.ok(chaCell && chaCell.saveVal === 21 && chaCell.status === "ok");
+  assert.ok(!audit.issues.some(i => i.code === "odd_stat"), "Should not raise odd_stat on CHA 21 when Patriar +1 CHA is active");
+  assert.ok(audit.issues.some(i => i.code === "un_dumped_base" && i.key === "con"), "Should flag CON 14 overridden by Amulet of Greater Health (CON 23)");
+});
+
 console.log(`FrontendLogic.test.js PASSED (${passed} tests).`);

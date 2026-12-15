@@ -15,6 +15,7 @@ public sealed class NewAgeData
     public Dictionary<string, int[]> BaseAbilitiesByEntityGuid { get; } = new(StringComparer.OrdinalIgnoreCase);
     public Dictionary<string, List<ClassSplitMeta>> ClassSplitsByEntityGuid { get; } = new(StringComparer.OrdinalIgnoreCase);
     public Dictionary<string, List<ChosenFeatMeta>> ChosenFeatsByEntityGuid { get; } = new(StringComparer.OrdinalIgnoreCase);
+    public Dictionary<string, List<string>> ScriptPassivesByEntityGuid { get; } = new(StringComparer.OrdinalIgnoreCase);
 }
 
 public static class LsmfReader
@@ -82,6 +83,7 @@ public static class LsmfReader
                 "game.progression.v3.LevelUpComponent",
                 "game.stats.v3.StatsComponent",
                 "game.stats.v0.ClassesComponent",
+                "game.passives.v0.ScriptPassivesComponent",
             };
 
             var compByName = new Dictionary<string, CompMeta>(StringComparer.Ordinal);
@@ -458,6 +460,33 @@ public static class LsmfReader
             {
                 if (entToGuid.TryGetValue(kv.Key, out string? g) && !string.IsNullOrEmpty(g))
                     result.BaseAbilitiesByEntityGuid[g] = kv.Value;
+            }
+
+            // Extract script passives (Mirror of Loss +2 Stat / +1 CHA boons, etc.) per EntityId
+            if (compByName.TryGetValue("game.passives.v0.ScriptPassivesComponent", out var spComp) &&
+                spComp.ElementSize >= 16 &&
+                compEntities.TryGetValue(spComp.Idx, out int[]? spOwners))
+            {
+                for (int k = 0; k < spComp.Count && k < spOwners.Length; k++)
+                {
+                    int ent = spOwners[k];
+                    if (!entToGuid.TryGetValue(ent, out string? g) || string.IsNullOrEmpty(g)) continue;
+                    int p = spComp.DataOff + k * spComp.ElementSize;
+                    if (p + 16 > b.Length) break;
+                    long startOff = BaseOffset + (long)BitConverter.ToUInt64(b, p);
+                    long endOff = BaseOffset + (long)BitConverter.ToUInt64(b, p + 8);
+                    if (startOff < BaseOffset || endOff <= startOff || endOff > b.Length || endOff - startOff > 16 * 128) continue;
+                    var list = new List<string>();
+                    for (long q = startOff; q + 16 <= endOff; q += 16)
+                    {
+                        long sOff = BaseOffset + (long)BitConverter.ToUInt64(b, (int)q);
+                        int sLen = BitConverter.ToInt32(b, (int)q + 8);
+                        if (sLen <= 0 || sLen > 128 || sOff < BaseOffset || sOff + sLen > b.Length) continue;
+                        string pname = Encoding.ASCII.GetString(b, (int)sOff, sLen).TrimEnd('\0');
+                        if (!string.IsNullOrEmpty(pname)) list.Add(pname);
+                    }
+                    if (list.Count > 0) result.ScriptPassivesByEntityGuid[g] = list.Distinct(StringComparer.Ordinal).ToList();
+                }
             }
 
             return result;

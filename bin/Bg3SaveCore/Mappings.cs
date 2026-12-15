@@ -151,6 +151,7 @@ public static class Mappings
         ["CTY_Main_A"] = "第三幕 · 博德之门下城区",
         ["IRN_Main_A"] = "第三幕 · 钢铁王座",
         ["END_Main"] = "终章 · 至上真神",
+        ["EPI_Main_A"] = "终章 · 后记营地",
     };
 
     public static readonly Dictionary<string, string> LevelEn = new(StringComparer.Ordinal)
@@ -163,6 +164,7 @@ public static class Mappings
         ["CTY_Main_A"] = "Act 3 · Lower City",
         ["IRN_Main_A"] = "Act 3 · Iron Throne",
         ["END_Main"] = "Epilogue · High Hall / Endgame",
+        ["EPI_Main_A"] = "Epilogue · Reunion Camp",
     };
 
     public static readonly Dictionary<string, string> SubregionZh = new(StringComparer.Ordinal)
@@ -402,6 +404,8 @@ public static class Mappings
         ("FOR_THAY_TOME_BUFF", "塞尔死灵之语", "Forbidden Knowledge"),
         ("LOW_SORCEROUSSUNDRIES_THARCHIATEABILITY", "萨奇亚特之活力 (+20临时生命)", "Tharchiate Vigour (+20 Temp HP)"),
         ("AWAKENED_BUFF", "觉醒 (夺心魔技能转附赠)", "Awakened (Illithid Bonus Action)"),
+        ("CRE_GITHINFIRMARY_AWAKENED", "觉醒 (夺心魔技能转附赠)", "Awakened (Illithid Bonus Action)"),
+        ("MOO_POTION_BLOODOPTION_ASTARION", "永恒活力药水 (力量+2)", "Potion of Everlasting Vigour (+2 STR)"),
         ("COL_GITHZERAI_MIND_TECHNIQUE", "吉斯泽莱精神屏障 (智豁优势)", "Githzerai Mind Barrier (INT Save Adv)"),
         ("WYR_CIRCUS_STATUEBLESS", "马戏团雕塑常驻祝福 (+1d4)", "Sweet Stone Features (Permanent Bless)"),
         ("LOW_STORMSHORETABERNACLE_GODBLESSED", "风暴海岸荣誉受膏 (全豁免+2)", "Anointed in Splendour (+2 All Saves)"),
@@ -436,5 +440,6 @@ public static class Mappings
         ["CTY_Main_A"] = 4,
         ["IRN_Main_A"] = 4,
         ["END_Main"] = 5,
+        ["EPI_Main_A"] = 5,
     };
 }

@@ -1027,7 +1027,7 @@ public static class SaveAnalyzer
                         state = "completed";
                         if (evidence.Count == 0) evidence.Add($"任务已完成 ({mq["title"]?.Value<string>()})");
                     }
-                    else
+                    else if (!(ms["ignoreGenericActive"]?.Value<bool>() ?? false))
                     {
                         state = "active";
                         evidence.Add($"进行中 ({mq["currentStep"]?.Value<string>()})");
@@ -1262,11 +1262,47 @@ public static class SaveAnalyzer
                     break;
                 }
             }
+            string mirrorStat = "";
+            bool hasMinorChaBoon = false;
+            if (!string.IsNullOrEmpty(pmGuid) &&
+                newAgeData?.ScriptPassivesByEntityGuid.TryGetValue(pmGuid, out var scriptPassives) == true)
+            {
+                foreach (var sp in scriptPassives)
+                {
+                    if (sp == "LOW_SharGrotto_Mirror_MinorCharismaBoon_Passive")
+                    {
+                        hasMinorChaBoon = true;
+                        permaHit.Add("贵族记忆 (魅力+1)");
+                        permaHitEn.Add("Patriar's Memory (+1 CHA)");
+                    }
+                    else if (sp.StartsWith("LOW_SharGrotto_Mirror_", StringComparison.Ordinal) && sp.EndsWith("Boon_Passive", StringComparison.Ordinal))
+                    {
+                        var (mKey, mZh, mEn) = sp switch
+                        {
+                            "LOW_SharGrotto_Mirror_StrengthBoon_Passive" => ("str", "力量+2", "+2 STR"),
+                            "LOW_SharGrotto_Mirror_DexterityBoon_Passive" => ("dex", "敏捷+2", "+2 DEX"),
+                            "LOW_SharGrotto_Mirror_ConstitutionBoon_Passive" => ("con", "体质+2", "+2 CON"),
+                            "LOW_SharGrotto_Mirror_IntelligenceBoon_Passive" => ("int", "智力+2", "+2 INT"),
+                            "LOW_SharGrotto_Mirror_WisdomBoon_Passive" => ("wis", "感知+2", "+2 WIS"),
+                            "LOW_SharGrotto_Mirror_CharismaBoon_Passive" => ("cha", "魅力+2", "+2 CHA"),
+                            _ => ("", "", ""),
+                        };
+                        if (!string.IsNullOrEmpty(mKey))
+                        {
+                            mirrorStat = mKey;
+                            permaHit.Add($"失落之镜 ({mZh})");
+                            permaHitEn.Add($"Mirror of Loss ({mEn})");
+                        }
+                    }
+                }
+            }
             bool hasBoooal = stSet.Contains("BOOOAL_BENEDICTION");
             bool isWhiteShadowheart = string.Equals(pm["origin"]?.Value<string>(), "Shadowheart", StringComparison.OrdinalIgnoreCase) &&
                                       isShadowheartEnemyOfShar;
 
             pm["hagHairStat"] = hagHairStat;
+            pm["mirrorStat"] = mirrorStat;
+            pm["hasMinorChaBoon"] = hasMinorChaBoon;
             pm["hasBoooal"] = hasBoooal;
             pm["isWhiteShadowheart"] = isWhiteShadowheart;
             pm["permaStatuses"] = new JArray(permaHit.Distinct(StringComparer.Ordinal));
@@ -1322,6 +1358,39 @@ public static class SaveAnalyzer
                     ep.Obj["ownerIndexes"] = new JArray(distinctIndexes);
                     ep.Obj["evidence"] = new JArray(evNew);
                     var updated = (ep.Id, ep.Name, true, evNew, ep.Obj);
+                    evalPerma[i] = updated;
+                    permaById[ep.Id] = updated;
+                }
+            }
+            if (ep.Id == "mirror_of_loss")
+            {
+                var mirrorNames = new List<string>();
+                var mirrorIndexes = new List<int>();
+                var mirrorDetails = new List<string>();
+                for (int pi = 0; pi < partyList.Count; pi++)
+                {
+                    string mSt = partyList[pi]["mirrorStat"]?.Value<string>() ?? "";
+                    bool mMinor = partyList[pi]["hasMinorChaBoon"]?.Value<bool>() ?? false;
+                    if (!string.IsNullOrEmpty(mSt) || mMinor)
+                    {
+                        string pNm = partyList[pi]["name"]!.Value<string>()!;
+                        mirrorNames.Add(pNm);
+                        mirrorIndexes.Add(pi);
+                        var parts = new List<string>();
+                        if (!string.IsNullOrEmpty(mSt)) parts.Add($"+2{mSt.ToUpperInvariant()}");
+                        if (mMinor) parts.Add("+1CHA");
+                        mirrorDetails.Add($"{pNm}({string.Join("/", parts)})");
+                    }
+                }
+                if (mirrorNames.Count > 0)
+                {
+                    var evNew = evalPerma[i].Evidence.Concat(["失落之镜:" + string.Join(",", mirrorDetails)])
+                        .Distinct(StringComparer.Ordinal).ToList();
+                    evalPerma[i].Obj["acquired"] = true;
+                    evalPerma[i].Obj["owners"] = new JArray(mirrorNames.Distinct(StringComparer.Ordinal));
+                    evalPerma[i].Obj["ownerIndexes"] = new JArray(mirrorIndexes.Distinct());
+                    evalPerma[i].Obj["evidence"] = new JArray(evNew);
+                    var updated = (evalPerma[i].Id, evalPerma[i].Name, true, evNew, evalPerma[i].Obj);
                     evalPerma[i] = updated;
                     permaById[ep.Id] = updated;
                 }
@@ -1564,7 +1633,7 @@ public static class SaveAnalyzer
 
         var parsed = new JObject
         {
-            ["schemaVersion"] = 28,
+            ["schemaVersion"] = 29,
             ["hasEquippedDetection"] = hasEquippedDetection,
             ["cacheKey"] = cacheKey,
             ["saveName"] = saveName,

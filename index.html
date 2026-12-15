@@ -39,18 +39,18 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=3.2.0"></script>
-  <script src="data/guide_checklist.js?v=3.2.0"></script>
-  <script src="data/builds_db.js?v=3.2.0"></script>
-  <script src="data/quest_guides.js?v=3.2.0"></script>
-  <script src="data/achievements.js?v=3.2.0"></script>
-  <script src="data/maps_meta.js?v=3.2.0"></script>
-  <script src="data/story_romance.js?v=3.2.0"></script>
-  <script src="data/i18n_en.js?v=3.2.0"></script>
-  <script src="data/mechanics_db.js?v=3.2.0"></script>
-  <script src="data/workbench_core.js?v=3.2.0"></script>
-  <script src="data/version.js?v=3.2.0"></script>
-  <script src="data/demo_snapshot.js?v=3.2.0"></script>
+  <script src="data/catalog.js?v=3.3.0"></script>
+  <script src="data/guide_checklist.js?v=3.3.0"></script>
+  <script src="data/builds_db.js?v=3.3.0"></script>
+  <script src="data/quest_guides.js?v=3.3.0"></script>
+  <script src="data/achievements.js?v=3.3.0"></script>
+  <script src="data/maps_meta.js?v=3.3.0"></script>
+  <script src="data/story_romance.js?v=3.3.0"></script>
+  <script src="data/i18n_en.js?v=3.3.0"></script>
+  <script src="data/mechanics_db.js?v=3.3.0"></script>
+  <script src="data/workbench_core.js?v=3.3.0"></script>
+  <script src="data/version.js?v=3.3.0"></script>
+  <script src="data/demo_snapshot.js?v=3.3.0"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -65,7 +65,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="vendor/workbench.css?v=3.2.0" />
+  <link rel="stylesheet" href="vendor/workbench.css?v=3.3.0" />
 </head>
 <body translate="no" class="notranslate">
 <div id="app" v-cloak translate="no" class="notranslate"></div>
@@ -2332,14 +2332,17 @@
               </button>
             </div>
           </n-alert>
+          <n-alert v-else-if="loadoutSummary.assigned === 0 && loadoutSummary.savePreviewed > 0" type="info" size="small" :show-icon="false" style="margin-top:4px;">
+            {{ t('bdSavePreviewBanner', '当前按存档实穿展示（{pCount} 人出战 · 已识别 {previewed} / {total} 槽位在身装备）：可在卡片内点「✨ 匹配推荐攻略」对照配装，或点「↩ 转为自定义 BD」记录当前方案。', { pCount: loadoutSummary.partyCount, previewed: loadoutSummary.savePreviewed, total: loadoutSummary.totalSlots }) }}
+          </n-alert>
           <n-alert v-else type="success" size="small" :show-icon="false" style="margin-top:4px;">
-            {{ t('bdHealthyBannerDynamic', '✓ 当前 {pCount} 人配装方案无唯一装备撞车冲突（已分配 {assigned} / {total} 槽位 · 存档/手动已拥有 {owned} 件 · 待收集 {missing} 件）。', { pCount: loadoutParty.length, assigned: loadoutSummary.assigned, total: loadoutSummary.totalSlots, owned: loadoutSummary.owned, missing: loadoutSummary.missingUnique }) }}
+            {{ t('bdHealthyBannerDynamic', '✓ 当前 {pCount} 人配装方案无唯一装备撞车冲突（已分配 {assigned} / {total} 槽位 · 存档/手动已拥有 {owned} 件 · 待收集 {missing} 件）。', { pCount: loadoutSummary.partyCount, assigned: loadoutSummary.assigned, total: loadoutSummary.totalSlots, owned: loadoutSummary.owned, missing: loadoutSummary.missingUnique }) }}
           </n-alert>
         </n-card>
 
-        <!-- 4 Independent Character Cards -->
+        <!-- Active / Visible Party Cards -->
         <div class="bd-party-grid">
-          <div v-for="(member, mIdx) in loadoutParty" :key="mIdx">
+          <div v-for="{ member, mIdx } in visibleLoadoutEntries" :key="mIdx">
             <n-card size="small" style="height:100%;background:var(--bg-card);">
               <template #header>
                 <div class="bd-member-hd" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -2473,6 +2476,51 @@
                   <span v-for="sk in getMemberDisplaySpec(mIdx).skills.slice(0, 4)" :key="sk" class="ui-pill ui-pill-slot" style="font-size:10px;padding:0 5px;">{{ LQuickSkill(sk) }}</span>
                 </div>
               </template>
+              <div
+                v-else-if="getMemberSaveComparison(mIdx)"
+                style="display:flex;flex-direction:column;gap:5px;padding:7px 9px;margin-bottom:8px;border-radius:6px;background:var(--bg-inset);border:1px solid var(--bd-soft);font-size:11px;"
+              >
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                  <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                    <span class="ui-pill ui-pill-info" style="font-size:10.5px;font-weight:700;">{{ t('bdSaveLiveBadge', '存档实况') }}</span>
+                    <span style="color:var(--tx-title);font-weight:700;">
+                      Lv{{ getMemberSaveComparison(mIdx).level }} {{ getMemberSaveComparison(mIdx).classText }}
+                    </span>
+                    <span v-for="sb in getMemberSaveComparison(mIdx).statusBadges" :key="sb" class="ui-pill ui-pill-slot" style="font-size:10px;padding:0 5px;">
+                      {{ sb }}
+                    </span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
+                    <button
+                      type="button"
+                      class="bd-swap-btn"
+                      :title="t('bdAutoMatchSingleTip', '按此角色当前的存档职业与属性匹配 1 套攻略模板用于对照')"
+                      @click="autoMatchSingleMember(mIdx)"
+                    >{{ t('bdAutoMatchSingleBtn', '✨ 匹配攻略') }}</button>
+                    <button
+                      type="button"
+                      class="bd-swap-btn"
+                      :title="t('bdAdoptSaveTip', '按当前存档的职业、实际基础属性与灵药反写此成员 BD（之后按你的真实路线查漏）')"
+                      @click="adoptSaveToMemberCustom(mIdx)"
+                    >{{ t('bdAdoptSaveDirectBtn', '↩ 转为自定义 BD') }}</button>
+                  </div>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;">
+                  <span
+                    v-for="sc in getMemberSaveComparison(mIdx).liveCells"
+                    :key="sc.key"
+                    :title="sc.hint"
+                    style="display:inline-flex;align-items:center;gap:2px;padding:1px 6px;border-radius:4px;font-size:10.5px;border:1px solid var(--bd-soft);cursor:help;"
+                    :style="sc.isBoosted ? 'background:rgba(96,165,250,0.12);border-color:rgba(96,165,250,0.4);color:var(--tx-title);font-weight:600;' : 'background:rgba(255,255,255,0.03);color:var(--tx-sub);'"
+                  >
+                    {{ sc.lbl }}{{ sc.val }}{{ sc.isBoosted ? '*' : '' }}
+                  </span>
+                </div>
+                <div v-if="getMemberSaveComparison(mIdx).baseLineText || getMemberSaveComparison(mIdx).saveFeatsSummary" style="display:flex;flex-wrap:wrap;gap:6px;color:var(--tx-muted);line-height:1.45;">
+                  <span v-if="getMemberSaveComparison(mIdx).baseLineText">{{ getMemberSaveComparison(mIdx).baseLineText }}</span>
+                  <span v-if="getMemberSaveComparison(mIdx).saveFeatsSummary">{{ getMemberSaveComparison(mIdx).saveFeatsSummary }}</span>
+                </div>
+              </div>
 
               <!-- Per-Act Custom / Override Utility Bar -->
               <div
@@ -2484,11 +2532,22 @@
                   <span v-if="isStageCustomized(member, loadoutStage)" style="color:var(--tx-gold);font-weight:600;">
                     {{ t('bdStageTunedTag', '本幕已手动微调') }}
                   </span>
+                  <span v-else-if="!member.buildId && getVisibleMemberSlots(member).filter(s => member.slots && member.slots[s.key]).length === 0 && getMemberSaveEquippedCount(member, mIdx) > 0" style="color:var(--tx-sub);">
+                    {{ t('bdStagePreviewHint', '已直显存档实穿 {n} 件（点行可查详情或重选）', { n: getMemberSaveEquippedCount(member, mIdx) }) }}
+                  </span>
                   <span v-else style="color:var(--tx-muted);">
                     {{ t('bdStageCustomHint', '按幕独立配装（{n}/{tot} 槽）', { n: getVisibleMemberSlots(member).filter(s => member.slots && member.slots[s.key]).length, tot: getVisibleMemberSlots(member).length }) }}
                   </span>
                 </div>
                 <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                  <button
+                    v-if="!member.buildId && getVisibleMemberSlots(member).filter(s => member.slots && member.slots[s.key]).length === 0 && getMemberSaveEquippedCount(member, mIdx) > 0"
+                    type="button"
+                    class="bd-swap-btn"
+                    @click="syncMemberEquippedToLoadout(mIdx, false)"
+                  >
+                    {{ t('bdLockEquippedBtn', '锁定实穿为当前配装') }}
+                  </button>
                   <button
                     v-if="!getBuildById(member.buildId) && getInheritSourceStage(member, loadoutStage)"
                     type="button"
@@ -2521,22 +2580,22 @@
                 <div style="font-size:11.5px;font-weight:600;color:var(--tx-sub);">{{ LSlot(sl.label) }}</div>
                 <div
                   class="mini-icon-box"
-                  :class="member.slots[sl.key] ? ('rarity-box-' + (getSlotDisplayItem(member.slots[sl.key], mIdx)?.rarity || 'Common')) : 'empty'"
-                  :title="member.slots[sl.key] ? t('bdSlotClickDetail', '点击查看装备详情：{name}', { name: LItemName(getSlotDisplayItem(member.slots[sl.key], mIdx)) || member.slots[sl.key] }) : t('bdSlotClickPick', '点击右侧挑选装备')"
-                  @click="member.slots[sl.key] ? openItemDetail(member.slots[sl.key], getSlotDisplayItem(member.slots[sl.key], mIdx)) : openSlotPicker(mIdx, sl)"
+                  :class="member.slots[sl.key] ? ('rarity-box-' + (getSlotDisplayItem(member.slots[sl.key], mIdx)?.rarity || 'Common')) : (getSlotSavePreviewItem(mIdx, sl.key) ? ('rarity-box-' + (getSlotSavePreviewItem(mIdx, sl.key)?.rarity || 'Common')) : 'empty')"
+                  :title="member.slots[sl.key] ? t('bdSlotClickDetail', '点击查看装备详情：{name}', { name: LItemName(getSlotDisplayItem(member.slots[sl.key], mIdx)) || member.slots[sl.key] }) : (getSlotSavePreviewItem(mIdx, sl.key) ? t('bdSlotClickDetail', '点击查看装备详情：{name}', { name: LItemName(getSlotSavePreviewItem(mIdx, sl.key)) }) : t('bdSlotClickPick', '点击右侧挑选装备'))"
+                  @click="member.slots[sl.key] ? openItemDetail(member.slots[sl.key], getSlotDisplayItem(member.slots[sl.key], mIdx)) : (getSlotSavePreviewItem(mIdx, sl.key) ? openItemDetail(getSlotSavePreviewItem(mIdx, sl.key).id, getSlotSavePreviewItem(mIdx, sl.key)) : openSlotPicker(mIdx, sl))"
                 >
                   <span
-                    v-if="member.slots[sl.key] && getSlotDisplayItem(member.slots[sl.key], mIdx)?.spr"
+                    v-if="(member.slots[sl.key] && getSlotDisplayItem(member.slots[sl.key], mIdx)?.spr) || (!member.slots[sl.key] && getSlotSavePreviewItem(mIdx, sl.key)?.spr)"
                     class="mini-icon-img"
-                    :style="getIconStyle(getSlotDisplayItem(member.slots[sl.key], mIdx), 24)"
+                    :style="getIconStyle(member.slots[sl.key] ? getSlotDisplayItem(member.slots[sl.key], mIdx) : getSlotSavePreviewItem(mIdx, sl.key), 24)"
                   ></span>
-                  <span v-else style="font-size:10px;color:var(--tx-sub);">{{ member.slots[sl.key] ? (getSlotDisplayItem(member.slots[sl.key], mIdx)?.gearKind === 'spell' ? '✦' : '❖') : '·' }}</span>
+                  <span v-else style="font-size:10px;color:var(--tx-sub);">{{ (member.slots[sl.key] || getSlotSavePreviewItem(mIdx, sl.key)) ? ((member.slots[sl.key] ? getSlotDisplayItem(member.slots[sl.key], mIdx)?.gearKind : getSlotSavePreviewItem(mIdx, sl.key)?.gearKind) === 'spell' ? '✦' : '❖') : '·' }}</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:5px;min-width:0;">
                   <button
                     type="button"
                     class="bd-slot-pick"
-                    :title="member.slots[sl.key] ? (LItemMeta(getSlotDisplayItem(member.slots[sl.key], mIdx)).effect || '') : (saveEquippedItemForSlot(mIdx, sl.key) ? t('bdSlotSaveWearingHint', '存档当前实穿：{name}', { name: getPartyEquipName(saveEquippedItemForSlot(mIdx, sl.key)) }) : t('bdSlotClickPick', '点击搜索并挑选装备'))"
+                    :title="member.slots[sl.key] ? (LItemMeta(getSlotDisplayItem(member.slots[sl.key], mIdx)).effect || '') : (getSlotSavePreviewItem(mIdx, sl.key) ? (LItemMeta(getSlotSavePreviewItem(mIdx, sl.key)).effect || t('bdSlotSaveWearingHint', '存档当前实穿：{name}', { name: LItemName(getSlotSavePreviewItem(mIdx, sl.key)) })) : t('bdSlotClickPick', '点击搜索并挑选装备'))"
                     @click="openSlotPicker(mIdx, sl)"
                   >
                     <span v-if="member.slots[sl.key]" class="bd-slot-name" :class="'rarity-' + (getSlotDisplayItem(member.slots[sl.key], mIdx)?.rarity || 'Common')">
@@ -2544,8 +2603,10 @@
                       <span v-if="getSlotDisplayItem(member.slots[sl.key], mIdx)?._isModFallback" class="bd-slot-act-tag" style="font-size:10px;font-weight:600;color:var(--tx-muted);margin-left:3px;">· MOD</span>
                       <span v-else class="bd-slot-act-tag" style="font-size:10.5px;font-weight:400;color:var(--tx-muted);margin-left:3px;">· {{ LAct(getSlotDisplayItem(member.slots[sl.key], mIdx)?.act || '') }}</span>
                     </span>
-                    <span v-else-if="saveEquippedItemForSlot(mIdx, sl.key)" class="bd-slot-name" style="color:var(--tx-sub);font-weight:400;">
-                      {{ t('bdSlotSaveWearingHint', '存档实穿：{name}', { name: getPartyEquipName(saveEquippedItemForSlot(mIdx, sl.key)) }) }}
+                    <span v-else-if="getSlotSavePreviewItem(mIdx, sl.key)" class="bd-slot-name" :class="'rarity-' + (getSlotSavePreviewItem(mIdx, sl.key)?.rarity || 'Common')">
+                      <span style="opacity:0.68;font-weight:500;">{{ t('bdSlotSaveShortPrefix', '实穿 · ') }}</span>{{ LItemName(getSlotSavePreviewItem(mIdx, sl.key)) }}
+                      <span v-if="getSlotSavePreviewItem(mIdx, sl.key)?._isModFallback" class="bd-slot-act-tag" style="font-size:10px;font-weight:600;color:var(--tx-muted);margin-left:3px;">· MOD</span>
+                      <span v-else class="bd-slot-act-tag" style="font-size:10.5px;font-weight:400;color:var(--tx-muted);margin-left:3px;">· {{ LAct(getSlotSavePreviewItem(mIdx, sl.key)?.act || '') }}</span>
                     </span>
                     <span v-else class="bd-slot-name" style="color:var(--tx-dim);font-weight:400;">{{ t('bdSlotPickPrefix', '点击挑选 {slot}...', { slot: LSlot(sl.label) }) }}</span>
                     <span class="bd-slot-chevron">▾</span>
@@ -2570,6 +2631,7 @@
                   <span v-else-if="member.slots[sl.key] && loadoutItemStatus(member.slots[sl.key], mIdx).wearing" class="ui-pill ui-pill-done" :title="t('bdSlotWearingTip', '该角色在当前存档中正穿戴此装备')">{{ t('bdSlotWearingPill', '已穿') }}</span>
                   <span v-else-if="member.slots[sl.key] && loadoutItemStatus(member.slots[sl.key], mIdx).owned" class="ui-pill ui-pill-done" :title="t('bdSlotInBagTip', '背包或旅人箱中已拥有，可在游戏里换上')">{{ t('bdSlotOwnedPill', '已有') }}</span>
                   <span v-else-if="member.slots[sl.key]" class="ui-pill ui-pill-miss">{{ t('bdSlotMissPill', '未拿') }}</span>
+                  <span v-else-if="getSlotSavePreviewItem(mIdx, sl.key)" class="ui-pill ui-pill-done" :title="t('bdSlotWearingTip', '该角色在当前存档中正穿戴此装备')">{{ t('bdSlotWearingPill', '已穿') }}</span>
                 </div>
               </div>
               <div v-if="getMemberHiddenSlotHint(member)" class="bd-slot-hidden-note">
@@ -2578,6 +2640,20 @@
               </div>
             </n-card>
           </div>
+        </div>
+        <div
+          v-if="hiddenBenchSlotCount > 0 || (bdShowEmptyBenchSlots && currentSave && playableParty.length > 0 && playableParty.length < loadoutParty.length)"
+          style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:8px 12px;margin:-4px 0 12px;border-radius:8px;border:1px dashed var(--bd-soft);background:var(--bg-inset);font-size:12px;color:var(--tx-muted);"
+        >
+          <span v-if="hiddenBenchSlotCount > 0">
+            {{ t('bdBenchHiddenHint', '当前存档仅 {pCount} 人出战，已自动折叠 {hidden} 个空余队友配装位（点击上方快捷组队或右侧按钮随时展开）', { pCount: playableParty.length, hidden: hiddenBenchSlotCount }) }}
+          </span>
+          <span v-else>
+            {{ t('bdBenchExpandedHint', '已展开全部 {total} 个配装位（当前存档 {pCount} 人出战）', { total: loadoutParty.length, pCount: playableParty.length }) }}
+          </span>
+          <n-button size="tiny" secondary @click="bdShowEmptyBenchSlots = !bdShowEmptyBenchSlots">
+            {{ bdShowEmptyBenchSlots ? t('bdHideEmptyBenchBtn', '收起空余配装位 ▲') : t('bdShowEmptyBenchBtn', '+ 展开空余配装位 ({hidden})', { hidden: hiddenBenchSlotCount }) }}
+          </n-button>
         </div>
 
         <!-- Permanent Bonus Allocation Advisor (Interactive & Linked to Stat Calculation) -->
@@ -4019,10 +4095,10 @@
                 :style="c.status === 'bad' ? 'border-color:rgba(248,113,113,0.6);background:rgba(248,113,113,0.12);' : (c.status === 'warn' ? 'border-color:rgba(245,158,11,0.55);background:rgba(245,158,11,0.1);' : '')"
               >
                 <div style="font-weight:700;color:var(--tx-title);">{{ c.lbl }}</div>
-                <div v-if="c.baseActual !== null && c.baseActual !== undefined && c.baseActual !== c.saveVal" style="color:var(--tx-muted);font-size:10px;">{{ t('bdAuditBaseLbl', '裸') }} {{ c.baseActual }}</div>
-                <div style="color:var(--tx-muted);">{{ t('bdAuditExpLbl', '期') }} {{ c.expectedAtSave }}</div>
+                <div v-if="c.baseActual !== null && c.baseActual !== undefined && c.baseActual !== c.saveVal" style="color:var(--tx-muted);font-size:10px;">{{ t('bdAuditBaseLbl', '开卡') }} {{ c.baseActual }}</div>
+                <div style="color:var(--tx-muted);">{{ t('bdAuditExpLbl', '攻略') }} {{ c.expectedAtSave }}</div>
                 <div :style="c.status === 'bad' ? 'color:var(--tx-red);font-weight:700;' : (c.status === 'warn' ? 'color:#f59e0b;font-weight:700;' : 'color:var(--tx-green);font-weight:700;')">
-                  {{ t('bdAuditRealLbl', '实') }} {{ c.saveVal }}{{ c.isLocked ? '*' : '' }}
+                  {{ t('bdAuditRealLbl', '当前') }} {{ c.saveVal }}{{ c.isLocked ? '*' : '' }}
                 </div>
               </div>
             </div>
@@ -5605,7 +5681,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "3.2.0";
+  const APP_FALLBACK_VERSION = "3.3.0";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -5777,7 +5853,7 @@
   }
 
   const ICON_PX = 46;
-  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.2.0" };
+  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.3.0" };
   function getIconStyleGlobal(it, sizePx = ICON_PX) {
     if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
     const cols = SPRITE_META.cols || 24;
@@ -5786,7 +5862,7 @@
     const r = it.spr[1] || 0;
     const px = sizePx || ICON_PX;
     return {
-      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.2.0'}")`,
+      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.3.0'}")`,
       backgroundSize: `${cols * px}px ${rows * px}px`,
       backgroundPosition: `${-c * px}px ${-r * px}px`
     };
@@ -7471,6 +7547,7 @@
       let activeLoadoutStageRef = loadoutStage.value;
       const bdSheetOpen = reactive({ 0: false, 1: false, 2: false, 3: false });
       const tierGuideOpen = ref(false);
+      const bdShowEmptyBenchSlots = ref(false);
       const savedPermaPlan = loadJsonLS(LS_PERMA_PLAN_KEY, null);
       const permaCalcMode = ref((savedPermaPlan && ["linked", "none", "full"].includes(savedPermaPlan.mode)) ? savedPermaPlan.mode : "linked");
       const permaPlan = reactive({
@@ -10595,6 +10672,27 @@
         return (eq && eq.itemsBySlot && eq.itemsBySlot[slotKey]) ? eq.itemsBySlot[slotKey] : null;
       }
 
+      function getSlotSavePreviewItem(mIdx, slotKey) {
+        const raw = saveEquippedItemForSlot(mIdx, slotKey);
+        if (!raw || !raw.stats) return null;
+        return getSlotDisplayItem(raw.stats, mIdx) || {
+          id: raw.stats,
+          zh: getPartyEquipName(raw),
+          en: getPartyEquipName(raw),
+          rarity: raw.rarity || "Common",
+          slot: raw.equipSlot || "",
+          act: currentSaveActLabel.value || "第一幕",
+          spr: getFallbackSprByItem(raw),
+          stats: raw.stats,
+          _isModFallback: true
+        };
+      }
+
+      function getMemberSaveEquippedCount(member, mIdx) {
+        if (!member) return 0;
+        return getVisibleMemberSlots(member).filter(sl => !!saveEquippedItemForSlot(mIdx, sl.key)).length;
+      }
+
       const loadoutUsageMap = computed(() => {
         const usage = new Map();
         loadoutParty.forEach((m, mIdx) => {
@@ -10710,15 +10808,33 @@
 
       const loadoutConflictIds = computed(() => new Set(loadoutConflicts.value.map(c => c.id)));
 
+      function isMemberCardVisible(m, mIdx) {
+        if (bdShowEmptyBenchSlots.value) return true;
+        const sv = currentSave.value;
+        const p = playableParty.value;
+        if (!sv || p.length === 0) return true;
+        if (mIdx < p.length) return true;
+        return !!(m && (m.buildId || m.custom || (m.slots && Object.keys(m.slots).length > 0)));
+      }
+
+      const visibleLoadoutEntries = computed(() =>
+        loadoutParty.map((member, mIdx) => ({ member, mIdx })).filter(x => isMemberCardVisible(x.member, x.mIdx))
+      );
+
+      const hiddenBenchSlotCount = computed(() => Math.max(0, loadoutParty.length - visibleLoadoutEntries.value.length));
+
       const loadoutSummary = computed(() => {
-        let assigned = 0, owned = 0, totalSlots = 0;
+        let assigned = 0, owned = 0, totalSlots = 0, savePreviewed = 0;
         const missingSet = new Set();
-        loadoutParty.forEach(m => {
+        visibleLoadoutEntries.value.forEach(({ member: m, mIdx }) => {
           const vis = getVisibleMemberSlots(m);
           totalSlots += vis.length;
           vis.forEach(sl => {
             const itemId = m.slots && m.slots[sl.key];
-            if (!itemId) return;
+            if (!itemId) {
+              if (saveEquippedItemForSlot(mIdx, sl.key)) savePreviewed++;
+              return;
+            }
             assigned++;
             const c = plannerById.value.get(itemId);
             if (c && c.gearKind === "spell") {
@@ -10730,7 +10846,7 @@
             }
           });
         });
-        return { assigned, owned, totalSlots, missingUnique: missingSet.size };
+        return { assigned, owned, totalSlots, missingUnique: missingSet.size, savePreviewed, partyCount: visibleLoadoutEntries.value.length };
       });
 
       function isLoadoutSlotConflicted(itemId) {
@@ -11393,6 +11509,45 @@
         message.success(t("toastPresetApplied", `已一键套用「${ltp.name}」(${loadoutStage.value} · 已自动避开冲突)`, { preset: ltp.name, stage: loadoutStage.value }));
       }
 
+      function syncMemberEquippedToLoadout(mIdx, silent) {
+        const sv = currentSave.value;
+        const p = playableParty.value;
+        const pm = p[mIdx];
+        if (!sv || !pm) {
+          if (!silent) message.warning(t("toastSyncEquipNeedSave", "请先加载存档后再同步实穿装备"));
+          return 0;
+        }
+        if (!sv.hasEquippedDetection) {
+          if (!silent) message.warning(t("toastSyncEquipUnsupported", "当前存档解析结果不含实穿槽位数据，请重新解析存档"));
+          return 0;
+        }
+        ensureLoadoutSize(Math.max(4, p.length), p);
+        const found = saveEquippedByMemberMap.value[mIdx] && saveEquippedByMemberMap.value[mIdx].bySlot;
+        loadoutParty[mIdx].name = pm.name;
+        if (!found) {
+          if (!silent) message.info(t("toastSyncEquipSame", `当前 ${p.length} 名队员沙盘装备已与存档实穿一致`, { n: p.length }));
+          return 0;
+        }
+        let syncedCount = 0;
+        const next = { ...(loadoutParty[mIdx].slots || {}) };
+        Object.entries(found).forEach(([slotKey, itemId]) => {
+          if (!itemId) return;
+          if (next[slotKey] !== itemId) syncedCount++;
+          next[slotKey] = itemId;
+        });
+        loadoutParty[mIdx].slots = sanitizeSlotsMap(next);
+        syncMemberActiveStage(loadoutParty[mIdx], true);
+        if (!silent) {
+          persistLoadout();
+          if (syncedCount > 0) {
+            message.success(t("toastSyncEquipOk", `已从存档同步 ${syncedCount} 个实穿装备槽位至 BD 沙盘`, { n: syncedCount }));
+          } else {
+            message.info(t("toastSyncEquipSame", `当前 ${p.length} 名队员沙盘装备已与存档实穿一致`, { n: p.length }));
+          }
+        }
+        return syncedCount;
+      }
+
       function syncEquippedFromSaveToLoadout() {
         const sv = currentSave.value;
         const p = playableParty.value;
@@ -11405,21 +11560,9 @@
           return;
         }
         ensureLoadoutSize(p.length, p);
-        const eqMap = saveEquippedByMemberMap.value;
         let syncedCount = 0;
         for (let i = 0; i < p.length; i++) {
-          const pm = p[i];
-          const found = eqMap[i] && eqMap[i].bySlot;
-          loadoutParty[i].name = pm.name;
-          if (!found) continue;
-          const next = { ...(loadoutParty[i].slots || {}) };
-          Object.entries(found).forEach(([slotKey, itemId]) => {
-            if (!itemId) return;
-            if (next[slotKey] !== itemId) syncedCount++;
-            next[slotKey] = itemId;
-          });
-          loadoutParty[i].slots = sanitizeSlotsMap(next);
-          syncMemberActiveStage(loadoutParty[i], true);
+          syncedCount += syncMemberEquippedToLoadout(i, true);
         }
         persistLoadout();
         if (syncedCount > 0) {
@@ -11435,11 +11578,11 @@
         const lvl = sv.level || "";
         if (lvl === "CRE_Main_A") rank = Math.max(rank, 2);
         else if (lvl === "SCL_Main_A") rank = Math.max(rank, 3);
-        else if (["BGO_Main_A", "CTY_Main_A", "IRN_Main_A", "END_Main"].includes(lvl)) rank = Math.max(rank, 4);
+        else if (["BGO_Main_A", "CTY_Main_A", "IRN_Main_A", "END_Main", "EPI_Main_A"].includes(lvl)) rank = Math.max(rank, 4);
         const wps = Array.isArray(sv.waypoints) ? sv.waypoints : [];
         if (wps.some(w => /(?:^|_)CRE_/.test(w))) rank = Math.max(rank, 2);
         if (wps.some(w => /(?:^|_)SCL_/.test(w))) rank = Math.max(rank, 3);
-        if (wps.some(w => /(?:^|_)(?:BGO|CTY|IRN|END)_/.test(w))) rank = Math.max(rank, 4);
+        if (wps.some(w => /(?:^|_)(?:BGO|CTY|IRN|END|EPI)_/.test(w))) rank = Math.max(rank, 4);
         const pList = Array.isArray(party) ? party : [];
         if (pList.length > 0) {
           const avgLv = pList.reduce((acc, x) => acc + (Number(x.level) || 1), 0) / pList.length;
@@ -11448,6 +11591,84 @@
           else if (avgLv >= 5) rank = Math.max(rank, 2);
         }
         return rank >= 4 ? "Act 3" : (rank === 3 ? "Act 2" : (rank === 2 ? "Act 1.5" : "Act 1"));
+      }
+
+      function findBestBuildForMember(pm, mIdx, pickedBuilds) {
+        if (!pm) return null;
+        const allBuilds = buildsDb.builds || [];
+        const clsTxt = String(pm.classes || "");
+        const ab = pm.abilities || {};
+        const eq = saveEquippedByMemberMap.value[mIdx];
+        const eqMain = eq && eq.bySlot ? eq.bySlot.main : "";
+        const eqRanged = eq && eq.bySlot ? eq.bySlot.ranged : "";
+        const hasStrElixir = !!(pm.elixir && /巨人|Giant/i.test(pm.elixir));
+        const hasTwoHandedMelee = !!(eqMain && isTwoHandedItem(eqMain));
+        let best = null, bestScore = -1;
+        allBuilds.forEach(b => {
+          let sc = 0;
+          (b.classHints || []).forEach((h, hIdx) => {
+            if (clsTxt.includes(h)) sc += (hIdx === 0 ? 10 : 6);
+          });
+          (b.subHints || []).forEach(sh => {
+            if (clsTxt.includes(sh)) sc += 8;
+          });
+          const bPrim = b.permCalc && b.permCalc.primaryStat;
+          if (!hasStrElixir && Number.isFinite(ab.str) && Number.isFinite(ab.dex)) {
+            if (bPrim === "力量" && ab.str >= 15 && ab.dex <= 14) sc += 6;
+            if (bPrim === "敏捷" && ab.dex >= 16 && ab.str <= 14) sc += 5;
+            if (bPrim === "敏捷" && ab.str >= 16 && ab.dex <= 14) sc -= 6;
+            if (bPrim === "力量" && ab.dex >= 16 && ab.str <= 12) sc -= 6;
+          }
+          if (hasTwoHandedMelee) {
+            if (b.category === "物理远程") sc -= 5;
+            else if (b.category === "前排爆发") sc += 4;
+          }
+          if (eqRanged === "MAG_StrongString_Longbow" && b.category === "物理远程") sc += 4;
+          if (b.tier === "T0") sc += 3;
+          else if (b.tier === "T1") sc += 1;
+          if (pickedBuilds && pickedBuilds.has(b.id)) sc -= 10;
+          if (sc > bestScore) { bestScore = sc; best = b; }
+        });
+        return best;
+      }
+
+      function autoMatchSingleMember(mIdx) {
+        const p = playableParty.value;
+        const pm = p[mIdx];
+        if (!pm || !loadoutParty[mIdx]) {
+          message.warning(t("toastAutoMatchNeedSave", "请先加载存档后再按职业自动匹配"));
+          return;
+        }
+        const usedByOthers = new Set();
+        const usedItems = new Set();
+        loadoutParty.forEach((om, idx) => {
+          if (idx === mIdx) return;
+          if (om.buildId && om.buildId !== CUSTOM_BUILD_ID) usedByOthers.add(om.buildId);
+          getVisibleMemberSlots(om).forEach(sl => {
+            const id = om.slots && om.slots[sl.key];
+            if (!id) return;
+            const cat = plannerById.value.get(id);
+            if (!(cat && cat.isNonUnique)) usedItems.add(id);
+          });
+        });
+        const best = findBestBuildForMember(pm, mIdx, usedByOthers);
+        if (!best) return;
+        if (!loadoutParty.some(om => !!om.buildId)) {
+          loadoutStage.value = inferStageFromSave(currentSave.value, p);
+          activeLoadoutStageRef = loadoutStage.value;
+          localStorage.setItem(LS_LOADOUT_STAGE_KEY, loadoutStage.value);
+        }
+        loadoutParty[mIdx].name = pm.name;
+        loadoutParty[mIdx].custom = null;
+        loadoutParty[mIdx].stageSlots = {};
+        loadoutParty[mIdx].customStages = {};
+        bdCustOpen[mIdx] = false;
+        loadoutParty[mIdx].buildId = best.id;
+        loadoutParty[mIdx].role = best.role;
+        fillMemberSlotsFromBuild(mIdx, best.id, loadoutStage.value, usedItems);
+        persistLoadout();
+        const lb = LBuild(best);
+        message.success(t("toastBuildApplied", `已为 ${LMemberName(pm.name)} 载入「${lb.name}」(${loadoutStage.value})`, { name: LMemberName(pm.name), build: lb.name, stage: loadoutStage.value }));
       }
 
       function autoMatchPartyBuilds() {
@@ -11461,9 +11682,9 @@
         localStorage.setItem(LS_LOADOUT_STAGE_KEY, loadoutStage.value);
         ensureLoadoutSize(p.length, p);
         if (p.length <= 4 && loadoutParty.length > 4) trimExtraLoadoutSlots(4);
+        bdShowEmptyBenchSlots.value = false;
         const pickedBuilds = new Set();
         const usedItems = new Set();
-        const allBuilds = buildsDb.builds || [];
         const defs = DEFAULT_LOADOUT_PARTY();
         const matchTotal = Math.max(4, p.length);
         for (let i = 0; i < matchTotal; i++) {
@@ -11479,44 +11700,12 @@
             loadoutParty[i].customStages = {};
             continue;
           }
-          const clsTxt = String(pm.classes || "");
-          const ab = pm.abilities || {};
-          const eq = saveEquippedByMemberMap.value[i];
-          const eqMain = eq && eq.bySlot ? eq.bySlot.main : "";
-          const eqRanged = eq && eq.bySlot ? eq.bySlot.ranged : "";
-          const hasStrElixir = !!(pm.elixir && /巨人|Giant/i.test(pm.elixir));
-          const hasTwoHandedMelee = !!(eqMain && isTwoHandedItem(eqMain));
           loadoutParty[i].name = pm.name;
           loadoutParty[i].custom = null;
           loadoutParty[i].stageSlots = {};
           loadoutParty[i].customStages = {};
           bdCustOpen[i] = false;
-          let best = null, bestScore = -1;
-          allBuilds.forEach(b => {
-            let sc = 0;
-            (b.classHints || []).forEach((h, hIdx) => {
-              if (clsTxt.includes(h)) sc += (hIdx === 0 ? 10 : 6);
-            });
-            (b.subHints || []).forEach(sh => {
-              if (clsTxt.includes(sh)) sc += 8;
-            });
-            const bPrim = b.permCalc && b.permCalc.primaryStat;
-            if (!hasStrElixir && Number.isFinite(ab.str) && Number.isFinite(ab.dex)) {
-              if (bPrim === "力量" && ab.str >= 15 && ab.dex <= 14) sc += 6;
-              if (bPrim === "敏捷" && ab.dex >= 16 && ab.str <= 14) sc += 5;
-              if (bPrim === "敏捷" && ab.str >= 16 && ab.dex <= 14) sc -= 6;
-              if (bPrim === "力量" && ab.dex >= 16 && ab.str <= 12) sc -= 6;
-            }
-            if (hasTwoHandedMelee) {
-              if (b.category === "物理远程") sc -= 5;
-              else if (b.category === "前排爆发") sc += 4;
-            }
-            if (eqRanged === "MAG_StrongString_Longbow" && b.category === "物理远程") sc += 4;
-            if (b.tier === "T0") sc += 3;
-            else if (b.tier === "T1") sc += 1;
-            if (pickedBuilds.has(b.id)) sc -= 10;
-            if (sc > bestScore) { bestScore = sc; best = b; }
-          });
+          const best = findBestBuildForMember(pm, i, pickedBuilds);
           if (best) {
             pickedBuilds.add(best.id);
             loadoutParty[i].buildId = best.id;
@@ -11554,12 +11743,13 @@
         return { byId, whiteShadowheartIdx, hagHairStatByMember };
       });
 
+      const PERMA_CHECKLIST_ID_MAP = { hag_hair: "hag_hair", astarion_str: "araj_potion", necromancy_thay: "thay_book" };
+
       function resolveSaveOwnerIdx(pid) {
         const sv = currentSave.value;
         if (!sv) return null;
-        const mapChecklistId = { hag_hair: "hag_hair", astarion_str: "araj_potion", necromancy_thay: "thay_book" };
-        const cid = mapChecklistId[pid];
-        if (!cid) return null;
+        const cid = PERMA_CHECKLIST_ID_MAP[pid] || pid;
+        if (!["hag_hair", "araj_potion", "thay_book"].includes(cid)) return null;
         const facts = savePermaFacts.value.byId[cid];
         if (!facts || !facts.acquired) return null;
         const pLen = Math.max(4, playableParty.value.length, loadoutParty.length);
@@ -11653,6 +11843,25 @@
         if (facts.byId.boooal_benediction) {
           permaPlan.boooal = !!facts.byId.boooal_benediction.acquired;
         }
+        const pList = playableParty.value;
+        const anyMirrorStat = pList.some(pm => !!(pm && pm.mirrorStat));
+        pList.forEach((pm, idx) => {
+          if (idx >= permaPlan.mirrors.length || !pm) return;
+          if (pm.mirrorStat) {
+            permaPlan.mirrors[idx] = true;
+            const stObj = BD_STAT_KEYS.find(s => s.key === pm.mirrorStat);
+            const lbl = stObj ? LStatLabel(stObj) : String(pm.mirrorStat).toUpperCase();
+            updates.push(`${LMemberName(loadoutParty[idx]?.name || pm.name)}:${t("permaSyncMirrorStat", `镜子+2${lbl}`, { stat: lbl })}`);
+          } else if (anyMirrorStat) {
+            permaPlan.mirrors[idx] = false;
+          }
+          if (pm.hasMinorChaBoon) {
+            permaPlan.mirrorMinorCha[idx] = true;
+            updates.push(`${LMemberName(loadoutParty[idx]?.name || pm.name)}:${t("permaSyncMirrorMinor", "贵族+1魅")}`);
+          } else if (anyMirrorStat) {
+            permaPlan.mirrorMinorCha[idx] = false;
+          }
+        });
         if (facts.whiteShadowheartIdx >= 0 && facts.whiteShadowheartIdx < loadoutParty.length) {
           permaPlan.mirrors[facts.whiteShadowheartIdx] = false;
           permaPlan.mirrorMinorCha[facts.whiteShadowheartIdx] = false;
@@ -11962,7 +12171,7 @@
         let oddTip = "";
         if (overCappedNatural[pKeyObj.key]) {
           oddTip = t("bdCapOverflowWarn", `${LStatLabel(pKeyObj)}自然/专长/头皮已溢出 ${overCappedNatural[pKeyObj.key]} 点（上限20）`, { stat: LStatLabel(pKeyObj), n: overCappedNatural[pKeyObj.key] });
-        } else if (!lockedByKey[pKeyObj.key] && primNatFinal >= 13 && primNatFinal % 2 === 1) {
+        } else if (!lockedByKey[pKeyObj.key] && primNatFinal >= 13 && primNatFinal % 2 === 1 && !(pKeyObj.key === "cha" && hasMirrorMinorCha && ((primNatFinal - 1) % 2 === 0))) {
           oddTip = t("bdOddWaste", `${LStatLabel(pKeyObj)}终值 ${primNatFinal} 为单数`, { stat: LStatLabel(pKeyObj), val: primNatFinal });
         }
 
@@ -12003,9 +12212,40 @@
           const lbl = stObj ? LStatLabel(stObj) : String(pm.hagHairStat).toUpperCase();
           statusBadges.push(t("bdSaveBadgeHag", `头皮+1${lbl}`, { stat: lbl }));
         }
+        if (pm.mirrorStat) {
+          const stObj = BD_STAT_KEYS.find(s => s.key === pm.mirrorStat);
+          const lbl = stObj ? LStatLabel(stObj) : String(pm.mirrorStat).toUpperCase();
+          statusBadges.push(t("bdSaveBadgeMirror", `镜子+2${lbl}`, { stat: lbl }));
+        }
+        if (pm.hasMinorChaBoon) statusBadges.push(t("bdSaveBadgeMirrorMinor", "贵族+1魅"));
         if (pm.hasBoooal) statusBadges.push(t("bdSaveBadgeBoooal", "布阿尔"));
         if (pm.isWhiteShadowheart) statusBadges.push(t("bdSaveBadgeWhiteSh", "白毛影心(禁镜子)"));
         if (pm.elixir) statusBadges.push(LElixir(pm.elixir));
+
+        const abLive = pm.abilities || {};
+        const abBase = (pm.baseAbilities && typeof pm.baseAbilities === "object") ? pm.baseAbilities : null;
+        const liveCells = BD_STAT_KEYS.map(sk => {
+          const val = Number(abLive[sk.key]);
+          const safeVal = Number.isFinite(val) ? val : 10;
+          const bVal = abBase && Number.isFinite(Number(abBase[sk.key])) ? Number(abBase[sk.key]) : null;
+          const isBoosted = bVal !== null && safeVal !== bVal;
+          return {
+            key: sk.key,
+            lbl: LStatLabel(sk),
+            val: safeVal,
+            isBoosted,
+            hint: bVal !== null
+              ? t("bdSaveStatTip", `${LStatLabel(sk)}：开卡 ${bVal} → 当前实测 ${safeVal}`, { stat: LStatLabel(sk), base: bVal, live: safeVal })
+              : `${LStatLabel(sk)} ${safeVal}`
+          };
+        });
+        const baseLineText = abBase
+          ? t("bdSaveBaseLineFmt", `开卡裸属性：${BD_STAT_KEYS.map(sk => `${LStatLabel(sk)}${Number(abBase[sk.key]) || 8}`).join(" ")}`, { stats: BD_STAT_KEYS.map(sk => `${LStatLabel(sk)}${Number(abBase[sk.key]) || 8}`).join(" ") })
+          : "";
+        const sfs = Array.isArray(pm.saveFeats) ? pm.saveFeats : [];
+        const saveFeatsSummary = sfs.length > 0
+          ? t("bdSaveFeatsFmt", `已选专长：${sfs.map(sf => `${isEn ? `Lv${sf.level}` : `${sf.level}级`}${isEn ? (sf.en || sf.zh || sf.key) : (sf.zh || sf.en || sf.key)}`).join(" → ")}`, { list: sfs.map(sf => `${isEn ? `Lv${sf.level}` : `${sf.level}级`}${isEn ? (sf.en || sf.zh || sf.key) : (sf.zh || sf.en || sf.key)}`).join(" → ") })
+          : "";
 
         const rawB = m ? getBuildById(m.buildId) : null;
         const lb = rawB ? LBuild(rawB) : null;
@@ -12052,6 +12292,9 @@
           level: Number(pm.level) || 1,
           classText,
           statusBadges,
+          liveCells,
+          baseLineText,
+          saveFeatsSummary,
           audit
         };
       }
@@ -12059,11 +12302,11 @@
       function adoptSaveToMemberCustom(mIdx) {
         const comp = getMemberSaveComparison(mIdx);
         const pm = playableParty.value[mIdx];
-        if (!comp || !pm || !comp.audit) {
+        if (!comp || !pm) {
           message.warning(t("toastAdoptSaveNeedData", "当前存档缺少属性数据，暂无法反写"));
           return;
         }
-        const hadClassMismatch = comp.audit.issues.some(i => i.code === "class_mismatch");
+        const hadClassMismatch = comp.audit ? comp.audit.issues.some(i => i.code === "class_mismatch") : true;
         const c = ensureMemberCustom(mIdx);
         if (!c) return;
         c.classSplit = comp.classText || c.classSplit;
@@ -12088,7 +12331,7 @@
             wis: Math.max(8, Math.min(17, Number(pm.baseAbilities.wis) || 8)),
             cha: Math.max(8, Math.min(17, Number(pm.baseAbilities.cha) || 8))
           };
-        } else if (hadClassMismatch) {
+        } else if (comp.audit && hadClassMismatch) {
           const cleanStats = {};
           comp.audit.cells.forEach(cell => {
             if (cell.isLocked) {
@@ -12099,8 +12342,17 @@
             }
           });
           c.stats = cleanStats;
-        } else {
+        } else if (comp.audit) {
           c.stats = { ...comp.audit.inferredBaseMap };
+        } else if (pm.abilities) {
+          c.stats = {
+            str: Math.max(8, Math.min(17, Number(pm.abilities.str) || 8)),
+            dex: Math.max(8, Math.min(17, Number(pm.abilities.dex) || 8)),
+            con: Math.max(8, Math.min(17, Number(pm.abilities.con) || 8)),
+            int: Math.max(8, Math.min(17, Number(pm.abilities.int) || 8)),
+            wis: Math.max(8, Math.min(17, Number(pm.abilities.wis) || 8)),
+            cha: Math.max(8, Math.min(17, Number(pm.abilities.cha) || 8))
+          };
         }
         const sfStr = formatSaveFeatsStr();
         if (hadClassMismatch) {
@@ -12109,13 +12361,16 @@
           const pObj = BD_STAT_KEYS.find(s => s.zh === c.primaryStat) || BD_STAT_KEYS[1];
           c.asiBonus = inferAsiAndHalfFeats(sfStr, pObj.key).asi;
           loadoutParty[mIdx].buildId = CUSTOM_BUILD_ID;
-        } else if (sfStr && comp.audit.issues.some(i => i.code === "early_asi")) {
+        } else if (sfStr && comp.audit && comp.audit.issues.some(i => i.code === "early_asi")) {
           c.feats = sfStr;
           const pObj = BD_STAT_KEYS.find(s => s.zh === c.primaryStat) || BD_STAT_KEYS[1];
           c.asiBonus = inferAsiAndHalfFeats(sfStr, pObj.key).asi;
         }
         if (pm.elixir) c.elixir = LElixir(pm.elixir);
         if (!loadoutParty[mIdx].buildId) loadoutParty[mIdx].buildId = CUSTOM_BUILD_ID;
+        if (Object.keys(loadoutParty[mIdx].slots || {}).length === 0) {
+          syncMemberEquippedToLoadout(mIdx, true);
+        }
         persistLoadout();
         message.success(t("toastAdoptedSaveToBd", `已按 ${LMemberName(pm.name)} 的当前存档职业与基础加点更新 BD 配置`, { name: LMemberName(pm.name) }));
       }
@@ -12219,8 +12474,9 @@
               winnerText = assignedPart + statPart + extraPart;
             }
           }
-          const sp = savePermaMap.get(pm.id);
-          const acquired = !!((sp && sp.acquired) || manualChecks["perma:" + pm.id]);
+          const saveCid = PERMA_CHECKLIST_ID_MAP[pm.id] || pm.id;
+          const sp = savePermaMap.get(saveCid);
+          const acquired = !!((sp && sp.acquired) || manualChecks["perma:" + saveCid] || manualChecks["perma:" + pm.id]);
           return { ...pm, winnerText, acquired };
         });
       });
@@ -12322,12 +12578,14 @@
         const all = loadJsonLS(LS_BD_WORKSPACES_KEY, {});
         const map = (all && typeof all === "object" && !Array.isArray(all)) ? all : {};
         activeBdWorkspaceKey.value = nextKey;
+        bdShowEmptyBenchSlots.value = false;
         if (map[nextKey]) {
           applyBdWorkspaceObject(map[nextKey]);
         } else if (nextKey !== "__default__" && nextKey !== "demo") {
           const existingCampaignKeys = Object.keys(map).filter(k => k !== "__default__" && k !== "demo");
-          if (existingCampaignKeys.length > 0) {
-            // Fresh campaign workspace: keep isolated from other saved campaigns
+          const hasManualEdits = loadoutParty.some(m => !!(m && (m.buildId || m.custom || (m.slots && Object.keys(m.slots).length > 0))));
+          if (existingCampaignKeys.length > 0 || !hasManualEdits) {
+            // Fresh campaign workspace: hydrate party names/classes & stage cleanly from save
             const defs = DEFAULT_LOADOUT_PARTY();
             const p = (Array.isArray(nextSv && nextSv.party) ? nextSv.party.filter(isPlayableHero) : []);
             const wantCnt = Math.max(4, p.length);
@@ -12631,7 +12889,7 @@
             const img = new Image();
             img.onload = () => resolve(img);
             img.onerror = () => resolve(null);
-            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.2.0";
+            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.3.0";
           });
         }
         return _spriteImgPromise;
@@ -15503,14 +15761,14 @@
         itemDetailModal, detailModalItem, openItemDetail, jumpFromDetailToCatalog, formatItemLocationLabel, getVendorCoords, resolveOwnedItemIconStyle, getOwnedItemFallbackLabel,
         activeAct, filterRegion, filterTag, filterTier, filterSlot,
         filterOwn, filterKeyword, expandedRegions, expandedVendors, allExpanded, importFileRef, importLoadoutFileRef,
-        loadoutParty, loadoutStage, bdSheetOpen, tierGuideOpen, permaCalcMode, permaPlan,
+        loadoutParty, loadoutStage, bdSheetOpen, tierGuideOpen, bdShowEmptyBenchSlots, visibleLoadoutEntries, hiddenBenchSlotCount, permaCalcMode, permaPlan,
         bdGuideModal, bdGuideOnlyKeyLevels, openBdGuideModal, activeBdGuideBuild, activeBdGuidePerm, activeBdGuideStatMeta, activeBdGuideSteps, getBuildStageSlotItems, getEmptySlotReason, copyBuildGuideText, exportBuildInfographicPng, exportPartyInfographicPng,
         posterPreviewCanvasRef, posterStudio, openPosterStudio, onPosterModeSwitch, schedulePosterPreview, downloadPosterPng, copyPosterPng,
         CUSTOM_BUILD_ID, BD_STAT_KEYS, BD_QUICK_FEATS, BD_QUICK_ELIXIRS, BD_QUICK_SKILLS, bdCustOpen, bdCustomModal, activeBdCustomView, bdPrimaryStatOptions, bdAsiBonusOptions, bdManageDropdownOptions, onSelectBdManageAction, LStatLabel, LQuickFeat, LQuickElixir, LQuickSkill,
-        openMemberCustomModal, setMemberCustField, toggleMemberCustomDrawer, resetMemberCustom, nudgeMemberStat, isQuickFeatOn, toggleMemberCustomFeat, isQuickElixirOn, selectMemberCustomElixir, isQuickSkillOn, toggleMemberCustomSkill, getMemberStatMeta, getMemberDisplaySpec, getMemberSaveComparison, adoptSaveToMemberCustom, fillPartyFromOwnedInventory, syncEquippedFromSaveToLoadout,
-        buildsDb, teamPresetsList, buildSelectOptions, playableParty, getBuildById, getCatalogItem, getSlotDisplayItem, saveEquippedItemForSlot, expandLoadoutToSaveParty, getMemberPermSpec, savePermaFacts, bdWorkspaceBadgeText,
+        openMemberCustomModal, setMemberCustField, toggleMemberCustomDrawer, resetMemberCustom, nudgeMemberStat, isQuickFeatOn, toggleMemberCustomFeat, isQuickElixirOn, selectMemberCustomElixir, isQuickSkillOn, toggleMemberCustomSkill, getMemberStatMeta, getMemberDisplaySpec, getMemberSaveComparison, adoptSaveToMemberCustom, fillPartyFromOwnedInventory, syncEquippedFromSaveToLoadout, syncMemberEquippedToLoadout,
+        buildsDb, teamPresetsList, buildSelectOptions, playableParty, getBuildById, getCatalogItem, getSlotDisplayItem, saveEquippedItemForSlot, getSlotSavePreviewItem, getMemberSaveEquippedCount, expandLoadoutToSaveParty, getMemberPermSpec, savePermaFacts, bdWorkspaceBadgeText,
         setPermaSingleOwner, togglePermaMirror, togglePermaMirrorMinorCha, togglePermaBoooal, syncPermaPlanFromSave, persistPermaPlan,
-        selectMemberBuild, onLoadoutStageChange, applyTeamPreset, autoMatchPartyBuilds,
+        selectMemberBuild, onLoadoutStageChange, applyTeamPreset, autoMatchPartyBuilds, autoMatchSingleMember,
         loadoutConflicts, loadoutSummary,
         isLoadoutSlotConflicted, loadoutItemStatus, getSlotFallbackOption, swapMemberSlot, clearMemberSlot, applyConflictSuggestion, autoResolveAllConflicts,
         pickerSearchRef, slotPicker, slotPickerActOptions, openSlotPicker, switchPickerSlot, pickSlotItem, pickerFilteredItems,

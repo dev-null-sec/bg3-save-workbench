@@ -201,7 +201,7 @@ public static class StoryRomanceEvaluator
         {
             var s when s.StartsWith("CRE", StringComparison.Ordinal) => 1.5,
             var s when s.StartsWith("SCL", StringComparison.Ordinal) || s.StartsWith("INT", StringComparison.Ordinal) => 2,
-            var s when s.StartsWith("BGO", StringComparison.Ordinal) || s.StartsWith("CTY", StringComparison.Ordinal) || s.StartsWith("IRN", StringComparison.Ordinal) || s.StartsWith("END", StringComparison.Ordinal) => 3,
+            var s when s.StartsWith("BGO", StringComparison.Ordinal) || s.StartsWith("CTY", StringComparison.Ordinal) || s.StartsWith("IRN", StringComparison.Ordinal) || s.StartsWith("END", StringComparison.Ordinal) || s.StartsWith("EPI", StringComparison.Ordinal) => 3,
             _ => 1,
         };
 
@@ -766,6 +766,12 @@ public static class StoryRomanceEvaluator
             "清晨对话" => 4,
             _ => 9,
         };
+
+        if (levelId.StartsWith("EPI", StringComparison.Ordinal))
+        {
+            queuedList.Clear();
+            queuedByKey.Clear();
+        }
 
         var queuedNightsArr = new JArray(
             queuedList

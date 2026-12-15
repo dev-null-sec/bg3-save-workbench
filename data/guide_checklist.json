@@ -118,7 +118,8 @@
 
                                              ],
                              "detectStatuses":  [
-                                                    "AWAKENED_BUFF"
+                                                    "AWAKENED_BUFF",
+                                                    "CRE_GITHINFIRMARY_AWAKENED"
                                                 ]
                          },
                          {
@@ -152,7 +153,10 @@
                              "detectQuest":  null,
                              "detectStats":  [
                                                  "OBJ_BloodPotion_Astarion"
-                                             ]
+                                             ],
+                             "detectStatuses":  [
+                                                    "MOO_POTION_BLOODOPTION_ASTARION"
+                                                ]
                          },
                          {
                              "id":  "githzerai_mind_barrier",
@@ -217,6 +221,7 @@
                            "id":  "ms_rolan_act1",
                            "act":  "Act 1",
                            "questId":  "HIDDEN_WLD_Boosters",
+                           "ignoreGenericActive":  true,
                            "warn":  "如果选「他们离开得对」，罗兰一行半路遇害，第 2 幕旅店无人守门、第 3 幕洛若坎走线断档且彻底少一位高阶法系盟友！务必选劝说留下来帮忙！",
                            "name":  "翠绿林地：劝留巫师学徒罗兰三兄妹（贯穿全三幕！）",
                            "where":  "翠绿林地中部商店旁（遇见罗兰争执）",

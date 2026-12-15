@@ -1,5 +1,6 @@
 # Local parsed savegame cache (contains personal save XMLs & screenshots)
 cache/
+tests/local_saves/
 
 # Personal savegame snapshot & personal tag overrides
 data/snapshot.js
