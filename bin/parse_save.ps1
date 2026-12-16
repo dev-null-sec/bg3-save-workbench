@@ -20,15 +20,15 @@ $DefaultSaveRoot = if ($env:BG3_SAVE_DIR) { $env:BG3_SAVE_DIR } else { Join-Path
 function Get-SaveSearchRoots {
     param([string]$SaveRoot)
     $roots = @()
-    if ($SaveRoot -and (Test-Path $SaveRoot)) {
+    if ($SaveRoot -and (Test-Path -LiteralPath $SaveRoot -PathType Container)) {
         $roots += $SaveRoot
     }
     if ((-not $env:BG3_SAVE_DIR) -and (-not $PSBoundParameters.ContainsKey('SaveRoot') -or $SaveRoot -eq $DefaultSaveRoot)) {
         $profilesDir = Join-Path $env:LOCALAPPDATA "Larian Studios\Baldur's Gate 3\PlayerProfiles"
-        if (Test-Path $profilesDir) {
-            Get-ChildItem -Path $profilesDir -Directory | ForEach-Object {
+        if (Test-Path -LiteralPath $profilesDir -PathType Container) {
+            Get-ChildItem -LiteralPath $profilesDir -Directory | ForEach-Object {
                 $storyDir = Join-Path $_.FullName "Savegames\Story"
-                if ((Test-Path $storyDir) -and ($roots -notcontains $storyDir)) {
+                if ((Test-Path -LiteralPath $storyDir -PathType Container) -and ($roots -notcontains $storyDir)) {
                     $roots += $storyDir
                 }
             }
@@ -43,9 +43,9 @@ function Get-SavesList {
     if ($roots.Count -eq 0) { return ,@() }
     $items = @()
     foreach ($root in $roots) {
-        Get-ChildItem -Path $root -Directory | ForEach-Object {
+        Get-ChildItem -LiteralPath $root -Directory | ForEach-Object {
             $dir = $_
-            $lsv = Get-ChildItem -Path $dir.FullName -Filter "*.lsv" | Select-Object -First 1
+            $lsv = Get-ChildItem -LiteralPath $dir.FullName -Filter "*.lsv" -File | Select-Object -First 1
             if ($lsv) {
                 $saveType = "手动/自动"
                 if ($dir.Name -match "QuickSave") { $saveType = "快速存档" }
@@ -79,13 +79,13 @@ function Get-CacheKey {
 
 function Parse-SingleSave {
     param([string]$LsvFile, [switch]$ForceParse)
-    if (-not (Test-Path $LsvFile)) { throw "Save file not found: $LsvFile" }
-    $fi = Get-Item $LsvFile
+    if (-not (Test-Path -LiteralPath $LsvFile -PathType Leaf)) { throw "Save file not found: $LsvFile" }
+    $fi = Get-Item -LiteralPath $LsvFile
     $key = Get-CacheKey $fi
     $workDir = Join-Path $CacheDir $key
     $parsedJsonPath = Join-Path $workDir "parsed.json"
 
-    if ((-not $ForceParse) -and (Test-Path $parsedJsonPath)) {
+    if ((-not $ForceParse) -and (Test-Path -LiteralPath $parsedJsonPath -PathType Leaf)) {
         try {
             $cachedObj = [System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json
             if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 29) {
@@ -94,13 +94,13 @@ function Parse-SingleSave {
         } catch {}
     }
 
-    New-Item -ItemType Directory -Force -Path $workDir | Out-Null
+    if (-not [System.IO.Directory]::Exists($workDir)) { [System.IO.Directory]::CreateDirectory($workDir) | Out-Null }
     $toolOut = @()
     $toolExit = 0
     $prevEap = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     try {
-        if (Test-Path $SaveToolExe) {
+        if (Test-Path -LiteralPath $SaveToolExe -PathType Leaf) {
             $toolOut = & $SaveToolExe parse $LsvFile $workDir $DataDir 2>&1
             $toolExit = $LASTEXITCODE
         } else {
@@ -110,7 +110,7 @@ function Parse-SingleSave {
                 $dotnetBin = $cmdDotnet.Source
             } else {
                 $fallbackDotnet = Join-Path $env:ProgramFiles "dotnet\dotnet.exe"
-                if (Test-Path $fallbackDotnet) { $dotnetBin = $fallbackDotnet }
+                if (Test-Path -LiteralPath $fallbackDotnet -PathType Leaf) { $dotnetBin = $fallbackDotnet }
             }
             if (-not $dotnetBin) {
                 throw "未检测到 .NET 8 运行时（未找到 dotnet 命令），请执行：winget install Microsoft.DotNet.Runtime.8 （或安装 .NET 8.0 Desktop Runtime x64），安装完成后关闭黑框并重新启动工作台。"
@@ -136,7 +136,7 @@ function Parse-SingleSave {
 if ($MyInvocation.InvocationName -ne '.') {
     if ($ListSaves) {
         $list = Get-SavesList
-        Write-Output ($list | ConvertTo-Json -Depth 4)
+        Write-Output (ConvertTo-Json -InputObject @($list) -Depth 4)
         exit 0
     }
 
@@ -146,7 +146,7 @@ if ($MyInvocation.InvocationName -ne '.') {
         $latest = Parse-SingleSave -LsvFile $list[0].path -ForceParse:$Force
         $thumbFile = Join-Path (Join-Path $CacheDir $latest.cacheKey) "thumb.webp"
         $thumbB64 = ""
-        if (Test-Path $thumbFile) {
+        if (Test-Path -LiteralPath $thumbFile -PathType Leaf) {
             $thumbB64 = "data:image/webp;base64," + [Convert]::ToBase64String([System.IO.File]::ReadAllBytes($thumbFile))
         }
         $snapObj = [ordered]@{
@@ -158,7 +158,7 @@ if ($MyInvocation.InvocationName -ne '.') {
         $js = "window.__BG3_SNAPSHOT__ = " + ($snapObj | ConvertTo-Json -Depth 10 -Compress) + ";"
         [System.IO.File]::WriteAllText((Join-Path $DataDir "snapshot.js"), $js, $Utf8NoBom)
         $catPath = Join-Path $DataDir "item_catalog.json"
-        if (Test-Path $catPath) {
+        if (Test-Path -LiteralPath $catPath -PathType Leaf) {
             $catRaw = [System.IO.File]::ReadAllText($catPath, $Utf8NoBom)
             [System.IO.File]::WriteAllText((Join-Path $DataDir "catalog.js"), "window.__BG3_CATALOG__ = $catRaw;", $Utf8NoBom)
         }

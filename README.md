@@ -121,7 +121,7 @@
 ### 方式二：💻 Windows 本地版（支持 `F5` 自动同步与 Steam 游戏内浮窗）
 1. 从 **[CNB 镜像](https://cnb.cool/dev-null-sec/bg3-save-workbench/-/releases)** 或 **[GitHub Releases](https://github.com/dev-null-sec/bg3-save-workbench/releases/latest)** 下载压缩包并解压到本地普通目录。
 2. 双击运行 **`启动存档工作台.bat`**（英文界面可运行 **`Launch_BG3_Save_Companion.bat`**），程序会自动扫描本机存档并打开网页。
-3. 游玩期间保持启动后的黑色控制台窗口开启，游戏内按 `F5` 保存后网页会自动同步最新状态；也可在游戏中按 `Shift + Tab` 打开 Steam 浏览器访问 `http://127.0.0.1:18899/` 并固定在屏幕上。
+3. 游玩期间保持启动后的黑色控制台窗口开启，游戏内按 `F5` 保存后网页会自动同步最新状态；也可在游戏中按 `Shift + Tab` 打开 Steam 浏览器访问 `http://127.0.0.1:18333/` 并固定在屏幕上。
 
 ---
 
