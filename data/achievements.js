@@ -139,7 +139,13 @@ window.__BG3_ACHIEVEMENTS__ = {
                                                                           ],
                                                               "failSteps":  [
                                                                                 "NoTieflings",
-                                                                                "Lockdown"
+                                                                                "Lockdown",
+                                                                                "ZevlorDiedEarly",
+                                                                                "ToldKaghaZevlorDead_After",
+                                                                                "VictoryGrove_ParentUpdate_Asharak",
+                                                                                "VictoryGrove_ParentUpdate_Cerys",
+                                                                                "Betrayal",
+                                                                                "BetrayalAfterVictory"
                                                                             ]
                                                           }
                                         },
@@ -203,7 +209,9 @@ window.__BG3_ACHIEVEMENTS__ = {
                                                                                 "KidDied",
                                                                                 "KidDiedFirst",
                                                                                 "ParentDevastated",
-                                                                                "ParentMovedOn"
+                                                                                "ParentMovedOn",
+                                                                                "ParentLied",
+                                                                                "ArabellaRanAway"
                                                                             ],
                                                               "tieflingKey":  "arabella",
                                                               "primaryQuestId":  "DEN_SnakeCourt",
@@ -211,8 +219,7 @@ window.__BG3_ACHIEVEMENTS__ = {
                                                                                 "SkippedHelp",
                                                                                 "LeftRegion",
                                                                                 "GroveChanged",
-                                                                                "ParentGone",
-                                                                                "ParentLied"
+                                                                                "ParentGone"
                                                                             ]
                                                           }
                                         },
@@ -231,12 +238,12 @@ window.__BG3_ACHIEVEMENTS__ = {
                                                                                "ORI_Avatar_DarkUrge"
                                                                            ],
                                                               "okSteps":  [
-                                                                              "FailedKillAlfira",
-                                                                              "ButlerAppearance_FailedBard",
-                                                                              "KilledBardBackup"
+                                                                              "KilledBardBackup",
+                                                                              "FailedKillBardBackup"
                                                                           ],
                                                               "failSteps":  [
-
+                                                                                "KilledAlfira",
+                                                                                "FailedKillAlfira"
                                                                             ]
                                                           }
                                         },
@@ -258,17 +265,19 @@ window.__BG3_ACHIEVEMENTS__ = {
                                                                            ],
                                                               "okSteps":  [
                                                                               "SidedTieflings",
-                                                                              "VictoryBackup",
-                                                                              "VictoryAsharak",
+                                                                              "VictoryZevlor",
+                                                                              "CelebrationTieflings",
                                                                               "RitualStopped",
-                                                                              "GOB_Last_KilledKing_Asharak",
-                                                                              "GOB_Last_KilledKing_Cerys",
-                                                                              "GOB_Last_KilledPriest_Cerys"
+                                                                              "FightEndedGood",
+                                                                              "FightEndedBad",
+                                                                              "GOB_Last_KilledKing",
+                                                                              "GOB_Last_KilledDrow",
+                                                                              "GOB_Last_KilledPriest",
+                                                                              "LearnedLeaving"
                                                                           ],
                                                               "failSteps":  [
                                                                                 "AoD_NoTieflings",
                                                                                 "AoD_Lockdown",
-                                                                                "FightEndedBad",
                                                                                 "ZevlorDied",
                                                                                 "Murder_Lockdown"
                                                                             ]
@@ -291,7 +300,7 @@ window.__BG3_ACHIEVEMENTS__ = {
                                                               "okSteps":  [
                                                                               "RescueSuccess",
                                                                               "GotLoverReward",
-                                                                              "GetSecondUpgrade_Act2"
+                                                                              "KarlachFullyUpgraded_Act2"
                                                                           ],
                                                               "failSteps":  [
                                                                                 "BoatAllEscapedHavDestroyed",
@@ -337,14 +346,13 @@ window.__BG3_ACHIEVEMENTS__ = {
                                             "danger":  "全游戏最大绝版红线：必须在踏入莎尔试炼场最深处「暗影界水池」之前救出他们！进水池后地牢俘虏全部处决。",
                                             "autoCheck":  {
                                                               "questIds":  [
-                                                                               "HAV_SaveTieflingPrisoners"
+                                                                               "HAV_SaveTieflingPrisoners",
+                                                                               "HAV_FindRolan"
                                                                            ],
                                                               "okSteps":  [
                                                                               "RescueSuccess",
                                                                               "RescueSuccessNoRolan",
-                                                                              "GotLoverReward",
-                                                                              "RolanFollowup",
-                                                                              "TieflingsToDocks"
+                                                                              "GotLoverReward"
                                                                           ],
                                                               "failSteps":  [
                                                                                 "BoatNotAllEscaped",
@@ -352,7 +360,13 @@ window.__BG3_ACHIEVEMENTS__ = {
                                                                                 "BoatAllEscapedHavDestroyed",
                                                                                 "AllEscapedHavDestroyed",
                                                                                 "CalPermaDefeated",
-                                                                                "LiaPermaDefeated"
+                                                                                "LiaPermaDefeated",
+                                                                                "RescueFailed",
+                                                                                "PrisonersIgnored",
+                                                                                "NotAllEscaped",
+                                                                                "NotAllEscapedHav",
+                                                                                "GotBardSmallReward",
+                                                                                "GotProdigySmallReward"
                                                                             ]
                                                           }
                                         },
@@ -374,7 +388,6 @@ window.__BG3_ACHIEVEMENTS__ = {
                                                                           ],
                                                               "failSteps":  [
                                                                                 "ZevlorPurged",
-                                                                                "NeverFoundZevlor",
                                                                                 "ZevlorPermaDefeated"
                                                                             ]
                                                           }
@@ -433,13 +446,13 @@ window.__BG3_ACHIEVEMENTS__ = {
                                                                             "DEN_CapturedGoblin"
                                                                         ],
                                                            "okSteps":  [
-                                                                           "Released",
                                                                            "Escaped",
                                                                            "FoundNearDrow"
                                                                        ],
                                                            "failSteps":  [
                                                                              "GoblinDead",
-                                                                             "NotReleased"
+                                                                             "NotReleased",
+                                                                             "DiedEscape"
                                                                          ]
                                                        }
                                      },
@@ -456,7 +469,8 @@ window.__BG3_ACHIEVEMENTS__ = {
                                                                             "DEN_CapturedGoblin"
                                                                         ],
                                                            "okSteps":  [
-                                                                           "FoundNearDrow"
+                                                                           "Saved",
+                                                                           "SavedFromSpider"
                                                                        ],
                                                            "failSteps":  [
                                                                              "DiedSpiders",
@@ -672,7 +686,8 @@ window.__BG3_ACHIEVEMENTS__ = {
                                                       "quest":  {
                                                                     "questId":  "LOW_FindBhaalTemple",
                                                                     "steps":  [
-                                                                                  "DefeatedOrin"
+                                                                                  "HaveControlGem",
+                                                                                  "RetrievedDagger"
                                                                               ]
                                                                 },
                                                       "defeatLabel":  "已击败奥林（请确认在巴尔仪式仍激活时击杀）"
@@ -785,7 +800,7 @@ window.__BG3_ACHIEVEMENTS__ = {
                                                   "act":  "第三幕",
                                                   "where":  "下城区 · 钢铁卫士铸造厂 \u0026 钢铁卫士掉落",
                                                   "coords":  "X: -212, Y: -102",
-                                                  "note":  "铸造厂车间及击杀钢铁卫士可大量获得「精炼地狱铁」"
+                                                  "note":  "铸造厂车间及击杀钢铁卫士可大量获得「精炼地狱铁」（注：精炼地狱铁无法交给戴摩修卡菈克引擎或锻造黯狱套，仅可售卖）"
                                               }
                                           ],
                          "mithralOre":  [

@@ -37,7 +37,6 @@
                              "detectQuest":  {
                                                  "questId":  "ORI_Avatar_DarkUrge",
                                                  "steps":  [
-                                                               "AlfiraKilled_Reward",
                                                                "KilledAlfira",
                                                                "KilledBardBackup"
                                                            ]
@@ -53,13 +52,7 @@
                              "target":  "圣武士",
                              "detail":  "地精营地解救瓦罗至营地后进行手术，获得永久9米识破隐形，站前排最容易照出隐身刺客。",
                              "warning":  "手术完成后瓦罗会离开营地，先清空/买光瓦罗身上《轻声承诺》等好东西再做手术！",
-                             "detectQuest":  {
-                                                 "questId":  "DEN_VoloAdventure",
-                                                 "steps":  [
-                                                               "VoloFree",
-                                                               "VoloCamp"
-                                                           ]
-                                             },
+                             "detectQuest":  null,
                              "detectStats":  [
                                                  "DEN_VoloOperation_ErsatzEye"
                                              ],
@@ -72,16 +65,11 @@
                          {
                              "id":  "loviatar_love",
                              "act":  "Act 1",
-                             "name":  "洛维塔之爱（半血以下攻击+豁免+2）",
+                             "name":  "洛维塔之爱（30%血以下攻击+豁免+2）",
                              "target":  "圣武士 或 游侠",
                              "detail":  "地精营地碎石圣所右侧找阿布迪拉克接受苦行鞭笞（脱掉护甲/通过3次检定）。",
                              "warning":  "一旦直接屠杀地精营地会永久错过此永久Buff！务必先做完鞭笞再清营地。",
-                             "detectQuest":  {
-                                                 "questId":  "HIDDEN_WLD_Boosters",
-                                                 "steps":  [
-                                                               "GOB_PainPriest_Penanced"
-                                                           ]
-                                             },
+                             "detectQuest":  null,
                              "detectStats":  [
 
                                              ],
@@ -272,11 +260,8 @@
                            "reward":  "邪念《死亡追踪者斗篷》+ 第 2 幕阿尔菲拉存活并送全游戏最强戏法衣《威能长袍》",
                            "warn":  "邪念一旦跨过染疫村落石桥/进地精营地就会锁定当晚吟游诗人夜袭！跨桥前切非致命打晕阿尔菲拉再去长休，让替补龙裔奎尔顶包！",
                            "doneSteps":  [
-                                             "FailedKillAlfira",
-                                             "ButlerAppearance_FailedBard",
-                                             "AlfiraKilled_Reward",
                                              "KilledBardBackup",
-                                             "KilledAlfira"
+                                             "FailedKillBardBackup"
                                          ]
                        },
                        {
@@ -298,25 +283,42 @@
                            "questId":  "PLA_ZhentShipment",
                            "warn":  "救出被豺狼人围攻的两人后千万别撬箱子拿走里面的铁烧瓶！原封不动交给扎瑞丝才能解锁隐藏商单，买完之后再考虑清窝或偷桶。",
                            "name":  "晋升之路：完整交还散塔林会货箱（解锁隐藏军火库）",
-                           "completeOnCategory":  "CompletedQuests",
                            "where":  "晋升之路山洞 → 渥金的休眠地地下室",
                            "reward":  "《哈罗德》重弩 + 勃姆解锁《泰坦弦弓》《精巧手套》+ 第 3 幕散塔林会支线",
                            "doneSteps":  [
-
+                                             "Rewarded_ZhentReturned",
+                                             "Rewarded_OnlyCargo",
+                                             "Rewarded_SentToBG"
                                          ]
                        },
                        {
                            "id":  "ms_windmill_barcus",
                            "act":  "Act 1",
-                           "questId":  "FOR_WindmillGnome",
+                           "questId":  "UND_GnomeRescue",
                            "warn":  "① 风车必须拉「制动（Brake）」而不是「松开制动」，否则当场把巴克斯甩飞摔死！② 复仇之炉杀完尼讷千万别屠光或放走奴隶忘了对话邀请巴克斯来营地！",
                            "name":  "风车 \u0026 复仇之炉两连救：保住侏儒巴克斯（解锁第 2 幕机械手套）",
-                           "completeOnCategory":  "CompletedQuests",
                            "where":  "染疫村落风车（拉【制动】杆）→ 复仇之炉解救奴隶",
                            "reward":  "第 2 幕终焉光芒巴克斯开店卖《机械手套》《闪光戒指》+ 第 3 幕铁手侏儒和解拿《符文火药炸弹》",
                            "doneSteps":  [
-
-                                         ]
+                                             "ThankedFreed_Barcus",
+                                             "ThankedFreed_BarcusThulla"
+                                         ],
+                           "extraQuests":  [
+                                               {
+                                                   "questId":  "FOR_UnfortunateGnome",
+                                                   "doneSteps":  [
+                                                                     "GnomeToCamp"
+                                                                 ]
+                                               },
+                                               {
+                                                   "questId":  "MOO_GnomeRescue",
+                                                   "doneSteps":  [
+                                                                     "UND_HeardCaptivesAtMT_Barcus",
+                                                                     "IntroHav",
+                                                                     "HavFollowup"
+                                                                 ]
+                                               }
+                                           ]
                        },
                        {
                            "id":  "ms_underdark_baelen",
@@ -385,8 +387,7 @@
                            "reward":  "《风险戒指》《从未射失》《黑火短弓》《龙息长柄刀》《机械手套》+ 阿拉杰《+2 力量药水》+ 全提夫林与乌尔布伦获救",
                            "itemStats":  [
                                              "MAG_MagicMissile_HandCrossbow",
-                                             "MAG_RiskyAttack_Ring",
-                                             "OBJ_BloodPotion_Astarion"
+                                             "MAG_RiskyAttack_Ring"
                                          ],
                            "act":  "Act 2",
                            "where":  "终焉光芒旅店（戴摩/塔利/巴克斯）\u0026 月出之塔（罗阿/兰恩·塔夫/阿拉杰）",
@@ -398,11 +399,11 @@
                            "questId":  "SCL_LiftingTheCurse",
                            "warn":  "想稳保「无人掉队」成就，进第 2 幕后可直接不去二楼触发伊索贝尔对话（拿蜘蛛人或月出提灯通行），彻底跳过马库斯袭击战！若正常打，先套庇护术并首回合秒杀马库斯，同时别惹马厩「奇异的牛」。",
                            "name":  "终焉光芒 \u0026 幽影诅咒：保伊索贝尔不死 + 湖畔守门召回哈尔辛",
-                           "completeOnCategory":  "CompletedQuests",
                            "where":  "终焉光芒旅店二楼 + 马厩 + 旅店湖畔 + 治疗之家",
                            "reward":  "解除幽影诅咒 + 哈尔辛永久入队 + 全旅店 NPC（戴摩/阿尔菲拉/罗兰/巴克斯）零减员进 Act 3",
                            "doneSteps":  [
-
+                                             "CurseLifted",
+                                             "KillKetheric"
                                          ]
                        },
                        {
@@ -411,11 +412,10 @@
                            "questId":  "COL_FindZevlor",
                            "warn":  "下电梯打完米尔寇离开殖民地后永久无法返回！下电梯前务必把队里换成【带威尔】救米佐拉要剑、左区孵卵池放赛夫洛、西北大脑神经谜题拿「清醒头脑」永久 Buff，并顺便给盖尔看秘阵拿祝福！",
                            "name":  "夺心魔殖民地一次性探索：必带威尔 + 救塞夫洛 + 大脑谜题",
-                           "completeOnCategory":  "CompletedQuests",
                            "where":  "月出之塔地底夺心魔殖民地（下电梯打米尔寇前）",
                            "reward":  "《地狱刺剑》（带威尔救米佐拉过游说）+ 永久免疫精神冲击「清醒头脑」+ 塞夫洛终局盟友 + 摩尔契约线索",
                            "doneSteps":  [
-
+                                             "ZevlorSaved"
                                          ]
                        },
                        {
@@ -447,11 +447,10 @@
                            "questId":  "WYR_GetGortashGem_SUB_SteelWatch",
                            "warn":  "顺序绝对不能反！① 进飞龙岩先去参加加冕礼且嘴上先答应结盟；② 回营地见米佐拉（哪怕撕毁契约也能靠自己全救！）先去下城区西南仓库坐潜水艇救高公爵与奥米伦；③ 最后再去炸钢铁铸造厂（先炸厂铁王座当场自动引爆，高公爵必死！）。",
                            "name":  "下城区绝对顺序：先参加加冕礼 → 铁王座救人 → 最后炸铸造厂",
-                           "completeOnCategory":  "CompletedQuests",
                            "where":  "飞龙岩加冕大厅 → 下城区水下码头潜水艇 → 钢铁卫士铸造厂",
                            "reward":  "高公爵全员生还 + 奥米伦获救 +《锻神旋涡》传奇弓 + 全城钢铁卫士停机瘫痪",
                            "doneSteps":  [
-
+                                             "DisabledSteelWatch"
                                          ]
                        },
                        {
@@ -471,11 +470,10 @@
                            "questId":  "LOW_SaveHope",
                            "warn":  "① 闺房温泉水龙头可无限免费回满血和法术位，打拉斐尔前切记补满且勿对反伤柱硬甩至圣斩；② 拿取俄耳甫斯之锤（或撕契约）瞬间全屋警报；③ 抢完锤子进终局前先去下水道给沃斯看一眼白拿银剑，并把锤子背在主角身上别丢营地箱！",
                            "name":  "希望之邸宝库与契约铁律：水龙头回满蓝 + 偷锤后先找沃斯看剑",
-                           "completeOnCategory":  "CompletedQuests",
                            "where":  "下城区「魔鬼的小费」二楼开阵 → 希望之邸 → 下水道南侧沃斯营地",
                            "reward":  "《23体护符》《23力拳套》《灵魂捕捉手套》《黯狱护甲》《俄耳甫斯之锤》+ 沃斯赠传奇《星界银剑》",
                            "doneSteps":  [
-
+                                             "SaidGoodbye"
                                          ]
                        },
                        {
@@ -1574,8 +1572,8 @@
                          "id":  "boss_raphael",
                          "act":  "Act 3",
                          "boss":  "大魔鬼 · 拉斐尔（希望之邸正殿）",
-                         "legendary":  "① 四角魂柱每秒给拉斐尔海量回血与强化，变身恶魔形态后伤害爆炸；② **荣誉模式最大致命陷阱 · 永恒反伤**：拉斐尔与小恶魔身上自带【瞬发地狱惩戒（Fleeting Protection）】，**只要承受光耀伤害（包括牧师灵体卫士/至圣斩！）立刻原地爆炸反弹双倍火焰伤害——无数满级圣武士一刀至圣斩当场把自己活活反死！**",
-                         "tip":  "致命避坑：拉斐尔与小魔鬼有超高额【光耀伤害反弹】，希望放神圣干预切勿放攻击光耀版（会反死自己），圣武士要开无敌球后再砍！打前闺房温泉补满，奥图迷舞/高DC怪物定身控死！",
+                         "legendary":  "① 四角魂柱每秒给拉斐尔海量回血与强化，变身恶魔形态后伤害爆炸；② **致命陷阱 · 光耀反伤**：拉斐尔自身自带一次性的【转瞬保护（Fleeting Protection）】（首次承受光耀伤害反弹双倍火焰伤害后即消失），而场上**坎比翁随从**则自带**持续性光耀反伤（光耀反击 / Radiant Retort）**——只要对其打出光耀伤害（含牧师灵体卫士/至圣斩/希望的攻击版神圣干预！）立刻反弹双倍力场伤害把自己活活反死！",
+                         "tip":  "致命避坑：拉斐尔有一次性光耀反伤、坎比翁随从有持续性【光耀伤害反弹】，希望放神圣干预切勿放攻击光耀版（会反死自己），圣武士要开无敌球或先破层再砍！打前闺房温泉补满，奥图迷舞/高DC怪物定身控死！",
                          "where":  "下城区希望之邸正门大厅（全游戏最爽史诗战）",
                          "dangerLevel":  "高危反伤坑",
                          "weakness":  "① **无视豁免神控**：拉斐尔初始不免疫**《奥图迷舞（Otto\u0027s Irresistible Dance）》**（无初始豁免强控原地跳舞 1 回合+受击优势！）且很怕武僧【震慑击】/ 狂战投掷倒地 /《人类/怪物定身术》（先由高敏锐弓手叠满 10 层奥法敏锐 +22DC 放怪物定身术 100% 控死变人形靶子！）；② 四根魂柱怕**力场与钝击（符文火药桶直接一锅端！）**。",
@@ -1681,7 +1679,6 @@
                                                  "MAG_PHB_Sentinel_Shield",
                                                  "MAG_Radiant_RadiatingOrb_Ring",
                                                  "MAG_Radiant_DamageBonusOnIlluminatedTarget_Ring",
-                                                 "OBJ_BloodPotion_Astarion",
                                                  "ARM_Splint_Body_Dwarven"
                                              ],
                               "checkPerma":  [
