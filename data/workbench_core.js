@@ -58,23 +58,48 @@
   function parseStatAddsFromText(str, primaryKey) {
     const cleaned = stripAlternativeFeatNotes(str);
     const adds = { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 };
-    const asiPat = /(?:\+2\s*(主属性|STR|DEX|CON|INT|WIS|CHA)|(主属性|Primary(?:\s*Stat)?|力|敏|体|智|感|魅|力量|敏捷|体质|智力|感知|魅力|STR|DEX|CON|INT|WIS|CHA)\s*\+2)/gi;
-    let mAsi;
-    while ((mAsi = asiPat.exec(cleaned)) !== null) {
-      const tok = String(mAsi[1] || mAsi[2] || "").trim().toLowerCase();
-      if (!tok || tok === "主属性" || tok.startsWith("primary")) {
-        if (primaryKey) adds[primaryKey] += 2;
-      } else {
-        const hit = BD_STAT_KEYS.find(sk => tok.startsWith(sk.zh) || tok === sk.en.toLowerCase() || tok === sk.key);
-        if (hit) adds[hit.key] += 2;
+    const resolveKey = (tok) => {
+      const t = String(tok || "").trim().toLowerCase();
+      if (!t || t === "主属性" || t === "主施法属性" || t.startsWith("primary")) return primaryKey || null;
+      const hit = BD_STAT_KEYS.find(sk => t.startsWith(sk.zh) || t === sk.en.toLowerCase() || t === sk.key);
+      return hit ? hit.key : null;
+    };
+    // Handle dual-option ASI such as "INT or WIS +2" before single-stat matching
+    let work = cleaned.replace(
+      /\b(STR|DEX|CON|INT|WIS|CHA)\s*(?:or|\/)\s*(STR|DEX|CON|INT|WIS|CHA)\s*\+2\b/gi,
+      (_m, a, b) => {
+        const ka = resolveKey(a);
+        const kb = resolveKey(b);
+        const chosen = (primaryKey && (ka === primaryKey || kb === primaryKey)) ? primaryKey : (ka || kb);
+        if (chosen) adds[chosen] += 2;
+        return " ";
       }
+    );
+    const asiPat = /(?:\+2\s*(主施法属性|主属性|STR|DEX|CON|INT|WIS|CHA)|(主施法属性|主属性|Primary(?:\s*Stat)?|力|敏|体|智|感|魅|力量|敏捷|体质|智力|感知|魅力|STR|DEX|CON|INT|WIS|CHA)\s*\+2)/gi;
+    let mAsi;
+    while ((mAsi = asiPat.exec(work)) !== null) {
+      const k = resolveKey(mAsi[1] || mAsi[2]);
+      if (k) adds[k] += 2;
     }
-    if (/(?:\(|（|\s)(?:力|力量|STR)\s*\+1|重甲大师|Heavy Armour Master/i.test(cleaned)) adds.str += 1;
-    if (/(?:\(|（|\s)(?:敏|敏捷|DEX)\s*\+1/i.test(cleaned)) adds.dex += 1;
-    if (/(?:\(|（|\s)(?:体|体质|CON)\s*\+1/i.test(cleaned)) adds.con += 1;
-    if (/(?:\(|（|\s)(?:智|智力|INT)\s*\+1/i.test(cleaned)) adds.int += 1;
-    if (/(?:\(|（|\s)(?:感|感知|WIS)\s*\+1/i.test(cleaned)) adds.wis += 1;
-    if (/(?:\(|（|\s)(?:魅|魅力|CHA)\s*\+1/i.test(cleaned)) adds.cha += 1;
+    const halfSpecs = [
+      ["str", /(?:(?:\(|（|\s|^)(?:力|力量|STR)\s*\+1|\+1\s*(?:(?:力|力量)|STR\b))/gi],
+      ["dex", /(?:(?:\(|（|\s|^)(?:敏|敏捷|DEX)\s*\+1|\+1\s*(?:(?:敏|敏捷)|DEX\b))/gi],
+      ["con", /(?:(?:\(|（|\s|^)(?:体|体质|CON)\s*\+1|\+1\s*(?:(?:体|体质)|CON\b))/gi],
+      ["int", /(?:(?:\(|（|\s|^)(?:智|智力|INT)\s*\+1|\+1\s*(?:(?:智|智力)|INT\b))/gi],
+      ["wis", /(?:(?:\(|（|\s|^)(?:感|感知|WIS)\s*\+1|\+1\s*(?:(?:感|感知)|WIS\b))/gi],
+      ["cha", /(?:(?:\(|（|\s|^)(?:魅|魅力|CHA)\s*\+1|\+1\s*(?:(?:魅|魅力)|CHA\b))/gi]
+    ];
+    halfSpecs.forEach(([k, re]) => {
+      let mHalf;
+      while ((mHalf = re.exec(work)) !== null) {
+        adds[k] += 1;
+      }
+    });
+    // Heavy Armour Master implies +1 STR when not already annotated with explicit (力+1)/(STR+1)/(+1 STR)
+    const hamPat = /(?:重甲大师|Heavy Armou?r Master)(?!\s*(?:\(|（)\s*(?:(?:\+1\s*)?(?:力|力量|STR)|(?:力|力量|STR)\s*\+1))/gi;
+    while (hamPat.exec(work) !== null) {
+      adds.str += 1;
+    }
     return adds;
   }
 
@@ -100,7 +125,7 @@
         for (let i = 0; i < 6; i++) {
           const raw = Number(stMap[BD_STAT_KEYS[i].key]) || 8;
           const bonus = i === p2 ? 2 : (i === p1 ? 1 : 0);
-          const base = (bonus > 0 && raw >= 8 + bonus) ? (raw - bonus) : raw;
+          const base = raw - bonus;
           if (base < 8 || base > 15 || costTbl[base] === undefined) {
             ok = false;
             break;
@@ -235,6 +260,25 @@
     return null;
   }
 
+  function applyOrderedGearAdds(startVal, changesList, statKey) {
+    const matched = (changesList || []).filter(ch => ch && ch.key === statKey);
+    const pos = matched.filter(ch => ch.delta >= 0).sort((a, b) => (a.cap || 24) - (b.cap || 24));
+    const neg = matched.filter(ch => ch.delta < 0);
+    let cur = startVal;
+    let delta = 0;
+    pos.forEach(ch => {
+      const before = cur;
+      cur = Math.max(cur, Math.min(ch.cap || 24, cur + ch.delta));
+      delta += (cur - before);
+    });
+    neg.forEach(ch => {
+      const before = cur;
+      cur = Math.max(ch.floor || 1, cur + ch.delta);
+      delta += (cur - before);
+    });
+    return { val: cur, delta };
+  }
+
   function computeMemberStatBreakdown(opts) {
     const o = opts || {};
     const stMap = o.stMap || {};
@@ -263,9 +307,10 @@
         eff.changes.forEach(ch => addChanges.push({ ...ch, cap: ch.cap || 24, floor: ch.floor || 1, itemId: id }));
       }
     });
-    if (o.race === "Gnome" && slotItemIds.includes("MAG_BG_Nimblefinger_Gloves")) {
+    const raceStr = String(o.race || "");
+    if (/Gnome|侏儒/i.test(raceStr) && slotItemIds.includes("MAG_BG_Nimblefinger_Gloves")) {
       addChanges.push({ key: "dex", delta: 2, cap: 20, floor: 1, itemId: "MAG_BG_Nimblefinger_Gloves" });
-    } else if ((o.race === "Halfling" || o.race === "Dwarf") && slotItemIds.includes("MAG_BG_Nimblefinger_Gloves")) {
+    } else if (/Halfling|Dwarf|半身人|矮人/i.test(raceStr) && slotItemIds.includes("MAG_BG_Nimblefinger_Gloves")) {
       addChanges.push({ key: "dex", delta: 1, cap: 20, floor: 1, itemId: "MAG_BG_Nimblefinger_Gloves" });
     }
     if (elixirEffect) {
@@ -298,17 +343,10 @@
       if (k === "cha" && hasMirrorMinorCha) permaVal = Math.min(24, permaVal + 1);
       naturalFinals[k] = permaVal;
 
-      // Apply gear additive effects respecting BG3 item caps on top of character base+perma
-      let withGear = permaVal;
-      let gDelta = 0;
-      addChanges.filter(ch => ch.key === k).forEach(ch => {
-        const before = withGear;
-        if (ch.delta >= 0) withGear = Math.max(withGear, Math.min(ch.cap || 24, withGear + ch.delta));
-        else withGear = Math.max(ch.floor || 1, withGear + ch.delta);
-        gDelta += (withGear - before);
-      });
-      const finalWithAdd = withGear;
-      gearAddTotals[k] = gDelta;
+      // Apply gear additive effects deterministically (positive caps ascending, then penalties)
+      const gearApplied = applyOrderedGearAdds(permaVal, addChanges, k);
+      const finalWithAdd = gearApplied.val;
+      gearAddTotals[k] = gearApplied.delta;
 
       const setInfo = setCandidates[k];
       if (setInfo && setInfo.value > finalWithAdd) {
@@ -327,7 +365,7 @@
     const race = String(raceText || "");
     const heavy = /(?:战士|圣武士|Fighter|Paladin|奥法骑|Eldritch|冠军|Champion|战师|BattleMaster|圣卫|古贤|复仇|破誓|生命领域|风暴领域|战争领域|自然领域|风暴牧|生命牧|战争牧|Life Domain|Tempest Domain|War Domain|Nature Domain|Tempest)/i.test(cls);
     const medium = heavy || /(?:野蛮人|Barbarian|游侠|Ranger|牧师|Cleric|德鲁伊|Druid|剑舞|勇气|咒剑|Swords|Valour|Valor|Hexblade|幽追|Gloom|巨人蛮|狂战|Berserker|星辰|Stars)/i.test(cls) || /(?:吉斯洋基|矮人|Githyanki|Dwarf)/i.test(race);
-    const light = medium || /(?:游荡者|Rogue|吟游诗人|Bard|邪术师|Warlock|刺客|Assassin|盗贼|Thief|风流|Swashbuckler|人类|半精灵|精灵|卓尔|Human|Half-Elf|Elf|Drow)/i.test(cls + " " + race);
+    const light = medium || /(?:游荡者|Rogue|吟游诗人|Bard|邪术师|Warlock|刺客|Assassin|盗贼|Thief|风流|Swashbuckler|人类|半精灵|Human|Half-Elf)/i.test(cls + " " + race);
     const shield = /(?:战士|圣武士|牧师|德鲁伊|游侠|野蛮人|勇气|咒剑|Fighter|Paladin|Cleric|Druid|Ranger|Barbarian|Valour|Valor|Hexblade|风暴牧|光明牧|生命牧|星辰)/i.test(cls) || /(?:人类|半精灵|Human|Half-Elf)/i.test(race);
     return { heavy, medium, light, shield };
   }
@@ -338,12 +376,12 @@
     const eff = String(item.effect || "");
     if (slot === "盾牌") return !!prof.shield;
     if (slot === "护甲/服装") {
-      if (/\(\s*服装/.test(eff) || /视为熟练|熟练项|Auto.?Proficien/i.test(eff) || item.id === "MAG_Infernal_Plate_Armor" || item.id === "ARM_Elven_Chain") {
+      if (/\(\s*(?:服装|Clothing)/i.test(eff) || /视为熟练|熟练项|Auto.?Proficien|considered proficient/i.test(eff) || item.id === "MAG_Infernal_Plate_Armor" || item.id === "MAG_PHB_ElvenChain_Armor") {
         return true;
       }
-      if (/\(\s*重甲/.test(eff)) return !!prof.heavy;
-      if (/\(\s*中甲/.test(eff)) return !!prof.medium;
-      if (/\(\s*轻甲/.test(eff)) return !!prof.light;
+      if (/\(\s*(?:重甲|Heavy\s+Armou?r)/i.test(eff)) return !!prof.heavy;
+      if (/\(\s*(?:中甲|Medium\s+Armou?r)/i.test(eff)) return !!prof.medium;
+      if (/\(\s*(?:轻甲|Light\s+Armou?r)/i.test(eff)) return !!prof.light;
     }
     return true;
   }
@@ -486,6 +524,9 @@
     }
 
     const saveHagKey = String(pm.hagHairStat || "").toLowerCase();
+    const saveMirrorKey = String(pm.mirrorStat || "").toLowerCase();
+    const saveMinorCha = !!pm.hasMinorChaBoon;
+    const hasMirrorFields = Object.prototype.hasOwnProperty.call(pm, "mirrorStat") || Object.prototype.hasOwnProperty.call(pm, "hasMinorChaBoon");
     const arajForSelf = !!(o.savePermaAcquired && o.savePermaAcquired.arajForSelf);
     const pendingHag = !!(o.hasHagPlanned && !(o.savePermaAcquired && o.savePermaAcquired.hagHair) && !saveHagKey);
 
@@ -512,32 +553,27 @@
         ? (Math.min(20, baseActual + usedFeatAddOnK + (saveHagKey === k ? 1 : 0)) + ((k === "str" && arajForSelf) ? 2 : 0))
         : natPlanExp;
 
-      // Apply save gear additives onto both planned and actual-truth expectations
-      const applyGearAdds = (startV) => {
-        let cur = startV;
-        let d = 0;
-        saveGearAddList.filter(ch => ch.key === k).forEach(ch => {
-          const b = cur;
-          if (ch.delta >= 0) cur = Math.max(cur, Math.min(ch.cap || 24, cur + ch.delta));
-          else cur = Math.max(ch.floor || 1, cur + ch.delta);
-          d += (cur - b);
-        });
-        return { val: cur, delta: d };
-      };
+      // Apply save gear additives deterministically onto both planned and actual-truth expectations
+      const applyGearAdds = (startV) => applyOrderedGearAdds(startV, saveGearAddList, k);
       const gearPlan = applyGearAdds(natPlanExp);
       const gearTruth = (baseActual !== null) ? applyGearAdds(natTruthExp) : gearPlan;
       saveGearAdds[k] = gearTruth.delta;
 
       const withGearExp = gearPlan.val;
       const expectedBeforeMirror = (lockInfo && lockInfo.value > withGearExp) ? lockInfo.value : withGearExp;
-      const mirrorExtra = (!lockInfo && !pm.isWhiteShadowheart && saveLv >= 10)
-        ? ((k === primaryKey && o.plannedMirror ? 2 : 0) + (k === "cha" && o.plannedMirrorMinorCha ? 1 : 0))
+      const actualMirrorAdd = !lockInfo
+        ? ((saveMirrorKey === k ? 2 : 0) + (k === "cha" && saveMinorCha ? 1 : 0))
         : 0;
+      const mirrorExtra = actualMirrorAdd > 0
+        ? actualMirrorAdd
+        : ((!hasMirrorFields && !lockInfo && !pm.isWhiteShadowheart && saveLv >= 10)
+            ? ((k === primaryKey && o.plannedMirror ? 2 : 0) + (k === "cha" && o.plannedMirrorMinorCha ? 1 : 0))
+            : 0);
       const expectedWithMirror = mirrorExtra > 0 ? Math.min(24, withGearExp + mirrorExtra) : expectedBeforeMirror;
       const mirrorMatched = mirrorExtra > 0 && Number.isFinite(saveVal) && (
         saveVal === expectedWithMirror ||
-        (k === "cha" && o.plannedMirrorMinorCha && saveVal === Math.min(24, withGearExp + 1)) ||
-        (k === primaryKey && o.plannedMirror && saveVal === Math.min(24, withGearExp + 2))
+        (actualMirrorAdd === 0 && k === "cha" && o.plannedMirrorMinorCha && saveVal === Math.min(24, withGearExp + 1)) ||
+        (actualMirrorAdd === 0 && k === primaryKey && o.plannedMirror && saveVal === Math.min(24, withGearExp + 2))
       );
 
       // Check whether difference came cleanly from an actual chosen Feat (including 17+half-feat vs clean 16+utility-feat, or 15 base + Resilient +1 -> 16)
@@ -551,10 +587,14 @@
       const allowFeatBaseDiff = (baseActual === null || baseActual === planStart || isCleanSwapBaseVsHalfFeat || isCleanHalfFeatBase);
       const featBaseVal = baseActual !== null ? baseActual : planStart;
       const featCap = isModOver12 ? 26 : 20;
+      const featExpectedNoMirror = Math.min(20, featBaseVal + actualFeatAdds[k] + (saveHagKey === k ? 1 : 0)) + ((k === "str" && arajForSelf) ? 2 : 0) + gearTruth.delta;
+      const featExpectedOver12 = Math.min(featCap, featBaseVal + actualFeatAdds[k] + (saveHagKey === k ? 1 : 0)) + ((k === "str" && arajForSelf) ? 2 : 0) + gearTruth.delta;
+      const featExpectedWithMirror = actualMirrorAdd > 0 ? Math.min(24, featExpectedNoMirror + actualMirrorAdd) : featExpectedNoMirror;
       const featExplainedDelta = hasExplicitFeats && featDelta !== 0 && !lockInfo && Number.isFinite(saveVal) &&
         allowFeatBaseDiff &&
-        (saveVal === Math.min(20, featBaseVal + actualFeatAdds[k] + (saveHagKey === k ? 1 : 0)) + ((k === "str" && arajForSelf) ? 2 : 0) + gearTruth.delta ||
-         (isModOver12 && saveVal === Math.min(featCap, featBaseVal + actualFeatAdds[k] + (saveHagKey === k ? 1 : 0)) + ((k === "str" && arajForSelf) ? 2 : 0) + gearTruth.delta));
+        (saveVal === featExpectedNoMirror ||
+         (actualMirrorAdd > 0 && saveVal === featExpectedWithMirror) ||
+         (isModOver12 && (saveVal === featExpectedOver12 || (actualMirrorAdd > 0 && saveVal === Math.min(26, featExpectedOver12 + actualMirrorAdd)))));
 
       const extraAvailableAdd = Math.max(0, (totalPlannedAdds[k] || 0) - (earnedFeatAdds[k] || 0));
       const earlyMaxNat = Math.min(20, planStart + Math.min(saveEarnedFeats * 2, (earnedFeatAdds[k] || 0) + extraAvailableAdd) + (saveHagKey === k ? 1 : 0)) + ((k === "str" && arajForSelf) ? 2 : 0);
@@ -569,7 +609,7 @@
         ? (baseActual + usedFeatAddOnK + (saveHagKey === k ? 1 : 0))
         : saveVal;
       const intentionalOdd = (k === primaryKey && pendingHag && effectiveOddCheckVal === 17) ||
-        (k === "cha" && !!o.plannedMirrorMinorCha && mirrorMatched && saveVal % 2 === 1 && saveVal >= 21) ||
+        (k === "cha" && ((saveMinorCha && saveVal % 2 === 1) || (!!o.plannedMirrorMinorCha && mirrorMatched && saveVal % 2 === 1 && saveVal >= 21))) ||
         (baseActual === null && saveGearAdds[k] !== 0 && (saveVal - saveGearAdds[k]) % 2 === 0) ||
         (baseActual === null && saveVal === planStart && futureHalfKeys.has(k)) ||
         (baseActual !== null && futureHalfKeys.has(k) && actualFeatAdds[k] === 0 && baseActual === planStart);
@@ -749,7 +789,6 @@
           const pickedAlt = customAltFeats.length > 0 ? customAltFeats : altFeats;
           const altNames = pickedAlt.map(sf => `${isEn ? `Lv${sf.level}` : `${sf.level}级`} ${isEn ? (sf.en || sf.zh || sf.key) : (sf.zh || sf.en || sf.key)}`);
           const altParen = altNames.length ? `（${altNames.join(" / ")}）` : "";
-          const altParenEn = altNames.length ? ` (${altNames.join(" / ")})` : "";
           hint = (baseActual !== null && baseActual !== planStart)
             ? (isEn
               ? `${lbl} ${saveVal} (guide ${expectedAtSave}): opened even ${baseActual} and picked ${altNames.join(" / ") || "utility feat"} instead of ${planStart} + half-feat`
@@ -778,8 +817,9 @@
         const isPrim = k === primaryKey;
         const absD = Math.abs(delta);
         const effBase = (baseActual !== null ? baseActual : saveVal);
-        const isLegalEvenSecondary = effBase % 2 === 0 && expectedAtSave % 2 === 0 &&
-          ((effBase >= 12 && expectedAtSave >= 12) || (k !== "con" && effBase >= 8 && effBase <= 12 && expectedAtSave >= 8 && expectedAtSave <= 12));
+        const effPlan = (baseActual !== null ? (planStart + earnedFeatAdds[k]) : expectedAtSave);
+        const isLegalEvenSecondary = effBase % 2 === 0 && effPlan % 2 === 0 &&
+          ((effBase >= 12 && effPlan >= 12) || (k !== "con" && effBase >= 8 && effBase <= 12 && effPlan >= 8 && effPlan <= 12));
         const isValidLateralSwap = !isPrim && !isOddWaste && basePb.pbOk && isLegalEvenSecondary;
         const isModOver12Upgrade = isModOver12 && !isOddWaste && delta > 0 && delta % 2 === 0 && saveVal <= 26;
         if (isValidLateralSwap) {
@@ -790,7 +830,7 @@
           hint = isEn
             ? `${lbl} ${saveVal} vs guide ${expectedAtSave} (valid even split)${gearNote}`
             : `${lbl} ${saveVal}（攻略 ${expectedAtSave}，偶数分配不影响加成，无需洗点）${gearNote}`;
-          lateralDiffs.push({ lbl, saveVal: baseActual !== null && gearDelta !== 0 ? `${saveVal}(开卡${baseActual})` : saveVal, expectedAtSave });
+          lateralDiffs.push({ lbl, saveVal: baseActual !== null && gearDelta !== 0 ? `${saveVal}(${isEn ? "base " : "开卡"}${baseActual})` : saveVal, expectedAtSave });
         } else if (isModOver12Upgrade) {
           status = "ok";
           hint = isEn
@@ -910,18 +950,26 @@
         return actualClsBlob.includes(String(ch).toLowerCase()) || (en && actualClsBlob.includes(en.toLowerCase()));
       });
       if (!hasMatch) {
+        const dispCls = isEn ? (pm.classesEn || pm.classes || "-") : (pm.classes || "-");
         issues.push({
           severity: "bad",
           code: "class_mismatch",
           msg: isEn
-            ? `Save class (${pm.classes || "-"}) does not match planned template (${o.buildName || "-"})`
+            ? `Save class (${dispCls}) does not match planned template (${o.buildName || "-"})`
             : `存档职业「${pm.classes || "-"}」与所选模板「${o.buildName || "-"}」跨度较大，建议匹配对应BD或找守墓人洗点`
         });
       }
     }
     if (splits.length > 1 && saveLv >= 5 && saveLv <= 6) {
+      const isPureCasterBuild = !!(
+        (o.build && /法系|Caster|Summoner/i.test(String(o.build.category || ""))) ||
+        /(魔能爆|Eldritch Blast|Sorlock|飞弹|Magic Missile)/i.test(String(o.buildName || ""))
+      );
       const expectsCasterOrBardExtra = /(剑舞|剑咏|Swords|Bladesing)/i.test(String(o.buildName || ""));
-      const expectsMartialExtra = expectsCasterOrBardExtra || /(战士|游侠|野蛮人|武僧|圣武士|Fighter|Ranger|Barbarian|Monk|Paladin)/i.test(classHints.join(" "));
+      const expectsMartialExtra = !isPureCasterBuild && (
+        expectsCasterOrBardExtra ||
+        /(战士|游侠|野蛮人|武僧|圣武士|Fighter|Ranger|Barbarian|Monk|Paladin)/i.test(classHints.join(" "))
+      );
       if (expectsMartialExtra) {
         const needSingleLv = expectsCasterOrBardExtra ? 6 : 5;
         const maxClsLv = Math.max(...splits.map(s => Number(s.level) || 0));

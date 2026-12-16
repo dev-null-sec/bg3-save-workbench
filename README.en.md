@@ -99,7 +99,7 @@ All reference data aligns directly to your loaded `.lsv` save so you do not have
 - **🧠 24 Patch 8 Honour Builds & Zero-Conflict Planner**
   Supports 4-hero squads (and expanded party mods), dynamic Hag's Hair / Araj's Potion / Mirror of Loss stat math, Withers respec comparison against your save, and build image exports.
 - **🛡️ Spoiler-Safe Mode & Steam `Shift+Tab` Overlay**
-  Locks future acts based on current progress; the Windows desktop version also auto-refreshes when you press `F5` in-game and works inside Steam's `Shift+Tab` overlay (`http://127.0.0.1:18899/`).
+  Locks future acts based on current progress; the Windows desktop version also auto-refreshes when you press `F5` in-game and works inside Steam's `Shift+Tab` overlay (`http://127.0.0.1:18333/`).
 
 ---
 
@@ -121,7 +121,7 @@ All reference data aligns directly to your loaded `.lsv` save so you do not have
 ### Option B: 💻 Windows Desktop App (Automatic `F5` Sync & Steam Overlay)
 1. Download the latest archive from **[GitHub Releases](https://github.com/dev-null-sec/bg3-save-workbench/releases/latest)** or **[Nexus Mods](https://www.nexusmods.com/baldursgate3/mods/27175)** and extract it into a regular folder.
 2. Double-click **`Launch_BG3_Save_Companion.bat`** (or **`启动存档工作台.bat`** for Chinese) to scan your saves and open the dashboard.
-3. Keep the small console window open while playing: pressing `F5` in-game refreshes the dashboard automatically, or open `http://127.0.0.1:18899/` inside Steam's `Shift+Tab` overlay and pin it.
+3. Keep the small console window open while playing: pressing `F5` in-game refreshes the dashboard automatically, or open `http://127.0.0.1:18333/` inside Steam's `Shift+Tab` overlay and pin it.
 
 ---
 

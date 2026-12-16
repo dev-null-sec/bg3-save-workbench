@@ -73,7 +73,7 @@ jobs:
           set -euo pipefail
           TAG="${EVENT_TAG:-$INPUT_TAG}"
           if [ -z "$TAG" ]; then
-            TAG="$(gh release list --repo "${{ github.repository }}" --limit 1 --json tagName --jq '.[0].tagName')"
+            TAG="$(gh release list --repo "${{ github.repository }}" --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName')"
           fi
           if [ -z "$TAG" ]; then
             echo "::error::Could not determine release tag to sync."
@@ -144,12 +144,17 @@ jobs:
 
           encoded_tag = urllib.parse.quote(tag, safe="")
           st, res = api_req("GET", f"/{repo}/-/releases/tags/{encoded_tag}")
+          latest_tag = subprocess.check_output(
+              ["gh", "release", "list", "--repo", os.environ["GITHUB_REPOSITORY"], "--exclude-drafts", "--exclude-pre-releases", "--limit", "1", "--json", "tagName", "--jq", ".[0].tagName"],
+              text=True,
+          ).strip()
+          make_latest_val = "true" if (not is_pre and (not latest_tag or latest_tag == tag)) else "false"
           release_payload = {
               "name": rel_name,
               "body": rel_body,
               "draft": False,
               "prerelease": is_pre,
-              "make_latest": "true",
+              "make_latest": make_latest_val,
           }
           if st == 404:
               create_payload = dict(release_payload)

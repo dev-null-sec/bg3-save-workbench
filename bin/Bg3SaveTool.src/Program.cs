@@ -25,6 +25,16 @@ internal static class Program
         string mode = args[0];
         string lsvPath = args[1];
         string outDir = args[2];
+        if (mode is not ("info" or "full" or "parse"))
+        {
+            Console.Error.WriteLine($"Unknown mode: {mode}. Usage: Bg3SaveTool <info|full|parse> <lsvPath> <outDir> [dataDir]");
+            return 1;
+        }
+        if (!File.Exists(lsvPath))
+        {
+            Console.Error.WriteLine($"Save file not found: {lsvPath}");
+            return 1;
+        }
         Directory.CreateDirectory(outDir);
 
         if (mode == "parse")

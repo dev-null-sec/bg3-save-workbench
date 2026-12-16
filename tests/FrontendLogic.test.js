@@ -603,8 +603,170 @@ test("Patch 8 save dataset fixture (Solo Epilogue Honour) audits CHA 21 & CON 23
   assert.strictEqual(audit.overall, "warn", `Expected only CON override warn for CHA 21 + CON 23, got: ${JSON.stringify(audit.issues)}`);
   const chaCell = audit.cells.find(c => c.key === "cha");
   assert.ok(chaCell && chaCell.saveVal === 21 && chaCell.status === "ok");
-  assert.ok(!audit.issues.some(i => i.code === "odd_stat"), "Should not raise odd_stat on CHA 21 when Patriar +1 CHA is active");
+  assert.ok(!audit.issues.some(i => i.code === "odd_waste"), "Should not raise odd_waste on CHA 21 when Patriar +1 CHA is active");
   assert.ok(audit.issues.some(i => i.code === "un_dumped_base" && i.key === "con"), "Should flag CON 14 overridden by Amulet of Greater Health (CON 23)");
+});
+
+test("Regression: computePointBuyMeta rejects stats where +2/+1 would yield base < 8", () => {
+  const all8 = core.computePointBuyMeta({ str: 8, dex: 8, con: 8, int: 8, wis: 8, cha: 8 }, "str", "en");
+  assert.strictEqual(all8.pbOk, false);
+  assert.ok(all8.cells.every(c => c.base >= 8), "Base stat must never drop below 8");
+  const single16 = core.computePointBuyMeta({ str: 16, dex: 8, con: 8, int: 8, wis: 8, cha: 8 }, "str", "en");
+  assert.strictEqual(single16.pbOk, false);
+  assert.ok(single16.cells.every(c => c.base >= 8), "Single 16 with all other 8s cannot legally place +1 bonus");
+});
+
+test("Regression: parseStatAddsFromText parity across all 24 ZH/EN builds and stacked half-feats", () => {
+  const builds = buildsDb.builds || [];
+  const enBuilds = (i18nEn.builds && i18nEn.builds.builds) || {};
+  for (const b of builds) {
+    const eb = enBuilds[b.id];
+    const stMap = core.parseStatStringToMap(b.abilityStats);
+    const pZh = core.inferPrimaryZhFromStats(b, stMap);
+    const pKey = (core.BD_STAT_KEYS.find(s => s.zh === pZh) || core.BD_STAT_KEYS[1]).key;
+    assert.deepStrictEqual(
+      core.inferAsiAndHalfFeats(b.feats, pKey),
+      core.inferAsiAndHalfFeats(eb.feats, pKey),
+      `ZH/EN feat ASI mismatch on build ${b.id}`
+    );
+  }
+  const stacked = core.inferAsiAndHalfFeats("Lv4 酒馆殴斗者(力+1) → Lv8 重甲大师(力+1) → Lv12 警觉", "str");
+  assert.strictEqual(stacked.asi, 2, "Two +1 STR half-feats should accumulate to +2");
+  const hamPlain = core.inferAsiAndHalfFeats("Lv4 Heavy Armour Master → Lv8 STR +2", "str");
+  assert.strictEqual(hamPlain.asi, 3, "Unannotated Heavy Armour Master should add +1 STR");
+});
+
+test("Regression: gear stat stacking is order-independent and Nimblefinger/Elven Chain work across locales", () => {
+  const baseOpts = {
+    stMap: { str: 8, dex: 16, con: 14, int: 8, wis: 10, cha: 16 },
+    primaryKey: "cha",
+    asiBonus: 4
+  };
+  const orderA = core.computeMemberStatBreakdown({ ...baseOpts, slotItemIds: ["MAG_GleamingSorcery_Hat", "MAG_WYRM_Commander_Longsword"] });
+  const orderB = core.computeMemberStatBreakdown({ ...baseOpts, slotItemIds: ["MAG_WYRM_Commander_Longsword", "MAG_GleamingSorcery_Hat"] });
+  assert.strictEqual(orderA.finals.cha, 24);
+  assert.strictEqual(orderB.finals.cha, 24);
+
+  const penA = core.computeMemberStatBreakdown({ ...baseOpts, hasMirror: true, slotItemIds: ["MAG_GleamingSorcery_Hat", "PLA_SmugglerRing"] });
+  const penB = core.computeMemberStatBreakdown({ ...baseOpts, hasMirror: true, slotItemIds: ["PLA_SmugglerRing", "MAG_GleamingSorcery_Hat"] });
+  assert.strictEqual(penA.finals.cha, penB.finals.cha);
+
+  const gnomeZh = core.computeMemberStatBreakdown({ ...baseOpts, race: "深地侏儒", slotItemIds: ["MAG_BG_Nimblefinger_Gloves"] });
+  assert.strictEqual(gnomeZh.finals.dex, 18);
+  const halflingZh = core.computeMemberStatBreakdown({ ...baseOpts, race: "轻足半身人", slotItemIds: ["MAG_BG_Nimblefinger_Gloves"] });
+  assert.strictEqual(halflingZh.finals.dex, 17);
+  const dwarfZh = core.computeMemberStatBreakdown({ ...baseOpts, race: "灰矮人", slotItemIds: ["MAG_BG_Nimblefinger_Gloves"] });
+  assert.strictEqual(dwarfZh.finals.dex, 17);
+
+  const wizProf = core.getArmorShieldProficiency("法师", "High Elf");
+  assert.strictEqual(wizProf.light, false, "Pure Elf Wizard should not gain Light Armour proficiency");
+  assert.strictEqual(core.canEquipFallbackItem({ id: "MAG_PHB_ElvenChain_Armor", slot: "护甲/服装", effect: "AC 14 (Medium Armour)" }, wizProf), true);
+  assert.strictEqual(core.canEquipFallbackItem({ id: "ARM_ScaleMail", slot: "护甲/服装", effect: "AC 14 (Medium Armour)" }, wizProf), false);
+});
+
+test("Regression: auditSaveMemberAgainstBd emits zero CJK strings in English mode (incl. lateral_swap base/gearDelta)", () => {
+  const res = core.auditSaveMemberAgainstBd({
+    isEn: true,
+    stMap: { str: 8, dex: 16, con: 14, int: 8, wis: 14, cha: 12 },
+    primaryKey: "dex",
+    classHints: ["游侠"],
+    buildName: "Gloom Stalker Assassin",
+    saveEquippedIds: ["PLA_SmugglerRing"],
+    saveMember: {
+      level: 4,
+      classes: "战士(战斗大师)",
+      classesEn: "Fighter (Battle Master)",
+      classSplits: [{ key: "fighter", zh: "战士", en: "Fighter", level: 4 }],
+      baseAbilities: { str: 8, dex: 16, con: 14, int: 8, wis: 12, cha: 14 },
+      abilities: { str: 8, dex: 16, con: 14, int: 8, wis: 12, cha: 13 }
+    }
+  });
+  const enBlob = JSON.stringify(res);
+  assert.ok(!/[\u4e00-\u9fff]/.test(enBlob), `CJK leak in EN audit output: ${enBlob}`);
+  const lat = res.issues.find(i => i.code === "lateral_swap");
+  assert.ok(lat && lat.msg.includes("(base "), `Expected lateral_swap with '(base ' in EN output, got: ${enBlob}`);
+});
+
+test("Regression: Chinese prefix half-feats, eb_sorlock Lv5/6 multiclass, actual Mirror fields, and ZH/EN permCalc parity", () => {
+  // 1) Chinese prefix half-feats (+1力 / +1体 / +1魅) must match without ASCII \b failure
+  const zhPrefix = core.inferAsiAndHalfFeats("酒馆殴斗者(+1力) → 坚韧(+1体) → 演艺(+1魅)", "str");
+  assert.strictEqual(zhPrefix.asi, 1);
+  assert.strictEqual(zhPrefix.halfByKey.con, 1);
+  assert.strictEqual(zhPrefix.halfByKey.cha, 1);
+
+  // 2) eb_sorlock official caster build must NOT trigger delayed_extra_attack at Lv5/Lv6
+  const ebBuild = (buildsDb.builds || []).find(b => b.id === "eb_sorlock");
+  assert.ok(ebBuild, "eb_sorlock build must exist");
+  const ebAudit = core.auditSaveMemberAgainstBd({
+    build: ebBuild,
+    stMap: { str: 8, dex: 16, con: 14, int: 8, wis: 10, cha: 16 },
+    primaryKey: "cha",
+    featsStr: "6级法术狙击 → 12级魅力+2",
+    classHints: ebBuild.classHints,
+    buildName: ebBuild.name,
+    saveMember: {
+      level: 5,
+      classes: "邪术师(旧日支配者) / 术士(龙族血脉)",
+      classSplits: [
+        { key: "warlock", zh: "邪术师", level: 2 },
+        { key: "sorcerer", zh: "术士", level: 3 }
+      ],
+      baseAbilities: { str: 8, dex: 16, con: 14, int: 8, wis: 10, cha: 16 },
+      abilities: { str: 8, dex: 16, con: 14, int: 8, wis: 10, cha: 16 }
+    }
+  });
+  assert.ok(!ebAudit.issues.some(i => i.code === "delayed_extra_attack"), `eb_sorlock Lv5 should not flag delayed_extra_attack: ${JSON.stringify(ebAudit.issues)}`);
+
+  // 3) Actual pm.mirrorStat (secondary or withoutPerma) & pm.hasMinorChaBoon (non-CHA build) are honored cleanly
+  const mirrorReal = core.auditSaveMemberAgainstBd({
+    stMap: { str: 8, dex: 16, con: 14, int: 8, wis: 12, cha: 10 },
+    primaryKey: "dex",
+    featsStr: "4级神射手 → 8级敏捷+2",
+    classHints: ["游侠"],
+    buildName: "幽影刺客",
+    plannedMirror: false,
+    plannedMirrorMinorCha: false,
+    saveMember: {
+      level: 12,
+      classes: "游侠(幽域追踪者)",
+      classSplits: [{ key: "ranger", zh: "游侠", level: 12 }],
+      mirrorStat: "dex",
+      hasMinorChaBoon: true,
+      baseAbilities: { str: 8, dex: 16, con: 14, int: 8, wis: 12, cha: 10 },
+      saveFeats: [
+        { level: 4, key: "Sharpshooter", adds: {} },
+        { level: 8, key: "Alert", adds: {} }
+      ],
+      abilities: { str: 8, dex: 18, con: 14, int: 8, wis: 12, cha: 11 }
+    }
+  });
+  assert.ok(!mirrorReal.issues.some(i => i.code === "odd_waste"), `hasMinorChaBoon CHA 11 should not flag odd_waste: ${JSON.stringify(mirrorReal.issues)}`);
+  assert.ok(!mirrorReal.issues.some(i => i.severity === "bad"), `Actual mirrorStat + utility feat swap should not flag bad: ${JSON.stringify(mirrorReal.issues)}`);
+
+  // 4) ZH/EN permCalc (withPerma / withoutPerma / mirrorOnly) feats & startStats parity across all 24 builds
+  const enBuilds = (i18nEn.builds && i18nEn.builds.builds) || {};
+  for (const b of (buildsDb.builds || [])) {
+    const eb = enBuilds[b.id];
+    const stMap = core.parseStatStringToMap(b.abilityStats);
+    const pZh = core.inferPrimaryZhFromStats(b, stMap);
+    const pKey = (core.BD_STAT_KEYS.find(s => s.zh === pZh) || core.BD_STAT_KEYS[1]).key;
+    for (const mode of ["withPerma", "withoutPerma", "mirrorOnly"]) {
+      const zhM = b.permCalc && b.permCalc[mode];
+      const enM = eb && eb.permCalc && eb.permCalc[mode];
+      if (!zhM) continue;
+      assert.ok(enM && enM.feats && enM.startStats && enM.route, `EN ${b.id}.permCalc.${mode} missing required fields`);
+      assert.deepStrictEqual(
+        core.parseStatStringToMap(zhM.startStats),
+        core.parseStatStringToMap(enM.startStats),
+        `ZH/EN startStats mismatch on ${b.id}.permCalc.${mode}`
+      );
+      assert.deepStrictEqual(
+        core.inferAsiAndHalfFeats(zhM.feats, pKey),
+        core.inferAsiAndHalfFeats(enM.feats, pKey),
+        `ZH/EN permCalc feats mismatch on ${b.id}.permCalc.${mode}`
+      );
+    }
+  }
 });
 
 console.log(`FrontendLogic.test.js PASSED (${passed} tests).`);

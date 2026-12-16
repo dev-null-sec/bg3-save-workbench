@@ -198,7 +198,13 @@ jobs:
             }
             const leaks = findCjk(i18n);
             if (leaks.length > 0) throw new Error("CJK leak in i18n_en.json: " + leaks.join(", "));
-            console.log(`Node invariants OK: ${builds.length} ZH/EN builds at strict 27/27 point-buy, 0 CJK leaks.`);
+            const verJson = JSON.parse(fs.readFileSync("version.json", "utf8"));
+            const verJsRaw = fs.readFileSync("data/version.js", "utf8").trim().replace(/^window\.__BG3_VERSION__\s*=\s*/, "").replace(/;\s*$/, "");
+            const verJs = JSON.parse(verJsRaw);
+            if (JSON.stringify(verJson) !== JSON.stringify(verJs)) {
+              throw new Error(`version.json (${verJson.version}) and data/version.js (${verJs.version}) are out of sync`);
+            }
+            console.log(`Node invariants OK: ${builds.length} ZH/EN builds at strict 27/27 point-buy, 0 CJK leaks, version manifest synced.`);
           '
           node tests/FrontendLogic.test.js
 
@@ -208,7 +214,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
       - name: Setup .NET 8
         uses: actions/setup-dotnet@v4
@@ -230,8 +236,15 @@ jobs:
         shell: pwsh
         run: |
           $changed = @()
-          try { $changed = git diff --name-only HEAD~1..HEAD 2>$null } catch { $changed = @() }
-          $csChanged = @($changed | Where-Object { $_ -match '^bin/Bg3SaveCore/.*\.cs$' })
+          $baseRef = "${{ github.base_ref }}"
+          try {
+            if ($baseRef) {
+              $changed = git diff --name-only "origin/$baseRef...HEAD" 2>$null
+            } else {
+              $changed = git diff --name-only HEAD~1..HEAD 2>$null
+            }
+          } catch { $changed = @() }
+          $csChanged = @($changed | Where-Object { $_ -match '^bin/(Bg3SaveCore|Bg3SaveTool\.src|Bg3SaveWasm\.src)/.*\.cs$' })
           if ($csChanged.Count -gt 0) {
             $binSynced = @($changed | Where-Object { $_ -in @('bin/Bg3SaveCore.dll', 'wasm/_framework/Bg3SaveCore.wasm') })
             if ($binSynced.Count -lt 2) {
@@ -247,4 +260,5 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $savesJson = powershell -NoProfile -ExecutionPolicy Bypass -File bin/parse_save.ps1 -ListSaves
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $null = ($savesJson -join "`n") | ConvertFrom-Json
           Write-Host "Windows PowerShell 5.1 server & parser smoke test OK."

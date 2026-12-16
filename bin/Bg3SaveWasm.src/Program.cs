@@ -57,8 +57,13 @@ public static partial class SaveWasmBridge
         try
         {
             var sw = Stopwatch.StartNew();
-            string cleanName = Path.GetFileName(string.IsNullOrWhiteSpace(fileName) ? "save.lsv" : fileName);
-            long modMsLong = lastModifiedMs > 0 ? (long)lastModifiedMs : 0L;
+            string rawName = string.IsNullOrWhiteSpace(fileName) ? "save.lsv" : fileName;
+            string cleanName = rawName.Split(['/', '\\'], StringSplitOptions.RemoveEmptyEntries).LastOrDefault() ?? "save.lsv";
+            string folderLabel = Path.GetFileNameWithoutExtension(cleanName);
+            if (string.IsNullOrEmpty(folderLabel)) folderLabel = cleanName;
+            long modMsLong = (double.IsFinite(lastModifiedMs) && lastModifiedMs > 0 && lastModifiedMs <= 253402128000000d)
+                ? (long)lastModifiedMs
+                : 0L;
             byte[] hash = SHA256.HashData(Encoding.UTF8.GetBytes($"{cleanName}|{lsvBytes.Length}|{modMsLong}"));
             string cacheKey = "wasm_" + Convert.ToHexString(hash)[..12].ToLowerInvariant();
             DateTime fallbackTime = modMsLong > 0
@@ -70,7 +75,7 @@ public static partial class SaveWasmBridge
                 ms,
                 _refs,
                 cleanName,
-                cleanName,
+                folderLabel,
                 "", // Sanitized: never expose local user paths in WASM mode
                 cacheKey,
                 fallbackTime);

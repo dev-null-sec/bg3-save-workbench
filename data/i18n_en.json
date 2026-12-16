@@ -67,6 +67,7 @@
     "returnBarJumpAct": "Act Filter: {act}",
     "returnBarJumpPerma": "Viewing Permanent Buffs",
     "returnBarJumpMaterials": "Viewing Key Material Locations",
+    "returnBarJumpSpecial": "Viewing Special Curios",
     "returnBarDismiss": "Dismiss",
     "questRewardDetailTip": "Click to view item details: {name}",
     "bdSlotClickDetail": "Click to view item details: {name}",
@@ -123,8 +124,8 @@
     "missableGatesTitle": "Permanent Missable Gates & Point-of-No-Return Radar",
     "missableGatesSub": "Tracks irreversible cutoff points before Act transitions",
     "gateActive": "Current Act Gate",
-    "gateUpcoming": "Upcoming",
-    "gatePassed": "Passed",
+    "gateUpcoming": "Upcoming · {act}",
+    "gatePassed": "Passed ({act})",
     "gateCheckedCount": "Missing {miss} / Checked {done}/{total}",
     "catModeGrid": "Compact Grid",
     "catModeRegion": "By Region",
@@ -524,6 +525,7 @@
     "toastPickedNextSlot": "✓ Equipped {item}, moved to {next}",
     "toastPickedDone": "✓ Equipped {item}",
     "toastPrologueNoMap": "No Prologue map backdrop yet — copied coordinates: {coords}",
+    "toastSpoilerMapLocked": "🛡 Spoiler-Safe Mode active (cap Act {act}) — later-act map locked; coordinates copied",
     "bdPresetHint": "Quick Team Presets (1-click 4-hero setup):",
     "bdPresetCollapsedHint": "5 team templates collapsed",
     "bdHidePresetsBtn": "Hide Templates ▲",
@@ -652,7 +654,7 @@
     "permaTagMirrorCha": "Patriar +1 CHA",
     "toastCustomModeOn": "Switched to Full Custom Build mode (per-act gear slots enabled)",
     "toastCustomResetDone": "Reset build edits back to template defaults",
-    "toastNoOwnedForFill": "No owned items found yet—load a save or check owned items in Catalog first",
+    "toastNoOwnedForFill": "No owned items found (≤ {stage}) — check stage or mark owned items in Catalog first",
     "toastFilledFromOwned": "Filled / swapped {n} slot(s) using your owned inventory",
     "toastAlreadyOwnedOrNoMatch": "All slots already use owned items or no unused owned slot upgrade found",
     "bdSheetOpen": "Hide Guide",
@@ -960,6 +962,9 @@
     "auditCritLow": "Below Tactician",
     "auditCritLowSub": "Difficulty tags: {diffs}",
     "auditJackDone": "✓ 12/12 Classes Ready",
+    "auditShovelLearned": "✓ Shovel Permanently Learned",
+    "auditShovelLearnedSub": "Save flags confirm Shovel's permanent summon spell has been learned — summon anytime from your spellbook!",
+    "auditShovelEverSummoned": "✓ Shovel Summoned Before",
     "auditShovelSummoned": "✓ Shovel Summoned",
     "auditShovelSummonedSub": "Quasit Shovel is in your party—summon and talk once for the trophy. Keep original name and speak with a Wizard/Sorcerer/Warlock to learn the permanent spell.",
     "auditShovelScroll": "📜 Scroll ×{cnt}",
@@ -1095,7 +1100,7 @@
     "bdTierT0Header": "🌟 T0 Meta Picks",
     "bdTierT1Header": "🔥 T1 Top Contenders",
     "bdTierT2Header": "⚔️ T2 Solid Performers",
-    "memberNFallback": "Hero {n}",
+    "memberNFallback": "Member {n}",
     "pickerOwnOtherSlot": "Own Other Slot",
     "actCrossAll": "All 3 Acts",
     "altRouteFallback": "Alternate Source",
@@ -1314,6 +1319,7 @@
     "psThemeObsidian": "Matte Charcoal",
     "toastPosterDownloaded": "Reference PNG downloaded",
     "toastPosterFileProtoTip": "file:// origin restricted sprite sheet export; exported crisp vector icon badges instead",
+    "toastPosterExportFail": "PNG export failed. Please retry or try a smaller poster layout",
     "toastPosterCopiedImg": "Reference PNG copied to clipboard! Paste with Ctrl+V",
     "psThemeParchment": "Warm Paper",
     "psChkPitfalls": "Pitfalls",
@@ -1371,7 +1377,10 @@
     "bdOpRespecTag": "Withers Respec",
     "bdOpFeatBadge": "Feat",
     "bdOpCapBadge": "Final Cap",
-    "bdOpPointBuyPrefix": "Point-Buy +2/+1"
+    "bdOpPointBuyPrefix": "Point-Buy +2/+1",
+    "gateAllCleared": "All items collected",
+    "gateMissingCount": "{n} missing",
+    "toastMoreNChanges": " (+{n} total)"
   },
   "enums": {
     "acts": {
@@ -1534,6 +1543,11 @@
       "防护学派": "Abjuration",
       "预言学派": "Divination",
       "剑咏学派": "Bladesinging",
+      "咒法学派": "Conjuration",
+      "惑控学派": "Enchantment",
+      "幻术学派": "Illusion",
+      "死灵学派": "Necromancy",
+      "变化学派": "Transmutation",
       "武僧": "Monk",
       "散打宗": "Way of the Open Hand",
       "暗影宗": "Way of Shadow",
@@ -1546,6 +1560,8 @@
       "战争领域": "War Domain",
       "诡术领域": "Trickery Domain",
       "死亡领域": "Death Domain",
+      "知识领域": "Knowledge Domain",
+      "自然领域": "Nature Domain",
       "德鲁伊": "Druid",
       "月亮结社": "Circle of the Moon",
       "大地结社": "Circle of the Land",
@@ -1623,6 +1639,7 @@
       "鬼婆头皮 (+1属性)": "Auntie Ethel's Hair (+1 Stat)",
       "波尔的祝福 (对流血优势)": "BOOOAL's Benediction (Adv. vs Bleeding)",
       "劳薇塔的爱 (低血量豁免与攻击+2)": "Loviatar's Love (+2 ATK/Saves under 30% HP)",
+      "洛维塔之爱 (30%血以下+2攻/豁)": "Loviatar's Love (+2 ATK/Saves under 30% HP)",
       "塞尔死灵之语 (Act 1过检定)": "Necromancy of Thay (Act 1)",
       "死亡之舞 (塞尔死灵完结四食尸鬼)": "Danse Macabre (4 Ghouls)",
       "永久活力药水 (+2力量)": "Potion of Everlasting Vigour (+2 STR)",
@@ -2484,8 +2501,8 @@
         "id": "boss_raphael",
         "act": "Act 3",
         "boss": "Raphael (House of Hope)",
-        "legendary": "Four Soul Pillars power up Raphael while Cambions & Raphael carry **Fleeting Protection (Radiant Retort)**—dealing Radiant damage (even Divine Smite or Hope's offensive Divine Intervention!) rebounds **double Fire damage** that instantly one-shots Paladins & Hope!",
-        "tip": "DEADLY TRAP: Raphael & Cambions reflect double Fire damage on ANY Radiant hit! Never cast Hope's offensive Radiant Divine Intervention, use Boudoir faucets pre-fight, and lock Raphael with Otto's/Hold Monster inside Globe.",
+        "legendary": "Four Soul Pillars power up Raphael while Raphael himself carries one-time **Fleeting Protection** (rebounds double Fire damage on the first Radiant hit, then expires) and his **Cambion** adds carry persistent **Radiant Retort** (rebounding double Force damage on ANY Radiant hit—including Divine Smite or Hope's offensive Divine Intervention!).",
+        "tip": "DEADLY TRAP: Raphael has one-time Radiant reflection (Fleeting Protection) and his Cambions carry persistent Radiant Retort! Never cast Hope's offensive Radiant Divine Intervention, use Boudoir faucets pre-fight, and lock Raphael with Otto's/Hold Monster inside Globe.",
         "where": "House of Hope Main Foyer",
         "dangerLevel": "Radiant Retort Trap",
         "weakness": "Zero initial save against Otto's Irresistible Dance (locks him dancing turn 1!) and vulnerable to 10-stack Acuity Hold Monster / Prone / Stun; Pillars die fast to Force/Bludgeoning/Runepowder barrels.",
@@ -2736,8 +2753,8 @@
         "id": "boss_raphael",
         "act": "Act 3",
         "boss": "Raphael (House of Hope)",
-        "legendary": "Four Soul Pillars power up Raphael while Cambions & Raphael carry **Fleeting Protection (Radiant Retort)**—dealing Radiant damage (even Divine Smite or Hope's offensive Divine Intervention!) rebounds **double Fire damage** that instantly one-shots Paladins & Hope!",
-        "tip": "DEADLY TRAP: Raphael & Cambions reflect double Fire damage on ANY Radiant hit! Never cast Hope's offensive Radiant Divine Intervention, use Boudoir faucets pre-fight, and lock Raphael with Otto's/Hold Monster inside Globe.",
+        "legendary": "Four Soul Pillars power up Raphael while Raphael himself carries one-time **Fleeting Protection** (rebounds double Fire damage on the first Radiant hit, then expires) and his **Cambion** adds carry persistent **Radiant Retort** (rebounding double Force damage on ANY Radiant hit—including Divine Smite or Hope's offensive Divine Intervention!).",
+        "tip": "DEADLY TRAP: Raphael has one-time Radiant reflection (Fleeting Protection) and his Cambions carry persistent Radiant Retort! Never cast Hope's offensive Radiant Divine Intervention, use Boudoir faucets pre-fight, and lock Raphael with Otto's/Hold Monster inside Globe.",
         "where": "House of Hope Main Foyer",
         "dangerLevel": "Radiant Retort Trap",
         "weakness": "Zero initial save against Otto's Irresistible Dance (locks him dancing turn 1!) and vulnerable to 10-stack Acuity Hold Monster / Prone / Stun; Pillars die fast to Force/Bludgeoning/Runepowder barrels.",
@@ -3061,7 +3078,7 @@
             "startStats": "STR 8 / DEX 16 / CON 14 / INT 16 / WIS 12 / CHA 8",
             "capTarget": "DEX 18 (16 base + 2 ASI), clean even split",
             "feats": "Lv 4 Savage Attacker -> Lv 12 DEX +2",
-            "route": "Never start 17 DEX without Hair! Start 16 DEX, put the spare points into 10 WIS vs. CC, and take DEX +2 at Lv 12."
+            "route": "Never start 17 DEX without Hair! Start 16 DEX, put the spare points into 12 WIS vs. CC, and take DEX +2 at Lv 12."
           },
           "mirrorOnly": {
             "startStats": "STR 8 / DEX 16 / CON 14 / INT 16 / WIS 12 / CHA 8",
@@ -3191,7 +3208,7 @@
               "lv": 7,
               "cls": "Paladin 1",
               "picks": [
-                "Heavy Armor / Martial Weapons"
+                "Martial Weapons (multiclassing Paladin does not grant Heavy Armor; Bladesong requires Light/No Armor)"
               ],
               "tag": "Dip"
             },
@@ -3252,7 +3269,7 @@
           "College of Swords"
         ],
         "role": "Best all-around party face & controller: Ranged Slashing Flourish stacks 10 Arcane Acuity (+10 DC) in one turn -> Mystic Scoundrel Bonus Action 100% Hold Monster / Command + Bhaalist Piercing DPR",
-        "progression": "1-6 Swords Bard (Extra Attack) -> 7 Fighter (Archery +2, shields/armour, CON saves) -> 8 Wizard (scribe Haste/Shield/Conjure Elemental) -> 9-12 Swords Bard 10 (Magical Secrets: Command, Counterspell)",
+        "progression": "1-6 Swords Bard (Extra Attack) -> 7 Fighter (Archery +2, Medium Armour/Shields; respec to Fighter 1 start for CON saves) -> 8 Wizard (scribe Haste/Shield/Conjure Elemental) -> 9-12 Swords Bard 10 (Magical Secrets: Command, Counterspell)",
         "abilityStats": "STR 8 (Str Elixir or offhand Hill Giant Club for Titanstring) / DEX 17 / CON 14 / INT 8 / WIS 10 / CHA 16 (16 DEX / 14 CON / 12 WIS / 16 CHA without Hair)",
         "feats": "Sharpshooter / DEX +2",
         "elixir": "Elixir of Hill/Cloud Giant Strength (with Titanstring) / Elixir of Bloodlust",
@@ -4327,7 +4344,7 @@
           "withPerma": {
             "startStats": "STR 8 / DEX 16 / CON 15 / INT 8 / WIS 17 / CHA 8 (Giant Elixir!)",
             "capTarget": "WIS 22 (17 + 1 Hair + 2 ASI + 2 Mirror), CON 15 + 1 TB = 16 (+1 WIS via Khalid's Gift in Act 3!)",
-            "feats": "Lv4 TB (CON+1) -> Lv11 (Monk 8) WIS +2 -> Lv12 (Rogue 4) Alert (9/3 gets Lv4 feat only)",
+            "feats": "Lv4 TB (CON+1) -> Lv11 (Monk 8) WIS +2 -> Lv12 (Rogue 4) Alert (9/3 gets 2 feats: Lv4 & Lv11)",
             "route": "With Hair (+1 WIS), Boots of Uninhibited Kushigo + Manifestation scale every punch sky-high. Stock 25+ Hill Giant Elixirs from Ethel before the Teahouse!"
           },
           "withoutPerma": {
@@ -4722,7 +4739,7 @@
           "Draconic Bloodline"
         ],
         "role": "Unkillable retaliation juggernaut (Solo god): 20 Arcane Ward + upcast Armour of Agathys + Fire Shield (Chill) + Wet 2x baits opportunity attacks that kill bosses while you take 0 damage",
-        "progression": "1 White Draconic Sorcerer (Armour of Agathys + CON saves) -> 2 Tempest Cleric (Heavy Armour/Shield + Create Water + Destructive Wrath) -> 3-12 Abjuration Wizard (20 Ward stacks + Projected Ward)",
+        "progression": "1 White Draconic Sorcerer (Armour of Agathys + CON saves) -> 2 Tempest Cleric (Heavy Armour/Shield + Create Water) -> 3-12 Abjuration Wizard (20 Ward stacks + Projected Ward)",
         "abilityStats": "STR 8 / DEX 14 / CON 16 / INT 17 / WIS 10 / CHA 8 (16 INT / 12 WIS without Hair; keep AC low-mid so AI actually swings at you!)",
         "feats": "Dual Wielder / INT +2 / Alert",
         "elixir": "Elixir of Bloodlust / Elixir of Arcane Cultivation",
@@ -6333,7 +6350,7 @@
               "lv": 9,
               "cls": "Fighter 1",
               "picks": [
-                "Defence (+1 AC) + Armor/Shield"
+                "Defence (+1 AC) + Medium Armor/Shield"
               ],
               "tag": "Dip"
             },
@@ -7009,7 +7026,7 @@
           },
           "mirrorOnly": {
             "startStats": "STR 16 / DEX 14 / CON 16 / INT 8 / WIS 12 / CHA 8",
-            "capTarget": "STR 22 (16 + 2 + 2 + 2 Mirror)",
+            "capTarget": "STR 20 (16 + 2 ASI + 2 Mirror)",
             "feats": "Lv 4 GWM -> Lv 6 STR +2 -> Lv 8 Savage Attacker -> Lv 12 Alert",
             "route": "Mirror hits 20 STR with 1 ASI, leaving room for both Savage Attacker and Alert."
           }
@@ -7579,7 +7596,7 @@
           "primaryStat": "WIS",
           "withPerma": {
             "startStats": "STR 8 / DEX 14 / CON 15 / INT 10 / WIS 17 / CHA 10",
-            "route": "Hag's Hair + Mirror push WIS to 20 while Tavern Brawler doubles unarmed Wild Shape attack/damage.",
+            "route": "Hag's Hair + Mirror push WIS to 20 while Tavern Brawler doubles unarmed Wild Shape attack rolls (and damage outside Honour Mode).",
             "feats": "Lv4 Tavern Brawler (CON +1) -> Lv8 Alert -> Lv12 WIS +2",
             "capTarget": "WIS 20 (Wild Shape STR up to 22/Earth Myrmidon)"
           },
@@ -7590,7 +7607,10 @@
             "capTarget": "WIS 18-20"
           },
           "mirrorOnly": {
-            "startStats": "STR 8 / DEX 14 / CON 15 / INT 10 / WIS 16 / CHA 12"
+            "startStats": "STR 8 / DEX 14 / CON 15 / INT 10 / WIS 16 / CHA 12",
+            "capTarget": "WIS 20 (16 + 2 ASI + 2 Mirror)",
+            "feats": "Lv4 Tavern Brawler (CON +1) -> Lv8 Alert -> Lv12 WIS +2",
+            "route": "Skip Hag's Hair for your main carry and grab Act 3 Mirror of Loss +2 to hit 20 WIS cleanly."
           }
         },
         "buildGuide": {
@@ -7639,7 +7659,7 @@
             ]
           },
           "gearSynergy": {
-            "respecPitfall": "Only Earth Myrmidon uses unarmed strikes (full Tavern Brawler damage+hit); Water/Air/Fire Myrmidons use weapons (TB adds hit accuracy only).",
+            "respecPitfall": "Only Earth Myrmidon uses unarmed strikes (TB doubles hit rolls in Honour Mode, and both hit+damage outside Honour Mode); Water/Air/Fire Myrmidons use weapons.",
             "downgradeRule": "If Armour of Moonbasking is missed in Act 3, Barkskin/Yuan-Ti helps human form while Tavern Brawler Owlbear carries combat.",
             "virtualSlotNote": "Never wear Abyss Beckoner gloves with Dryads/Elementals — they are not Madness-immune and will turn hostile!",
             "coreEngine": "Cast concentration terrain + summons before transforming, then Wild Shape into Owlbear or Earth Myrmidon with Tavern Brawler + Armour of Moonbasking (+2 AC & temp HP). Dying in Wild Shape simply reverts you to full-HP caster form."
@@ -7678,7 +7698,7 @@
               "lv": 4,
               "cls": "Moon Druid 4",
               "picks": [
-                "2x STR unarmed beast hits; 15 CON+1=16"
+                "2x STR to unarmed beast attack rolls (Honour: hit only; non-Honour: hit + damage); 15 CON+1=16"
               ],
               "tag": "Feat",
               "feat": "Tavern Brawler (CON+1)"
@@ -7789,19 +7809,20 @@
           "withPerma": {
             "startStats": "STR 8 / DEX 14 / CON 16 / INT 17 / WIS 10 / CHA 8",
             "route": "Necromancy of Thay gives 4 free Ghouls; Mirror pushes casting stat to 20+.",
-            "feats": "Lv4 Dual Wielder -> Lv10 (6 Wiz / 4 Druid) INT +2 (Lv4/8/12 for 12 Death Cleric)",
+            "feats": "Lv5 (Wiz 4) Dual Wielder -> Lv10 (6 Wiz / 4 Druid) INT +2 (Lv4/8/12 for 12 Death Cleric)",
             "capTarget": "INT 22 (17 + 1 Hair + 2 ASI + 2 Mirror)"
           },
           "withoutPerma": {
             "startStats": "STR 8 / DEX 14 / CON 16 / INT 16 / WIS 12 / CHA 8",
             "route": "Relies cleanly on Staff of Cherished Necromancy free high-level Blight/Inflict Wounds casts.",
-            "feats": "Lv4 Dual Wielder -> Lv10 (6 Wiz / 4 Druid) INT +2 (Lv4/8/12 for 12 Death Cleric)",
+            "feats": "Lv5 (Wiz 4) Dual Wielder -> Lv10 (6 Wiz / 4 Druid) INT +2 (Lv4/8/12 for 12 Death Cleric)",
             "capTarget": "INT 18 (16 + 2 ASI)"
           },
           "mirrorOnly": {
             "startStats": "STR 8 / DEX 14 / CON 16 / INT 16 / WIS 12 / CHA 8",
             "capTarget": "INT 20 (16 + 2 ASI + 2 Mirror)",
-            "feats": "Lv4 Dual Wielder -> Lv10 (6 Wiz / 4 Druid) INT +2"
+            "feats": "Lv5 (Wiz 4) Dual Wielder -> Lv10 (6 Wiz / 4 Druid) INT +2",
+            "route": "Skip Act 1 Hag's Hair and use Act 3 Mirror of Loss to hit 20 INT cleanly."
           }
         },
         "buildGuide": {
@@ -7810,7 +7831,7 @@
             {
               "lv": "Lv1–6 (Necromancer / Death Core)",
               "cls": "1 Druid -> 2-7 Necromancer (or pure 12 Death Cleric)",
-              "pick": "6/6 INT build: Lv1 Druid for shield/armor, Lv2-7 Necromancer (Lv4 Dual Wielder, Lv7 Undead Thralls); or pure 12 Death Cleric."
+              "pick": "6/6 INT build: Lv1 Druid for shield/armor, Lv2-7 Necromancer (Lv5/Wiz 4 Dual Wielder, Lv7 Undead Thralls); or pure 12 Death Cleric."
             },
             {
               "lv": "Lv7–12 (6 Spore Army)",
@@ -8334,7 +8355,7 @@
         "ii_8": {
           "act": "Act 3",
           "where": "Lower City · Steel Watch Foundry & Steel Watchers",
-          "note": "Abundant Enriched Infernal Iron found inside the Foundry and dropped by Steel Watchers"
+          "note": "Abundant Enriched Infernal Iron found inside the Foundry and dropped by Steel Watchers (Note: Enriched Infernal Iron cannot be given to Dammon for Karlach's engine or Flawed Helldusk gear—sell only)"
         }
       },
       "mithralOre": {
@@ -8948,8 +8969,8 @@
         "window": "With both Scratch and the Owlbear Cub adopted, clearing the camp queue triggers this scene and pops 'You Have Two Hands for a Reason'!"
       },
       "NIGHT_SchoolOgreDebtCollection": {
-        "title": "Ogre / Debt Collection Miscellaneous Night Visit",
-        "window": "Low-priority leftover event from unresolved Act 1 deals carrying over into camp"
+        "title": "Lump / Ogre Debt Collection Miscellaneous Night Visit",
+        "window": "Low-priority Act 1 camp event triggered if you blew Lump's War Horn without settling his debt"
       },
       "NIGHT_ORI_Gale_ElminsterVisit": {
         "title": "Elminster's Camp Visit & Mystra's Decree (Critical Gale & Main Quest)",
@@ -9089,7 +9110,7 @@
       },
       "NIGHT_OrthonVisit": {
         "title": "Yurgir's Camp Visit: Proposal to Raid the House of Hope",
-        "window": "Triggers late Act 2 / early Act 3 if you killed or persuaded Yurgir in the Gauntlet of Shar"
+        "window": "Triggers in Act 3 after meeting Raphael at Sharess' Caress if you killed or persuaded Yurgir in Act 2"
       },
       "CAMP_MinscJaheira_CFM_Reunion": {
         "title": "Minsc & Jaheira's Old-Comrades Fireside Reunion",

@@ -1,3 +1,4 @@
+using System.IO.Compression;
 using System.Text;
 using Bg3SaveCore;
 using K4os.Compression.LZ4;
@@ -487,6 +488,410 @@ Test("LsmfReader.Parse decodes ScriptPassivesComponent Mirror of Loss +2 and Min
         "ScriptPassivesByEntityGuid missing hero");
     Assert(passives!.Contains(p1) && passives.Contains(p2),
         $"Expected both Mirror passives, got: {string.Join(", ", passives)}");
+});
+
+Test("Regression: StreamLspkReader rejects oversized/overflow UncompressedSize and truncated header safely", () =>
+{
+    byte[] rawInfo = Encoding.UTF8.GetBytes("{}");
+    byte[] rawList = new byte[272];
+    byte[] nb = Encoding.UTF8.GetBytes("SaveInfo.json");
+    Array.Copy(nb, 0, rawList, 0, nb.Length);
+    BitConverter.GetBytes(40u).CopyTo(rawList, 256);
+    rawList[263] = (byte)CompressionFlags.MethodLZ4;
+    BitConverter.GetBytes((uint)rawInfo.Length).CopyTo(rawList, 264);
+    BitConverter.GetBytes(0xFFFFFFFFu).CopyTo(rawList, 268); // negative when cast to int / zip bomb guard
+
+    byte[] compList = new byte[LZ4Codec.MaximumOutputSize(rawList.Length)];
+    int compListLen = LZ4Codec.Encode(rawList, 0, rawList.Length, compList, 0, compList.Length);
+    Array.Resize(ref compList, compListLen);
+
+    using var ms = new MemoryStream();
+    using var bw = new BinaryWriter(ms, Encoding.UTF8, leaveOpen: true);
+    bw.Write(new byte[40]);
+    bw.Write(rawInfo);
+    ulong listOff = (ulong)ms.Position;
+    bw.Write(1u);
+    bw.Write((uint)compList.Length);
+    bw.Write(compList);
+    ms.Position = 0;
+    bw.Write(0x4B50534Cu);
+    bw.Write(18u);
+    bw.Write(listOff);
+    bw.Write((uint)(8 + compList.Length));
+    bw.Write((byte)0);
+    bw.Write((byte)0);
+    bw.Write(new byte[16]);
+    bw.Write((ushort)1);
+    bw.Flush();
+
+    bool threwInvalid = false;
+    try { StreamLspkReader.ReadSelected(ms, _ => true); }
+    catch (InvalidDataException) { threwInvalid = true; }
+    Assert(threwInvalid, "Expected InvalidDataException on oversized UncompressedSize");
+
+    // Truncated header (< 40 bytes) must throw InvalidDataException
+    using var tinyMs = new MemoryStream(new byte[16]);
+    bool threwTrunc = false;
+    try { StreamLspkReader.ReadSelected(tinyMs, _ => true); }
+    catch (InvalidDataException) { threwTrunc = true; }
+    Assert(threwTrunc, "Expected InvalidDataException on truncated <40 byte header");
+
+    // Zlib decompression bomb claiming tiny UncompressedSize=16 but expanding to 2MB must be blocked
+    byte[] zlibBomb;
+    using (var zOut = new MemoryStream())
+    {
+        using (var zs = new ZLibStream(zOut, CompressionLevel.Optimal, leaveOpen: true))
+            zs.Write(new byte[2 * 1024 * 1024]);
+        zlibBomb = zOut.ToArray();
+    }
+    byte[] bombList = new byte[272];
+    Array.Copy(nb, 0, bombList, 0, nb.Length);
+    BitConverter.GetBytes(40u).CopyTo(bombList, 256);
+    bombList[263] = (byte)CompressionFlags.MethodZlib;
+    BitConverter.GetBytes((uint)zlibBomb.Length).CopyTo(bombList, 264);
+    BitConverter.GetBytes(16u).CopyTo(bombList, 268); // deceptive tiny size
+    byte[] compBombList = new byte[LZ4Codec.MaximumOutputSize(bombList.Length)];
+    int compBombLen = LZ4Codec.Encode(bombList, 0, bombList.Length, compBombList, 0, compBombList.Length);
+    Array.Resize(ref compBombList, compBombLen);
+    using var bombMs = new MemoryStream();
+    using (var bbw = new BinaryWriter(bombMs, Encoding.UTF8, leaveOpen: true))
+    {
+        bbw.Write(new byte[40]);
+        bbw.Write(zlibBomb);
+        ulong bOff = (ulong)bombMs.Position;
+        bbw.Write(1u);
+        bbw.Write((uint)compBombList.Length);
+        bbw.Write(compBombList);
+        bombMs.Position = 0;
+        bbw.Write(0x4B50534Cu);
+        bbw.Write(18u);
+        bbw.Write(bOff);
+        bbw.Write((uint)(8 + compBombList.Length));
+        bbw.Write((byte)0);
+        bbw.Write((byte)0);
+        bbw.Write(new byte[16]);
+        bbw.Write((ushort)1);
+    }
+    bool threwBomb = false;
+    try { StreamLspkReader.ReadSelected(bombMs, _ => true); }
+    catch (InvalidDataException) { threwBomb = true; }
+    Assert(threwBomb, "Expected InvalidDataException on Zlib decompression bomb");
+
+    // Compressed entry with UncompressedSize == 0 must return empty array, not raw compressed bytes
+    byte[] zeroList = new byte[272];
+    Array.Copy(nb, 0, zeroList, 0, nb.Length);
+    BitConverter.GetBytes(40u).CopyTo(zeroList, 256);
+    zeroList[263] = (byte)CompressionFlags.MethodZlib;
+    BitConverter.GetBytes((uint)zlibBomb.Length).CopyTo(zeroList, 264);
+    BitConverter.GetBytes(0u).CopyTo(zeroList, 268);
+    byte[] compZeroList = new byte[LZ4Codec.MaximumOutputSize(zeroList.Length)];
+    int compZeroLen = LZ4Codec.Encode(zeroList, 0, zeroList.Length, compZeroList, 0, compZeroList.Length);
+    Array.Resize(ref compZeroList, compZeroLen);
+    using var zeroMs = new MemoryStream();
+    using (var zbw = new BinaryWriter(zeroMs, Encoding.UTF8, leaveOpen: true))
+    {
+        zbw.Write(new byte[40]);
+        zbw.Write(zlibBomb);
+        ulong zOff = (ulong)zeroMs.Position;
+        zbw.Write(1u);
+        zbw.Write((uint)compZeroList.Length);
+        zbw.Write(compZeroList);
+        zeroMs.Position = 0;
+        zbw.Write(0x4B50534Cu);
+        zbw.Write(18u);
+        zbw.Write(zOff);
+        zbw.Write((uint)(8 + compZeroList.Length));
+        zbw.Write((byte)0);
+        zbw.Write((byte)0);
+        zbw.Write(new byte[16]);
+        zbw.Write((ushort)1);
+    }
+    var zeroRes = StreamLspkReader.ReadSelected(zeroMs, _ => true);
+    Assert(zeroRes.Files["SaveInfo.json"].Length == 0, "Compressed entry with UncompressedSize=0 must return empty payload");
+});
+
+Test("Regression: LsmfReader survives corrupted offsets and parses saves without WieldingComponent", () =>
+{
+    byte[] badBuf = new byte[128];
+    Encoding.ASCII.GetBytes("LSMF").CopyTo(badBuf, 0);
+    BitConverter.GetBytes(ulong.MaxValue - 4).CopyTo(badBuf, 16);
+    BitConverter.GetBytes(64u).CopyTo(badBuf, 32);
+    BitConverter.GetBytes((ushort)1).CopyTo(badBuf, 36);
+    Assert(LsmfReader.Parse(badBuf) == null, "Malformed LSMF with huge blockOff must return null safely");
+
+    // Minimal valid LSMF with Level, EntityId, TemplateComponent, ScriptPassivesComponent (NO Wielding/MemberComponent!)
+    const int BaseOffset = 48;
+    byte[] buf = new byte[8192];
+    Encoding.ASCII.GetBytes("LSMF").CopyTo(buf, 0);
+    string[] compNames = [
+        "core.v0.Level",
+        "core.v0.EntityId",
+        "game.templates.v0.TemplateComponent",
+        "game.passives.v0.ScriptPassivesComponent",
+    ];
+    int cur = 512;
+    int nameBaseRel = cur - BaseOffset;
+    var nameOffs = new List<(int off, int len)>();
+    foreach (string cn in compNames)
+    {
+        int start = cur - (BaseOffset + nameBaseRel);
+        byte[] nb = Encoding.ASCII.GetBytes(cn);
+        nb.CopyTo(buf, cur);
+        cur += nb.Length + 1;
+        nameOffs.Add((start, nb.Length));
+    }
+    int nameSz = cur - (BaseOffset + nameBaseRel);
+    int compMetaRel = cur - BaseOffset;
+    cur += compNames.Length * 48;
+
+    int ownerIdxRel = cur - BaseOffset;
+    BitConverter.GetBytes(0).CopyTo(buf, cur);
+    cur += 4;
+
+    Guid heroGuid = Guid.Parse("cccccccc-1111-2222-3333-444444444444");
+    int eidDataRel = cur - BaseOffset;
+    WriteGuidSwapped(buf, cur, heroGuid);
+    cur += 16;
+
+    string heroTpl = "3ed74f06-3c60-42dc-83f6-f034cb47c679";
+    int tplAbs = cur; Encoding.ASCII.GetBytes(heroTpl).CopyTo(buf, cur); cur += heroTpl.Length + 1;
+    int tcDataRel = cur - BaseOffset;
+    BitConverter.GetBytes((ulong)(tplAbs - BaseOffset)).CopyTo(buf, cur);
+    BitConverter.GetBytes(heroTpl.Length).CopyTo(buf, cur + 8);
+    cur += 16;
+
+    string p1 = "LOW_SharGrotto_Mirror_CharismaBoon_Passive";
+    int p1Abs = cur; Encoding.ASCII.GetBytes(p1).CopyTo(buf, cur); cur += p1.Length + 1;
+    int fsArrAbs = cur;
+    BitConverter.GetBytes((ulong)(p1Abs - BaseOffset)).CopyTo(buf, cur);
+    BitConverter.GetBytes(p1.Length).CopyTo(buf, cur + 8);
+    cur += 16;
+    int spDataRel = cur - BaseOffset;
+    BitConverter.GetBytes((ulong)(fsArrAbs - BaseOffset)).CopyTo(buf, cur);
+    BitConverter.GetBytes((ulong)(cur - BaseOffset)).CopyTo(buf, cur + 8);
+    cur += 16;
+
+    int omStartRel = cur - BaseOffset;
+    void WriteOm(int idxStart, int compIdx, int eCnt)
+    {
+        BitConverter.GetBytes((ulong)idxStart).CopyTo(buf, cur);
+        BitConverter.GetBytes((ulong)compIdx).CopyTo(buf, cur + 16);
+        BitConverter.GetBytes((ulong)eCnt).CopyTo(buf, cur + 24);
+        cur += 32;
+    }
+    WriteOm(ownerIdxRel, 1, 1);
+    WriteOm(ownerIdxRel, 2, 1);
+    WriteOm(ownerIdxRel, 3, 1);
+    int omEndRel = cur - BaseOffset;
+    int lvlDataRel = cur - BaseOffset;
+    BitConverter.GetBytes((ulong)omStartRel).CopyTo(buf, cur + 16);
+    BitConverter.GetBytes((ulong)omEndRel).CopyTo(buf, cur + 24);
+    cur += 32;
+
+    void WriteCm(int idx, int esz, int ecnt, int doffRel)
+    {
+        int p = BaseOffset + compMetaRel + idx * 48;
+        BitConverter.GetBytes((ulong)nameOffs[idx].off).CopyTo(buf, p);
+        BitConverter.GetBytes((uint)nameOffs[idx].len).CopyTo(buf, p + 8);
+        BitConverter.GetBytes((uint)esz).CopyTo(buf, p + 24);
+        BitConverter.GetBytes((ulong)ecnt).CopyTo(buf, p + 32);
+        BitConverter.GetBytes((ulong)doffRel).CopyTo(buf, p + 40);
+    }
+    WriteCm(0, 32, 1, lvlDataRel);
+    WriteCm(1, 16, 1, eidDataRel);
+    WriteCm(2, 16, 1, tcDataRel);
+    WriteCm(3, 16, 1, spDataRel);
+
+    BitConverter.GetBytes((ulong)nameBaseRel).CopyTo(buf, 16);
+    BitConverter.GetBytes((uint)nameSz).CopyTo(buf, 32);
+    BitConverter.GetBytes((ushort)compNames.Length).CopyTo(buf, 36);
+
+    var parsed = LsmfReader.Parse(buf);
+    Assert(parsed != null, "LsmfReader.Parse must succeed even without WieldingComponent");
+    Assert(parsed!.ScriptPassivesByEntityGuid.TryGetValue(heroGuid.ToString(), out var passives) && passives!.Contains(p1),
+        "Expected passive extraction when WieldingComponent is absent");
+
+    // Malformed DisplayNames with ulong wrap-around (ulong.MaxValue - 47 -> BaseOffset + (-48) == 0, LSMF header) must NOT read header bytes
+    byte[] wrapBuf = new byte[8192];
+    Encoding.ASCII.GetBytes("LSMF").CopyTo(wrapBuf, 0);
+    string[] wNames = [
+        "core.v0.Level",
+        "core.v0.EntityId",
+        "game.templates.v0.TemplateComponent",
+        "game.display_names.v2.Component",
+    ];
+    int wCur = 512;
+    int wNameBaseRel = wCur - BaseOffset;
+    var wNameOffs = new List<(int off, int len)>();
+    foreach (string cn in wNames)
+    {
+        int start = wCur - (BaseOffset + wNameBaseRel);
+        byte[] nb = Encoding.ASCII.GetBytes(cn);
+        nb.CopyTo(wrapBuf, wCur);
+        wCur += nb.Length + 1;
+        wNameOffs.Add((start, nb.Length));
+    }
+    int wNameSz = wCur - (BaseOffset + wNameBaseRel);
+    int wCompMetaRel = wCur - BaseOffset;
+    wCur += wNames.Length * 48;
+    int wOwnerRel = wCur - BaseOffset;
+    BitConverter.GetBytes(0).CopyTo(wrapBuf, wCur); wCur += 4;
+    int wEidRel = wCur - BaseOffset;
+    WriteGuidSwapped(wrapBuf, wCur, heroGuid); wCur += 16;
+    int wTplAbs = wCur; Encoding.ASCII.GetBytes(heroTpl).CopyTo(wrapBuf, wCur); wCur += heroTpl.Length + 1;
+    int wTcRel = wCur - BaseOffset;
+    BitConverter.GetBytes((ulong)(wTplAbs - BaseOffset)).CopyTo(wrapBuf, wCur);
+    BitConverter.GetBytes(heroTpl.Length).CopyTo(wrapBuf, wCur + 8); wCur += 16;
+    // DisplayNameTS span entry with strOff = ulong.MaxValue - 47 (would wrap to offset 0 = "LSMF")
+    int wSpanAbs = wCur;
+    BitConverter.GetBytes(ulong.MaxValue - 47UL).CopyTo(wrapBuf, wCur + 16);
+    BitConverter.GetBytes(4u).CopyTo(wrapBuf, wCur + 24);
+    wCur += 32;
+    int wDnRel = wCur - BaseOffset;
+    BitConverter.GetBytes((ulong)(wSpanAbs - BaseOffset)).CopyTo(wrapBuf, wCur);
+    BitConverter.GetBytes((ulong)(wSpanAbs + 32 - BaseOffset)).CopyTo(wrapBuf, wCur + 8);
+    wCur += 16;
+    int wOmStart = wCur - BaseOffset;
+    void WOm(int idxStart, int compIdx, int eCnt)
+    {
+        BitConverter.GetBytes((ulong)idxStart).CopyTo(wrapBuf, wCur);
+        BitConverter.GetBytes((ulong)compIdx).CopyTo(wrapBuf, wCur + 16);
+        BitConverter.GetBytes((ulong)eCnt).CopyTo(wrapBuf, wCur + 24);
+        wCur += 32;
+    }
+    WOm(wOwnerRel, 1, 1); WOm(wOwnerRel, 2, 1); WOm(wOwnerRel, 3, 1);
+    int wOmEnd = wCur - BaseOffset;
+    int wLvlRel = wCur - BaseOffset;
+    BitConverter.GetBytes((ulong)wOmStart).CopyTo(wrapBuf, wCur + 16);
+    BitConverter.GetBytes((ulong)wOmEnd).CopyTo(wrapBuf, wCur + 24);
+    void WCm(int idx, int esz, int ecnt, int doffRel)
+    {
+        int p = BaseOffset + wCompMetaRel + idx * 48;
+        BitConverter.GetBytes((ulong)wNameOffs[idx].off).CopyTo(wrapBuf, p);
+        BitConverter.GetBytes((uint)wNameOffs[idx].len).CopyTo(wrapBuf, p + 8);
+        BitConverter.GetBytes((uint)esz).CopyTo(wrapBuf, p + 24);
+        BitConverter.GetBytes((ulong)ecnt).CopyTo(wrapBuf, p + 32);
+        BitConverter.GetBytes((ulong)doffRel).CopyTo(wrapBuf, p + 40);
+    }
+    WCm(0, 32, 1, wLvlRel); WCm(1, 16, 1, wEidRel); WCm(2, 16, 1, wTcRel); WCm(3, 16, 1, wDnRel);
+    BitConverter.GetBytes((ulong)wNameBaseRel).CopyTo(wrapBuf, 16);
+    BitConverter.GetBytes((uint)wNameSz).CopyTo(wrapBuf, 32);
+    BitConverter.GetBytes((ushort)wNames.Length).CopyTo(wrapBuf, 36);
+    var wrapParsed = LsmfReader.Parse(wrapBuf);
+    Assert(wrapParsed != null, "LsmfReader.Parse must survive DisplayNames ulong wrap");
+    Assert(!wrapParsed!.DisplayNamesByEntityGuid.ContainsKey(heroGuid.ToString()),
+        "DisplayNames ulong wrap-around must NOT leak LSMF header bytes as character name");
+});
+
+Test("Regression: Mappings tiefling fail steps, hireling EN names, INT_Main_A, and all subclasses match game_dict", () =>
+{
+    string repoRoot = FindRepoRoot();
+    var gameDict = JObject.Parse(File.ReadAllText(Path.Combine(repoRoot, "data", "game_dict.json"), Encoding.UTF8));
+    var quests = (JObject)gameDict["quests"]!;
+
+    // Every non-empty Quest24Tieflings FailStep must exist in at least one of its FailQids
+    foreach (var tf in Mappings.Quest24Tieflings)
+    {
+        foreach (string step in tf.FailSteps)
+        {
+            bool found = tf.FailQids.Any(qid => quests[qid]?["steps"]?[step] != null);
+            Assert(found, $"Tiefling {tf.Key} failStep '{step}' not found in any of [{string.Join(",", tf.FailQids)}]");
+        }
+    }
+    var alfiraSpec = Mappings.Quest24Tieflings.First(t => t.Key == "alfira");
+    Assert(alfiraSpec.FailSteps.Contains("KilledAlfira") && alfiraSpec.FailSteps.Contains("FailedKillAlfira") && !alfiraSpec.FailSteps.Contains("AlfiraKilled_Reward"),
+        "alfira FailSteps must include FailedKillAlfira and exclude Slayer-form AlfiraKilled_Reward");
+    var arabellaSpec = Mappings.Quest24Tieflings.First(t => t.Key == "arabella");
+    Assert(arabellaSpec.FailSteps.Contains("ParentLied") && arabellaSpec.FailSteps.Contains("ArabellaRanAway"),
+        "arabella FailSteps must include ParentLied and ArabellaRanAway");
+    var rolanSpec = Mappings.Quest24Tieflings.First(t => t.Key == "rolan");
+    Assert(rolanSpec.FailSteps.Contains("RolanNoSupport"), "rolan FailSteps must include RolanNoSupport");
+    var zevlorSpec = Mappings.Quest24Tieflings.First(t => t.Key == "zevlor");
+    Assert(zevlorSpec.FailSteps.Contains("Betrayal") && zevlorSpec.FailSteps.Contains("ToldKaghaZevlorDead_After"),
+        "zevlor FailSteps must include DEN_Conflict death/betrayal steps");
+
+    // Timezone headroom: SaveTime upper bound must never throw ToLocalTime() even at UTC+14
+    var maxSafeUtc = DateTimeOffset.FromUnixTimeSeconds(253402128000L);
+    Assert(maxSafeUtc.ToOffset(TimeSpan.FromHours(14)).Year == 9999, "Max SaveTime must stay within DateTimeOffset range at UTC+14");
+    _ = maxSafeUtc.ToLocalTime();
+
+    // KnownCompTpls and KnownCompEnTpls key parity + Kerz/Kree not swapped
+    Assert(Mappings.KnownCompTpls.Count == Mappings.KnownCompEnTpls.Count, "KnownCompTpls/En count mismatch");
+    foreach (var k in Mappings.KnownCompTpls.Keys)
+        Assert(Mappings.KnownCompEnTpls.ContainsKey(k), $"KnownCompEnTpls missing {k}");
+    Assert(Mappings.KnownCompEnTpls["244e782b-a99c-444a-bd8d-d356c26c2902"].Contains("Kerz"), "Kerz EN name swapped");
+    Assert(Mappings.KnownCompEnTpls["8864a654-b9fa-4513-8a77-7fc50e2b3647"].Contains("Kree"), "Kree EN name swapped");
+    Assert(Mappings.KnownCompTpls.ContainsKey("af688084-ad49-4e23-ba17-d2b34920beb3"), "Missing Danton hireling UUID");
+    Assert(Mappings.KnownCompTpls.ContainsKey("4b0a059b-4bae-4884-8bdf-a683c5f2cbea"), "Missing Zenitha hireling UUID");
+    Assert(Mappings.KnownCompTpls.ContainsKey("cf5ca185-f2f3-46ad-b7fc-f0ddc34d81ec"), "Missing Kerz hireling UUID");
+
+    // INT_Main_A and base subclasses
+    Assert(Mappings.StageByLevel["INT_Main_A"] == 3, "INT_Main_A stage must be 3");
+    Assert(Mappings.LevelZh.ContainsKey("INT_Main_A") && Mappings.LevelEn.ContainsKey("INT_Main_A"), "Missing INT_Main_A level name");
+    foreach (string sub in new[] { "KnowledgeDomain", "NatureDomain", "ConjurationSchool", "EnchantmentSchool", "IllusionSchool", "NecromancySchool", "TransmutationSchool" })
+        Assert(Mappings.ClassZh.ContainsKey(sub) && Mappings.ClassEn.ContainsKey(sub), $"Missing subclass mapping: {sub}");
+});
+
+Test("Regression: StoryRomanceEvaluator respects levelAct floor, approval clamping, and unidirectional CancelledBy", () =>
+{
+    string repoRoot = FindRepoRoot();
+    var srData = JObject.Parse(File.ReadAllText(Path.Combine(repoRoot, "data", "story_romance.json"), Encoding.UTF8));
+    var dbs = new Dictionary<string, List<List<object?>>>(StringComparer.Ordinal)
+    {
+        ["DB_ActiveCamp"] = [["INTMAIN"]],
+        ["DB_Avatars"] = [["S_Player_Tav_00000000-0000-0000-0000-000000000001"]],
+        ["DB_PartOfTheTeam"] = [
+            ["S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679"],
+            ["S_Player_Astarion_c7c13742-bacd-460a-8f65-f864fe41f255"],
+            ["S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604"],
+        ],
+        ["DB_ApprovalRating"] = [
+            ["S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679", "S_Player_Tav_00000000-0000-0000-0000-000000000001", 125],
+            ["S_Player_Astarion_c7c13742-bacd-460a-8f65-f864fe41f255", "S_Player_Tav_00000000-0000-0000-0000-000000000001", -125],
+            ["S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604", "S_Player_Tav_00000000-0000-0000-0000-000000000001", 15],
+        ],
+        ["DB_CampNight_Completed"] = [["NIGHT_FakeCanceller_99999999-9999-9999-9999-999999999999"]],
+        ["DB_CampNight"] = [
+            ["NIGHT_TestFirst_11111111-1111-1111-1111-111111111111", 900],
+            ["NIGHT_TestSecond_22222222-2222-2222-2222-222222222222", 100],
+            ["NIGHT_TestCachedSleep_33333333-3333-3333-3333-333333333333", 500],
+        ],
+        ["DB_CampNight_ExclusiveMoment"] = [["NIGHT_TestFirst_11111111-1111-1111-1111-111111111111"]],
+        ["DB_CampNight_CFM"] = [
+            ["NIGHT_TestFirst_11111111-1111-1111-1111-111111111111"],
+            ["NIGHT_TestSecond_22222222-2222-2222-2222-222222222222"],
+        ],
+        ["DB_CampNight_CachedSleepExclusiveDialogs"] = [
+            ["NIGHT_TestCachedSleep_33333333-3333-3333-3333-333333333333"],
+        ],
+        ["DB_CampNight_CancelledBy"] = [
+            ["NIGHT_TestSecond_22222222-2222-2222-2222-222222222222", "NIGHT_TestFirst_11111111-1111-1111-1111-111111111111"],
+            ["NIGHT_Astarion_Mirror_aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa", "NIGHT_FakeCanceller_99999999-9999-9999-9999-999999999999"],
+        ],
+    };
+    var summary = StoryRomanceEvaluator.BuildSummaryFromDbs(dbs, srData, "BGO_Main_A");
+    Assert(summary["currentAct"]!.Value<double>() == 3, $"Expected currentAct=3 in BGO_Main_A even with INTMAIN camp, got {summary["currentAct"]}");
+    var sh = ((JArray)summary["companions"]!).OfType<JObject>().First(c => c["id"]?.Value<string>() == "shadowheart");
+    Assert(sh["tierLabel"]?.Value<string>() == "极高", $"Approval 125 must clamp to '极高', got {sh["tierLabel"]}");
+    var ast = ((JArray)summary["companions"]!).OfType<JObject>().First(c => c["id"]?.Value<string>() == "astarion");
+    Assert(ast["tierLabel"]?.Value<string>() == "敌对", $"Approval -125 must clamp to '敌对', got {ast["tierLabel"]}");
+    var laezel = ((JArray)summary["companions"]!).OfType<JObject>().First(c => c["id"]?.Value<string>() == "laezel");
+    Assert(laezel["romanceState"]?.Value<string>() == "unrecruited", $"Unrecruited companion must be 'unrecruited', got {laezel["romanceState"]}");
+    var queued = ((JArray)summary["queuedNights"]!).OfType<JObject>().Select(x => x["nightId"]?.Value<string>()).ToList();
+    Assert(queued.Contains("NIGHT_TestFirst_11111111-1111-1111-1111-111111111111"), "Expected NightFirst queued");
+    Assert(queued.Contains("NIGHT_TestCachedSleep_33333333-3333-3333-3333-333333333333"), "CachedSleepExclusiveDialogs night must not be dropped from readyPool");
+    Assert(!queued.Contains("NIGHT_TestSecond_22222222-2222-2222-2222-222222222222"), "NightSecond should be cancelled by NightFirst via unidirectional CancelledBy");
+    var milestoneKeys = ((JArray)summary["milestones"]!).OfType<JObject>().Select(x => x["key"]?.Value<string>()).ToHashSet(StringComparer.Ordinal);
+    Assert(!milestoneKeys.Contains("NIGHT_Astarion_Mirror"), "CancelledBy with UUID suffix must filter short-key milestone NIGHT_Astarion_Mirror");
+
+    // In Act 2, nextThreshold must NOT recommend an expired Act 1 threshold
+    var act2Summary = StoryRomanceEvaluator.BuildSummaryFromDbs(dbs, srData, "SCL_Main_A");
+    var act2Ast = ((JArray)act2Summary["companions"]!).OfType<JObject>().First(c => c["id"]?.Value<string>() == "astarion");
+    var astNext = act2Ast["nextThreshold"] as JObject;
+    Assert(astNext != null && astNext["act"]!.Value<double>() >= 2.0, $"Act 2 nextThreshold must not recommend expired Act 1 threshold, got {astNext}");
+
+    var errSummary = StoryRomanceEvaluator.BuildSummaryFromDbs(null, srData, "WLD_Main_A", "corrupt header");
+    Assert(errSummary["reason"]!.Value<string>()!.Contains("corrupt header"), "Story load error should be surfaced in reason");
 });
 
 Console.WriteLine($"Bg3SaveCore.Tests PASSED ({passed} tests).");

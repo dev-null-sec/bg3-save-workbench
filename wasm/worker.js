@@ -1,5 +1,6 @@
 // Dedicated Web Worker for pure-client BG3 .lsv save parsing (Mac / Linux / Steam Deck / Web)
 let initPromise = null;
+let dotnetRuntime = null;
 
 async function ensureReady(ver) {
   if (initPromise) return initPromise;
@@ -51,7 +52,7 @@ async function ensureReady(ver) {
     };
 
     try {
-      const { dotnet } = await import("./_framework/dotnet.js");
+      const { dotnet } = await import("./_framework/dotnet.js" + q);
       const fetchJson = async (rel) => {
         const u = new URL(rel + q, import.meta.url).href;
         const r = await self.fetch(u);
@@ -59,12 +60,12 @@ async function ensureReady(ver) {
         return await r.text();
       };
 
-      const [runtime, dictText, guideText, storyText] = await Promise.all([
-        dotnet.create(),
+      const [dictText, guideText, storyText] = await Promise.all([
         fetchJson("../data/game_dict.json"),
         fetchJson("../data/guide_checklist.json"),
         fetchJson("../data/story_romance.json")
       ]);
+      const runtime = dotnetRuntime || (dotnetRuntime = await dotnet.create());
 
       self.postMessage({ type: "progress", phase: "init_dict", loadedFiles: totalFiles, totalFiles, loadedBytes });
       const config = runtime.getConfig();
@@ -100,14 +101,20 @@ self.addEventListener("message", async (e) => {
     if (msg.type === "parse") {
       const exports = await ensureReady(msg.ver || "");
       self.postMessage({ type: "progress", id, phase: "parsing" });
+      if (!(msg.bytes instanceof Uint8Array) && !(msg.buffer instanceof ArrayBuffer)) {
+        throw new Error("Missing or detached save buffer");
+      }
       const buf = msg.bytes instanceof Uint8Array ? msg.bytes : new Uint8Array(msg.buffer);
+      if (buf.byteLength === 0) {
+        throw new Error("Empty save file buffer");
+      }
       const raw = exports.SaveWasmBridge.ParseLsvBytes(buf, msg.fileName || "save.lsv", Number(msg.lastModifiedMs || 0));
       const res = JSON.parse(raw);
       self.postMessage({ type: "result", id, ...res });
     }
   } catch (err) {
     self.postMessage({
-      type: "result",
+      type: msg.type === "warmup" ? "warmup_error" : "result",
       id,
       ok: false,
       error: (err && err.message) ? err.message : String(err),

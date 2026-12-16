@@ -577,7 +577,7 @@
             </n-space>
 
             <div class="party-cards-grid">
-              <div v-for="p in playableParty" :key="p.name">
+              <div v-for="(p, pCardIdx) in playableParty" :key="(p.entityGuid || p.name) + '_' + pCardIdx">
                 <n-card size="small" class="party-card">
                   <n-space justify="space-between" align="center" style="margin-bottom:4px;">
                     <strong style="font-size:15.5px;color:var(--tx-title);">{{ LOwner(p.name, p.nameEn) }}</strong>
@@ -610,7 +610,7 @@
                   </div>
                   <div class="party-eq-grid">
                     <button
-                      v-for="slotRow in getPartyFixedEquipGrid(p.name)"
+                      v-for="slotRow in getPartyFixedEquipGrid(p)"
                       :key="slotRow.slotKey"
                       type="button"
                       class="party-eq-slot-btn"
@@ -664,7 +664,7 @@
                   <strong style="color:var(--tx-title);font-size:13.5px;">{{ LGate(g).title }}</strong>
                 </n-space>
                 <n-tag :type="g.missingCount === 0 ? 'success' : 'warning'" size="small" :bordered="false" class="tabular">
-                  {{ g.missingCount === 0 ? t('gateCheckedCount', '本关口已全部收齐') : t('onlyMissing', '待查漏 {n} 项', { n: g.missingCount }) }}
+                  {{ g.missingCount === 0 ? t('gateAllCleared', '本关口已全部收齐') : t('gateMissingCount', '待查漏 {n} 项', { n: g.missingCount }) }}
                 </n-tag>
               </div>
               <div v-if="isGateExpanded(g)" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--bd-soft);animation:panelFadeIn 0.16s ease-out;">
@@ -905,7 +905,7 @@
               <div class="item-card-list">
                 <div
                   v-for="it in grp.items"
-                  :key="grp.region + '::' + it.id"
+                  :key="grp.region + '::' + it.id + (it._isAltRoute ? '::alt' : '::main')"
                   class="item-card"
                   :class="{
                     'is-owned': it._own.owned || it._manualDone,
@@ -1750,7 +1750,7 @@
               </div>
             </template>
 
-            <template v-if="msMatAct === 'ALL' || msMatAct === '第一幕'">
+            <template v-if="(msMatAct === 'ALL' || msMatAct === '第一幕') && isActWithinSpoilerCap('第一幕')">
               <div class="boss-sec-hd" style="color:var(--tx-blue);font-size:12.5px;margin-bottom:7px;">
                 <l-icon name="Hammer" :size="14" />
                 <span>{{ t('msMatsMithralHeaderClean', '秘银矿脉（复仇之炉古代熔炉，全游戏仅 2 块）') }}</span>
@@ -1777,7 +1777,7 @@
               </div>
             </template>
 
-            <template v-if="(msMatAct === 'ALL' || msMatAct === '第一幕') && achDb.keyMaterials && achDb.keyMaterials.adamantineMoulds && achDb.keyMaterials.adamantineMoulds.length">
+            <template v-if="(msMatAct === 'ALL' || msMatAct === '第一幕') && isActWithinSpoilerCap('第一幕') && achDb.keyMaterials && achDb.keyMaterials.adamantineMoulds && achDb.keyMaterials.adamantineMoulds.length">
               <div class="boss-sec-hd" style="color:var(--tx-teal, #0d9488);font-size:12.5px;margin-bottom:7px;">
                 <l-icon name="Shield" :size="14" />
                 <span>{{ t('msMatsMouldsHeaderClean', '精金模具坐标（复仇之炉古代熔炉，共 6 枚 · 优先甲/盾）') }}</span>
@@ -1834,7 +1834,7 @@
               </div>
             </template>
 
-            <n-empty v-if="filteredMaterialsIron.length === 0 && !(msMatAct === 'ALL' || msMatAct === '第一幕') && filteredMaterialsTadpole.length === 0" :description="spoilerSafeMode ? t('msEmptyNodesSpoiler', '🛡 防剧透已开启（当前上限 Act {act}）：后续幕次已锁定', { act: spoilerCapAct }) : t('msEmptyMats', '当前幕次暂无关键材料记录')" style="padding:18px 0;" />
+            <n-empty v-if="filteredMaterialsIron.length === 0 && !((msMatAct === 'ALL' || msMatAct === '第一幕') && isActWithinSpoilerCap('第一幕')) && filteredMaterialsTadpole.length === 0" :description="spoilerSafeMode ? t('msEmptyNodesSpoiler', '🛡 防剧透已开启（当前上限 Act {act}）：后续幕次已锁定', { act: spoilerCapAct }) : t('msEmptyMats', '当前幕次暂无关键材料记录')" style="padding:18px 0;" />
           </n-card>
 
           <!-- Sub-view 4: Honour Mode High-Risk Boss Mechanics (Master-Detail Encounter Dossier) -->
@@ -2300,7 +2300,7 @@
           <n-alert v-if="loadoutConflicts.length > 0" type="error" size="small" style="margin-top:4px;">
             <template #header>{{ t('bdConflictBanner', '检测到 {n} 处唯一装备分配冲突（点击右侧可一键替换为该 BD 顺位替补装）', { n: loadoutConflicts.length }) }}</template>
             <div v-for="c in loadoutConflicts" :key="c.id" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12px;padding:3px 0;border-top:1px dashed var(--bd-soft);">
-              <div v-html="t('bdConflictLine', ' • <b class=&quot;rarity-{rarity}&quot;>{name}</b> 被同时分配给：<strong>{holders}</strong>', { rarity: c.rarity || 'Common', name: LItemName(getCatalogItem(c.id) || c), holders: c.holders.join(' / ') })"></div>
+              <div v-html="t('bdConflictLine', ' • <b class=&quot;rarity-{rarity}&quot;>{name}</b> 被同时分配给：<strong>{holders}</strong>', { rarity: c.rarity || 'Common', name: escHtml(LItemName(getCatalogItem(c.id) || c)), holders: escHtml(c.holders.join(' / ')) })"></div>
               <button
                 v-if="c.suggestion"
                 class="bd-swap-btn"
@@ -3441,7 +3441,7 @@
 
                 <!-- Jack-of-all-Trades 12-class chips -->
                 <div v-if="au.jackData" style="padding:7px 9px;border-radius:6px;background:var(--bg-deep);border:1px solid var(--bd-soft);">
-                  <div style="font-size:11.5px;color:var(--tx-gold-hi);margin-bottom:5px;" v-html="t('achJackBest', '队内最高进度：<strong>{name}</strong>（已兼职 {cnt} / 12 职业{pure}）', { name: LOwner(au.jackData.bestName), cnt: au.jackData.count, pure: au.jackData.pure ? t('achJackPureOk', ' · 每职业1级达标中') : t('achJackPureWarn', ' · 已有职业超1级，建议12级招新雇佣兵做') })"></div>
+                  <div style="font-size:11.5px;color:var(--tx-gold-hi);margin-bottom:5px;" v-html="t('achJackBest', '队内最高进度：<strong>{name}</strong>（已兼职 {cnt} / 12 职业{pure}）', { name: escHtml(LOwner(au.jackData.bestName)), cnt: au.jackData.count, pure: au.jackData.pure ? t('achJackPureOk', ' · 每职业1级达标中') : t('achJackPureWarn', ' · 已有职业超1级，建议12级招新雇佣兵做') })"></div>
                   <div>
                     <span
                       v-for="cn in au.jackData.allClasses"
@@ -3455,12 +3455,12 @@
                 <div style="font-size:11.5px;color:var(--tx-sub);line-height:1.55;">💡 <span v-html="formatTipHtml(LAchAudit(au).tip)"></span></div>
 
                 <!-- Embedded Infernal Iron coordinates drawer inside Karlach Hot Date card -->
-                <div v-if="au.kind === 'karlach' && achDb.keyMaterials && achDb.keyMaterials.infernalIron" style="margin-top:2px;">
+                <div v-if="au.kind === 'karlach' && achDb.keyMaterials && achDb.keyMaterials.infernalIron && achDb.keyMaterials.infernalIron.some(m => isActWithinSpoilerCap(m.act))" style="margin-top:2px;">
                   <n-button size="tiny" type="warning" secondary @click="showKarlachIron = !showKarlachIron">
                     🔥 {{ showKarlachIron ? t('achKarlachIronToggleHide', '收起全 8 处地狱铁坐标 ▴') : t('achKarlachIronToggleShow', '展开查看全 8 处地狱铁坐标 ▾') }}
                   </n-button>
                   <div v-if="showKarlachIron" style="margin-top:8px;display:flex;flex-direction:column;gap:5px;padding:8px;border-radius:6px;background:var(--bg-deep);border:1px solid rgba(245,158,11,0.28);">
-                    <div v-for="m in achDb.keyMaterials.infernalIron" :key="m.id" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;font-size:11.5px;">
+                    <div v-for="m in achDb.keyMaterials.infernalIron.filter(x => isActWithinSpoilerCap(x.act))" :key="m.id" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;font-size:11.5px;">
                       <div style="min-width:0;">
                         <n-tag size="tiny" type="info" :bordered="false" style="margin-right:4px;">{{ LMat('infernalIron', m).act }}</n-tag>
                         <span style="color:var(--tx-title);">{{ LMat('infernalIron', m).where }}</span>
@@ -4334,7 +4334,7 @@
       v-model:show="mapModal.open"
       preset="card"
       :auto-focus="false"
-      :title="mapModal.title || t('mapModalDefaultTitle', '博德之门3 · 互动地图定位')"
+      :title="mapModalTitle"
       style="width: min(96vw, 1340px);"
       :content-style="isMobile ? { padding: '6px', height: 'min(74dvh, 620px)', display: 'flex', flexDirection: 'column', overflow: 'hidden' } : { padding: '10px', height: 'min(82vh, 780px)', display: 'flex', flexDirection: 'column' }"
     >
@@ -4739,7 +4739,7 @@
               {{ activeBdGuideBuild.tier }}
             </span>
             <span style="font-size:15.5px;font-weight:700;color:var(--tx-title);">{{ activeBdGuideBuild.name }}</span>
-            <span v-if="bdGuideModal.memberName" class="ui-pill ui-pill-slot">{{ bdGuideModal.memberName }}</span>
+            <span v-if="activeBdGuideMemberName" class="ui-pill ui-pill-slot">{{ activeBdGuideMemberName }}</span>
             <span v-for="pt in activeBdGuidePerm.tags" :key="pt" class="ui-pill ui-pill-done" style="font-size:10.5px;">{{ pt }}</span>
           </div>
           <n-space :size="6" align="center" wrap>
@@ -5375,7 +5375,7 @@
         <div class="bg3-map-pop-body">
           <!-- Ad-hoc locator info -->
           <div v-if="selectedCluster.isAdHoc" style="font-size:12.5px;line-height:1.55;">
-            <div style="color:var(--tx-gold);margin-bottom:4px;">{{ LAct(selectedCluster.act) || LMap(activeMap).act }} · {{ LMap(activeMap).name }}</div>
+            <div style="color:var(--tx-gold);margin-bottom:4px;">{{ LAct(selectedCluster.act) || (activeMap ? LMap(activeMap).act : '') }} · {{ activeMap ? LMap(activeMap).name : '' }}</div>
             <div>{{ selectedCluster.source }}</div>
           </div>
 
@@ -5527,11 +5527,20 @@
     setLang(lang.value === "en" ? "zh" : "en");
   }
 
+  function escHtml(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   function t(key, zhFallback, vars) {
     let str = lang.value === "en" ? ((I18N_EN.ui && I18N_EN.ui[key]) ?? zhFallback) : zhFallback;
     if (vars && typeof str === "string") {
       Object.entries(vars).forEach(([k, v]) => {
-        str = str.replace(new RegExp("\\{" + k + "\\}", "g"), v ?? "");
+        str = str.replace(new RegExp("\\{" + k + "\\}", "g"), () => String(v ?? ""));
       });
     }
     return str;
@@ -5952,12 +5961,35 @@
   }
 
   function resolveMapForPoint(actStr, locStr, x, y, mapsList) {
+    const list = mapsList || [];
+    const pickInLevel = (lv) => {
+      if (!lv) return null;
+      const cands = list.filter(m =>
+        m.level === lv && x >= m.minX && x <= m.maxX && y >= m.minZ && y <= m.maxZ
+      );
+      return cands.length > 0 ? (cands.find(m => m.primary) || cands[0]) : null;
+    };
     const lv = inferGameLevel(actStr, locStr);
-    const cands = (mapsList || []).filter(m =>
-      m.level === lv && x >= m.minX && x <= m.maxX && y >= m.minZ && y <= m.maxZ
-    );
-    if (cands.length > 0) {
-      return cands.find(m => m.primary) || cands[0];
+    const direct = pickInLevel(lv);
+    if (direct) return direct;
+    if (lv !== "TUT_Avernus_C") {
+      const s = String(locStr || "");
+      const mentionedLevels = [];
+      if (/修道院|养育间|瑰晨|Cr[eè]che|Monastery|Rosymorn|1\.5/i.test(s)) mentionedLevels.push("CRE_Main_A");
+      if (/荒野|林地|染疫|破碎圣所|幽暗|复仇之炉|散塔林|枭熊|晋升之路|收费站|渥金|茶室|Wilderness|Grove|Blighted|Goblin|Underdark|Grymforge/i.test(s)) mentionedLevels.push("WLD_Main_A");
+      if (/幽影|雷斯文|月出|终焉光芒|夺心魔殖民地|索姆|莎尔试炼场|暗影界|第二幕|Act\s*2|Shadow-?Cursed|Reithwin|Moonrise|Last Light|Gauntlet of Shar|Shadowfell/i.test(s)) mentionedLevels.push("SCL_Main_A");
+      if (/(?:钢)?铁王座|Iron Throne/i.test(s)) mentionedLevels.push("IRN_Main_A");
+      if (/利文顿|飞龙关|飞龙岩|末日马戏团|夏芮丝|夏芮斯|慈爱神殿|丹瑟隆|卡姆|安苏|巨龙之路|Rivington|Wyrm|Wyrmway|Circus|Sharess|Ansur/i.test(s)) mentionedLevels.push("BGO_Main_A");
+      if (/下城区|下水道|公会大厅|谋杀裁判所|卡扎多尔|希望之邸|哀伤之邸|拉玛吉斯|会计事务所|钢铁卫士|巴尔神殿|第三幕|Act\s*3|Lower City|Sewers|Guildhall|Cazador|House of Hope|House of Grief|Bhaal/i.test(s)) mentionedLevels.push("CTY_Main_A");
+      for (const candLv of mentionedLevels) {
+        if (candLv === lv) continue;
+        const hit = pickInLevel(candLv);
+        if (hit) return hit;
+      }
+      const anyCands = list.filter(m =>
+        x >= m.minX && x <= m.maxX && y >= m.minZ && y <= m.maxZ
+      );
+      if (anyCands.length === 1) return anyCands[0];
     }
     return null;
   }
@@ -6022,6 +6054,8 @@
       let suppressClickUntil = 0;
       let pendingCenter = null;
       let imgLoadedForMap = "";
+      let didInitialFit = false;
+      let stageResizeObserver = null;
 
       const actTabs = ["ALL", "第一幕", "第1.5幕", "第二幕", "第三幕"];
       const mapActOrder = { "第一幕": 1, "第1.5幕": 1.5, "第二幕": 2, "第三幕": 3 };
@@ -6032,6 +6066,15 @@
       watch(() => props.maxActNum, () => {
         if (isActLocked(selectedAct.value)) {
           selectAct("ALL");
+        }
+        const list = props.maps || [];
+        if (list.length === 0) {
+          selectedCluster.value = null;
+          adHocPin.value = null;
+          pendingCenter = null;
+        } else if (!list.some(m => m.id === activeMapId.value)) {
+          const first = actFilteredMaps.value.find(m => m.primary) || actFilteredMaps.value[0] || list[0];
+          if (first) switchMap(first.id);
         }
       });
       const activeMap = computed(() => {
@@ -6142,9 +6185,14 @@
       // Keep open cluster popover live-synced when user ticks checkbox inside it!
       watch(visibleClusters, (list) => {
         if (!selectedCluster.value || selectedCluster.value.isAdHoc) return;
-        const oldUids = new Set((selectedCluster.value.items || []).map(x => x.uid));
-        const nextCl = list.find(cl => cl.items.some(x => oldUids.has(x.uid)));
-        selectedCluster.value = nextCl || null;
+        const focusUid = selectedCluster.value._focusUid;
+        let nextCl = focusUid ? list.find(cl => cl.items.some(x => x.uid === focusUid)) : null;
+        if (!nextCl) {
+          const oldUids = new Set((selectedCluster.value.items || []).map(x => x.uid));
+          nextCl = list.find(cl => cl.items.some(x => oldUids.has(x.uid))) || null;
+        }
+        if (nextCl && focusUid) nextCl._focusUid = focusUid;
+        selectedCluster.value = nextCl;
       });
 
       const globalSearchHits = computed(() => {
@@ -6166,41 +6214,58 @@
       function fitMap() {
         const st = stageRef.value;
         const mp = activeMap.value;
-        if (!st || !mp) return;
+        if (!st || !mp) return false;
         const rect = st.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
+        if (!rect.width || !rect.height) return false;
         const pad = 42;
         const sc = Math.min((rect.width - pad * 2) / mp.w, (rect.height - pad * 2) / mp.h, 1.35);
         view.scale = Math.max(0.25, sc);
         view.x = (rect.width - mp.w * view.scale) / 2;
         view.y = (rect.height - mp.h * view.scale) / 2;
+        didInitialFit = true;
+        return true;
       }
 
       function centerOnPx(px, py, targetScale) {
         const st = stageRef.value;
         const mp = activeMap.value;
-        if (!st || !mp) return;
+        if (!st || !mp) return false;
         const rect = st.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
+        if (!rect.width || !rect.height) return false;
         const autoSc = Math.max(mp.w, mp.h) >= 1800 ? 1.35 : 1.65;
         const sc = Math.max(0.4, Math.min(4.0, targetScale || autoSc));
         view.scale = sc;
         const offsetRight = (!props.isMobile && selectedCluster.value) ? -140 : 0;
         view.x = rect.width / 2 + offsetRight - px * sc;
         view.y = rect.height / 2 - py * sc;
+        didInitialFit = true;
+        return true;
+      }
+
+      function flushPendingCenterOrFit() {
+        if (pendingCenter) {
+          const c = pendingCenter;
+          if (centerOnPx(c.px, c.py, c.scale || 0)) {
+            pendingCenter = null;
+            if (c.focusUid) {
+              nextTick(() => {
+                const cl = visibleClusters.value.find(x => x.items.some(it => it.uid === c.focusUid));
+                if (cl) {
+                  cl._focusUid = c.focusUid;
+                  selectedCluster.value = cl;
+                }
+              });
+            }
+            return true;
+          }
+          return false;
+        }
+        return fitMap();
       }
 
       function onImgLoad() {
         imgLoadedForMap = activeMap.value ? activeMap.value.id : "";
-        const run = () => {
-          if (pendingCenter) {
-            const c = pendingCenter;
-            pendingCenter = null;
-            centerOnPx(c.px, c.py, c.scale || 0);
-          } else {
-            fitMap();
-          }
-        };
+        const run = () => { flushPendingCenterOrFit(); };
         const st = stageRef.value;
         if (st && st.getBoundingClientRect().width > 0) run();
         else requestAnimationFrame(run);
@@ -6434,6 +6499,7 @@
       function switchMap(mapId) {
         if (activeMapId.value === mapId) { fitMap(); return; }
         imgLoadedForMap = "";
+        didInitialFit = false;
         activeMapId.value = mapId;
         selectedCluster.value = null;
         adHocPin.value = null;
@@ -6463,7 +6529,10 @@
 
       function focusPin(p) {
         if (!p) return;
-        if (p.owned || p.manualDone) statusMode.value = "ALL";
+        const pDone = !!(p.owned || p.manualDone);
+        if ((statusMode.value === "TODO" && pDone) || (statusMode.value === "DONE" && !pDone)) {
+          statusMode.value = "ALL";
+        }
         catEnabled[p.catKey] = true;
         onlyCore.value = false;
         const isImgReady = (imgLoadedForMap === p.mapId && !!stageRef.value);
@@ -6473,13 +6542,25 @@
           const mp = (props.maps || []).find(m => m.id === p.mapId);
           if (mp) selectedAct.value = mp.act;
         }
-        pendingCenter = { px: p.px, py: p.py, scale: 0 };
+        pendingCenter = { px: p.px, py: p.py, scale: 0, focusUid: p.uid };
         nextTick(() => {
-          const cl = visibleClusters.value.find(c => c.items.some(x => x.uid === p.uid));
-          if (cl) selectedCluster.value = cl;
           if (isImgReady) {
-            pendingCenter = null;
-            centerOnPx(p.px, p.py, Math.max(view.scale, 1.35));
+            if (centerOnPx(p.px, p.py, Math.max(view.scale, 1.35))) {
+              pendingCenter = null;
+            }
+            nextTick(() => {
+              const cl = visibleClusters.value.find(c => c.items.some(x => x.uid === p.uid));
+              if (cl) {
+                cl._focusUid = p.uid;
+                selectedCluster.value = cl;
+              }
+            });
+          } else {
+            const cl = visibleClusters.value.find(c => c.items.some(x => x.uid === p.uid));
+            if (cl) {
+              cl._focusUid = p.uid;
+              selectedCluster.value = cl;
+            }
           }
         });
       }
@@ -6514,11 +6595,13 @@
             pendingCenter = { px: proj.px, py: proj.py, scale: 0 };
             if (activeMapId.value !== mp.id) {
               imgLoadedForMap = "";
+              didInitialFit = false;
               activeMapId.value = mp.id;
               selectedAct.value = mp.act;
             } else if (isImgReady) {
-              pendingCenter = null;
-              centerOnPx(proj.px, proj.py, Math.max(view.scale, 1.35));
+              if (centerOnPx(proj.px, proj.py, Math.max(view.scale, 1.35))) {
+                pendingCenter = null;
+              }
             }
           }
         }
@@ -6530,9 +6613,26 @@
 
       onMounted(() => {
         nextTick(() => {
-          if (props.focusRequest) applyFocusRequest(props.focusRequest);
-          else fitMap();
+          if (pendingCenter) flushPendingCenterOrFit();
+          else if (!props.focusRequest) fitMap();
         });
+        if (typeof ResizeObserver !== "undefined" && stageRef.value) {
+          stageResizeObserver = new ResizeObserver((entries) => {
+            const ent = entries && entries[0];
+            if (!ent || !ent.contentRect || ent.contentRect.width <= 0 || ent.contentRect.height <= 0) return;
+            if (pendingCenter || !didInitialFit) {
+              flushPendingCenterOrFit();
+            }
+          });
+          stageResizeObserver.observe(stageRef.value);
+        }
+      });
+
+      onUnmounted(() => {
+        if (stageResizeObserver) {
+          stageResizeObserver.disconnect();
+          stageResizeObserver = null;
+        }
       });
 
       return {
@@ -6625,7 +6725,19 @@
       const message = useMessage();
 
       function loadJsonLS(key, fallback) {
-        try { return JSON.parse(localStorage.getItem(key) || "null") || fallback; } catch { return fallback; }
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          if (parsed === null || parsed === undefined) return fallback;
+          if (Array.isArray(fallback)) return Array.isArray(parsed) ? parsed : fallback;
+          if (fallback && typeof fallback === "object") {
+            return (typeof parsed === "object" && !Array.isArray(parsed)) ? parsed : fallback;
+          }
+          return parsed;
+        } catch {
+          return fallback;
+        }
       }
 
       const isMobile = ref(typeof window !== "undefined" ? window.innerWidth <= 768 : false);
@@ -6742,8 +6854,8 @@
         const lv = String(d.level || "");
         if (lv === "TUT_Avernus_C") maxAct = 0;
         else if (lv === "CRE_Main_A") maxAct = 1.5;
-        else if (lv === "SCL_Main_A") maxAct = 2;
-        else if (["BGO_Main_A", "CTY_Main_A", "IRN_Main_A", "END_Main"].includes(lv)) maxAct = 3;
+        else if (lv === "SCL_Main_A" || lv === "INT_Main_A") maxAct = 2;
+        else if (["BGO_Main_A", "CTY_Main_A", "IRN_Main_A", "END_Main", "EPI_Main_A"].includes(lv)) maxAct = 3;
         const wps = toArr(d.waypoints);
         if (wps.some(w => /^WAYP_(BGO|CTY|WYR|LOW|IRN)_/.test(w))) maxAct = Math.max(maxAct, 3);
         else if (wps.some(w => /^WAYP_(SCL|HAV|TWN|MOO|SHA)_/.test(w))) maxAct = Math.max(maxAct, 2);
@@ -6852,7 +6964,7 @@
       const storySearch = ref("");
       const mapsMeta = ref(window.__BG3_MAPS_META__ || []);
       const tabMapFocus = ref(null);
-      const mapModal = reactive({ open: false, title: "", focusReq: null });
+      const mapModal = reactive({ open: false, title: "", rawTitle: "", focusReq: null });
       const localVersionMeta = ref(window.__BG3_VERSION__ || null);
       const localVersion = computed(() => (localVersionMeta.value && localVersionMeta.value.version) ? localVersionMeta.value.version : APP_FALLBACK_VERSION);
       const seenVersion = ref((() => { try { return localStorage.getItem(LS_SEEN_VER_KEY) || ""; } catch { return ""; } })());
@@ -6953,7 +7065,7 @@
         const saveInfo = d
           ? `${d.gameVersion || "?"} | Modded=${d.modded ? "True" : "False"} | ${d.isHonour ? "Honour" : "Normal"} | Lv.${d.level || "?"}`
           : (lang.value === "en" ? "No save loaded" : "未载入存档");
-        const errLine = lastDiagError.value ? `\n- ${lang.value === "en" ? "Last Error" : "最近报错"}：${lastDiagError.value}` : "";
+        const errLine = lastDiagError.value ? `\n- ${lang.value === "en" ? "Last Error" : "最近报错"}：${sanitizeDiagString(lastDiagError.value)}` : "";
         if (lang.value === "en") {
           return [
             "## What happened",
@@ -7031,6 +7143,7 @@
           if (manual) message.info(t("toastWebAutoLatest", "在线网页版刷新页面即自动保持最新"));
           return;
         }
+        if (updateState.checking || updateState.applying) return;
         updateState.checking = true;
         updateState.errorMsg = "";
         try {
@@ -7135,6 +7248,8 @@
                 } catch {}
                 await new Promise(res => setTimeout(res, 600));
               }
+              updateState.autoRestarting = false;
+              updateState.needsRestart = true;
             }, 900);
           }
         } catch (e) {
@@ -7260,6 +7375,11 @@
         if (mapModal && mapModal.open) mapModal.open = false;
         if (slotPicker && slotPicker.open) slotPicker.open = false;
         if (itemDetailModal && itemDetailModal.open) itemDetailModal.open = false;
+        if (bdGuideModal && bdGuideModal.open) bdGuideModal.open = false;
+        if (bdCustomModal && bdCustomModal.open) bdCustomModal.open = false;
+        if (posterStudio && posterStudio.open) posterStudio.open = false;
+        if (mechanicsModalOpen && mechanicsModalOpen.value) mechanicsModalOpen.value = false;
+        if (guideModalOpen && guideModalOpen.value) guideModalOpen.value = false;
         if (snap.msSubView) msSubView.value = snap.msSubView;
         if (snap.achSubView) achSubView.value = snap.achSubView;
         if (snap.loadoutStage && LOADOUT_STAGE_LIST.includes(snap.loadoutStage)) {
@@ -7368,7 +7488,7 @@
         if (navBackStack.value.length === 0) return;
         const target = navBackStack.value[navBackStack.value.length - 1];
         const prevSeq = currentNavSeq;
-        if (window.history && window.history.state && typeof window.history.state.wbSeq === "number" && currentNavSeq > 0) {
+        if (window.history && window.history.state && window.history.state.wbSeq === currentNavSeq && currentNavSeq > 0) {
           window.history.back();
           setTimeout(() => {
             if (currentNavSeq === prevSeq && navBackStack.value.length > 0) {
@@ -7543,7 +7663,8 @@
           try { localStorage.setItem(LS_LOADOUT_KEY, JSON.stringify(loadoutParty)); } catch {}
         }
       });
-      const savedStage = localStorage.getItem(LS_LOADOUT_STAGE_KEY);
+      let savedStage = null;
+      try { savedStage = localStorage.getItem(LS_LOADOUT_STAGE_KEY); } catch {}
       const loadoutStage = ref(LOADOUT_STAGE_LIST.includes(savedStage) ? savedStage : "Act 1");
       let activeLoadoutStageRef = loadoutStage.value;
       const bdSheetOpen = reactive({ 0: false, 1: false, 2: false, 3: false });
@@ -7589,13 +7710,15 @@
         } catch {}
       }
       function persistPermaPlan() {
-        localStorage.setItem(LS_PERMA_PLAN_KEY, JSON.stringify({
-          mode: permaCalcMode.value,
-          owners: { ...permaPlan.owners },
-          mirrors: [...permaPlan.mirrors],
-          mirrorMinorCha: [...permaPlan.mirrorMinorCha],
-          boooal: !!permaPlan.boooal
-        }));
+        try {
+          localStorage.setItem(LS_PERMA_PLAN_KEY, JSON.stringify({
+            mode: permaCalcMode.value,
+            owners: { ...permaPlan.owners },
+            mirrors: [...permaPlan.mirrors],
+            mirrorMinorCha: [...permaPlan.mirrorMinorCha],
+            boooal: !!permaPlan.boooal
+          }));
+        } catch {}
         persistBdWorkspaceSnapshot(activeBdWorkspaceKey.value);
         if (profileHydrated) schedulePersistProfile();
       }
@@ -7692,7 +7815,7 @@
 
       async function persistUserTags() {
         const payload = { items: userTags.items, customTags: userTags.customTags };
-        localStorage.setItem(LS_USERTAGS_KEY, JSON.stringify(payload));
+        try { localStorage.setItem(LS_USERTAGS_KEY, JSON.stringify(payload)); } catch {}
         if (isLive.value) {
           try {
             await fetch("/api/tags", {
@@ -7708,7 +7831,7 @@
       function setManualCheck(key, val) {
         if (val) manualChecks[key] = true;
         else delete manualChecks[key];
-        localStorage.setItem(LS_MANUAL_KEY, JSON.stringify(manualChecks));
+        try { localStorage.setItem(LS_MANUAL_KEY, JSON.stringify(manualChecks)); } catch {}
         if (profileHydrated) schedulePersistProfile();
       }
 
@@ -7784,6 +7907,7 @@
         replaceDict(achChecks, src.achChecks, LS_ACH_KEY);
         replaceDict(achPins, src.achPins, LS_ACH_PINS_KEY);
 
+        let bdTouched = false;
             if (src.loadoutStage && LOADOUT_STAGE_LIST.includes(src.loadoutStage)) {
               let hasLS = false;
               try { hasLS = localStorage.getItem(LS_LOADOUT_STAGE_KEY) !== null; } catch {}
@@ -7792,6 +7916,7 @@
                 activeLoadoutStageRef = src.loadoutStage;
                 try { localStorage.setItem(LS_LOADOUT_STAGE_KEY, src.loadoutStage); } catch {}
                 touched = true;
+                bdTouched = true;
               }
             }
         if (Array.isArray(src.loadoutParty) && src.loadoutParty.length >= 4) {
@@ -7805,21 +7930,22 @@
               loadoutParty[i].name = String(m.name || loadoutParty[i].name);
               loadoutParty[i].role = String(m.role || "");
               loadoutParty[i].buildId = String(m.buildId || "");
-              loadoutParty[i].custom = (m.custom && typeof m.custom === "object")
+              loadoutParty[i].custom = (m.custom && typeof m.custom === "object" && !Array.isArray(m.custom))
                 ? { ...m.custom, stats: m.custom.stats ? { ...m.custom.stats } : undefined, skills: Array.isArray(m.custom.skills) ? [...m.custom.skills] : undefined }
                 : null;
-              loadoutParty[i].slots = (m.slots && typeof m.slots === "object") ? { ...m.slots } : {};
-              loadoutParty[i].stageSlots = (m.stageSlots && typeof m.stageSlots === "object") ? JSON.parse(JSON.stringify(m.stageSlots)) : {};
-              loadoutParty[i].customStages = (m.customStages && typeof m.customStages === "object") ? { ...m.customStages } : {};
+              loadoutParty[i].slots = (m.slots && typeof m.slots === "object" && !Array.isArray(m.slots)) ? { ...m.slots } : {};
+              loadoutParty[i].stageSlots = (m.stageSlots && typeof m.stageSlots === "object" && !Array.isArray(m.stageSlots)) ? JSON.parse(JSON.stringify(m.stageSlots)) : {};
+              loadoutParty[i].customStages = (m.customStages && typeof m.customStages === "object" && !Array.isArray(m.customStages)) ? { ...m.customStages } : {};
               ensureMemberStageState(loadoutParty[i], loadoutStage.value);
               normalizeMemberCustomLang(loadoutParty[i], lang.value);
             }
-            if (loadoutParty.length > src.loadoutParty.length) loadoutParty.splice(src.loadoutParty.length);
+            trimExtraLoadoutSlots(src.loadoutParty.length);
             try { localStorage.setItem(LS_LOADOUT_KEY, JSON.stringify(loadoutParty)); } catch {}
             touched = true;
+            bdTouched = true;
           }
         }
-        if (src.permaPlan && typeof src.permaPlan === "object") {
+        if (src.permaPlan && typeof src.permaPlan === "object" && !Array.isArray(src.permaPlan)) {
           let hasLS = false;
           try { hasLS = localStorage.getItem(LS_PERMA_PLAN_KEY) !== null; } catch {}
           if (!mergeMissing || !hasLS) {
@@ -7835,6 +7961,10 @@
             if (Array.isArray(src.permaPlan.mirrorMinorCha) && src.permaPlan.mirrorMinorCha.length >= 4) {
               permaPlan.mirrorMinorCha = src.permaPlan.mirrorMinorCha.map(x => !!x);
             }
+            while (permaPlan.mirrors.length < loadoutParty.length) permaPlan.mirrors.push(true);
+            while (permaPlan.mirrorMinorCha.length < loadoutParty.length) permaPlan.mirrorMinorCha.push(false);
+            if (permaPlan.mirrors.length > loadoutParty.length) permaPlan.mirrors.splice(loadoutParty.length);
+            if (permaPlan.mirrorMinorCha.length > loadoutParty.length) permaPlan.mirrorMinorCha.splice(loadoutParty.length);
             if (typeof src.permaPlan.boooal === "boolean") permaPlan.boooal = src.permaPlan.boooal;
             try {
               localStorage.setItem(LS_PERMA_PLAN_KEY, JSON.stringify({
@@ -7842,13 +7972,14 @@
               }));
             } catch {}
             touched = true;
+            bdTouched = true;
           }
         }
         if (src.userTags && typeof src.userTags === "object") {
           let hasLS = false;
           try { hasLS = localStorage.getItem(LS_USERTAGS_KEY) !== null; } catch {}
           if (!mergeMissing || !hasLS) {
-            if (src.userTags.items && typeof src.userTags.items === "object") userTags.items = { ...src.userTags.items };
+            if (src.userTags.items && typeof src.userTags.items === "object" && !Array.isArray(src.userTags.items)) userTags.items = { ...src.userTags.items };
             if (Array.isArray(src.userTags.customTags)) userTags.customTags = [...src.userTags.customTags];
             try { localStorage.setItem(LS_USERTAGS_KEY, JSON.stringify({ items: userTags.items, customTags: userTags.customTags })); } catch {}
             touched = true;
@@ -7899,6 +8030,9 @@
             seenVersion.value = p.seenVersion;
             try { localStorage.setItem(LS_SEEN_VER_KEY, p.seenVersion); } catch {}
           }
+        }
+        if (bdTouched) {
+          persistBdWorkspaceSnapshot(activeBdWorkspaceKey.value);
         }
         return touched;
       }
@@ -7957,7 +8091,7 @@
           for (const pm of toArr(d.party)) {
             const rawSt = toArr(pm && pm.rawStatuses);
             const permaSt = toArr(pm && pm.permaStatuses);
-            if (rawSt.some(st => /^(VOLO_ERSATZ_EYE|DEN_VOLO_ERSATZEYE)$/i.test(st)) || permaSt.some(ps => /瓦罗|Volo/i.test(ps))) {
+            if (rawSt.some(st => /^(VOLO_ERSATZ_EYE|DEN_VOLO_ERSATZEYE|CAMP_VOLO_ERSATZEYE)$/i.test(st)) || permaSt.some(ps => /瓦罗|Volo/i.test(ps))) {
               if (pm.name) voloOwners.push(pm.name);
             }
           }
@@ -8052,10 +8186,21 @@
         return trimmed;
       }
 
-      function getPartyNotableItems(ownerName) {
+      function getPartyNotableItems(ownerOrMember) {
         const d = currentSave.value;
         if (!d || !d.ownedItems) return [];
-        const list = d.ownedItems.filter(x => x.owner === ownerName && (x.equipped === true || x.rarity || /^(MAG_|PLA_|CHA_|UND_|CRE_|SCL_|SHA_|WYR_|LOW_)/.test(x.stats || "")));
+        const isObj = ownerOrMember && typeof ownerOrMember === "object";
+        const ownerGuid = isObj ? String(ownerOrMember.entityGuid || "").trim() : "";
+        const ownerName = isObj ? String(ownerOrMember.name || "") : String(ownerOrMember || "");
+        const ownerEn = isObj ? String(ownerOrMember.nameEn || "") : "";
+        const hasGuidInItems = ownerGuid && d.ownedItems.some(x => x && x.ownerGuid);
+        const list = d.ownedItems.filter(x => {
+          if (!x) return false;
+          const matchOwner = (hasGuidInItems && x.ownerGuid)
+            ? (x.ownerGuid === ownerGuid)
+            : (x.owner === ownerName || (ownerEn && x.ownerEn === ownerEn));
+          return matchOwner && (x.equipped === true || x.rarity || /^(MAG_|PLA_|CHA_|UND_|CRE_|SCL_|SHA_|WYR_|LOW_)/.test(x.stats || ""));
+        });
         const hasEquipFlag = !!d.hasEquippedDetection || list.some(x => x.equipped === true || x.equipped === false);
         if (hasEquipFlag) {
           return list
@@ -8099,8 +8244,8 @@
         return /手弩/.test(String(it.zh || "")) || /Hand Crossbow/i.test(String(it.en || ""));
       }
 
-      function getPartyFixedEquipGrid(ownerName) {
-        const items = getPartyNotableItems(ownerName).filter(it => it.equipSlotKey !== "instrument" && !/^(乐器|Instrument)$/i.test(String(it.equipSlot || "").trim()));
+      function getPartyFixedEquipGrid(ownerOrMember) {
+        const items = getPartyNotableItems(ownerOrMember).filter(it => it.equipSlotKey !== "instrument" && !/^(乐器|Instrument)$/i.test(String(it.equipSlot || "").trim()));
         const bySlot = new Map();
         const extra = [];
         for (const it of items) {
@@ -8210,7 +8355,7 @@
         const seen = new Set();
         const list = [];
         effectiveCatalog.value
-          .filter(it => activeAct.value === "ALL" || it.act === activeAct.value)
+          .filter(it => isActWithinSpoilerCap(it.act) && (activeAct.value === "ALL" || it.act === activeAct.value))
           .sort((a, b) => a.regionOrder - b.regionOrder)
           .forEach(it => { if (!seen.has(it.region)) { seen.add(it.region); list.push(it.region); } });
         return [{ label: t("regionAllLabel", `全部地区 (${list.length})`, { n: list.length }), value: "ALL" }].concat(list.map(r => ({ label: LRegion(r), value: r })));
@@ -8427,7 +8572,7 @@
             _iconStyle: getIconStyleGlobal(it, 40),
             source: dispSrc,
             note: dispEffect || it.note || "",
-            noteHtml: dispEffect ? formatEffectHtml(dispEffect) : (it.note || ""),
+            noteHtml: dispEffect ? formatEffectHtml(dispEffect) : (it.note ? escHtml(it.note) : ""),
             coords: it.coords,
             act: it.act,
             mapId: mp.id,
@@ -8523,9 +8668,10 @@
         }
         focusSeq++;
         const inModal = !!(itemDetailModal.open || bdGuideModal.open || mechanicsModalOpen.value);
-        const routeFocus = (req, title, jumpLabel) => {
+        const routeFocus = (req, title, jumpLabel, rawTitle = "") => {
           if (inModal) {
             mapModal.title = title;
+            mapModal.rawTitle = rawTitle;
             mapModal.focusReq = req;
             mapModal.open = true;
             return;
@@ -8541,7 +8687,8 @@
             routeFocus(
               { pinUid: hit.uid, seq: focusSeq },
               t("mapModalTitleSuffix", `${hit.name} · 互动大地图定位`, { title: hit.name }),
-              t("returnBarJumpMap", `地图定位：${hit.name}`, { name: hit.name })
+              t("returnBarJumpMap", `地图定位：${hit.name}`, { name: hit.name }),
+              hit.name
             );
             return;
           }
@@ -8552,7 +8699,8 @@
             routeFocus(
               { pinUid: hit.uid, seq: focusSeq },
               t("mapModalTitleSuffix", `${hit.name} · 互动大地图定位`, { title: hit.name }),
-              t("returnBarJumpMap", `地图定位：${hit.name}`, { name: hit.name })
+              t("returnBarJumpMap", `地图定位：${hit.name}`, { name: hit.name }),
+              hit.name
             );
             return;
           }
@@ -8569,6 +8717,12 @@
         if (!mp) {
           mp = maps.find(m => m.level === lv && m.primary) || maps.find(m => m.level === lv) || maps[0];
         }
+        const allowedMaps = spoilerMapsMeta.value || [];
+        if (spoilerSafeMode.value && (!mp || !allowedMaps.some(m => m.id === mp.id) || (opts.act && !isActWithinSpoilerCap(opts.act)))) {
+          copyCoord(opts.coords);
+          message.info(t("toastSpoilerMapLocked", `🛡 防剧透已开启（当前上限 Act ${spoilerCapAct.value}），该后续章节地图已锁定，已为您复制坐标`, { act: spoilerCapAct.value }));
+          return;
+        }
         const fallbackTitle = opts.title || t("mapCoordLabel", "坐标定位");
         routeFocus(
           {
@@ -8582,9 +8736,22 @@
             seq: focusSeq
           },
           t("mapModalTitleSuffix", `${fallbackTitle} · 互动大地图`, { title: fallbackTitle }),
-          t("returnBarJumpMap", `地图定位：${fallbackTitle}`, { name: fallbackTitle })
+          t("returnBarJumpMap", `地图定位：${fallbackTitle}`, { name: fallbackTitle }),
+          fallbackTitle
         );
       }
+      const mapModalTitle = computed(() => {
+        const _l = lang.value;
+        const req = mapModal.focusReq;
+        if (req && req.pinUid) {
+          const hit = mapAllPins.value.find(p => p.uid === req.pinUid);
+          if (hit) return t("mapModalTitleSuffix", `${hit.name} · 互动大地图定位`, { title: hit.name });
+        }
+        if (mapModal.rawTitle) {
+          return t("mapModalTitleSuffix", `${mapModal.rawTitle} · 互动大地图`, { title: mapModal.rawTitle });
+        }
+        return mapModal.title || t("mapModalDefaultTitle", "博德之门3 · 互动地图定位");
+      });
       provide("openCoordMap", openCoordMap);
 
       function toggleTagQuickFilter(tagName) {
@@ -8998,7 +9165,7 @@
         if (!fb || !Array.isArray(fb.missableGates)) return [];
         const catMap = new Map(effectiveCatalog.value.map(x => [x.id, x]));
         const savePermaMap = new Map(((d && d.permaBonuses) || []).map(p => [p.id, p]));
-        const stageByLevel = { TUT_Avernus_C: 0, WLD_Main_A: 1, CRE_Main_A: 2, SCL_Main_A: 3, BGO_Main_A: 4, CTY_Main_A: 4, IRN_Main_A: 4, END_Main: 5 };
+        const stageByLevel = { TUT_Avernus_C: 0, WLD_Main_A: 1, CRE_Main_A: 2, SCL_Main_A: 3, INT_Main_A: 3, BGO_Main_A: 4, CTY_Main_A: 4, IRN_Main_A: 4, END_Main: 5, EPI_Main_A: 5 };
         const curLvl = d && d.level ? d.level : "";
         const curStage = curLvl && stageByLevel[curLvl] !== undefined ? stageByLevel[curLvl] : 1;
         return filterGates(fb.missableGates.map(g => {
@@ -9063,7 +9230,7 @@
           if (kw) {
             const tr = (I18N_EN.items && I18N_EN.items[it.id]) || {};
             const vStr = itemVendors.map(v => `${v.vendor} ${LVendor(v.vendor)}`).join(" ");
-            const raw = `${it.zh} ${it.aka || ""} ${it.en || ""} ${it.id} ${it.slot} ${LSlot(it.slot)} ${it.source} ${tr.source || ""} ${tr.effect || ""} ${vStr} ${it.tags.join(" ")}`;
+            const raw = `${it.zh} ${it.aka || ""} ${it.en || ""} ${it.id} ${it.slot} ${LSlot(it.slot)} ${it.source} ${it.effect || ""} ${tr.source || ""} ${tr.effect || ""} ${vStr} ${it.tags.join(" ")} ${it.tags.map(tg => LTag(tg)).join(" ")}`;
             if (!matchesKeyword(kw, raw, [it.zh, it.aka || "", it.en || "", vStr, it.source, tr.source || ""])) return;
           }
           itemVendors.forEach(v => {
@@ -9186,23 +9353,23 @@
         const ov = userTags.items[it.id] || {};
         ov.core = !it.isCore;
         if (!Array.isArray(ov.tags)) ov.tags = it.tags.slice();
-        if (!ov.region) ov.region = it.region;
         userTags.items[it.id] = ov;
         persistUserTags();
       }
 
       function openTagModal(it) {
         const raw = catalog.value.find(x => x.id === it.id) || {};
+        const main = effectiveCatalog.value.find(x => x.id === it.id) || it;
         modal.id = it.id;
-        modal.zh = it.zh;
-        modal.en = it.en || raw.en || "";
-        modal.core = it.isCore;
-        modal.region = it.region;
-        modal.source = it.source || raw.source || "";
-        modal.effect = it.effect || raw.effect || "";
-        modal.tags = it.tags.slice();
+        modal.zh = main.zh || it.zh;
+        modal.en = main.en || raw.en || "";
+        modal.core = main.isCore;
+        modal.region = main.region || raw.region || "";
+        modal.source = main.source || raw.source || "";
+        modal.effect = main.effect || raw.effect || "";
+        modal.tags = (main.tags || it.tags || []).slice();
         modal.newTag = "";
-        modal.note = it.note || "";
+        modal.note = main.note || "";
         modal.open = true;
       }
 
@@ -9220,10 +9387,10 @@
         const raw = catalog.value.find(x => x.id === modal.id) || {};
         const ov = {
           core: !!modal.core,
-          region: modal.region,
           tags: modal.tags.slice(),
           note: (modal.note || "").trim()
         };
+        if (modal.region && modal.region !== (raw.region || "")) ov.region = modal.region;
         const sVal = (modal.source || "").trim();
         const eVal = (modal.effect || "").trim();
         if (sVal && sVal !== (raw.source || "")) ov.source = sVal;
@@ -9263,7 +9430,10 @@
         r.onload = () => {
           try {
             const obj = JSON.parse(r.result);
-            userTags.items = obj.items || {};
+            if (!obj || typeof obj !== "object" || Array.isArray(obj)) {
+              throw new Error("Invalid tags payload");
+            }
+            userTags.items = (obj.items && typeof obj.items === "object" && !Array.isArray(obj.items)) ? obj.items : {};
             userTags.customTags = Array.isArray(obj.customTags) ? obj.customTags : [];
             persistUserTags();
             message.success(t("toastTagsImported", "已导入自定义标注"));
@@ -9299,9 +9469,10 @@
 
       const currentSaveActLabel = computed(() => {
         const lvl = (currentSave.value && currentSave.value.level) || "";
+        if (lvl === "TUT_Avernus_C") return "序章";
         if (lvl === "CRE_Main_A") return "第1.5幕";
-        if (lvl === "SCL_Main_A") return "第二幕";
-        if (["BGO_Main_A", "CTY_Main_A", "IRN_Main_A", "END_Main"].includes(lvl)) return "第三幕";
+        if (lvl === "SCL_Main_A" || lvl === "INT_Main_A") return "第二幕";
+        if (["BGO_Main_A", "CTY_Main_A", "IRN_Main_A", "END_Main", "EPI_Main_A"].includes(lvl)) return "第三幕";
         return "第一幕";
       });
 
@@ -9701,6 +9872,7 @@
       }
 
       let dotnetFallbackNoticeShown = false;
+      let saveLoadSeq = 0;
 
       function isMissingDotnetError(msg) {
         return /缺少\s*\.NET|未检测到\s*\.NET|You must install or update \.NET|FrameworkMissingFailure|0x80008096/i.test(String(msg || ""));
@@ -9708,6 +9880,7 @@
 
       async function loadSave(lsvPath, force = false, opts = {}) {
         if (!lsvPath) return;
+        const reqSeq = ++saveLoadSeq;
         const silent = !!(opts && opts.silent);
         if (!silent) {
           if (force) forceLoading.value = true;
@@ -9716,6 +9889,7 @@
         try {
           const res = await fetch(`/api/parse?path=${encodeURIComponent(lsvPath)}&force=${force ? "1" : "0"}`);
           const j = await res.json();
+          if (reqSeq !== saveLoadSeq) return;
           if (!j.ok) throw new Error(j.error || t("errParseFailed", "解析失败"));
           isDiagReplay.value = false;
           isLocalBrowserSave.value = false;
@@ -9731,10 +9905,12 @@
           if (force) message.success(t("toastReparsed", "已完成全量重解析"));
           else if (silent) message.success(t("toastAutoFollowed", `🔄 已自动跟进最新存档：${j.data.saveName || ""}`, { name: (lang.value === "en" && j.data.saveNameEn) ? j.data.saveNameEn : (j.data.saveName || "") }), { duration: 2400 });
         } catch (err) {
+          if (reqSeq !== saveLoadSeq) return;
           const msg = err && err.message ? err.message : String(err);
           if (isMissingDotnetError(msg)) {
             try {
               const wRes = await fetchAndParseLiveSaveViaWasm(lsvPath, { showLoading: !silent });
+              if (reqSeq !== saveLoadSeq) return;
               isDiagReplay.value = false;
               isLocalBrowserSave.value = false;
               diagReplayMeta.value = null;
@@ -9756,6 +9932,7 @@
               }
               return;
             } catch (fbErr) {
+              if (reqSeq !== saveLoadSeq) return;
               const fbMsg = fbErr && fbErr.message ? fbErr.message : String(fbErr);
               if (silent && opts && opts.fingerprint) dismissedWatchFingerprint.value = opts.fingerprint;
               if (!silent) {
@@ -9772,7 +9949,7 @@
             message.error(t("toastParseErr", "解析存档失败: " + msg, { err: msg }));
           }
         } finally {
-          if (!silent) {
+          if (reqSeq === saveLoadSeq) {
             loadingSave.value = false;
             forceLoading.value = false;
           }
@@ -9781,7 +9958,12 @@
 
       function applyStaticSnapshot(snapObj, isDemoFlag = false) {
         if (!snapObj || !snapObj.current) return false;
+        ++saveLoadSeq;
+        loadingSave.value = false;
+        forceLoading.value = false;
         isLive.value = false;
+        isDiagReplay.value = false;
+        diagReplayMeta.value = null;
         isLocalBrowserSave.value = false;
         isDemoMode.value = !!isDemoFlag;
         const baseSaves = Array.isArray(snapObj.saves) ? snapObj.saves.slice() : [];
@@ -9816,8 +9998,13 @@
       function toggleStaticSaveMode() {
         if (isLive.value) return;
         if (currentSave.value) {
+          ++saveLoadSeq;
+          loadingSave.value = false;
+          forceLoading.value = false;
           currentSave.value = null;
           thumbUrl.value = "";
+          isDiagReplay.value = false;
+          diagReplayMeta.value = null;
           isDemoMode.value = false;
           isLocalBrowserSave.value = false;
           selectedSavePath.value = "demo://empty";
@@ -9911,9 +10098,22 @@
             clearWasmInitTimer();
             return;
           }
-          if (d.type === "result" && d.id != null) {
-            wasmRuntimeReady = true;
+          if (d.type === "warmup_error") {
+            wasmRuntimeReady = false;
             clearWasmInitTimer();
+            if (wasmWorker) {
+              try { wasmWorker.terminate(); } catch {}
+              wasmWorker = null;
+            }
+            return;
+          }
+          if (d.type === "result" && d.id != null) {
+            if (d.ok) wasmRuntimeReady = true;
+            clearWasmInitTimer();
+            if (!d.ok && !wasmRuntimeReady && wasmWorker) {
+              try { wasmWorker.terminate(); } catch {}
+              wasmWorker = null;
+            }
             const job = wasmPendingJobs.get(d.id);
             if (job) {
               wasmPendingJobs.delete(d.id);
@@ -9927,6 +10127,9 @@
           console.error("[WASM Worker Error]", err);
           const pending = Array.from(wasmPendingJobs.values());
           wasmPendingJobs.clear();
+          if (wasmWorker) {
+            try { wasmWorker.terminate(); } catch {}
+          }
           wasmWorker = null;
           const finishErr = (msg) => {
             for (const job of pending) job.reject(new Error(msg));
@@ -9965,14 +10168,20 @@
         }
         const res = await new Promise((resolve, reject) => {
           wasmPendingJobs.set(id, { resolve, reject });
-          worker.postMessage({
-            type: "parse",
-            id,
-            buffer: buf,
-            fileName: fname,
-            lastModifiedMs: Number(lastModifiedMs || 0),
-            ver: localVersion.value || APP_FALLBACK_VERSION
-          }, [buf]);
+          try {
+            worker.postMessage({
+              type: "parse",
+              id,
+              buffer: buf,
+              fileName: fname,
+              lastModifiedMs: Number(lastModifiedMs || 0),
+              ver: localVersion.value || APP_FALLBACK_VERSION
+            }, [buf]);
+          } catch (postErr) {
+            wasmPendingJobs.delete(id);
+            if (wasmPendingJobs.size === 0) clearWasmInitTimer();
+            reject(postErr);
+          }
         });
         if (!res || !res.ok || !res.parsed) {
           throw new Error((res && res.error) || t("errParseFailed", "解析失败"));
@@ -10038,6 +10247,7 @@
           }
           return;
         }
+        const reqSeq = ++saveLoadSeq;
         lastWasmRetryFn = () => parseLocalLsvFile(file);
         wasmTimeoutNotice.active = false;
         wasmTimeoutNotice.fileName = fname;
@@ -10045,7 +10255,9 @@
         wasmProgressText.value = t("wasmPhaseReading", "正在读取本地文件「{name}」...", { name: fname });
         try {
           const buf = await file.arrayBuffer();
+          if (reqSeq !== saveLoadSeq) return;
           const res = await runWasmParseBuffer(buf, fname, Number(file.lastModified || 0));
+          if (reqSeq !== saveLoadSeq) return;
 
           const parsed = res.parsed;
           const thumbDataUrl = res.thumbDataUrl || "";
@@ -10083,6 +10295,7 @@
           const secStr = ((Number(res.elapsedMs || 0)) / 1000).toFixed(1);
           message.success(t("toastWasmParsed", "已直读本地存档「{name}」（纯本地处理，耗时 {sec}s）", { name: parsed.saveName || fname, sec: secStr }), { duration: 3500 });
         } catch (err) {
+          if (reqSeq !== saveLoadSeq) return;
           const msg = (err && err.message) ? err.message : String(err);
           if (err && err.isWasmTimeout) {
             lastDiagError.value = "";
@@ -10092,8 +10305,10 @@
             message.error(t("toastParseErr", "解析存档失败: " + msg, { err: msg }), { duration: 5000 });
           }
         } finally {
-          wasmLoading.value = false;
-          wasmProgressText.value = "";
+          if (reqSeq === saveLoadSeq) {
+            wasmLoading.value = false;
+            wasmProgressText.value = "";
+          }
         }
       }
 
@@ -10133,12 +10348,12 @@
       }
 
       async function pollWatchOnce() {
-        if (!isLive.value || isDemoMode.value || isDiagReplay.value || loadingSave.value || forceLoading.value || watchBusy.value) return;
+        if (!isLive.value || isDemoMode.value || isDiagReplay.value || isLocalBrowserSave.value || loadingSave.value || forceLoading.value || wasmLoading.value || watchBusy.value) return;
         try {
           const res = await fetch("/api/watch?withSaves=1");
           if (!res.ok) return;
           const j = await res.json();
-          if (!j || !j.ok) return;
+          if (!j || !j.ok || isDemoMode.value || isDiagReplay.value || isLocalBrowserSave.value) return;
           if (Array.isArray(j.saves) && j.saves.length > 0) {
             saves.value = j.saves;
           }
@@ -10179,6 +10394,7 @@
         if (val && typeof val === "string" && val.startsWith("wasm://")) {
           const hit = localBrowserSavesMap.get(val);
           if (hit && hit.parsed) {
+            ++saveLoadSeq;
             isDiagReplay.value = false;
             diagReplayMeta.value = null;
             isDemoMode.value = false;
@@ -10204,8 +10420,11 @@
           return;
         }
         if (val === "demo://empty") {
+          ++saveLoadSeq;
           currentSave.value = null;
           thumbUrl.value = "";
+          isDiagReplay.value = false;
+          diagReplayMeta.value = null;
           isDemoMode.value = false;
           isLocalBrowserSave.value = false;
           message.info(t("toastBlankMode", "已切换至纯图鉴空白模式"));
@@ -10298,8 +10517,8 @@
         const newWaypoints = (b.waypoints || []).filter(w => !aWps.has(w));
         return {
           ok: true,
-          aName: a.saveName, aNameEn: a.saveNameEn, aTime: a.saveTime,
-          bName: b.saveName, bNameEn: b.saveNameEn, bTime: b.saveTime,
+          aName: a.saveName, aTime: a.saveTime,
+          bName: b.saveName, bTime: b.saveTime,
           newCompletedQuests, progressedQuests, newItems, newWaypoints
         };
       }
@@ -10333,7 +10552,11 @@
               const bParsed = memB || (await fetchAndParseLiveSaveViaWasm(diffPathB.value)).parsed;
               diffResult.value = computeClientSaveDiff(aParsed, bParsed);
               return;
-            } catch {}
+            } catch (fbErr) {
+              const fbMsg = fbErr && fbErr.message ? fbErr.message : String(fbErr);
+              message.error(t("errDiffFailed", "对比失败") + ": " + msg + " | WASM: " + fbMsg);
+              return;
+            }
           }
           message.error(t("errDiffFailed", "对比失败") + ": " + msg);
         } finally {
@@ -10493,10 +10716,10 @@
         if (!m.customStages || typeof m.customStages !== "object") m.customStages = {};
         LOADOUT_STAGE_LIST.forEach(st => {
           if (m.stageSlots[st] && typeof m.stageSlots[st] === "object") {
-            m.stageSlots[st] = sanitizeSlotsMap(m.stageSlots[st], plannerById.value);
+            m.stageSlots[st] = sanitizeSlotsMap(m.stageSlots[st]);
           }
         });
-        m.slots = sanitizeSlotsMap(m.slots, plannerById.value);
+        m.slots = sanitizeSlotsMap(m.slots);
         if (!m.stageSlots[activeStage] && Object.keys(m.slots).length > 0) {
           m.stageSlots[activeStage] = { ...m.slots };
           if (m.buildId === CUSTOM_BUILD_ID || !getBuildById(m.buildId)) {
@@ -10550,7 +10773,7 @@
         const m = loadoutParty[mIdx];
         if (!m || !srcStage) return;
         const srcMap = (m.stageSlots && m.stageSlots[srcStage]) || {};
-        m.slots = sanitizeSlotsMap(srcMap, plannerById.value);
+        m.slots = sanitizeSlotsMap(srcMap);
         syncMemberActiveStage(m, true, loadoutStage.value);
         persistLoadout();
         message.success(t("toastStageInherited", `已将 ${getStageShortLabel(srcStage)} 的配装复制到当前阶段（可继续自由微调）`, { src: getStageShortLabel(srcStage) }));
@@ -10589,7 +10812,7 @@
         const defs = DEFAULT_LOADOUT_PARTY();
         const fb = defs[idx];
         return {
-          name: name || (fb ? fb.name : `队员 ${idx + 1}`),
+          name: name || (fb ? fb.name : t("memberNFallback", `队员 ${idx + 1}`, { n: idx + 1 })),
           role: role || (fb ? fb.role : ""),
           buildId: "",
           custom: null,
@@ -10698,7 +10921,7 @@
 
       const loadoutUsageMap = computed(() => {
         const usage = new Map();
-        loadoutParty.forEach((m, mIdx) => {
+        visibleLoadoutEntries.value.forEach(({ member: m, mIdx }) => {
           getVisibleMemberSlots(m).forEach(sl => {
             const sKey = sl.key;
             const itemId = m.slots && m.slots[sKey];
@@ -10730,11 +10953,14 @@
         const bSlot = BUILD_SLOT_MAP[sKey] || sKey;
         const candidates = toArr(stg[bSlot]);
         const usedIds = new Set();
-        loadoutParty.forEach((om, oIdx) => {
-          Object.entries(om.slots || {}).forEach(([osk, oid]) => {
+        visibleLoadoutEntries.value.forEach(({ member: om, mIdx: oIdx }) => {
+          getVisibleMemberSlots(om).forEach(sl => {
+            const osk = sl.key;
+            const oid = om.slots && om.slots[osk];
             if (!oid) return;
             if (oIdx === mIdx && osk === sKey) return;
-            usedIds.add(oid);
+            const pm = plannerById.value.get(oid);
+            if (!(pm && pm.isNonUnique)) usedIds.add(oid);
           });
         });
         // Prefer an unused alternative that is already owned, then first unused alternative
@@ -10864,15 +11090,21 @@
         const result = Array.from({ length: totalSlots }, empty);
         if (!sv || !sv.hasEquippedDetection || !Array.isArray(sv.ownedItems) || p.length === 0) return result;
         const idxByOwner = new Map();
+        const idxByGuid = new Map();
         for (let i = 0; i < p.length; i++) {
+          const guid = String(p[i].entityGuid || "").trim();
           const nm = String(p[i].name || "").trim();
           const en = String(p[i].nameEn || "").trim();
-          if (nm) idxByOwner.set(nm, i);
-          if (en) idxByOwner.set(en, i);
+          if (guid && !idxByGuid.has(guid)) idxByGuid.set(guid, i);
+          if (nm && !idxByOwner.has(nm)) idxByOwner.set(nm, i);
+          if (en && !idxByOwner.has(en)) idxByOwner.set(en, i);
         }
         sv.ownedItems.forEach(it => {
           if (!it || !it.equipped || !it.stats) return;
-          const mIdx = idxByOwner.get(String(it.owner || "").trim()) ?? idxByOwner.get(String(it.ownerEn || "").trim());
+          const oGuid = String(it.ownerGuid || "").trim();
+          const mIdx = (oGuid && idxByGuid.has(oGuid))
+            ? idxByGuid.get(oGuid)
+            : (idxByOwner.get(String(it.owner || "").trim()) ?? idxByOwner.get(String(it.ownerEn || "").trim()));
           if (mIdx === undefined || !result[mIdx]) return;
           result[mIdx].allIds.add(it.stats);
           result[mIdx].itemsById.set(it.stats, it);
@@ -11358,12 +11590,12 @@
 
         const used = new Set();
         // Reserve already-owned equipped slots within current stage ceiling
-        loadoutParty.forEach(m => {
+        visibleLoadoutEntries.value.forEach(({ member: m }) => {
           getVisibleMemberSlots(m).forEach(sl => {
             const curId = m.slots && m.slots[sl.key];
             if (!curId) return;
-            const c = catalogById.value.get(curId);
-            if (c && (c._own.owned || c._manualDone) && getCatalogMinActLevel(c) <= stageLimit && !used.has(curId)) {
+            const c = plannerById.value.get(curId);
+            if (c && !c.isNonUnique && (c._own.owned || c._manualDone) && getCatalogMinActLevel(c) <= stageLimit && !used.has(curId)) {
               used.add(curId);
             }
           });
@@ -11372,12 +11604,14 @@
         let updated = 0;
         const changes = [];
         const isOwnedUnused = (id) => {
-          if (!id || used.has(id)) return false;
-          const c = catalogById.value.get(id);
-          return !!(c && (c._own.owned || c._manualDone) && getCatalogMinActLevel(c) <= stageLimit);
+          if (!id) return false;
+          const c = plannerById.value.get(id);
+          if (!c) return false;
+          if (!c.isNonUnique && used.has(id)) return false;
+          return !!((c._own.owned || c._manualDone) && getCatalogMinActLevel(c) <= stageLimit);
         };
 
-        loadoutParty.forEach((m, mIdx) => {
+        visibleLoadoutEntries.value.forEach(({ member: m, mIdx }) => {
           if (!m.slots) m.slots = {};
           let memberTouched = false;
           const b = getBuildById(m.buildId);
@@ -11395,6 +11629,7 @@
             const curId = m.slots[sl.key];
             if (curId) {
               const curItem = plannerById.value.get(curId);
+              if (curItem && curItem.gearKind === "spell") return;
               if (curItem && (curItem._own.owned || curItem._manualDone) && getCatalogMinActLevel(curItem) <= stageLimit) return;
             }
 
@@ -11411,7 +11646,7 @@
             // 2) Fallback: pick best unused owned item matching slot AND member armor/shield proficiency
             if (!pickId) {
               const fallback = ownedList.find(it => {
-                if (used.has(it.id)) return false;
+                if (!it.isNonUnique && used.has(it.id)) return false;
                 if (prof && _WC.canEquipFallbackItem && !_WC.canEquipFallbackItem(it, prof)) return false;
                 if (sl.key === "off") return it.slot === "盾牌" || (it.slot === "近战武器" && !isTwoHandedItem(it.id));
                 if (sl.key === "rangedOff") return isHandCrossbow(it.id);
@@ -11420,11 +11655,11 @@
               if (fallback) pickId = fallback.id;
             }
             if (pickId) {
-              const pickedCat = catalogById.value.get(pickId);
+              const pickedCat = plannerById.value.get(pickId);
               const pickedName = pickedCat ? LItemName(pickedCat) : pickId;
               changes.push(`${LMemberName(m.name)} ${LSlot(sl.label)} → ${pickedName}`);
               m.slots[sl.key] = pickId;
-              used.add(pickId);
+              if (!(pickedCat && pickedCat.isNonUnique)) used.add(pickId);
               if (sl.key === "main" && isTwoHandedItem(pickId) && m.slots.off) delete m.slots.off;
               if (sl.key === "ranged" && !isHandCrossbow(pickId) && m.slots.rangedOff) delete m.slots.rangedOff;
               updated++;
@@ -11436,7 +11671,7 @@
 
         persistLoadout();
         if (updated > 0) {
-          const preview = changes.slice(0, 3).join(" · ") + (changes.length > 3 ? ` 等 ${changes.length} 处` : "");
+          const preview = changes.slice(0, 3).join(" · ") + (changes.length > 3 ? t("toastMoreNChanges", ` 等 ${changes.length} 处`, { n: changes.length }) : "");
           message.success(t("toastFilledFromOwnedDetail", `已从库存补全/替换 ${updated} 个槽位：${preview}`, { n: updated, list: preview }), { duration: 5000 });
         } else {
           message.info(t("toastAlreadyOwnedOrNoMatch", "当前 4 人配装已全部由现有库存覆盖（或暂无更多可替换的同槽位已拥有装备）"));
@@ -11454,7 +11689,7 @@
           });
         }
         activeLoadoutStageRef = stage;
-        localStorage.setItem(LS_LOADOUT_STAGE_KEY, stage);
+        try { localStorage.setItem(LS_LOADOUT_STAGE_KEY, stage); } catch {}
         const used = new Set();
         let filled = 0;
         let customRestored = 0;
@@ -11465,7 +11700,7 @@
           if (!m.customStages || typeof m.customStages !== "object") m.customStages = {};
           const isPreset = !!(m.buildId && buildsById.has(m.buildId));
           if (!isPreset || m.customStages[stage]) {
-            m.slots = m.stageSlots[stage] ? sanitizeSlotsMap(m.stageSlots[stage], plannerById.value) : {};
+            m.slots = m.stageSlots[stage] ? sanitizeSlotsMap(m.stageSlots[stage]) : {};
             if (Object.keys(m.slots).length > 0) customRestored++;
             getVisibleMemberSlots(m).forEach(sl => {
               const id = m.slots[sl.key];
@@ -11491,7 +11726,7 @@
 
       function applyTeamPreset(tp) {
         if (!tp || !Array.isArray(tp.members)) return;
-        localStorage.setItem(LS_LOADOUT_STAGE_KEY, loadoutStage.value);
+        try { localStorage.setItem(LS_LOADOUT_STAGE_KEY, loadoutStage.value); } catch {}
         activeLoadoutStageRef = loadoutStage.value;
         const used = new Set();
         tp.members.forEach((bid, idx) => {
@@ -11580,7 +11815,7 @@
         let rank = 1;
         const lvl = sv.level || "";
         if (lvl === "CRE_Main_A") rank = Math.max(rank, 2);
-        else if (lvl === "SCL_Main_A") rank = Math.max(rank, 3);
+        else if (lvl === "SCL_Main_A" || lvl === "INT_Main_A") rank = Math.max(rank, 3);
         else if (["BGO_Main_A", "CTY_Main_A", "IRN_Main_A", "END_Main", "EPI_Main_A"].includes(lvl)) rank = Math.max(rank, 4);
         const wps = Array.isArray(sv.waypoints) ? sv.waypoints : [];
         if (wps.some(w => /(?:^|_)CRE_/.test(w))) rank = Math.max(rank, 2);
@@ -11659,7 +11894,7 @@
         if (!loadoutParty.some(om => !!om.buildId)) {
           loadoutStage.value = inferStageFromSave(currentSave.value, p);
           activeLoadoutStageRef = loadoutStage.value;
-          localStorage.setItem(LS_LOADOUT_STAGE_KEY, loadoutStage.value);
+          try { localStorage.setItem(LS_LOADOUT_STAGE_KEY, loadoutStage.value); } catch {}
         }
         loadoutParty[mIdx].name = pm.name;
         loadoutParty[mIdx].custom = null;
@@ -11682,18 +11917,19 @@
         }
         loadoutStage.value = inferStageFromSave(currentSave.value, p);
         activeLoadoutStageRef = loadoutStage.value;
-        localStorage.setItem(LS_LOADOUT_STAGE_KEY, loadoutStage.value);
-        ensureLoadoutSize(p.length, p);
-        if (p.length <= 4 && loadoutParty.length > 4) trimExtraLoadoutSlots(4);
+        try { localStorage.setItem(LS_LOADOUT_STAGE_KEY, loadoutStage.value); } catch {}
+        const wantCnt = Math.max(4, p.length);
+        ensureLoadoutSize(wantCnt, p);
+        if (loadoutParty.length > wantCnt) trimExtraLoadoutSlots(wantCnt);
         bdShowEmptyBenchSlots.value = false;
         const pickedBuilds = new Set();
         const usedItems = new Set();
         const defs = DEFAULT_LOADOUT_PARTY();
-        const matchTotal = Math.max(4, p.length);
+        const matchTotal = wantCnt;
         for (let i = 0; i < matchTotal; i++) {
           const pm = p[i];
           if (!pm) {
-            loadoutParty[i].name = defs[i] ? defs[i].name : `队员 ${i + 1}`;
+            loadoutParty[i].name = defs[i] ? defs[i].name : t("memberNFallback", `队员 ${i + 1}`, { n: i + 1 });
             loadoutParty[i].role = "";
             loadoutParty[i].buildId = "";
             loadoutParty[i].custom = null;
@@ -11721,6 +11957,19 @@
         message.success(t("toastAutoMatched", `已为 ${cnt} 名英雄自动匹配 BD (已自动跳过召唤物 · ${loadoutStage.value})`, { n: cnt, stage: loadoutStage.value }));
       }
 
+      function mapRawPartyIdxToPlayableIdx(rawIdx, sv, pList) {
+        if (!sv || !Array.isArray(sv.party) || !Number.isInteger(rawIdx) || rawIdx < 0 || rawIdx >= sv.party.length) return -1;
+        const rawMember = sv.party[rawIdx];
+        if (!rawMember || !isPlayableHero(rawMember)) return -1;
+        const byRef = pList.indexOf(rawMember);
+        if (byRef >= 0) return byRef;
+        if (rawMember.entityGuid) {
+          const byGuid = pList.findIndex(pm => pm && pm.entityGuid === rawMember.entityGuid);
+          if (byGuid >= 0) return byGuid;
+        }
+        return pList.findIndex(pm => pm && (pm.name === rawMember.name || (rawMember.nameEn && pm.nameEn === rawMember.nameEn)));
+      }
+
       const savePermaFacts = computed(() => {
         const sv = currentSave.value;
         const p = playableParty.value;
@@ -11730,17 +11979,30 @@
             if (pb && pb.id) byId[pb.id] = pb;
           });
         }
+        const hagOwnerPlayableSet = new Set();
+        const stHag = byId.hag_hair;
+        if (stHag && stHag.acquired) {
+          if (Array.isArray(stHag.ownerIndexes)) {
+            for (const rIdx of stHag.ownerIndexes) {
+              const mapped = mapRawPartyIdxToPlayableIdx(Number(rIdx), sv, p);
+              if (mapped >= 0) hagOwnerPlayableSet.add(mapped);
+            }
+          }
+          if (hagOwnerPlayableSet.size === 0 && Array.isArray(stHag.owners)) {
+            for (const oname of stHag.owners) {
+              const idx = p.findIndex(pm => pm && (pm.name === oname || pm.nameEn === oname));
+              if (idx >= 0) hagOwnerPlayableSet.add(idx);
+            }
+          }
+        }
         let whiteShadowheartIdx = -1;
         const hagHairStatByMember = {};
         for (let i = 0; i < p.length; i++) {
           const pm = p[i];
           if (pm && pm.isWhiteShadowheart) whiteShadowheartIdx = i;
           if (pm && pm.hagHairStat) hagHairStatByMember[i] = String(pm.hagHairStat).toLowerCase();
-          else {
-            const st = byId.hag_hair;
-            if (st && st.acquired && Array.isArray(st.ownerIndexes) && st.ownerIndexes.includes(i)) {
-              hagHairStatByMember[i] = "";
-            }
+          else if (hagOwnerPlayableSet.has(i)) {
+            hagHairStatByMember[i] = "";
           }
         }
         return { byId, whiteShadowheartIdx, hagHairStatByMember };
@@ -11755,15 +12017,17 @@
         if (!["hag_hair", "araj_potion", "thay_book"].includes(cid)) return null;
         const facts = savePermaFacts.value.byId[cid];
         if (!facts || !facts.acquired) return null;
-        const pLen = Math.max(4, playableParty.value.length, loadoutParty.length);
+        const p = playableParty.value;
+        const pLen = Math.max(4, p.length, loadoutParty.length);
         if (Array.isArray(facts.ownerIndexes) && facts.ownerIndexes.length > 0) {
-          const idx = Number(facts.ownerIndexes[0]);
-          if (Number.isInteger(idx) && idx >= 0 && idx < pLen) return idx;
+          for (const rIdx of facts.ownerIndexes) {
+            const mapped = mapRawPartyIdxToPlayableIdx(Number(rIdx), sv, p);
+            if (mapped >= 0 && mapped < pLen) return mapped;
+          }
         }
         const owners = Array.isArray(facts.owners) ? facts.owners : [];
-        const p = playableParty.value;
         for (const oname of owners) {
-          const idx = p.findIndex(pm => pm.name === oname || pm.nameEn === oname);
+          const idx = p.findIndex(pm => pm && (pm.name === oname || pm.nameEn === oname));
           if (idx >= 0 && idx < pLen) return idx;
         }
         return null;
@@ -11788,20 +12052,22 @@
       const resolvedPermaState = computed(() => {
         const mode = permaCalcMode.value;
         const whIdx = savePermaFacts.value.whiteShadowheartIdx;
+        const slotCnt = Math.max(4, loadoutParty.length, permaPlan.mirrors.length);
         const maskWhiteSh = (arr) => arr.map((v, i) => (i === whIdx ? false : !!v));
         if (mode === "none") {
           return {
             owners: { hag_hair: -1, astarion_str: -1, necromancy_thay: -1 },
-            mirrors: [false, false, false, false],
-            mirrorMinorCha: [false, false, false, false],
+            mirrors: Array(slotCnt).fill(false),
+            mirrorMinorCha: Array(slotCnt).fill(false),
             boooal: false
           };
         }
         if (mode === "full") {
+          const minorArr = Array.from({ length: slotCnt }, (_, i) => !!permaPlan.mirrorMinorCha[i]);
           return {
             owners: { hag_hair: "all", astarion_str: "all", necromancy_thay: "all" },
-            mirrors: maskWhiteSh([true, true, true, true]),
-            mirrorMinorCha: maskWhiteSh([...permaPlan.mirrorMinorCha]),
+            mirrors: maskWhiteSh(Array(slotCnt).fill(true)),
+            mirrorMinorCha: maskWhiteSh(minorArr),
             boooal: true
           };
         }
@@ -11848,6 +12114,7 @@
         }
         const pList = playableParty.value;
         const anyMirrorStat = pList.some(pm => !!(pm && pm.mirrorStat));
+        const anyMinorCha = pList.some(pm => !!(pm && pm.hasMinorChaBoon));
         pList.forEach((pm, idx) => {
           if (idx >= permaPlan.mirrors.length || !pm) return;
           if (pm.mirrorStat) {
@@ -11861,7 +12128,7 @@
           if (pm.hasMinorChaBoon) {
             permaPlan.mirrorMinorCha[idx] = true;
             updates.push(`${LMemberName(loadoutParty[idx]?.name || pm.name)}:${t("permaSyncMirrorMinor", "贵族+1魅")}`);
-          } else if (anyMirrorStat) {
+          } else if (anyMirrorStat || anyMinorCha) {
             permaPlan.mirrorMinorCha[idx] = false;
           }
         });
@@ -12223,7 +12490,7 @@
         if (pm.hasMinorChaBoon) statusBadges.push(t("bdSaveBadgeMirrorMinor", "贵族+1魅"));
         if (pm.hasBoooal) statusBadges.push(t("bdSaveBadgeBoooal", "布阿尔"));
         if (pm.isWhiteShadowheart) statusBadges.push(t("bdSaveBadgeWhiteSh", "白毛影心(禁镜子)"));
-        if (pm.elixir) statusBadges.push(LElixir(pm.elixir));
+        if (pm.elixir) statusBadges.push(LElixir(pm.elixir, pm.elixirEn));
 
         const abLive = pm.abilities || {};
         const abBase = (pm.baseAbilities && typeof pm.baseAbilities === "object") ? pm.baseAbilities : null;
@@ -12369,7 +12636,7 @@
           const pObj = BD_STAT_KEYS.find(s => s.zh === c.primaryStat) || BD_STAT_KEYS[1];
           c.asiBonus = inferAsiAndHalfFeats(sfStr, pObj.key).asi;
         }
-        if (pm.elixir) c.elixir = LElixir(pm.elixir);
+        if (pm.elixir) c.elixir = LElixir(pm.elixir, pm.elixirEn);
         if (!loadoutParty[mIdx].buildId) loadoutParty[mIdx].buildId = CUSTOM_BUILD_ID;
         if (Object.keys(loadoutParty[mIdx].slots || {}).length === 0) {
           syncMemberEquippedToLoadout(mIdx, true);
@@ -12486,12 +12753,12 @@
 
       const bdMissingChecklist = computed(() => {
         const map = new Map();
-        loadoutParty.forEach(m => {
+        visibleLoadoutEntries.value.forEach(({ member: m }) => {
           getVisibleMemberSlots(m).forEach(sl => {
             const id = m.slots && m.slots[sl.key];
             if (!id) return;
             const it = plannerById.value.get(id);
-            if (!it || it.gearKind === "spell" || it._own.owned || it._manualDone) return;
+            if (!it || it.gearKind === "spell" || it._own.owned || it._manualDone || saveEquippedItemsById.value.has(id)) return;
             if (!map.has(id)) map.set(id, { ...it, neededBy: [] });
             const entry = map.get(id);
             if (!entry.neededBy.includes(m.name)) entry.neededBy.push(m.name);
@@ -12574,6 +12841,7 @@
       }
 
       watch(currentSave, (nextSv) => {
+        if (isDiagReplay.value) return;
         const nextKey = computeSaveWorkspaceKey(nextSv);
         const prevKey = activeBdWorkspaceKey.value;
         if (nextKey === prevKey) return;
@@ -12595,7 +12863,7 @@
             ensureLoadoutSize(wantCnt, p);
             trimExtraLoadoutSlots(wantCnt);
             for (let i = 0; i < wantCnt; i++) {
-              loadoutParty[i].name = p[i] ? p[i].name : (defs[i] ? defs[i].name : `队员 ${i + 1}`);
+              loadoutParty[i].name = p[i] ? p[i].name : (defs[i] ? defs[i].name : t("memberNFallback", `队员 ${i + 1}`, { n: i + 1 }));
               loadoutParty[i].role = p[i] ? (p[i].classes || (defs[i] ? defs[i].role : "")) : (defs[i] ? defs[i].role : "");
               loadoutParty[i].buildId = "";
               loadoutParty[i].custom = null;
@@ -12619,7 +12887,7 @@
       });
 
       function persistLoadout() {
-        localStorage.setItem(LS_LOADOUT_KEY, JSON.stringify(loadoutParty));
+        try { localStorage.setItem(LS_LOADOUT_KEY, JSON.stringify(loadoutParty)); } catch {}
         persistBdWorkspaceSnapshot(activeBdWorkspaceKey.value);
         if (profileHydrated) schedulePersistProfile();
       }
@@ -12688,21 +12956,37 @@
             if (parsed && typeof parsed.stage === "string" && LOADOUT_STAGE_LIST.includes(parsed.stage)) {
               loadoutStage.value = parsed.stage;
               activeLoadoutStageRef = parsed.stage;
-              localStorage.setItem(LS_LOADOUT_STAGE_KEY, parsed.stage);
+              try { localStorage.setItem(LS_LOADOUT_STAGE_KEY, parsed.stage); } catch {}
             }
+            const defs = DEFAULT_LOADOUT_PARTY();
             ensureLoadoutSize(arr.length, playableParty.value);
             for (let i = 0; i < arr.length; i++) {
               const src = arr[i];
-              if (!src) continue;
+              if (!src || typeof src !== "object" || Array.isArray(src)) continue;
               loadoutParty[i].name = String(src.name || loadoutParty[i].name);
               loadoutParty[i].role = String(src.role || "");
               loadoutParty[i].buildId = String(src.buildId || "");
-              loadoutParty[i].custom = (src.custom && typeof src.custom === "object") ? src.custom : null;
+              loadoutParty[i].custom = (src.custom && typeof src.custom === "object" && !Array.isArray(src.custom))
+                ? JSON.parse(JSON.stringify(src.custom))
+                : null;
               bdCustOpen[i] = false;
-              loadoutParty[i].slots = sanitizeSlotsMap(src.slots, plannerById.value);
-              loadoutParty[i].stageSlots = (src.stageSlots && typeof src.stageSlots === "object") ? JSON.parse(JSON.stringify(src.stageSlots)) : {};
-              loadoutParty[i].customStages = (src.customStages && typeof src.customStages === "object") ? { ...src.customStages } : {};
+              loadoutParty[i].slots = sanitizeSlotsMap(src.slots);
+              loadoutParty[i].stageSlots = (src.stageSlots && typeof src.stageSlots === "object" && !Array.isArray(src.stageSlots)) ? JSON.parse(JSON.stringify(src.stageSlots)) : {};
+              loadoutParty[i].customStages = (src.customStages && typeof src.customStages === "object" && !Array.isArray(src.customStages)) ? { ...src.customStages } : {};
               ensureMemberStageState(loadoutParty[i], loadoutStage.value);
+              normalizeMemberCustomLang(loadoutParty[i], lang.value);
+            }
+            for (let i = arr.length; i < Math.max(4, loadoutParty.length); i++) {
+              if (!loadoutParty[i]) continue;
+              const def = defs[i];
+              loadoutParty[i].name = def ? def.name : t("memberNFallback", `队员 ${i + 1}`, { n: i + 1 });
+              loadoutParty[i].role = def ? def.role : "";
+              loadoutParty[i].buildId = "";
+              loadoutParty[i].custom = null;
+              bdCustOpen[i] = false;
+              loadoutParty[i].slots = {};
+              loadoutParty[i].stageSlots = {};
+              loadoutParty[i].customStages = {};
             }
             trimExtraLoadoutSlots(arr.length);
             persistLoadout();
@@ -12717,6 +13001,13 @@
 
       // === Interactive BD One-Pager Modal & Pure Canvas PNG Infographic Exporter ===
       const bdGuideModal = reactive({ open: false, mIdx: -1, buildId: "", memberName: "" });
+      const activeBdGuideMemberName = computed(() => {
+        const _l = lang.value;
+        if (bdGuideModal.mIdx >= 0 && loadoutParty[bdGuideModal.mIdx]) {
+          return LMemberName(loadoutParty[bdGuideModal.mIdx].name);
+        }
+        return bdGuideModal.memberName || "";
+      });
       const bdGuideOnlyKeyLevels = ref(false);
 
       function buildCustomSyntheticBuild(mIdx) {
@@ -12877,11 +13168,16 @@
           ...stepLines,
           (bg.gearSynergy && bg.gearSynergy.coreEngine) ? `${enMode ? "Combat Loop" : "实战引擎"}: ${bg.gearSynergy.coreEngine}` : ""
         ].filter(Boolean);
-        navigator.clipboard.writeText(lines.join("\n")).then(() => {
-          message.success(t("toastBdGuideCopied", "已复制该流派构筑全套文本攻略"));
-        }).catch(() => {
+        const text = lines.join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            message.success(t("toastBdGuideCopied", "已复制该流派构筑全套文本攻略"));
+          }).catch(() => {
+            message.warning(t("toastCopyFailed", "剪贴板权限受限，请手动选中复制"));
+          });
+        } else {
           message.warning(t("toastCopyFailed", "剪贴板权限受限，请手动选中复制"));
-        });
+        }
       }
 
       // Pure Canvas 2D Offline PNG Infographic Renderer (no external DOM-to-canvas dependency)
@@ -12891,7 +13187,7 @@
           _spriteImgPromise = new Promise((resolve) => {
             const img = new Image();
             img.onload = () => resolve(img);
-            img.onerror = () => resolve(null);
+            img.onerror = () => { _spriteImgPromise = null; resolve(null); };
             img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.3.3";
           });
         }
@@ -13593,7 +13889,7 @@
           ctx.font = `700 26px ${fontSans}`;
           const titleLines = wrapCanvasLines(ctx, mainTitle, heroLeftW - 12, 2);
           const subText = isSingle && spec ? (spec.subDesc || "") : (loadoutConflicts.value.length === 0
-            ? (isEn ? `0 Conflicts · ${loadoutSummary.value.assigned}/44 Slots` : `全队 0 撞车 · 已分配 ${loadoutSummary.value.assigned}/44 槽位`)
+            ? (isEn ? `0 Conflicts · ${loadoutSummary.value.assigned}/${loadoutSummary.value.totalSlots} Slots` : `全队 0 撞车 · 已分配 ${loadoutSummary.value.assigned}/${loadoutSummary.value.totalSlots} 槽位`)
             : (isEn ? `${loadoutConflicts.value.length} Conflicts` : `存在 ${loadoutConflicts.value.length} 处冲突`));
           ctx.font = `400 13px ${fontSans}`;
           const subLines = wrapCanvasLines(ctx, subText, heroLeftW - 12, 2);
@@ -14003,7 +14299,7 @@
 
                     // 3) Structured Matte Key-Value Spec Table (row-locked bottom alignment)
                     if (rc.specRows.length > 0) {
-                      const boxH = Math.max(rc.specBoxH, maxSpecBoxH, my + maxMetaH - 34 - ty);
+                      const boxH = Math.max(rc.specBoxH, my + maxMetaH - 34 - ty);
                       canvasRoundRect(ctx, mx + innerPad, ty, contentW, boxH, 7);
                       ctx.fillStyle = th.chipBg;
                       ctx.fill();
@@ -14102,32 +14398,45 @@
         return targetCanvas;
       }
 
-      async function downloadPosterPng() {
+      async function renderPosterBlobWithFallback() {
         const off = document.createElement("canvas");
         await renderPosterIntoCanvas(off, true);
-        const fname = posterStudio.mode === "single"
-          ? `BG3-${posterStudio.buildId || "build"}-${posterStudio.layout}.png`
-          : `BG3-4人成队-${loadoutStage.value.replace(/\s+/g, "")}-${posterStudio.layout}.png`;
         try {
-          off.toBlob((blob) => {
-            if (blob) {
-              const url = URL.createObjectURL(blob);
-              const a = document.createElement("a"); a.href = url; a.download = fname; a.click();
-              setTimeout(() => URL.revokeObjectURL(url), 5000);
-            }
-          }, "image/png");
-          message.success(t("toastPosterDownloaded", "已生成并下载高清一图流海报 PNG"));
+          const blob = await new Promise((res, rej) => {
+            try { off.toBlob(b => res(b), "image/png"); } catch (e) { rej(e); }
+          });
+          if (!blob) throw new Error("Canvas toBlob returned null");
+          return { blob, usedFallback: false };
         } catch {
           const fb = document.createElement("canvas");
           await renderPosterIntoCanvas(fb, false);
-          fb.toBlob((blob) => {
-            if (blob) {
-              const url = URL.createObjectURL(blob);
-              const a = document.createElement("a"); a.href = url; a.download = fname; a.click();
-              setTimeout(() => URL.revokeObjectURL(url), 5000);
-            }
-          }, "image/png");
-          message.info(t("toastPosterFileProtoTip", "本地 file:// 安全策略下已自动切换纯矢量徽章导出 PNG（启动本地服务可带真实装备图标）"));
+          const fbBlob = await new Promise((res, rej) => {
+            try { fb.toBlob(b => res(b), "image/png"); } catch (e) { rej(e); }
+          });
+          if (!fbBlob) throw new Error("Fallback toBlob returned null");
+          return { blob: fbBlob, usedFallback: true };
+        }
+      }
+
+      async function downloadPosterPng() {
+        const fname = posterStudio.mode === "single"
+          ? `BG3-${posterStudio.buildId || "build"}-${posterStudio.layout}.png`
+          : `BG3-4人成队-${loadoutStage.value.replace(/\s+/g, "")}-${posterStudio.layout}.png`;
+        const triggerBlobDownload = (blob) => {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a"); a.href = url; a.download = fname; a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+        };
+        try {
+          const { blob, usedFallback } = await renderPosterBlobWithFallback();
+          triggerBlobDownload(blob);
+          if (usedFallback) {
+            message.info(t("toastPosterFileProtoTip", "本地 file:// 安全策略下已自动切换纯矢量徽章导出 PNG（启动本地服务可带真实装备图标）"));
+          } else {
+            message.success(t("toastPosterDownloaded", "已生成并下载高清一图流海报 PNG"));
+          }
+        } catch {
+          message.error(t("toastPosterExportFail", "PNG 导出失败，请重试或缩小海报尺寸"));
         }
       }
 
@@ -14136,10 +14445,7 @@
           if (!navigator.clipboard || typeof ClipboardItem === "undefined") {
             throw new Error("ClipboardItem unsupported");
           }
-          const off = document.createElement("canvas");
-          await renderPosterIntoCanvas(off, true);
-          const blob = await new Promise(res => off.toBlob(res, "image/png"));
-          if (!blob) throw new Error("Blob failed");
+          const { blob } = await renderPosterBlobWithFallback();
           await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
           message.success(t("toastPosterCopiedImg", "已复制高清海报图片！可直接 Ctrl+V 粘贴到小黑盒 / QQ / 微信"));
         } catch (err) {
@@ -14241,10 +14547,10 @@
       }
 
       // === Sanitized Diagnostic Bundle Exporter & Replay Loader ===
-      const DIAG_SENSITIVE_KEYS = new Set(["lsvPath", "saveRoot", "roots"]);
+      const DIAG_SENSITIVE_KEYS = new Set(["lsvPath", "saveRoot", "roots", "path", "savePath", "filePath", "fullPath", "fingerprint"]);
       function sanitizeDiagString(str) {
         return String(str)
-          .replace(/[A-Za-z]:\\Users\\[^\\/"'\r\n]+/gi, "C:\\Users\\<USER>")
+          .replace(/[A-Za-z]:\\{1,2}Users\\{1,2}[^\\/"'\r\n]+/gi, "C:\\Users\\<USER>")
           .replace(/[A-Za-z]:\/Users\/[^/"'\r\n]+/gi, "C:/Users/<USER>")
           .replace(/\/Users\/[^/"'\r\n]+/g, "/Users/<USER>")
           .replace(/\/home\/[^/"'\r\n]+/g, "/home/<USER>");
@@ -14353,9 +14659,20 @@
         try {
           const text = await file.text();
           const parsed = JSON.parse(text);
-          if (!parsed || !parsed.diagSchema || !("save" in parsed)) {
+          if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) || !parsed.diagSchema || !("save" in parsed)) {
             throw new Error(t("errDiagInvalid", "不是有效的 BG3 诊断包文件（缺少 diagSchema 或 save 字段）"));
           }
+          if (parsed.save !== null && (typeof parsed.save !== "object" || Array.isArray(parsed.save))) {
+            throw new Error(t("errDiagInvalid", "不是有效的 BG3 诊断包文件（缺少 diagSchema 或 save 字段）"));
+          }
+          if (parsed.save) {
+            ["party", "quests", "ownedItems", "permaBonuses", "waypoints"].forEach(k => {
+              if (Array.isArray(parsed.save[k])) parsed.save[k] = parsed.save[k].filter(x => x !== null && x !== undefined);
+            });
+          }
+          ++saveLoadSeq;
+          loadingSave.value = false;
+          forceLoading.value = false;
           isDiagReplay.value = true;
           isDemoMode.value = false;
           isLocalBrowserSave.value = false;
@@ -14396,6 +14713,9 @@
         if (snap && snap.current) {
           applyStaticSnapshot(snap, !window.__BG3_SNAPSHOT__);
         } else {
+          ++saveLoadSeq;
+          loadingSave.value = false;
+          forceLoading.value = false;
           currentSave.value = null;
           thumbUrl.value = "";
         }
@@ -14656,7 +14976,8 @@
               const rulesVal = s.isHonour ? t("honourModeLabel", "荣誉模式 (Honour)") : (diffs.join(", ") || t("auditDiffCustom", "普通"));
               detailLines.push(t("auditFoeLineRules", `规则集：${rulesVal}`, { val: rulesVal }));
               detailLines.push(t("auditFoeLineSingle", `单存档铁人保护：${s.disabledSingleSave ? "❌ 已失效" : "✓ 完好"}`, { val: s.disabledSingleSave ? t("auditFoeLineSingleBad", "❌ 已失效（单存档保护已解除）") : t("auditFoeLineSingleOk", "✓ 完好") }));
-              detailLines.push(t("auditFoeLineMods", `第三方 Mod 状态：`, { val: (s.modded || s.hasUnofficialMods) ? t("auditFoeLineModsWarn", "⚠ 检测到已加载 Mod（需确认成就解锁补丁生效）") : t("auditFoeLineModsClean", "✓ 原版纯净") }));
+              const modStatusVal = (s.modded || s.hasUnofficialMods) ? t("auditFoeLineModsWarn", "⚠ 检测到已加载 Mod（需确认成就解锁补丁生效）") : t("auditFoeLineModsClean", "✓ 原版纯净");
+              detailLines.push(t("auditFoeLineMods", `第三方 Mod 状态：${modStatusVal}`, { val: modStatusVal }));
             } else if (au.kind === "tactician") {
               const hard = diffs.includes("DifficultyHard") || !!s.isHonour;
               if (hard) {
@@ -14688,9 +15009,16 @@
             } else if (au.kind === "shovel") {
               const qCnt = (s.keyMaterials && Number(s.keyMaterials.quasitScrollOwned)) || 0;
               const qSummoned = !!(s.keyMaterials && s.keyMaterials.quasitSummoned) || party.some(p => p.origin === "QUEST_FOR_QuasitSummon");
-              if (qSummoned) {
-                state = "ok"; tagType = "success"; statusText = t("auditShovelSummoned", "✓ 当前已召唤小趴铲");
-                detailLines.push(t("auditShovelSummonedSub", "检测到出战队伍中已有夸塞魔「小趴铲」：召唤出来对话一次即可弹出成就；若尚未学永久技能，保持原名不改名，让法师/术士/邪术师对话即可学会（必要时穿过魔镜后再对一次话）。"));
+              const qLearned = !!(s.keyMaterials && s.keyMaterials.quasitLearned);
+              const qEverSummoned = !!(s.keyMaterials && s.keyMaterials.quasitEverSummoned);
+              if (qLearned || qSummoned || qEverSummoned) {
+                state = "ok"; tagType = "success";
+                statusText = qLearned
+                  ? t("auditShovelLearned", "✓ 已永久学会小趴铲")
+                  : (qSummoned ? t("auditShovelSummoned", "✓ 当前已召唤小趴铲") : t("auditShovelEverSummoned", "✓ 已召唤过小趴铲"));
+                detailLines.push(qLearned
+                  ? t("auditShovelLearnedSub", "存档标志已记录小趴铲永久召唤法术学习完成，随时可在法术栏重新召唤！")
+                  : t("auditShovelSummonedSub", "检测到出战队伍中已有夸塞魔「小趴铲」：召唤出来对话一次即可弹出成就；若尚未学永久技能，保持原名不改名，让法师/术士/邪术师对话即可学会（必要时穿过魔镜后再对一次话）。"));
               } else if (qCnt > 0) {
                 tagType = "info"; statusText = t("auditShovelScroll", `📜 持有卷轴 ×${qCnt}`, { cnt: qCnt });
                 detailLines.push(t("auditShovelScrollSub", "检测到包/箱持有「夸塞魔召唤术卷轴」：召唤出来对话一下即可跳成就；想白嫖永久召唤技能千万别改名，随后用队伍法师/术士/邪术师对话即可学会！"));
@@ -14700,15 +15028,16 @@
                 detailLines.push(t("auditShovelManualSub", "召唤出夸塞魔「小趴铲」并对话一次即可弹成就；不改名再由法师/术士/邪术师对话可永久学会（该法术存在角色底层二进制技能栏中，普通铁铲仅是触发媒介，请对照技能栏手动勾选）。"));
               }
             } else if (au.kind === "karlach") {
-              const inParty = party.some(p => p.origin === "Karlach" || p.name === "卡菈克");
-              const inCamp = camp.includes("卡菈克");
+              const campEn = Array.isArray(s.campCompanionsEn) ? s.campCompanionsEn : [];
+              const inParty = party.some(p => p && (p.origin === "Karlach" || p.name === "卡菈克" || p.nameEn === "Karlach"));
+              const inCamp = camp.some(c => c === "卡菈克" || /^karlach$/i.test(String(c || ""))) || campEn.some(c => /^karlach$/i.test(String(c || "")));
               const ironCnt = (s.keyMaterials && Number(s.keyMaterials.infernalIronOwned)) || 0;
               const q1 = saveQuestMap.value.get("ORI_COM_Karlach_SUB_ForgingOfTheHeart") || saveQuestMap.value.get("ORI_Avatar_Karlach_SUB_ForgingOfTheHeart");
               const steps = getQuestStepSet(q1);
               if (steps.has("DammonPermadefeated") || steps.has("ForgingOfTheHeart_KarlachPermanentlyDies")) {
                 state = "fail"; tagType = "error"; statusText = t("auditHotFail", "⚠ 戴摩或卡菈克已亡");
                 detailLines.push(t("auditHotFailSub", "任务日志检测到戴摩或卡菈克永久死亡，恋爱线已断！"));
-              } else if (steps.has("GetSecondUpgrade_Act2") || steps.has("KarlachFullyUpgraded_Act2") || steps.has("GetSecondUpgrade_Act3") || steps.has("KarlachFullyUpgraded_Act3")) {
+              } else if (steps.has("KarlachFullyUpgraded_Act2") || steps.has("KarlachFullyUpgraded_Act3")) {
                 state = "ok"; tagType = "success"; statusText = t("auditHotOk", "✓ 引擎已二修");
                 detailLines.push(t("auditHotOkSub", `已检测到卡菈克第 2 次引擎升级，进 Act 3 下城区长休即可触发约会！（当前包/箱剩余地狱铁：${ironCnt} 块）`, { iron: ironCnt }));
               } else if (inParty || inCamp) {
@@ -14829,9 +15158,11 @@
               (Array.isArray(pm.rawStatuses) && pm.rawStatuses.some(st => /THARCHIATE|DANSE_MACABRE/i.test(st)))
               || (Array.isArray(pm.permaStatuses) && pm.permaStatuses.some(st => /萨奇亚特|死亡之舞/.test(String(st))))
             );
-            const act1Done = hasThayBuff || useSteps.includes("InvestigateMissingKnowledge") || useSteps.includes("FinishTome") || bookSteps.includes("ReachedLastPage");
-            const act3Done = hasAct3Status || !!(useQ && useQ.status === "completed");
-            const hasEvidence = !!(Array.isArray(p.evidence) && p.evidence.length > 0) || act1Done || !!(useQ && useQ.unlocked) || !!(bookQ && bookQ.unlocked);
+            const thayRuined = useSteps.includes("UseTome_Destroyed") || useSteps.includes("UseTome_TharchiateDestroyed") || useSteps.includes("UseTome_LostTome")
+              || bookSteps.includes("DestroyedTome") || bookSteps.includes("TharchiateDestroyed") || bookSteps.includes("LostTome");
+            const act1Done = !thayRuined && (hasThayBuff || useSteps.includes("InvestigateMissingKnowledge") || bookSteps.includes("ReachedLastPage"));
+            const act3Done = hasAct3Status || (!thayRuined && (useSteps.includes("LearnedSpell") || bookSteps.includes("FinishedTome")));
+            const hasEvidence = !thayRuined && (!!(Array.isArray(p.evidence) && p.evidence.length > 0) || act1Done || !!(useQ && useQ.unlocked) || !!(bookQ && bookQ.unlocked));
             if (act3Done) {
               out.acquired = true;
             } else if (hasEvidence) {
@@ -14844,6 +15175,8 @@
               } else {
                 out.partialLabel = t("msPermaThayPartialKey", "部分完成：已获典籍/钥匙，待完成 Act 1 检定");
               }
+            } else {
+              out.acquired = false;
             }
           }
           if (p.id === "thay_book" && spoilerMaskAct3) {
@@ -14918,9 +15251,11 @@
         });
       });
       function jumpToSpecialItems(focusId) {
-        activeTab.value = "milestones";
-        msSubView.value = "special";
-        if (focusId) achExpanded["special_" + focusId] = true;
+        commitNavTransition(() => {
+          msSubView.value = "special";
+          activeTab.value = "milestones";
+          if (focusId) achExpanded["special_" + focusId] = true;
+        }, { jumpReason: t("returnBarJumpSpecial", "查看特殊奇物清单"), scrollToTop: true });
       }
 
       const msAllNodes = computed(() => mergedMilestonesList.value);
@@ -14956,8 +15291,8 @@
         const curLvl = s.level || "";
         const itemActMatch = (item.act === "第1.5幕" && curLvl === "CRE_Main_A")
           || (item.act === "第一幕" && curLvl === "WLD_Main_A")
-          || (item.act === "第二幕" && curLvl === "SCL_Main_A")
-          || (item.act === "第三幕" && ["BGO_Main_A", "CTY_Main_A", "IRN_Main_A"].includes(curLvl));
+          || (item.act === "第二幕" && (curLvl === "SCL_Main_A" || curLvl === "INT_Main_A"))
+          || (item.act === "第三幕" && ["BGO_Main_A", "CTY_Main_A", "IRN_Main_A", "END_Main", "EPI_Main_A"].includes(curLvl));
         if (!itemActMatch) return false;
         return s.keyMaterials.tadpoleWorldPositions.some(p => {
           const dx = Number(p.x) - tx, dy = Number(p.y) - ty;
@@ -15302,8 +15637,10 @@
             out.push({
               id: ch.id, kind: "challenge", targetView: "challenges",
               act: lch.act, zh: lch.zh, en: ch.en,
-              statusType: achChecks[ch.id] ? "success" : (ch.detectState === "defeated" ? "info" : "warning"),
-              statusText: achChecks[ch.id] ? t("challTrophyDone", "✓ 已跳杯") : (ch.detectText ? t("challBossDefeated", "Boss已击败") : t("challInProgress", "进行中")),
+              statusType: achChecks[ch.id] ? "success" : (ch.detectState === "defeated" ? "info" : (ch.detectState === "passed" || ch.detectState === "soft" ? "default" : "warning")),
+              statusText: achChecks[ch.id]
+                ? t("challTrophyDone", "✓ 已跳杯")
+                : (ch.detectState === "defeated" ? t("challBossDefeated", "Boss已击败") : (ch.detectText || t("challInProgress", "进行中"))),
               summary: lch.howTo, tip: lch.pitfall, coords: ch.coords, done: !!achChecks[ch.id], detectText: ch.detectText
             });
           }
@@ -15461,6 +15798,8 @@
 
       onUnmounted(() => {
         if (watchTimer) { clearInterval(watchTimer); watchTimer = null; }
+        if (_posterPreviewTimer) { clearTimeout(_posterPreviewTimer); _posterPreviewTimer = null; }
+        clearWasmInitTimer();
         if (wasmWorker) { try { wasmWorker.terminate(); } catch {} wasmWorker = null; }
         window.removeEventListener("dragenter", onWindowDragEnter);
         window.removeEventListener("dragover", onWindowDragOver);
@@ -15655,6 +15994,8 @@
         if (lang.value !== "en") return c.romanceLabel || "";
         const map = I18N_EN.enums && I18N_EN.enums.romanceLabels;
         if (map && c.romanceState && map[c.romanceState]) return map[c.romanceState];
+        if (c.romanceState === "avatar") return "Origin Avatar";
+        if (c.romanceState === "unrecruited") return "Unrecruited";
         return c.romanceLabel || "";
       }
 
@@ -15749,7 +16090,7 @@
       }
 
       return {
-        lang, setLang, toggleLang, langDropdownOptions, onSelectLang, t, LAct, LSlot, LRarity, LRegion, LTag, getTagTone, LVendor, LClass, LClassCombo, LOwner, LElixir, LPermaStatus, LItemName, LItemMeta, LSpell, LMap, LRouteTag, LSaveType, LMemberName, DEFAULT_MEMBER_EN,
+        lang, setLang, toggleLang, langDropdownOptions, onSelectLang, t, escHtml, LAct, LSlot, LRarity, LRegion, LTag, getTagTone, LVendor, LClass, LClassCombo, LOwner, LElixir, LPermaStatus, LItemName, LItemMeta, LSpell, LMap, LRouteTag, LSaveType, LMemberName, DEFAULT_MEMBER_EN,
         LQuestGuide, LQuestDisplay, LPermaBonus, LMilestone, LBossTip, LFatalChoice, LGate, LTeamPreset, LPermaMeta, LBuild, LStoryComp, LStoryNight, LCompThresh, LApprovalTier, LRomanceLabel, LActiveCamp, LCampSlot, LAchTrack, LAchStep, LAchAudit, LAchChall, LMat, LTieflingRow, LEvidence,
         isLightTheme, toggleTheme,
         isMobile, isCompactViewport, bdPresetsOpen, toggleBdPresetsOpen, headerToolsDropdownOptions, onSelectHeaderTool, isDemoMode, isLocalBrowserSave, hasStaticDemo, toggleStaticSaveMode,
@@ -15765,7 +16106,7 @@
         activeAct, filterRegion, filterTag, filterTier, filterSlot,
         filterOwn, filterKeyword, expandedRegions, expandedVendors, allExpanded, importFileRef, importLoadoutFileRef,
         loadoutParty, loadoutStage, bdSheetOpen, tierGuideOpen, bdShowEmptyBenchSlots, visibleLoadoutEntries, hiddenBenchSlotCount, permaCalcMode, permaPlan,
-        bdGuideModal, bdGuideOnlyKeyLevels, openBdGuideModal, activeBdGuideBuild, activeBdGuidePerm, activeBdGuideStatMeta, activeBdGuideSteps, getBuildStageSlotItems, getEmptySlotReason, copyBuildGuideText, exportBuildInfographicPng, exportPartyInfographicPng,
+        bdGuideModal, activeBdGuideMemberName, bdGuideOnlyKeyLevels, openBdGuideModal, activeBdGuideBuild, activeBdGuidePerm, activeBdGuideStatMeta, activeBdGuideSteps, getBuildStageSlotItems, getEmptySlotReason, copyBuildGuideText, exportBuildInfographicPng, exportPartyInfographicPng,
         posterPreviewCanvasRef, posterStudio, openPosterStudio, onPosterModeSwitch, schedulePosterPreview, downloadPosterPng, copyPosterPng,
         CUSTOM_BUILD_ID, BD_STAT_KEYS, BD_QUICK_FEATS, BD_QUICK_ELIXIRS, BD_QUICK_SKILLS, bdCustOpen, bdCustomModal, activeBdCustomView, bdPrimaryStatOptions, bdAsiBonusOptions, bdManageDropdownOptions, onSelectBdManageAction, LStatLabel, LQuickFeat, LQuickElixir, LQuickSkill,
         openMemberCustomModal, setMemberCustField, toggleMemberCustomDrawer, resetMemberCustom, nudgeMemberStat, isQuickFeatOn, toggleMemberCustomFeat, isQuickElixirOn, selectMemberCustomElixir, isQuickSkillOn, toggleMemberCustomSkill, getMemberStatMeta, getMemberDisplaySpec, getMemberSaveComparison, adoptSaveToMemberCustom, fillPartyFromOwnedInventory, syncEquippedFromSaveToLoadout, syncMemberEquippedToLoadout,
@@ -15787,14 +16128,14 @@
         milestoneData, filteredMilestones,
         invOwnerOptions, filteredInvItems, groupedInvItems,
         getXpPercent, getXpLabel,
-        getWikiUrl, copyCoord, openCoordMap, mapsMeta, spoilerMapsMeta, mapAllPins, mapRemainingCount, mapPartyInfo, tabMapFocus, mapModal, toggleTagQuickFilter, getIconStyle, formatEffectHtml, formatTipHtml, formatAnnouncementHtml, showSpellTip, hideSpellTip, toggleSpellTip, mechanicsModalOpen, mechSection, mechSearch, mechChapters, mechRuleStrip, mechCcRows, mechAccRows, mechElemRows, mechFilteredLexicon, mechFilteredMyths, openMechanicsModal, selectMechSection, guideModalOpen, guideSection, guideSearch, guideFocusKey, guideActiveFaqId, guideChapters, activeGuideChapter, activeGuideItems, guideFilteredFaqs, openGuideModal, selectGuideSection, toggleGuideFaq, isGateExpanded, toggleGate, jumpToItem, isVendorExpanded, toggleSingleVendor,
+        getWikiUrl, copyCoord, openCoordMap, mapsMeta, spoilerMapsMeta, mapAllPins, mapRemainingCount, mapPartyInfo, tabMapFocus, mapModal, mapModalTitle, toggleTagQuickFilter, getIconStyle, formatEffectHtml, formatTipHtml, formatAnnouncementHtml, showSpellTip, hideSpellTip, toggleSpellTip, mechanicsModalOpen, mechSection, mechSearch, mechChapters, mechRuleStrip, mechCcRows, mechAccRows, mechElemRows, mechFilteredLexicon, mechFilteredMyths, openMechanicsModal, selectMechSection, guideModalOpen, guideSection, guideSearch, guideFocusKey, guideActiveFaqId, guideChapters, activeGuideChapter, activeGuideItems, guideFilteredFaqs, openGuideModal, selectGuideSection, toggleGuideFaq, isGateExpanded, toggleGate, jumpToItem, isVendorExpanded, toggleSingleVendor,
         getPartyNotableItems, getPartyFixedEquipGrid, getPartyEquipName, getPartyEquipIconStyle, getEquipSlotBadge, jumpToAct, onActChange, isRegionExpanded, toggleSingleRegion, toggleAllRegions, toggleCoreStar,
         setManualCheck, openTagModal, addCustomTag, saveModal, resetModalOverride,
         exportUserTags, triggerImportTags, onImportTagsFile,
         importBackupFileRef, exportAllUserBackupJson, triggerImportAllBackup, onImportAllBackupFile,
         achDb, achChecks, achPins, achSubView, showMaterialsPanel, showKarlachIron,
         msSubView, msPermaAct, msPermaOnlyTodo, msSpecialAct, msSpecialOnlyTodo, msNodeAct, msBossAct, msFatalAct, msMatAct,
-        msPermaStats, filteredPermaBonuses, msSpecialList, msSpecialStats, filteredSpecialItems, matchingSpecialItemsForSearch, jumpToSpecialItems, LSpecialItem, msNodeStats, filteredMilestonesByAct,
+        msPermaList, msPermaStats, filteredPermaBonuses, msSpecialList, msSpecialStats, filteredSpecialItems, matchingSpecialItemsForSearch, jumpToSpecialItems, LSpecialItem, msNodeStats, filteredMilestonesByAct,
         filteredMaterialsIron, filteredMaterialsTadpole, isTadpoleWorldMatch, isMouldOwned, msMatStats, msAllBossTips, filteredBossTips, selectedBossId, activeBossIndex, activeBossTip, groupedBossTips, stepBossTip, getBossDangerTone, splitTacticSteps, msAllFatalChoices, filteredFatalChoices,
         localVersion, localVersionMeta, updateState, showWhatsNewBanner, activeAnnouncement, githubRepoUrl, githubReleasesUrl, cnbRepoUrl, cnbReleasesUrl,
         bugReportModalOpen, bugDiagExported, bugIssueDraft, githubNewIssueUrl, openBugReportModal, exportDiagForBugReport, copyBugIssueTemplate, resetBugIssueTemplate,

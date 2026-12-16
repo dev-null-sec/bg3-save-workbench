@@ -141,20 +141,25 @@ public static class StoryRomanceEvaluator
         _ => int.TryParse(AsStr(o), NumberStyles.Integer, CultureInfo.InvariantCulture, out int v) ? v : 0
     };
 
-    public static JObject BuildSummary(Story? story, JObject? srData, string levelId)
+    public static JObject BuildSummary(Story? story, JObject? srData, string levelId, string? storyLoadError = null)
     {
         var dbs = story != null ? ExtractWantedDbs(story) : null;
-        return BuildSummaryFromDbs(dbs, srData, levelId);
+        return BuildSummaryFromDbs(dbs, srData, levelId, storyLoadError);
     }
 
-    public static JObject BuildSummaryFromDbs(Dictionary<string, List<List<object?>>>? dbs, JObject? srData, string levelId)
+    public static JObject BuildSummaryFromDbs(Dictionary<string, List<List<object?>>>? dbs, JObject? srData, string levelId, string? storyLoadError = null)
     {
         if (dbs == null || srData == null)
         {
+            string reason = srData == null
+                ? "缺少 story_romance.json 剧情数据库"
+                : !string.IsNullOrEmpty(storyLoadError)
+                    ? $"StorySave.bin 解析失败：{storyLoadError}"
+                    : "存档缺少 StorySave.bin 或未包含剧情数据库";
             return new JObject
             {
                 ["available"] = false,
-                ["reason"] = dbs == null ? "存档未导出 StorySave.json（请确认使用最新版本重扫此存档）" : "缺少 story_romance.json 剧情数据库",
+                ["reason"] = reason,
                 ["longRestCount"] = 0,
                 ["estimatedRestsNeeded"] = 0,
                 ["activeCamp"] = "",
@@ -197,20 +202,21 @@ public static class StoryRomanceEvaluator
         var activeCampRows = GetDbRows(dbs, "DB_ActiveCamp");
         string activeCamp = activeCampRows.Count > 0 ? AsStr(activeCampRows[0].ElementAtOrDefault(0)) : "";
         string activeCampName = activeCamp;
-        double currentAct = levelId switch
+        double levelAct = levelId switch
         {
             var s when s.StartsWith("CRE", StringComparison.Ordinal) => 1.5,
             var s when s.StartsWith("SCL", StringComparison.Ordinal) || s.StartsWith("INT", StringComparison.Ordinal) => 2,
             var s when s.StartsWith("BGO", StringComparison.Ordinal) || s.StartsWith("CTY", StringComparison.Ordinal) || s.StartsWith("IRN", StringComparison.Ordinal) || s.StartsWith("END", StringComparison.Ordinal) || s.StartsWith("EPI", StringComparison.Ordinal) => 3,
             _ => 1,
         };
+        double currentAct = levelAct;
 
         var campsObj = srData["camps"] as JObject;
         if (!string.IsNullOrEmpty(activeCamp) && campsObj != null && campsObj[activeCamp] is JObject cMeta)
         {
             activeCampName = cMeta["name"]?.Value<string>() ?? activeCamp;
             if (cMeta["act"] != null && cMeta["act"]!.Type != JTokenType.Null)
-                currentAct = cMeta["act"]!.Value<double>();
+                currentAct = Math.Max(levelAct, cMeta["act"]!.Value<double>());
         }
 
         bool isDarkUrge = globalFlags.Any(fk =>
@@ -293,13 +299,16 @@ public static class StoryRomanceEvaluator
                 .Select(x => x.Obj));
 
         var approvals = new Dictionary<string, int>(StringComparer.Ordinal);
+        var approvalByPair = new Dictionary<(string Comp, string Av), int>();
         foreach (var r in GetDbRows(dbs, "DB_ApprovalRating"))
         {
             if (r.Count < 3) continue;
             string compG = AsStr(r[0]), avG = AsStr(r[1]);
             int sc = AsInt(r[2]);
+            if (deadSet.Contains(avG)) continue;
             if (avatars.Count == 0 || avatars.Contains(avG))
             {
+                approvalByPair[(compG, avG)] = sc;
                 if (!approvals.TryGetValue(compG, out int cur) || sc > cur)
                     approvals[compG] = sc;
             }
@@ -316,13 +325,22 @@ public static class StoryRomanceEvaluator
         }
 
         var partnerMap = new Dictionary<string, string>(StringComparer.Ordinal);
-        var partneredAvatars = new Dictionary<string, string>(StringComparer.Ordinal);
+        var partneredAvatars = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
         foreach (var r in GetDbRows(dbs, "DB_ORI_Partnered"))
         {
             if (r.Count < 2) continue;
             string av = AsStr(r[0]), co = AsStr(r[1]);
             partnerMap[co] = av;
-            partneredAvatars[av] = co;
+            if (!partneredAvatars.TryGetValue(av, out var pset)) { pset = new HashSet<string>(StringComparer.Ordinal); partneredAvatars[av] = pset; }
+            pset.Add(co);
+        }
+
+        var freeDatingSet = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var r in GetDbRows(dbs, "DB_ORI_FreeDating"))
+        {
+            if (r.Count < 1) continue;
+            string co = AsStr(r[0]);
+            if (co.Length > 0) freeDatingSet.Add(co);
         }
 
         var wasDatingMap = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -357,13 +375,14 @@ public static class StoryRomanceEvaluator
 
                 string tierLabel = "未入队";
                 string tierColor = "#64748b";
-                if (score.HasValue)
+                if (score.HasValue && approvalTiers.Count > 0)
                 {
+                    int clampedScore = Math.Clamp(score.Value, -100, 100);
                     foreach (var tr in approvalTiers)
                     {
                         int tMin = tr["min"]?.Value<int>() ?? 0;
                         int tMax = tr["max"]?.Value<int>() ?? 0;
-                        if (score.Value >= tMin && score.Value <= tMax)
+                        if (clampedScore >= tMin && clampedScore <= tMax)
                         {
                             tierLabel = tr["label"]?.Value<string>() ?? tierLabel;
                             tierColor = tr["color"]?.Value<string>() ?? tierColor;
@@ -372,24 +391,28 @@ public static class StoryRomanceEvaluator
                     }
                 }
 
-                string romState = !romanceable ? "non_romance"
+                string romState = isAv ? "avatar"
+                    : !romanceable ? "non_romance"
                     : partnerMap.ContainsKey(g) ? "partnered"
                     : datingMap.ContainsKey(g) ? "dating"
                     : wasDatingMap.ContainsKey(g) ? "was_dating"
+                    : !recruited ? "unrecruited"
                     : "single";
 
                 string romLabel = romState switch
                 {
+                    "avatar" => "当前主角",
                     "partnered" => "挚爱锁定",
                     "dating" => "暧昧中",
                     "was_dating" => "已错失/分手",
                     "non_romance" => "纯战友",
-                    _ => isAv ? "当前主角" : recruited ? "单身可追" : "尚未入队",
+                    "unrecruited" => "尚未入队",
+                    _ => "单身可追",
                 };
 
                 JObject? nextThresh = null;
                 var rawThresholds = c["thresholds"] as JArray ?? new JArray();
-                if (score.HasValue && !isAv && !isDead)
+                if (score.HasValue && !isAv && !isDead && romState != "was_dating")
                 {
                     var candTs = rawThresholds.OfType<JObject>()
                         .OrderBy(t => t["min"]?.Value<int>() ?? 0)
@@ -399,7 +422,7 @@ public static class StoryRomanceEvaluator
                     {
                         int tMin = t["min"]?.Value<int>() ?? 0;
                         double tAct = t["act"]?.Value<double>() ?? 0;
-                        if (score.Value < tMin && (tAct >= Math.Floor(currentAct) || romState != "was_dating"))
+                        if (score.Value < tMin && tAct >= Math.Floor(currentAct))
                         {
                             nextThresh = new JObject
                             {
@@ -482,12 +505,20 @@ public static class StoryRomanceEvaluator
         }
 
         var cancelledByMap = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+        var cancelledByKeyMap = new Dictionary<string, List<string>>(StringComparer.Ordinal);
         foreach (var r in GetDbRows(dbs, "DB_CampNight_CancelledBy"))
         {
             if (r.Count < 2) continue;
             string nid = AsStr(r[0]);
+            string byVal = AsStr(r[1]);
             if (!cancelledByMap.TryGetValue(nid, out var list)) { list = []; cancelledByMap[nid] = list; }
-            list.Add(AsStr(r[1]));
+            list.Add(byVal);
+            string nKey = StripOsirisUuid(nid);
+            if (!string.IsNullOrEmpty(nKey))
+            {
+                if (!cancelledByKeyMap.TryGetValue(nKey, out var klist)) { klist = []; cancelledByKeyMap[nKey] = klist; }
+                klist.Add(byVal);
+            }
         }
 
         var cancelsMap = new Dictionary<string, List<string>>(StringComparer.Ordinal);
@@ -612,6 +643,7 @@ public static class StoryRomanceEvaluator
             }
 
             bool hasFixedNonCrd = cfmSet.Contains(nid) || ivbSet.Contains(nid) || scoSet.Contains(nid) ||
+                                  cachedSleepExclSet.Contains(nid) ||
                                   mCfmSet.Contains(nid) || mIvbSet.Contains(nid) || avDreamSet.Contains(nid);
             if (soloDreamMap.TryGetValue(nid, out var sdAv))
             {
@@ -624,10 +656,14 @@ public static class StoryRomanceEvaluator
                     foreach (var s in cl) if (!string.IsNullOrEmpty(s) && campTonight.Contains(s)) { spkOk = true; break; }
                 if (!spkOk && romSpkByNight.TryGetValue(nid, out var rl))
                     foreach (var s in rl) if (!string.IsNullOrEmpty(s) && campTonight.Contains(s)) { spkOk = true; break; }
+                if (!spkOk && sleepIndivByNight.TryGetValue(nid, out var sl))
+                    foreach (var s in sl) if (!string.IsNullOrEmpty(s) && campTonight.Contains(s)) { spkOk = true; break; }
                 if (!spkOk) continue;
             }
 
-            if (appReqs.TryGetValue(nid, out var ar))
+            bool hasAppReq = appReqs.TryGetValue(nid, out var ar);
+            bool hasCanStartReq = canStartReqs.TryGetValue(nid, out var cc);
+            if (hasAppReq)
             {
                 if (!campTonight.Contains(ar.C)) continue;
                 int scVal = approvals.GetValueOrDefault(ar.C);
@@ -641,10 +677,22 @@ public static class StoryRomanceEvaluator
             {
                 if (!(partnerMap.TryGetValue(pc, out var pav) && campTonight.Contains(pav) && campTonight.Contains(pc))) continue;
             }
-            if (canStartReqs.TryGetValue(nid, out var cc))
+            if (hasCanStartReq)
             {
-                if (datingMap.ContainsKey(cc) || !campTonight.Contains(cc) || avatars.Contains(cc)) continue;
-                bool anyAvailAv = avatars.Any(av => campTonight.Contains(av) && !partneredAvatars.ContainsKey(av) && datingByAvatar.GetValueOrDefault(av) < 2);
+                if (datingMap.ContainsKey(cc!) || partnerMap.ContainsKey(cc!) || !campTonight.Contains(cc!) || avatars.Contains(cc!)) continue;
+                bool AvatarCanStart(string av)
+                {
+                    if (!campTonight.Contains(av) || datingByAvatar.GetValueOrDefault(av) >= 2) return false;
+                    if (partneredAvatars.TryGetValue(av, out var pset) && pset.Count > 0)
+                    {
+                        bool allowPoly = freeDatingSet.Contains(cc!) && pset.All(p => freeDatingSet.Contains(p));
+                        if (!allowPoly) return false;
+                    }
+                    if (hasAppReq && ar.C == cc!)
+                        return approvalByPair.GetValueOrDefault((cc!, av), int.MinValue) >= ar.Min;
+                    return true;
+                }
+                bool anyAvailAv = avatars.Any(AvatarCanStart);
                 if (!anyAvailAv) continue;
             }
             if (sameUserReqs.TryGetValue(nid, out var pair))
@@ -664,6 +712,7 @@ public static class StoryRomanceEvaluator
         var queuedByKey = new Dictionary<string, int>(StringComparer.Ordinal);
         int restNum = 0;
         var simCancelled = new HashSet<string>(StringComparer.Ordinal);
+        var simPicked = new HashSet<string>(StringComparer.Ordinal);
 
         while (remaining.Count > 0 && restNum < 8)
         {
@@ -679,6 +728,7 @@ public static class StoryRomanceEvaluator
             {
                 string nid = cand.NightId;
                 if (simCancelled.Contains(nid)) continue;
+                if (cancelledByMap.TryGetValue(nid, out var simCb) && simCb.Any(simPicked.Contains)) continue;
 
                 bool isExcl = exclSet.Contains(nid);
                 if (hasExcl || (isExcl && pickedAny))
@@ -721,6 +771,7 @@ public static class StoryRomanceEvaluator
                 }
 
                 pickedAny = true;
+                simPicked.Add(nid);
                 if (isExcl) hasExcl = true;
                 foreach (var s in needEvening) resEvening.Add(s);
                 foreach (var s in needSleep) resSleep.Add(s);
@@ -812,7 +863,9 @@ public static class StoryRomanceEvaluator
             if (cn.Key == "NIGHT_AstarionHungerA" && biteCTriggered && st != "completed" && st != "queued") continue;
             if (cn.Key == "NIGHT_AstarionHungerC_Bite" && biteATriggered && st != "completed" && st != "queued") continue;
             if (cn.Key == "NIGHT_AstarionHungerC_SneakOff" && (biteATriggered || biteCTriggered) && st != "completed" && st != "queued") continue;
-            if (st != "completed" && st != "queued" && cancelledByMap.TryGetValue(cn.Key, out var cbNights) && cbNights.Any(doneNights.Contains)) continue;
+            if (st != "completed" && st != "queued" &&
+                cancelledByKeyMap.TryGetValue(cn.Key, out var cbNights) &&
+                cbNights.Any(cf => doneNights.Contains(cf) || doneByKey.ContainsKey(StripOsirisUuid(cf)) || globalFlags.Contains(cf))) continue;
 
             milestonesArr.Add(new JObject
             {
