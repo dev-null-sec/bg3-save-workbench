@@ -1635,7 +1635,7 @@ window.__BG3_BUILDS_DB__ = {
             "MAG_PHB_Sentinel_Shield",
             "UNI_Cazador_RitualDagger",
             "MAG_Ketheric_Shield",
-            "ARM_Shield_2"
+            "ARM_Shield_1"
           ],
           "ranged": [
             "MAG_WYR_Hellrider_Longbow",
@@ -3804,7 +3804,7 @@ window.__BG3_BUILDS_DB__ = {
             "MAG_OfSpellPower_Quarterstaff",
             "UNI_Cazador_RitualDagger",
             "MAG_Ketheric_Shield",
-            "ARM_Shield_2"
+            "ARM_Shield_1"
           ],
           "ranged": [
             "MAG_WYR_Hellrider_Longbow",
@@ -6404,7 +6404,7 @@ window.__BG3_BUILDS_DB__ = {
           "offhand": [
             "MAG_PHB_Sentinel_Shield",
             "MAG_TheBulwark_Shield",
-            "ARM_Shield_2",
+            "ARM_Shield_1",
             "MAG_Safeguard_Shield"
           ],
           "ranged": [
@@ -10899,28 +10899,6 @@ window.__BG3_BUILDS_DB__ = {
       "isTwoHanded": false,
       "effect": "护甲等级(AC) +3 (基础+2 + 魔法加值+1)。",
       "source": "通用商店/箱子刷出（第二幕及第三幕各大商人）",
-      "tags": [],
-      "spr": [
-        1,
-        1
-      ]
-    },
-    {
-      "id": "ARM_Shield_2",
-      "zh": "盾牌 +2",
-      "en": "Shield +2",
-      "slot": "盾牌",
-      "rarity": "VeryRare",
-      "act": "第三幕",
-      "region": "第三幕 · 通用/法术配装",
-      "regionOrder": 59,
-      "tier": "normal",
-      "isCore": false,
-      "isNonUnique": true,
-      "gearKind": "generic",
-      "isTwoHanded": false,
-      "effect": "护甲等级(AC) +4 (基础+2 + 魔法加值+2)。",
-      "source": "通用商店/箱子刷出（第三幕高级军火商及宝箱）",
       "tags": [],
       "spr": [
         1,

@@ -1,26 +1,34 @@
 {
-    "version":  "3.3.3",
-    "tag":  "v3.3.3",
+    "version":  "3.3.4",
+    "tag":  "v3.3.4",
     "releasedAt":  "2026-12-16",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "导航与多端排版优化、浅色模式对比度提升及细节修复",
-    "titleEn":  "Navigation Layout Polish, Light Contrast Boost \u0026 Build/Map Fixes",
+    "title":  "存档判定纠偏、BD 算点与防剧透修复及本地更新加固",
+    "titleEn":  "Save Detection Accuracy, Build Planner Math, Spoiler Cap \u0026 Updater Reliability Fixes",
     "highlights":  [
-                       "优化手机端与桌面导航排版：手机竖屏下 9 项页签改回单行横向滑动，首屏可直接显示存档时间、进度与队伍状态；精简英文页签标题并微调大屏间距，消除英文模式下「Achievements」孤立换行的问题。",
-                       "改进 BD 配装台展示与多语言细节：流派选择下拉框独立占用整行宽度，完整显示常见流派全称；补全失落之镜联动按钮英文「+1 CHA」及动态专长等级「Lv4/Lv6」显示，修正「永久增益」概览副标题为 12 项。",
-                       "提升浅色模式可读性与弹窗遮罩：加深浅色主题下的金色文字、徽章边框及稀有度配色对比度，锁定浅色弹窗纯白不透明底色，修复背景透字问题。",
-                       "改善互动地图与背包细节：地图高度按桌面视口自适应并支持点击空白区域收起标点浮窗；为卡菈克、盖尔、影心等同伴初始营地装补全中英文名称映射，并在图鉴页内查看详情时隐藏多余的跳转按钮。"
+                       "存档查漏、成就与剧情判定纠偏：修正「放了她！」、死灵典籍、巴克斯救援、卡菈克二修、小趴铲永久习得、洛维塔之爱血线（30% 以下）及精炼地狱铁剔除计数；旅人箱与营地装备按当前关卡隔离并区分联机同名角色，同时补齐营地同伴永久增益与长休队列条件。",
+                       "BD 算点与流派数据校正：修复中文前置半专长识别、纯法系多兼职误报“延迟多打”及带召唤物时永久增益串位；兼容 Mod 与通用装在切幕/导入时保留，修正 10 套预设 BD 规则笔误与 3 套 BD“盾牌 +2”虚构条目（改回游戏实装“盾牌 +1”），并同步更新内置示例存档数据。",
+                       "互动地图、防剧透与日常体验修复：修复「永久增益」全部展开/收起按钮报错、地图初次打开偏移与拆簇错位，以及副词条改备注覆写主地区的问题；图鉴地区筛选、关键材料抽屉与跨页跳转全面接入防剧透上限，并补齐离线环境海报矢量导出兼容。",
+                       "网页端同步编译与本地更新加固：同步重编网页版离线解析核心，使在线网页端完整具备本次全部存档修复；本地版兼容带方括号的存档目录名，在线更新新增覆写前自动备份与失败逆序回滚。"
                    ],
     "highlightsEn":  [
-                         "Improved mobile and desktop navigation layout: restored single-row horizontal swipe navigation on mobile so save summary details appear cleanly above the fold, and tightened English tab labels so all 9 tabs stay on one line at 1280px–1440px.",
-                         "Upgraded Build Planner card layout and localization: gave the build template selector full card width to prevent premature truncation, fixed the leftover \"+1魅\" (+1 CHA) and \"Lv\" feat level text in English mode, and updated the Permanent Buffs overview subtitle from 10 to 12.",
-                         "Boosted Light Theme contrast and modal opacity: deepened gold, badge, and rarity text contrast on light surfaces and enforced solid opaque modal backgrounds.",
-                         "Polished Interactive Map and Inventory ergonomics: adapted desktop map height to shorter laptop screens, enabled clicking empty map space to dismiss popovers, localized companion camp outfit IDs (such as Karlach\u0027s Camp Gloves), and hid the redundant \"Open in Catalog\" button inside Catalog item modals."
+                         "More Accurate Save, Achievement \u0026 Camp Queue Audits: Fixed detection for She Cannot Be Caged, Necromancy of Thay, Barcus rescues, Karlach upgrades, permanent Shovel learning, Loviatar\u0027s Love (\u003c30% HP), and Enriched Infernal Iron exclusion; scoped camp chests/gear to the current level with GUID disambiguation for co-op/hirelings, and included camp companions in permanent bonus checks.",
+                         "Build Planner Math \u0026 Preset Fixes: Fixed Chinese prefix half-feat parsing, false delayed-Extra-Attack warnings on pure casters, and permanent-bonus index shifts when summons are in the party; preserved modded/generic gear across stage switches and replaced the non-existent \"Shield +2\" fallback in 3 Act 3 builds with \"Shield +1\", alongside 10 preset rule corrections and an updated built-in demo snapshot.",
+                         "Interactive Map, Spoiler Shield \u0026 UI Fixes: Fixed the Permanent Buffs expand/collapse error, initial map centering/cluster drift, and secondary-entry notes overwriting primary regions; enforced the Spoiler Shield ceiling across region filters, material drawers, and cross-tab map jumps, with clean vector fallback when exporting posters under file://.",
+                         "Web Parser Sync \u0026 Safer Local Updates: Rebuilt the browser-side save parser so the online web app matches desktop accuracy; added full support for save folders containing brackets (e.g. [Honour]) plus automatic pre-overwrite backup and reverse rollback during in-app updates."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.3.3",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.3.3/bg3-save-workbench-v3.3.3-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.3.4",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.3.4/bg3-save-workbench-v3.3.4-win.zip",
     "history":  [
+                    {
+                        "version":  "3.3.4",
+                        "date":  "2026-12-16",
+                        "title":  "存档判定纠偏、BD 算点与防剧透修复及本地更新加固",
+                        "titleEn":  "Save Detection Accuracy, Build Planner Math, Spoiler Cap \u0026 Updater Reliability Fixes",
+                        "summary":  "修正多项任务成就、BD 算点与 10 套流派笔误，修复地图错位、防剧透入口遗漏及带方括号目录兼容与在线更新回滚。",
+                        "summaryEn":  "Fixed save quest/achievement misreads, build planner math \u0026 10 build typos, map offset/cluster bugs, spoiler leaks, bracket path support, and updater rollback."
+                    },
                     {
                         "version":  "3.3.3",
                         "date":  "2026-12-16",
@@ -610,17 +618,17 @@
                   {
                       "path":  "index.html",
                       "size":  928250,
-                      "sha256":  "0d8b7b09ea961fc871c771ed5449e50faabc29fda0a324639ee5914b2aa2d484"
+                      "sha256":  "3d5c39e5fc8c485e1610a76905c77465c27ad8613060678f42ea8fcb8d304a41"
                   },
                   {
                       "path":  "README.md",
                       "size":  12887,
-                      "sha256":  "036975ba42833f552dccceb67968863607047b7b274d8a1b08f58bff05bf5893"
+                      "sha256":  "9f531cff5bec2bfc01deaf2cf99da9babc889750718a45a9ac313a41c57b9a07"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  11794,
-                      "sha256":  "6aa50b64fbbb096e386527c82e1b1a83893f40c2dc3d9041bfda723960e13ade"
+                      "sha256":  "945f7d7a98105d88768d3d0669b505b7e3b5d19ed5d591cd534b98b1208bc900"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -664,13 +672,13 @@
                   },
                   {
                       "path":  "data/builds_db.js",
-                      "size":  399612,
-                      "sha256":  "0c04b5fdf39c348f088288e84af7a3e74ef103c955bcd709f474543b8ce535e4"
+                      "size":  399019,
+                      "sha256":  "5def43121f06bf9228c00df2c035578436514ef40e01f6709c48616ff88166f2"
                   },
                   {
                       "path":  "data/builds_db.json",
-                      "size":  399584,
-                      "sha256":  "5917a90fcb3ed47cab180737d3774f0a41eb04c80d317cb16920959670633262"
+                      "size":  398991,
+                      "sha256":  "fe28fb86df614c8f6137f81620033e9d2893fde2882ceb19dfb040cbc838b60e"
                   },
                   {
                       "path":  "data/catalog.js",
@@ -679,8 +687,8 @@
                   },
                   {
                       "path":  "data/demo_snapshot.js",
-                      "size":  403349,
-                      "sha256":  "dc97be80adfe86484e33f0f81923b90243c4f1af2c2fb59b132fcaeedd030ef7"
+                      "size":  622913,
+                      "sha256":  "3c83680d0e651e4f9027eb6ab3cbd650f9923b16227e412f1eac3f25973d3bf1"
                   },
                   {
                       "path":  "data/game_dict.json",
@@ -699,13 +707,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  895333,
-                      "sha256":  "efc1f1f9270f0b6c3ab91a0aae371f3e720551e562ba001a1051997734f337b8"
+                      "size":  895127,
+                      "sha256":  "24a74184cc1d05379f8af3ceb8ad8f28c9251c24e8f98df8968668132324748a"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  895307,
-                      "sha256":  "c7f6895600622ec766343152beb9fc12333b2f68ba8adb1c76a9a167e85906b2"
+                      "size":  895101,
+                      "sha256":  "433ae66979a8e755a0ac594b5c77bcc46bf6633f56cbdae73ce248255484cfc4"
                   },
                   {
                       "path":  "data/item_catalog.json",
@@ -999,18 +1007,18 @@
                   },
                   {
                       "path":  "wasm/_framework/Bg3SaveCore.wasm",
-                      "size":  160021,
-                      "sha256":  "63312d2f11a373df9ab48e4bfdacb4f0eb49e31262247475b59c7162f1691834"
+                      "size":  170773,
+                      "sha256":  "345eb586c79da96b7c3450eeb22a0420691f1d83401e9600d7808a3a30208f12"
                   },
                   {
                       "path":  "wasm/_framework/Bg3SaveWasm.wasm",
-                      "size":  9493,
-                      "sha256":  "2d80cad93bccd7dd7cc5218611a5205d774bc4b2a61849780c7d4435c285c515"
+                      "size":  10005,
+                      "sha256":  "fc5ba6cb6e454fa3821ee55edaf5edb9d4a79b67df4046919674cc016ca410ed"
                   },
                   {
                       "path":  "wasm/_framework/blazor.boot.json",
                       "size":  6652,
-                      "sha256":  "1fdb18f05a195b20aa5a23c9e303bc4a4e36fe0bc6c528abb5f81788e08c95ed"
+                      "sha256":  "36b9d5977a7b94e88b5e968d43bf280901e71f7eb29a3fa5334864f34bef934e"
                   },
                   {
                       "path":  "wasm/_framework/dotnet.js",

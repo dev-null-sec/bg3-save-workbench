@@ -14508,12 +14508,6 @@
       "source": "Non-Unique Gear: Sold by Act 2+ merchants & random loot",
       "tierNote": ""
     },
-    "ARM_Shield_2": {
-      "effect": "AC +4 (base +2 shield + 2 enchantment).",
-      "desc": "",
-      "source": "Non-Unique Gear: Sold by Act 3 high-tier merchants & chests",
-      "tierNote": ""
-    },
     "WPN_Dagger_1": {
       "effect": "1d4 Piercing (+1); Finesse, Light, Thrown.",
       "desc": "",
