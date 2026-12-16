@@ -66,8 +66,12 @@ public static class LsmfReader
             int cnt = BitConverter.ToUInt16(b, 36);
             if (cnt <= 0) return null;
 
-            int nameBase = BaseOffset + (int)blockOff;
-            int compBase = nameBase + (int)nameSz;
+            if (blockOff > (ulong)(b.Length - BaseOffset)) return null;
+            long nameBaseLong = BaseOffset + (long)blockOff;
+            long compBaseLong = nameBaseLong + nameSz;
+            if (nameBaseLong < BaseOffset || compBaseLong < nameBaseLong || compBaseLong > b.Length) return null;
+            int nameBase = (int)nameBaseLong;
+            int compBase = (int)compBaseLong;
 
             var wantedNames = new HashSet<string>(StringComparer.Ordinal)
             {
@@ -90,17 +94,25 @@ public static class LsmfReader
             var wantedIdxSet = new HashSet<int>();
             for (int i = 0; i < cnt; i++)
             {
-                int off = compBase + i * 48;
-                if (off + 48 > b.Length) break;
-                int nOff = (int)BitConverter.ToUInt64(b, off);
-                int nLen = (int)BitConverter.ToUInt32(b, off + 8);
-                if (nLen <= 0 || nameBase + nOff + nLen > b.Length) continue;
+                long offLong = (long)compBase + (long)i * 48;
+                if (offLong < compBase || offLong + 48 > b.Length) break;
+                int off = (int)offLong;
+                ulong nOffU = BitConverter.ToUInt64(b, off);
+                uint nLenU = BitConverter.ToUInt32(b, off + 8);
+                if (nLenU == 0 || nLenU > 4096 || nOffU > (ulong)(b.Length - nameBase)) continue;
+                int nOff = (int)nOffU;
+                int nLen = (int)nLenU;
+                if ((long)nameBase + nOff + nLen > b.Length) continue;
                 string name = Encoding.ASCII.GetString(b, nameBase + nOff, Math.Min(nLen, 200));
                 if (wantedNames.Contains(name))
                 {
-                    int esz = (int)BitConverter.ToUInt32(b, off + 24);
-                    int ecnt = (int)BitConverter.ToUInt64(b, off + 32);
-                    int doff = BaseOffset + (int)BitConverter.ToUInt64(b, off + 40);
+                    uint eszU = BitConverter.ToUInt32(b, off + 24);
+                    ulong ecntU = BitConverter.ToUInt64(b, off + 32);
+                    ulong doffRel = BitConverter.ToUInt64(b, off + 40);
+                    if (eszU > 65536 || ecntU > 5_000_000 || doffRel > (ulong)(b.Length - BaseOffset)) continue;
+                    int esz = (int)eszU;
+                    int ecnt = (int)ecntU;
+                    int doff = BaseOffset + (int)doffRel;
                     compByName[name] = new CompMeta(i, esz, ecnt, doff);
                     wantedIdxSet.Add(i);
                 }
@@ -108,31 +120,41 @@ public static class LsmfReader
 
             if (!compByName.TryGetValue("core.v0.Level", out var lvl) ||
                 !compByName.TryGetValue("core.v0.EntityId", out var eidComp) ||
-                !compByName.TryGetValue("game.templates.v0.TemplateComponent", out var tc) ||
-                !compByName.TryGetValue("game.inventory.v0.WieldingComponent", out var wgc) ||
-                !compByName.TryGetValue("game.inventory.v0.MemberComponent", out var mc))
+                !compByName.TryGetValue("game.templates.v0.TemplateComponent", out var tc))
             {
                 return null;
             }
+            compByName.TryGetValue("game.inventory.v0.WieldingComponent", out var wgc);
+            compByName.TryGetValue("game.inventory.v0.MemberComponent", out var mc);
 
-            int omStart = BaseOffset + (int)BitConverter.ToUInt64(b, lvl.DataOff + 16);
-            int omEnd = BaseOffset + (int)BitConverter.ToUInt64(b, lvl.DataOff + 24);
+            if (lvl.DataOff < BaseOffset || lvl.DataOff + 32 > b.Length) return null;
+            ulong omStartRel = BitConverter.ToUInt64(b, lvl.DataOff + 16);
+            ulong omEndRel = BitConverter.ToUInt64(b, lvl.DataOff + 24);
+            if (omStartRel > (ulong)(b.Length - BaseOffset) || omEndRel > (ulong)(b.Length - BaseOffset) || omEndRel < omStartRel)
+                return null;
+            int omStart = BaseOffset + (int)omStartRel;
+            int omEnd = BaseOffset + (int)omEndRel;
             int omCount = (omEnd - omStart) / 32;
             var compEntities = new Dictionary<int, int[]>();
             for (int j = 0; j < omCount; j++)
             {
                 int p = omStart + j * 32;
+                if (p + 32 > b.Length) break;
                 ulong idxStart = BitConverter.ToUInt64(b, p);
                 ulong cIdxU64 = BitConverter.ToUInt64(b, p + 16);
                 ulong eCntU64 = BitConverter.ToUInt64(b, p + 24);
-                if (idxStart != ulong.MaxValue && cIdxU64 != ulong.MaxValue && eCntU64 > 0 && cIdxU64 < (ulong)cnt)
+                if (idxStart != ulong.MaxValue && cIdxU64 != ulong.MaxValue && eCntU64 > 0 && eCntU64 <= 5_000_000 && cIdxU64 < (ulong)cnt)
                 {
                     int cIdx = (int)cIdxU64;
                     if (wantedIdxSet.Contains(cIdx))
                     {
+                        if (idxStart > (ulong)(b.Length - BaseOffset)) continue;
+                        long basePLong = BaseOffset + (long)idxStart;
+                        long byteLen = (long)eCntU64 * 4;
+                        if (basePLong < BaseOffset || basePLong + byteLen > b.Length) continue;
                         int eCnt = (int)eCntU64;
                         int[] arr = new int[eCnt];
-                        int baseP = BaseOffset + (int)idxStart;
+                        int baseP = (int)basePLong;
                         for (int k = 0; k < eCnt; k++) arr[k] = BitConverter.ToInt32(b, baseP + k * 4);
                         compEntities[cIdx] = arr;
                     }
@@ -144,24 +166,35 @@ public static class LsmfReader
             for (int k = 0; k < tc.Count && k < tcOwners.Length; k++)
             {
                 int eIdx = tcOwners[k];
-                int p = tc.DataOff + k * tc.ElementSize;
-                int strOff = BaseOffset + (int)BitConverter.ToUInt64(b, p);
-                int strLen = (int)BitConverter.ToUInt32(b, p + 8);
-                if (strLen > 0 && strOff + strLen <= b.Length)
-                    entToTpl[eIdx] = Encoding.ASCII.GetString(b, strOff, strLen).ToLowerInvariant();
+                long pLong = (long)tc.DataOff + (long)k * tc.ElementSize;
+                if (tc.ElementSize < 12 || pLong < BaseOffset || pLong + 12 > b.Length) break;
+                int p = (int)pLong;
+                ulong strRel = BitConverter.ToUInt64(b, p);
+                uint strLenU = BitConverter.ToUInt32(b, p + 8);
+                if (strLenU > 0 && strLenU <= 4096 && strRel <= (ulong)(b.Length - BaseOffset))
+                {
+                    long strOffLong = BaseOffset + (long)strRel;
+                    if (strOffLong + strLenU <= b.Length)
+                        entToTpl[eIdx] = Encoding.ASCII.GetString(b, (int)strOffLong, (int)strLenU).ToLowerInvariant();
+                }
             }
 
             var guidToEnt = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
             var entToGuid = new Dictionary<int, string>();
-            for (int k = 0; k < eidComp.Count; k++)
+            if (eidComp.ElementSize >= 16)
             {
-                string g = ReadLsmfGuidStr(b, eidComp.DataOff + k * 16);
-                if (string.IsNullOrEmpty(g)) continue;
-                entToGuid[k] = g;
-                if (!guidToEnt.ContainsKey(g))
-                    guidToEnt[g] = k;
-                else if (!entToTpl.ContainsKey(guidToEnt[g]) && entToTpl.ContainsKey(k))
-                    guidToEnt[g] = k;
+                for (int k = 0; k < eidComp.Count; k++)
+                {
+                    long epLong = (long)eidComp.DataOff + (long)k * eidComp.ElementSize;
+                    if (epLong < BaseOffset || epLong + 16 > b.Length) break;
+                    string g = ReadLsmfGuidStr(b, (int)epLong);
+                    if (string.IsNullOrEmpty(g)) continue;
+                    entToGuid[k] = g;
+                    if (!guidToEnt.ContainsKey(g))
+                        guidToEnt[g] = k;
+                    else if (!entToTpl.ContainsKey(guidToEnt[g]) && entToTpl.ContainsKey(k))
+                        guidToEnt[g] = k;
+                }
             }
 
             var result = new NewAgeData();
@@ -181,28 +214,32 @@ public static class LsmfReader
 
             // Extract DisplayNameTS spans for character/entity custom names (Co-op Player 2..4 disambiguation)
             if (compByName.TryGetValue("game.display_names.v2.Component", out var dnComp) &&
+                dnComp.ElementSize >= 16 &&
                 compEntities.TryGetValue(dnComp.Idx, out int[]? dnOwners))
             {
+                ulong maxRel = (ulong)(b.Length - BaseOffset);
                 for (int k = 0; k < dnComp.Count && k < dnOwners.Length; k++)
                 {
-                    int p = dnComp.DataOff + k * dnComp.ElementSize;
-                    if (p + 16 > b.Length) break;
+                    long pLong = (long)dnComp.DataOff + (long)k * dnComp.ElementSize;
+                    if (pLong < BaseOffset || pLong + 16 > b.Length) break;
+                    int p = (int)pLong;
                     ulong tsStart = BitConverter.ToUInt64(b, p);
                     ulong tsEnd = BitConverter.ToUInt64(b, p + 8);
-                    if (tsStart == 0 || tsEnd <= tsStart || tsStart == ulong.MaxValue || tsEnd == ulong.MaxValue) continue;
+                    if (tsStart == 0 || tsEnd <= tsStart || tsStart >= maxRel || tsEnd > maxRel || (tsEnd - tsStart) > 65536) continue;
                     int ent = dnOwners[k];
                     if (!entToGuid.TryGetValue(ent, out string? g) || string.IsNullOrEmpty(g)) continue;
 
                     for (ulong off = tsStart; off + 32 <= tsEnd; off += 32)
                     {
-                        int abs = BaseOffset + (int)off;
-                        if (abs + 32 > b.Length) break;
+                        long absLong = BaseOffset + (long)off;
+                        if (absLong < BaseOffset || absLong + 32 > b.Length) break;
+                        int abs = (int)absLong;
                         ulong strOff = BitConverter.ToUInt64(b, abs + 16);
                         uint strLen = BitConverter.ToUInt32(b, abs + 24);
-                        if (strLen > 0 && strLen < 256 && strOff != ulong.MaxValue)
+                        if (strLen > 0 && strLen < 256 && strOff <= maxRel)
                         {
                             long strAbs = BaseOffset + (long)strOff;
-                            if (strAbs >= 0 && strAbs + strLen <= b.Length)
+                            if (strAbs >= BaseOffset && strAbs + strLen <= b.Length)
                             {
                                 string txt = Encoding.UTF8.GetString(b, (int)strAbs, (int)strLen).TrimEnd('\0').Trim();
                                 if (IsUsableCustomName(txt))
@@ -221,19 +258,21 @@ public static class LsmfReader
                 ccComp.ElementSize >= 72 &&
                 compEntities.TryGetValue(ccComp.Idx, out int[]? ccOwners))
             {
+                ulong maxRel = (ulong)(b.Length - BaseOffset);
                 for (int k = 0; k < ccComp.Count && k < ccOwners.Length; k++)
                 {
                     int ent = ccOwners[k];
                     if (!entToGuid.TryGetValue(ent, out string? g) || string.IsNullOrEmpty(g)) continue;
                     if (result.DisplayNamesByEntityGuid.ContainsKey(g)) continue;
-                    int p = ccComp.DataOff + k * ccComp.ElementSize;
-                    if (p + 72 > b.Length) break;
+                    long pLong = (long)ccComp.DataOff + (long)k * ccComp.ElementSize;
+                    if (pLong < BaseOffset || pLong + 72 > b.Length) break;
+                    int p = (int)pLong;
                     ulong strOff = BitConverter.ToUInt64(b, p + 56);
                     uint strLen = BitConverter.ToUInt32(b, p + 64);
-                    if (strLen > 0 && strLen < 256 && strOff != 0 && strOff != ulong.MaxValue)
+                    if (strLen > 0 && strLen < 256 && strOff > 0 && strOff <= maxRel)
                     {
                         long strAbs = BaseOffset + (long)strOff;
-                        if (strAbs >= 0 && strAbs + strLen <= b.Length)
+                        if (strAbs >= BaseOffset && strAbs + strLen <= b.Length)
                         {
                             string txt = Encoding.UTF8.GetString(b, (int)strAbs, (int)strLen).TrimEnd('\0').Trim();
                             if (IsUsableCustomName(txt))
@@ -244,43 +283,53 @@ public static class LsmfReader
             }
 
             var entToSlot = new Dictionary<int, int>();
-            if (compEntities.TryGetValue(mc.Idx, out int[]? mcOwners))
+            if (mc != null && mc.ElementSize >= 8 && compEntities.TryGetValue(mc.Idx, out int[]? mcOwners))
             {
                 for (int k = 0; k < mc.Count && k < mcOwners.Length; k++)
                 {
                     int eIdx = mcOwners[k];
-                    int mdRelOff = (int)BitConverter.ToUInt64(b, mc.DataOff + k * 8);
-                    int mdAbs = BaseOffset + mdRelOff;
-                    if (mdAbs + 10 <= b.Length)
-                        entToSlot[eIdx] = BitConverter.ToInt16(b, mdAbs + 8);
+                    long mp = (long)mc.DataOff + (long)k * mc.ElementSize;
+                    if (mp < BaseOffset || mp + 8 > b.Length) break;
+                    ulong mdRelOff = BitConverter.ToUInt64(b, (int)mp);
+                    if (mdRelOff > (ulong)(b.Length - BaseOffset)) continue;
+                    long mdAbs = BaseOffset + (long)mdRelOff;
+                    if (mdAbs >= BaseOffset && mdAbs + 10 <= b.Length)
+                        entToSlot[eIdx] = BitConverter.ToInt16(b, (int)mdAbs + 8);
                 }
             }
 
-            if (!compEntities.TryGetValue(wgc.Idx, out int[]? wgcOwners)) return null;
-            for (int k = 0; k < wgc.Count && k < wgcOwners.Length; k++)
+            if (wgc != null && wgc.ElementSize >= 8 && compEntities.TryGetValue(wgc.Idx, out int[]? wgcOwners))
             {
-                int itemEnt = wgcOwners[k];
-                int wRef = (int)BitConverter.ToUInt64(b, wgc.DataOff + k * 8);
-                string wGuid = ReadLsmfGuidStr(b, BaseOffset + wRef);
-                if (string.IsNullOrEmpty(wGuid) || !guidToEnt.TryGetValue(wGuid, out int wEnt)) continue;
-                if (!entToTpl.TryGetValue(wEnt, out string? wTpl) || !entToTpl.TryGetValue(itemEnt, out string? iTpl)) continue;
-                if (!entToSlot.TryGetValue(itemEnt, out int slotNum) || !SlotMetaMap.TryGetValue(slotNum, out var slotMeta)) continue;
-
-                string entityKey = $"{wGuid}|{iTpl}";
-                if (!result.EquippedByEntityAndItem.TryGetValue(entityKey, out var eq))
+                for (int k = 0; k < wgc.Count && k < wgcOwners.Length; k++)
                 {
-                    eq = new Queue<EquipSlotMeta>();
-                    result.EquippedByEntityAndItem[entityKey] = eq;
-                }
-                eq.Enqueue(slotMeta);
+                    int itemEnt = wgcOwners[k];
+                    long wp = (long)wgc.DataOff + (long)k * wgc.ElementSize;
+                    if (wp < BaseOffset || wp + 8 > b.Length) break;
+                    ulong wRefRel = BitConverter.ToUInt64(b, (int)wp);
+                    if (wRefRel > (ulong)(b.Length - BaseOffset)) continue;
+                    long wAbs = BaseOffset + (long)wRefRel;
+                    if (wAbs < BaseOffset || wAbs + 16 > b.Length) continue;
+                    string wGuid = ReadLsmfGuidStr(b, (int)wAbs);
+                    if (string.IsNullOrEmpty(wGuid) || !guidToEnt.TryGetValue(wGuid, out int wEnt)) continue;
+                    if (!entToTpl.TryGetValue(wEnt, out string? wTpl) || !entToTpl.TryGetValue(itemEnt, out string? iTpl)) continue;
+                    if (!entToSlot.TryGetValue(itemEnt, out int slotNum) || !SlotMetaMap.TryGetValue(slotNum, out var slotMeta)) continue;
 
-                string tplKey = $"{wTpl}|{iTpl}";
-                if (!result.EquippedByOwnerAndItem.TryGetValue(tplKey, out var tq))
-                {
-                    tq = new Queue<EquipSlotMeta>();
-                    result.EquippedByOwnerAndItem[tplKey] = tq;
+                    string entityKey = $"{wGuid}|{iTpl}";
+                    if (!result.EquippedByEntityAndItem.TryGetValue(entityKey, out var eq))
+                    {
+                        eq = new Queue<EquipSlotMeta>();
+                        result.EquippedByEntityAndItem[entityKey] = eq;
+                    }
+                    eq.Enqueue(slotMeta);
+
+                    string tplKey = $"{wTpl}|{iTpl}";
+                    if (!result.EquippedByOwnerAndItem.TryGetValue(tplKey, out var tq))
+                    {
+                        tq = new Queue<EquipSlotMeta>();
+                        result.EquippedByOwnerAndItem[tplKey] = tq;
+                    }
+                    tq.Enqueue(slotMeta);
                 }
-                tq.Enqueue(slotMeta);
             }
 
             // Extract live 6-stat ability scores [STR, DEX, CON, INT, WIS, CHA] + proficiency bonus
@@ -292,8 +341,9 @@ public static class LsmfReader
                 {
                     int ent = stOwners[k];
                     if (!entToGuid.TryGetValue(ent, out string? g) || string.IsNullOrEmpty(g)) continue;
-                    int p = stComp.DataOff + k * stComp.ElementSize;
-                    if (p + 36 > b.Length) break;
+                    long pLong = (long)stComp.DataOff + (long)k * stComp.ElementSize;
+                    if (pLong < BaseOffset || pLong + 36 > b.Length) break;
+                    int p = (int)pLong;
                     int[] vals = new int[7];
                     bool sane = true;
                     for (int a = 0; a < 6; a++)
@@ -314,15 +364,19 @@ public static class LsmfReader
                 clComp.ElementSize >= 16 &&
                 compEntities.TryGetValue(clComp.Idx, out int[]? clOwners))
             {
+                ulong maxRel = (ulong)(b.Length - BaseOffset);
                 for (int k = 0; k < clComp.Count && k < clOwners.Length; k++)
                 {
                     int ent = clOwners[k];
                     if (!entToGuid.TryGetValue(ent, out string? g) || string.IsNullOrEmpty(g)) continue;
-                    int p = clComp.DataOff + k * clComp.ElementSize;
-                    if (p + 16 > b.Length) break;
-                    long startOff = BaseOffset + (long)BitConverter.ToUInt64(b, p);
-                    long endOff = BaseOffset + (long)BitConverter.ToUInt64(b, p + 8);
-                    if (startOff < BaseOffset || endOff <= startOff || endOff > b.Length) continue;
+                    long pLong = (long)clComp.DataOff + (long)k * clComp.ElementSize;
+                    if (pLong < BaseOffset || pLong + 16 > b.Length) break;
+                    int p = (int)pLong;
+                    ulong startRel = BitConverter.ToUInt64(b, p);
+                    ulong endRel = BitConverter.ToUInt64(b, p + 8);
+                    if (startRel > maxRel || endRel > maxRel || endRel <= startRel) continue;
+                    long startOff = BaseOffset + (long)startRel;
+                    long endOff = BaseOffset + (long)endRel;
                     var list = new List<ClassSplitMeta>();
                     for (long q = startOff; q + 40 <= endOff; q += 40)
                     {
@@ -342,11 +396,15 @@ public static class LsmfReader
                 ccStatsComp.ElementSize >= 80 &&
                 compEntities.TryGetValue(ccStatsComp.Idx, out int[]? ccStatsOwners))
             {
+                ulong maxRel = (ulong)(b.Length - BaseOffset);
                 for (int k = 0; k < ccStatsComp.Count && k < ccStatsOwners.Length; k++)
                 {
-                    int p = ccStatsComp.DataOff + k * ccStatsComp.ElementSize;
-                    if (p + 80 > b.Length) break;
-                    long s2 = BaseOffset + (long)BitConverter.ToUInt64(b, p + 72);
+                    long pLong = (long)ccStatsComp.DataOff + (long)k * ccStatsComp.ElementSize;
+                    if (pLong < BaseOffset || pLong + 80 > b.Length) break;
+                    int p = (int)pLong;
+                    ulong s2Rel = BitConverter.ToUInt64(b, p + 72);
+                    if (s2Rel > maxRel) continue;
+                    long s2 = BaseOffset + (long)s2Rel;
                     if (s2 < BaseOffset || s2 + 28 > b.Length) continue;
                     var arr = new int[6];
                     bool sane = true;
@@ -372,15 +430,19 @@ public static class LsmfReader
                 luComp.ElementSize >= 16 &&
                 compEntities.TryGetValue(luComp.Idx, out int[]? luOwners))
             {
+                ulong maxRel = (ulong)(b.Length - BaseOffset);
                 for (int k = 0; k < luComp.Count && k < luOwners.Length; k++)
                 {
                     int ent = luOwners[k];
                     if (!entToGuid.TryGetValue(ent, out string? g) || string.IsNullOrEmpty(g)) continue;
-                    int p = luComp.DataOff + k * luComp.ElementSize;
-                    if (p + 16 > b.Length) break;
-                    long sO = BaseOffset + (long)BitConverter.ToUInt64(b, p);
-                    long eO = BaseOffset + (long)BitConverter.ToUInt64(b, p + 8);
-                    if (sO < BaseOffset || eO <= sO || eO > b.Length || eO - sO > 8 * 24) continue;
+                    long pLong = (long)luComp.DataOff + (long)k * luComp.ElementSize;
+                    if (pLong < BaseOffset || pLong + 16 > b.Length) break;
+                    int p = (int)pLong;
+                    ulong sRel = BitConverter.ToUInt64(b, p);
+                    ulong eRel = BitConverter.ToUInt64(b, p + 8);
+                    if (sRel > maxRel || eRel > maxRel || eRel <= sRel || eRel - sRel > 8 * 24) continue;
+                    long sO = BaseOffset + (long)sRel;
+                    long eO = BaseOffset + (long)eRel;
 
                     var featList = new List<ChosenFeatMeta>();
                     int curLv = 1;
@@ -467,21 +529,27 @@ public static class LsmfReader
                 spComp.ElementSize >= 16 &&
                 compEntities.TryGetValue(spComp.Idx, out int[]? spOwners))
             {
+                ulong maxRel = (ulong)(b.Length - BaseOffset);
                 for (int k = 0; k < spComp.Count && k < spOwners.Length; k++)
                 {
                     int ent = spOwners[k];
                     if (!entToGuid.TryGetValue(ent, out string? g) || string.IsNullOrEmpty(g)) continue;
-                    int p = spComp.DataOff + k * spComp.ElementSize;
-                    if (p + 16 > b.Length) break;
-                    long startOff = BaseOffset + (long)BitConverter.ToUInt64(b, p);
-                    long endOff = BaseOffset + (long)BitConverter.ToUInt64(b, p + 8);
-                    if (startOff < BaseOffset || endOff <= startOff || endOff > b.Length || endOff - startOff > 16 * 128) continue;
+                    long pLong = (long)spComp.DataOff + (long)k * spComp.ElementSize;
+                    if (pLong < BaseOffset || pLong + 16 > b.Length) break;
+                    int p = (int)pLong;
+                    ulong startRel = BitConverter.ToUInt64(b, p);
+                    ulong endRel = BitConverter.ToUInt64(b, p + 8);
+                    if (startRel > maxRel || endRel > maxRel || endRel <= startRel || endRel - startRel > 16 * 128) continue;
+                    long startOff = BaseOffset + (long)startRel;
+                    long endOff = BaseOffset + (long)endRel;
                     var list = new List<string>();
                     for (long q = startOff; q + 16 <= endOff; q += 16)
                     {
-                        long sOff = BaseOffset + (long)BitConverter.ToUInt64(b, (int)q);
+                        ulong sRel = BitConverter.ToUInt64(b, (int)q);
                         int sLen = BitConverter.ToInt32(b, (int)q + 8);
-                        if (sLen <= 0 || sLen > 128 || sOff < BaseOffset || sOff + sLen > b.Length) continue;
+                        if (sLen <= 0 || sLen > 128 || sRel > maxRel) continue;
+                        long sOff = BaseOffset + (long)sRel;
+                        if (sOff < BaseOffset || sOff + sLen > b.Length) continue;
                         string pname = Encoding.ASCII.GetString(b, (int)sOff, sLen).TrimEnd('\0');
                         if (!string.IsNullOrEmpty(pname)) list.Add(pname);
                     }

@@ -1,6 +1,8 @@
+using System.IO.Compression;
 using System.Text;
 using K4os.Compression.LZ4;
 using LSLib.LS;
+using ZstdSharp;
 
 namespace Bg3SaveCore;
 
@@ -20,6 +22,8 @@ public static class StreamLspkReader
 {
     private const uint LspkMagic = 0x4B50534Cu; // "LSPK"
     private const int EntrySizeV18 = 272;
+    private const uint MaxListBytes = 64u * 1024 * 1024;
+    private const uint MaxEntryBytes = 512u * 1024 * 1024;
 
     public static (IReadOnlyList<LspkEntry> Entries, Dictionary<string, byte[]> Files) ReadSelected(
         Stream stream,
@@ -53,14 +57,15 @@ public static class StreamLspkReader
             throw new NotSupportedException("检测到分卷存档 (.lsv 多部分)，暂不支持单文件外分卷解析。");
         if ((pkgFlags & (byte)PackageFlags.Solid) != 0)
             throw new NotSupportedException("检测到 Solid 压缩包格式，暂不支持流式解压。");
-        if (fileListOffset >= (ulong)stream.Length)
+        if (fileListOffset > (ulong)stream.Length || (ulong)stream.Length - fileListOffset < 8)
             throw new InvalidDataException("存档文件列表偏移越界，存档可能未写入完成或已损坏。");
 
         stream.Position = (long)fileListOffset;
         uint numFiles = br.ReadUInt32();
         uint compressedListSize = br.ReadUInt32();
-        if (numFiles > 50000 || compressedListSize > (uint)stream.Length)
-            throw new InvalidDataException($"存档文件目录异常 (files={numFiles})。");
+        ulong remainingAfterListHeader = (ulong)stream.Length - fileListOffset - 8;
+        if (numFiles > 50000 || compressedListSize > MaxListBytes || compressedListSize > remainingAfterListHeader)
+            throw new InvalidDataException($"存档文件目录异常 (files={numFiles}, listSize={compressedListSize})。");
 
         byte[] compressedList = ReadExactBytes(br, (int)compressedListSize);
         int rawListSize = checked((int)numFiles * EntrySizeV18);
@@ -91,20 +96,57 @@ public static class StreamLspkReader
             if (!shouldExtract(entry.Name)) continue;
             if (entry.Part != 0)
                 throw new NotSupportedException($"存档子文件 {entry.Name} 位于分卷 #{entry.Part}，无法独立读取。");
-            if (entry.Offset + entry.SizeOnDisk > (ulong)stream.Length)
+            if (entry.SizeOnDisk > MaxEntryBytes || entry.UncompressedSize > MaxEntryBytes)
+                throw new InvalidDataException($"存档子文件 {entry.Name} 声明长度异常 ({entry.SizeOnDisk}/{entry.UncompressedSize} bytes)，已拒绝解压。");
+            if (entry.Offset > (ulong)stream.Length || entry.SizeOnDisk > (ulong)stream.Length - entry.Offset)
                 throw new InvalidDataException($"存档子文件 {entry.Name} 数据越界，存档可能未保存完整。");
 
             stream.Position = (long)entry.Offset;
             byte[] diskBytes = ReadExactBytes(br, (int)entry.SizeOnDisk);
             byte method = (byte)(entry.Flags & 0x0F);
-            byte[] payload = (method == 0 || entry.UncompressedSize == 0)
-                ? diskBytes
-                : CompressionHelpers.Decompress(diskBytes, (int)entry.UncompressedSize, (CompressionFlags)entry.Flags, false);
+            byte[] payload;
+            if (method == 0)
+            {
+                payload = diskBytes;
+            }
+            else if (entry.UncompressedSize == 0)
+            {
+                payload = [];
+            }
+            else if (method == (byte)CompressionFlags.MethodZlib || method == (byte)CompressionFlags.MethodZstd)
+            {
+                long maxAllowed = Math.Min((long)MaxEntryBytes, (long)entry.UncompressedSize + 1024L * 1024L);
+                payload = DecompressBounded(diskBytes, method, maxAllowed, entry.Name);
+            }
+            else
+            {
+                payload = CompressionHelpers.Decompress(diskBytes, (int)entry.UncompressedSize, (CompressionFlags)entry.Flags, false);
+            }
 
             extracted[entry.Name] = payload;
         }
 
         return (entries, extracted);
+    }
+
+    private static byte[] DecompressBounded(byte[] compressed, byte method, long maxBytes, string entryName)
+    {
+        using var input = new MemoryStream(compressed, writable: false);
+        using Stream decomp = method == (byte)CompressionFlags.MethodZlib
+            ? new ZLibStream(input, CompressionMode.Decompress, leaveOpen: true)
+            : new DecompressionStream(input);
+        using var output = new MemoryStream();
+        byte[] chunk = new byte[65536];
+        long total = 0;
+        int read;
+        while ((read = decomp.Read(chunk, 0, chunk.Length)) > 0)
+        {
+            total += read;
+            if (total > maxBytes)
+                throw new InvalidDataException($"存档子文件 {entryName} 解压大小超出安全上限 ({maxBytes} bytes)，已中止解压。");
+            output.Write(chunk, 0, read);
+        }
+        return output.ToArray();
     }
 
     private static byte[] ReadExactBytes(BinaryReader br, int count)

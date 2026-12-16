@@ -21,7 +21,7 @@ public static class SaveAnalyzer
         RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
     private static readonly Regex ElixirFallbackRegex = new(
-        @"^(ALCH_ELIXIR_|ELIXIR_|POTION_OF_)",
+        @"^(ALCH_ELIXIR_|ELIXIR_|POTION_OF_STRENGTH_)",
         RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
     private static readonly Regex AidRegex = new(
@@ -38,8 +38,13 @@ public static class SaveAnalyzer
 
     private static readonly HashSet<string> CoreModules = new(StringComparer.Ordinal)
     {
-        "GustavX", "HonourX", "Gustav", "GustavDev", "Shared", "SharedDev"
+        "GustavX", "HonourX", "Honour", "Gustav", "GustavDev", "Shared", "SharedDev",
+        "DiceSet_01", "DiceSet_02", "DiceSet_03", "DiceSet_04", "DiceSet_05", "DiceSet_06",
+        "PhotoMode"
     };
+
+    private const ulong DeadBitMask = 0x0800000000000000UL;
+    private const string BrokenTadpoleJarTpl = "1c725b47-184b-4906-a891-c67a7dbc57c2";
 
     private static readonly HashSet<string> NotableRarities = new(StringComparer.Ordinal)
     {
@@ -105,6 +110,7 @@ public static class SaveAnalyzer
         public double[] Pos = [0, 0, 0];
         public string Tpl = "";
         public string EntityGuid = "";
+        public string Lvl = "";
     }
 
     public static SaveAnalysisOutput Analyze(
@@ -168,7 +174,7 @@ public static class SaveAnalyzer
         }
 
         string saveTimeStr = (fallbackLocalTime ?? DateTime.Now).ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
-        if (metaAttrs.TryGetValue("SaveTime", out string? stRaw) && long.TryParse(stRaw, out long stEpoch) && stEpoch > 0)
+        if (metaAttrs.TryGetValue("SaveTime", out string? stRaw) && long.TryParse(stRaw, out long stEpoch) && stEpoch is > 0 and <= 253402128000L)
         {
             var epoch = DateTimeOffset.FromUnixTimeSeconds(stEpoch).ToLocalTime();
             saveTimeStr = epoch.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
@@ -445,6 +451,7 @@ public static class SaveAnalyzer
 
         // 4. StorySave.bin -> StoryRomance summary
         Story? story = null;
+        string? storyLoadError = null;
         if (wanted.Files.TryGetValue("StorySave.bin", out byte[]? storyBytes))
         {
             try
@@ -452,15 +459,23 @@ public static class SaveAnalyzer
                 using var sms = new MemoryStream(storyBytes, writable: false);
                 story = new StoryReader().Read(sms);
             }
-            catch { }
+            catch (Exception ex)
+            {
+                storyLoadError = ex.Message;
+            }
         }
 
         // 5. Active Party & Summons (with Co-op custom player name resolution!)
+        string lvlId = saveInfo["Current Level"]?.Value<string>() ?? "";
         var partyList = new List<JObject>();
         var partySummons = new JArray();
         var partyAnchors = new List<Anchor>();
+        var claimedPartyGuids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         bool quasitSummoned = false;
         string leaderName = metaAttrs.GetValueOrDefault("LeaderName", "");
+
+        static double SafeCoord(JToken? tok) =>
+            tok != null && tok.Type != JTokenType.Null && double.TryParse(tok.ToString(), NumberStyles.Float, CultureInfo.InvariantCulture, out double v) ? v : 0;
 
         var saveChars = saveInfo["Active Party"]?["Characters"] as JArray ?? new JArray();
         int idx = 0;
@@ -477,17 +492,34 @@ public static class SaveAnalyzer
             bool isSummon = (orig == "QUEST_FOR_QuasitSummon") || clsRaw.Count == 0 || SummonOriginRegex.IsMatch(orig);
             var posArr = ch["Position"] as JArray;
             double[] pos = posArr != null && posArr.Count >= 3
-                ? [posArr[0]!.Value<double>(), posArr[1]!.Value<double>(), posArr[2]!.Value<double>()]
+                ? [SafeCoord(posArr[0]), SafeCoord(posArr[1]), SafeCoord(posArr[2])]
                 : [0, 0, 0];
 
-            // Match Globals.lsf Character early so Co-op players can read exact custom name + EntityGuid!
+            // Match Globals.lsf Character early (prefer same Level to prevent cross-act coordinate collision)
             RawChar? matchedRc = null;
             double bestCharDist = 0.25;
-            foreach (var rc in rawChars)
+            if (!string.IsNullOrEmpty(lvlId))
             {
-                double d = Dist3(rc.Pos, pos);
-                if (d < bestCharDist) { bestCharDist = d; matchedRc = rc; }
+                foreach (var rc in rawChars)
+                {
+                    if (!string.Equals(rc.Lvl, lvlId, StringComparison.OrdinalIgnoreCase)) continue;
+                    if (!isSummon && !string.IsNullOrEmpty(rc.EntityGuid) && claimedPartyGuids.Contains(rc.EntityGuid)) continue;
+                    double d = Dist3(rc.Pos, pos);
+                    if (d < bestCharDist) { bestCharDist = d; matchedRc = rc; }
+                }
             }
+            if (matchedRc == null)
+            {
+                bestCharDist = 0.25;
+                foreach (var rc in rawChars)
+                {
+                    if (!isSummon && !string.IsNullOrEmpty(rc.EntityGuid) && claimedPartyGuids.Contains(rc.EntityGuid)) continue;
+                    double d = Dist3(rc.Pos, pos);
+                    if (d < bestCharDist) { bestCharDist = d; matchedRc = rc; }
+                }
+            }
+            if (!isSummon && matchedRc != null && !string.IsNullOrEmpty(matchedRc.EntityGuid))
+                claimedPartyGuids.Add(matchedRc.EntityGuid);
 
             if (isSummon)
             {
@@ -509,6 +541,7 @@ public static class SaveAnalyzer
                     Pos = pos,
                     Tpl = matchedRc?.Tpl.ToLowerInvariant() ?? "",
                     EntityGuid = matchedRc?.EntityGuid ?? "",
+                    Lvl = matchedRc?.Lvl ?? lvlId,
                 });
                 continue;
             }
@@ -529,16 +562,23 @@ public static class SaveAnalyzer
 
             string zhName;
             string enName;
-            if (idx == 0 && !string.IsNullOrEmpty(leaderName))
-            {
-                zhName = leaderName;
-                enName = leaderName;
-            }
-            else if (!string.IsNullOrEmpty(lsmfCustomName) &&
-                     (orig == "Custom" || orig == "Generic" || (orig == "DarkUrge" && idx > 0) || !Mappings.OriginZh.ContainsKey(orig)))
+            bool isHirelingTpl = orig == "Generic" && matchedRc != null &&
+                                 Mappings.KnownCompTpls.ContainsKey(matchedRc.Tpl);
+            bool isCustomOrigin = orig is "Custom" or "Generic" or "DarkUrge" || !Mappings.OriginZh.ContainsKey(orig);
+            if (!string.IsNullOrEmpty(lsmfCustomName) && isCustomOrigin)
             {
                 zhName = lsmfCustomName;
                 enName = lsmfCustomName;
+            }
+            else if (isHirelingTpl && matchedRc != null && Mappings.KnownCompTpls.TryGetValue(matchedRc.Tpl, out string? hZh))
+            {
+                zhName = hZh;
+                enName = Mappings.KnownCompEnTpls.GetValueOrDefault(matchedRc.Tpl, hZh);
+            }
+            else if (idx == 0 && !string.IsNullOrEmpty(leaderName) && (orig is "Custom" or "DarkUrge" || !Mappings.OriginZh.ContainsKey(orig)))
+            {
+                zhName = leaderName;
+                enName = leaderName;
             }
             else
             {
@@ -683,6 +723,7 @@ public static class SaveAnalyzer
                 Pos = pos,
                 Tpl = matchedRc?.Tpl.ToLowerInvariant() ?? "",
                 EntityGuid = matchedRc?.EntityGuid ?? "",
+                Lvl = matchedRc?.Lvl ?? lvlId,
             });
             idx++;
         }
@@ -729,7 +770,24 @@ public static class SaveAnalyzer
         }
 
         // 6. Camp Chests & Camp Companions
-        var campChests = rawItems.Where(it => it.Stats == "OBJ_ImmutableContainer" && it.Pos != null).ToList();
+        bool IsNonChestWorldContainer(RawItem it)
+        {
+            if (string.IsNullOrEmpty(it.Tpl) || itemsByTplDict?[it.Tpl] is not JObject tm) return false;
+            string tZh = tm["zh"]?.Value<string>() ?? "";
+            string tEn = tm["en"]?.Value<string>() ?? "";
+            if (string.IsNullOrEmpty(tZh) && string.IsNullOrEmpty(tEn)) return false;
+            return !tZh.Contains('箱') && !tEn.Contains("Chest", StringComparison.OrdinalIgnoreCase);
+        }
+        var campChests = rawItems
+            .Where(it => it.Stats == "OBJ_ImmutableContainer" && it.Pos != null && !IsNonChestWorldContainer(it))
+            .ToList();
+        if (!string.IsNullOrEmpty(lvlId))
+        {
+            var sameLevelChests = campChests
+                .Where(cc => string.Equals(cc.Lvl, lvlId, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+            if (sameLevelChests.Count > 0) campChests = sameLevelChests;
+        }
         var anchors = new List<Anchor>(partyAnchors);
         bool multiChest = campChests.Count > 1;
         int ccIdx = 1;
@@ -742,52 +800,79 @@ public static class SaveAnalyzer
                 Kind = "camp_chest",
                 Pos = cc.Pos!,
                 Tpl = "",
+                Lvl = cc.Lvl,
             });
             ccIdx++;
         }
 
+        var campCompanionRecords = new List<(RawChar Rc, string Label, string LabelEn)>();
         foreach (var rc in rawChars)
         {
             if (rc.Lvl == "SYS_Hirelings") continue;
-            if (partyAnchors.Any(pa => Dist3(rc.Pos, pa.Pos) < 0.2)) continue;
-            bool nearCamp = campChests.Any(cc => Dist3(rc.Pos, cc.Pos!) < 90.0);
+            if (!string.IsNullOrEmpty(rc.EntityGuid) && claimedPartyGuids.Contains(rc.EntityGuid)) continue;
+            bool rcIsDead = (rc.HasFlags && (rc.Flags & DeadBitMask) != 0) ||
+                            rc.Statuses.Any(s => s is "DYING" or "DEAD" or "DEAD_TECHNICAL");
+            if (rcIsDead) continue;
+            if (partyAnchors.Any(pa =>
+                (string.IsNullOrEmpty(pa.Lvl) || string.IsNullOrEmpty(rc.Lvl) || string.Equals(pa.Lvl, rc.Lvl, StringComparison.OrdinalIgnoreCase)) &&
+                Dist3(rc.Pos, pa.Pos) < 0.2)) continue;
+            bool nearCamp = campChests.Any(cc =>
+                (string.IsNullOrEmpty(cc.Lvl) || string.IsNullOrEmpty(rc.Lvl) || string.Equals(rc.Lvl, cc.Lvl, StringComparison.OrdinalIgnoreCase)) &&
+                Dist3(rc.Pos, cc.Pos!) < 90.0);
             if (!nearCamp) continue;
 
-            string? lbl = null;
-            string? lblEn = null;
             if (Mappings.KnownCompTpls.TryGetValue(rc.Tpl, out string? kcZh))
             {
-                lbl = kcZh;
-                lblEn = Mappings.KnownCompEnTpls.GetValueOrDefault(rc.Tpl, kcZh);
-            }
-            else if (charsByTplDict?[rc.Tpl] is JObject cMeta)
-            {
-                string cZh = cMeta["zh"]?.Value<string>() ?? "";
-                if (!string.IsNullOrEmpty(cZh))
-                {
-                    lbl = $"{cZh} (营地)";
-                    string cEn = cMeta["en"]?.Value<string>() is string ce && ce.Length > 0 ? ce : cZh;
-                    lblEn = $"{cEn} (Camp)";
-                }
-            }
-
-            if (!string.IsNullOrEmpty(lbl))
-            {
+                string lblEn = Mappings.KnownCompEnTpls.GetValueOrDefault(rc.Tpl, kcZh);
                 anchors.Add(new Anchor
                 {
-                    Label = lbl,
-                    LabelEn = lblEn ?? lbl,
+                    Label = kcZh,
+                    LabelEn = lblEn,
                     Kind = "camp_companion",
                     Pos = rc.Pos,
                     Tpl = rc.Tpl.ToLowerInvariant(),
                     EntityGuid = rc.EntityGuid,
+                    Lvl = rc.Lvl,
                 });
+                campCompanionRecords.Add((rc, kcZh, lblEn));
             }
         }
 
         bool hasEquippedDetection = newAgeData != null;
 
         // 7. Attribute items to Party / Camp vs World
+        var specialStatsSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var specialTplSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var specialNameByTpl = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        if (refs.GuideChecklist["specialItems"] is JArray spItemsCfg)
+        {
+            foreach (JObject sp in spItemsCfg.OfType<JObject>())
+            {
+                string spName = sp["name"]?.Value<string>() ?? "";
+                if (sp["detectStats"] is JArray spSt)
+                {
+                    foreach (var s in spSt)
+                    {
+                        string sv = s.Value<string>() ?? "";
+                        if (!string.IsNullOrEmpty(sv)) specialStatsSet.Add(sv);
+                    }
+                }
+                if (sp["detectTpl"] is JArray spTp)
+                {
+                    foreach (var t in spTp)
+                    {
+                        string tv = t.Value<string>() ?? "";
+                        if (!string.IsNullOrEmpty(tv))
+                        {
+                            specialTplSet.Add(tv);
+                            if (!string.IsNullOrEmpty(spName) && !specialNameByTpl.ContainsKey(tv))
+                                specialNameByTpl[tv] = spName;
+                        }
+                    }
+                }
+            }
+        }
+
         var ownedItems = new JArray();
         var ownedByStats = new Dictionary<string, List<string>>(StringComparer.Ordinal);
         var worldByStats = new Dictionary<string, List<string>>(StringComparer.Ordinal);
@@ -797,7 +882,9 @@ public static class SaveAnalyzer
 
         foreach (var it in rawItems)
         {
-            if (string.IsNullOrEmpty(it.Stats)) continue;
+            bool isSpecialItem = (!string.IsNullOrEmpty(it.Stats) && specialStatsSet.Contains(it.Stats)) ||
+                                 (!string.IsNullOrEmpty(it.Tpl) && specialTplSet.Contains(it.Tpl));
+            if (string.IsNullOrEmpty(it.Stats) && !isSpecialItem) continue;
             string ownerLabel = "";
             string ownerLabelEn = "";
             string ownerKind = "world";
@@ -809,6 +896,8 @@ public static class SaveAnalyzer
                 double bestDist = 0.25;
                 foreach (var anc in anchors)
                 {
+                    if (!string.IsNullOrEmpty(it.Lvl) && !string.IsNullOrEmpty(anc.Lvl) &&
+                        !string.Equals(it.Lvl, anc.Lvl, StringComparison.OrdinalIgnoreCase)) continue;
                     double d = Dist3(it.Pos, anc.Pos);
                     if (d < bestDist)
                     {
@@ -822,18 +911,25 @@ public static class SaveAnalyzer
                 }
             }
 
-            var sMeta = itemsByStatsDict?[it.Stats] as JObject;
+            string lookupStats = it.Stats is "WYR_MonkAmulet_Amulet_AfterCombat" or "WYR_MonkAmulet_Amulet_NoGhost"
+                ? "UND_MonkAmulet_Amulet"
+                : it.Stats;
+            var sMeta = !string.IsNullOrEmpty(lookupStats) ? itemsByStatsDict?[lookupStats] as JObject : null;
             var tMeta = !string.IsNullOrEmpty(it.Tpl) ? itemsByTplDict?[it.Tpl] as JObject : null;
+            string fallbackSpecialName = !string.IsNullOrEmpty(it.Tpl) && specialNameByTpl.TryGetValue(it.Tpl, out string? spNm) ? spNm : it.Stats;
             string zhName = sMeta?["zh"]?.Value<string>() is string sz && sz.Length > 0 ? sz
-                : tMeta?["zh"]?.Value<string>() is string tz && tz.Length > 0 ? tz : it.Stats;
+                : tMeta?["zh"]?.Value<string>() is string tz && tz.Length > 0 ? tz : fallbackSpecialName;
             string enName = sMeta?["en"]?.Value<string>() is string se && se.Length > 0 ? se
-                : tMeta?["en"]?.Value<string>() is string te && te.Length > 0 ? te : it.Stats;
+                : tMeta?["en"]?.Value<string>() is string te && te.Length > 0 ? te : fallbackSpecialName;
             string rarity = sMeta?["rarity"]?.Value<string>() ?? "";
 
             if (ownerKind != "world")
             {
-                if (!ownedByStats.TryGetValue(it.Stats, out var ol)) { ol = []; ownedByStats[it.Stats] = ol; }
-                ol.Add(ownerLabel);
+                if (!string.IsNullOrEmpty(it.Stats))
+                {
+                    if (!ownedByStats.TryGetValue(it.Stats, out var ol)) { ol = []; ownedByStats[it.Stats] = ol; }
+                    ol.Add(ownerLabel);
+                }
 
                 if (it.Stats is "WYR_MonkAmulet_Amulet_AfterCombat" or "WYR_MonkAmulet_Amulet_NoGhost")
                 {
@@ -842,7 +938,7 @@ public static class SaveAnalyzer
                 }
 
                 int amt = it.Amount > 0 ? it.Amount : 1;
-                if (it.Stats is "OBJ_InfernalPlate" or "OBJ_InfernalPlate_B" or "OBJ_InfernalPlate_C") infernalIronOwned += amt;
+                if (it.Stats is "OBJ_InfernalPlate" or "OBJ_InfernalPlate_C") infernalIronOwned += amt;
                 else if (it.Stats == "UNI_PUZ_MithralOre") mithralOreOwned += amt;
                 else if (it.Stats == "OBJ_Scroll_SummonQuasit") quasitScrollOwned += amt;
 
@@ -869,13 +965,15 @@ public static class SaveAnalyzer
                     }
                 }
 
-                bool inCatalog = itemsByStatsDict != null && itemsByStatsDict.ContainsKey(it.Stats);
-                bool isNotable = (it.Type == "Unique") || NotableRarities.Contains(rarity) || NotableStatsRegex.IsMatch(it.Stats);
+                bool inCatalog = itemsByStatsDict != null && !string.IsNullOrEmpty(lookupStats) &&
+                                 (itemsByStatsDict.ContainsKey(it.Stats) || itemsByStatsDict.ContainsKey(lookupStats));
+                bool isNotable = (it.Type == "Unique") || NotableRarities.Contains(rarity) ||
+                                 (!string.IsNullOrEmpty(it.Stats) && NotableStatsRegex.IsMatch(it.Stats));
                 bool keepEquippedGear = isEq && eqOrder < 16 &&
                     !it.Stats.StartsWith("ARM_Camp_", StringComparison.OrdinalIgnoreCase) &&
                     !it.Stats.StartsWith("ARM_Underwear_", StringComparison.OrdinalIgnoreCase);
 
-                if (keepEquippedGear || (isNotable && !JunkStatsRegex.IsMatch(it.Stats)))
+                if (keepEquippedGear || isSpecialItem || (isNotable && !JunkStatsRegex.IsMatch(it.Stats)))
                 {
                     string containerKind = isEq ? "equipped"
                         : ownerKind == "camp_chest" ? "camp_chest"
@@ -884,14 +982,15 @@ public static class SaveAnalyzer
 
                     ownedItems.Add(new JObject
                     {
-                        ["stats"] = it.Stats,
+                        ["stats"] = lookupStats,
                         ["zh"] = zhName,
                         ["en"] = enName,
                         ["rarity"] = rarity,
                         ["owner"] = ownerLabel,
                         ["ownerEn"] = ownerLabelEn,
                         ["ownerKind"] = ownerKind,
-                        ["tpl"] = it.Tpl,
+                        ["ownerGuid"] = ownerEntityGuid,
+                        ["tpl"] = it.Tpl.ToLowerInvariant(),
                         ["inCatalog"] = inCatalog,
                         ["equipped"] = isEq,
                         ["equipSlot"] = eqSlot,
@@ -902,7 +1001,7 @@ public static class SaveAnalyzer
                     });
                 }
             }
-            else
+            else if (!string.IsNullOrEmpty(it.Stats))
             {
                 if (!worldByStats.TryGetValue(it.Stats, out var wl)) { wl = []; worldByStats[it.Stats] = wl; }
                 wl.Add(!string.IsNullOrEmpty(it.Lvl) ? it.Lvl : "WLD/未拾取");
@@ -910,7 +1009,6 @@ public static class SaveAnalyzer
         }
 
         // 8. Evaluate StoryRomance & Guide Checklists
-        string lvlId = saveInfo["Current Level"]?.Value<string>() ?? "";
         var qMap = new Dictionary<string, JObject>(StringComparer.Ordinal);
         foreach (var q in questsList)
         {
@@ -918,7 +1016,7 @@ public static class SaveAnalyzer
             if (!string.IsNullOrEmpty(qid)) qMap[qid] = q;
         }
 
-        var storyRomanceSummary = StoryRomanceEvaluator.BuildSummary(story, refs.StoryRomance, lvlId);
+        var storyRomanceSummary = StoryRomanceEvaluator.BuildSummary(story, refs.StoryRomance, lvlId, storyLoadError);
         var storyFlagsSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         if (storyRomanceSummary["storyFlags"] is JArray sfArr)
         {
@@ -959,7 +1057,14 @@ public static class SaveAnalyzer
                         }
                         else if (pbId == "thay_book")
                         {
-                            if (dq["status"]?.Value<string>() == "completed") { acquired = true; evidence.Add($"任务完成:{qid}"); }
+                            bool bookLostOrDestroyed = dqSteps.Contains("UseTome_Destroyed") ||
+                                dqSteps.Contains("UseTome_TharchiateDestroyed") ||
+                                dqSteps.Contains("UseTome_LostTome");
+                            if (!bookLostOrDestroyed && dqSteps.Contains("LearnedSpell"))
+                            {
+                                acquired = true;
+                                evidence.Add("任务节点:LearnedSpell");
+                            }
                         }
                         else if (dq["status"]?.Value<string>() == "completed" || (dq["unlocked"]?.Value<bool>() ?? false))
                         {
@@ -1322,28 +1427,41 @@ public static class SaveAnalyzer
             {
                 var hitNames = new List<string>();
                 var hitIndexes = new List<int>();
+                bool hitThayAct3 = false;
+                static bool StatusMatchesToken(IEnumerable<string> statuses, string ds)
+                {
+                    if (string.IsNullOrEmpty(ds)) return false;
+                    if (ds.EndsWith("*", StringComparison.Ordinal))
+                    {
+                        string prefix = ds[..^1];
+                        return statuses.Any(s => s.StartsWith(prefix, StringComparison.Ordinal));
+                    }
+                    return statuses.Contains(ds);
+                }
                 for (int pi = 0; pi < partyList.Count; pi++)
                 {
                     foreach (var dsTok in dsArr)
                     {
                         string ds = dsTok.Value<string>() ?? "";
-                        bool matchedStatus = false;
-                        if (!string.IsNullOrEmpty(ds))
-                        {
-                            if (ds.EndsWith("*", StringComparison.Ordinal))
-                            {
-                                string prefix = ds[..^1];
-                                matchedStatus = partyRawStatuses[pi].Any(s => s.StartsWith(prefix, StringComparison.Ordinal));
-                            }
-                            else
-                            {
-                                matchedStatus = partyRawStatuses[pi].Contains(ds);
-                            }
-                        }
-                        if (matchedStatus)
+                        if (StatusMatchesToken(partyRawStatuses[pi], ds))
                         {
                             hitNames.Add(partyList[pi]["name"]!.Value<string>()!);
                             hitIndexes.Add(pi);
+                            if (ds == "LOW_SORCEROUSSUNDRIES_THARCHIATEABILITY") hitThayAct3 = true;
+                        }
+                    }
+                }
+                foreach (var cc in campCompanionRecords)
+                {
+                    if (cc.Rc.Statuses.Count == 0) continue;
+                    var ccSet = new HashSet<string>(cc.Rc.Statuses, StringComparer.Ordinal);
+                    foreach (var dsTok in dsArr)
+                    {
+                        string ds = dsTok.Value<string>() ?? "";
+                        if (StatusMatchesToken(ccSet, ds))
+                        {
+                            hitNames.Add(cc.Label);
+                            if (ds == "LOW_SORCEROUSSUNDRIES_THARCHIATEABILITY") hitThayAct3 = true;
                         }
                     }
                 }
@@ -1353,11 +1471,12 @@ public static class SaveAnalyzer
                     var distinctIndexes = hitIndexes.Distinct().ToList();
                     var evNew = ep.Evidence.Concat(["全队增益:" + string.Join(",", distinctNames)])
                         .Distinct(StringComparer.Ordinal).ToList();
-                    ep.Obj["acquired"] = true;
+                    bool nextAcquired = ep.Id == "thay_book" ? (ep.Acquired || hitThayAct3) : true;
+                    ep.Obj["acquired"] = nextAcquired;
                     ep.Obj["owners"] = new JArray(distinctNames);
                     ep.Obj["ownerIndexes"] = new JArray(distinctIndexes);
                     ep.Obj["evidence"] = new JArray(evNew);
-                    var updated = (ep.Id, ep.Name, true, evNew, ep.Obj);
+                    var updated = (ep.Id, ep.Name, nextAcquired, evNew, ep.Obj);
                     evalPerma[i] = updated;
                     permaById[ep.Id] = updated;
                 }
@@ -1382,6 +1501,43 @@ public static class SaveAnalyzer
                         mirrorDetails.Add($"{pNm}({string.Join("/", parts)})");
                     }
                 }
+                if (newAgeData != null)
+                {
+                    foreach (var cc in campCompanionRecords)
+                    {
+                        if (string.IsNullOrEmpty(cc.Rc.EntityGuid) ||
+                            !newAgeData.ScriptPassivesByEntityGuid.TryGetValue(cc.Rc.EntityGuid, out var ccPassives))
+                            continue;
+                        string mSt = "";
+                        bool mMinor = false;
+                        foreach (var sp in ccPassives)
+                        {
+                            if (sp == "LOW_SharGrotto_Mirror_MinorCharismaBoon_Passive") mMinor = true;
+                            else
+                            {
+                                string mk = sp switch
+                                {
+                                    "LOW_SharGrotto_Mirror_StrengthBoon_Passive" => "str",
+                                    "LOW_SharGrotto_Mirror_DexterityBoon_Passive" => "dex",
+                                    "LOW_SharGrotto_Mirror_ConstitutionBoon_Passive" => "con",
+                                    "LOW_SharGrotto_Mirror_IntelligenceBoon_Passive" => "int",
+                                    "LOW_SharGrotto_Mirror_WisdomBoon_Passive" => "wis",
+                                    "LOW_SharGrotto_Mirror_CharismaBoon_Passive" => "cha",
+                                    _ => "",
+                                };
+                                if (!string.IsNullOrEmpty(mk)) mSt = mk;
+                            }
+                        }
+                        if (!string.IsNullOrEmpty(mSt) || mMinor)
+                        {
+                            mirrorNames.Add(cc.Label);
+                            var parts = new List<string>();
+                            if (!string.IsNullOrEmpty(mSt)) parts.Add($"+2{mSt.ToUpperInvariant()}");
+                            if (mMinor) parts.Add("+1CHA");
+                            mirrorDetails.Add($"{cc.Label}({string.Join("/", parts)})");
+                        }
+                    }
+                }
                 if (mirrorNames.Count > 0)
                 {
                     var evNew = evalPerma[i].Evidence.Concat(["失落之镜:" + string.Join(",", mirrorDetails)])
@@ -1404,13 +1560,14 @@ public static class SaveAnalyzer
             .Select(a => Regex.Replace(a.LabelEn, @"\s*\(Camp\)$", ""))
             .Distinct(StringComparer.Ordinal).ToList();
 
-        // Tadpole jars
+        // Tadpole jars (exclude broken empty jar template)
         var tadpolePartyOwners = new List<string>();
         int tadpolePartyTotal = 0, tadpoleCampCount = 0, tadpoleWorldCount = 0;
         var tadpoleWorldPositions = new JArray();
         foreach (var it in rawItems)
         {
             if (it.Stats != "OBJ_TadpolePowerJar") continue;
+            if (it.Tpl.Equals(BrokenTadpoleJarTpl, StringComparison.OrdinalIgnoreCase)) continue;
             int amt = it.Amount > 0 ? it.Amount : 1;
             string ownerLbl = "", ownerK = "world";
             if (it.Pos != null)
@@ -1418,6 +1575,8 @@ public static class SaveAnalyzer
                 double bd = 0.25;
                 foreach (var anc in anchors)
                 {
+                    if (!string.IsNullOrEmpty(it.Lvl) && !string.IsNullOrEmpty(anc.Lvl) &&
+                        !string.Equals(it.Lvl, anc.Lvl, StringComparison.OrdinalIgnoreCase)) continue;
                     double d = Dist3(it.Pos, anc.Pos);
                     if (d < bd) { bd = d; ownerLbl = anc.Label; ownerK = anc.Kind; }
                 }
@@ -1449,7 +1608,6 @@ public static class SaveAnalyzer
         qMap.TryGetValue("GLO_UnleashPowers", out var tadpoleQuest);
 
         // Monitor 15 Tieflings (BG3_Quest24)
-        const ulong DeadBitMask = 0x0800000000000000UL;
         var charByTpl = new Dictionary<string, RawChar>(StringComparer.OrdinalIgnoreCase);
         foreach (var rc in rawChars)
         {
@@ -1692,6 +1850,10 @@ public static class SaveAnalyzer
                 ["mithralOreOwned"] = mithralOreOwned,
                 ["quasitScrollOwned"] = quasitScrollOwned,
                 ["quasitSummoned"] = quasitSummoned,
+                ["quasitLearned"] = storyFlagsSet.Contains("GLO_Quasit_State_LearnedSpell"),
+                ["quasitEverSummoned"] = quasitSummoned ||
+                    storyFlagsSet.Contains("FOR_ThayanCellar_QuasitSummon_SummonedShovel") ||
+                    storyFlagsSet.Contains("GLO_Quasit_State_SummonedFirstInCellar"),
                 ["tadpolePartyOwned"] = tadpolePartyTotal,
                 ["tadpoleCampOwned"] = tadpoleCampCount,
                 ["tadpoleWorldRemaining"] = tadpoleWorldCount,
