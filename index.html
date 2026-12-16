@@ -39,18 +39,18 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=3.3.2"></script>
-  <script src="data/guide_checklist.js?v=3.3.2"></script>
-  <script src="data/builds_db.js?v=3.3.2"></script>
-  <script src="data/quest_guides.js?v=3.3.2"></script>
-  <script src="data/achievements.js?v=3.3.2"></script>
-  <script src="data/maps_meta.js?v=3.3.2"></script>
-  <script src="data/story_romance.js?v=3.3.2"></script>
-  <script src="data/i18n_en.js?v=3.3.2"></script>
-  <script src="data/mechanics_db.js?v=3.3.2"></script>
-  <script src="data/workbench_core.js?v=3.3.2"></script>
-  <script src="data/version.js?v=3.3.2"></script>
-  <script src="data/demo_snapshot.js?v=3.3.2"></script>
+  <script src="data/catalog.js?v=3.3.3"></script>
+  <script src="data/guide_checklist.js?v=3.3.3"></script>
+  <script src="data/builds_db.js?v=3.3.3"></script>
+  <script src="data/quest_guides.js?v=3.3.3"></script>
+  <script src="data/achievements.js?v=3.3.3"></script>
+  <script src="data/maps_meta.js?v=3.3.3"></script>
+  <script src="data/story_romance.js?v=3.3.3"></script>
+  <script src="data/i18n_en.js?v=3.3.3"></script>
+  <script src="data/mechanics_db.js?v=3.3.3"></script>
+  <script src="data/workbench_core.js?v=3.3.3"></script>
+  <script src="data/version.js?v=3.3.3"></script>
+  <script src="data/demo_snapshot.js?v=3.3.3"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -65,7 +65,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="vendor/workbench.css?v=3.3.2" />
+  <link rel="stylesheet" href="vendor/workbench.css?v=3.3.3" />
 </head>
 <body translate="no" class="notranslate">
 <div id="app" v-cloak translate="no" class="notranslate"></div>
@@ -1114,7 +1114,7 @@
             <n-tag size="tiny" type="warning" :bordered="false" round class="tabular">{{ mapRemainingCount }}</n-tag>
           </n-space>
         </template>
-        <div :style="isMobile ? 'height: min(74dvh, 620px); min-height: 440px;' : 'height: min(76vh, 780px); min-height: 540px;'">
+        <div :style="isMobile ? 'height: min(74dvh, 620px); min-height: 440px;' : 'height: clamp(480px, calc(100vh - 235px), 780px); min-height: 480px;'">
           <bg3-map-board
             :maps="spoilerMapsMeta"
             :pins="mapAllPins"
@@ -1370,7 +1370,7 @@
                 <n-tag size="tiny" :type="msPermaStats.done === msPermaStats.total ? 'success' : 'warning'" :bordered="false">{{ t('msKpiPermaBadge', '全周目核心') }}</n-tag>
               </div>
               <div class="ach-kpi-val">{{ msPermaStats.done }} / {{ msPermaStats.total }}</div>
-              <div class="ach-kpi-sub">{{ t('msKpiPermaSub', '全周目 10 项永久属性与被动') }}</div>
+              <div class="ach-kpi-sub">{{ t('msKpiPermaSub', '全周目 12 项永久属性与被动') }}</div>
             </div>
 
             <div
@@ -2058,10 +2058,10 @@
 
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px;">
               <n-select v-model:value="invOwner" :options="invOwnerOptions" size="small" class="inv-owner-sel" />
-              <n-select v-model:value="invSlotFilter" :options="slotFilterOptions" size="small" style="width:140px;max-width:100%;" />
-              <n-select v-model:value="invTagFilter" :options="tagFilterOptions" size="small" style="width:165px;max-width:100%;" />
+              <n-select v-model:value="invSlotFilter" :options="slotFilterOptions" size="small" style="width:136px;max-width:100%;" />
+              <n-select v-model:value="invTagFilter" :options="tagFilterOptions" size="small" style="width:155px;max-width:100%;" />
               <n-input v-model:value="invSearch" size="small" clearable :placeholder="t('invSearchCleanPlaceholder', '搜物品名 / 流派 / 持有者...')" class="inv-search-in" />
-              <label class="ui-chk">
+              <label class="ui-chk" style="white-space:nowrap;">
                 <input type="checkbox" v-model="invCoreOnly" />
                 <span>{{ t('invViewCoreOnly', '仅看核心装备') }}</span>
               </label>
@@ -2323,8 +2323,8 @@
           <div v-for="{ member, mIdx } in visibleLoadoutEntries" :key="mIdx">
             <n-card size="small" style="height:100%;background:var(--bg-card);">
               <template #header>
-                <div class="bd-member-hd" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                  <n-input :value="LMemberName(member.name)" size="small" class="bd-member-name-inp" style="width:118px;font-weight:700;" @update:value="val => { member.name = val; persistLoadout(); }" />
+                <div class="bd-member-hd">
+                  <n-input :value="LMemberName(member.name)" size="small" class="bd-member-name-inp" @update:value="val => { member.name = val; persistLoadout(); }" />
                   <n-select
                     :value="member.buildId || null"
                     :options="buildSelectOptions"
@@ -2333,29 +2333,30 @@
                     clearable
                     size="small"
                     :placeholder="t('bdBuildPlaceholder', '选择模板或自定义构筑 ({n}套)...', { n: (buildsDb.builds || []).length })"
-                    style="flex:1;min-width:155px;"
                     @update:value="val => selectMemberBuild(mIdx, val)"
                   />
-                  <n-button
-                    size="tiny"
-                    :type="(bdCustomModal.open && bdCustomModal.mIdx === mIdx) || !!member.custom ? 'warning' : 'default'"
-                    secondary
-                    @click="openMemberCustomModal(mIdx)"
-                  >
-                    <template #icon><l-icon name="SlidersHorizontal" :size="12" /></template>
-                    {{ t('bdCustomizeBtn', '改加点/专长') }}
-                  </n-button>
-                  <n-button
-                    v-if="getBuildById(member.buildId) || member.buildId === '__custom__'"
-                    size="tiny"
-                    type="primary"
-                    secondary
-                    :title="getBuildById(member.buildId) ? t('bdOnePagerTip', '查看 1–12 级升级时间轴、法表、实战循环与四幕装备矩阵') : ''"
-                    @click="getBuildById(member.buildId) ? openBdGuideModal(mIdx) : openPosterStudio('single', mIdx, '__custom__')"
-                  >
-                    <template #icon><l-icon name="LayoutList" :size="12" /></template>
-                    {{ getBuildById(member.buildId) ? t('bdOnePagerBtn', '升级与配装攻略') : t('bdExportMemoSingle', '导出备忘图') }}
-                  </n-button>
+                  <div class="bd-member-hd-actions">
+                    <n-button
+                      size="tiny"
+                      :type="(bdCustomModal.open && bdCustomModal.mIdx === mIdx) || !!member.custom ? 'warning' : 'default'"
+                      secondary
+                      @click="openMemberCustomModal(mIdx)"
+                    >
+                      <template #icon><l-icon name="SlidersHorizontal" :size="12" /></template>
+                      {{ t('bdCustomizeBtn', '改加点/专长') }}
+                    </n-button>
+                    <n-button
+                      v-if="getBuildById(member.buildId) || member.buildId === '__custom__'"
+                      size="tiny"
+                      type="primary"
+                      secondary
+                      :title="getBuildById(member.buildId) ? t('bdOnePagerTip', '查看 1–12 级升级时间轴、法表、实战循环与四幕装备矩阵') : ''"
+                      @click="getBuildById(member.buildId) ? openBdGuideModal(mIdx) : openPosterStudio('single', mIdx, '__custom__')"
+                    >
+                      <template #icon><l-icon name="LayoutList" :size="12" /></template>
+                      {{ getBuildById(member.buildId) ? t('bdOnePagerBtn', '升级与配装攻略') : t('bdExportMemoSingle', '导出备忘图') }}
+                    </n-button>
+                  </div>
                 </div>
               </template>
 
@@ -2684,7 +2685,7 @@
                       :title="t('bdMirrorMinorChaTip', '贵族记忆：第一轮献祭可额外刷永久 +1 魅力（上限24）')"
                       :style="permaPlan.mirrorMinorCha[idx] ? 'background:rgba(212,167,84,0.28);border-color:rgba(212,167,84,0.75);color:var(--tx-gold-hi);' : 'opacity:0.5;'"
                       @click="togglePermaMirrorMinorCha(idx)"
-                    >+1魅</button>
+                    >{{ t('bdMirrorMinorChaBtn', '+1魅') }}</button>
                   </div>
                 </div>
                 <div v-else-if="pa.id === 'boooal_benediction'" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">
@@ -4273,7 +4274,7 @@
             <span v-else-if="detailModalItem.isNonUnique" style="font-size:11.5px;color:var(--tx-muted);">{{ t('detailNoMapNote', '通用/法术装备仅收录于 BD 配装器（无地图唯一标点）') }}</span>
           </div>
           <n-space :size="8">
-            <n-button v-if="!detailModalItem.isNonUnique && !detailModalItem._isSaveFallback" size="small" secondary @click="jumpFromDetailToCatalog">{{ t('itemDetailOpenCatalog', '去图鉴查看 ↗') }}</n-button>
+            <n-button v-if="activeTab !== 'catalog' && !detailModalItem.isNonUnique && !detailModalItem._isSaveFallback" size="small" secondary @click="jumpFromDetailToCatalog">{{ t('itemDetailOpenCatalog', '去图鉴查看 ↗') }}</n-button>
             <n-button size="small" type="primary" @click="itemDetailModal.open = false">{{ t('itemDetailClose', '关闭') }}</n-button>
           </n-space>
         </div>
@@ -5243,6 +5244,7 @@
       @pointerup="onPointerUp"
       @pointercancel="onPointerUp"
       @lostpointercapture="onPointerUp"
+      @click="onEmptyMapClick"
       @touchstart="onTouchStart"
       @touchmove.prevent="onTouchMove"
       @touchend="onTouchEnd"
@@ -5604,8 +5606,24 @@
     if (en) return en;
     return (I18N_EN.enums?.permaStatusEn && I18N_EN.enums.permaStatusEn[zh]) || zh || "";
   }
+  const FALLBACK_INTERNAL_ITEM_NAMES = {
+    UNI_Karlach_Gloves: { zh: "卡菈克营地手套", en: "Karlach's Camp Gloves" },
+    UNI_Karlach_StarterArmor: { zh: "卡菈克初始营地服", en: "Karlach's Camp Clothes" },
+    UNI_Karlach_Pants: { zh: "卡菈克营地长裤", en: "Karlach's Camp Trousers" },
+    UNI_Karlach_Shoes: { zh: "卡菈克营地靴", en: "Karlach's Camp Boots" },
+    UNI_GaleRobe: { zh: "盖尔初始长袍", en: "Gale's Robe" },
+    UNI_ShadowheartCirclet: { zh: "影心头环", en: "Shadowheart's Circlet" },
+    UNI_Shadowheart_StarterArmor: { zh: "影心初始营地服", en: "Shadowheart's Camp Clothes" },
+    UNI_Astarion_StarterArmor: { zh: "阿斯代伦初始营地服", en: "Astarion's Camp Clothes" },
+    UNI_Laezel_StarterArmor: { zh: "莱埃泽尔初始营地服", en: "Lae'zel's Camp Clothes" },
+    UNI_Wyll_StarterArmor: { zh: "威尔初始营地服", en: "Wyll's Camp Clothes" }
+  };
   function LItemName(it) {
     if (!it) return "";
+    const fb = FALLBACK_INTERNAL_ITEM_NAMES[it.stats || it.id || ""];
+    if (fb && (!it.zh || it.zh === it.stats || !it.en || it.en === it.stats)) {
+      return isEn() ? fb.en : fb.zh;
+    }
     if (isEn()) return it.en || it.name || it.zh || it.id || "";
     return it.zh || it.name || it.en || it.id || "";
   }
@@ -5659,7 +5677,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "3.3.2";
+  const APP_FALLBACK_VERSION = "3.3.3";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -5831,7 +5849,7 @@
   }
 
   const ICON_PX = 46;
-  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.3.2" };
+  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.3.3" };
   function getIconStyleGlobal(it, sizePx = ICON_PX) {
     if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
     const cols = SPRITE_META.cols || 24;
@@ -5840,7 +5858,7 @@
     const r = it.spr[1] || 0;
     const px = sizePx || ICON_PX;
     return {
-      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.3.2'}")`,
+      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.3.3'}")`,
       backgroundSize: `${cols * px}px ${rows * px}px`,
       backgroundPosition: `${-c * px}px ${-r * px}px`
     };
@@ -6375,6 +6393,11 @@
         view.y = dragState.vy + dy;
       }
 
+      function onEmptyMapClick() {
+        if (Date.now() < suppressClickUntil) return;
+        if (selectedCluster.value) selectedCluster.value = null;
+      }
+
       function onPointerUp(e) {
         if (e.pointerType === "touch") return;
         const st = stageRef.value;
@@ -6519,7 +6542,7 @@
         equipCats: MAP_CAT_EQUIP, matCats: MAP_CAT_MAT,
         mapTodoCounts, currentMapAllCount, currentMapDoneCount, currentMapTodoCount, catCounts,
         visibleClusters, selectedCluster, adHocPin, partyInActiveMap, globalSearchHits,
-        onImgLoad, zoomBy, fitMap, onWheel, onTouchStart, onTouchMove, onTouchEnd, onPointerDown, onPointerMove, onPointerUp,
+        onImgLoad, zoomBy, fitMap, onWheel, onTouchStart, onTouchMove, onTouchEnd, onPointerDown, onPointerMove, onPointerUp, onEmptyMapClick,
         selectAct, switchMap, setAllCats, selectCluster, onPinClick, onAdHocPinClick, focusPin
       };
     }
@@ -12869,7 +12892,7 @@
             const img = new Image();
             img.onload = () => resolve(img);
             img.onerror = () => resolve(null);
-            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.3.2";
+            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.3.3";
           });
         }
         return _spriteImgPromise;

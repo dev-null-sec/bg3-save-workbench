@@ -1,22 +1,34 @@
 {
-    "version":  "3.3.2",
-    "tag":  "v3.3.2",
+    "version":  "3.3.3",
+    "tag":  "v3.3.3",
     "releasedAt":  "2026-12-16",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "修复英文界面「机制速查」中文残留",
-    "titleEn":  "Fix Chinese Text Leaks in English Mechanics Compendium",
+    "title":  "导航与多端排版优化、浅色模式对比度提升及细节修复",
+    "titleEn":  "Navigation Layout Polish, Light Contrast Boost \u0026 Build/Map Fixes",
     "highlights":  [
-                       "清理英文版「机制速查」弹窗的中文残留：切换至 English 界面后，词条副标题、控制与元素状态对照表、俗称别名及 18 条常见装备出处已全部改为纯英文显示，5 个分栏与搜索结果均不再混出中文。",
-                       "中文界面保留原有的双语词条对照与别名提示不变。"
+                       "优化手机端与桌面导航排版：手机竖屏下 9 项页签改回单行横向滑动，首屏可直接显示存档时间、进度与队伍状态；精简英文页签标题并微调大屏间距，消除英文模式下「Achievements」孤立换行的问题。",
+                       "改进 BD 配装台展示与多语言细节：流派选择下拉框独立占用整行宽度，完整显示常见流派全称；补全失落之镜联动按钮英文「+1 CHA」及动态专长等级「Lv4/Lv6」显示，修正「永久增益」概览副标题为 12 项。",
+                       "提升浅色模式可读性与弹窗遮罩：加深浅色主题下的金色文字、徽章边框及稀有度配色对比度，锁定浅色弹窗纯白不透明底色，修复背景透字问题。",
+                       "改善互动地图与背包细节：地图高度按桌面视口自适应并支持点击空白区域收起标点浮窗；为卡菈克、盖尔、影心等同伴初始营地装补全中英文名称映射，并在图鉴页内查看详情时隐藏多余的跳转按钮。"
                    ],
     "highlightsEn":  [
-                         "Removed remaining Chinese text across all 5 tabs and search in the English BG3 Mechanics \u0026 Status Compendium modal, including term subtitles, status comparison tables, alias notes, and all 18 Common gear examples.",
-                         "The Chinese interface keeps its existing bilingual term hints unchanged."
+                         "Improved mobile and desktop navigation layout: restored single-row horizontal swipe navigation on mobile so save summary details appear cleanly above the fold, and tightened English tab labels so all 9 tabs stay on one line at 1280px–1440px.",
+                         "Upgraded Build Planner card layout and localization: gave the build template selector full card width to prevent premature truncation, fixed the leftover \"+1魅\" (+1 CHA) and \"Lv\" feat level text in English mode, and updated the Permanent Buffs overview subtitle from 10 to 12.",
+                         "Boosted Light Theme contrast and modal opacity: deepened gold, badge, and rarity text contrast on light surfaces and enforced solid opaque modal backgrounds.",
+                         "Polished Interactive Map and Inventory ergonomics: adapted desktop map height to shorter laptop screens, enabled clicking empty map space to dismiss popovers, localized companion camp outfit IDs (such as Karlach\u0027s Camp Gloves), and hid the redundant \"Open in Catalog\" button inside Catalog item modals."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.3.2",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.3.2/bg3-save-workbench-v3.3.2-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.3.3",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.3.3/bg3-save-workbench-v3.3.3-win.zip",
     "history":  [
+                    {
+                        "version":  "3.3.3",
+                        "date":  "2026-12-16",
+                        "title":  "导航与多端排版优化、浅色模式对比度提升及细节修复",
+                        "titleEn":  "Navigation Layout Polish, Light Contrast Boost \u0026 Build/Map Fixes",
+                        "summary":  "优化手机端单行导航与英文桌面单行对齐，改进 BD 卡片全宽选装与浅色对比度，修复英文残留及地图弹窗细节。",
+                        "summaryEn":  "Improved mobile/EN single-row nav, full-width Build Planner dropdowns, Light Theme contrast \u0026 modal opacity, and Map/Inventory polish."
+                    },
                     {
                         "version":  "3.3.2",
                         "date":  "2026-12-16",
@@ -597,18 +609,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  908013,
-                      "sha256":  "0839070c7d194165ce82052a1bc2ebdb6717f85c69fc148464e6aecce63ebeed"
+                      "size":  909424,
+                      "sha256":  "53b45ce15a84d9211cfd3e5af910decb1bb5572918d7303f6d2a2d46514e3ef4"
                   },
                   {
                       "path":  "README.md",
-                      "size":  12930,
-                      "sha256":  "1fa167788658c1377fc4967312da1d2d1e08184092ea595271f838ffcc7d4088"
+                      "size":  12887,
+                      "sha256":  "f080f6b68c81c05c5ca495dc8e1bb8b69f59a99801a931a702cb65f4f34086c5"
                   },
                   {
                       "path":  "README.en.md",
-                      "size":  11837,
-                      "sha256":  "6e37491d15e08cfe283ced4f908131fab48da99c3e67899606798fcb5b4047fb"
+                      "size":  11794,
+                      "sha256":  "5a56e395f538e35e9a26cba9a2ee42ba16b6c12ad9f47784a719b87b10980776"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -687,13 +699,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  893309,
-                      "sha256":  "bc516c4be6cfaebe1003d2d7bb2b59ce79658614fd8d22f08508d764d7251aa8"
+                      "size":  893298,
+                      "sha256":  "0555d3e251022044ecd84c0656c4696e19b2ef76a5b6a0e212bef9279837cf67"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  893283,
-                      "sha256":  "c5642271ea8974b396b0b3d4fdac2e3621b84aaf06ced9ebfe036ce0f7104ff7"
+                      "size":  893272,
+                      "sha256":  "7b9d03a7b0ac28ede271dfa1ef32350f8d2a076cc83cbdfef6d89dc7c8ad2979"
                   },
                   {
                       "path":  "data/item_catalog.json",
@@ -742,13 +754,13 @@
                   },
                   {
                       "path":  "data/workbench_core.js",
-                      "size":  54305,
-                      "sha256":  "614c69b3f6496841549f10edd597880b657935d219d3dfcfaef27ed41b2fb0f1"
+                      "size":  54365,
+                      "sha256":  "64b542f6302d9d57562c79326eb054f05b4caf85e37b300ec734d06cdfd950b0"
                   },
                   {
                       "path":  "vendor/workbench.css",
-                      "size":  139282,
-                      "sha256":  "c0dd84ecdcb4a0dd096e8f2debfefe41a33b03959ec340a2832ee68c93dcfd63"
+                      "size":  140450,
+                      "sha256":  "704a968cd0aae91b8aafe4c6473c205636c4b0ada011a781dc8d3bcd371102c7"
                   },
                   {
                       "path":  "data/maps/bgo_ansur.jpg",

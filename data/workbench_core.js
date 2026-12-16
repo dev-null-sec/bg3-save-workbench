@@ -639,7 +639,7 @@
             ? saveFeats.filter(sf => sf.adds && Number(sf.adds[k]) > 0)
             : [];
           if (wastedFeats.length > 0 && natTruthExp <= lockInfo.value) {
-            const featNames = wastedFeats.map(sf => `${sf.level}级 ${isEn ? (sf.en || sf.zh || sf.key) : (sf.zh || sf.en || sf.key)}(${lbl}+${sf.adds[k]})`).join(" / ");
+            const featNames = wastedFeats.map(sf => `${isEn ? `Lv${sf.level}` : `${sf.level}级`} ${isEn ? (sf.en || sf.zh || sf.key) : (sf.zh || sf.en || sf.key)}(${lbl}+${sf.adds[k]})`).join(" / ");
             const msg = isEn
               ? `${lockLabel} locks ${lbl} at ${lockInfo.value}, overriding feat ${featNames} (respec to CON/DEX or utility feat)`
               : `${lockLabel}已将${lbl}固定为 ${lockInfo.value}，「${featNames}」所加点数被覆盖，建议洗点改投体/敏或换功能专长`;
@@ -747,7 +747,7 @@
             return !((zh && featsStrLower.includes(zh)) || (en && featsStrLower.includes(en)));
           });
           const pickedAlt = customAltFeats.length > 0 ? customAltFeats : altFeats;
-          const altNames = pickedAlt.map(sf => `${sf.level}级 ${isEn ? (sf.en || sf.zh || sf.key) : (sf.zh || sf.en || sf.key)}`);
+          const altNames = pickedAlt.map(sf => `${isEn ? `Lv${sf.level}` : `${sf.level}级`} ${isEn ? (sf.en || sf.zh || sf.key) : (sf.zh || sf.en || sf.key)}`);
           const altParen = altNames.length ? `（${altNames.join(" / ")}）` : "";
           const altParenEn = altNames.length ? ` (${altNames.join(" / ")})` : "";
           hint = (baseActual !== null && baseActual !== planStart)
