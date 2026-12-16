@@ -609,28 +609,28 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  909424,
-                      "sha256":  "53b45ce15a84d9211cfd3e5af910decb1bb5572918d7303f6d2a2d46514e3ef4"
+                      "size":  928250,
+                      "sha256":  "0d8b7b09ea961fc871c771ed5449e50faabc29fda0a324639ee5914b2aa2d484"
                   },
                   {
                       "path":  "README.md",
                       "size":  12887,
-                      "sha256":  "f080f6b68c81c05c5ca495dc8e1bb8b69f59a99801a931a702cb65f4f34086c5"
+                      "sha256":  "036975ba42833f552dccceb67968863607047b7b274d8a1b08f58bff05bf5893"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  11794,
-                      "sha256":  "5a56e395f538e35e9a26cba9a2ee42ba16b6c12ad9f47784a719b87b10980776"
+                      "sha256":  "6aa50b64fbbb096e386527c82e1b1a83893f40c2dc3d9041bfda723960e13ade"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
-                      "size":  160256,
-                      "sha256":  "00dce67c9b67c53ea208f6086d62ffbdf3d8d4074693494b5f2d06234653d830"
+                      "size":  171008,
+                      "sha256":  "7424a1179cadeefb4eb7074a240998c9e3b2f2a8218e79b72d0e5b3b2ba22e6a"
                   },
                   {
                       "path":  "bin/Bg3SaveTool.dll",
                       "size":  10752,
-                      "sha256":  "315c6199102a2136cc18411110c64094f7bfc4970c39c9540a2121a0364fa63e"
+                      "sha256":  "e18bb17dcb21d78b0e26e45d37b3c9a74bd94d8743c5bc8be71c6cfd447e34d7"
                   },
                   {
                       "path":  "bin/Bg3SaveTool.deps.json",
@@ -644,38 +644,38 @@
                   },
                   {
                       "path":  "bin/parse_save.ps1",
-                      "size":  7694,
-                      "sha256":  "f4bf1e1a6dfa852c2d4f5ce541861fb8e137b670389355c38f75085bac07e743"
+                      "size":  8067,
+                      "sha256":  "2d02a43b6e6aca523533ffb152295d5bf51f29a3a14e4aeef6718537f34cb713"
                   },
                   {
                       "path":  "bin/server.ps1",
-                      "size":  62107,
-                      "sha256":  "b111c7c9a259fe8b5d27b9558a9ae257554612b7edd613340e802ca09bf5a8f5"
+                      "size":  73361,
+                      "sha256":  "641da0b41e981f3d1a72ca7200d46c7d107a8dde3f16fbeaaaf58b8bc8ef7d9a"
                   },
                   {
                       "path":  "data/achievements.js",
-                      "size":  93306,
-                      "sha256":  "b2f4b681f4ffc2ec06bee95614142bfe9c30258610498a20bf94aa1c76ca8281"
+                      "size":  95002,
+                      "sha256":  "7f2ab1e28466525b99402f5af5f7cd477402abc7885911a2b7117045b8a45444"
                   },
                   {
                       "path":  "data/achievements.json",
-                      "size":  93275,
-                      "sha256":  "6120c83a5f40cfa251bb56ab4c3d7628ee3eeb734f5e5d30c741bd7b8533796a"
+                      "size":  94971,
+                      "sha256":  "13a948263980b78caa69869512483bbc495dc73b35212e91b2b1159ad89fcb45"
                   },
                   {
                       "path":  "data/builds_db.js",
-                      "size":  399246,
-                      "sha256":  "be5b5293fb72643669b532bd122b298093e2fe46e60eab3a6cebd3156b710371"
+                      "size":  399612,
+                      "sha256":  "0c04b5fdf39c348f088288e84af7a3e74ef103c955bcd709f474543b8ce535e4"
                   },
                   {
                       "path":  "data/builds_db.json",
-                      "size":  399218,
-                      "sha256":  "83d5020b103d537cffae308d0ad839cd39900b9544656139b5aab6cafae514e1"
+                      "size":  399584,
+                      "sha256":  "5917a90fcb3ed47cab180737d3774f0a41eb04c80d317cb16920959670633262"
                   },
                   {
                       "path":  "data/catalog.js",
-                      "size":  457444,
-                      "sha256":  "7d14207a57565ab9e76ffd3bf6eefe54881b42c2727d39370c3ea97d41bf0593"
+                      "size":  457414,
+                      "sha256":  "7ca9a8c666c38e420521bf784cb248ea68ca9b54e94a0780511bdb0d789df934"
                   },
                   {
                       "path":  "data/demo_snapshot.js",
@@ -689,28 +689,28 @@
                   },
                   {
                       "path":  "data/guide_checklist.js",
-                      "size":  191625,
-                      "sha256":  "78ed331602558c62af3c158446e46c1bdc695fd95d1e25e60bfea2d832167bf7"
+                      "size":  191905,
+                      "sha256":  "c40b85d354a00739a3aad6bc885f184b92d1c721701bfdef7d437ff133bd65bc"
                   },
                   {
                       "path":  "data/guide_checklist.json",
-                      "size":  191591,
-                      "sha256":  "4b432403431676edeb6efdc3cb61863340de637508877a142835fa5117adeb9c"
+                      "size":  191871,
+                      "sha256":  "d0674917b5eb5522a47d5796c0068df354e857740c49b2ea033ec023df8e8789"
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  893298,
-                      "sha256":  "0555d3e251022044ecd84c0656c4696e19b2ef76a5b6a0e212bef9279837cf67"
+                      "size":  895333,
+                      "sha256":  "efc1f1f9270f0b6c3ab91a0aae371f3e720551e562ba001a1051997734f337b8"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  893272,
-                      "sha256":  "7b9d03a7b0ac28ede271dfa1ef32350f8d2a076cc83cbdfef6d89dc7c8ad2979"
+                      "size":  895307,
+                      "sha256":  "c7f6895600622ec766343152beb9fc12333b2f68ba8adb1c76a9a167e85906b2"
                   },
                   {
                       "path":  "data/item_catalog.json",
-                      "size":  457418,
-                      "sha256":  "af330f7aea5be09ddd469d373495a689cfa2ae2857b2fcc858cca49abb9ca600"
+                      "size":  457388,
+                      "sha256":  "8bab66d8b70ba2d236111dcfcadc3c203c2c291b4077d5b9b1390ccba6d611e9"
                   },
                   {
                       "path":  "data/items_sprite.jpg",
@@ -734,33 +734,33 @@
                   },
                   {
                       "path":  "data/quest_guides.js",
-                      "size":  151527,
-                      "sha256":  "b9fa99820f2d1f41d989a43600203b28551f54ff6843048f4a9db8030a779447"
+                      "size":  151346,
+                      "sha256":  "9dd32bb3c63056125b8a5fe68a5322978cdd56341ac7de4c8b7be6d90382792f"
                   },
                   {
                       "path":  "data/quest_guides.json",
-                      "size":  151496,
-                      "sha256":  "9d8999aa4cc24f9feecdb4931b5f2efb009a4555e69c6eeac4df0e1dce2c62d2"
+                      "size":  151315,
+                      "sha256":  "212406d2a9c360f5d9613587134c2f6306fd4892c1076d45dcc7e31f1350c919"
                   },
                   {
                       "path":  "data/story_romance.js",
-                      "size":  46183,
-                      "sha256":  "ddc8ec8992f2426a6f9f26a3b0a5ea1fe5740e33d6f39641f3b2e309ff93fcbb"
+                      "size":  46225,
+                      "sha256":  "5011c6e0100b357ee8484ccf1c03de2998fb84ec0aa49123c6f07b20e5895851"
                   },
                   {
                       "path":  "data/story_romance.json",
-                      "size":  46151,
-                      "sha256":  "ca767b06b47abd47a55b4867d8d2ac380b0af2baef56270abeb184889970b673"
+                      "size":  46193,
+                      "sha256":  "8aa9d9023706c6e0f65757f31c8073e55f2eea35e136fa4cd4b97517360b2101"
                   },
                   {
                       "path":  "data/workbench_core.js",
-                      "size":  54365,
-                      "sha256":  "64b542f6302d9d57562c79326eb054f05b4caf85e37b300ec734d06cdfd950b0"
+                      "size":  57031,
+                      "sha256":  "3e7b5365556220cb4c846f68f5d1b4b69ba658e787e8b3c1867be655c2f47a4d"
                   },
                   {
                       "path":  "vendor/workbench.css",
-                      "size":  140450,
-                      "sha256":  "704a968cd0aae91b8aafe4c6473c205636c4b0ada011a781dc8d3bcd371102c7"
+                      "size":  140448,
+                      "sha256":  "16964bb4bafb7afdd775a66fd5a301d69dedd5b8a427f056c20769f63cae4344"
                   },
                   {
                       "path":  "data/maps/bgo_ansur.jpg",
@@ -1349,8 +1349,8 @@
                   },
                   {
                       "path":  "wasm/worker.js",
-                      "size":  4284,
-                      "sha256":  "f149d6bb32540d8c9661dacd62d4eb1b5b4c9787e3a19541e8bac6254ebcafae"
+                      "size":  4650,
+                      "sha256":  "ce1d42dcd3c9589a2e91dddfca9e1263bc81d7fa03d5e1edcae347e982085802"
                   }
               ]
 }
