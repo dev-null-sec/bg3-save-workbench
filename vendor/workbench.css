@@ -3131,12 +3131,16 @@ html.theme-light .wb-float-return-close:hover {
 }
 @media (max-width: 768px) {
   .wb-nav-bar {
-    padding: 4px 5px;
-    gap: 4px;
-    margin-bottom: 8px;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding: 6px;
+    gap: 5px;
+    margin-bottom: 10px;
   }
   .wb-nav-item {
-    padding: 5px 9px;
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 5px 8px;
     font-size: 12px;
   }
   .wb-float-return {

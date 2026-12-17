@@ -1,26 +1,32 @@
 {
-    "version":  "3.3.4",
-    "tag":  "v3.3.4",
-    "releasedAt":  "2026-12-16",
+    "version":  "3.3.5",
+    "tag":  "v3.3.5",
+    "releasedAt":  "2026-12-17",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "存档判定纠偏、BD 算点与防剧透修复及本地更新加固",
-    "titleEn":  "Save Detection Accuracy, Build Planner Math, Spoiler Cap \u0026 Updater Reliability Fixes",
+    "title":  "修复「全部任务」全周目展示与手机端导航栏排版",
+    "titleEn":  "Unified Full-Run All Quests View \u0026 Restored Mobile Multi-Row Navigation",
     "highlights":  [
-                       "存档查漏、成就与剧情判定纠偏：修正「放了她！」、死灵典籍、巴克斯救援、卡菈克二修、小趴铲永久习得、洛维塔之爱血线（30% 以下）及精炼地狱铁剔除计数；旅人箱与营地装备按当前关卡隔离并区分联机同名角色，同时补齐营地同伴永久增益与长休队列条件。",
-                       "BD 算点与流派数据校正：修复中文前置半专长识别、纯法系多兼职误报“延迟多打”及带召唤物时永久增益串位；兼容 Mod 与通用装在切幕/导入时保留，修正 10 套预设 BD 规则笔误与 3 套 BD“盾牌 +2”虚构条目（改回游戏实装“盾牌 +1”），并同步更新内置示例存档数据。",
-                       "互动地图、防剧透与日常体验修复：修复「永久增益」全部展开/收起按钮报错、地图初次打开偏移与拆簇错位，以及副词条改备注覆写主地区的问题；图鉴地区筛选、关键材料抽屉与跨页跳转全面接入防剧透上限，并补齐离线环境海报矢量导出兼容。",
-                       "网页端同步编译与本地更新加固：同步重编网页版离线解析核心，使在线网页端完整具备本次全部存档修复；本地版兼容带方括号的存档目录名，在线更新新增覆写前自动备份与失败逆序回滚。"
+                       "修复「全部任务」展示范围与计数歧义：在任务页点选「全部任务」时，现统一汇总展示本档已记录任务与尚未触发的全部全周目任务攻略（关闭防剧透时共 158 条，含第三幕 51 条），并在计数卡片明确标出「本档已记录 / 未触发」分布。",
+                       "补充幕次切换与状态展示细节：将「未触发高价值支线」卡片标签明确为「本幕未触发支线」；在「进行中 / 已完成 / 紧迫」分类下筛选第三幕等未推进章节导致列表为空时，直接提示攻略库已收录数量并提供一键切到「全部任务」按钮，同时优化尚未触发与未亮起任务的触发位置及状态标签显示。",
+                       "恢复手机端导航栏全显排版：修复 `768px` 以下手机竖屏顶部主导航只露出前两项、其余页签被裁到右侧的问题，恢复为多行自适应折行铺满，9 项功能板块一屏即可直达且不横向溢出。"
                    ],
     "highlightsEn":  [
-                         "More Accurate Save, Achievement \u0026 Camp Queue Audits: Fixed detection for She Cannot Be Caged, Necromancy of Thay, Barcus rescues, Karlach upgrades, permanent Shovel learning, Loviatar\u0027s Love (\u003c30% HP), and Enriched Infernal Iron exclusion; scoped camp chests/gear to the current level with GUID disambiguation for co-op/hirelings, and included camp companions in permanent bonus checks.",
-                         "Build Planner Math \u0026 Preset Fixes: Fixed Chinese prefix half-feat parsing, false delayed-Extra-Attack warnings on pure casters, and permanent-bonus index shifts when summons are in the party; preserved modded/generic gear across stage switches and replaced the non-existent \"Shield +2\" fallback in 3 Act 3 builds with \"Shield +1\", alongside 10 preset rule corrections and an updated built-in demo snapshot.",
-                         "Interactive Map, Spoiler Shield \u0026 UI Fixes: Fixed the Permanent Buffs expand/collapse error, initial map centering/cluster drift, and secondary-entry notes overwriting primary regions; enforced the Spoiler Shield ceiling across region filters, material drawers, and cross-tab map jumps, with clean vector fallback when exporting posters under file://.",
-                         "Web Parser Sync \u0026 Safer Local Updates: Rebuilt the browser-side save parser so the online web app matches desktop accuracy; added full support for save folders containing brackets (e.g. [Honour]) plus automatic pre-overwrite backup and reverse rollback during in-app updates."
+                         "Unified \"All Quests\" View \u0026 Count Breakdown: Selecting \"All Quests\" now displays both save-logged quests and untriggered full-run guides together (all 158 playable quests including 51 in Act 3 when Spoiler-Safe is off), with a clear \"Logged · Todo\" breakdown on the summary card.",
+                         "Clearer Quest Filters \u0026 Status Badges: Clarified the side-quest radar card as \"Untriggered (This Act)\", added a one-click prompt to jump to \"All Quests\" when filtering for later-act quests under Active/Completed returns empty, and showed clear status badges and trigger locations for untriggered or unlogged quests.",
+                         "Restored Multi-Row Mobile Navigation: Fixed portrait mobile navigation cutting off tabs to the right edge so all 9 primary module pills wrap cleanly across rows without horizontal overflow."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.3.4",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.3.4/bg3-save-workbench-v3.3.4-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.3.5",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.3.5/bg3-save-workbench-v3.3.5-win.zip",
     "history":  [
+                    {
+                        "version":  "3.3.5",
+                        "date":  "2026-12-17",
+                        "title":  "修复「全部任务」全周目展示与手机端导航栏排版",
+                        "titleEn":  "Unified Full-Run All Quests View \u0026 Restored Mobile Multi-Row Navigation",
+                        "summary":  "「全部任务」统一展示本档与未触发全周目 158 条任务及分布，补齐跨幕提示与手机端导航栏多行折行。",
+                        "summaryEn":  "Unified All Quests to include all 158 full-run quests with Logged/Todo breakdown, cross-act guidance, and restored mobile multi-row navigation."
+                    },
                     {
                         "version":  "3.3.4",
                         "date":  "2026-12-16",
@@ -617,18 +623,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  928250,
-                      "sha256":  "3d5c39e5fc8c485e1610a76905c77465c27ad8613060678f42ea8fcb8d304a41"
+                      "size":  932592,
+                      "sha256":  "002672b1dc0715b50956a1cc3f28087847d1f3fac217e2ce50788e980d09c128"
                   },
                   {
                       "path":  "README.md",
                       "size":  12887,
-                      "sha256":  "9f531cff5bec2bfc01deaf2cf99da9babc889750718a45a9ac313a41c57b9a07"
+                      "sha256":  "30c5b14de51ac7c9e9e7d3462ec1794524fc879fa2b1baf7b59533be4e9eaf84"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  11794,
-                      "sha256":  "945f7d7a98105d88768d3d0669b505b7e3b5d19ed5d591cd534b98b1208bc900"
+                      "sha256":  "d5a4b649d284a4f14a718e88c720d146ad37f2318456cea9422cb4c34f3cb86f"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -707,13 +713,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  895127,
-                      "sha256":  "24a74184cc1d05379f8af3ceb8ad8f28c9251c24e8f98df8968668132324748a"
+                      "size":  895546,
+                      "sha256":  "a06b37d327b679114c3ed055c1323cd634ddb599acd16329e12fc6421c3cdbba"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  895101,
-                      "sha256":  "433ae66979a8e755a0ac594b5c77bcc46bf6633f56cbdae73ce248255484cfc4"
+                      "size":  895520,
+                      "sha256":  "4b9981496b9e9fe8849d4fe59d560ac7a2af74d81bcd2e0413bef834f462f982"
                   },
                   {
                       "path":  "data/item_catalog.json",
@@ -767,8 +773,8 @@
                   },
                   {
                       "path":  "vendor/workbench.css",
-                      "size":  140448,
-                      "sha256":  "16964bb4bafb7afdd775a66fd5a301d69dedd5b8a427f056c20769f63cae4344"
+                      "size":  140540,
+                      "sha256":  "562d0957b01916ee434f11fc98ccb77f9ebd5aa84fa349781db6c0f405266f7f"
                   },
                   {
                       "path":  "data/maps/bgo_ansur.jpg",

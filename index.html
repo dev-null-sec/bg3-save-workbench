@@ -39,18 +39,18 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=3.3.4"></script>
-  <script src="data/guide_checklist.js?v=3.3.4"></script>
-  <script src="data/builds_db.js?v=3.3.4"></script>
-  <script src="data/quest_guides.js?v=3.3.4"></script>
-  <script src="data/achievements.js?v=3.3.4"></script>
-  <script src="data/maps_meta.js?v=3.3.4"></script>
-  <script src="data/story_romance.js?v=3.3.4"></script>
-  <script src="data/i18n_en.js?v=3.3.4"></script>
-  <script src="data/mechanics_db.js?v=3.3.4"></script>
-  <script src="data/workbench_core.js?v=3.3.4"></script>
-  <script src="data/version.js?v=3.3.4"></script>
-  <script src="data/demo_snapshot.js?v=3.3.4"></script>
+  <script src="data/catalog.js?v=3.3.5"></script>
+  <script src="data/guide_checklist.js?v=3.3.5"></script>
+  <script src="data/builds_db.js?v=3.3.5"></script>
+  <script src="data/quest_guides.js?v=3.3.5"></script>
+  <script src="data/achievements.js?v=3.3.5"></script>
+  <script src="data/maps_meta.js?v=3.3.5"></script>
+  <script src="data/story_romance.js?v=3.3.5"></script>
+  <script src="data/i18n_en.js?v=3.3.5"></script>
+  <script src="data/mechanics_db.js?v=3.3.5"></script>
+  <script src="data/workbench_core.js?v=3.3.5"></script>
+  <script src="data/version.js?v=3.3.5"></script>
+  <script src="data/demo_snapshot.js?v=3.3.5"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -65,7 +65,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="vendor/workbench.css?v=3.3.4" />
+  <link rel="stylesheet" href="vendor/workbench.css?v=3.3.5" />
 </head>
 <body translate="no" class="notranslate">
 <div id="app" v-cloak translate="no" class="notranslate"></div>
@@ -1151,7 +1151,7 @@
             <div style="font-size:22px;font-weight:800;color:var(--tx-blue);margin-top:2px;" class="tabular">{{ questStats.active }}</div>
           </div>
           <div class="quest-kpi-box" :class="{ active: questFilter === 'missed' }" @click="questFilter = 'missed'">
-            <div style="font-size:12.5px;color:var(--tx-gold-hi);">{{ currentSave ? t('questKpiMissedSave', '未触发高价值支线') : (spoilerSafeMode ? t('questKpiMissedBlank', '已解锁支线攻略库') : t('questKpiMissedAll', '全周目高价值攻略库')) }}</div>
+            <div style="font-size:12.5px;color:var(--tx-gold-hi);">{{ currentSave ? t('questKpiMissedSave', '本幕未触发支线') : (spoilerSafeMode ? t('questKpiMissedBlank', '已解锁支线攻略库') : t('questKpiMissedAll', '全周目高价值攻略库')) }}</div>
             <div style="font-size:22px;font-weight:800;color:var(--tx-gold-hi);margin-top:2px;" class="tabular">{{ currentSave ? missedSideQuests.length : visibleQuestGuideTotal }}</div>
           </div>
           <div class="quest-kpi-box" :class="{ active: questFilter === 'completed' }" @click="questFilter = 'completed'">
@@ -1160,7 +1160,10 @@
           </div>
           <div class="quest-kpi-box" :class="{ active: questFilter === 'all' }" @click="questFilter = 'all'">
             <div style="font-size:12.5px;color:var(--tx-sub);">{{ t('questTabAll', '全部任务') }}</div>
-            <div style="font-size:22px;font-weight:800;color:var(--tx-title);margin-top:2px;" class="tabular">{{ questStats.active + questStats.completed }}</div>
+            <div style="font-size:22px;font-weight:800;color:var(--tx-title);margin-top:2px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;" class="tabular">
+              <span>{{ allUnifiedQuests.length }}</span>
+              <span v-if="currentSave" style="font-size:11px;font-weight:500;color:var(--tx-muted);">{{ t('questAllSubCount', '本档 {inSave} · 未触发 {todo}', { inSave: questStats.active + questStats.completed, todo: Math.max(0, allUnifiedQuests.length - questStats.active - questStats.completed) }) }}</span>
+            </div>
           </div>
         </div>
 
@@ -1193,6 +1196,10 @@
           </div>
           <div v-if="spoilerSafeMode" style="font-size:12.5px;color:var(--tx-muted);">
             {{ t('questSpoilerSub', '🛡 防剧透中（上限 Act {act} · 已解锁 {n} 条）：已隐藏后续步骤与剧透，单卡可点「查看提示」。', { n: visibleQuestGuideTotal, act: spoilerCapAct }) }}
+          </div>
+          <div v-else-if="currentSave && questFilter !== 'all' && questFilter !== 'missed' && questFilter !== 'hidden' && (questActFilter === 'ALL_ACTS' || (filteredQuests.length === 0 && filteredAllActMatchCount > 0))" style="font-size:12px;color:var(--tx-gold);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span>{{ t('questScopeAllHint', '当前分类仅显示本档已记录的任务；全周目筛选下共有 {n} 条（含后续幕次未触发任务）', { n: filteredAllActMatchCount }) }}</span>
+            <n-button size="tiny" type="warning" secondary @click="questFilter = 'all'">{{ t('questSwitchAllInline', '切到「全部任务」查看 →') }}</n-button>
           </div>
         </n-card>
 
@@ -1252,7 +1259,7 @@
         </n-card>
 
         <!-- Active / Completed / Urgent / All Smart Quest Cards -->
-        <template v-else-if="currentSave">
+        <template v-else-if="currentSave || questFilter === 'all'">
           <n-alert v-if="questFilter === 'active' && missedSideQuests.length > 0" type="warning" size="small" style="margin-bottom:10px;" :show-icon="false">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
               <span v-html="t('questBannerMissed', '🔍 检测到你在「{act}」还有 <strong>{n}</strong> 条高价值支线尚未触发（含关键装备或永久增益）。', { act: LAct(currentSaveActLabel), n: missedSideQuests.length })"></span>
@@ -1260,7 +1267,15 @@
             </div>
           </n-alert>
 
-          <n-card v-if="filteredQuests.length === 0" size="large"><n-empty :description="spoilerSafeMode ? t('questEmptySpoiler', '🛡 防剧透已开启（当前上限 Act {act}）：后续幕次任务已隐藏，或当前筛选无匹配任务', { act: spoilerCapAct }) : t('questEmpty', '当前筛选条件下未匹配到任务')" /></n-card>
+          <n-card v-if="filteredQuests.length === 0" size="large">
+            <n-empty :description="spoilerSafeMode ? t('questEmptySpoiler', '🛡 防剧透已开启（当前上限 Act {act}）：后续幕次任务已隐藏，或当前筛选无匹配任务', { act: spoilerCapAct }) : t('questEmpty', '当前筛选条件下未匹配到任务')">
+              <template v-if="questFilter !== 'all' && questFilter !== 'hidden' && filteredAllActMatchCount > 0" #extra>
+                <n-button size="small" type="primary" secondary @click="questFilter = 'all'">
+                  {{ t('questSwitchAllBtn', '切到「全部任务」查看这 {n} 条攻略 →', { n: filteredAllActMatchCount }) }}
+                </n-button>
+              </template>
+            </n-empty>
+          </n-card>
           <div v-else>
             <div
               v-for="q in filteredQuests"
@@ -1282,18 +1297,22 @@
                   <span v-if="q.isUrgent && q.guide && LQuestDisplay(q).cutoff && (!spoilerSafeMode || peekedQuestIds[q.id])" class="ui-pill" style="background:rgba(248,113,113,0.16);color:var(--tx-red);">⚠️ {{ LQuestDisplay(q).cutoff }}</span>
                   <span v-else-if="q.isUrgent && q.guide && LQuestDisplay(q).cutoff" class="ui-pill" style="background:rgba(248,113,113,0.16);color:var(--tx-red);">{{ t('questUrgentBadge', '⚠️ 本幕限时节点') }}</span>
                   <span v-else-if="q.guide && LQuestDisplay(q).cutoff && q.status !== 'completed' && (!spoilerSafeMode || peekedQuestIds[q.id])" class="ui-pill ui-pill-warning">{{ t('questCutoffBanner', '节点：{cutoff}', { cutoff: LQuestDisplay(q).cutoff }) }}</span>
+                  <span v-else-if="q.guide && LQuestDisplay(q).cutoff && q.status !== 'completed'" class="ui-pill ui-pill-warning">{{ t('questWarnBadge', '⚠️ 防漏节点') }}</span>
                   <span v-if="showQuestTech" class="mono" style="color:var(--tx-muted);font-size:11px;">{{ q.id }}</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:6px;">
                   <coord-badge v-if="q.guide && q.status !== 'completed'" :coords="q.guide.coords" :title="LQuestDisplay(q).title" :act="q.actZh" :source="(LQuestDisplay(q).region ? LQuestDisplay(q).region + ' · ' : '') + (!spoilerSafeMode || peekedQuestIds[q.id] ? (LQuestDisplay(q).nextHint || LQuestDisplay(q).trigger || '') : 'Quest Location')" />
-                  <span v-if="questFilter === 'all' || questFilter === 'hidden' || (questFilter === 'urgent' && q.status !== 'active')" class="ui-pill" :class="q.status === 'completed' ? 'ui-pill-done' : (q.status === 'active' ? 'ui-pill-info' : 'ui-pill-miss')">
-                    {{ q.status === 'completed' ? t('questDonePill', '✓ 已完成') : (q.status === 'active' ? t('questActivePill', '进行中') : q.status) }}
+                  <span v-if="questFilter === 'all' || questFilter === 'hidden' || (questFilter === 'urgent' && q.status !== 'active')" class="ui-pill" :class="q.status === 'completed' ? 'ui-pill-done' : (q.status === 'active' ? 'ui-pill-info' : (q.status === 'unstarted' ? 'ui-pill-warning' : (q.status === 'hidden' ? 'ui-pill-slot' : 'ui-pill-miss')))">
+                    {{ q.status === 'completed' ? t('questDonePill', '✓ 已完成') : (q.status === 'active' ? t('questActivePill', '进行中') : (q.status === 'unstarted' ? t('questNotStartedPill', '尚未触发') : (q.status === 'hidden' ? t('questUnloggedPill', '未亮起') : (q.status === 'disabled' ? t('questSkippedPill', '已跳过') : q.status)))) }}
                   </span>
                 </div>
               </div>
 
               <div v-if="LQuestDisplay(q).currentDesc" style="font-size:12.5px;color:var(--tx-body);line-height:1.5;">
                 <span style="color:var(--tx-muted);">{{ t('questCurDescLabel', '当前进度：') }}</span>{{ LQuestDisplay(q).currentDesc }}
+              </div>
+              <div v-else-if="(q._isUnstartedGuide || q.status === 'hidden') && q.guide && LQuestDisplay(q).trigger" style="font-size:12.5px;color:var(--tx-gold);line-height:1.5;">
+                <b>{{ t('questTriggerLabel', '触发位置：') }}</b>{{ LQuestDisplay(q).trigger }}
               </div>
 
               <div v-if="q.guide && LQuestDisplay(q).nextHint && q.status === 'active' && (!spoilerSafeMode || peekedQuestIds[q.id])" class="quest-next-box">
@@ -5686,7 +5705,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "3.3.4";
+  const APP_FALLBACK_VERSION = "3.3.5";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -5858,7 +5877,7 @@
   }
 
   const ICON_PX = 46;
-  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.3.4" };
+  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.3.5" };
   function getIconStyleGlobal(it, sizePx = ICON_PX) {
     if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
     const cols = SPRITE_META.cols || 24;
@@ -5867,7 +5886,7 @@
     const r = it.spr[1] || 0;
     const px = sizePx || ICON_PX;
     return {
-      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.3.4'}")`,
+      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.3.5'}")`,
       backgroundSize: `${cols * px}px ${rows * px}px`,
       backgroundPosition: `${-c * px}px ${-r * px}px`
     };
@@ -9563,22 +9582,70 @@
         return spoilerSafeMode.value ? list.filter(g => isQuestGuideWithinSpoilerCap(g)).length : list.length;
       });
 
+      function buildUnstartedQuestEntry(g, gdQuests) {
+        const rewardItems = resolveQuestRewards(g.rewards);
+        const fallbackTitle = (g.trigger || "").split("→")[0].slice(0, 26);
+        return {
+          ...g,
+          _isUnstartedGuide: true,
+          status: "unstarted",
+          title: g.title || (gdQuests && gdQuests[g.id]) || fallbackTitle || g.id,
+          actZh: g.act || "其他",
+          regionZh: g.region || "",
+          guide: g,
+          isUrgent: false,
+          isHidden: false,
+          stepStage: null,
+          stageClearedHere: false,
+          stepDetails: [],
+          steps: [],
+          rewardItems
+        };
+      }
+
       function buildMissedQuestList(targetAct) {
         const seen = saveQuestIdSet.value;
         const gdObj = window.__BG3_GUIDE_CHECKLIST__ || window.__BG3_CHECKLIST__;
         const gdQuests = (gdObj && gdObj.questTitles) || {};
         return (questGuidesDb.guides || [])
           .filter(g => !seen.has(g.id) && (targetAct === "ALL_ACTS" || g.act === targetAct) && isQuestGuideWithinSpoilerCap(g))
-          .map(g => {
-            const rewardItems = resolveQuestRewards(g.rewards);
-            const fallbackTitle = (g.trigger || "").split("→")[0].slice(0, 26);
-            return {
-              ...g,
-              title: g.title || gdQuests[g.id] || fallbackTitle || g.id,
-              rewardItems
-            };
-          });
+          .map(g => buildUnstartedQuestEntry(g, gdQuests));
       }
+
+      const unstartedAllQuests = computed(() => buildMissedQuestList("ALL_ACTS"));
+
+      const allUnifiedQuests = computed(() => {
+        const saveList = enrichedQuests.value.filter(q => {
+          if (q.isHidden) return false;
+          if (q.guide && !isQuestGuideWithinSpoilerCap(q.guide)) return false;
+          return isActWithinSpoilerCap(q.actZh);
+        });
+        return saveList.concat(unstartedAllQuests.value);
+      });
+
+      const QUEST_ACT_SORT_ORDER = { "序章": 0, "第一幕": 1, "第1.5幕": 2, "第二幕": 3, "第三幕": 4, "终章": 5, "同伴线": 6, "主线": 7, "个人线": 8, "全流程": 9 };
+
+      function matchesQuestListFilter(q, kw) {
+        if (!isActWithinSpoilerCap(q.actZh)) return false;
+        if (q.guide && !isQuestGuideWithinSpoilerCap(q.guide)) return false;
+        if (questActFilter.value !== "ALL" && questActFilter.value !== "ALL_ACTS" && q.actZh !== questActFilter.value) return false;
+        if (kw) {
+          const rStr = (q.rewardItems || []).map(x => `${x.zh} ${x.en || ""}`).join(" ");
+          const gEn = (I18N_EN.quests && I18N_EN.quests.guides && I18N_EN.quests.guides[q.id]) || {};
+          const trigStr = `${(q.guide && q.guide.trigger) || ""} ${gEn.trigger || ""}`;
+          const tipStr = (!spoilerSafeMode.value || peekedQuestIds[q.id])
+            ? ((q.guide && ((q.guide.tip || "") + " " + (q.guide.nextHint || "") + " " + (q.guide.perma || ""))) || "") + ` ${gEn.tip || ""} ${gEn.nextHint || ""} ${gEn.perma || ""}`
+            : "";
+          const raw = `${q.title} ${q.titleEn || ""} ${gEn.title || ""} ${q.id} ${q.actZh} ${q.regionZh} ${gEn.region || ""} ${q.currentDesc || ""} ${q.currentDescEn || ""} ${trigStr} ${rStr} ${tipStr} ${(q.steps || []).join(" ")}`;
+          if (!matchesKeyword(kw, raw, [q.title, q.titleEn || "", gEn.title || "", rStr, q.regionZh, gEn.region || ""])) return false;
+        }
+        return true;
+      }
+
+      const filteredAllActMatchCount = computed(() => {
+        const kw = (questSearch.value || "").trim().toLowerCase();
+        return allUnifiedQuests.value.filter(q => matchesQuestListFilter(q, kw)).length;
+      });
 
       const missedSideQuests = computed(() => buildMissedQuestList(currentSaveActLabel.value));
 
@@ -9605,31 +9672,29 @@
 
       const filteredQuests = computed(() => {
         const kw = (questSearch.value || "").trim().toLowerCase();
-        return enrichedQuests.value
+        const isAll = questFilter.value === "all";
+        const sourceList = isAll ? allUnifiedQuests.value : enrichedQuests.value;
+        const rankQuest = (q) => {
+          const core = (q.guide && q.guide.priority === "core") ? 20 : (q.guide ? 10 : 0);
+          if (q.status === "active") return (q.isUrgent ? 540 : 400) + core;
+          if (q.status === "unstarted" || q.status === "hidden") {
+            const curBonus = q.actZh === currentSaveActLabel.value ? 100 : 0;
+            const actSeq = QUEST_ACT_SORT_ORDER[q.actZh] !== undefined ? QUEST_ACT_SORT_ORDER[q.actZh] : 15;
+            return 200 + curBonus + core - actSeq * 0.1;
+          }
+          if (q.status === "disabled") return 80 + core;
+          return core;
+        };
+        return sourceList
           .filter(q => {
             if (questFilter.value === "hidden") return q.isHidden;
             if (q.isHidden) return false;
             if (questFilter.value === "urgent" && !q.isUrgent) return false;
             if (questFilter.value === "active" && q.status !== "active") return false;
             if (questFilter.value === "completed" && q.status !== "completed") return false;
-            if (!isActWithinSpoilerCap(q.actZh)) return false;
-            if (questActFilter.value !== "ALL" && questActFilter.value !== "ALL_ACTS" && q.actZh !== questActFilter.value) return false;
-            if (kw) {
-              const rStr = q.rewardItems.map(x => `${x.zh} ${x.en || ""}`).join(" ");
-              const gEn = (I18N_EN.quests && I18N_EN.quests.guides && I18N_EN.quests.guides[q.id]) || {};
-              const tipStr = (!spoilerSafeMode.value || peekedQuestIds[q.id])
-                ? ((q.guide && (q.guide.tip + " " + q.guide.nextHint + " " + (q.guide.perma || ""))) || "") + ` ${gEn.tip || ""} ${gEn.nextHint || ""} ${gEn.perma || ""}`
-                : "";
-              const raw = `${q.title} ${q.titleEn || ""} ${gEn.title || ""} ${q.id} ${q.actZh} ${q.regionZh} ${gEn.region || ""} ${q.currentDesc} ${q.currentDescEn || ""} ${rStr} ${tipStr} ${(q.steps || []).join(" ")}`;
-              if (!matchesKeyword(kw, raw, [q.title, q.titleEn || "", gEn.title || "", rStr, q.regionZh, gEn.region || ""])) return false;
-            }
-            return true;
+            return matchesQuestListFilter(q, kw);
           })
-          .sort((a, b) => {
-            const sA = (a.status === "completed" ? 0 : 100) + (a.isUrgent ? 40 : 0) + (a.guide && a.guide.priority === "core" ? 20 : (a.guide ? 10 : 0));
-            const sB = (b.status === "completed" ? 0 : 100) + (b.isUrgent ? 40 : 0) + (b.guide && b.guide.priority === "core" ? 20 : (b.guide ? 10 : 0));
-            return sB - sA;
-          });
+          .sort((a, b) => rankQuest(b) - rankQuest(a));
       });
 
       function toggleQuestSteps(qid) {
@@ -13188,7 +13253,7 @@
             const img = new Image();
             img.onload = () => resolve(img);
             img.onerror = () => { _spriteImgPromise = null; resolve(null); };
-            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.3.4";
+            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.3.5";
           });
         }
         return _spriteImgPromise;
@@ -16119,7 +16184,7 @@
         permaAllocationList, bdMissingChecklist, jumpToCatalogBdMissing,
         persistLoadout, syncPartyNamesToLoadout, applyBuildPresetToLoadout, clearLoadout, exportLoadoutJson, triggerImportLoadout, onImportLoadoutFile, exportCleanHtmlReport,
         questGuidesDb, questFilter, questActFilter, questActOptions, questSearch, showQuestTech, expandedQuestSteps, toggleQuestSteps,
-        currentSaveActLabel, questStats, missedSideQuests, missedScopeLabel, filteredMissedQuests, msFilter, activeBuildIdx,
+        currentSaveActLabel, questStats, missedSideQuests, allUnifiedQuests, filteredAllActMatchCount, missedScopeLabel, filteredMissedQuests, msFilter, activeBuildIdx,
         diffPathA, diffPathB, diffLoading, diffResult, invOwner, invSearch, invScope, invSlotFilter, invTagFilter, invCoreOnly, invShowStatsId, invViewMode, invCounts, invColumns,
         modal, subHeaderText, connTagType, connPillText, saveOptions, partySubregion,
         overviewStats, actSummaryList, regionFilterOptions, tagFilterOptions, tierFilterOptions, renderTierLabel, renderTagLabel,
