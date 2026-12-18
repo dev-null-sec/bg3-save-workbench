@@ -207,6 +207,7 @@ jobs:
             console.log(`Node invariants OK: ${builds.length} ZH/EN builds at strict 27/27 point-buy, 0 CJK leaks, version manifest synced.`);
           '
           node tests/FrontendLogic.test.js
+          node tests/DataPerception.test.js
 
   build-csharp:
     runs-on: windows-latest
@@ -261,4 +262,6 @@ jobs:
           $savesJson = powershell -NoProfile -ExecutionPolicy Bypass -File bin/parse_save.ps1 -ListSaves
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $null = ($savesJson -join "`n") | ConvertFrom-Json
-          Write-Host "Windows PowerShell 5.1 server & parser smoke test OK."
+          powershell -NoProfile -ExecutionPolicy Bypass -File tests/ServerE2E.test.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Write-Host "Windows PowerShell 5.1 server, E2E & parser smoke test OK."

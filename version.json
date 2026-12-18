@@ -1,24 +1,32 @@
 {
-    "version":  "3.3.5",
-    "tag":  "v3.3.5",
-    "releasedAt":  "2026-12-17",
+    "version":  "3.3.6",
+    "tag":  "v3.3.6",
+    "releasedAt":  "2026-12-18",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "修复「全部任务」全周目展示与手机端导航栏排版",
-    "titleEn":  "Unified Full-Run All Quests View \u0026 Restored Mobile Multi-Row Navigation",
+    "title":  "任务地图定位、英文海报排版修复与界面文案整理",
+    "titleEn":  "Act 3 Quest Map Routing, English Poster Wrapping \u0026 Clearer UI Copy",
     "highlights":  [
-                       "修复「全部任务」展示范围与计数歧义：在任务页点选「全部任务」时，现统一汇总展示本档已记录任务与尚未触发的全部全周目任务攻略（关闭防剧透时共 158 条，含第三幕 51 条），并在计数卡片明确标出「本档已记录 / 未触发」分布。",
-                       "补充幕次切换与状态展示细节：将「未触发高价值支线」卡片标签明确为「本幕未触发支线」；在「进行中 / 已完成 / 紧迫」分类下筛选第三幕等未推进章节导致列表为空时，直接提示攻略库已收录数量并提供一键切到「全部任务」按钮，同时优化尚未触发与未亮起任务的触发位置及状态标签显示。",
-                       "恢复手机端导航栏全显排版：修复 `768px` 以下手机竖屏顶部主导航只露出前两项、其余页签被裁到右侧的问题，恢复为多行自适应折行铺满，9 项功能板块一屏即可直达且不横向溢出。"
+                       "任务地图定位修复：修正第三幕「为溺死鬼复仇」等跨区任务跳转地图时被后续「铁王座」关键词抢先命中、错跳至钢铁王座底图的问题，现优先按任务起始区域准确落回下城区主图。",
+                       "英文高清配装长图排版修复：修正英文模式下生成单人或 4 人备忘海报时左侧 Main Hand 与 Ranged Weapon 槽位标签超出列宽被右侧装备卡遮挡的问题，并将英文长句改为按完整词组自动换行。",
+                       "界面提示文案整理：将「绝版预警雷达」「防漏雷达」「实时对齐体检」「防剧透护航」「逃课外挂」「翻车红线」等生硬用语统一改为「跨幕绝版关口提醒」「尚未触发的重要支线」「与存档加点与专长对照」「实用物件」等清晰直观的表述。"
                    ],
     "highlightsEn":  [
-                         "Unified \"All Quests\" View \u0026 Count Breakdown: Selecting \"All Quests\" now displays both save-logged quests and untriggered full-run guides together (all 158 playable quests including 51 in Act 3 when Spoiler-Safe is off), with a clear \"Logged · Todo\" breakdown on the summary card.",
-                         "Clearer Quest Filters \u0026 Status Badges: Clarified the side-quest radar card as \"Untriggered (This Act)\", added a one-click prompt to jump to \"All Quests\" when filtering for later-act quests under Active/Completed returns empty, and showed clear status badges and trigger locations for untriggered or unlogged quests.",
-                         "Restored Multi-Row Mobile Navigation: Fixed portrait mobile navigation cutting off tabs to the right edge so all 9 primary module pills wrap cleanly across rows without horizontal overflow."
+                         "Act 3 Quest Map Routing Fix: Fixed cross-region Act 3 quests (such as Avenge the Drowned) jumping to the Iron Throne map instead of the Lower City Water Queen\u0027s House area.",
+                         "English Infographic Layout Fix: Expanded left-hand slot label widths (Main Hand, Off-Hand, Ranged) and switched Canvas text wrapping to word-boundary breaks so English build posters no longer clip labels or split words mid-word.",
+                         "Clearer Chinese UI Labels: Replaced overly technical or jargon-heavy Chinese headings and badges with direct, plain wording across overview gates, quest reminders, save comparisons, and achievement checks."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.3.5",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.3.5/bg3-save-workbench-v3.3.5-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.3.6",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.3.6/bg3-save-workbench-v3.3.6-win.zip",
     "history":  [
+                    {
+                        "version":  "3.3.6",
+                        "date":  "2026-12-18",
+                        "title":  "任务地图定位、英文海报排版修复与界面文案整理",
+                        "titleEn":  "Act 3 Quest Map Routing, English Poster Wrapping \u0026 Clearer UI Copy",
+                        "summary":  "修正「为溺死鬼复仇」跨幕地图跳转、英文海报槽位裁剪与断词，并简化界面黑话。",
+                        "summaryEn":  "Fixed Act 3 quest map routing, English poster slot clipping/wrapping, and cleaned up jarring Chinese UI jargon."
+                    },
                     {
                         "version":  "3.3.5",
                         "date":  "2026-12-17",
@@ -623,18 +631,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  932592,
-                      "sha256":  "002672b1dc0715b50956a1cc3f28087847d1f3fac217e2ce50788e980d09c128"
+                      "size":  934577,
+                      "sha256":  "92086a9a6356fedc58ceddc1f71372d3a155148c9dfd6bca84a918d775ba4b11"
                   },
                   {
                       "path":  "README.md",
                       "size":  12887,
-                      "sha256":  "30c5b14de51ac7c9e9e7d3462ec1794524fc879fa2b1baf7b59533be4e9eaf84"
+                      "sha256":  "0afe4a236a4d43405cd80e44be54966f70daa11de3174099d4fc7487ff407c1b"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  11794,
-                      "sha256":  "d5a4b649d284a4f14a718e88c720d146ad37f2318456cea9422cb4c34f3cb86f"
+                      "sha256":  "d5ba2cf18fb999e158573b880d656dfe5e833457cad5c6ded74f9e6cff79578c"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",

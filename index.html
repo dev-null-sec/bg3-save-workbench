@@ -12,7 +12,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="《博德之门3》读档查漏助手 · BG3 Save Companion" />
   <meta property="og:title" content="《博德之门3》读档查漏助手 · BG3 Save Companion (Patch 8)" />
-  <meta property="og:description" content="100% 离线只读 BG3 存档体检工作台：563 件装备分幕图鉴与商人采购清单、互动地图定位、营地排队推演、4 人荣誉 BD 规划、Boss 战术手册及 41 项原版机制悬停速查。" />
+  <meta property="og:description" content="100% 离线只读 BG3 存档查漏工作台：563 件装备分幕图鉴与商人采购清单、互动地图定位、营地排队推演、4 人荣誉 BD 规划、Boss 战术手册及 41 项原版机制悬停速查。" />
   <meta property="og:url" content="https://dev-null-sec.github.io/bg3-save-workbench/" />
   <meta property="og:image" content="https://dev-null-sec.github.io/bg3-save-workbench/docs/screenshots/overview.png" />
   <meta property="og:locale" content="zh_CN" />
@@ -39,18 +39,18 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=3.3.5"></script>
-  <script src="data/guide_checklist.js?v=3.3.5"></script>
-  <script src="data/builds_db.js?v=3.3.5"></script>
-  <script src="data/quest_guides.js?v=3.3.5"></script>
-  <script src="data/achievements.js?v=3.3.5"></script>
-  <script src="data/maps_meta.js?v=3.3.5"></script>
-  <script src="data/story_romance.js?v=3.3.5"></script>
-  <script src="data/i18n_en.js?v=3.3.5"></script>
-  <script src="data/mechanics_db.js?v=3.3.5"></script>
-  <script src="data/workbench_core.js?v=3.3.5"></script>
-  <script src="data/version.js?v=3.3.5"></script>
-  <script src="data/demo_snapshot.js?v=3.3.5"></script>
+  <script src="data/catalog.js?v=3.3.6"></script>
+  <script src="data/guide_checklist.js?v=3.3.6"></script>
+  <script src="data/builds_db.js?v=3.3.6"></script>
+  <script src="data/quest_guides.js?v=3.3.6"></script>
+  <script src="data/achievements.js?v=3.3.6"></script>
+  <script src="data/maps_meta.js?v=3.3.6"></script>
+  <script src="data/story_romance.js?v=3.3.6"></script>
+  <script src="data/i18n_en.js?v=3.3.6"></script>
+  <script src="data/mechanics_db.js?v=3.3.6"></script>
+  <script src="data/workbench_core.js?v=3.3.6"></script>
+  <script src="data/version.js?v=3.3.6"></script>
+  <script src="data/demo_snapshot.js?v=3.3.6"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -65,14 +65,14 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="vendor/workbench.css?v=3.3.5" />
+  <link rel="stylesheet" href="vendor/workbench.css?v=3.3.6" />
 </head>
 <body translate="no" class="notranslate">
 <div id="app" v-cloak translate="no" class="notranslate"></div>
 <noscript>
   <main style="max-width:840px;margin:32px auto;padding:20px;line-height:1.7;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif;">
     <h1>《博德之门3》读档查漏助手 · BG3 Save Companion (Patch 8)</h1>
-    <p>零数据库、100% 离线只读的《博德之门3》（Baldur's Gate 3）存档体检、563 件全三幕装备与商人查漏图鉴、互动大地图、营地长休队列推演、21 场高危 Boss 战术手册、4 人智能 BD 装备冲突消解、不留遗憾成就防漏及 41 项原版机制速查工作台。</p>
+    <p>零数据库、100% 离线只读的《博德之门3》（Baldur's Gate 3）存档解析、563 件全三幕装备与商人查漏图鉴、互动大地图、营地长休队列推演、21 场高危 Boss 战术手册、4 人智能 BD 装备冲突消解、不留遗憾成就防漏及 41 项原版机制速查工作台。</p>
     <p>Zero-database, 100% offline &amp; read-only Baldur's Gate 3 (Patch 8) save inspector, 563-item regional &amp; vendor equipment catalog, interactive coordinate map, camp-queue predictor, 21 Honour Mode Boss playbooks, and 4-hero build conflict resolver.</p>
     <p><a href="https://github.com/dev-null-sec/bg3-save-workbench" style="color:#d4a754;">GitHub Repository &amp; Windows Download</a></p>
   </main>
@@ -216,7 +216,7 @@
       <div class="wb-drop-overlay-box">
         <div style="margin-bottom:10px;color:var(--tx-gold-hi);"><l-icon name="FolderOpen" :size="36" /></div>
         <div style="font-size:18px;font-weight:700;color:var(--tx-title);margin-bottom:6px;">
-          {{ t('dropOverlayTitle', '松开鼠标，立即读取 .lsv 存档体检') }}
+          {{ t('dropOverlayTitle', '松开鼠标，立即读取并分析 .lsv 存档') }}
         </div>
         <div style="font-size:13px;color:var(--tx-sub);">
           {{ t('dropOverlaySub', 'Mac / Linux / Steam Deck / Windows 全平台适用 · 全程纯本地浏览器解析，绝不上传存档') }}
@@ -491,7 +491,7 @@
                         <span v-html="t('overviewHeroDemoRich', '当前为<b>在线示例荣誉档</b> · 点击或拖入本地 <code>.lsv</code> 即可查自己进度（纯本地计算不上传）')"></span>
                       </template>
                       <template v-else>
-                        <span v-html="t('overviewHeroStaticRich', '离线快照模式 · 可拖入 <code>.lsv</code> 本地体检，或运行 <b>启动存档工作台.bat</b> 自动同步全部存档')"></span>
+                        <span v-html="t('overviewHeroStaticRich', '离线快照模式 · 可拖入 <code>.lsv</code> 本地查漏，或运行 <b>启动存档工作台.bat</b> 自动同步全部存档')"></span>
                       </template>
                     </span>
                     <n-button size="tiny" secondary @click="showSavePathHelper = !showSavePathHelper">
@@ -648,7 +648,7 @@
             <template #header>
               <n-space align="center" :size="8">
                 <l-icon name="ShieldAlert" :size="16" style="color:var(--tx-red);" />
-                <span>{{ t('missableGatesTitle', '不可逆剧情关口 · 绝版预警雷达') }}</span>
+                <span>{{ t('missableGatesTitle', '跨幕绝版关口提醒') }}</span>
               </n-space>
             </template>
             <template #header-extra><n-text depth="3" style="font-size:12px;">{{ t('missableGatesSub', '默认仅展开当前阶段关口，点击其他关口可按需展开') }}</n-text></template>
@@ -1206,7 +1206,7 @@
         <!-- Unstarted High-Value Quests Radar -->
         <n-card v-if="questFilter === 'missed'" size="small" style="margin-bottom:12px;">
           <template #header>
-            <span>{{ t('questMissedBanner', '未触发高价值支线防漏雷达（当前范围：{scope} · 共 {n} 条）', { scope: missedScopeLabel, n: filteredMissedQuests.length }) }}</span>
+            <span>{{ t('questMissedBanner', '尚未触发的重要支线（当前范围：{scope} · 共 {n} 条）', { scope: missedScopeLabel, n: filteredMissedQuests.length }) }}</span>
           </template>
           <n-empty v-if="filteredMissedQuests.length === 0" :description="spoilerSafeMode ? t('questMissedEmptySpoiler', '🛡 防剧透已开启（当前上限 Act {act}）：当前可见范围内高价值支线均已触发，后续幕次已锁定', { act: spoilerCapAct }) : t('questMissedEmpty', '当前阶段高价值支线均已触发或完成！')" />
           <div v-else>
@@ -1451,7 +1451,7 @@
               @click="msSubView = 'fatal'"
             >
               <div class="ach-kpi-label">
-                <span class="kpi-hd-icon"><l-icon name="ShieldAlert" :size="13" style="color:var(--tx-red);" />{{ t('msKpiFatalClean', '剧情必死红线') }}</span>
+                <span class="kpi-hd-icon"><l-icon name="ShieldAlert" :size="13" style="color:var(--tx-red);" />{{ t('msKpiFatalClean', '剧情即死选项') }}</span>
                 <n-tag size="tiny" type="error" :bordered="false">{{ t('msKpiFatalBadge', '秒灭团') }}</n-tag>
               </div>
               <div class="ach-kpi-val">{{ t('msKpiFatalVal', '{n} 处', { n: msAllFatalChoices.length }) }}</div>
@@ -1534,7 +1534,7 @@
                     <div style="font-size:12.5px;color:var(--tx-body);line-height:1.6;" v-html="formatTipHtml(p.visibleDetail || LPermaBonus(p).detail)"></div>
                     <div v-if="p.visibleWarning" class="ach-danger-line" style="display:flex;align-items:flex-start;gap:6px;">
                       <l-icon name="AlertTriangle" :size="13" style="flex-shrink:0;margin-top:2px;" />
-                      <span v-html="formatTipHtml(t('msPermaDangerPrefixClean', '避坑红线：') + p.visibleWarning)"></span>
+                      <span v-html="formatTipHtml(t('msPermaDangerPrefixClean', '注意：') + p.visibleWarning)"></span>
                     </div>
                     <div v-if="p.hasMaskedLaterPhase && !peekedPermaIds[p.id]" class="spoiler-veil-box">
                       <span>{{ t('msPermaSpoilerMask', '🛡 防剧透已遮蔽本条目的第三幕后续阶段详情与避坑联动') }}</span>
@@ -1554,7 +1554,7 @@
             <template #header>
               <n-space align="center" :size="8" wrap>
                 <l-icon name="Wand2" :size="15" style="color:var(--tx-gold-hi);" />
-                <span>{{ t('msSectionSpecial', '特殊非穿戴功能道具（光环 / 召唤 / 逃课外挂 · {done} / {total}）', { done: msSpecialStats.done, total: msSpecialStats.total }) }}</span>
+                <span>{{ t('msSectionSpecial', '特殊非穿戴功能道具（光环 / 召唤 / 实用物件 · {done} / {total}）', { done: msSpecialStats.done, total: msSpecialStats.total }) }}</span>
               </n-space>
             </template>
             <template #header-extra>
@@ -1565,7 +1565,7 @@
             </template>
 
             <div style="font-size:12px;color:var(--tx-sub);margin-bottom:8px;">
-              {{ t('msSpecialIntro', '单独收录不影响 563 件装备收集率的高价值功能道具（背包光环、免费召唤物、炸桶逃课与关键剧情神物），支持自动核对背包/旅人箱或手动勾选。') }}
+              {{ t('msSpecialIntro', '单独收录不计入 563 件装备统计的功能道具（背包常驻光环、永久召唤物、关键剧情道具等），支持自动核对背包/旅人箱或手动勾选。') }}
             </div>
 
             <n-progress
@@ -1985,7 +1985,7 @@
             <template #header>
               <n-space align="center" :size="8" wrap>
                 <l-icon name="ShieldAlert" :size="15" style="color:var(--tx-red);" />
-                <span>{{ t('msSectionFatal', '剧情必死 / 直接弹出 Game Over 红线预警（{n} 处）', { n: filteredFatalChoices.length }) }}</span>
+                <span>{{ t('msSectionFatal', '直接触发 Game Over 的剧情死局（{n} 处）', { n: filteredFatalChoices.length }) }}</span>
               </n-space>
             </template>
             <template #header-extra>
@@ -2012,7 +2012,7 @@
                 </div>
                 <div class="fatal-matrix-rows">
                   <div class="fatal-matrix-row">
-                    <span class="fatal-row-k is-trig">{{ t('msFatalTriggerTag', '触发红线') }}</span>
+                    <span class="fatal-row-k is-trig">{{ t('msFatalTriggerTag', '触发条件') }}</span>
                     <div v-html="formatTipHtml(LFatalChoice(fc).danger)"></div>
                   </div>
                   <div class="fatal-matrix-row">
@@ -3157,7 +3157,7 @@
               @click="achSubView = 'audit'"
             >
               <div class="ach-kpi-label">
-                <span>{{ t('achKpiAuditTitle', '🔍 存档体检') }}</span>
+                <span>{{ t('achKpiAuditTitle', '🔍 存档检测') }}</span>
                 <n-tag size="tiny" :type="honourAuditSummary.tagType" :bordered="false">{{ honourAuditSummary.badge }}</n-tag>
               </div>
               <div class="ach-kpi-val" style="font-size:15px;margin-top:2px;">{{ honourAuditSummary.label }}</div>
@@ -3287,7 +3287,7 @@
                       <span v-if="st.auto.detail" style="margin-left:10px;color:var(--tx-blue);">{{ t('achSaveLog', '（存档日志：{detail}）', { detail: st.auto.detail }) }}</span>
                     </div>
                     <div style="font-size:12.5px;color:var(--tx-body);line-height:1.6;" v-html="formatTipHtml(LAchStep('tieflingTrack', st).tip)"></div>
-                    <div v-if="LAchStep('tieflingTrack', st).danger" class="ach-danger-line" v-html="formatTipHtml(t('achDangerPrefix', '🚨 翻车红线：') + LAchStep('tieflingTrack', st).danger)"></div>
+                    <div v-if="LAchStep('tieflingTrack', st).danger" class="ach-danger-line" v-html="formatTipHtml(t('achDangerPrefix', '🚨 失败条件：') + LAchStep('tieflingTrack', st).danger)"></div>
                   </div>
                 </div>
               </div>
@@ -3406,7 +3406,7 @@
                       <span v-if="st.auto.detail" style="margin-left:10px;color:var(--tx-blue);">{{ t('achSaveLog', '（存档日志：{detail}）', { detail: st.auto.detail }) }}</span>
                     </div>
                     <div style="font-size:12.5px;color:var(--tx-body);line-height:1.6;" v-html="formatTipHtml(LAchStep('sazzaTrack', st).tip)"></div>
-                    <div v-if="LAchStep('sazzaTrack', st).danger" class="ach-danger-line" v-html="formatTipHtml(t('achDangerPrefix', '🚨 翻车红线：') + LAchStep('sazzaTrack', st).danger)"></div>
+                    <div v-if="LAchStep('sazzaTrack', st).danger" class="ach-danger-line" v-html="formatTipHtml(t('achDangerPrefix', '🚨 失败条件：') + LAchStep('sazzaTrack', st).danger)"></div>
                   </div>
                 </div>
               </div>
@@ -3418,7 +3418,7 @@
             <template #header>
               <n-space align="center" :size="8">
                 <l-icon name="ShieldCheck" :size="16" style="color:var(--tx-green);" />
-                <span>{{ t('achAuditHeader', '存档实时体检成就（荣誉金骰子 / 万金油 / 小趴铲 / 卡菈克与宠物）') }}</span>
+                <span>{{ t('achAuditHeader', '存档实时检测成就（荣誉金骰子 / 万金油 / 小趴铲 / 卡菈克与宠物）') }}</span>
               </n-space>
             </template>
             <template #header-extra>
@@ -4070,7 +4070,7 @@
           <div v-if="getMemberSaveComparison(bdCustomModal.mIdx) && getMemberSaveComparison(bdCustomModal.mIdx).audit" style="margin-top:8px;padding:8px 10px;border-radius:6px;background:var(--bg-inset);border:1px solid var(--bd-soft);font-size:11px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <span style="font-weight:700;color:var(--tx-title);">{{ t('bdAuditModalHdr', '存档 Lv{lv} 实时对齐体检', { lv: getMemberSaveComparison(bdCustomModal.mIdx).level }) }}</span>
+                <span style="font-weight:700;color:var(--tx-title);">{{ t('bdAuditModalHdr', '与存档 Lv{lv} 加点与专长对照', { lv: getMemberSaveComparison(bdCustomModal.mIdx).level }) }}</span>
                 <span
                   class="ui-pill"
                   style="font-size:10px;"
@@ -4391,7 +4391,7 @@
           <div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
               <strong style="font-size:15px;color:var(--tx-title);">{{ t('onboardSafeTitle', '🛡 一周目 / 初见玩家') }}</strong>
-              <n-tag size="tiny" type="info" :bordered="false">{{ t('onboardSafeTag', '防剧透护航') }}</n-tag>
+              <n-tag size="tiny" type="info" :bordered="false">{{ t('onboardSafeTag', '防剧透模式') }}</n-tag>
             </div>
             <div style="font-size:12.5px;color:var(--tx-body);line-height:1.55;" v-html="t('onboardSafeDesc', '只想<b>装备收集防漏、找商人/宝箱位置</b>，不想提前被剧透后续剧情和结局。')"></div>
             <ul>
@@ -4412,7 +4412,7 @@
             <div style="font-size:12.5px;color:var(--tx-body);line-height:1.55;" v-html="t('onboardVetDesc', '<b>已通关或不介意剧透</b>，想直接查全流程任务避坑、荣誉 Boss 机制和全成就。')"></div>
             <ul>
               <li>{{ t('onboardVetB1', '解锁全三幕 563 件图鉴、互动大地图与全部任务线') }}</li>
-              <li>{{ t('onboardVetB2', '直接显示跨幕关键截止点、Boss 防翻车与高难提示') }}</li>
+              <li>{{ t('onboardVetB2', '直接显示跨幕关键截止点、Boss 机制应对与高难提示') }}</li>
               <li>{{ t('onboardVetB3', '明牌展示营地长休待播队列与全部同伴好感门槛') }}</li>
             </ul>
           </div>
@@ -4930,7 +4930,7 @@
               {{ activeBdGuideBuild.buildGuide.gearSynergy.virtualSlotNote }}
             </div>
             <div v-if="activeBdGuideBuild.buildGuide.gearSynergy.respecPitfall" class="bd-op-kv">
-              <b>{{ t('bdOpPitfall', '兼职与洗点红线：') }}</b>{{ activeBdGuideBuild.buildGuide.gearSynergy.respecPitfall }}
+              <b>{{ t('bdOpPitfall', '兼职与洗点注意：') }}</b>{{ activeBdGuideBuild.buildGuide.gearSynergy.respecPitfall }}
             </div>
             <div v-if="activeBdGuideBuild.buildGuide.gearSynergy.downgradeRule" class="bd-op-kv">
               <b>{{ t('bdOpDowngrade', '缺装降级预案：') }}</b>{{ activeBdGuideBuild.buildGuide.gearSynergy.downgradeRule }}
@@ -5705,7 +5705,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "3.3.5";
+  const APP_FALLBACK_VERSION = "3.3.6";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -5877,7 +5877,7 @@
   }
 
   const ICON_PX = 46;
-  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.3.5" };
+  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.3.6" };
   function getIconStyleGlobal(it, sizePx = ICON_PX) {
     if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
     const cols = SPRITE_META.cols || 24;
@@ -5886,7 +5886,7 @@
     const r = it.spr[1] || 0;
     const px = sizePx || ICON_PX;
     return {
-      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.3.5'}")`,
+      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.3.6'}")`,
       backgroundSize: `${cols * px}px ${rows * px}px`,
       backgroundPosition: `${-c * px}px ${-r * px}px`
     };
@@ -5960,20 +5960,21 @@
     if (/一|Act\s*1(?!\.5)/i.test(a)) return "WLD_Main_A";
     if (/二|Act\s*2/i.test(a)) return "SCL_Main_A";
     if (/三|Act\s*3/i.test(a)) {
-      if (/(?:钢)?铁王座|Iron Throne/i.test(s) && !/会计|金库|下城区|利文顿|飞龙|钢铁卫士|Counting House|Vault|Lower City|Rivington|Wyrm|Steel Watch/i.test(s)) return "IRN_Main_A";
+      if (/(?:钢)?铁王座|Iron Throne/i.test(sFirst) && !/会计|金库|下城区|利文顿|飞龙|钢铁卫士|水女王|海浪|Counting House|Vault|Lower City|Rivington|Wyrm|Steel Watch|Water Queen|Umberlee/i.test(sFirst)) return "IRN_Main_A";
       if (/利文顿|飞龙关|飞龙岩|末日马戏团|夏芮丝|夏芮斯|慈爱神殿|丹瑟隆|卡姆|安苏|巨龙之路|Rivington|Wyrm'?s?\s*(Crossing|Rock)|Wyrmway|Circus|Sharess|Open Hand|Danthelon|Carm|Ansur/i.test(sFirst) && !/下城区|Lower City/i.test(sFirst)) return "BGO_Main_A";
-      if (/下城区|谋杀裁判所|卡扎多尔|希望之邸|拉玛吉斯|会计事务所|钢铁卫士|脸红的美人鱼|瑰晨学会|巴尔神殿|Lower City|Murder Tribunal|Cazador|House of Hope|Ramazith|Sorcerous|Counting House|Steel Watch|Blushing Mermaid|Society of Brilliance|Bhaal/i.test(sFirst)) return "CTY_Main_A";
+      if (/下城区|谋杀裁判所|卡扎多尔|希望之邸|拉玛吉斯|会计事务所|钢铁卫士|脸红的美人鱼|瑰晨学会|巴尔神殿|水女王|海浪女祭司|Lower City|Murder Tribunal|Cazador|House of Hope|Ramazith|Sorcerous|Counting House|Steel Watch|Blushing Mermaid|Society of Brilliance|Bhaal|Water Queen|Umberlee/i.test(sFirst)) return "CTY_Main_A";
+      if (/(?:钢)?铁王座|Iron Throne/i.test(s) && !/会计|金库|下城区|利文顿|飞龙|钢铁卫士|水女王|海浪|Counting House|Vault|Lower City|Rivington|Wyrm|Steel Watch|Water Queen|Umberlee/i.test(s)) return "IRN_Main_A";
       if (/利文顿|飞龙关|飞龙岩|末日马戏团|夏芮丝|夏芮斯|慈爱神殿|丹瑟隆|卡姆|安苏|巨龙之路|Rivington|Wyrm'?s?\s*(Crossing|Rock)|Wyrmway|Circus|Sharess|Open Hand|Danthelon|Carm|Ansur/i.test(s) && !/下城区|Lower City/i.test(s)) return "BGO_Main_A";
-      if (/下城区|谋杀裁判所|卡扎多尔|希望之邸|拉玛吉斯|会计事务所|钢铁卫士|脸红的美人鱼|瑰晨学会|巴尔神殿|Lower City|Murder Tribunal|Cazador|House of Hope|Ramazith|Sorcerous|Counting House|Steel Watch|Blushing Mermaid|Society of Brilliance|Bhaal/i.test(s)) return "CTY_Main_A";
+      if (/下城区|谋杀裁判所|卡扎多尔|希望之邸|拉玛吉斯|会计事务所|钢铁卫士|脸红的美人鱼|瑰晨学会|巴尔神殿|水女王|海浪女祭司|Lower City|Murder Tribunal|Cazador|House of Hope|Ramazith|Sorcerous|Counting House|Steel Watch|Blushing Mermaid|Society of Brilliance|Bhaal|Water Queen|Umberlee/i.test(s)) return "CTY_Main_A";
       return "CTY_Main_A";
     }
     const probe = (src) => {
       if (/修道院|养育间|瑰晨|Cr[eè]che|Monastery|Rosymorn/i.test(src) && !/下城区|瑰晨学会|Lower City|Lodge/i.test(src)) return "CRE_Main_A";
       if (/荒野|林地|染疫|破碎圣所|幽暗|复仇之炉|散塔林|枭熊|晋升之路|收费站|渥金|茶室|Wilderness|Grove|Blighted|Goblin|Shattered|Underdark|Grymforge|Zhentarim|Owlbear|Risen Road|Tollhouse|Waukeen|Teahouse/i.test(src)) return "WLD_Main_A";
       if (/幽影|雷斯文|月出|终焉光芒|夺心魔殖民地|索姆|莎尔试炼场|暗影界|Shadow-?Cursed|Reithwin|Moonrise|Last Light|Mind Flayer Colony|Gauntlet of Shar|Shadowfell|Thorm/i.test(src) && !/哀伤之邸|House of Grief/i.test(src)) return "SCL_Main_A";
-      if (/(?:钢)?铁王座|Iron Throne/i.test(src) && !/钢铁卫士|Steel Watch/i.test(src)) return "IRN_Main_A";
+      if (/(?:钢)?铁王座|Iron Throne/i.test(src) && !/钢铁卫士|水女王|Steel Watch|Water Queen|Umberlee/i.test(src)) return "IRN_Main_A";
       if (/利文顿|飞龙关|飞龙岩|末日马戏团|夏芮丝|夏芮斯|慈爱神殿|丹瑟隆|卡姆|安苏|巨龙之路|Rivington|Wyrm'?s?\s*(Crossing|Rock)|Wyrmway|Circus|Sharess|Open Hand|Danthelon|Carm|Ansur/i.test(src) && !/下城区|Lower City/i.test(src)) return "BGO_Main_A";
-      if (/下城区|谋杀裁判所|卡扎多尔|希望之邸|拉玛吉斯|会计事务所|钢铁卫士|Lower City|Murder Tribunal|Cazador|House of Hope|Ramazith|Sorcerous|Counting House|Steel Watch/i.test(src)) return "CTY_Main_A";
+      if (/下城区|谋杀裁判所|卡扎多尔|希望之邸|拉玛吉斯|会计事务所|钢铁卫士|水女王|海浪女祭司|Lower City|Murder Tribunal|Cazador|House of Hope|Ramazith|Sorcerous|Counting House|Steel Watch|Water Queen|Umberlee/i.test(src)) return "CTY_Main_A";
       return null;
     };
     return probe(sFirst) || probe(s) || "CTY_Main_A";
@@ -5999,7 +6000,7 @@
       if (/幽影|雷斯文|月出|终焉光芒|夺心魔殖民地|索姆|莎尔试炼场|暗影界|第二幕|Act\s*2|Shadow-?Cursed|Reithwin|Moonrise|Last Light|Gauntlet of Shar|Shadowfell/i.test(s)) mentionedLevels.push("SCL_Main_A");
       if (/(?:钢)?铁王座|Iron Throne/i.test(s)) mentionedLevels.push("IRN_Main_A");
       if (/利文顿|飞龙关|飞龙岩|末日马戏团|夏芮丝|夏芮斯|慈爱神殿|丹瑟隆|卡姆|安苏|巨龙之路|Rivington|Wyrm|Wyrmway|Circus|Sharess|Ansur/i.test(s)) mentionedLevels.push("BGO_Main_A");
-      if (/下城区|下水道|公会大厅|谋杀裁判所|卡扎多尔|希望之邸|哀伤之邸|拉玛吉斯|会计事务所|钢铁卫士|巴尔神殿|第三幕|Act\s*3|Lower City|Sewers|Guildhall|Cazador|House of Hope|House of Grief|Bhaal/i.test(s)) mentionedLevels.push("CTY_Main_A");
+      if (/下城区|下水道|公会大厅|谋杀裁判所|卡扎多尔|希望之邸|哀伤之邸|拉玛吉斯|会计事务所|钢铁卫士|巴尔神殿|水女王|海浪女祭司|第三幕|Act\s*3|Lower City|Sewers|Guildhall|Cazador|House of Hope|House of Grief|Bhaal|Water Queen|Umberlee/i.test(s)) mentionedLevels.push("CTY_Main_A");
       for (const candLv of mentionedLevels) {
         if (candLv === lv) continue;
         const hit = pickInLevel(candLv);
@@ -10154,7 +10155,7 @@
             } else if (d.phase === "parsing") {
               wasmRuntimeReady = true;
               clearWasmInitTimer();
-              wasmProgressText.value = t("wasmPhaseParsing", "正在本地解包并体检存档数据...");
+              wasmProgressText.value = t("wasmPhaseParsing", "正在本地解包并解析存档数据...");
             }
             return;
           }
@@ -12793,7 +12794,7 @@
             });
             winnerText = active.length > 0 ? active.join(" · ") : t("permaMirrorNone", "已设全员不拿失落之镜");
           } else if (pm.id === "boooal_benediction") {
-            winnerText = st.boooal ? t("permaBoooalOn", "当前在场 4 人全员生效（对流血目标攻击优势）") : t("permaBoooalOff", "未获取（可于第1幕溃烂海湾偷镰刀白嫖）");
+            winnerText = st.boooal ? t("permaBoooalOn", "当前在场 4 人全员生效（对流血目标攻击优势）") : t("permaBoooalOff", "未获取（可于第1幕溃烂海湾偷走镰刀后对话获取）");
           } else if (permaCalcMode.value === "full") {
             winnerText = t("permaFullText", "满配模拟中（需此增益的流派均按已吃满计算）");
           } else {
@@ -13253,7 +13254,7 @@
             const img = new Image();
             img.onload = () => resolve(img);
             img.onerror = () => { _spriteImgPromise = null; resolve(null); };
-            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.3.5";
+            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.3.6";
           });
         }
         return _spriteImgPromise;
@@ -13273,25 +13274,54 @@
       function wrapCanvasLines(ctx, text, maxW, maxLines = 10) {
         const s = String(text || "").replace(/\r?\n/g, " ");
         if (!s) return [];
+        // Keep CJK characters flexible while keeping ASCII/Latin words atomic unless wider than maxW
+        const tokens = s.match(/[A-Za-z0-9_''.-]+|\s+|./gu) || [s];
         const lines = [];
         let cur = "";
-        for (let i = 0; i < s.length; i++) {
-          const ch = s[i];
-          const test = cur + ch;
-          const isClosingPunct = /^[。，、；：！？.,;:!?）)\]]$/.test(ch);
-          if (ctx.measureText(test).width > maxW && cur.length > 0 && !isClosingPunct) {
+        const pushTruncated = (tailLine) => {
+          let trimmed = tailLine.trimEnd();
+          while (trimmed.length > 0 && ctx.measureText(trimmed + "…").width > maxW) {
+            trimmed = trimmed.slice(0, -1).trimEnd();
+          }
+          lines.push(trimmed + "…");
+        };
+        for (let i = 0; i < tokens.length; i++) {
+          const tok = tokens[i];
+          if (/^\s+$/.test(tok)) {
+            if (cur && ctx.measureText(cur + " ").width <= maxW) cur += " ";
+            continue;
+          }
+          const test = cur + tok;
+          const isClosingPunct = /^[。，、；：！？.,;:!?）)\]]$/.test(tok);
+          if (ctx.measureText(test).width > maxW && cur.trim().length > 0 && !isClosingPunct) {
             lines.push(cur.trimEnd());
-            cur = ch === " " ? "" : ch;
             if (maxLines && lines.length >= maxLines) {
-              const last = lines[lines.length - 1];
-              lines[lines.length - 1] = last.slice(0, Math.max(0, last.length - 1)) + "…";
+              pushTruncated(lines.pop());
               return lines;
             }
+            cur = tok;
           } else {
             cur = test;
           }
+          // Safety split for an extraordinarily long single token (e.g. URL/ID)
+          if (ctx.measureText(cur).width > maxW && cur.length > 1) {
+            let split = "";
+            for (const ch of cur) {
+              if (ctx.measureText(split + ch).width > maxW && split.length > 0) {
+                lines.push(split);
+                if (maxLines && lines.length >= maxLines) {
+                  pushTruncated(lines.pop());
+                  return lines;
+                }
+                split = ch;
+              } else {
+                split += ch;
+              }
+            }
+            cur = split;
+          }
         }
-        if (cur) lines.push(cur);
+        if (cur.trim()) lines.push(cur.trimEnd());
         return lines;
       }
 
@@ -14081,7 +14111,7 @@
               if (!matrixBuild) {
                 // Single-stage custom build -> render clean dynamic-slot equipped gear card
                 const visSlots = getVisibleMemberSlots(curMem);
-                const slotW = 70;
+                const slotW = isEn ? 82 : 70;
                 const naturalMH = 54 + visSlots.length * 54 + 12;
                 const mh = Math.max(naturalMH, forcedMH || 0);
                 if (!dryRun) {
@@ -14100,7 +14130,9 @@
 
                   visSlots.forEach((sl, rIdx) => {
                     const ry = my + 48 + rIdx * 54;
-                    const compactLbl = isEn && sl.key === "rangedOff" ? "Off Xbow" : (isEn && sl.key === "off" ? "Off-Hand" : LSlot(sl.label));
+                    const compactLbl = isEn
+                      ? (sl.key === "rangedOff" ? "Off Xbow" : (sl.key === "ranged" ? "Ranged" : (sl.key === "off" ? "Off-Hand" : LSlot(sl.label))))
+                      : LSlot(sl.label);
                     ctx.fillStyle = th.muted;
                     ctx.font = `600 11.5px ${fontSans}`;
                     ctx.fillText(compactLbl, mx + 14, ry + 26);
@@ -14113,7 +14145,7 @@
                 return mh;
               }
               const matrixSlots = getVisibleMatrixSlots(matrixBuild);
-              const slotW = isPortrait ? 64 : 68;
+              const slotW = isEn ? (isPortrait ? 78 : 82) : (isPortrait ? 64 : 68);
               const stageCols = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
               const stageHdrs = isEn
                 ? ["Act 1 (Lv 1–4)", "Act 1.5 (Crèche)", "Act 2 (Online)", "Act 3 (Endgame)"]
@@ -14149,7 +14181,9 @@
                   }
                   ctx.fillStyle = th.body;
                   ctx.font = `700 12px ${fontSans}`;
-                  const compactLbl = isEn && sl.key === "rangedOff" ? "Off Xbow" : (isEn && sl.key === "off" ? "Off-Hand" : LSlot(sl.label));
+                  const compactLbl = isEn
+                    ? (sl.key === "rangedOff" ? "Off Xbow" : (sl.key === "ranged" ? "Ranged" : (sl.key === "off" ? "Off-Hand" : LSlot(sl.label))))
+                    : LSlot(sl.label);
                   ctx.fillText(compactLbl, mx + 14, ry + 26);
                   stageCols.forEach((stName, cIdx) => {
                     const cx = mx + slotW + cIdx * colW + 6;
@@ -14415,7 +14449,7 @@
                   ctx.textAlign = "left";
 
                   // 5) Dynamic Equipment Rows (10..12 slots depending on 2H / Hand Crossbow)
-                  const posterLabelW = isEn ? 58 : 48;
+                  const posterLabelW = isEn ? 68 : 48;
                   rc.visSlots.forEach((sl, sIdx) => {
                     const sy = slotsY + sIdx * slotH;
                     const itemId = rc.m.slots ? rc.m.slots[sl.key] : "";
@@ -14425,7 +14459,9 @@
                       displayName: LItemName(it),
                       owned: !!(it._own && (it._own.owned || it._manualDone))
                     } : null;
-                    const compactLbl = isEn && sl.key === "rangedOff" ? "Off Xbow" : LSlot(sl.label);
+                    const compactLbl = isEn
+                      ? (sl.key === "rangedOff" ? "Off Xbow" : (sl.key === "ranged" ? "Ranged" : (sl.key === "offhand" ? "Off-Hand" : LSlot(sl.label))))
+                      : LSlot(sl.label);
                     ctx.fillStyle = th.muted;
                     ctx.font = `600 10.5px ${fontSans}`;
                     ctx.fillText(compactLbl, mx + innerPad, sy + 25);
@@ -15086,7 +15122,7 @@
                   : t("auditShovelSummonedSub", "检测到出战队伍中已有夸塞魔「小趴铲」：召唤出来对话一次即可弹出成就；若尚未学永久技能，保持原名不改名，让法师/术士/邪术师对话即可学会（必要时穿过魔镜后再对一次话）。"));
               } else if (qCnt > 0) {
                 tagType = "info"; statusText = t("auditShovelScroll", `📜 持有卷轴 ×${qCnt}`, { cnt: qCnt });
-                detailLines.push(t("auditShovelScrollSub", "检测到包/箱持有「夸塞魔召唤术卷轴」：召唤出来对话一下即可跳成就；想白嫖永久召唤技能千万别改名，随后用队伍法师/术士/邪术师对话即可学会！"));
+                detailLines.push(t("auditShovelScrollSub", "检测到包/箱持有「夸塞魔召唤术卷轴」：召唤出来对话一下即可跳成就；想永久学会召唤技能千万别改名，随后用队伍法师/术士/邪术师对话即可学会！"));
               } else {
                 tagType = achChecks[au.id] ? "success" : "default";
                 statusText = achChecks[au.id] ? manualLbl : t("auditShovelPending", "待手动确认");
