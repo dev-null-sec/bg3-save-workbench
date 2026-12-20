@@ -1691,7 +1691,8 @@ window.__BG3_GUIDE_CHECKLIST__ = {
                               "stageOrder":  4,
                               "levels":  [
                                              "BGO_Main_A",
-                                             "CTY_Main_A"
+                                             "CTY_Main_A",
+                                             "IRN_Main_A"
                                          ],
                               "title":  "第3幕局部绝版关口 · 弗格对话 / 钢铁铸造厂 / 谋杀裁判所",
                               "severity":  "critical",
@@ -1716,6 +1717,7 @@ window.__BG3_GUIDE_CHECKLIST__ = {
                               "levels":  [
                                              "BGO_Main_A",
                                              "CTY_Main_A",
+                                             "IRN_Main_A",
                                              "END_Main"
                                          ],
                               "title":  "终局最后关口 · 乘船驶向变形池 (不可逆终战前)",
