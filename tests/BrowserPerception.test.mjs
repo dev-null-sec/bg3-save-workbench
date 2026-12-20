@@ -283,7 +283,7 @@ async function run() {
 
       // Corrupt .lsv graceful error test directly against Worker
       const badRes = await cdp.eval(`(async () => {
-        const w = new Worker('/wasm/worker.js');
+        const w = new Worker('/wasm/worker.js', { type: 'module' });
         return await new Promise((resolve) => {
           const timer = setTimeout(() => { w.terminate(); resolve({ ok: false, error: 'timeout' }); }, 20000);
           w.onmessage = (e) => {
@@ -303,8 +303,8 @@ async function run() {
         });
       })()`);
       assert.ok(
-        badRes && (badRes.type === "error" || badRes.type === "worker_error" || badRes.ok === false),
-        `Corrupt WASM parse did not fail cleanly: ${JSON.stringify(badRes)}`
+        badRes && badRes.type === "result" && badRes.ok === false,
+        `Corrupt WASM parse did not return clean result error: ${JSON.stringify(badRes)}`
       );
       wasmSummary = `OK (EPI_Main_A / Honour / ${expected.hero.name} + corrupt-byte rejection)`;
     }

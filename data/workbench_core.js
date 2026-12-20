@@ -61,12 +61,14 @@
     const resolveKey = (tok) => {
       const t = String(tok || "").trim().toLowerCase();
       if (!t || t === "主属性" || t === "主施法属性" || t.startsWith("primary")) return primaryKey || null;
+      const fullMap = { strength: "str", dexterity: "dex", constitution: "con", intelligence: "int", wisdom: "wis", charisma: "cha" };
+      if (fullMap[t]) return fullMap[t];
       const hit = BD_STAT_KEYS.find(sk => t.startsWith(sk.zh) || t === sk.en.toLowerCase() || t === sk.key);
       return hit ? hit.key : null;
     };
     // Handle dual-option ASI such as "INT or WIS +2" before single-stat matching
     let work = cleaned.replace(
-      /\b(STR|DEX|CON|INT|WIS|CHA)\s*(?:or|\/)\s*(STR|DEX|CON|INT|WIS|CHA)\s*\+2\b/gi,
+      /\b(STR|DEX|CON|INT|WIS|CHA|Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma)\s*(?:or|\/)\s*(STR|DEX|CON|INT|WIS|CHA|Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma)\s*\+2\b/gi,
       (_m, a, b) => {
         const ka = resolveKey(a);
         const kb = resolveKey(b);
@@ -75,19 +77,19 @@
         return " ";
       }
     );
-    const asiPat = /(?:\+2\s*(主施法属性|主属性|STR|DEX|CON|INT|WIS|CHA)|(主施法属性|主属性|Primary(?:\s*Stat)?|力|敏|体|智|感|魅|力量|敏捷|体质|智力|感知|魅力|STR|DEX|CON|INT|WIS|CHA)\s*\+2)/gi;
+    const asiPat = /(?:\+2\s*(主施法属性|主属性|力量|敏捷|体质|智力|感知|魅力|力|敏|体|智|感|魅|Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma|STR|DEX|CON|INT|WIS|CHA)(?![A-Za-z])|(主施法属性|主属性|Primary(?:\s*Stat)?|力量|敏捷|体质|智力|感知|魅力|力|敏|体|智|感|魅|Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma|STR|DEX|CON|INT|WIS|CHA)\s*\+2)/gi;
     let mAsi;
     while ((mAsi = asiPat.exec(work)) !== null) {
       const k = resolveKey(mAsi[1] || mAsi[2]);
       if (k) adds[k] += 2;
     }
     const halfSpecs = [
-      ["str", /(?:(?:\(|（|\s|^)(?:力|力量|STR)\s*\+1|\+1\s*(?:(?:力|力量)|STR\b))/gi],
-      ["dex", /(?:(?:\(|（|\s|^)(?:敏|敏捷|DEX)\s*\+1|\+1\s*(?:(?:敏|敏捷)|DEX\b))/gi],
-      ["con", /(?:(?:\(|（|\s|^)(?:体|体质|CON)\s*\+1|\+1\s*(?:(?:体|体质)|CON\b))/gi],
-      ["int", /(?:(?:\(|（|\s|^)(?:智|智力|INT)\s*\+1|\+1\s*(?:(?:智|智力)|INT\b))/gi],
-      ["wis", /(?:(?:\(|（|\s|^)(?:感|感知|WIS)\s*\+1|\+1\s*(?:(?:感|感知)|WIS\b))/gi],
-      ["cha", /(?:(?:\(|（|\s|^)(?:魅|魅力|CHA)\s*\+1|\+1\s*(?:(?:魅|魅力)|CHA\b))/gi]
+      ["str", /(?:(?:\(|（|\s|^)(?:力量|力|STR|Strength)\s*\+1|\+1\s*(?:(?:力量|力)|(?:STR|Strength)\b))/gi],
+      ["dex", /(?:(?:\(|（|\s|^)(?:敏捷|敏|DEX|Dexterity)\s*\+1|\+1\s*(?:(?:敏捷|敏)|(?:DEX|Dexterity)\b))/gi],
+      ["con", /(?:(?:\(|（|\s|^)(?:体质|体|CON|Constitution)\s*\+1|\+1\s*(?:(?:体质|体)|(?:CON|Constitution)\b))/gi],
+      ["int", /(?:(?:\(|（|\s|^)(?:智力|智|INT|Intelligence)\s*\+1|\+1\s*(?:(?:智力|智)|(?:INT|Intelligence)\b))/gi],
+      ["wis", /(?:(?:\(|（|\s|^)(?:感知|感|WIS|Wisdom)\s*\+1|\+1\s*(?:(?:感知|感)|(?:WIS|Wisdom)\b))/gi],
+      ["cha", /(?:(?:\(|（|\s|^)(?:魅力|魅|CHA|Charisma)\s*\+1|\+1\s*(?:(?:魅力|魅)|(?:CHA|Charisma)\b))/gi]
     ];
     halfSpecs.forEach(([k, re]) => {
       let mHalf;
@@ -95,8 +97,8 @@
         adds[k] += 1;
       }
     });
-    // Heavy Armour Master implies +1 STR when not already annotated with explicit (力+1)/(STR+1)/(+1 STR)
-    const hamPat = /(?:重甲大师|Heavy Armou?r Master)(?!\s*(?:\(|（)\s*(?:(?:\+1\s*)?(?:力|力量|STR)|(?:力|力量|STR)\s*\+1))/gi;
+    // Heavy Armour Master implies +1 STR when not already annotated with explicit (力+1)/力+1/(STR+1)/STR +1/(+1 Strength)
+    const hamPat = /(?:重甲大师|Heavy Armou?r Master)(?!\s*(?:(?:\(|（)\s*)?(?:(?:\+1\s*)?(?:力量|力|Strength|STR)\b|(?:力量|力|Strength|STR)\s*\+1))/gi;
     while (hamPat.exec(work) !== null) {
       adds.str += 1;
     }
@@ -175,7 +177,7 @@
       });
       pbSplitText = parts.join(" · ");
     }
-    return { minCost, pbOk: minCost <= 27, pbSplitText, cells };
+    return { minCost, pbValid: bestP2 >= 0, pbOk: bestP2 >= 0 && minCost <= 27, pbSplitText, cells };
   }
 
   function localizeStoryNight(qn, lang, zhMetaMap, enCampNights) {
@@ -289,6 +291,8 @@
     const hasAraj = !!o.hasAraj;
     const hasMirror = !!o.hasMirror;
     const hasMirrorMinorCha = !!o.hasMirrorMinorCha;
+    const hagStatKey = String(o.hagStatKey || "").toLowerCase() || primaryKey;
+    const mirrorStatKey = String(o.mirrorStatKey || "").toLowerCase() || primaryKey;
     const slotItemIds = Array.isArray(o.slotItemIds) ? o.slotItemIds.filter(Boolean) : [];
     const elixirEffect = parseElixirStatEffect(o.elixirStr);
 
@@ -330,16 +334,16 @@
       const startVal = Number(stMap[k]) || 8;
       const asiAdd = k === primaryKey ? asiBonus : 0;
       const halfAdd = Number(halfByKey[k]) || 0;
-      const hagAdd = (k === primaryKey && hasHag) ? 1 : 0;
+      const hagAdd = (k === hagStatKey && hasHag) ? 1 : 0;
       const rawNatural = startVal + asiAdd + halfAdd + hagAdd;
       // BG3 natural stat + feat ASI + Hag's Hair cannot exceed 20
       let natVal = Math.min(20, rawNatural);
       if (rawNatural > 20) overCappedNatural[k] = rawNatural - 20;
 
-      // Apply Araj (+2 STR up to 24) and Mirror of Loss (+2 Primary, +1 Patriar CHA up to 24)
+      // Apply Araj (+2 STR up to 24) and Mirror of Loss (+2 target stat, +1 Patriar CHA up to 24)
       let permaVal = natVal;
       if (k === "str" && hasAraj) permaVal = Math.min(24, permaVal + 2);
-      if (k === primaryKey && hasMirror) permaVal = Math.min(24, permaVal + 2);
+      if (k === mirrorStatKey && hasMirror) permaVal = Math.min(24, permaVal + 2);
       if (k === "cha" && hasMirrorMinorCha) permaVal = Math.min(24, permaVal + 1);
       naturalFinals[k] = permaVal;
 
@@ -363,10 +367,11 @@
   function getArmorShieldProficiency(classText, raceText) {
     const cls = String(classText || "");
     const race = String(raceText || "");
-    const heavy = /(?:战士|圣武士|Fighter|Paladin|奥法骑|Eldritch|冠军|Champion|战师|BattleMaster|圣卫|古贤|复仇|破誓|生命领域|风暴领域|战争领域|自然领域|风暴牧|生命牧|战争牧|Life Domain|Tempest Domain|War Domain|Nature Domain|Tempest)/i.test(cls);
-    const medium = heavy || /(?:野蛮人|Barbarian|游侠|Ranger|牧师|Cleric|德鲁伊|Druid|剑舞|勇气|咒剑|Swords|Valour|Valor|Hexblade|幽追|Gloom|巨人蛮|狂战|Berserker|星辰|Stars)/i.test(cls) || /(?:吉斯洋基|矮人|Githyanki|Dwarf)/i.test(race);
-    const light = medium || /(?:游荡者|Rogue|吟游诗人|Bard|邪术师|Warlock|刺客|Assassin|盗贼|Thief|风流|Swashbuckler|人类|半精灵|Human|Half-Elf)/i.test(cls + " " + race);
-    const shield = /(?:战士|圣武士|牧师|德鲁伊|游侠|野蛮人|勇气|咒剑|Fighter|Paladin|Cleric|Druid|Ranger|Barbarian|Valour|Valor|Hexblade|风暴牧|光明牧|生命牧|星辰)/i.test(cls) || /(?:人类|半精灵|Human|Half-Elf)/i.test(race);
+    const heavy = /(?:战士|圣武士|\bFighter\b|\bPaladin\b|奥法骑|\bEldritch\b|冠军|\bChampion\b|战师|\bBattleMaster\b|圣卫|古贤|复仇|破誓|生命领域|风暴领域|战争领域|自然领域|风暴牧|生命牧|战争牧|Life Domain|Tempest Domain|War Domain|Nature Domain|\bTempest\b)/i.test(cls);
+    const isShieldDwarf = /(?:盾矮人|Shield\s*Dwarf)/i.test(race) || (/(?:矮人|\bDwarf\b)/i.test(race) && !/(?:灰矮人|金矮人|\bDuergar\b|Gold\s*Dwarf)/i.test(race));
+    const medium = heavy || /(?:野蛮人|\bBarbarian\b|游侠|\bRanger\b|牧师|\bCleric\b|德鲁伊|\bDruid\b|剑舞|勇气|咒剑|\bSwords\b|\bValou?r\b|\bHexblade\b|幽追|\bGloom\b|巨人蛮|狂战|\bBerserker\b|星辰|\bStars\b)/i.test(cls) || /(?:吉斯洋基|\bGithyanki\b)/i.test(race) || isShieldDwarf;
+    const light = medium || /(?:游荡者|\bRogue\b|吟游诗人|\bBard\b|邪术师|\bWarlock\b|刺客|\bAssassin\b|盗贼|\bThief\b|风流|\bSwashbuckler\b|人类|半精灵|\bHuman\b|\bHalf-?Elf\b)/i.test(cls + " " + race);
+    const shield = /(?:战士|圣武士|牧师|德鲁伊|游侠|野蛮人|勇气|咒剑|\bFighter\b|\bPaladin\b|\bCleric\b|\bDruid\b|\bRanger\b|\bBarbarian\b|\bValou?r\b|\bHexblade\b|风暴牧|光明牧|生命牧|星辰)/i.test(cls) || /(?:人类|半精灵|\bHuman\b|\bHalf-?Elf\b)/i.test(race);
     return { heavy, medium, light, shield };
   }
 
@@ -445,7 +450,7 @@
     const isModOver12 = saveLv > 12;
     const saveAb = pm.abilities;
     const baseAb = (pm.baseAbilities && typeof pm.baseAbilities === "object") ? pm.baseAbilities : null;
-    const saveFeats = Array.isArray(pm.saveFeats) ? pm.saveFeats : [];
+    const saveFeats = Array.isArray(pm.saveFeats) ? pm.saveFeats.filter(sf => sf && typeof sf === "object") : [];
     const saveEarnedFeats = countSaveEarnedFeats(pm.classSplits, saveLv);
     const featEntries = parseFeatTimelineEntries(o.featsStr || "", primaryKey);
 
@@ -604,11 +609,13 @@
         ((saveVal - expectedBeforeMirror) === 2 || (saveVal - expectedBeforeMirror) === 1))
       );
 
-      // Check true opening-stat odd waste on baseActual (if available) rather than blaming Smuggler's Ring -1!
+      // Check true opening-stat odd waste on baseActual (if available) rather than blaming Smuggler's Ring -1 or flagging +1 gear (e.g. Khalid's Gift) that makes live score even!
       const effectiveOddCheckVal = baseActual !== null
         ? (baseActual + usedFeatAddOnK + (saveHagKey === k ? 1 : 0))
         : saveVal;
-      const intentionalOdd = (k === primaryKey && pendingHag && effectiveOddCheckVal === 17) ||
+      const gearEvensOutOdd = saveGearAdds[k] !== 0 && Number.isFinite(saveVal) && (saveVal % 2 === 0);
+      const intentionalOdd = gearEvensOutOdd ||
+        (k === primaryKey && pendingHag && effectiveOddCheckVal === 17) ||
         (k === "cha" && ((saveMinorCha && saveVal % 2 === 1) || (!!o.plannedMirrorMinorCha && mirrorMatched && saveVal % 2 === 1 && saveVal >= 21))) ||
         (baseActual === null && saveGearAdds[k] !== 0 && (saveVal - saveGearAdds[k]) % 2 === 0) ||
         (baseActual === null && saveVal === planStart && futureHalfKeys.has(k)) ||
@@ -641,13 +648,23 @@
       const { k, lbl, planStart, baseActual, saveVal, expectedAtSave, delta, lockInfo, lockSources, natTruthExp, mirrorMatched, earlyMatched, featExplainedDelta, featDelta, gearDelta, usedFeatAddOnK, isOddWaste } = ev;
       let status = "ok";
       let hint = "";
-      if (lockInfo) {
+      if (!Number.isFinite(saveVal)) {
+        status = "warn";
+        hint = isEn ? `${lbl} score missing from save data` : `存档缺少${lbl}属性数值`;
+        issues.push({ severity: "warn", code: "missing_ability", key: k, msg: hint });
+      } else if (lockInfo) {
         const lockLabel = isEn ? (lockInfo.labelEn || "gear") : (lockInfo.labelZh || "装备");
         const statNaturallyBeatsLock = natTruthExp > lockInfo.value;
+        const lockNotActive = saveVal < lockInfo.value;
         const lockWarns = [];
 
-        // 0) Redundant lock when natural score already beats lock floor (e.g. 22 natural STR + 21 Hill Giant Elixir)
-        if (statNaturallyBeatsLock) {
+        if (lockNotActive) {
+          const msg = isEn
+            ? `${lockLabel} expects ${lbl} ${lockInfo.value}, but save shows ${saveVal} (lock effect not active yet)`
+            : `检测到${lockLabel}(预期${lbl} ${lockInfo.value})，但存档当前${lbl}仅 ${saveVal}（锁值尚未生效，请确认已穿戴/饮用）`;
+          issues.push({ severity: "warn", code: "lock_not_active", key: k, msg });
+          lockWarns.push(msg);
+        } else if (statNaturallyBeatsLock) {
           const msg = isEn
             ? `Natural ${lbl} (${natTruthExp}) already exceeds ${lockLabel} (${lockInfo.value}); elixir/gear lock has no effect`
             : `天然${lbl}已达 ${natTruthExp}，${lockLabel}(${lockInfo.value})不再生效，建议改喝嗜血/警觉灵药或云巨人药`;
@@ -819,8 +836,10 @@
         const effBase = (baseActual !== null ? baseActual : saveVal);
         const effPlan = (baseActual !== null ? (planStart + earnedFeatAdds[k]) : expectedAtSave);
         const isLegalEvenSecondary = effBase % 2 === 0 && effPlan % 2 === 0 &&
+          Math.abs(effBase - effPlan) <= 2 &&
           ((effBase >= 12 && effPlan >= 12) || (k !== "con" && effBase >= 8 && effBase <= 12 && effPlan >= 8 && effPlan <= 12));
-        const isValidLateralSwap = !isPrim && !isOddWaste && basePb.pbOk && isLegalEvenSecondary;
+        const isUnderInvestedDrop = (effBase < effPlan) && basePb.pbValid && basePb.minCost <= 25;
+        const isValidLateralSwap = !isPrim && !isOddWaste && basePb.pbOk && isLegalEvenSecondary && !isUnderInvestedDrop;
         const isModOver12Upgrade = isModOver12 && !isOddWaste && delta > 0 && delta % 2 === 0 && saveVal <= 26;
         if (isValidLateralSwap) {
           status = "ok";
@@ -867,7 +886,7 @@
         planStart,
         baseActual,
         expectedAtSave: earlyMatched ? saveVal : expectedAtSave,
-        saveVal: Number.isFinite(saveVal) ? saveVal : expectedAtSave,
+        saveVal: Number.isFinite(saveVal) ? saveVal : null,
         delta: earlyMatched ? 0 : delta,
         isLocked: !!lockInfo,
         isOddWaste,
@@ -879,10 +898,13 @@
     });
 
     if (baseAb && !basePb.pbOk) {
+      const pbOverMsg = basePb.pbValid
+        ? (isEn ? `Save creation point-buy exceeds 27 (${basePb.minCost}/27)` : `开卡加点超出常规 27 点 (${basePb.minCost}/27)`)
+        : (isEn ? "Save creation stats do not match standard 27-point-buy (+2/+1)" : "开卡加点不符合常规 27 点规则（无法匹配 +2/+1 分配）");
       issues.push({
         severity: "warn",
         code: "base_pb_over",
-        msg: isEn ? `Save creation point-buy exceeds 27 (${basePb.minCost}/27)` : `开卡加点超出常规 27 点 (${basePb.minCost}/27)`
+        msg: pbOverMsg
       });
     } else if (baseAb && basePb.minCost < 27) {
       issues.push({
@@ -937,7 +959,7 @@
     }
 
     // Class & Early-Multiclass trajectory checks
-    const splits = Array.isArray(pm.classSplits) ? pm.classSplits : [];
+    const splits = Array.isArray(pm.classSplits) ? pm.classSplits.filter(s => s && typeof s === "object") : [];
     const classHints = Array.isArray(o.classHints) ? o.classHints : [];
     if (classHints.length > 0 && (splits.length > 0 || pm.classes)) {
       const actualClsBlob = [
