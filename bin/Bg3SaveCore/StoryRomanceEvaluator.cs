@@ -98,7 +98,9 @@ public static class StoryRomanceEvaluator
     {
         string key = StripOsirisUuid(rawId);
         if (byKey.TryGetValue(key, out var exact)) return exact;
-        string noPatch = key.EndsWith("Patch", StringComparison.Ordinal) ? key[..^5] : key;
+        string noPatch = key.EndsWith("_Patch", StringComparison.Ordinal)
+            ? key[..^6]
+            : (key.EndsWith("Patch", StringComparison.Ordinal) ? key[..^5] : key);
         if (byKey.TryGetValue(noPatch, out var pHit)) return pHit;
         if (key.StartsWith("NIGHT_", StringComparison.Ordinal))
         {
@@ -204,6 +206,7 @@ public static class StoryRomanceEvaluator
         string activeCampName = activeCamp;
         double levelAct = levelId switch
         {
+            var s when s.StartsWith("TUT", StringComparison.Ordinal) => 0,
             var s when s.StartsWith("CRE", StringComparison.Ordinal) => 1.5,
             var s when s.StartsWith("SCL", StringComparison.Ordinal) || s.StartsWith("INT", StringComparison.Ordinal) => 2,
             var s when s.StartsWith("BGO", StringComparison.Ordinal) || s.StartsWith("CTY", StringComparison.Ordinal) || s.StartsWith("IRN", StringComparison.Ordinal) || s.StartsWith("END", StringComparison.Ordinal) || s.StartsWith("EPI", StringComparison.Ordinal) => 3,
@@ -314,25 +317,27 @@ public static class StoryRomanceEvaluator
             }
         }
 
-        var datingMap = new Dictionary<string, string>(StringComparer.Ordinal);
-        var datingByAvatar = new Dictionary<string, int>(StringComparer.Ordinal);
-        foreach (var r in GetDbRows(dbs, "DB_ORI_Dating"))
-        {
-            if (r.Count < 2) continue;
-            string av = AsStr(r[0]), co = AsStr(r[1]);
-            datingMap[co] = av;
-            datingByAvatar[av] = datingByAvatar.GetValueOrDefault(av) + 1;
-        }
-
         var partnerMap = new Dictionary<string, string>(StringComparer.Ordinal);
         var partneredAvatars = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
         foreach (var r in GetDbRows(dbs, "DB_ORI_Partnered"))
         {
             if (r.Count < 2) continue;
             string av = AsStr(r[0]), co = AsStr(r[1]);
+            if (deadSet.Contains(av) || deadSet.Contains(co)) continue;
             partnerMap[co] = av;
             if (!partneredAvatars.TryGetValue(av, out var pset)) { pset = new HashSet<string>(StringComparer.Ordinal); partneredAvatars[av] = pset; }
             pset.Add(co);
+        }
+
+        var datingMap = new Dictionary<string, string>(StringComparer.Ordinal);
+        var datingByAvatar = new Dictionary<string, int>(StringComparer.Ordinal);
+        foreach (var r in GetDbRows(dbs, "DB_ORI_Dating"))
+        {
+            if (r.Count < 2) continue;
+            string av = AsStr(r[0]), co = AsStr(r[1]);
+            if (deadSet.Contains(av) || deadSet.Contains(co) || partnerMap.ContainsKey(co)) continue;
+            if (datingMap.TryAdd(co, av))
+                datingByAvatar[av] = datingByAvatar.GetValueOrDefault(av) + 1;
         }
 
         var freeDatingSet = new HashSet<string>(StringComparer.Ordinal);
@@ -625,15 +630,23 @@ public static class StoryRomanceEvaluator
                 candById[nid] = (nid, pri);
         }
 
+        var doneNightCanonicalKeys = new HashSet<string>(StringComparer.Ordinal);
+        foreach (string dn in doneNights)
+        {
+            string stripped = StripOsirisUuid(dn);
+            if (stripped.Length > 0) doneNightCanonicalKeys.Add(stripped);
+            doneNightCanonicalKeys.Add(ResolveCampNightMeta(dn, nightMetaByKey).Key);
+        }
+
         var readyPool = new List<(string NightId, int Priority)>();
         foreach (var entry in candById.Values)
         {
             string nid = entry.NightId;
-            if (doneNights.Contains(nid)) continue;
+            if (doneNights.Contains(nid) || doneNightCanonicalKeys.Contains(StripOsirisUuid(nid))) continue;
             if (campAnyDefined.Contains(nid) && !string.IsNullOrEmpty(activeCamp) && !campValid.Contains(nid)) continue;
 
             if (cancelledByMap.TryGetValue(nid, out var cbList) &&
-                cbList.Any(cf => globalFlags.Contains(cf) || doneNights.Contains(cf)))
+                cbList.Any(cf => globalFlags.Contains(cf) || doneNights.Contains(cf) || doneNightCanonicalKeys.Contains(StripOsirisUuid(cf))))
                 continue;
 
             if (reqsByNight.TryGetValue(nid, out var reqRows))
