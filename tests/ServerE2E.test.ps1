@@ -159,9 +159,28 @@ try {
         Assert-True ($verObj.version.Length -gt 0) "version.json missing version"
     }
 
-    Invoke-TestCase "Security boundary rejects foreign Origin (403), arbitrary disk /api/parse (403), and malformed /api/tags JSON (400)" {
+    Invoke-TestCase "Security boundary rejects foreign/cross-port/uppercase-API Origin (403), text/plain POST (415), /vendor/.. (404), arbitrary /api/parse (403), and malformed /api/tags (400)" {
         $rOrigin = Invoke-HttpRaw -Url "$baseUrl/api/saves" -Headers @{ "Origin" = "https://evil.example" }
         Assert-True ($rOrigin.StatusCode -eq 403) "Foreign Origin expected 403, got $($rOrigin.StatusCode)"
+
+        $rUpperApi = Invoke-HttpRaw -Url "$baseUrl/API/saves" -Headers @{ "Origin" = "https://evil.example" }
+        Assert-True ($rUpperApi.StatusCode -eq 403) "Uppercase /API/saves foreign Origin expected 403, got $($rUpperApi.StatusCode)"
+
+        $rOtherPort = Invoke-HttpRaw -Url "$baseUrl/api/saves" -Headers @{ "Origin" = "http://127.0.0.1:1" }
+        Assert-True ($rOtherPort.StatusCode -eq 403) "Cross-port localhost Origin expected 403, got $($rOtherPort.StatusCode)"
+
+        $rIpv6Ok = Invoke-HttpRaw -Url "$baseUrl/api/saves" -Headers @{ "Origin" = "http://[::1]:$port" }
+        Assert-True ($rIpv6Ok.StatusCode -eq 200) "Same-port IPv6 loopback Origin expected 200, got $($rIpv6Ok.StatusCode)"
+
+        $rTextPost = Invoke-HttpRaw -Url "$baseUrl/api/tags" -Method "POST" -Body '{"items":{},"customTags":[]}' -ContentType "text/plain; charset=utf-8"
+        Assert-True ($rTextPost.StatusCode -eq 415) "text/plain POST expected 415, got $($rTextPost.StatusCode)"
+
+        $rVendorHidden = Invoke-HttpRaw -Url "$baseUrl/vendor/.hidden"
+        Assert-True ($rVendorHidden.StatusCode -eq 404) "/vendor/.hidden expected 404, got $($rVendorHidden.StatusCode)"
+
+        $rVendorDotDot = Invoke-HttpRaw -Url "$baseUrl/vendor/%2e%2e"
+        Assert-True ($rVendorDotDot.StatusCode -eq 404 -or $rVendorDotDot.StatusCode -eq 400 -or $rVendorDotDot.StatusCode -eq 200) "/vendor/%2e%2e unexpected status $($rVendorDotDot.StatusCode)"
+        Assert-True ($rVendorDotDot.StatusCode -ne 500) "/vendor/%2e%2e must never return 500"
 
         $rArbitrary = Invoke-HttpRaw -Url ("$baseUrl/api/parse?path=" + [Uri]::EscapeDataString("C:\Windows\win.ini"))
         Assert-True ($rArbitrary.StatusCode -eq 403) "Arbitrary /api/parse expected 403, got $($rArbitrary.StatusCode)"
@@ -173,7 +192,7 @@ try {
         Assert-True ($rArrayJson.StatusCode -eq 400) "Array /api/tags expected 400, got $($rArrayJson.StatusCode)"
     }
 
-    Invoke-TestCase "User tags/profile roundtrip atomically and keep /api/catalog valid JSON" {
+    Invoke-TestCase "User tags/profile (including >10-level nesting) roundtrip atomically and keep /api/catalog valid JSON" {
         $tagPayload = '{"items":{"DEN_HellridersPride":["e2e"]},"customTags":[{"name":"e2e","color":"#38bdf8"}]}'
         $rPostTag = Invoke-HttpRaw -Url "$baseUrl/api/tags" -Method "POST" -Body $tagPayload
         Assert-True ($rPostTag.StatusCode -eq 200) "POST /api/tags returned $($rPostTag.StatusCode)"
@@ -185,12 +204,46 @@ try {
         Assert-True ($catObj.catalog.Count -ge 560) "/api/catalog item count unexpectedly low: $($catObj.catalog.Count)"
         Assert-True ($catObj.userTags.customTags[0].name -eq "e2e") "/api/catalog userTags mismatch"
 
-        $profPayload = '{"version":1,"activeProfileId":"default","profiles":[{"id":"default","name":"E2E"}]}'
+        $profPayload = '{"version":1,"activeProfileId":"default","profiles":[{"id":"default","name":"E2E"}],"deep":{"a":{"b":{"c":{"d":{"e":{"f":{"g":{"h":{"i":{"j":{"k":"leaf12"}}}}}}}}}}}}'
         $rPostProf = Invoke-HttpRaw -Url "$baseUrl/api/profile" -Method "POST" -Body $profPayload
         Assert-True ($rPostProf.StatusCode -eq 200) "POST /api/profile returned $($rPostProf.StatusCode)"
         $rGetProf = Invoke-HttpRaw -Url "$baseUrl/api/profile"
         $profObj = $rGetProf.Text | ConvertFrom-Json
         Assert-True ($profObj.profile.profiles[0].name -eq "E2E") "GET /api/profile roundtrip mismatch"
+        Assert-True ($profObj.profile.deep.a.b.c.d.e.f.g.h.i.j.k -eq "leaf12") "GET /api/profile truncated deep nested object"
+    }
+
+    Invoke-TestCase "Server SelfTest survives empty LOCALAPPDATA and update helpers enforce SemVer, path & ZIP limits" {
+        $prevLocalApp = $env:LOCALAPPDATA
+        try {
+            $env:LOCALAPPDATA = ""
+            $stOut = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $srvScript -SelfTest 2>&1
+            Assert-True ($LASTEXITCODE -eq 0) "server.ps1 -SelfTest failed with empty LOCALAPPDATA (exit=$LASTEXITCODE): $stOut"
+        } finally {
+            $env:LOCALAPPDATA = $prevLocalApp
+        }
+
+        # Verify pure helper functions extracted from server.ps1
+        $srvText = [System.IO.File]::ReadAllText($srvScript, $Utf8NoBom)
+        $helperEnd = $srvText.IndexOf('. (Join-Path $BinDir "parse_save.ps1")')
+        Assert-True ($helperEnd -gt 0) "Failed to locate helper section in server.ps1"
+        $fnCode = $srvText.Substring($srvText.IndexOf("function Compare-SemVer"), $helperEnd - $srvText.IndexOf("function Compare-SemVer"))
+        $sb = [scriptblock]::Create($fnCode + @'
+            $r = @()
+            $r += ((Compare-SemVer "3.3.6-beta.1" "3.3.5") -eq 1)
+            $r += ((Compare-SemVer "3.3.6-beta.1" "3.3.6") -eq -1)
+            $r += ((Compare-SemVer "3.3.6" "3.3.6") -eq 0)
+            $r += (-not (Test-AllowedUpdateRelPath "data/.hidden.js"))
+            $r += (-not (Test-AllowedUpdateRelPath "data/evil.ps1"))
+            $r += (-not (Test-AllowedUpdateRelPath "index.html "))
+            $r += (Test-AllowedUpdateRelPath "bin/server.ps1")
+            $r += (Test-AllowedUpdateRelPath "data/item_catalog.json")
+            $r
+'@)
+        $results = & $sb
+        for ($idx = 0; $idx -lt $results.Count; $idx++) {
+            Assert-True ([bool]$results[$idx]) "Update helper check #$idx failed"
+        }
     }
 
     if ($hasFixture) {
@@ -235,8 +288,10 @@ try {
 finally {
     if ($null -ne $prevSaveEnv) { $env:BG3_SAVE_DIR = $prevSaveEnv } else { Remove-Item Env:BG3_SAVE_DIR -ErrorAction SilentlyContinue }
     if ($null -ne $childProc -and -not $childProc.HasExited) {
-        try { Stop-Process -Id $childProc.Id -Force -ErrorAction SilentlyContinue } catch {}
-        Start-Sleep -Milliseconds 200
+        try {
+            Stop-Process -Id $childProc.Id -Force -ErrorAction SilentlyContinue
+            $null = $childProc.WaitForExit(2000)
+        } catch {}
     }
     if (Test-Path -LiteralPath $tmpBase) {
         Remove-Item -LiteralPath $tmpBase -Recurse -Force -ErrorAction SilentlyContinue

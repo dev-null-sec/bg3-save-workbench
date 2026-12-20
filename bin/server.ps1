@@ -7,7 +7,8 @@
 $ErrorActionPreference = 'Stop'
 $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
-$BinDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$BinDir = if ($MyInvocation.MyCommand.Path) { Split-Path -Parent $MyInvocation.MyCommand.Path } else { $PSScriptRoot }
+if (-not $BinDir) { $BinDir = Join-Path (Get-Location).Path "bin" }
 $RootDir = Split-Path -Parent $BinDir
 $CacheDir = Join-Path $RootDir "cache"
 $IsZhLocale = ([System.Globalization.CultureInfo]::CurrentUICulture.Name -match '^zh') -or ([System.Globalization.CultureInfo]::InstalledUICulture.Name -match '^zh')
@@ -44,29 +45,66 @@ function Get-FileSha256Hex {
 
 function Compare-SemVer {
     param([string]$A, [string]$B)
-    $pa = (($A -replace '^v','') -split '\.') | ForEach-Object { $n = 0; [void][int]::TryParse($_, [ref]$n); $n }
-    $pb = (($B -replace '^v','') -split '\.') | ForEach-Object { $n = 0; [void][int]::TryParse($_, [ref]$n); $n }
-    for ($i = 0; $i -lt 3; $i++) {
+    $cleanA = (([string]$A).Trim() -replace '^v', '') -replace '\+.*$', ''
+    $cleanB = (([string]$B).Trim() -replace '^v', '') -replace '\+.*$', ''
+    $splitA = $cleanA -split '-', 2
+    $splitB = $cleanB -split '-', 2
+    $pa = @($splitA[0] -split '\.' | ForEach-Object { $n = 0; [void][int]::TryParse($_, [ref]$n); $n })
+    $pb = @($splitB[0] -split '\.' | ForEach-Object { $n = 0; [void][int]::TryParse($_, [ref]$n); $n })
+    $maxCore = [Math]::Max(3, [Math]::Max($pa.Count, $pb.Count))
+    for ($i = 0; $i -lt $maxCore; $i++) {
         $va = if ($i -lt $pa.Count) { $pa[$i] } else { 0 }
         $vb = if ($i -lt $pb.Count) { $pb[$i] } else { 0 }
         if ($va -gt $vb) { return 1 }
         if ($va -lt $vb) { return -1 }
+    }
+    $preA = if ($splitA.Count -gt 1) { $splitA[1] } else { "" }
+    $preB = if ($splitB.Count -gt 1) { $splitB[1] } else { "" }
+    if (-not $preA -and -not $preB) { return 0 }
+    if (-not $preA -and $preB) { return 1 }
+    if ($preA -and -not $preB) { return -1 }
+    $ida = @($preA -split '\.')
+    $idb = @($preB -split '\.')
+    $maxPre = [Math]::Max($ida.Count, $idb.Count)
+    for ($i = 0; $i -lt $maxPre; $i++) {
+        if ($i -ge $ida.Count) { return -1 }
+        if ($i -ge $idb.Count) { return 1 }
+        $na = 0; $nb = 0
+        $isNumA = [int]::TryParse($ida[$i], [ref]$na)
+        $isNumB = [int]::TryParse($idb[$i], [ref]$nb)
+        if ($isNumA -and $isNumB) {
+            if ($na -gt $nb) { return 1 }
+            if ($na -lt $nb) { return -1 }
+        } elseif ($isNumA -and -not $isNumB) {
+            return -1
+        } elseif (-not $isNumA -and $isNumB) {
+            return 1
+        } else {
+            $c = [string]::CompareOrdinal($ida[$i], $idb[$i])
+            if ($c -gt 0) { return 1 }
+            if ($c -lt 0) { return -1 }
+        }
     }
     return 0
 }
 
 function Test-AllowedUpdateRelPath {
     param([string]$Rel)
-    if (-not $Rel) { return $false }
-    $norm = ($Rel -replace '\\', '/').Trim()
-    if (-not $norm -or $norm.Contains('..') -or $norm.StartsWith('/') -or $norm.Contains(':') -or $norm.Contains('//') -or $norm -match '(^|/)\.(/|$)') { return $false }
+    if (-not $Rel -or $Rel -ne $Rel.Trim()) { return $false }
+    $norm = $Rel -replace '\\', '/'
+    if (-not $norm -or $norm.Contains('..') -or $norm.StartsWith('/') -or $norm.Contains(':') -or $norm.Contains('//') -or $norm -match '(^|/)\.') { return $false }
     if ($norm -match '^(cache/|\.git/|\.agents/|\.github/|docs/)' -or $norm -match '^data/(user_profile\.json|user_tags\.json|snapshot\.js)$' -or $norm -match '\.lsv$') {
         return $false
     }
     if ($norm -match '^(index\.html|README(\.en)?\.md|version\.json|LICENSE|启动存档工作台\.bat|Launch_BG3_Save_Companion\.bat)$') {
         return $true
     }
-    return ($norm -match '^(bin|data|vendor)/[A-Za-z0-9_./-]+\.(ps1|js|json|css|jpg|jpeg|png|webp|svg|woff2|dll|exe|txt|md)$' -or $norm -match '^wasm/[A-Za-z0-9_./-]+\.(js|mjs|json|wasm)$')
+    return (
+        $norm -match '^bin/[A-Za-z0-9_./-]+\.(ps1|dll|exe|json|txt|md)$' -or
+        $norm -match '^data/[A-Za-z0-9_./-]+\.(js|json|css|jpg|jpeg|png|webp|svg|woff2|txt|md)$' -or
+        $norm -match '^vendor/[A-Za-z0-9_./-]+\.(js|css|woff2|svg|png|json|txt|md)$' -or
+        $norm -match '^wasm/[A-Za-z0-9_./-]+\.(js|mjs|json|wasm)$'
+    )
 }
 
 function Resolve-SafeRootUpdatePath {
@@ -87,7 +125,8 @@ function Invoke-HttpDownloadBytes {
     param(
         [string]$Url,
         [int]$TimeoutMs = 15000,
-        [scriptblock]$OnProgress = $null
+        [scriptblock]$OnProgress = $null,
+        [int64]$MaxBytes = 33554432
     )
     $req = [System.Net.HttpWebRequest]::Create($Url)
     $req.Method = "GET"
@@ -121,24 +160,28 @@ function Invoke-HttpDownloadBytes {
     }
     try {
         $totalLen = [int64]$resp.ContentLength
+        if ($MaxBytes -gt 0 -and $totalLen -gt $MaxBytes) {
+            throw "下载文件超出安全大小限制 ($totalLen > $MaxBytes bytes)"
+        }
         $st = $resp.GetResponseStream()
         $ms = New-Object System.IO.MemoryStream
         try {
-            if ($null -eq $OnProgress) {
-                $st.CopyTo($ms)
-            } else {
-                $buf = New-Object byte[] 65536
-                [int64]$loaded = 0
-                $sw = [System.Diagnostics.Stopwatch]::StartNew()
-                [int64]$lastEmitMs = -250
-                while (($read = $st.Read($buf, 0, $buf.Length)) -gt 0) {
-                    $ms.Write($buf, 0, $read)
-                    $loaded += $read
-                    if (($sw.ElapsedMilliseconds - $lastEmitMs) -ge 180) {
-                        $lastEmitMs = $sw.ElapsedMilliseconds
-                        try { & $OnProgress $loaded $totalLen } catch {}
-                    }
+            $buf = New-Object byte[] 65536
+            [int64]$loaded = 0
+            $sw = [System.Diagnostics.Stopwatch]::StartNew()
+            [int64]$lastEmitMs = -250
+            while (($read = $st.Read($buf, 0, $buf.Length)) -gt 0) {
+                $loaded += $read
+                if ($MaxBytes -gt 0 -and $loaded -gt $MaxBytes) {
+                    throw "下载响应超出安全大小限制 ($MaxBytes bytes)"
                 }
+                $ms.Write($buf, 0, $read)
+                if ($null -ne $OnProgress -and ($sw.ElapsedMilliseconds - $lastEmitMs) -ge 180) {
+                    $lastEmitMs = $sw.ElapsedMilliseconds
+                    try { & $OnProgress $loaded $totalLen } catch {}
+                }
+            }
+            if ($null -ne $OnProgress) {
                 try { & $OnProgress $loaded $totalLen } catch {}
             }
             return ,$ms.ToArray()
@@ -187,6 +230,9 @@ function Invoke-UpdateFetchWithFallback {
 
 function Write-BytesAtomic {
     param([string]$TargetPath, [byte[]]$Bytes)
+    if ([System.IO.Directory]::Exists($TargetPath)) {
+        throw "拒绝写入：目标路径是已存在目录 ($TargetPath)"
+    }
     $dir = Split-Path -Parent $TargetPath
     if ($dir -and -not [System.IO.Directory]::Exists($dir)) { [System.IO.Directory]::CreateDirectory($dir) | Out-Null }
     $tmp = "$TargetPath.tmp.$([Guid]::NewGuid().ToString('N').Substring(0, 8))"
@@ -207,7 +253,13 @@ function Write-BytesAtomic {
 }
 
 function Expand-ZipArchiveSafe {
-    param([string]$ZipPath, [string]$DestDir)
+    param(
+        [string]$ZipPath,
+        [string]$DestDir,
+        [int]$MaxEntries = 2000,
+        [int64]$MaxEntryBytes = 67108864,
+        [int64]$MaxTotalBytes = 268435456
+    )
     if (-not [System.IO.Directory]::Exists($DestDir)) { [System.IO.Directory]::CreateDirectory($DestDir) | Out-Null }
     $destFull = [System.IO.Path]::GetFullPath($DestDir)
     if (-not $destFull.EndsWith([System.IO.Path]::DirectorySeparatorChar)) {
@@ -215,6 +267,11 @@ function Expand-ZipArchiveSafe {
     }
     $zip = [System.IO.Compression.ZipFile]::OpenRead($ZipPath)
     try {
+        if ($zip.Entries.Count -gt $MaxEntries) {
+            throw "更新包条目数过多 ($($zip.Entries.Count) > $MaxEntries)，已拒绝解压"
+        }
+        [int64]$totalExtracted = 0
+        $buf = New-Object byte[] 65536
         foreach ($entry in $zip.Entries) {
             $relEntry = $entry.FullName -replace '/', '\'
             $targetPath = [System.IO.Path]::GetFullPath((Join-Path $destFull $relEntry))
@@ -225,9 +282,30 @@ function Expand-ZipArchiveSafe {
                 if (-not [System.IO.Directory]::Exists($targetPath)) { [System.IO.Directory]::CreateDirectory($targetPath) | Out-Null }
                 continue
             }
+            if ($entry.Length -gt $MaxEntryBytes) {
+                throw "更新包单文件超出解压上限 ($($entry.FullName): $($entry.Length) > $MaxEntryBytes bytes)"
+            }
             $parentDir = Split-Path -Parent $targetPath
             if ($parentDir -and -not [System.IO.Directory]::Exists($parentDir)) { [System.IO.Directory]::CreateDirectory($parentDir) | Out-Null }
-            [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $targetPath, $true)
+            $inStream = $entry.Open()
+            $outStream = [System.IO.File]::Open($targetPath, [System.IO.FileMode]::Create, [System.IO.FileAccess]::Write, [System.IO.FileShare]::None)
+            try {
+                [int64]$entryWritten = 0
+                while (($read = $inStream.Read($buf, 0, $buf.Length)) -gt 0) {
+                    $entryWritten += $read
+                    $totalExtracted += $read
+                    if ($entryWritten -gt $MaxEntryBytes) {
+                        throw "更新包单文件实际解压超出上限 ($($entry.FullName) > $MaxEntryBytes bytes)"
+                    }
+                    if ($totalExtracted -gt $MaxTotalBytes) {
+                        throw "更新包累计解压体积超出上限 ($MaxTotalBytes bytes)"
+                    }
+                    $outStream.Write($buf, 0, $read)
+                }
+            } finally {
+                $outStream.Dispose()
+                $inStream.Dispose()
+            }
         }
     } finally {
         $zip.Dispose()
@@ -242,7 +320,7 @@ function Read-RequestBodyUtf8Limited {
         [int]$total = 0
         while (($n = $InputStream.Read($buf, 0, $buf.Length)) -gt 0) {
             $total += $n
-            if ($total -gt $MaxBytes) { throw "请求体超过大小限制 ($MaxBytes bytes)" }
+            if ($total -gt $MaxBytes) { throw (New-Object System.InvalidOperationException("PAYLOAD_TOO_LARGE: 请求体超过大小限制 ($MaxBytes bytes)")) }
             $ms.Write($buf, 0, $n)
         }
         return $Utf8NoBom.GetString($ms.ToArray())
@@ -253,6 +331,9 @@ function Read-RequestBodyUtf8Limited {
 
 function Write-Utf8Atomic {
     param([string]$TargetPath, [string]$Content)
+    if ([System.IO.Directory]::Exists($TargetPath)) {
+        throw "拒绝写入：目标路径是已存在目录 ($TargetPath)"
+    }
     $dir = Split-Path -Parent $TargetPath
     if ($dir -and -not [System.IO.Directory]::Exists($dir)) { [System.IO.Directory]::CreateDirectory($dir) | Out-Null }
     $tmp = "$TargetPath.tmp.$([Guid]::NewGuid().ToString('N').Substring(0, 8))"
@@ -278,7 +359,7 @@ function Test-LocalOriginAllowed {
     if ($secSite -and $secSite -eq "cross-site") { return $false }
     $origin = $Req.Headers["Origin"]
     if ($origin) {
-        return ($origin -match '^https?://(127\.0\.0\.1|localhost)(:\d+)?$')
+        return ($origin -match ("^https?://(127\.0\.0\.1|localhost|\[::1\]):" + [int]$Port + "$"))
     }
     return $true
 }
@@ -415,6 +496,7 @@ function Send-Response {
     $resp.ContentType = $ContentType
     $resp.Headers.Add("Cache-Control", $CacheControl)
     $resp.Headers.Add("Cross-Origin-Resource-Policy", "same-origin")
+    $resp.Headers.Add("X-Frame-Options", "DENY")
     if ($ExtraHeaders) {
         foreach ($hk in $ExtraHeaders.Keys) {
             $resp.Headers.Add($hk, [string]$ExtraHeaders[$hk])
@@ -431,7 +513,7 @@ function Send-Response {
 
 function Send-Json {
     param([System.Net.HttpListenerContext]$Ctx, $Obj, [int]$Code = 200)
-    $json = $Obj | ConvertTo-Json -Depth 10 -Compress
+    $json = $Obj | ConvertTo-Json -Depth 32 -Compress
     Send-Response -Ctx $Ctx -StatusCode $Code -ContentType "application/json; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes($json))
 }
 
@@ -457,6 +539,7 @@ try {
         try {
             $req = $ctx.Request
             $path = $req.Url.AbsolutePath
+            $pathLower = $path.ToLowerInvariant()
             $qp = Get-QueryParams -RawUrl $req.RawUrl
 
             if ($req.HttpMethod -eq "OPTIONS") {
@@ -473,9 +556,16 @@ try {
                 continue
             }
 
-            if (($req.HttpMethod -eq "POST" -or $path.StartsWith("/api/") -or $path -eq "/data/snapshot.js") -and -not (Test-LocalOriginAllowed $req)) {
+            if (($req.HttpMethod -eq "POST" -or $pathLower.StartsWith("/api/") -or $pathLower -eq "/data/snapshot.js") -and -not (Test-LocalOriginAllowed $req)) {
                 Send-Json -Ctx $ctx -Code 403 -Obj ([ordered]@{ ok = $false; error = "Forbidden cross-origin API request" })
                 continue
+            }
+            if ($req.HttpMethod -eq "POST") {
+                $reqCt = [string]$req.ContentType
+                if ($reqCt -match '^\s*(text/plain|application/x-www-form-urlencoded|multipart/form-data)\b') {
+                    Send-Json -Ctx $ctx -Code 415 -Obj ([ordered]@{ ok = $false; error = "Unsupported Content-Type for POST request" })
+                    continue
+                }
             }
 
             if ($path -eq "/" -or $path -eq "/index.html") {
@@ -697,8 +787,9 @@ try {
                 }
             }
             elseif ($path -match '^/vendor/([A-Za-z0-9._-]+)$') {
-                $vFile = Join-Path (Join-Path $RootDir "vendor") $Matches[1]
-                if (Test-Path -LiteralPath $vFile) {
+                $vName = $Matches[1]
+                $vFile = Join-Path (Join-Path $RootDir "vendor") $vName
+                if ($vName -ne '.' -and $vName -ne '..' -and -not $vName.StartsWith('.') -and (Test-Path -LiteralPath $vFile -PathType Leaf)) {
                     $ext = [System.IO.Path]::GetExtension($vFile).ToLowerInvariant()
                     $ct = if ($ext -eq ".css") { "text/css; charset=utf-8" } elseif ($ext -eq ".js") { "application/javascript; charset=utf-8" } else { "application/octet-stream" }
                     $bytes = [System.IO.File]::ReadAllBytes($vFile)
@@ -756,7 +847,21 @@ try {
             elseif ($path -eq "/api/catalog") {
                 $catPath = Join-Path $RootDir "data\item_catalog.json"
                 $tagPath = Join-Path $RootDir "data\user_tags.json"
-                $catJson = if (Test-Path -LiteralPath $catPath) { [System.IO.File]::ReadAllText($catPath, $Utf8NoBom) } else { "[]" }
+                $catJson = "[]"
+                if (Test-Path -LiteralPath $catPath -PathType Leaf) {
+                    $catRaw = [System.IO.File]::ReadAllText($catPath, $Utf8NoBom)
+                    if ([string]::IsNullOrWhiteSpace($catRaw)) {
+                        Send-Json -Ctx $ctx -Code 500 -Obj ([ordered]@{ ok = $false; error = "Catalog data file is empty" })
+                        continue
+                    }
+                    try {
+                        $null = ($catRaw | ConvertFrom-Json)
+                        $catJson = $catRaw.Trim()
+                    } catch {
+                        Send-Json -Ctx $ctx -Code 500 -Obj ([ordered]@{ ok = $false; error = "Catalog data file is corrupted" })
+                        continue
+                    }
+                }
                 $tagJson = '{"items":{},"customTags":[]}'
                 if (Test-Path -LiteralPath $tagPath) {
                     try {
@@ -764,7 +869,7 @@ try {
                         if (-not [string]::IsNullOrWhiteSpace($tagRaw)) {
                             $parsedTag = $tagRaw | ConvertFrom-Json
                             if ($null -ne $parsedTag) {
-                                $tagJson = ($parsedTag | ConvertTo-Json -Depth 6 -Compress)
+                                $tagJson = ($parsedTag | ConvertTo-Json -Depth 32 -Compress)
                             }
                         }
                     } catch {
@@ -777,7 +882,15 @@ try {
             elseif ($path -eq "/api/tags") {
                 $tagPath = Join-Path $RootDir "data\user_tags.json"
                 if ($req.HttpMethod -eq "POST") {
-                    $body = Read-RequestBodyUtf8Limited -InputStream $req.InputStream -MaxBytes 4194304
+                    try {
+                        $body = Read-RequestBodyUtf8Limited -InputStream $req.InputStream -MaxBytes 4194304
+                    } catch {
+                        if ($_.Exception.Message -like "PAYLOAD_TOO_LARGE:*") {
+                            Send-Json -Ctx $ctx -Code 413 -Obj ([ordered]@{ ok = $false; error = "Request body too large" })
+                            continue
+                        }
+                        throw
+                    }
                     if ([string]::IsNullOrWhiteSpace($body)) {
                         Send-Json -Ctx $ctx -Code 400 -Obj ([ordered]@{ ok = $false; error = "Empty body" })
                         continue
@@ -793,7 +906,7 @@ try {
                         Send-Json -Ctx $ctx -Code 400 -Obj ([ordered]@{ ok = $false; error = "Body must be a JSON object" })
                         continue
                     }
-                    Write-Utf8Atomic -TargetPath $tagPath -Content (ConvertTo-Json -InputObject $parsedTags -Depth 6 -Compress)
+                    Write-Utf8Atomic -TargetPath $tagPath -Content (ConvertTo-Json -InputObject $parsedTags -Depth 32 -Compress)
                     Send-Json -Ctx $ctx -Obj ([ordered]@{ ok = $true })
                 } else {
                     $tagData = @{ items = @{}; customTags = @() }
@@ -812,7 +925,15 @@ try {
             elseif ($path -eq "/api/profile") {
                 $profPath = Join-Path $RootDir "data\user_profile.json"
                 if ($req.HttpMethod -eq "POST") {
-                    $body = Read-RequestBodyUtf8Limited -InputStream $req.InputStream -MaxBytes 8388608
+                    try {
+                        $body = Read-RequestBodyUtf8Limited -InputStream $req.InputStream -MaxBytes 8388608
+                    } catch {
+                        if ($_.Exception.Message -like "PAYLOAD_TOO_LARGE:*") {
+                            Send-Json -Ctx $ctx -Code 413 -Obj ([ordered]@{ ok = $false; error = "Request body too large" })
+                            continue
+                        }
+                        throw
+                    }
                     if ([string]::IsNullOrWhiteSpace($body)) {
                         Send-Json -Ctx $ctx -Code 400 -Obj ([ordered]@{ ok = $false; error = "Empty body" })
                         continue
@@ -827,7 +948,7 @@ try {
                         Send-Json -Ctx $ctx -Code 400 -Obj ([ordered]@{ ok = $false; error = "Body must be a JSON object" })
                         continue
                     }
-                    $profJson = (ConvertTo-Json -InputObject $parsedProf -Depth 10 -Compress) -replace "`r`n", "`n"
+                    $profJson = (ConvertTo-Json -InputObject $parsedProf -Depth 32 -Compress) -replace "`r`n", "`n"
                     Write-Utf8Atomic -TargetPath $profPath -Content $profJson
                     Send-Json -Ctx $ctx -Obj ([ordered]@{ ok = $true })
                 } else {
@@ -884,8 +1005,8 @@ try {
                         break
                     } catch {
                         $lastErr = $_
-                        if ($_.Exception.Message -match '缺少 \.NET|未检测到 \.NET|You must install or update \.NET') { break }
-                        Start-Sleep -Milliseconds 500
+                        if ($_.Exception.Message -match '缺少 \.NET|未检测到 \.NET|You must install or update \.NET|Save file not found|文件头无效|文件过小|暂不支持|声明长度异常|超出安全上限') { break }
+                        if ($attempt -lt 3) { Start-Sleep -Milliseconds 500 }
                     }
                 }
                 if ($null -ne $lastErr) { throw $lastErr }
@@ -909,9 +1030,9 @@ try {
             }
             elseif ($path -eq "/api/thumb") {
                 $key = $qp["key"]
-                if ($key -and $key -match '^[A-Za-z0-9]+$') {
+                if ($key -and $key -match '^[A-Za-z0-9_-]+$') {
                     $tp = Join-Path (Join-Path $CacheDir $key) "thumb.webp"
-                    if (Test-Path -LiteralPath $tp) {
+                    if (Test-Path -LiteralPath $tp -PathType Leaf) {
                         $bytes = [System.IO.File]::ReadAllBytes($tp)
                         Send-Response -Ctx $ctx -StatusCode 200 -ContentType "image/webp" -Bytes $bytes
                         continue
@@ -994,7 +1115,10 @@ try {
             }
             elseif ($path -eq "/api/update/check") {
                 $localPath = Join-Path $RootDir "version.json"
-                $localMeta = if (Test-Path -LiteralPath $localPath) { [System.IO.File]::ReadAllText($localPath, $Utf8NoBom) | ConvertFrom-Json } else { $null }
+                $localMeta = $null
+                if (Test-Path -LiteralPath $localPath -PathType Leaf) {
+                    try { $localMeta = [System.IO.File]::ReadAllText($localPath, $Utf8NoBom) | ConvertFrom-Json } catch { $localMeta = $null }
+                }
                 $localVer = if ($localMeta -and $localMeta.version) { [string]$localMeta.version } else { "2.1.0" }
                 try {
                     $ticks = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
@@ -1045,8 +1169,18 @@ try {
                 }
             }
             elseif ($path -eq "/api/update/apply" -and $req.HttpMethod -eq "POST") {
+                $lockFilePath = Join-Path $CacheDir "_update.lock"
+                $updateLockStream = $null
+                try {
+                    if (-not [System.IO.Directory]::Exists($CacheDir)) { [System.IO.Directory]::CreateDirectory($CacheDir) | Out-Null }
+                    $updateLockStream = [System.IO.File]::Open($lockFilePath, [System.IO.FileMode]::OpenOrCreate, [System.IO.FileAccess]::ReadWrite, [System.IO.FileShare]::None)
+                } catch {
+                    Send-Json -Ctx $ctx -Code 409 -Obj ([ordered]@{ ok = $false; error = "已有在线更新任务正在进行中，请稍候重试" })
+                    continue
+                }
                 $streamMode = ($qp["stream"] -eq "1")
                 $outStream = $null
+                $streamState = @{ broken = $false }
                 if ($streamMode) {
                     $resp = $ctx.Response
                     $resp.StatusCode = 200
@@ -1057,17 +1191,24 @@ try {
                 }
                 $emitEvent = {
                     param($evObj)
-                    if (-not $streamMode -or $null -eq $outStream) { return }
-                    $line = ($evObj | ConvertTo-Json -Depth 10 -Compress) + "`n"
-                    $b = $Utf8NoBom.GetBytes($line)
-                    $outStream.Write($b, 0, $b.Length)
-                    $outStream.Flush()
+                    if (-not $streamMode -or $null -eq $outStream -or $streamState.broken) { return }
+                    try {
+                        $line = ($evObj | ConvertTo-Json -Depth 32 -Compress) + "`n"
+                        $b = $Utf8NoBom.GetBytes($line)
+                        $outStream.Write($b, 0, $b.Length)
+                        $outStream.Flush()
+                    } catch {
+                        $streamState.broken = $true
+                    }
                 }
-                $stageDir = Join-Path $CacheDir "_update_stage"
+                $stageDir = Join-Path $CacheDir ("_update_stage_" + [Guid]::NewGuid().ToString("N").Substring(0, 8))
                 try {
                     & $emitEvent ([ordered]@{ type = "progress"; percent = 2; stage = "checking"; file = "version.json"; loadedBytes = 0; totalBytes = 0 })
                     $localPath = Join-Path $RootDir "version.json"
-                    $localMeta = if (Test-Path -LiteralPath $localPath) { [System.IO.File]::ReadAllText($localPath, $Utf8NoBom) | ConvertFrom-Json } else { $null }
+                    $localMeta = $null
+                    if (Test-Path -LiteralPath $localPath -PathType Leaf) {
+                        try { $localMeta = [System.IO.File]::ReadAllText($localPath, $Utf8NoBom) | ConvertFrom-Json } catch { $localMeta = $null }
+                    }
                     $localVer = if ($localMeta -and $localMeta.version) { [string]$localMeta.version } else { "2.1.2" }
                     $ticks = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
                     $rawBytes = Invoke-UpdateFetchWithFallback -RelPath "version.json" -QuerySuffix "?t=$ticks" -TimeoutMs 8000
@@ -1076,13 +1217,16 @@ try {
                     if (-not $remoteMeta -or -not $remoteMeta.version -or -not $remoteMeta.files) {
                         throw "远程版本清单格式无效"
                     }
+                    if ((Compare-SemVer -A ([string]$remoteMeta.version) -B $localVer) -lt 0) {
+                        throw "拒绝降级更新：远程版本 ($($remoteMeta.version)) 低于当前版本 ($localVer)"
+                    }
                     $minOnlineVer = if ($remoteMeta.minOnlineUpdateVersion) { [string]$remoteMeta.minOnlineUpdateVersion } else { "" }
                     $mustFullZip = [bool]$remoteMeta.requiresFullZip -or ($minOnlineVer -and (Compare-SemVer -A $localVer -B $minOnlineVer) -lt 0)
                     if ([System.IO.Directory]::Exists($stageDir)) { Remove-Item -LiteralPath $stageDir -Recurse -Force }
                     [System.IO.Directory]::CreateDirectory($stageDir) | Out-Null
                     $backupDir = Join-Path $stageDir "backup"
                     [System.IO.Directory]::CreateDirectory($backupDir) | Out-Null
-                    $appliedBackups = @()
+                    $appliedBackups = New-Object 'System.Collections.Generic.List[object]'
                     $commitFileSafe = {
                         param([string]$DstFile, [byte[]]$NewBytes)
                         $existed = [System.IO.File]::Exists($DstFile)
@@ -1096,7 +1240,7 @@ try {
                             [System.IO.Directory]::CreateDirectory($dstParent) | Out-Null
                         }
                         Write-BytesAtomic -TargetPath $DstFile -Bytes $NewBytes
-                        $appliedBackups += @{ dst = $DstFile; existed = $existed; backup = $bkPath }
+                        $null = $appliedBackups.Add(@{ dst = $DstFile; existed = $existed; backup = $bkPath })
                     }
                     $updatedRels = @()
                     $updateMode = "incremental"
@@ -1125,7 +1269,7 @@ try {
                         $zipLastErr = $null
                         foreach ($zCand in $zipCandidates) {
                             try {
-                                $zipBytes = Invoke-HttpDownloadBytes -Url $zCand -TimeoutMs 90000 -OnProgress {
+                                $zipBytes = Invoke-HttpDownloadBytes -Url $zCand -TimeoutMs 90000 -MaxBytes 268435456 -OnProgress {
                                     param($loaded, $total)
                                     $pct = if ($total -gt 0) { [Math]::Min(82, [Math]::Max(5, [int](($loaded * 82) / $total))) } else { 35 }
                                     & $emitEvent ([ordered]@{ type = "progress"; percent = $pct; stage = "downloading"; file = $zipName; loadedBytes = $loaded; totalBytes = $total })
@@ -1182,7 +1326,7 @@ try {
                             if (-not $dstFile) { continue }
                             if ($rel -eq "version.json" -or $rel -eq "data/version.js") { continue }
                             # Reject unverified executable/script payloads absent from remote manifest unless whole-zip SHA-256 was verified
-                            if (-not $expectedZipSha -and -not $manifestRelSet.Contains($rel) -and $rel -match '\.(exe|ps1|bat|cmd|vbs|js|mjs)$') {
+                            if (-not $expectedZipSha -and -not $manifestRelSet.Contains($rel) -and $rel -match '\.(exe|ps1|psm1|psd1|bat|cmd|vbs|vbe|js|jse|mjs|wsf|hta|scr|com|pif)$') {
                                 throw "拒绝安装未在版本清单中校验的可执行/脚本文件：$rel"
                             }
                             $srcHash = Get-FileSha256Hex $sf.FullName
@@ -1277,17 +1421,19 @@ try {
                     }
                     if ($streamMode) {
                         & $emitEvent $donePayload
-                        $outStream.Close()
+                        if (-not $streamState.broken) {
+                            try { $outStream.Close() } catch {}
+                        }
                     } else {
                         Send-Json -Ctx $ctx -Obj $donePayload
                     }
                 } catch {
                     $errMsg = $_.Exception.Message
-                    if (-not $errMsg) { $errMsg = $_.ToString() }
+                    if (-not $errMsg) { $errMsg = "更新失败，请查看控制台日志" }
                     if ($streamMode) {
                         try {
                             & $emitEvent ([ordered]@{ type = "error"; ok = $false; error = $errMsg })
-                            $outStream.Close()
+                            if (-not $streamState.broken) { $outStream.Close() }
                         } catch {
                             try { $ctx.Response.Abort() } catch {}
                         }
@@ -1296,6 +1442,9 @@ try {
                     }
                 } finally {
                     if (Test-Path -LiteralPath $stageDir) { Remove-Item -LiteralPath $stageDir -Recurse -Force -ErrorAction SilentlyContinue }
+                    if ($null -ne $updateLockStream) {
+                        try { $updateLockStream.Dispose() } catch {}
+                    }
                 }
             }
             else {
@@ -1304,7 +1453,8 @@ try {
         } catch {
             Write-Host "Request error: $_" -ForegroundColor Red
             try {
-                Send-Json -Ctx $ctx -Obj ([ordered]@{ ok = $false; error = $_.ToString() }) -Code 500
+                $safeErr = if ($_.Exception -and $_.Exception.Message) { [string]$_.Exception.Message } else { "Internal server error" }
+                Send-Json -Ctx $ctx -Obj ([ordered]@{ ok = $false; error = $safeErr }) -Code 500
             } catch {
                 try { $ctx.Response.Abort() } catch {}
             }
