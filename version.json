@@ -1,28 +1,32 @@
 {
-    "version":  "3.4.2",
-    "tag":  "v3.4.2",
+    "version":  "3.4.3",
+    "tag":  "v3.4.3",
     "releasedAt":  "2026-12-21",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "存档局部损坏降级、缓存自动清理、修复状态隔离与 BD 体检边界修复",
-    "titleEn":  "Partial Save Degradation, Auto Cache Pruning, Repair Scope Fix \u0026 BD Edge Cases",
+    "title":  "修复智能 BD 规划重开网页/换序后角色互换与营地换人丢配置",
+    "titleEn":  "Fix Build Planner Swapping Companions on Reload \u0026 Camp Bench Persistence",
     "highlights":  [
-                       "存档局部损坏独立降级：存档元数据或全局物品/状态区块损坏时不再导致整份存档打不开，会尽量保留队伍与基础信息并在总览横幅标注具体受影响区块；缺少穿戴检测数据时自动隐藏「实穿同步」按钮防止同步出空装（PR #18）。",
-                       "修复在线「校验并修复文件」后的更新状态残留：此前运行一次本地文件修复后，后续点常规「检查更新」可能受修复状态影响误判整包升级，现已彻底隔离（PR #18）。",
-                       "本地缓存自动清理与原子写盘：本地读档缓存改为原子写入避免中断损坏，并自动清理超龄旧缓存（保留最近 60 份 / 200 MB 内且始终保护当前正在查看的存档）；网页版直读缓存同步加上 12 份上限（PR #18）。",
-                       "静态预览零报错与浏览器读档细节修复：纯静态网页方式打开时不再闪出多余的 404 报错条；补齐网页读档重试按钮的错误提示与界面刷新、里程碑关联任务未设具体步骤时的完成校验与残留证据清理，并同步更新网页版内置解析引擎（PR #18）。",
-                       "BD 属性体检边界修正：修复戴锁属性装备同时带失落之镜时漏报「天然属性已超锁值」、多件重叠锁属性提醒被吞、中文双选专长（如「智力或感知+2」）与缺职业拆分时的纯战士/游荡者专长计数偏差（PR #18）。"
+                       "修复智能 BD 规划在重开网页、按 F5 同步或更换队伍顺序后角色 BD 互换的问题：每张配装卡改为按角色唯一身份与起源绑定，不再依赖小队数组下标，拖换头像顺序或重开页面时自动按角色归位。",
+                       "支持营地换人保留队友原配装与永久增益归属：将队友换回营地待命时，其 BD、装备槽位及鬼婆头皮/活力药水/失落之镜分配自动保存在周目角色库中，不会错套给新入队队友，拉回队伍后自动还原。",
+                       "加固多周目隔离键与本地持久化：周目绑定改为优先锚定玩家主角而非当前第一位队友，切操控同伴存盘不再误判为新周目；Windows 本地配置同步备份多周目角色配装库。"
                    ],
     "highlightsEn":  [
-                         "Graceful Isolation for Partially Corrupted Saves: Corrupted save metadata or global world-state blocks no longer abort the entire load; party info is preserved with clear degraded-section notices, and the Sync Equipped Gear button hides when wielding data is absent (PR #18).",
-                         "Fixed Post-Repair Update Check Leakage: Running \"Verify \u0026 Repair Files\" no longer leaves a residual flag affecting subsequent regular update checks (PR #18).",
-                         "Automatic Local Cache Pruning \u0026 Atomic Writes: Desktop save caches now write atomically and automatically prune stale entries (keeping the latest 60 saves within 200 MB while protecting the active save); browser in-memory saves now enforce a 12-save LRU cap (PR #18).",
-                         "Cleaner Static Preview \u0026 Browser Parser Fixes: Opening the app on a static web server no longer flashes spurious 404 error banners; fixed browser WASM retry error reporting, milestone completion/evidence cleanup, and synced the rebuilt browser WASM engine (PR #18).",
-                         "Build Audit Edge Cases: Fixed Mirror of Loss + stat-lock gear missing \"natural stat exceeds lock\" warnings, preserved overlapping lock-source alerts, added Chinese dual-option ASI parsing, and improved pure Fighter/Rogue feat fallback counts (PR #18)."
+                         "Fixed Build Planner Cards Swapping Between Companions: Each build card now binds to character identity (entity GUID / origin / name) instead of positional party index, so dragging portraits, reloading the page, or F5 auto-sync keeps every companion\u0027s build attached to the right hero.",
+                         "Camp Bench Roster \u0026 Permanent Bonus Preservation: Swapping a companion out at camp keeps their build, gear slots, and Hag\u0027s Hair / Everlasting Vigour / Mirror of Loss assignments safely stored in the campaign roster instead of leaking onto the replacement ally, and restores them automatically when the companion rejoins.",
+                         "Stable Campaign Workspace Key \u0026 Desktop Backup: Workspace isolation now anchors to the campaign protagonist rather than whoever sits in party slot 0, preventing saves made while controlling a companion from resetting builds; Windows local profile backups now include per-campaign build rosters."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.4.2",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.4.2/bg3-save-workbench-v3.4.2-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.4.3",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.4.3/bg3-save-workbench-v3.4.3-win.zip",
     "history":  [
+                    {
+                        "version":  "3.4.3",
+                        "date":  "2026-12-21",
+                        "title":  "修复智能 BD 规划重开网页/换序后角色互换与营地换人丢配置",
+                        "titleEn":  "Fix Build Planner Swapping Companions on Reload \u0026 Camp Bench Persistence",
+                        "summary":  "智能 BD 规划改为按角色身份与起源绑定，彻底解决重开网页/换序后队友 BD 互换问题；营地换人自动保留角色配装与永久增益归属，并加固周目识别键与本地备份。",
+                        "summaryEn":  "Bound Build Planner cards and permanent bonuses to character identity (GUID/origin/name) to eliminate companion swapping on reload/reorder, added camp bench roster memory, and stabilized campaign workspace keys."
+                    },
                     {
                         "version":  "3.4.2",
                         "date":  "2026-12-21",
@@ -659,18 +663,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  953547,
-                      "sha256":  "3ba65abae0b2ffadd670311b3eff96cc5e857bfe9ec218318511eb27e2cdd5e2"
+                      "size":  965331,
+                      "sha256":  "08b755972921ae9bc2d8166a29411d6d1fa64f4c188b0fafa11dcfdb12ac7dd0"
                   },
                   {
                       "path":  "README.md",
                       "size":  14608,
-                      "sha256":  "caa8a1294d373563a41e044215d32c2b8a974dad20f83c0d3034986f6c0d0ef1"
+                      "sha256":  "c04f51608abccb3d6f7cde0f03b7ca50798408391dbccc494087cf327bf28ff6"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  14277,
-                      "sha256":  "6841ef5fbfffaa1546faf1a19886bf310da399f5f61e57b2c5f80cc77fd41cfc"
+                      "sha256":  "c749fbfbda921a31894090b2b400dd49736754a39f99c6234e47a6fe034aeff0"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -804,8 +808,8 @@
                   },
                   {
                       "path":  "data/workbench_core.js",
-                      "size":  64300,
-                      "sha256":  "3f86f2783a2e4d528ad3a3d12bc54b008dd8b627ed28c753c392ffe1cde55d8e"
+                      "size":  81686,
+                      "sha256":  "c838dc01d9ca9ad80ffbbe29309c0e568d4b19ac784f334d8b8a239ba4716c71"
                   },
                   {
                       "path":  "vendor/workbench.css",

@@ -39,18 +39,18 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=3.4.2"></script>
-  <script src="data/guide_checklist.js?v=3.4.2"></script>
-  <script src="data/builds_db.js?v=3.4.2"></script>
-  <script src="data/quest_guides.js?v=3.4.2"></script>
-  <script src="data/achievements.js?v=3.4.2"></script>
-  <script src="data/maps_meta.js?v=3.4.2"></script>
-  <script src="data/story_romance.js?v=3.4.2"></script>
-  <script src="data/i18n_en.js?v=3.4.2"></script>
-  <script src="data/mechanics_db.js?v=3.4.2"></script>
-  <script src="data/workbench_core.js?v=3.4.2"></script>
-  <script src="data/version.js?v=3.4.2"></script>
-  <script src="data/demo_snapshot.js?v=3.4.2"></script>
+  <script src="data/catalog.js?v=3.4.3"></script>
+  <script src="data/guide_checklist.js?v=3.4.3"></script>
+  <script src="data/builds_db.js?v=3.4.3"></script>
+  <script src="data/quest_guides.js?v=3.4.3"></script>
+  <script src="data/achievements.js?v=3.4.3"></script>
+  <script src="data/maps_meta.js?v=3.4.3"></script>
+  <script src="data/story_romance.js?v=3.4.3"></script>
+  <script src="data/i18n_en.js?v=3.4.3"></script>
+  <script src="data/mechanics_db.js?v=3.4.3"></script>
+  <script src="data/workbench_core.js?v=3.4.3"></script>
+  <script src="data/version.js?v=3.4.3"></script>
+  <script src="data/demo_snapshot.js?v=3.4.3"></script>
   <script>
     if (location.protocol === "file:") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -65,7 +65,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="vendor/workbench.css?v=3.4.2" />
+  <link rel="stylesheet" href="vendor/workbench.css?v=3.4.3" />
 </head>
 <body translate="no" class="notranslate">
 <div id="app" v-cloak translate="no" class="notranslate"></div>
@@ -2432,7 +2432,7 @@
             <n-card size="small" style="height:100%;background:var(--bg-card);">
               <template #header>
                 <div class="bd-member-hd">
-                  <n-input :value="LMemberName(member.name)" size="small" class="bd-member-name-inp" @update:value="val => { member.name = val; persistLoadout(); }" />
+                  <n-input :value="LMemberName(member.name)" size="small" class="bd-member-name-inp" @update:value="val => { member.name = val; member.customName = !!String(val || '').trim(); persistLoadout(); }" />
                   <n-select
                     :value="member.buildId || null"
                     :options="buildSelectOptions"
@@ -5807,7 +5807,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "3.4.2";
+  const APP_FALLBACK_VERSION = "3.4.3";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -5979,7 +5979,7 @@
   }
 
   const ICON_PX = 46;
-  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.4.2" };
+  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.4.3" };
   function getIconStyleGlobal(it, sizePx = ICON_PX) {
     if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
     const cols = SPRITE_META.cols || 24;
@@ -5988,7 +5988,7 @@
     const r = it.spr[1] || 0;
     const px = sizePx || ICON_PX;
     return {
-      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.4.2'}")`,
+      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.4.3'}")`,
       backgroundSize: `${cols * px}px ${rows * px}px`,
       backgroundPosition: `${-c * px}px ${-r * px}px`
     };
@@ -7948,13 +7948,41 @@
         boooal: (savedPermaPlan && typeof savedPermaPlan.boooal === "boolean") ? savedPermaPlan.boooal : true
       });
       const activeBdWorkspaceKey = ref("__default__");
+      let activeBdRosterMap = {};
+      let activeBdPermaById = {
+        owners: { hag_hair: null, astarion_str: null, necromancy_thay: null },
+        mirrors: {},
+        mirrorMinorCha: {}
+      };
       const bdWorkspaceBadgeText = computed(() => {
         if (!currentSave.value) return "";
         if (isDemoMode.value) return t("bdWsDemo", "示例沙盘方案");
-        const p0 = playableParty.value[0];
-        const nm = (p0 && p0.name) || currentSave.value.leaderName || currentSave.value.saveName || "";
+        const p = playableParty.value;
+        const avatar = p.find(h => /^(custom|darkurge)$/i.test(String(h && h.origin || "").trim())) || p[0];
+        const nm = currentSave.value.leaderName || (avatar && avatar.name) || currentSave.value.saveName || "";
         return t("bdWsBoundFmt", "已隔离绑定存档：{name}", { name: LMemberName(nm) });
       });
+      function syncActivePermaByIdentity() {
+        if (!_WC.getMemberIdentityKeys) return;
+        const idByIdx = loadoutParty.map(m => _WC.getMemberIdentityKeys(m));
+        idByIdx.forEach((info, idx) => {
+          if (!info.primary) return;
+          if (idx < permaPlan.mirrors.length) {
+            info.keys.forEach(k => { activeBdPermaById.mirrors[k] = !!permaPlan.mirrors[idx]; });
+          }
+          if (idx < permaPlan.mirrorMinorCha.length) {
+            info.keys.forEach(k => { activeBdPermaById.mirrorMinorCha[k] = !!permaPlan.mirrorMinorCha[idx]; });
+          }
+        });
+        ["hag_hair", "astarion_str", "necromancy_thay"].forEach(ok => {
+          const ov = permaPlan.owners[ok];
+          if (typeof ov === "number" && ov >= 0 && idByIdx[ov] && idByIdx[ov].primary) {
+            activeBdPermaById.owners[ok] = idByIdx[ov].primary;
+          } else if (ov === -1 || ov === "all" || ov === null) {
+            activeBdPermaById.owners[ok] = ov;
+          }
+        });
+      }
       function persistBdWorkspaceSnapshot(wsKey) {
         if (!wsKey) return;
         try {
@@ -7963,6 +7991,8 @@
           map[wsKey] = {
             stage: loadoutStage.value,
             party: JSON.parse(JSON.stringify(loadoutParty)),
+            rosterMap: JSON.parse(JSON.stringify(activeBdRosterMap || {})),
+            permaByIdentity: JSON.parse(JSON.stringify(activeBdPermaById || {})),
             permaPlan: {
               mode: permaCalcMode.value,
               owners: { ...permaPlan.owners },
@@ -7975,6 +8005,7 @@
         } catch {}
       }
       function persistPermaPlan() {
+        syncActivePermaByIdentity();
         try {
           localStorage.setItem(LS_PERMA_PLAN_KEY, JSON.stringify({
             mode: permaCalcMode.value,
@@ -8109,6 +8140,7 @@
           achPins: { ...achPins },
           loadoutStage: loadoutStage.value,
           loadoutParty: JSON.parse(JSON.stringify(loadoutParty)),
+          bdWorkspaces: loadJsonLS(LS_BD_WORKSPACES_KEY, {}),
           permaPlan: {
             mode: permaCalcMode.value,
             owners: { ...permaPlan.owners },
@@ -8202,6 +8234,10 @@
               loadoutParty[i].slots = (m.slots && typeof m.slots === "object" && !Array.isArray(m.slots)) ? { ...m.slots } : {};
               loadoutParty[i].stageSlots = (m.stageSlots && typeof m.stageSlots === "object" && !Array.isArray(m.stageSlots)) ? JSON.parse(JSON.stringify(m.stageSlots)) : {};
               loadoutParty[i].customStages = (m.customStages && typeof m.customStages === "object" && !Array.isArray(m.customStages)) ? { ...m.customStages } : {};
+              loadoutParty[i].memberGuid = String(m.memberGuid || "");
+              loadoutParty[i].memberOrigin = String(m.memberOrigin || "");
+              loadoutParty[i].memberIdKey = String(m.memberIdKey || "");
+              loadoutParty[i].customName = !!m.customName;
               ensureMemberStageState(loadoutParty[i], loadoutStage.value);
               normalizeMemberCustomLang(loadoutParty[i], lang.value);
             }
@@ -8209,6 +8245,20 @@
             try { localStorage.setItem(LS_LOADOUT_KEY, JSON.stringify(loadoutParty)); } catch {}
             touched = true;
             bdTouched = true;
+          }
+        }
+        if (src.bdWorkspaces && typeof src.bdWorkspaces === "object" && !Array.isArray(src.bdWorkspaces)) {
+          let hasWsLS = false;
+          try { hasWsLS = localStorage.getItem(LS_BD_WORKSPACES_KEY) !== null; } catch {}
+          if (!mergeMissing || !hasWsLS) {
+            try {
+              const curWs = loadJsonLS(LS_BD_WORKSPACES_KEY, {});
+              const mergedWs = (mergeMissing && curWs && typeof curWs === "object" && !Array.isArray(curWs))
+                ? { ...src.bdWorkspaces, ...curWs }
+                : { ...src.bdWorkspaces };
+              localStorage.setItem(LS_BD_WORKSPACES_KEY, JSON.stringify(mergedWs));
+              touched = true;
+            } catch {}
           }
         }
         if (src.permaPlan && typeof src.permaPlan === "object" && !Array.isArray(src.permaPlan)) {
@@ -11178,7 +11228,11 @@
           custom: null,
           slots: {},
           stageSlots: {},
-          customStages: {}
+          customStages: {},
+          memberGuid: "",
+          memberOrigin: "",
+          memberIdKey: "",
+          customName: false
         };
       }
 
@@ -13140,19 +13194,40 @@
         }, { jumpReason: t("returnBarJumpBdMissing", "已筛选：本队 BD 未入手装备"), scrollToTop: true });
       }
 
-      function computeSaveWorkspaceKey(sv) {
-        if (!sv) return "__default__";
-        if (isDemoMode.value) return "demo";
+      function computeSaveWorkspaceKeyInfo(sv, existingMap) {
+        if (_WC.computeStableSaveWorkspaceKey) {
+          return _WC.computeStableSaveWorkspaceKey(sv, {
+            isDemo: isDemoMode.value,
+            isPlayableHero,
+            existingKeys: existingMap || null
+          });
+        }
+        if (!sv) return { key: "__default__", migrateFromKey: "" };
+        if (isDemoMode.value) return { key: "demo", migrateFromKey: "" };
         const p0 = (Array.isArray(sv.party) ? sv.party.find(isPlayableHero) : null) || null;
         const guid = p0 && p0.entityGuid ? String(p0.entityGuid).trim() : "";
-        if (guid) return "guid:" + guid;
+        if (guid) return { key: "guid:" + guid, migrateFromKey: "" };
         const fldPrefix = String(sv.folderName || "").split("__")[0].trim();
         const ldr = String(sv.leaderName || (p0 && p0.name) || "").trim();
-        return "camp:" + (fldPrefix || ldr || "save") + ":" + String((p0 && p0.origin) || "Custom");
+        return { key: "camp:" + (fldPrefix || ldr || "save") + ":" + String((p0 && p0.origin) || "Custom"), migrateFromKey: "" };
       }
 
       function applyBdWorkspaceObject(ws) {
         if (!ws || typeof ws !== "object") return;
+        activeBdRosterMap = (ws.rosterMap && typeof ws.rosterMap === "object" && !Array.isArray(ws.rosterMap))
+          ? JSON.parse(JSON.stringify(ws.rosterMap))
+          : {};
+        activeBdPermaById = (ws.permaByIdentity && typeof ws.permaByIdentity === "object" && !Array.isArray(ws.permaByIdentity))
+          ? {
+              owners: {
+                hag_hair: ws.permaByIdentity.owners && ws.permaByIdentity.owners.hag_hair !== undefined ? ws.permaByIdentity.owners.hag_hair : null,
+                astarion_str: ws.permaByIdentity.owners && ws.permaByIdentity.owners.astarion_str !== undefined ? ws.permaByIdentity.owners.astarion_str : null,
+                necromancy_thay: ws.permaByIdentity.owners && ws.permaByIdentity.owners.necromancy_thay !== undefined ? ws.permaByIdentity.owners.necromancy_thay : null
+              },
+              mirrors: (ws.permaByIdentity.mirrors && typeof ws.permaByIdentity.mirrors === "object") ? { ...ws.permaByIdentity.mirrors } : {},
+              mirrorMinorCha: (ws.permaByIdentity.mirrorMinorCha && typeof ws.permaByIdentity.mirrorMinorCha === "object") ? { ...ws.permaByIdentity.mirrorMinorCha } : {}
+            }
+          : { owners: { hag_hair: null, astarion_str: null, necromancy_thay: null }, mirrors: {}, mirrorMinorCha: {} };
         if (LOADOUT_STAGE_LIST.includes(ws.stage)) {
           loadoutStage.value = ws.stage;
           activeLoadoutStageRef = ws.stage;
@@ -13170,6 +13245,10 @@
             loadoutParty[i].slots = src.slots ? { ...src.slots } : {};
             loadoutParty[i].stageSlots = src.stageSlots ? JSON.parse(JSON.stringify(src.stageSlots)) : {};
             loadoutParty[i].customStages = src.customStages ? { ...src.customStages } : {};
+            loadoutParty[i].memberGuid = String(src.memberGuid || "");
+            loadoutParty[i].memberOrigin = String(src.memberOrigin || "");
+            loadoutParty[i].memberIdKey = String(src.memberIdKey || "");
+            loadoutParty[i].customName = !!src.customName;
             ensureMemberStageState(loadoutParty[i], loadoutStage.value);
             normalizeMemberCustomLang(loadoutParty[i], lang.value);
           }
@@ -13202,36 +13281,123 @@
         }
       }
 
+      function realignActiveLoadoutToSave(sv, opts = {}) {
+        if (!sv || !_WC.realignLoadoutToSaveParty) return false;
+        const p = Array.isArray(sv.party) ? sv.party.filter(isPlayableHero) : [];
+        if (p.length === 0) return false;
+        if (opts && opts.forceResetCustomNames) {
+          loadoutParty.forEach(m => { if (m) m.customName = false; });
+        }
+        const aligned = _WC.realignLoadoutToSaveParty({
+          loadoutParty,
+          rosterMap: activeBdRosterMap,
+          permaPlan: {
+            mode: permaCalcMode.value,
+            owners: { ...permaPlan.owners },
+            mirrors: [...permaPlan.mirrors],
+            mirrorMinorCha: [...permaPlan.mirrorMinorCha],
+            boooal: !!permaPlan.boooal
+          },
+          permaByIdentity: activeBdPermaById,
+          saveParty: p,
+          makeEmptyMember: (idx, pm) => makeEmptyLoadoutMember(idx, pm ? pm.name : "", pm ? pm.classes : "")
+        });
+        activeBdRosterMap = aligned.rosterMap || {};
+        activeBdPermaById = aligned.permaByIdentity || activeBdPermaById;
+        ensureLoadoutSize(aligned.party.length, p);
+        for (let i = 0; i < aligned.party.length; i++) {
+          const src = aligned.party[i];
+          if (!src) continue;
+          loadoutParty[i].name = String(src.name || loadoutParty[i].name);
+          loadoutParty[i].role = String(src.role || "");
+          loadoutParty[i].buildId = String(src.buildId || "");
+          loadoutParty[i].custom = src.custom ? JSON.parse(JSON.stringify(src.custom)) : null;
+          loadoutParty[i].slots = src.slots ? { ...src.slots } : {};
+          loadoutParty[i].stageSlots = src.stageSlots ? JSON.parse(JSON.stringify(src.stageSlots)) : {};
+          loadoutParty[i].customStages = src.customStages ? { ...src.customStages } : {};
+          loadoutParty[i].memberGuid = String(src.memberGuid || "");
+          loadoutParty[i].memberOrigin = String(src.memberOrigin || "");
+          loadoutParty[i].memberIdKey = String(src.memberIdKey || "");
+          loadoutParty[i].customName = !!src.customName;
+          ensureMemberStageState(loadoutParty[i], loadoutStage.value);
+          normalizeMemberCustomLang(loadoutParty[i], lang.value);
+        }
+        trimExtraLoadoutSlots(aligned.party.length);
+        if (aligned.permaPlan) {
+          if (aligned.permaPlan.owners) {
+            permaPlan.owners.hag_hair = aligned.permaPlan.owners.hag_hair ?? null;
+            permaPlan.owners.astarion_str = aligned.permaPlan.owners.astarion_str ?? null;
+            permaPlan.owners.necromancy_thay = aligned.permaPlan.owners.necromancy_thay ?? null;
+          }
+          if (Array.isArray(aligned.permaPlan.mirrors)) permaPlan.mirrors = aligned.permaPlan.mirrors.map(x => !!x);
+          if (Array.isArray(aligned.permaPlan.mirrorMinorCha)) permaPlan.mirrorMinorCha = aligned.permaPlan.mirrorMinorCha.map(x => !!x);
+        }
+        try {
+          localStorage.setItem(LS_LOADOUT_KEY, JSON.stringify(loadoutParty));
+          localStorage.setItem(LS_PERMA_PLAN_KEY, JSON.stringify({
+            mode: permaCalcMode.value,
+            owners: { ...permaPlan.owners },
+            mirrors: [...permaPlan.mirrors],
+            mirrorMinorCha: [...permaPlan.mirrorMinorCha],
+            boooal: !!permaPlan.boooal
+          }));
+        } catch {}
+        return !!aligned.changed;
+      }
+
       watch(currentSave, (nextSv) => {
         if (isDiagReplay.value) return;
-        const nextKey = computeSaveWorkspaceKey(nextSv);
-        const prevKey = activeBdWorkspaceKey.value;
-        if (nextKey === prevKey) return;
-        persistBdWorkspaceSnapshot(prevKey);
         const all = loadJsonLS(LS_BD_WORKSPACES_KEY, {});
         const map = (all && typeof all === "object" && !Array.isArray(all)) ? all : {};
+        const keyInfo = computeSaveWorkspaceKeyInfo(nextSv, map);
+        const nextKey = keyInfo.key;
+        const prevKey = activeBdWorkspaceKey.value;
+        if (nextKey === prevKey) {
+          // Same campaign save updated (e.g. F5 after dragging portraits or camp companion swap):
+          // re-align BD cards & permanent bonus ownership to the current party order by character identity!
+          if (nextSv && nextKey !== "__default__") {
+            const alignedChanged = realignActiveLoadoutToSave(nextSv);
+            if (alignedChanged) {
+              persistBdWorkspaceSnapshot(nextKey);
+              if (profileHydrated) schedulePersistProfile();
+            }
+          }
+          return;
+        }
+        persistBdWorkspaceSnapshot(prevKey);
         activeBdWorkspaceKey.value = nextKey;
         bdShowEmptyBenchSlots.value = false;
-        if (map[nextKey]) {
-          applyBdWorkspaceObject(map[nextKey]);
+        const existingWs = map[nextKey] || (keyInfo.migrateFromKey ? map[keyInfo.migrateFromKey] : null);
+        if (existingWs) {
+          applyBdWorkspaceObject(existingWs);
+          if (nextSv) realignActiveLoadoutToSave(nextSv);
+          persistBdWorkspaceSnapshot(nextKey);
         } else if (nextKey !== "__default__" && nextKey !== "demo") {
           const existingCampaignKeys = Object.keys(map).filter(k => k !== "__default__" && k !== "demo");
           const hasManualEdits = loadoutParty.some(m => !!(m && (m.buildId || m.custom || (m.slots && Object.keys(m.slots).length > 0))));
+          activeBdRosterMap = {};
+          activeBdPermaById = { owners: { hag_hair: null, astarion_str: null, necromancy_thay: null }, mirrors: {}, mirrorMinorCha: {} };
           if (existingCampaignKeys.length > 0 || !hasManualEdits) {
-            // Fresh campaign workspace: hydrate party names/classes & stage cleanly from save
+            // Fresh campaign workspace: hydrate party names/classes/identities & stage cleanly from save
             const defs = DEFAULT_LOADOUT_PARTY();
             const p = (Array.isArray(nextSv && nextSv.party) ? nextSv.party.filter(isPlayableHero) : []);
             const wantCnt = Math.max(4, p.length);
             ensureLoadoutSize(wantCnt, p);
             trimExtraLoadoutSlots(wantCnt);
             for (let i = 0; i < wantCnt; i++) {
-              loadoutParty[i].name = p[i] ? p[i].name : (defs[i] ? defs[i].name : t("memberNFallback", `队员 ${i + 1}`, { n: i + 1 }));
-              loadoutParty[i].role = p[i] ? (p[i].classes || (defs[i] ? defs[i].role : "")) : (defs[i] ? defs[i].role : "");
+              const pm = p[i];
+              const idInfo = (pm && _WC.getMemberIdentityKeys) ? _WC.getMemberIdentityKeys(pm) : { primary: "" };
+              loadoutParty[i].name = pm ? pm.name : (defs[i] ? defs[i].name : t("memberNFallback", `队员 ${i + 1}`, { n: i + 1 }));
+              loadoutParty[i].role = pm ? (pm.classes || (defs[i] ? defs[i].role : "")) : (defs[i] ? defs[i].role : "");
               loadoutParty[i].buildId = "";
               loadoutParty[i].custom = null;
               loadoutParty[i].slots = {};
               loadoutParty[i].stageSlots = {};
               loadoutParty[i].customStages = {};
+              loadoutParty[i].memberGuid = pm ? String(pm.entityGuid || "") : "";
+              loadoutParty[i].memberOrigin = pm ? String(pm.origin || "") : "";
+              loadoutParty[i].memberIdKey = idInfo.primary || "";
+              loadoutParty[i].customName = false;
             }
             loadoutStage.value = inferStageFromSave(nextSv, p);
             activeLoadoutStageRef = loadoutStage.value;
@@ -13242,6 +13408,8 @@
             permaPlan.mirrors = loadoutParty.map(() => true);
             permaPlan.mirrorMinorCha = loadoutParty.map(() => false);
             permaPlan.boooal = true;
+          } else if (nextSv) {
+            realignActiveLoadoutToSave(nextSv);
           }
           syncPermaPlanFromSave(true);
           persistBdWorkspaceSnapshot(nextKey);
@@ -13249,6 +13417,29 @@
       });
 
       function persistLoadout() {
+        const p = playableParty.value;
+        if (_WC.getMemberIdentityKeys && _WC.hasLoadoutCardConfig) {
+          for (let i = 0; i < loadoutParty.length; i++) {
+            const m = loadoutParty[i];
+            if (!m) continue;
+            const pm = (currentSave.value && i < p.length) ? p[i] : null;
+            if (pm) {
+              const pmId = _WC.getMemberIdentityKeys(pm);
+              if (!m.memberGuid && pm.entityGuid) m.memberGuid = String(pm.entityGuid).trim();
+              if (!m.memberOrigin && pm.origin) m.memberOrigin = String(pm.origin).trim();
+              if (pmId.primary) m.memberIdKey = pmId.primary;
+            }
+            const mId = _WC.getMemberIdentityKeys(m);
+            if (mId.primary) {
+              if (_WC.hasLoadoutCardConfig(m)) {
+                activeBdRosterMap[mId.primary] = JSON.parse(JSON.stringify(m));
+              } else if (Object.prototype.hasOwnProperty.call(activeBdRosterMap, mId.primary)) {
+                delete activeBdRosterMap[mId.primary];
+              }
+            }
+          }
+        }
+        syncActivePermaByIdentity();
         try { localStorage.setItem(LS_LOADOUT_KEY, JSON.stringify(loadoutParty)); } catch {}
         persistBdWorkspaceSnapshot(activeBdWorkspaceKey.value);
         if (profileHydrated) schedulePersistProfile();
@@ -13256,10 +13447,20 @@
 
       function syncPartyNamesToLoadout() {
         const p = playableParty.value;
-        ensureLoadoutSize(p.length, p);
-        for (let i = 0; i < p.length; i++) {
-          loadoutParty[i].name = p[i].name;
-          loadoutParty[i].role = p[i].classes || loadoutParty[i].role;
+        if (currentSave.value && p.length > 0 && _WC.realignLoadoutToSaveParty) {
+          realignActiveLoadoutToSave(currentSave.value, { forceResetCustomNames: true });
+          for (let i = 0; i < p.length; i++) {
+            if (loadoutParty[i] && p[i]) {
+              loadoutParty[i].name = p[i].name;
+              loadoutParty[i].role = p[i].classes || loadoutParty[i].role;
+            }
+          }
+        } else {
+          ensureLoadoutSize(p.length, p);
+          for (let i = 0; i < p.length; i++) {
+            loadoutParty[i].name = p[i].name;
+            loadoutParty[i].role = p[i].classes || loadoutParty[i].role;
+          }
         }
         persistLoadout();
         message.success(t("toastPartySynced", "已将当前小队名称与职业同步至配装沙盘（已过滤召唤物）"));
@@ -13279,6 +13480,8 @@
           m.stageSlots = {};
           m.customStages = {};
         });
+        activeBdRosterMap = {};
+        activeBdPermaById = { owners: { hag_hair: -1, astarion_str: -1, necromancy_thay: -1 }, mirrors: {}, mirrorMinorCha: {} };
         permaCalcMode.value = "linked";
         permaPlan.owners.hag_hair = -1;
         permaPlan.owners.astarion_str = -1;
@@ -13335,6 +13538,10 @@
               loadoutParty[i].slots = sanitizeSlotsMap(src.slots);
               loadoutParty[i].stageSlots = (src.stageSlots && typeof src.stageSlots === "object" && !Array.isArray(src.stageSlots)) ? JSON.parse(JSON.stringify(src.stageSlots)) : {};
               loadoutParty[i].customStages = (src.customStages && typeof src.customStages === "object" && !Array.isArray(src.customStages)) ? { ...src.customStages } : {};
+              loadoutParty[i].memberGuid = String(src.memberGuid || "");
+              loadoutParty[i].memberOrigin = String(src.memberOrigin || "");
+              loadoutParty[i].memberIdKey = String(src.memberIdKey || "");
+              loadoutParty[i].customName = !!src.customName;
               ensureMemberStageState(loadoutParty[i], loadoutStage.value);
               normalizeMemberCustomLang(loadoutParty[i], lang.value);
             }
@@ -13349,8 +13556,13 @@
               loadoutParty[i].slots = {};
               loadoutParty[i].stageSlots = {};
               loadoutParty[i].customStages = {};
+              loadoutParty[i].memberGuid = "";
+              loadoutParty[i].memberOrigin = "";
+              loadoutParty[i].memberIdKey = "";
+              loadoutParty[i].customName = false;
             }
             trimExtraLoadoutSlots(arr.length);
+            if (currentSave.value) realignActiveLoadoutToSave(currentSave.value);
             persistLoadout();
             message.success(t("toastLoadoutImported", `已导入 ${arr.length} 人 BD 配装方案`, { n: arr.length }));
           } catch (err) {
@@ -13553,7 +13765,7 @@
             const img = new Image();
             img.onload = () => resolve(img);
             img.onerror = () => { _spriteImgPromise = null; resolve(null); };
-            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.4.2";
+            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.4.3";
           });
         }
         return _spriteImgPromise;

@@ -1155,6 +1155,404 @@
     };
   }
 
+  const ORIGIN_ALIAS_MAP = {
+    laezel: "laezel", "lae'zel": "laezel", "莱埃泽尔": "laezel", "莱埃泽尔(养鸡妹)": "laezel", "养鸡妹": "laezel",
+    astarion: "astarion", "阿斯代伦": "astarion",
+    shadowheart: "shadowheart", "影心": "shadowheart",
+    gale: "gale", "盖尔": "gale",
+    wyll: "wyll", "威尔": "wyll",
+    karlach: "karlach", "卡菈克": "karlach",
+    halsin: "halsin", "哈尔辛": "halsin",
+    minthara: "minthara", "明萨拉": "minthara",
+    jaheira: "jaheira", "贾希拉": "jaheira",
+    minsc: "minsc", "明斯克": "minsc"
+  };
+
+  function isGenericSlotPlaceholder(name) {
+    const s = String(name || "").trim();
+    if (!s) return true;
+    return /^(?:主角\s*\(C位\)|队友\s*\d+|队员\s*\d+|角色\s*\d+|Member\s*\d+|Hero\s*\d+|Ally\s*\d+|Slot\s*\d+|Main\s*\(Carry\))$/i.test(s);
+  }
+
+  function normalizeOriginAlias(raw) {
+    const s = String(raw || "").trim().toLowerCase();
+    if (!s || s === "custom" || s === "generic" || s === "darkurge") return "";
+    if (Object.prototype.hasOwnProperty.call(ORIGIN_ALIAS_MAP, s)) return ORIGIN_ALIAS_MAP[s];
+    return "";
+  }
+
+  function getMemberIdentityKeys(obj) {
+    if (!obj || typeof obj !== "object") return { primary: "", keys: [], guidKey: "", originKey: "", nameKeys: [] };
+    const keys = [];
+    const pushKey = (k) => {
+      if (k && !keys.includes(k)) keys.push(k);
+    };
+    const rawGuid = String(obj.entityGuid || obj.memberGuid || "").trim().toLowerCase();
+    const guidKey = rawGuid ? ("guid:" + rawGuid) : "";
+    if (guidKey) pushKey(guidKey);
+
+    const rawOrigin = String(obj.origin || obj.memberOrigin || "").trim();
+    const rawName = String(obj.name || "").trim();
+    const rawNameEn = String(obj.nameEn || "").trim();
+    const originNorm =
+      normalizeOriginAlias(rawOrigin) ||
+      normalizeOriginAlias(rawName) ||
+      normalizeOriginAlias(rawNameEn) ||
+      ((rawOrigin && !/^(custom|generic|darkurge)$/i.test(rawOrigin)) ? rawOrigin.toLowerCase() : "");
+    const originKey = originNorm ? ("origin:" + originNorm) : "";
+    if (originKey) pushKey(originKey);
+
+    const nameKeys = [];
+    [rawName, rawNameEn].forEach(nm => {
+      if (!nm || isGenericSlotPlaceholder(nm)) return;
+      const nk = "name:" + nm.toLowerCase();
+      if (!nameKeys.includes(nk)) nameKeys.push(nk);
+      pushKey(nk);
+    });
+
+    if (typeof obj.memberIdKey === "string" && obj.memberIdKey.trim()) {
+      pushKey(obj.memberIdKey.trim().toLowerCase());
+    }
+    return {
+      primary: keys[0] || "",
+      keys,
+      guidKey,
+      originKey,
+      nameKeys
+    };
+  }
+
+  function computeStableSaveWorkspaceKey(sv, opts) {
+    const o = opts || {};
+    if (!sv) return { key: "__default__", migrateFromKey: "" };
+    if (o.isDemo) return { key: "demo", migrateFromKey: "" };
+    const isHero = typeof o.isPlayableHero === "function" ? o.isPlayableHero : (() => true);
+    const heroes = Array.isArray(sv.party) ? sv.party.filter(isHero) : [];
+    if (heroes.length === 0) {
+      const fldPrefix = String(sv.folderName || "").split("__")[0].trim();
+      const ldr = String(sv.leaderName || "").trim();
+      return { key: "camp:" + (ldr || fldPrefix || "save") + ":Custom", migrateFromKey: "" };
+    }
+
+    // Prefer Custom / DarkUrge avatar (deterministically sorted so portrait drag never changes campaign key)
+    let anchor = null;
+    const customAvatars = heroes.filter(h => /^(custom|darkurge)$/i.test(String(h && h.origin || "").trim()));
+    if (customAvatars.length > 0) {
+      const sorted = [...customAvatars].sort((a, b) => {
+        const ga = String(a.entityGuid || a.name || "").toLowerCase();
+        const gb = String(b.entityGuid || b.name || "").toLowerCase();
+        return ga < gb ? -1 : (ga > gb ? 1 : 0);
+      });
+      anchor = sorted[0];
+    }
+
+    // Origin playthrough: match sv.leaderName or storyRomance avatar flag
+    if (!anchor && sv.leaderName) {
+      const ldrLow = String(sv.leaderName).trim().toLowerCase();
+      anchor = heroes.find(h =>
+        String(h && h.name || "").trim().toLowerCase() === ldrLow ||
+        String(h && h.nameEn || "").trim().toLowerCase() === ldrLow
+      ) || null;
+    }
+    if (!anchor && sv.storyRomance && Array.isArray(sv.storyRomance.companions)) {
+      const avComp = sv.storyRomance.companions.find(c => c && c.isAvatar);
+      if (avComp) {
+        const avOrigin = normalizeOriginAlias(avComp.id || avComp.name || avComp.nameEn || "");
+        if (avOrigin) {
+          anchor = heroes.find(h => normalizeOriginAlias(h.origin || h.name || h.nameEn || "") === avOrigin) || null;
+        }
+      }
+    }
+    if (!anchor) anchor = heroes[0];
+
+    const anchorGuid = anchor && anchor.entityGuid ? String(anchor.entityGuid).trim() : "";
+    let stableKey = "";
+    if (anchorGuid) {
+      stableKey = "guid:" + anchorGuid;
+    } else {
+      const ldr = String(sv.leaderName || (anchor && anchor.name) || "").trim();
+      const fldPrefix = String(sv.folderName || "").split("__")[0].trim();
+      stableKey = "camp:" + (ldr || fldPrefix || "save") + ":" + String((anchor && anchor.origin) || "Custom");
+    }
+
+    // Legacy migration: if existing workspaces only have heroes[0]'s old key, point to it for seamless upgrade
+    let migrateFromKey = "";
+    const existingKeys = o.existingKeys;
+    const hasKey = (k) => {
+      if (!k || !existingKeys) return false;
+      if (existingKeys instanceof Set) return existingKeys.has(k);
+      if (Array.isArray(existingKeys)) return existingKeys.includes(k);
+      return Object.prototype.hasOwnProperty.call(existingKeys, k);
+    };
+    if (!hasKey(stableKey)) {
+      const p0 = heroes[0];
+      const p0Guid = p0 && p0.entityGuid ? String(p0.entityGuid).trim() : "";
+      const legacyKey = p0Guid ? ("guid:" + p0Guid) : "";
+      if (legacyKey && legacyKey !== stableKey && hasKey(legacyKey)) {
+        migrateFromKey = legacyKey;
+      }
+    }
+    return { key: stableKey, migrateFromKey };
+  }
+
+  function hasLoadoutCardConfig(m) {
+    if (!m || typeof m !== "object") return false;
+    if (m.buildId) return true;
+    if (m.custom && typeof m.custom === "object") return true;
+    if (m.slots && typeof m.slots === "object" && Object.keys(m.slots).length > 0) return true;
+    if (m.stageSlots && typeof m.stageSlots === "object") {
+      return Object.keys(m.stageSlots).some(st => m.stageSlots[st] && typeof m.stageSlots[st] === "object" && Object.keys(m.stageSlots[st]).length > 0);
+    }
+    return false;
+  }
+
+  function cloneCardPlain(m) {
+    if (!m || typeof m !== "object") return null;
+    return {
+      name: String(m.name || ""),
+      role: String(m.role || ""),
+      buildId: String(m.buildId || ""),
+      custom: m.custom ? JSON.parse(JSON.stringify(m.custom)) : null,
+      slots: m.slots ? { ...m.slots } : {},
+      stageSlots: m.stageSlots ? JSON.parse(JSON.stringify(m.stageSlots)) : {},
+      customStages: m.customStages ? { ...m.customStages } : {},
+      memberGuid: String(m.memberGuid || ""),
+      memberOrigin: String(m.memberOrigin || ""),
+      memberIdKey: String(m.memberIdKey || ""),
+      customName: !!m.customName
+    };
+  }
+
+  function realignLoadoutToSaveParty(opts) {
+    const o = opts || {};
+    const oldParty = Array.isArray(o.loadoutParty) ? o.loadoutParty : [];
+    const saveParty = Array.isArray(o.saveParty) ? o.saveParty : [];
+    const permaPlan = o.permaPlan || { mode: "linked", owners: { hag_hair: null, astarion_str: null, necromancy_thay: null }, mirrors: [], mirrorMinorCha: [], boooal: true };
+    const makeEmptyMember = typeof o.makeEmptyMember === "function"
+      ? o.makeEmptyMember
+      : ((idx, pm) => ({
+          name: (pm && pm.name) || `队员 ${idx + 1}`,
+          role: (pm && pm.classes) || "",
+          buildId: "",
+          custom: null,
+          slots: {},
+          stageSlots: {},
+          customStages: {},
+          memberGuid: String((pm && pm.entityGuid) || ""),
+          memberOrigin: String((pm && pm.origin) || ""),
+          memberIdKey: ""
+        }));
+
+    const nextRoster = {};
+    if (o.rosterMap && typeof o.rosterMap === "object" && !Array.isArray(o.rosterMap)) {
+      Object.entries(o.rosterMap).forEach(([rk, rv]) => {
+        if (rv && typeof rv === "object" && hasLoadoutCardConfig(rv)) {
+          nextRoster[String(rk).toLowerCase()] = cloneCardPlain(rv);
+        }
+      });
+    }
+
+    const srcPermaById = (o.permaByIdentity && typeof o.permaByIdentity === "object") ? o.permaByIdentity : {};
+    const nextPermaById = {
+      owners: {
+        hag_hair: srcPermaById.owners && srcPermaById.owners.hag_hair !== undefined ? srcPermaById.owners.hag_hair : null,
+        astarion_str: srcPermaById.owners && srcPermaById.owners.astarion_str !== undefined ? srcPermaById.owners.astarion_str : null,
+        necromancy_thay: srcPermaById.owners && srcPermaById.owners.necromancy_thay !== undefined ? srcPermaById.owners.necromancy_thay : null
+      },
+      mirrors: (srcPermaById.mirrors && typeof srcPermaById.mirrors === "object") ? { ...srcPermaById.mirrors } : {},
+      mirrorMinorCha: (srcPermaById.mirrorMinorCha && typeof srcPermaById.mirrorMinorCha === "object") ? { ...srcPermaById.mirrorMinorCha } : {}
+    };
+
+    if (saveParty.length === 0) {
+      return {
+        changed: false,
+        party: oldParty.map(cloneCardPlain),
+        rosterMap: nextRoster,
+        permaPlan: {
+          mode: permaPlan.mode || "linked",
+          owners: { ...(permaPlan.owners || {}) },
+          mirrors: Array.isArray(permaPlan.mirrors) ? [...permaPlan.mirrors] : [],
+          mirrorMinorCha: Array.isArray(permaPlan.mirrorMinorCha) ? [...permaPlan.mirrorMinorCha] : [],
+          boooal: !!permaPlan.boooal
+        },
+        permaByIdentity: nextPermaById
+      };
+    }
+
+    // 1. Capture identity keys and perma flags of all current slots before reordering
+    const oldMeta = oldParty.map((m, idx) => {
+      const idInfo = getMemberIdentityKeys(m);
+      return { idx, card: m, idInfo, hasCfg: hasLoadoutCardConfig(m), isPlaceholder: isGenericSlotPlaceholder(m && m.name) };
+    });
+
+    oldMeta.forEach(om => {
+      if (!om.idInfo.primary) return;
+      const pk = om.idInfo.primary;
+      if (Array.isArray(permaPlan.mirrors) && om.idx < permaPlan.mirrors.length) {
+        om.idInfo.keys.forEach(k => { nextPermaById.mirrors[k] = !!permaPlan.mirrors[om.idx]; });
+      }
+      if (Array.isArray(permaPlan.mirrorMinorCha) && om.idx < permaPlan.mirrorMinorCha.length) {
+        om.idInfo.keys.forEach(k => { nextPermaById.mirrorMinorCha[k] = !!permaPlan.mirrorMinorCha[om.idx]; });
+      }
+      if (om.hasCfg) {
+        nextRoster[pk] = cloneCardPlain(om.card);
+      }
+    });
+
+    ["hag_hair", "astarion_str", "necromancy_thay"].forEach(ok => {
+      const ov = permaPlan.owners ? permaPlan.owners[ok] : null;
+      if (typeof ov === "number" && ov >= 0 && oldMeta[ov] && oldMeta[ov].idInfo.primary) {
+        nextPermaById.owners[ok] = oldMeta[ov].idInfo.primary;
+      } else if (ov === -1 || ov === "all") {
+        nextPermaById.owners[ok] = ov;
+      }
+    });
+
+    // 2. Match each active saveParty member strictly by identity (guid -> origin -> name)
+    const claimedOld = new Set();
+    const matchedCards = new Array(saveParty.length).fill(null);
+    const saveMetas = saveParty.map((pm, idx) => ({ idx, pm, idInfo: getMemberIdentityKeys(pm) }));
+
+    // Multi-pass matching across current loadoutParty so stronger matches (guid/origin) claim first
+    const matchFromOldByField = (fieldPicker) => {
+      saveMetas.forEach(sm => {
+        if (matchedCards[sm.idx]) return;
+        const wantedKeys = fieldPicker(sm.idInfo);
+        if (!wantedKeys || wantedKeys.length === 0) return;
+        const hit = oldMeta.find(om => !claimedOld.has(om.idx) && om.idInfo.keys.some(k => wantedKeys.includes(k)));
+        if (hit) {
+          claimedOld.add(hit.idx);
+          matchedCards[sm.idx] = { src: cloneCardPlain(hit.card), fromOldIdx: hit.idx, matchedBy: "live" };
+        }
+      });
+    };
+    matchFromOldByField(id => id.guidKey ? [id.guidKey] : []);
+    matchFromOldByField(id => id.originKey ? [id.originKey] : []);
+    matchFromOldByField(id => id.nameKeys);
+
+    // Fallback to campaign rosterMap for returning camp companions (guid -> origin -> name)
+    const rosterEntries = Object.entries(nextRoster).map(([rk, rv]) => ({
+      rk,
+      card: rv,
+      idInfo: getMemberIdentityKeys(rv)
+    }));
+    saveMetas.forEach(sm => {
+      if (matchedCards[sm.idx]) return;
+      for (const wantKey of sm.idInfo.keys) {
+        const hit = rosterEntries.find(re => re.rk === wantKey || re.idInfo.keys.includes(wantKey));
+        if (hit) {
+          matchedCards[sm.idx] = { src: cloneCardPlain(hit.card), fromOldIdx: -1, matchedBy: "roster" };
+          break;
+        }
+      }
+    });
+
+    // Final migration fallback: ONLY if an old slot at exact same index is an unclaimed generic placeholder with config
+    saveMetas.forEach(sm => {
+      if (matchedCards[sm.idx]) return;
+      const om = oldMeta[sm.idx];
+      if (om && !claimedOld.has(om.idx) && om.isPlaceholder && !om.idInfo.guidKey && !om.idInfo.originKey && om.hasCfg) {
+        claimedOld.add(om.idx);
+        matchedCards[sm.idx] = { src: cloneCardPlain(om.card), fromOldIdx: om.idx, matchedBy: "placeholder" };
+      }
+    });
+
+    // 3. Build aligned party array
+    const totalLen = Math.max(4, saveParty.length);
+    const nextParty = [];
+    const nextPartyIdInfos = [];
+    for (let i = 0; i < totalLen; i++) {
+      if (i < saveParty.length) {
+        const sm = saveMetas[i];
+        const pm = sm.pm;
+        const mInfo = matchedCards[i];
+        const card = mInfo && mInfo.src ? mInfo.src : cloneCardPlain(makeEmptyMember(i, pm));
+        const keepCustomName = !!(card.customName && card.name && !isGenericSlotPlaceholder(card.name));
+        if (!keepCustomName) {
+          card.name = String(pm.name || card.name || `队员 ${i + 1}`);
+        }
+        if (!card.role && pm.classes) card.role = String(pm.classes);
+        card.memberGuid = String(pm.entityGuid || card.memberGuid || "").trim();
+        card.memberOrigin = String(pm.origin || card.memberOrigin || "").trim();
+        card.memberIdKey = sm.idInfo.primary || card.memberIdKey || "";
+        nextParty.push(card);
+        nextPartyIdInfos.push(sm.idInfo);
+
+        // Refresh roster entry under canonical primary key (remove obsolete weaker key if upgraded to guid:)
+        if (card.memberIdKey) {
+          if (hasLoadoutCardConfig(card)) {
+            nextRoster[card.memberIdKey] = cloneCardPlain(card);
+            sm.idInfo.keys.forEach(k => {
+              if (k !== card.memberIdKey && Object.prototype.hasOwnProperty.call(nextRoster, k)) {
+                delete nextRoster[k];
+              }
+            });
+          }
+        }
+      } else {
+        const emptyCard = cloneCardPlain(makeEmptyMember(i, null));
+        emptyCard.memberGuid = "";
+        emptyCard.memberOrigin = "";
+        emptyCard.memberIdKey = "";
+        nextParty.push(emptyCard);
+        nextPartyIdInfos.push({ primary: "", keys: [] });
+      }
+    }
+
+    // 4. Rebuild permaPlan indices aligned with nextParty
+    const findNewIdxByIdKey = (wantedIdKey) => {
+      if (!wantedIdKey || typeof wantedIdKey !== "string") return -1;
+      const w = wantedIdKey.toLowerCase();
+      return nextPartyIdInfos.findIndex(info => info.primary === w || info.keys.includes(w));
+    };
+    const nextOwners = { hag_hair: null, astarion_str: null, necromancy_thay: null };
+    ["hag_hair", "astarion_str", "necromancy_thay"].forEach(ok => {
+      const savedOwner = nextPermaById.owners[ok];
+      if (savedOwner === -1 || savedOwner === "all" || savedOwner === null || savedOwner === undefined) {
+        nextOwners[ok] = savedOwner ?? null;
+      } else if (typeof savedOwner === "string") {
+        const idx = findNewIdxByIdKey(savedOwner);
+        nextOwners[ok] = idx >= 0 ? idx : null;
+      } else {
+        nextOwners[ok] = null;
+      }
+    });
+    const nextMirrors = nextParty.map((_, i) => {
+      const info = nextPartyIdInfos[i];
+      for (const k of info.keys) {
+        if (Object.prototype.hasOwnProperty.call(nextPermaById.mirrors, k)) return !!nextPermaById.mirrors[k];
+      }
+      return true;
+    });
+    const nextMirrorMinorCha = nextParty.map((_, i) => {
+      const info = nextPartyIdInfos[i];
+      for (const k of info.keys) {
+        if (Object.prototype.hasOwnProperty.call(nextPermaById.mirrorMinorCha, k)) return !!nextPermaById.mirrorMinorCha[k];
+      }
+      return false;
+    });
+
+    const changed = JSON.stringify(oldParty.map(m => ({
+      n: m && m.name, b: m && m.buildId, g: m && m.memberGuid, k: m && m.memberIdKey
+    }))) !== JSON.stringify(nextParty.map(m => ({
+      n: m && m.name, b: m && m.buildId, g: m && m.memberGuid, k: m && m.memberIdKey
+    }))) || JSON.stringify(permaPlan.owners || {}) !== JSON.stringify(nextOwners);
+
+    return {
+      changed,
+      party: nextParty,
+      rosterMap: nextRoster,
+      permaPlan: {
+        mode: permaPlan.mode || "linked",
+        owners: nextOwners,
+        mirrors: nextMirrors,
+        mirrorMinorCha: nextMirrorMinorCha,
+        boooal: !!permaPlan.boooal
+      },
+      permaByIdentity: nextPermaById
+    };
+  }
+
   const api = {
     BD_STAT_KEYS,
     GEAR_STAT_EFFECTS,
@@ -1171,7 +1569,12 @@
     getArmorShieldProficiency,
     canEquipFallbackItem,
     localizeStoryNight,
-    localizeEvidence
+    localizeEvidence,
+    isGenericSlotPlaceholder,
+    getMemberIdentityKeys,
+    computeStableSaveWorkspaceKey,
+    hasLoadoutCardConfig,
+    realignLoadoutToSaveParty
   };
 
   if (root) root.__BG3_WORKBENCH_CORE__ = api;

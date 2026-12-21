@@ -1033,4 +1033,100 @@ test("Regression: parseStatStringToMap word boundary, invalid primaryKey, gear d
   assert.ok(natBeatsRedundant.issues.some(i => i.code === "redundant_lock_source"), "Expected redundant_lock_source even when natural STR beats lock");
 });
 
+test("Regression: BD party identity realignment prevents companion swap on reload/reorder, preserves camp roster & remaps permaPlan", () => {
+  const tav = { name: "塔夫", nameEn: "Tav", origin: "Custom", entityGuid: "guid-tav-001", classes: "术士" };
+  const laezel = { name: "莱埃泽尔", nameEn: "Lae'zel", origin: "Laezel", entityGuid: "guid-laezel-002", classes: "武僧" };
+  const astarion = { name: "阿斯代伦", nameEn: "Astarion", origin: "Astarion", entityGuid: "guid-astarion-003", classes: "游侠" };
+  const shadowheart = { name: "影心", nameEn: "Shadowheart", origin: "Shadowheart", entityGuid: "guid-sh-004", classes: "牧师" };
+  const gale = { name: "盖尔", nameEn: "Gale", origin: "Gale", entityGuid: "guid-gale-005", classes: "法师" };
+
+  // 1) Legacy saved cards (only name + buildId, NO memberGuid/memberOrigin) where Lae'zel was [1] Open Hand Monk and Astarion was [2] Gloom Assassin
+  const oldLoadout = [
+    { name: "塔夫", role: "术士", buildId: "fire_sorlock", slots: { head: "MAG_Fire_Hat" }, stageSlots: {}, customStages: {}, custom: null },
+    { name: "莱埃泽尔", role: "散打盗僧", buildId: "tb_oh_monk", slots: { gloves: "MAG_Monk_Gloves" }, stageSlots: {}, customStages: {}, custom: null },
+    { name: "阿斯代伦", role: "幽影刺客", buildId: "gloom_assassin", slots: { ranged: "MAG_StrongString_Longbow" }, stageSlots: {}, customStages: {}, custom: null },
+    { name: "影心", role: "光辉牧", buildId: "radorb_cleric", slots: {}, stageSlots: {}, customStages: {}, custom: null }
+  ];
+  const oldPerma = {
+    mode: "linked",
+    owners: { hag_hair: 2, astarion_str: 1, necromancy_thay: 0 }, // Hag -> Astarion(2), Araj -> Lae'zel(1), Thay -> Tav(0)
+    mirrors: [true, false, true, true], // Lae'zel mirror=false, Astarion mirror=true
+    mirrorMinorCha: [true, false, false, false],
+    boooal: true
+  };
+
+  // Reloaded save has Astarion at [1] and Lae'zel at [2] (portrait order swapped in BG3!)
+  const res1 = core.realignLoadoutToSaveParty({
+    loadoutParty: oldLoadout,
+    rosterMap: {},
+    permaPlan: oldPerma,
+    permaByIdentity: null,
+    saveParty: [tav, astarion, laezel, shadowheart]
+  });
+
+  assert.strictEqual(res1.party[1].name, "阿斯代伦", "Slot 1 should follow save party Astarion");
+  assert.strictEqual(res1.party[1].buildId, "gloom_assassin", "Astarion must keep gloom_assassin instead of stealing Lae'zel's tb_oh_monk");
+  assert.strictEqual(res1.party[1].slots.ranged, "MAG_StrongString_Longbow", "Astarion slots must move with Astarion");
+  assert.strictEqual(res1.party[2].name, "莱埃泽尔", "Slot 2 should follow save party Lae'zel");
+  assert.strictEqual(res1.party[2].buildId, "tb_oh_monk", "Lae'zel must keep tb_oh_monk after slot reorder");
+  assert.strictEqual(res1.party[2].slots.gloves, "MAG_Monk_Gloves", "Lae'zel slots must move with Lae'zel");
+  assert.strictEqual(res1.party[2].memberGuid, "guid-laezel-002", "Identity GUID must be stamped onto card");
+
+  // PermaPlan ownership & mirror flags must move with the character!
+  assert.strictEqual(res1.permaPlan.owners.hag_hair, 1, "Hag's Hair owner must follow Astarion from index 2 -> 1");
+  assert.strictEqual(res1.permaPlan.owners.astarion_str, 2, "Everlasting Vigour owner must follow Lae'zel from index 1 -> 2");
+  assert.strictEqual(res1.permaPlan.owners.necromancy_thay, 0, "Thay owner must stay on Tav at index 0");
+  assert.strictEqual(res1.permaPlan.mirrors[1], true, "Astarion mirror flag must follow to index 1");
+  assert.strictEqual(res1.permaPlan.mirrors[2], false, "Lae'zel mirror=false must follow to index 2");
+
+  // 2) Camp swap: bench Lae'zel, bring in Gale at [2] -> Gale gets clean empty card (does NOT steal Lae'zel's Monk build!)
+  const res2 = core.realignLoadoutToSaveParty({
+    loadoutParty: res1.party,
+    rosterMap: res1.rosterMap,
+    permaPlan: res1.permaPlan,
+    permaByIdentity: res1.permaByIdentity,
+    saveParty: [tav, astarion, gale, shadowheart]
+  });
+  assert.strictEqual(res2.party[2].name, "盖尔");
+  assert.strictEqual(res2.party[2].buildId, "", "Newly swapped-in Gale must NOT inherit benched Lae'zel's tb_oh_monk build");
+  assert.strictEqual(res2.permaPlan.owners.astarion_str, null, "Benched Lae'zel's Everlasting Vigour should pause active index while retained in permaByIdentity");
+
+  // 3) Lae'zel returns from camp at [3] (replacing Shadowheart) -> her tb_oh_monk build + Araj + mirror=false return automatically!
+  const res3 = core.realignLoadoutToSaveParty({
+    loadoutParty: res2.party,
+    rosterMap: res2.rosterMap,
+    permaPlan: res2.permaPlan,
+    permaByIdentity: res2.permaByIdentity,
+    saveParty: [tav, astarion, gale, laezel]
+  });
+  assert.strictEqual(res3.party[3].name, "莱埃泽尔");
+  assert.strictEqual(res3.party[3].buildId, "tb_oh_monk", "Returning Lae'zel must restore tb_oh_monk from campaign rosterMap");
+  assert.strictEqual(res3.party[3].slots.gloves, "MAG_Monk_Gloves", "Returning Lae'zel must restore saved gear slots");
+  assert.strictEqual(res3.permaPlan.owners.astarion_str, 3, "Returning Lae'zel must reclaim Everlasting Vigour at new index 3");
+  assert.strictEqual(res3.permaPlan.mirrors[3], false, "Returning Lae'zel must restore mirror=false");
+
+  // 4) Stable campaign workspace key must NOT change when player saves while controlling Astarion (so Astarion is party[0])
+  const wsNormal = core.computeStableSaveWorkspaceKey({ leaderName: "塔夫", party: [tav, laezel, astarion, shadowheart] });
+  const wsControllingComp = core.computeStableSaveWorkspaceKey({ leaderName: "塔夫", party: [astarion, laezel, tav, shadowheart] });
+  assert.strictEqual(wsNormal.key, "guid:guid-tav-001");
+  assert.strictEqual(wsControllingComp.key, wsNormal.key, "Controlling a companion at party[0] must NOT split into a new workspace");
+
+  // 5) First-time migration from blank-mode placeholder names ('主角 (C位)', '队友 2') still binds on first save load
+  const blankCards = [
+    { name: "主角 (C位)", role: "", buildId: "fire_sorlock", slots: {}, stageSlots: {}, customStages: {}, custom: null },
+    { name: "队友 2", role: "", buildId: "tb_oh_monk", slots: {}, stageSlots: {}, customStages: {}, custom: null },
+    { name: "队友 3", role: "", buildId: "", slots: {}, stageSlots: {}, customStages: {}, custom: null },
+    { name: "队友 4", role: "", buildId: "", slots: {}, stageSlots: {}, customStages: {}, custom: null }
+  ];
+  const resBlank = core.realignLoadoutToSaveParty({
+    loadoutParty: blankCards,
+    rosterMap: {},
+    permaPlan: { mode: "linked", owners: { hag_hair: null, astarion_str: null, necromancy_thay: null }, mirrors: [true, true, true, true], mirrorMinorCha: [false, false, false, false], boooal: true },
+    saveParty: [tav, laezel, astarion, shadowheart]
+  });
+  assert.strictEqual(resBlank.party[0].buildId, "fire_sorlock");
+  assert.strictEqual(resBlank.party[1].buildId, "tb_oh_monk");
+  assert.strictEqual(resBlank.party[1].memberGuid, "guid-laezel-002");
+});
+
 console.log(`FrontendLogic.test.js PASSED (${passed} tests).`);
