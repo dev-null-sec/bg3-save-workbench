@@ -14,16 +14,19 @@
     const s = String(str || "");
     const res = { str: 8, dex: 16, con: 14, int: 8, wis: 12, cha: 14 };
     const patterns = [
-      ["str", /(?:力|STR)\s*(\d+)/i],
-      ["dex", /(?:敏|DEX)\s*(\d+)/i],
-      ["con", /(?:体|CON)\s*(\d+)/i],
-      ["int", /(?:智|INT)\s*(\d+)/i],
-      ["wis", /(?:感|WIS)\s*(\d+)/i],
-      ["cha", /(?:魅|CHA)\s*(\d+)/i]
+      ["str", /(?<![\u4e00-\u9fa5])(?:力量|力)\s*[:：]?\s*(\d+)|\bSTR\s*[:：]?\s*(\d+)/i],
+      ["dex", /(?<![\u4e00-\u9fa5])(?:敏捷|敏)\s*[:：]?\s*(\d+)|\bDEX\s*[:：]?\s*(\d+)/i],
+      ["con", /(?<![\u4e00-\u9fa5])(?:体质|体)\s*[:：]?\s*(\d+)|\bCON\s*[:：]?\s*(\d+)/i],
+      ["int", /(?<![\u4e00-\u9fa5])(?:智力|智)\s*[:：]?\s*(\d+)|\bINT\s*[:：]?\s*(\d+)/i],
+      ["wis", /(?<![\u4e00-\u9fa5])(?:感知|感)\s*[:：]?\s*(\d+)|\bWIS\s*[:：]?\s*(\d+)/i],
+      ["cha", /(?<![\u4e00-\u9fa5])(?:魅力|魅)\s*[:：]?\s*(\d+)|\bCHA\s*[:：]?\s*(\d+)/i]
     ];
     patterns.forEach(([k, re]) => {
       const m = s.match(re);
-      if (m) res[k] = Math.max(8, Math.min(17, Number(m[1]) || 8));
+      if (m) {
+        const parsed = Number(m[1] || m[2]);
+        if (Number.isFinite(parsed)) res[k] = Math.max(8, Math.min(17, parsed));
+      }
     });
     return res;
   }
@@ -66,12 +69,12 @@
       const hit = BD_STAT_KEYS.find(sk => t.startsWith(sk.zh) || t === sk.en.toLowerCase() || t === sk.key);
       return hit ? hit.key : null;
     };
-    // Handle dual-option ASI such as "INT or WIS +2" before single-stat matching
+    // Handle dual-option ASI such as "INT or WIS +2" or "智力或感知+2" before single-stat matching
     let work = cleaned.replace(
-      /\b(STR|DEX|CON|INT|WIS|CHA|Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma)\s*(?:or|\/)\s*(STR|DEX|CON|INT|WIS|CHA|Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma)\s*\+2\b/gi,
-      (_m, a, b) => {
-        const ka = resolveKey(a);
-        const kb = resolveKey(b);
+      /(?:\b(STR|DEX|CON|INT|WIS|CHA|Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma)\s*(?:or|\/|／)\s*(STR|DEX|CON|INT|WIS|CHA|Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma)|(力量|敏捷|体质|智力|感知|魅力|力|敏|体|智|感|魅)\s*(?:或|\/|／)\s*(力量|敏捷|体质|智力|感知|魅力|力|敏|体|智|感|魅))\s*\+2(?![0-9])/gi,
+      (_m, aEn, bEn, aZh, bZh) => {
+        const ka = resolveKey(aEn || aZh);
+        const kb = resolveKey(bEn || bZh);
         const chosen = (primaryKey && (ka === primaryKey || kb === primaryKey)) ? primaryKey : (ka || kb);
         if (chosen) adds[chosen] += 2;
         return " ";
@@ -115,7 +118,11 @@
 
   function computePointBuyMeta(stMap, primaryKey, lang) {
     const costTbl = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 };
-    const primIdx = Math.max(0, BD_STAT_KEYS.findIndex(s => s.key === primaryKey));
+    const primIdx = BD_STAT_KEYS.findIndex(s => s.key === primaryKey);
+    const readStatVal = (key) => {
+      const v = stMap ? Number(stMap[key]) : NaN;
+      return Number.isFinite(v) && v > 0 ? v : 8;
+    };
     let minCost = 999;
     let bestP2 = -1;
     let bestP1 = -1;
@@ -125,7 +132,7 @@
         let ok = true;
         let sum = 0;
         for (let i = 0; i < 6; i++) {
-          const raw = Number(stMap[BD_STAT_KEYS[i].key]) || 8;
+          const raw = readStatVal(BD_STAT_KEYS[i].key);
           const bonus = i === p2 ? 2 : (i === p1 ? 1 : 0);
           const base = raw - bonus;
           if (base < 8 || base > 15 || costTbl[base] === undefined) {
@@ -135,11 +142,11 @@
           sum += costTbl[base];
         }
         if (ok) {
-          const rawP2 = Number(stMap[BD_STAT_KEYS[p2].key]) || 8;
-          const rawBestP2 = bestP2 >= 0 ? (Number(stMap[BD_STAT_KEYS[bestP2].key]) || 8) : -1;
+          const rawP2 = readStatVal(BD_STAT_KEYS[p2].key);
+          const rawBestP2 = bestP2 >= 0 ? readStatVal(BD_STAT_KEYS[bestP2].key) : -1;
           const betterTie = sum === minCost && (
-            (p2 === primIdx && bestP2 !== primIdx) ||
-            ((p2 === primIdx) === (bestP2 === primIdx) && rawP2 > rawBestP2)
+            (primIdx >= 0 && p2 === primIdx && bestP2 !== primIdx) ||
+            ((primIdx < 0 || (p2 === primIdx) === (bestP2 === primIdx)) && rawP2 > rawBestP2)
           );
           if (sum < minCost || betterTie) {
             minCost = sum;
@@ -152,7 +159,7 @@
     const isEn = lang === "en";
     let pbSplitText = "";
     const cells = BD_STAT_KEYS.map((sk, i) => {
-      const raw = Number(stMap[sk.key]) || 8;
+      const raw = readStatVal(sk.key);
       const bonus = (minCost <= 27 && bestP2 >= 0) ? (i === bestP2 ? 2 : (i === bestP1 ? 1 : 0)) : 0;
       return {
         key: sk.key,
@@ -160,7 +167,7 @@
         val: raw,
         base: bonus > 0 ? (raw - bonus) : raw,
         bonus,
-        isPrim: i === primIdx
+        isPrim: primIdx >= 0 && i === primIdx
       };
     });
     if (minCost <= 27 && bestP2 >= 0) {
@@ -168,7 +175,7 @@
       const order = [bestP2, bestP1, 0, 1, 2, 3, 4, 5].filter((idx, pos, arr) => arr.indexOf(idx) === pos);
       order.forEach(i => {
         const sk = BD_STAT_KEYS[i];
-        const raw = Number(stMap[sk.key]) || 8;
+        const raw = readStatVal(sk.key);
         if (raw <= 8) return;
         const lbl = isEn ? `${sk.en} ` : sk.zh;
         if (i === bestP2) parts.push(`${lbl}${raw - 2}(+2)`);
@@ -332,13 +339,13 @@
     const hasMirrorMinorCha = !!o.hasMirrorMinorCha;
     const hagStatKey = String(o.hagStatKey || "").toLowerCase() || primaryKey;
     const mirrorStatKey = String(o.mirrorStatKey || "").toLowerCase() || primaryKey;
-    const slotItemIds = Array.isArray(o.slotItemIds) ? o.slotItemIds.filter(Boolean) : [];
+    const slotItemIds = Array.isArray(o.slotItemIds) ? Array.from(new Set(o.slotItemIds.filter(Boolean))) : [];
     const elixirEffect = parseElixirStatEffect(o.elixirStr);
 
     const addChanges = [];
     const setCandidates = {};
     slotItemIds.forEach(id => {
-      const eff = GEAR_STAT_EFFECTS[id];
+      const eff = Object.prototype.hasOwnProperty.call(GEAR_STAT_EFFECTS, id) ? GEAR_STAT_EFFECTS[id] : null;
       if (!eff) return;
       if (eff.type === "set") {
         if (!setCandidates[eff.key] || eff.value > setCandidates[eff.key].value) {
@@ -449,7 +456,7 @@
     return entries;
   }
 
-  function countSaveEarnedFeats(classSplits, totalLevel) {
+  function countSaveEarnedFeats(classSplits, totalLevel, classesText) {
     if (Array.isArray(classSplits) && classSplits.length > 0) {
       let feats = 0;
       classSplits.forEach(cs => {
@@ -467,9 +474,17 @@
       return feats;
     }
     const lv = Number(totalLevel) || 1;
-    if (lv >= 19) return 5;
-    if (lv >= 16) return 4;
-    return lv >= 12 ? 3 : (lv >= 8 ? 2 : (lv >= 4 ? 1 : 0));
+    let feats = lv >= 19 ? 5 : (lv >= 16 ? 4 : (lv >= 12 ? 3 : (lv >= 8 ? 2 : (lv >= 4 ? 1 : 0))));
+    const cls = String(classesText || "").trim();
+    if (cls && !/[\/+,、]/.test(cls)) {
+      if (/(?:战士|\bFighter\b)/i.test(cls)) {
+        if (lv >= 6) feats += 1;
+        if (lv >= 14) feats += 1;
+      } else if (/(?:游荡者|\bRogue\b)/i.test(cls)) {
+        if (lv >= 10) feats += 1;
+      }
+    }
+    return feats;
   }
 
   function auditSaveMemberAgainstBd(opts) {
@@ -488,7 +503,7 @@
     const saveAb = pm.abilities;
     const baseAb = (pm.baseAbilities && typeof pm.baseAbilities === "object") ? pm.baseAbilities : null;
     const saveFeats = Array.isArray(pm.saveFeats) ? pm.saveFeats.filter(sf => sf && typeof sf === "object") : [];
-    const saveEarnedFeats = countSaveEarnedFeats(pm.classSplits, saveLv);
+    const saveEarnedFeats = countSaveEarnedFeats(pm.classSplits, saveLv, pm.classes);
     const featEntries = parseFeatTimelineEntries(o.featsStr || "", primaryKey);
 
     // Sum actual feat stat additions recorded inside save binary (if available)
@@ -545,7 +560,7 @@
     };
     const raceStr = String(pm.race || "");
     saveEquippedIds.forEach(id => {
-      const eff = GEAR_STAT_EFFECTS[id];
+      const eff = Object.prototype.hasOwnProperty.call(GEAR_STAT_EFFECTS, id) ? GEAR_STAT_EFFECTS[id] : null;
       if (!eff) return;
       if (eff.type === "set") {
         pushLockSource(eff.key, { value: eff.value, source: "gear", itemId: id, labelZh: eff.zh || id, labelEn: eff.en || id });
@@ -590,9 +605,8 @@
       const usedFeatAddOnK = hasExplicitFeats ? actualFeatAdds[k] : earnedFeatAdds[k];
 
       // Build expected runtime score using unified BG3 stacking order (Base/Feats/Hag -> Gear caps -> Mirror -> Araj)
-      const actualMirrorAdd = !lockInfo
-        ? ((saveMirrorKey === k ? 2 : 0) + (k === "cha" && saveMinorCha ? 1 : 0))
-        : 0;
+      const rawActualMirrorAdd = (saveMirrorKey === k ? 2 : 0) + (k === "cha" && saveMinorCha ? 1 : 0);
+      const actualMirrorAdd = !lockInfo ? rawActualMirrorAdd : 0;
       const mirrorExtra = actualMirrorAdd > 0
         ? actualMirrorAdd
         : ((!hasMirrorFields && !lockInfo && !pm.isWhiteShadowheart && saveLv >= 10)
@@ -626,7 +640,7 @@
             featAdd: usedFeatAddOnK,
             hasHag: saveHagKey === k,
             hasAraj: k === "str" && arajForSelf,
-            mirrorAdd: actualMirrorAdd,
+            mirrorAdd: rawActualMirrorAdd,
             gearAddList: saveGearAddList,
             natCap: 20
           })
@@ -790,17 +804,6 @@
             lockWarns.push(msg);
           }
 
-          // 3) Multiple fixed lock sources overlapping on the same stat (e.g. Hill Giant 21 + Giant Club 19, or 23 Gloves + 21 Elixir)
-          if (lockSources.length > 1) {
-            const sorted = [...lockSources].sort((a, b) => b.value - a.value);
-            const overridden = sorted.slice(1).map(s => `${isEn ? s.labelEn : s.labelZh}(${s.value})`).join(" / ");
-            const msg = isEn
-              ? `${lockLabel} (${lockInfo.value}) overrides ${overridden} on ${lbl}; swap the redundant gear/elixir slot`
-              : `当前${lockLabel}(${lockInfo.value})已覆盖「${overridden}」，后者未生效且占用装备/灵药栏位，建议更换`;
-            issues.push({ severity: "warn", code: "redundant_lock_source", key: k, msg });
-            lockWarns.push(msg);
-          }
-
           // 4) Additive stat gear swallowed by active lock (e.g. Mighty Cloth +2, Harmonium Halberd +2 w/ -1 INT/-1 WIS)
           const posGearAdds = saveGearAddList.filter(ch => ch.key === k && ch.delta > 0);
           if (posGearAdds.length > 0) {
@@ -848,6 +851,17 @@
               });
             }
           }
+        }
+
+        // Multiple fixed lock sources overlapping on the same stat (checked regardless of whether natural score also exceeds lock)
+        if (!lockNotActive && lockSources.length > 1) {
+          const sorted = [...lockSources].sort((a, b) => b.value - a.value);
+          const overridden = sorted.slice(1).map(s => `${isEn ? s.labelEn : s.labelZh}(${s.value})`).join(" / ");
+          const msg = isEn
+            ? `${lockLabel} (${lockInfo.value}) overrides ${overridden} on ${lbl}; swap the redundant gear/elixir slot`
+            : `当前${lockLabel}(${lockInfo.value})已覆盖「${overridden}」，后者未生效且占用装备/灵药栏位，建议更换`;
+          issues.push({ severity: "warn", code: "redundant_lock_source", key: k, msg });
+          lockWarns.push(msg);
         }
 
         if (lockWarns.length > 0) {

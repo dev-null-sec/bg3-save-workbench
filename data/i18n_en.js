@@ -1405,6 +1405,8 @@ window.__BG3_I18N_EN__ = {
     "degradedSaveTitle": "Partial Save Data Detected (Results May Be Incomplete)",
     "degradedSaveDesc": "Some sections of this save could not be fully read ({reasons}). Affected tabs show \"Unable to Verify\" rather than assuming items or story events were missed.",
     "degradedReasonStory": "Story / Camp Night database unavailable",
+    "degradedReasonMeta": "Save metadata (meta.lsf) unavailable",
+    "degradedReasonGlobals": "Global world/item state (Globals.lsf) unavailable",
     "degradedReasonBaseAb": "Level-1 creation stats missing",
     "degradedReasonAbilities": "Some character ability scores missing",
     "storyKpiQueueDegraded": "Unable to Verify",
