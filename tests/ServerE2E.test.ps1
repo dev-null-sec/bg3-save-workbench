@@ -244,6 +244,46 @@ try {
         for ($idx = 0; $idx -lt $results.Count; $idx++) {
             Assert-True ([bool]$results[$idx]) "Update helper check #$idx failed"
         }
+
+        # Guard: /api/update/check must never read loop-scoped $repairMode from /api/update/apply
+        $checkIdx = $srvText.IndexOf('elseif ($path -eq "/api/update/check")')
+        $applyIdx = $srvText.IndexOf('elseif ($path -eq "/api/update/apply"')
+        Assert-True ($checkIdx -gt 0 -and $applyIdx -gt $checkIdx) "Failed to locate update check/apply blocks"
+        $checkBlock = $srvText.Substring($checkIdx, $applyIdx - $checkIdx)
+        Assert-True (-not $checkBlock.Contains('$repairMode')) "/api/update/check must not depend on loop-scoped `$repairMode"
+    }
+
+    Invoke-TestCase "Invoke-PruneSaveCache evicts oldest 16-hex entries while preserving active KeepKey and non-cache dirs" {
+        $pruneDir = Join-Path $tmpBase "prune_test"
+        [System.IO.Directory]::CreateDirectory($pruneDir) | Out-Null
+        $keepDir = Join-Path $pruneDir "0000000000000001"
+        $oldDir1 = Join-Path $pruneDir "0000000000000002"
+        $oldDir2 = Join-Path $pruneDir "0000000000000003"
+        $newDir  = Join-Path $pruneDir "0000000000000004"
+        $nonHex  = Join-Path $pruneDir "_update_stage_keep"
+        foreach ($d in @($keepDir, $oldDir1, $oldDir2, $newDir, $nonHex)) {
+            [System.IO.Directory]::CreateDirectory($d) | Out-Null
+        }
+        $nowUtc = [DateTime]::UtcNow
+        [System.IO.File]::WriteAllText((Join-Path $keepDir "parsed.json"), ('a' * 100), $Utf8NoBom)
+        [System.IO.File]::SetLastWriteTimeUtc((Join-Path $keepDir "parsed.json"), $nowUtc.AddMinutes(-50))
+        [System.IO.File]::WriteAllText((Join-Path $oldDir1 "parsed.json"), ('b' * 100), $Utf8NoBom)
+        [System.IO.File]::SetLastWriteTimeUtc((Join-Path $oldDir1 "parsed.json"), $nowUtc.AddMinutes(-40))
+        [System.IO.File]::WriteAllText((Join-Path $oldDir2 "parsed.json"), ('c' * 100), $Utf8NoBom)
+        [System.IO.File]::SetLastWriteTimeUtc((Join-Path $oldDir2 "parsed.json"), $nowUtc.AddMinutes(-20))
+        [System.IO.File]::WriteAllText((Join-Path $newDir "parsed.json"), ('d' * 100), $Utf8NoBom)
+        [System.IO.File]::SetLastWriteTimeUtc((Join-Path $newDir "parsed.json"), $nowUtc.AddMinutes(-1))
+        [System.IO.File]::WriteAllText((Join-Path $nonHex "marker.txt"), "keep", $Utf8NoBom)
+
+        $parseScript = Join-Path $runtimeDir "bin\parse_save.ps1"
+        . $parseScript
+        $removed = Invoke-PruneSaveCache -MaxEntries 2 -MaxTotalBytes 1048576 -KeepKey "0000000000000001" -TargetCacheDir $pruneDir
+        Assert-True ($removed -eq 2) "Expected 2 pruned cache dirs, got $removed"
+        Assert-True (Test-Path -LiteralPath $keepDir -PathType Container) "Protected KeepKey dir must not be pruned"
+        Assert-True (Test-Path -LiteralPath $newDir -PathType Container) "Newest cache dir must be kept"
+        Assert-True (Test-Path -LiteralPath $nonHex -PathType Container) "Non-16-hex directory must never be touched"
+        Assert-True (-not (Test-Path -LiteralPath $oldDir1)) "Oldest cache dir should be pruned"
+        Assert-True (-not (Test-Path -LiteralPath $oldDir2)) "Second oldest cache dir should be pruned"
     }
 
     if ($hasFixture) {

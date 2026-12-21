@@ -83,6 +83,65 @@ function Get-CacheKey {
     return ([BitConverter]::ToString($bytes) -replace '-', '').Substring(0, 16)
 }
 
+function Invoke-PruneSaveCache {
+    param(
+        [int]$MaxEntries = 60,
+        [int64]$MaxTotalBytes = 209715200,
+        [string]$KeepKey = "",
+        [string]$TargetCacheDir = $CacheDir
+    )
+    if (-not $TargetCacheDir -or -not (Test-Path -LiteralPath $TargetCacheDir -PathType Container)) { return 0 }
+    $entries = @()
+    try {
+        Get-ChildItem -LiteralPath $TargetCacheDir -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+            $d = $_
+            if ($d.Name -notmatch '^[0-9A-Fa-f]{16}$') { return }
+            $pJson = Join-Path $d.FullName "parsed.json"
+            $sortUtc = if (Test-Path -LiteralPath $pJson -PathType Leaf) {
+                (Get-Item -LiteralPath $pJson).LastWriteTimeUtc
+            } else {
+                $d.LastWriteTimeUtc
+            }
+            [int64]$sz = 0
+            Get-ChildItem -LiteralPath $d.FullName -File -Recurse -ErrorAction SilentlyContinue | ForEach-Object {
+                $sz += [int64]$_.Length
+            }
+            $entries += [pscustomobject]@{
+                Name      = $d.Name
+                FullName  = $d.FullName
+                SortTicks = [int64]$sortUtc.Ticks
+                Bytes     = $sz
+            }
+        }
+    } catch { return 0 }
+    if ($entries.Count -eq 0) { return 0 }
+    $sorted = @($entries | Sort-Object -Property SortTicks -Descending)
+    $keptCount = 0
+    [int64]$keptBytes = 0
+    $others = @()
+    foreach ($ent in $sorted) {
+        if ($KeepKey -and [string]::Equals($ent.Name, $KeepKey, [System.StringComparison]::OrdinalIgnoreCase)) {
+            $keptCount++
+            $keptBytes += $ent.Bytes
+        } else {
+            $others += $ent
+        }
+    }
+    $removed = 0
+    foreach ($ent in $others) {
+        if (($keptCount -ge $MaxEntries) -or (($keptBytes + $ent.Bytes) -gt $MaxTotalBytes -and $keptCount -ge 1)) {
+            try {
+                Remove-Item -LiteralPath $ent.FullName -Recurse -Force -ErrorAction Stop
+                $removed++
+            } catch {}
+        } else {
+            $keptCount++
+            $keptBytes += $ent.Bytes
+        }
+    }
+    return $removed
+}
+
 function Parse-SingleSave {
     param([string]$LsvFile, [switch]$ForceParse)
     if (-not (Test-Path -LiteralPath $LsvFile -PathType Leaf)) { throw "Save file not found: $LsvFile" }
@@ -107,7 +166,7 @@ function Parse-SingleSave {
     $ErrorActionPreference = 'Continue'
     try {
         if (Test-Path -LiteralPath $SaveToolExe -PathType Leaf) {
-            $toolOut = & $SaveToolExe parse $LsvFile $workDir $DataDir 2>&1
+            $toolOut = & $SaveToolExe parse $LsvFile $workDir $DataDir $key 2>&1
             $toolExit = $LASTEXITCODE
         } else {
             $dotnetBin = $null
@@ -121,7 +180,7 @@ function Parse-SingleSave {
             if (-not $dotnetBin) {
                 throw "未检测到 .NET 8 运行时（未找到 dotnet 命令），请执行：winget install Microsoft.DotNet.Runtime.8 （或安装 .NET 8.0 Desktop Runtime x64），安装完成后关闭黑框并重新启动工作台。"
             }
-            $toolOut = & $dotnetBin exec --roll-forward LatestMajor $SaveToolDll parse $LsvFile $workDir $DataDir 2>&1
+            $toolOut = & $dotnetBin exec --roll-forward LatestMajor $SaveToolDll parse $LsvFile $workDir $DataDir $key 2>&1
             $toolExit = $LASTEXITCODE
         }
     } finally {
@@ -136,6 +195,7 @@ function Parse-SingleSave {
         throw "Bg3SaveTool 解析失败 (exit code $toolExit)$detailTail"
     }
 
+    try { $null = Invoke-PruneSaveCache -KeepKey $key } catch {}
     return ([System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json)
 }
 

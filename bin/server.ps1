@@ -447,6 +447,8 @@ if ($SelfTest) {
     exit 0
 }
 
+try { $null = Invoke-PruneSaveCache } catch {}
+
 $listener = $null
 $prefix = ""
 for ($tryPort = $Port; $tryPort -le ($Port + 12); $tryPort++) {
@@ -1140,8 +1142,7 @@ try {
                         }
                     }
                     $minOnlineVer = if ($remoteMeta.minOnlineUpdateVersion) { [string]$remoteMeta.minOnlineUpdateVersion } else { "" }
-                    $mustFullZip = (-not $repairMode) -and ([bool]$remoteMeta.requiresFullZip -or ($minOnlineVer -and (Compare-SemVer -A $localVer -B $minOnlineVer) -lt 0))
-                    $checkedCount = @($remoteMeta.files).Count
+                    $mustFullZip = [bool]$remoteMeta.requiresFullZip -or ($minOnlineVer -and (Compare-SemVer -A $localVer -B $minOnlineVer) -lt 0)
                     $canAutoZip = [bool]([string]$remoteMeta.zipUrl)
                     $hasMissingLocalFiles = [bool]($changedFiles | Where-Object { -not (Test-Path -LiteralPath (Join-Path $RootDir ($_ -replace '/', '\'))) })
                     Send-Json -Ctx $ctx -Obj ([ordered]@{
