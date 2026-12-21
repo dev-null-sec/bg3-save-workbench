@@ -1401,7 +1401,23 @@
     "bdOpPointBuyPrefix": "Point-Buy +2/+1",
     "gateAllCleared": "All items collected",
     "gateMissingCount": "{n} missing",
-    "toastMoreNChanges": " (+{n} total)"
+    "toastMoreNChanges": " (+{n} total)",
+    "degradedSaveTitle": "Partial Save Data Detected (Results May Be Incomplete)",
+    "degradedSaveDesc": "Some sections of this save could not be fully read ({reasons}). Affected tabs show \"Unable to Verify\" rather than assuming items or story events were missed.",
+    "degradedReasonStory": "Story / Camp Night database unavailable",
+    "degradedReasonBaseAb": "Level-1 creation stats missing",
+    "degradedReasonAbilities": "Some character ability scores missing",
+    "storyKpiQueueDegraded": "Unable to Verify",
+    "storyQueueDegradedBanner": "Unable to read the camp-night & approval database from this save ({reason}). Companion approvals and pending camp nights below cannot be confirmed—this does not mean your quests or romances are broken.",
+    "updateRepairBtn": "Verify & Repair Files",
+    "updateRepairRunning": "Verifying & repairing local files...",
+    "updateRepairCleanTitle": "All Local Files Verified OK",
+    "updateRepairCleanMsg": "All {total} tracked files match the official manifest checksums; no repairs were needed.",
+    "updateRepairDoneTitle": "Repaired {cnt} Local File(s) (v{ver})",
+    "toastRepairClean": "All local files verified OK (0 damaged files).",
+    "toastRepairDone": "Repaired {cnt} missing or modified local file(s)!",
+    "toastRepairErr": "File verification/repair failed: {err}",
+    "progressStageVerifying": "Verifying local file checksums..."
   },
   "enums": {
     "acts": {
@@ -3557,7 +3573,7 @@
           }
         },
         "buildGuide": {
-          "raceBackground": "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+          "raceBackground": "Half-Orc (Savage Attacks w/ Bhaalist) / Wood Elf · Soldier / Outlander",
           "levelTimeline": [
             {
               "lv": "Lv1–11 (Pure Fighter)",
@@ -3577,19 +3593,23 @@
             "Intimidation"
           ],
           "keyChoices": {
-            "fightingStyle": "Core Optimal Style / Proficiencies",
+            "fightingStyle": "Archery (+2 to Ranged Attack Rolls)",
             "secrets": [],
             "coreSpells": [
-              "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+              "Bless (1 Cleric)",
+              "Sanctuary",
+              "Create Water (1 Cleric)"
             ],
             "illithid": [
               "Cull the Weak",
               "Luck of the Far Realms",
-              "Black Hole / Fly"
+              "Black Hole",
+              "Fly"
             ],
-            "buildPicks": "Signature Patch 8 Honour Mode mechanics & turn economy",
+            "buildPicks": "Battle Master Manoeuvres: Precision Attack (offsets Sharpshooter -5), Trip Attack (ranged prone), Menacing Attack",
             "cantrips": [
-              "Booming Blade / Utility Cantrips"
+              "Guidance (1 War Cleric)",
+              "Thaumaturgy"
             ]
           },
           "gearSynergy": {
@@ -3757,7 +3777,7 @@
           }
         },
         "buildGuide": {
-          "raceBackground": "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+          "raceBackground": "Githyanki (Free Misty Step/Jump + Astral Knowledge) / Wood Elf · Noble / Soldier",
           "levelTimeline": [
             {
               "lv": "Lv1–7 (EK Core)",
@@ -3782,19 +3802,26 @@
             "Persuasion/Intimidation"
           ],
           "keyChoices": {
-            "fightingStyle": "Core Optimal Style / Proficiencies",
+            "fightingStyle": "Duelling (+2 one-handed damage, works with Shield) or Defence (+1 AC)",
             "secrets": [],
             "coreSpells": [
-              "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+              "Shadow Blade (Lv2 2d8 summon)",
+              "Shield",
+              "Longstrider",
+              "Misty Step",
+              "Blur"
             ],
             "illithid": [
               "Cull the Weak",
               "Luck of the Far Realms",
-              "Black Hole / Fly"
+              "Psionic Overload",
+              "Mind Blast"
             ],
-            "buildPicks": "Signature Patch 8 Honour Mode mechanics & turn economy",
+            "buildPicks": "Eldritch Knight Engine: War Magic (bonus-action weapon strike after Booming Blade) + Lv11 Improved Extra Attack",
             "cantrips": [
-              "Booming Blade / Utility Cantrips"
+              "Booming Blade (Core Engine)",
+              "Eldritch Blast (Ranged Poke)",
+              "Mage Hand"
             ]
           },
           "gearSynergy": {
@@ -3967,7 +3994,7 @@
           }
         },
         "buildGuide": {
-          "raceBackground": "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+          "raceBackground": "High Elf (Fire Bolt / Minor Illusion) / Half-Elf (Shield Prof.) · Noble / Acolyte",
           "levelTimeline": [
             {
               "lv": "Lv1 (CON Save Start)",
@@ -3992,19 +4019,28 @@
             "Religion"
           ],
           "keyChoices": {
-            "fightingStyle": "Core Optimal Style / Proficiencies",
+            "fightingStyle": "Heavy Armour + Shield frontline caster (pre-Dual Wielder survivability)",
             "secrets": [],
             "coreSpells": [
-              "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+              "Create Water (2x Wet Combo)",
+              "Thunderwave",
+              "Chromatic Orb / Witch Bolt (Max-Roll Crit Nuke)",
+              "Lightning Bolt",
+              "Ice Storm",
+              "Haste",
+              "Counterspell"
             ],
             "illithid": [
               "Cull the Weak",
-              "Luck of the Far Realms",
-              "Black Hole / Fly"
+              "Luck of the Far Realms (Guaranteed Crit Upcast Witch Bolt)",
+              "Black Hole (Group Enemies for Wet AOE)"
             ],
-            "buildPicks": "Signature Patch 8 Honour Mode mechanics & turn economy",
+            "buildPicks": "Metamagic: Twinned Spell (Double Witch Bolt/Chromatic Orb), Quickened Spell (Bonus-Action Create Water / Follow-up Lightning), Distant Spell",
             "cantrips": [
-              "Booming Blade / Utility Cantrips"
+              "Shocking Grasp (2x on Wet)",
+              "Minor Illusion",
+              "Mage Hand",
+              "Guidance (Cleric)"
             ]
           },
           "gearSynergy": {
@@ -4174,7 +4210,7 @@
           }
         },
         "buildGuide": {
-          "raceBackground": "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+          "raceBackground": "Wood Elf / High Half-Elf (Free Shield Prof.) · Noble / Charlatan",
           "levelTimeline": [
             {
               "lv": "Lv1–6 (Fire Scaling)",
@@ -4199,19 +4235,28 @@
             "Perception"
           ],
           "keyChoices": {
-            "fightingStyle": "Core Optimal Style / Proficiencies",
+            "fightingStyle": "Light Armour + Shield early -> Act 3 Dual Wielder staves",
             "secrets": [],
             "coreSpells": [
-              "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+              "Scorching Ray (Multi-Beam Acuity Engine)",
+              "Fireball",
+              "Wall of Fire",
+              "Haste",
+              "Counterspell",
+              "Command (1 Fiend Warlock)"
             ],
             "illithid": [
               "Cull the Weak",
               "Luck of the Far Realms",
-              "Black Hole / Fly"
+              "Black Hole (Fireball Grouping)",
+              "Psionic Backlash"
             ],
-            "buildPicks": "Signature Patch 8 Honour Mode mechanics & turn economy",
+            "buildPicks": "Metamagic: Quickened Spell (Scorching Ray into Bonus-Action Command), Twinned Spell (Twin Haste), Extended Spell (2-Turn Command)",
             "cantrips": [
-              "Booming Blade / Utility Cantrips"
+              "Fire Bolt",
+              "Mage Hand",
+              "Friends",
+              "Minor Illusion"
             ]
           },
           "gearSynergy": {
@@ -4382,7 +4427,7 @@
           }
         },
         "buildGuide": {
-          "raceBackground": "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+          "raceBackground": "Githyanki (Astral Knowledge + Enhanced Leap) / Wood Elf (+1.5m Move) · Urchin / Soldier",
           "levelTimeline": [
             {
               "lv": "Lv1–6 (Open Hand)",
@@ -4407,20 +4452,18 @@
             "Sleight of Hand"
           ],
           "keyChoices": {
-            "fightingStyle": "Core Optimal Style / Proficiencies",
+            "fightingStyle": "Strictly Unarmed (keep melee weapon slot empty; bow is stat-stick only for Initiative)",
             "secrets": [],
             "coreSpells": [
-              "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+              "Short-Rest Ki Engine: Flurry of Blows (Push / Topple / Stagger) & Stunning Strike for hard crowd control"
             ],
             "illithid": [
               "Cull the Weak",
-              "Luck of the Far Realms",
-              "Black Hole / Fly"
+              "Psionic Overload",
+              "Fly (Act 3 free mobility without spending Bonus Action)"
             ],
-            "buildPicks": "Signature Patch 8 Honour Mode mechanics & turn economy",
-            "cantrips": [
-              "Booming Blade / Utility Cantrips"
-            ]
+            "buildPicks": "Open Hand Manifestation: Toggle Manifestation of Mind (2x Psychic with Resonance Stone) or Manifestation of Soul (Radiant Orb synergy)",
+            "cantrips": []
           },
           "gearSynergy": {
             "coreEngine": "Drink Elixir of Hill/Cloud Giant Strength (21/27 STR) with Tavern Brawler for massive Attack and Unarmed damage bonuses, equip Boots of Uninhibited Kushigo to add WIS modifier to every punch, and finish with Gloves of Soul Catching (+1d10 Force & healing per hit) to steamroll fights on Short Rests.",
@@ -4592,7 +4635,7 @@
           }
         },
         "buildGuide": {
-          "raceBackground": "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+          "raceBackground": "Half-Orc (Savage Attacks extra crit dice) / Wood Elf · Urchin",
           "levelTimeline": [
             {
               "lv": "Lv1–5 (Gloom Stalker)",
@@ -4617,20 +4660,22 @@
             "Acrobatics"
           ],
           "keyChoices": {
-            "fightingStyle": "Class / Subclass Core Style",
+            "fightingStyle": "Archery (+2 Attack Rolls) · Defence (+1 AC)",
             "secrets": [],
             "coreSpells": [
-              "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+              "Pass Without Trace (+10 Stealth)",
+              "Hunter's Mark",
+              "Longstrider",
+              "Spike Growth"
             ],
             "illithid": [
               "Cull the Weak",
               "Luck of the Far Realms",
-              "Black Hole / Fly"
+              "Black Hole",
+              "Fly"
             ],
-            "buildPicks": "Signature Patch 8 Honour Mode mechanics & turn economy",
-            "cantrips": [
-              "Booming Blade / Utility Cantrips"
-            ]
+            "buildPicks": "Ambush Loop: Approach Invisible -> Attack from range to trigger Surprise -> Assassin refreshes Action -> Dread Ambusher + Action Surge crit barrage",
+            "cantrips": []
           },
           "gearSynergy": {
             "coreEngine": "This build wins via Surprise + Stealth, not sustained brawling: initiate from Stealth to trigger Surprised (100% auto-crits for Assassin), then pair Vicious Shortbow + dual Dolor Amarus + Sarevok's Horned Helmet so every Special Arrow auto-crit multiplies flat Dolor damage and Bhaalist Piercing vulnerability.",
@@ -4807,7 +4852,7 @@
           }
         },
         "buildGuide": {
-          "raceBackground": "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+          "raceBackground": "High Elf (Shield/Booming Blade) / High Half-Elf · Sage / Noble",
           "levelTimeline": [
             {
               "lv": "Lv1 (Agathys Start)",
@@ -4832,19 +4877,27 @@
             "Perception"
           ],
           "keyChoices": {
-            "fightingStyle": "Class / Subclass Core Style",
+            "fightingStyle": "Intentionally keep low-mid AC (15–17) with flat damage reduction armour so enemy AI swings into your thorns",
             "secrets": [],
             "coreSpells": [
-              "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+              "Armour of Agathys (Max Upcast)",
+              "Glyph of Warding (Charges Arcane Ward to 20)",
+              "Create Water",
+              "Haste",
+              "Shield (Use sparingly)",
+              "Counterspell"
             ],
             "illithid": [
               "Cull the Weak",
-              "Luck of the Far Realms",
-              "Black Hole / Fly"
+              "Psionic Backlash",
+              "Black Hole"
             ],
-            "buildPicks": "Signature Patch 8 Honour Mode mechanics & turn economy",
+            "buildPicks": "Core Tactic: Deliberately provoke Opportunity Attacks while walking past Wet enemies with Arcane Ward + Armour of Agathys active",
             "cantrips": [
-              "Booming Blade / Utility Cantrips"
+              "Ray of Frost",
+              "Shocking Grasp",
+              "Blade Ward",
+              "Mage Hand"
             ]
           },
           "gearSynergy": {
@@ -5015,7 +5068,7 @@
           }
         },
         "buildGuide": {
-          "raceBackground": "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+          "raceBackground": "Wood Elf / Dwarf / High Half-Elf · Acolyte / Folk Hero",
           "levelTimeline": [
             {
               "lv": "Lv1–5 (Spirit Guardians)",
@@ -5040,19 +5093,27 @@
             "Insight"
           ],
           "keyChoices": {
-            "fightingStyle": "Class / Subclass Core Style",
+            "fightingStyle": "Medium Armour + Shield frontline aura runner (Starry Form: Dragon protects Concentration)",
             "secrets": [],
             "coreSpells": [
-              "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+              "Spirit Guardians (Radiant Core)",
+              "Flaming Sphere",
+              "Wall of Fire",
+              "Bless",
+              "Healing Word (Whispering Promise Party Bless)",
+              "Mass Healing Word",
+              "Heroes' Feast"
             ],
             "illithid": [
               "Cull the Weak",
-              "Luck of the Far Realms",
-              "Black Hole / Fly"
+              "Black Hole (Pull Enemies into Spirit Guardians)",
+              "Psionic Backlash"
             ],
-            "buildPicks": "Signature Patch 8 Honour Mode mechanics & turn economy",
+            "buildPicks": "Starry Form: Stay in Dragon Constellation (minimum roll 10 on Concentration saves + Bonus-Action Dazzling Breath Radiant AOE)",
             "cantrips": [
-              "Booming Blade / Utility Cantrips"
+              "Sacred Flame",
+              "Guidance",
+              "Mage Hand (High Elf)"
             ]
           },
           "gearSynergy": {
@@ -5222,7 +5283,7 @@
           }
         },
         "buildGuide": {
-          "raceBackground": "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+          "raceBackground": "Half-Orc (Savage Attacks Smite Crits) / Zariel Tiefling (Free Smites) · Soldier / Noble",
           "levelTimeline": [
             {
               "lv": "Lv1–6 (Aura Core)",
@@ -5242,19 +5303,24 @@
             "Insight"
           ],
           "keyChoices": {
-            "fightingStyle": "Class / Subclass Core Style",
+            "fightingStyle": "Defence (+1 AC) or Great Weapon Fighting (Reroll 1s & 2s)",
             "secrets": [],
             "coreSpells": [
-              "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+              "Command (Paladin)",
+              "Misty Step (Vengeance)",
+              "Shield (Sorcerer/Hexblade)",
+              "Haste (Sorcerer)",
+              "Counterspell (Sorcerer 5)"
             ],
             "illithid": [
               "Cull the Weak",
-              "Luck of the Far Realms",
-              "Black Hole / Fly"
+              "Luck of the Far Realms (Trigger Guaranteed Crit Divine Smite)"
             ],
-            "buildPicks": "Signature Patch 8 Honour Mode mechanics & turn economy",
+            "buildPicks": "Reaction Setting: Set Divine Smite on Critical Hit to Ask in the Reactions menu so you save high-level slots for crits",
             "cantrips": [
-              "Booming Blade / Utility Cantrips"
+              "Booming Blade",
+              "Eldritch Blast",
+              "Friends"
             ]
           },
           "gearSynergy": {
@@ -5421,7 +5487,7 @@
           }
         },
         "buildGuide": {
-          "raceBackground": "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+          "raceBackground": "Half-Elf / Tiefling / Drow (Innate Darkness / Shield Prof.) · Charlatan / Noble",
           "levelTimeline": [
             {
               "lv": "Lv1–5 (Shadow Blade)",
@@ -5441,19 +5507,25 @@
             "Perception"
           ],
           "keyChoices": {
-            "fightingStyle": "Class / Subclass Core Style",
+            "fightingStyle": "One-handed Sword & Shield, or Shadow Blade + Rhapsody / Belm off-hand",
             "secrets": [],
             "coreSpells": [
-              "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+              "Shadow Blade (Upcasts at Pact Lv2/3/5)",
+              "Darkness (Free Advantage Cloud)",
+              "Shield",
+              "Hunger of Hadar",
+              "Counterspell"
             ],
             "illithid": [
               "Cull the Weak",
               "Luck of the Far Realms",
-              "Black Hole / Fly"
+              "Psionic Overload"
             ],
-            "buildPicks": "Signature Patch 8 Honour Mode mechanics & turn economy",
+            "buildPicks": "Eldritch Invocations: Agonising Blast, Devil's Sight (fight inside Darkness with Advantage & ranged immunity), Lifedrinker (Lv12)",
             "cantrips": [
-              "Booming Blade / Utility Cantrips"
+              "Booming Blade (Core)",
+              "Eldritch Blast (Ranged)",
+              "Minor Illusion"
             ]
           },
           "gearSynergy": {
@@ -5627,7 +5699,7 @@
           }
         },
         "buildGuide": {
-          "raceBackground": "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+          "raceBackground": "The Dark Urge (Act 1 Deathstalker Mantle) / Half-Orc / Duergar (At-Will Invisibility) · Haunted One / Urchin",
           "levelTimeline": [
             {
               "lv": "Lv1–5 (Gloom Stalker)",
@@ -5652,20 +5724,20 @@
             "Acrobatics"
           ],
           "keyChoices": {
-            "fightingStyle": "Class / Subclass Core Style",
+            "fightingStyle": "Two-Weapon Fighting (Ranger 2) · Defence (+1 AC via Fighter)",
             "secrets": [],
             "coreSpells": [
-              "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+              "Pass Without Trace",
+              "Misty Step",
+              "Longstrider"
             ],
             "illithid": [
               "Cull the Weak",
               "Luck of the Far Realms",
-              "Black Hole / Fly"
+              "Fly"
             ],
-            "buildPicks": "Signature Patch 8 Honour Mode mechanics & turn economy",
-            "cantrips": [
-              "Booming Blade / Utility Cantrips"
-            ]
+            "buildPicks": "Core Loop: Dual-wield Piercing finesse blades (Crimson Mischief + Bloodthirst / Dolor Amarus) with Bhaalist Armour 2x Piercing vulnerability",
+            "cantrips": []
           },
           "gearSynergy": {
             "coreEngine": "Equip Bhaalist Armour in Act 3 (2x Piercing vulnerability within 2m), wield Crimson Mischief + Dolor Amarus, and open from Stealth for Surprised auto-crits—doubling weapon base dice, Savage Attacker rerolls, Dolor's flat crit riders, and Sneak Attack dice all at once.",
@@ -5836,7 +5908,7 @@
           }
         },
         "buildGuide": {
-          "raceBackground": "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+          "raceBackground": "Duergar / Half-Orc / High Elf · Outlander / Soldier",
           "levelTimeline": [
             {
               "lv": "Lv1–5 (Act 1 Dominator)",
@@ -5861,19 +5933,19 @@
             "Survival"
           ],
           "keyChoices": {
-            "fightingStyle": "Class / Subclass Core Style",
+            "fightingStyle": "Defence (+1 AC at Fighter dip)",
             "secrets": [],
             "coreSpells": [
-              "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+              "Shield (4 Eldritch Knight), Longstrider, Find Familiar"
             ],
             "illithid": [
               "Cull the Weak",
-              "Luck of the Far Realms",
-              "Black Hole / Fly"
+              "Psionic Overload",
+              "Black Hole"
             ],
-            "buildPicks": "Signature Patch 8 Honour Mode mechanics & turn economy",
+            "buildPicks": "Signature Move: Enraged Throw (Bonus-Action throw that inflicts 100% no-save Prone on hit, instantly breaking enemy Concentration)",
             "cantrips": [
-              "Booming Blade / Utility Cantrips"
+              "Booming Blade / Utility (if 4 Eldritch Knight)"
             ]
           },
           "gearSynergy": {
@@ -6042,7 +6114,7 @@
           }
         },
         "buildGuide": {
-          "raceBackground": "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+          "raceBackground": "Duergar / Half-Orc · Outlander / Soldier",
           "levelTimeline": [
             {
               "lv": "Lv1–6 (Elemental Cleaver)",
@@ -6067,20 +6139,18 @@
             "Survival"
           ],
           "keyChoices": {
-            "fightingStyle": "Class / Subclass Core Style",
+            "fightingStyle": "Defence (+1 AC via Fighter dip)",
             "secrets": [],
             "coreSpells": [
-              "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+              "During Giant's Rage, use Elemental Cleaver to turn any weapon into a returning Thrown weapon"
             ],
             "illithid": [
               "Cull the Weak",
-              "Luck of the Far Realms",
-              "Black Hole / Fly"
+              "Psionic Overload",
+              "Fly"
             ],
-            "buildPicks": "Signature Patch 8 Honour Mode mechanics & turn economy",
-            "cantrips": [
-              "Booming Blade / Utility Cantrips"
-            ]
+            "buildPicks": "Giant Toolkit: Giant's Rage size/carry boost, Boot of the Giants bonus-action kick, Elemental Cleaver (swap Thunder/Cold/Lightning/Fire on demand)",
+            "cantrips": []
           },
           "gearSynergy": {
             "coreEngine": "Comes online 2 levels later than Berserker but turns ANY heavy melee weapon into a returning elemental thrown weapon via Lv 6 Elemental Cleaver (Lightning Jabber, Selûne's Spear, high-base halberds/greatswords)—and pairs cleanly with Create Water (Wet) to double Cold/Lightning thrown cleaver hits.",
@@ -6249,7 +6319,7 @@
           }
         },
         "buildGuide": {
-          "raceBackground": "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+          "raceBackground": "Human / Half-Elf (Free Shield & Light Armour Prof.) · Noble / Charlatan",
           "levelTimeline": [
             {
               "lv": "Lv1–2 (EB Foundation)",
@@ -6274,19 +6344,24 @@
             "Arcana"
           ],
           "keyChoices": {
-            "fightingStyle": "Class / Subclass Core Style",
+            "fightingStyle": "Defence (+1 AC at Fighter dip)",
             "secrets": [],
             "coreSpells": [
-              "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+              "Hex (Early Extra Rider)",
+              "Shield",
+              "Darkness",
+              "Counterspell"
             ],
             "illithid": [
-              "Cull the Weak",
+              "Cull the Weak (Multi-Beam Execute)",
               "Luck of the Far Realms",
-              "Black Hole / Fly"
+              "Black Hole"
             ],
-            "buildPicks": "Signature Patch 8 Honour Mode mechanics & turn economy",
+            "buildPicks": "Crit-Range Stacking: Champion (-1) + Spell Sniper (-1) + The Dead Shot (-1) + Knife of the Undermountain King (-1) + Sarevok's Horned Helmet (-1) -> Crits on 14–15+",
             "cantrips": [
-              "Booming Blade / Utility Cantrips"
+              "Eldritch Blast (Primary DPS)",
+              "Fire Bolt",
+              "Minor Illusion"
             ]
           },
           "gearSynergy": {
@@ -6455,7 +6530,7 @@
           }
         },
         "buildGuide": {
-          "raceBackground": "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+          "raceBackground": "Gold Dwarf (+HP) / Wood Elf / High Half-Elf · Acolyte / Noble",
           "levelTimeline": [
             {
               "lv": "Lv1–7 (Twin Auras)",
@@ -6475,19 +6550,24 @@
             "Medicine"
           ],
           "keyChoices": {
-            "fightingStyle": "Class / Subclass Core Style",
+            "fightingStyle": "Defence (+1 AC)",
             "secrets": [],
             "coreSpells": [
-              "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+              "Bless",
+              "Sanctuary",
+              "Hold Person",
+              "Create Water (Support)",
+              "Warding Bond"
             ],
             "illithid": [
               "Cull the Weak",
-              "Luck of the Far Realms",
-              "Black Hole / Fly"
+              "Psionic Backlash",
+              "Transfuse Health"
             ],
-            "buildPicks": "Signature Patch 8 Honour Mode mechanics & turn economy",
+            "buildPicks": "Aura Core: Stay within 3m of allies with Aura of Protection + Aura of Warding + Viconia's Walking Fortress for Spell Resistance & Save Advantage",
             "cantrips": [
-              "Booming Blade / Utility Cantrips"
+              "Vicious Mockery / Guidance",
+              "Mage Hand"
             ]
           },
           "gearSynergy": {
@@ -6654,7 +6734,7 @@
           }
         },
         "buildGuide": {
-          "raceBackground": "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+          "raceBackground": "High Elf (INT/Shocking Grasp) / Githyanki · Sage / Soldier",
           "levelTimeline": [
             {
               "lv": "Lv1–12 (4 Feats + 3 Attacks)",
@@ -6669,19 +6749,20 @@
             "Investigation"
           ],
           "keyChoices": {
-            "fightingStyle": "Class / Subclass Core Style",
+            "fightingStyle": "Archery (+2 Attack Rolls)",
             "secrets": [],
             "coreSpells": [
-              "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+              "Arcane Shot charges refill every Short Rest—zero need to farm Special Arrows from vendors"
             ],
             "illithid": [
               "Cull the Weak",
               "Luck of the Far Realms",
-              "Black Hole / Fly"
+              "Black Hole"
             ],
-            "buildPicks": "Signature Patch 8 Honour Mode mechanics & turn economy",
+            "buildPicks": "Core Arcane Shots: Banishing Arrow (hard CC), Bursting Arrow (AOE clear), Shadow Arrow (Blind), Piercing Arrow",
             "cantrips": [
-              "Booming Blade / Utility Cantrips"
+              "Guidance (Arcane Archer bonus)",
+              "Minor Illusion"
             ]
           },
           "gearSynergy": {
@@ -6851,7 +6932,7 @@
           }
         },
         "buildGuide": {
-          "raceBackground": "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+          "raceBackground": "Wood Elf (+1.5m Move) / High Half-Elf · Outlander / Folk Hero",
           "levelTimeline": [
             {
               "lv": "Lv1–10 (Level as Gloom Stalker)",
@@ -6871,19 +6952,22 @@
             "Athletics"
           ],
           "keyChoices": {
-            "fightingStyle": "Class / Subclass Core Style",
+            "fightingStyle": "Archery (+2 Attack Rolls) · Lv3 Hunter: Colossus Slayer or Horde Breaker",
             "secrets": [],
             "coreSpells": [
-              "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+              "Hunter's Mark",
+              "Longstrider",
+              "Spike Growth",
+              "Bless (1 Cleric)",
+              "Sanctuary"
             ],
             "illithid": [
-              "Cull the Weak",
-              "Luck of the Far Realms",
-              "Black Hole / Fly"
+              "Black Hole (Core: Pull entire room into a 3m cluster for Volley)",
+              "Cull the Weak"
             ],
-            "buildPicks": "Signature Patch 8 Honour Mode mechanics & turn economy",
+            "buildPicks": "Signature Skill: Lv11 Volley (unlimited AOE arrows hitting every enemy in a 3m radius per Attack, proccing all weapon riders & Bhaalist Armour)",
             "cantrips": [
-              "Booming Blade / Utility Cantrips"
+              "Guidance (1 Cleric)"
             ]
           },
           "gearSynergy": {
@@ -7053,7 +7137,7 @@
           }
         },
         "buildGuide": {
-          "raceBackground": "Githyanki (+1d6 Psychic with Silver Sword) / Half-Orc · Soldier",
+          "raceBackground": "Githyanki (Full Silver Sword of the Astral Plane +1d6 Psychic bonus) / Half-Orc · Soldier",
           "levelTimeline": [
             {
               "lv": "Lv1–12 (4 Feats + 3 Attacks)",
@@ -7068,20 +7152,18 @@
             "Insight"
           ],
           "keyChoices": {
-            "fightingStyle": "Class / Subclass Core Style",
+            "fightingStyle": "Great Weapon Fighting (Reroll 1s & 2s) or Defence (+1 AC)",
             "secrets": [],
             "coreSpells": [
-              "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+              "Pure Short-Rest Martial Engine powered by Action Surge & Superiority Dice"
             ],
             "illithid": [
               "Cull the Weak",
               "Luck of the Far Realms",
-              "Black Hole / Fly"
+              "Fly (Act 3 free gap-closer)"
             ],
-            "buildPicks": "Signature Patch 8 Honour Mode mechanics & turn economy",
-            "cantrips": [
-              "Booming Blade / Utility Cantrips"
-            ]
+            "buildPicks": "Core Manoeuvres: Trip Attack (Prone Advantage), Disarming Attack (strip boss weapons), Precision Attack (offsets GWM -5), Menacing Attack",
+            "cantrips": []
           },
           "gearSynergy": {
             "coreEngine": "Cleanest physical ceiling in the game: swing Balduran's Giantslayer (adds 2x STR modifier—+16 extra damage per hit at 27 Cloud Giant STR!) or Silver Sword of the Astral Plane (Githyanki 1d6 Psychic), open with Trip Attack for prone advantage, and cleave 6+ times with GWM + Savage Attacker.",
@@ -7252,7 +7334,7 @@
           }
         },
         "buildGuide": {
-          "raceBackground": "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+          "raceBackground": "High Elf / High Half-Elf (Free Shield & Light Armour Prof.) · Sage",
           "levelTimeline": [
             {
               "lv": "Lv1–12 (Evocation 10 Spike)",
@@ -7267,19 +7349,26 @@
             "Religion"
           ],
           "keyChoices": {
-            "fightingStyle": "Class / Subclass Core Style",
+            "fightingStyle": "Lv1–3 Shield for safety; Lv4/8 Dual Wielder to hold Markoheshkir + Rhapsody together",
             "secrets": [],
             "coreSpells": [
-              "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+              "Magic Missile (100% Hit Core)",
+              "Shield",
+              "Misty Step",
+              "Haste",
+              "Counterspell",
+              "Otto's Irresistible Dance / Ice Storm"
             ],
             "illithid": [
-              "Cull the Weak",
-              "Luck of the Far Realms",
-              "Black Hole / Fly"
+              "Cull the Weak (Single upcast Magic Missile wipes multiple low-HP targets)",
+              "Fly"
             ],
-            "buildPicks": "Signature Patch 8 Honour Mode mechanics & turn economy",
+            "buildPicks": "Multi-Hit Rider Engine: Every Magic Missile dart triggers Empowered Evocation (+INT), Spellsparkler, Phalar Aluve Shriek, and Callous Glow Ring",
             "cantrips": [
-              "Booming Blade / Utility Cantrips"
+              "Fire Bolt",
+              "Bone Chill",
+              "Mage Hand",
+              "Minor Illusion"
             ]
           },
           "gearSynergy": {
@@ -7443,7 +7532,7 @@
           }
         },
         "buildGuide": {
-          "raceBackground": "Wood Elf / Half-Elf (Shield/Move) · Optimal Origin/Background",
+          "raceBackground": "Human / Half-Elf (Shield Prof.) · Noble / Sage",
           "levelTimeline": [
             {
               "lv": "Lv1–12 (Lv6 Elemental Affinity)",
@@ -7458,19 +7547,26 @@
             "Intimidation"
           ],
           "keyChoices": {
-            "fightingStyle": "Class / Subclass Core Style",
+            "fightingStyle": "Lv4/8 Dual Wielder to wield Mourning Frost + Markoheshkir together; Shield early",
             "secrets": [],
             "coreSpells": [
-              "Core Combat Spells / Actions (see CN tooltips or detail guide)"
+              "Armour of Agathys",
+              "Ice Knife",
+              "Ice Storm (Large Ice Prone Surface)",
+              "Cone of Cold",
+              "Haste (Twinned)",
+              "Counterspell"
             ],
             "illithid": [
               "Cull the Weak",
-              "Luck of the Far Realms",
-              "Black Hole / Fly"
+              "Black Hole (Clump enemies on Wet/Ice surfaces for 2x Cold damage)",
+              "Luck of the Far Realms"
             ],
-            "buildPicks": "Signature Patch 8 Honour Mode mechanics & turn economy",
+            "buildPicks": "Metamagic: Twinned Spell (1 Sorcery Point for Twin Ray of Frost), Quickened Spell, Careful Spell",
             "cantrips": [
-              "Booming Blade / Utility Cantrips"
+              "Ray of Frost (Primary 0-Slot Twin Nuke)",
+              "Fire Bolt",
+              "Minor Illusion"
             ]
           },
           "gearSynergy": {
@@ -10400,7 +10496,7 @@
         "act": "Act 2",
         "region": "Last Light Inn -> Act 3 Guildhall",
         "trigger": "Notice Mol was abducted by winged horrors during the Last Light Inn attack",
-        "nextHint": "Check Mol's contract clue in the Act 2 Mind Flayer Colony -> reunite with her inside the Lower City Guildhall in Act 3.",
+        "nextHint": "Check Mol's contract clue in the Act 2 Mind Flayer Colony -> reunite with her inside the Lower City Guildhall in Act 3 (X: -18, Y: 760).",
         "cutoff": "Talk to the tiefling kids after the inn fight in Act 2; finish in Act 3 Guildhall",
         "tip": "When you steal Mol's contract back in the House of Hope in Act 3, **do NOT tell her you killed Raphael**—just hand over her contract quietly, or she gets furious and refuses to buff you in the final battle!",
         "perma": "Unlocks Mol's endgame Fire Shield/buff ally support"

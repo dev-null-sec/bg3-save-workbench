@@ -115,7 +115,7 @@ test("computeMemberStatBreakdown enforces natural 20 cap vs Araj/Mirror 24 cap a
   });
   assert.strictEqual(chaFull.naturalFinals.cha, 23, "17+1(Hag)+2(ASI->20)+2(Mirror)+1(Patriar) = 23");
   assert.strictEqual(chaFull.overCappedNatural.cha, 2, "Overflow above 20 from extra ASI should be flagged");
-  assert.strictEqual(chaFull.finals.cha, 23, "Birthright (+2 cap 22) caps before Mirror +2/+1");
+  assert.strictEqual(chaFull.finals.cha, 24, "Birthright (+2 cap 22) applies before Mirror (+2/+1 cap 24) -> 24 CHA");
 
   // 8 base DEX + Gloves of Dexterity => naturalFinals.dex = 8, finals.dex = 18 (locked)
   const dexGlove = core.computeMemberStatBreakdown({
@@ -882,6 +882,98 @@ test("Regression: lock_not_active, missing abilities, saveFeats null guard, Khal
     }
   });
   assert.strictEqual(underDrop.overall, "warn", "Under-invested CON drop (14->12, 24/27 points) must not pass as ok lateral-swap");
+});
+
+test("Regression: Unified BG3 stacking order parity (Birthright+Mirror=24, MightyCloth+Araj=22, GracefulCloth+Mirror=22) & conditional lock wording", () => {
+  // 1) 17 CHA + 2 ASI + 1 Hag (20) + Birthright (+2 cap 22 -> 22) + Mirror (+2 cap 24 -> 24)
+  const planCha24 = core.computeMemberStatBreakdown({
+    stMap: { str: 8, dex: 16, con: 14, int: 8, wis: 10, cha: 17 },
+    primaryKey: "cha",
+    asiBonus: 2,
+    hasHag: true,
+    hasMirror: true,
+    slotItemIds: ["MAG_GleamingSorcery_Hat"]
+  });
+  assert.strictEqual(planCha24.finals.cha, 24, "Planner must compute 20 -> Birthright 22 -> Mirror 24");
+  const auditCha24 = core.auditSaveMemberAgainstBd({
+    stMap: { str: 8, dex: 16, con: 14, int: 8, wis: 10, cha: 17 },
+    primaryKey: "cha",
+    featsStr: "4级警觉 / 8级魅力+2",
+    classHints: ["术士"],
+    buildName: "火龙术",
+    hasHagPlanned: true,
+    plannedMirror: true,
+    saveEquippedIds: ["MAG_GleamingSorcery_Hat"],
+    saveMember: {
+      level: 12,
+      classes: "术士",
+      classSplits: [{ key: "sorcerer", zh: "术士", level: 12 }],
+      hagHairStat: "cha",
+      mirrorStat: "cha",
+      baseAbilities: { str: 8, dex: 16, con: 14, int: 8, wis: 10, cha: 17 },
+      saveFeats: [{ level: 4, key: "Alert", zh: "警觉" }, { level: 8, key: "AbilityImprovement", zh: "属性提升", adds: { cha: 2 } }],
+      abilities: { str: 8, dex: 16, con: 14, int: 8, wis: 10, cha: 24 }
+    }
+  });
+  assert.strictEqual(auditCha24.overall, "ok", `Save with 24 CHA (Birthright+Mirror+Hag) must pass cleanly: ${JSON.stringify(auditCha24.issues)}`);
+
+  // 2) 18 STR + Mighty Cloth (+2 cap 20 -> 20) + Araj Everlasting Vigour (+2 -> 22)
+  const planStr22 = core.computeMemberStatBreakdown({
+    stMap: { str: 16, dex: 14, con: 14, int: 8, wis: 12, cha: 10 },
+    primaryKey: "str",
+    asiBonus: 2,
+    hasAraj: true,
+    slotItemIds: ["MAG_BarbMonk_Offensive_Cloth"]
+  });
+  assert.strictEqual(planStr22.finals.str, 22, "Planner must compute 18 -> Mighty Cloth 20 -> Araj 22");
+  const auditStr22 = core.auditSaveMemberAgainstBd({
+    stMap: { str: 16, dex: 14, con: 14, int: 8, wis: 12, cha: 10 },
+    primaryKey: "str",
+    featsStr: "4级力量+2",
+    classHints: ["战士"],
+    buildName: "战士",
+    saveEquippedIds: ["MAG_BarbMonk_Offensive_Cloth"],
+    savePermaAcquired: { arajPotion: true, arajOwnerIsSelf: true },
+    saveMember: {
+      level: 8,
+      classes: "战士",
+      classSplits: [{ key: "fighter", zh: "战士", level: 8 }],
+      hasArajPotion: true,
+      baseAbilities: { str: 16, dex: 14, con: 14, int: 8, wis: 12, cha: 10 },
+      saveFeats: [{ level: 4, key: "AbilityImprovement", zh: "属性提升", adds: { str: 2 } }],
+      abilities: { str: 22, dex: 14, con: 14, int: 8, wis: 12, cha: 10 }
+    }
+  });
+  assert.strictEqual(auditStr22.overall, "ok", `Save with 22 STR (18 + Mighty Cloth + Araj) must pass cleanly: ${JSON.stringify(auditStr22.issues)}`);
+
+  // 3) 18 DEX + Graceful Cloth (+2 cap 20 -> 20) + Mirror (+2 cap 24 -> 22)
+  const planDex22 = core.computeMemberStatBreakdown({
+    stMap: { str: 8, dex: 16, con: 14, int: 8, wis: 12, cha: 14 },
+    primaryKey: "dex",
+    asiBonus: 2,
+    hasMirror: true,
+    slotItemIds: ["MAG_BarbMonk_Defensive_Cloth"]
+  });
+  assert.strictEqual(planDex22.finals.dex, 22, "Planner must compute 18 -> Graceful Cloth 20 -> Mirror 22");
+
+  // 4) Conditional lock-gear wording (softer guidance for temporary swaps)
+  const lockMsgTest = core.auditSaveMemberAgainstBd({
+    stMap: { str: 8, dex: 16, con: 14, int: 8, wis: 12, cha: 16 },
+    primaryKey: "cha",
+    featsStr: "4级警觉",
+    classHints: ["术士"],
+    buildName: "火龙术",
+    saveEquippedIds: ["MAG_ofGreaterHealth_Amulet"],
+    saveMember: {
+      level: 10,
+      classes: "术士",
+      classSplits: [{ key: "sorcerer", zh: "术士", level: 10 }],
+      baseAbilities: { str: 8, dex: 16, con: 14, int: 8, wis: 12, cha: 16 },
+      abilities: { str: 8, dex: 16, con: 23, int: 8, wis: 12, cha: 16 }
+    }
+  });
+  const conIss = lockMsgTest.issues.find(i => i.code === "un_dumped_base" && i.key === "con");
+  assert.ok(conIss && conIss.msg.includes("若计划长期佩戴"), `Expected conditional ZH lock wording, got: ${conIss && conIss.msg}`);
 });
 
 console.log(`FrontendLogic.test.js PASSED (${passed} tests).`);

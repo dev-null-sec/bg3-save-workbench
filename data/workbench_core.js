@@ -281,6 +281,45 @@
     return { val: cur, delta };
   }
 
+  // Unified BG3 Patch 8 stat stacking order shared by Build Planner & Save Audit:
+  // 1) Base + Feats + Hag's Hair (capped at natCap = 20, or 26 for >Lv12 mods)
+  // 2) Capped Gear additives ascending by cap (20 -> 21 -> 22 -> 23 -> 24), then penalties
+  // 3) Mirror of Loss (+2 target / +1 Patriar CHA, capped at max(24, natCap))
+  // 4) Araj's Potion of Everlasting Vigour (+2 STR, uncapped permanent bonus)
+  function resolveStackedAbilityScore(opts) {
+    const o = opts || {};
+    const k = o.key;
+    const natCap = Number(o.natCap) || 20;
+    const rawNatural = (Number(o.startVal) || 8) + (Number(o.featAdd) || 0) + (o.hasHag ? 1 : 0);
+    const natVal = Math.min(natCap, rawNatural);
+    const overCap = rawNatural > natCap ? (rawNatural - natCap) : 0;
+
+    const mirrorCap = Math.max(24, natCap);
+    const mirrorAdd = Number(o.mirrorAdd) || 0;
+    const arajAdd = (k === "str" && o.hasAraj) ? 2 : 0;
+
+    // Natural final without additive gear (for tooltip / natural-beats-lock comparisons)
+    let naturalNoGear = natVal;
+    if (mirrorAdd > 0) naturalNoGear = Math.min(mirrorCap, naturalNoGear + mirrorAdd);
+    if (arajAdd > 0) naturalNoGear += arajAdd;
+
+    // With gear additives applied BEFORE Mirror of Loss & Everlasting Vigour (matches BG3 in-game order:
+    // e.g. 20 CHA + Birthright cap 22 -> 22 + Mirror +2 -> 24; 18 STR + Mighty Cloth cap 20 -> 20 + Araj +2 -> 22)
+    const gearApplied = applyOrderedGearAdds(natVal, o.gearAddList || [], k);
+    let finalWithAdd = gearApplied.val;
+    if (mirrorAdd > 0) finalWithAdd = Math.min(mirrorCap, finalWithAdd + mirrorAdd);
+    if (arajAdd > 0) finalWithAdd += arajAdd;
+
+    return {
+      natVal,
+      overCap,
+      gearDelta: gearApplied.delta,
+      withGearBeforeMirror: gearApplied.val + arajAdd,
+      naturalNoGear,
+      finalWithAdd
+    };
+  }
+
   function computeMemberStatBreakdown(opts) {
     const o = opts || {};
     const stMap = o.stMap || {};
@@ -334,23 +373,21 @@
       const startVal = Number(stMap[k]) || 8;
       const asiAdd = k === primaryKey ? asiBonus : 0;
       const halfAdd = Number(halfByKey[k]) || 0;
-      const hagAdd = (k === hagStatKey && hasHag) ? 1 : 0;
-      const rawNatural = startVal + asiAdd + halfAdd + hagAdd;
-      // BG3 natural stat + feat ASI + Hag's Hair cannot exceed 20
-      let natVal = Math.min(20, rawNatural);
-      if (rawNatural > 20) overCappedNatural[k] = rawNatural - 20;
-
-      // Apply Araj (+2 STR up to 24) and Mirror of Loss (+2 target stat, +1 Patriar CHA up to 24)
-      let permaVal = natVal;
-      if (k === "str" && hasAraj) permaVal = Math.min(24, permaVal + 2);
-      if (k === mirrorStatKey && hasMirror) permaVal = Math.min(24, permaVal + 2);
-      if (k === "cha" && hasMirrorMinorCha) permaVal = Math.min(24, permaVal + 1);
-      naturalFinals[k] = permaVal;
-
-      // Apply gear additive effects deterministically (positive caps ascending, then penalties)
-      const gearApplied = applyOrderedGearAdds(permaVal, addChanges, k);
-      const finalWithAdd = gearApplied.val;
-      gearAddTotals[k] = gearApplied.delta;
+      const mirrorAdd = ((k === mirrorStatKey && hasMirror) ? 2 : 0) + ((k === "cha" && hasMirrorMinorCha) ? 1 : 0);
+      const stacked = resolveStackedAbilityScore({
+        key: k,
+        startVal,
+        featAdd: asiAdd + halfAdd,
+        hasHag: (k === hagStatKey && hasHag),
+        hasAraj: (k === "str" && hasAraj),
+        mirrorAdd,
+        gearAddList: addChanges,
+        natCap: 20
+      });
+      if (stacked.overCap > 0) overCappedNatural[k] = stacked.overCap;
+      naturalFinals[k] = stacked.naturalNoGear;
+      gearAddTotals[k] = stacked.gearDelta;
+      const finalWithAdd = stacked.finalWithAdd;
 
       const setInfo = setCandidates[k];
       if (setInfo && setInfo.value > finalWithAdd) {
@@ -552,20 +589,7 @@
       const hasExplicitFeats = saveFeats.length > 0;
       const usedFeatAddOnK = hasExplicitFeats ? actualFeatAdds[k] : earnedFeatAdds[k];
 
-      // Build expected runtime score from planned opening + feats (prefer actual save feats if present so weird/early ASIs aren't flagged as stat errors)
-      const natPlanExp = Math.min(20, planStart + earnedFeatAdds[k] + (saveHagKey === k ? 1 : 0)) + ((k === "str" && arajForSelf) ? 2 : 0);
-      const natTruthExp = (baseActual !== null)
-        ? (Math.min(20, baseActual + usedFeatAddOnK + (saveHagKey === k ? 1 : 0)) + ((k === "str" && arajForSelf) ? 2 : 0))
-        : natPlanExp;
-
-      // Apply save gear additives deterministically onto both planned and actual-truth expectations
-      const applyGearAdds = (startV) => applyOrderedGearAdds(startV, saveGearAddList, k);
-      const gearPlan = applyGearAdds(natPlanExp);
-      const gearTruth = (baseActual !== null) ? applyGearAdds(natTruthExp) : gearPlan;
-      saveGearAdds[k] = gearTruth.delta;
-
-      const withGearExp = gearPlan.val;
-      const expectedBeforeMirror = (lockInfo && lockInfo.value > withGearExp) ? lockInfo.value : withGearExp;
+      // Build expected runtime score using unified BG3 stacking order (Base/Feats/Hag -> Gear caps -> Mirror -> Araj)
       const actualMirrorAdd = !lockInfo
         ? ((saveMirrorKey === k ? 2 : 0) + (k === "cha" && saveMinorCha ? 1 : 0))
         : 0;
@@ -574,11 +598,50 @@
         : ((!hasMirrorFields && !lockInfo && !pm.isWhiteShadowheart && saveLv >= 10)
             ? ((k === primaryKey && o.plannedMirror ? 2 : 0) + (k === "cha" && o.plannedMirrorMinorCha ? 1 : 0))
             : 0);
-      const expectedWithMirror = mirrorExtra > 0 ? Math.min(24, withGearExp + mirrorExtra) : expectedBeforeMirror;
+
+      const planNoMirror = resolveStackedAbilityScore({
+        key: k,
+        startVal: planStart,
+        featAdd: earnedFeatAdds[k],
+        hasHag: saveHagKey === k,
+        hasAraj: k === "str" && arajForSelf,
+        mirrorAdd: 0,
+        gearAddList: saveGearAddList,
+        natCap: 20
+      });
+      const planWithMirror = resolveStackedAbilityScore({
+        key: k,
+        startVal: planStart,
+        featAdd: earnedFeatAdds[k],
+        hasHag: saveHagKey === k,
+        hasAraj: k === "str" && arajForSelf,
+        mirrorAdd: mirrorExtra,
+        gearAddList: saveGearAddList,
+        natCap: 20
+      });
+      const truthStack = (baseActual !== null)
+        ? resolveStackedAbilityScore({
+            key: k,
+            startVal: baseActual,
+            featAdd: usedFeatAddOnK,
+            hasHag: saveHagKey === k,
+            hasAraj: k === "str" && arajForSelf,
+            mirrorAdd: actualMirrorAdd,
+            gearAddList: saveGearAddList,
+            natCap: 20
+          })
+        : planWithMirror;
+
+      const natTruthExp = truthStack.naturalNoGear;
+      saveGearAdds[k] = truthStack.gearDelta;
+
+      const withGearExp = planNoMirror.finalWithAdd;
+      const expectedBeforeMirror = (lockInfo && lockInfo.value > withGearExp) ? lockInfo.value : withGearExp;
+      const expectedWithMirror = mirrorExtra > 0 ? planWithMirror.finalWithAdd : expectedBeforeMirror;
       const mirrorMatched = mirrorExtra > 0 && Number.isFinite(saveVal) && (
         saveVal === expectedWithMirror ||
-        (actualMirrorAdd === 0 && k === "cha" && o.plannedMirrorMinorCha && saveVal === Math.min(24, withGearExp + 1)) ||
-        (actualMirrorAdd === 0 && k === primaryKey && o.plannedMirror && saveVal === Math.min(24, withGearExp + 2))
+        (actualMirrorAdd === 0 && k === "cha" && o.plannedMirrorMinorCha && saveVal === resolveStackedAbilityScore({ key: k, startVal: planStart, featAdd: earnedFeatAdds[k], hasHag: saveHagKey === k, hasAraj: false, mirrorAdd: 1, gearAddList: saveGearAddList, natCap: 20 }).finalWithAdd) ||
+        (actualMirrorAdd === 0 && k === primaryKey && o.plannedMirror && saveVal === resolveStackedAbilityScore({ key: k, startVal: planStart, featAdd: earnedFeatAdds[k], hasHag: saveHagKey === k, hasAraj: k === "str" && arajForSelf, mirrorAdd: 2, gearAddList: saveGearAddList, natCap: 20 }).finalWithAdd)
       );
 
       // Check whether difference came cleanly from an actual chosen Feat (including 17+half-feat vs clean 16+utility-feat, or 15 base + Resilient +1 -> 16)
@@ -592,20 +655,42 @@
       const allowFeatBaseDiff = (baseActual === null || baseActual === planStart || isCleanSwapBaseVsHalfFeat || isCleanHalfFeatBase);
       const featBaseVal = baseActual !== null ? baseActual : planStart;
       const featCap = isModOver12 ? 26 : 20;
-      const featExpectedNoMirror = Math.min(20, featBaseVal + actualFeatAdds[k] + (saveHagKey === k ? 1 : 0)) + ((k === "str" && arajForSelf) ? 2 : 0) + gearTruth.delta;
-      const featExpectedOver12 = Math.min(featCap, featBaseVal + actualFeatAdds[k] + (saveHagKey === k ? 1 : 0)) + ((k === "str" && arajForSelf) ? 2 : 0) + gearTruth.delta;
-      const featExpectedWithMirror = actualMirrorAdd > 0 ? Math.min(24, featExpectedNoMirror + actualMirrorAdd) : featExpectedNoMirror;
+      const featExpectedNoMirror = resolveStackedAbilityScore({
+        key: k, startVal: featBaseVal, featAdd: actualFeatAdds[k], hasHag: saveHagKey === k,
+        hasAraj: k === "str" && arajForSelf, mirrorAdd: 0, gearAddList: saveGearAddList, natCap: 20
+      }).finalWithAdd;
+      const featExpectedWithMirror = resolveStackedAbilityScore({
+        key: k, startVal: featBaseVal, featAdd: actualFeatAdds[k], hasHag: saveHagKey === k,
+        hasAraj: k === "str" && arajForSelf, mirrorAdd: actualMirrorAdd, gearAddList: saveGearAddList, natCap: 20
+      }).finalWithAdd;
+      const featExpectedOver12 = resolveStackedAbilityScore({
+        key: k, startVal: featBaseVal, featAdd: actualFeatAdds[k], hasHag: saveHagKey === k,
+        hasAraj: k === "str" && arajForSelf, mirrorAdd: 0, gearAddList: saveGearAddList, natCap: featCap
+      }).finalWithAdd;
+      const featExpectedOver12Mirror = resolveStackedAbilityScore({
+        key: k, startVal: featBaseVal, featAdd: actualFeatAdds[k], hasHag: saveHagKey === k,
+        hasAraj: k === "str" && arajForSelf, mirrorAdd: actualMirrorAdd, gearAddList: saveGearAddList, natCap: featCap
+      }).finalWithAdd;
       const featExplainedDelta = hasExplicitFeats && featDelta !== 0 && !lockInfo && Number.isFinite(saveVal) &&
         allowFeatBaseDiff &&
         (saveVal === featExpectedNoMirror ||
          (actualMirrorAdd > 0 && saveVal === featExpectedWithMirror) ||
-         (isModOver12 && (saveVal === featExpectedOver12 || (actualMirrorAdd > 0 && saveVal === Math.min(26, featExpectedOver12 + actualMirrorAdd)))));
+         (isModOver12 && (saveVal === featExpectedOver12 || (actualMirrorAdd > 0 && saveVal === featExpectedOver12Mirror))));
 
       const extraAvailableAdd = Math.max(0, (totalPlannedAdds[k] || 0) - (earnedFeatAdds[k] || 0));
-      const earlyMaxNat = Math.min(20, planStart + Math.min(saveEarnedFeats * 2, (earnedFeatAdds[k] || 0) + extraAvailableAdd) + (saveHagKey === k ? 1 : 0)) + ((k === "str" && arajForSelf) ? 2 : 0);
+      const earlyMaxStack = resolveStackedAbilityScore({
+        key: k,
+        startVal: planStart,
+        featAdd: Math.min(saveEarnedFeats * 2, (earnedFeatAdds[k] || 0) + extraAvailableAdd),
+        hasHag: saveHagKey === k,
+        hasAraj: k === "str" && arajForSelf,
+        mirrorAdd: 0,
+        gearAddList: saveGearAddList,
+        natCap: 20
+      });
       const earlyMatched = !lockInfo && !mirrorMatched && (
         featExplainedDelta ||
-        (extraAvailableAdd > 0 && Number.isFinite(saveVal) && saveVal > expectedBeforeMirror && saveVal <= (earlyMaxNat + gearPlan.delta) &&
+        (extraAvailableAdd > 0 && Number.isFinite(saveVal) && saveVal > expectedBeforeMirror && saveVal <= earlyMaxStack.finalWithAdd &&
         ((saveVal - expectedBeforeMirror) === 2 || (saveVal - expectedBeforeMirror) === 1))
       );
 
@@ -638,7 +723,7 @@
       } else {
         inferredBaseMap[k] = planStart;
       }
-      return { k, lbl, planStart, baseActual, saveVal, expectedAtSave, delta, lockInfo, lockSources: saveLockSources[k] || [], natTruthExp, mirrorMatched, earlyMatched, featExplainedDelta, featDelta, gearDelta: gearTruth.delta, usedFeatAddOnK, isOddWaste };
+      return { k, lbl, planStart, baseActual, saveVal, expectedAtSave, delta, lockInfo, lockSources: saveLockSources[k] || [], natTruthExp, mirrorMatched, earlyMatched, featExplainedDelta, featDelta, gearDelta: truthStack.gearDelta, usedFeatAddOnK, isOddWaste };
     });
 
     const basePb = computePointBuyMeta(inferredBaseMap, primaryKey, isEn ? "en" : "zh");
@@ -671,22 +756,22 @@
           issues.push({ severity: "warn", code: "lock_exceeded_by_natural", key: k, msg });
           lockWarns.push(msg);
         } else {
-          // 1) Base opening stat not dumped to 8
+          // 1) Base opening stat not dumped to 8 (phrased conditionally for temporary gear/elixir swaps)
           if (baseActual !== null && baseActual > 8) {
             const msg = (!wantsGiantForStr && k === primaryKey)
               ? (isEn
-                ? `Locked at ${lockInfo.value} by ${lockLabel}, while save base ${lbl} is ${baseActual} (respec ${lbl} to 8 if sticking to elixirs, or switch elixir)`
-                : `${lockLabel}已将${lbl}固定为 ${lockInfo.value}，开卡点的 ${baseActual} 点被覆盖（长期吃药可洗回 8 转投体/敏，否则换嗜血/警觉灵药即可）`)
+                ? `Locked at ${lockInfo.value} by ${lockLabel}, while save base ${lbl} is ${baseActual} (if staying on this elixir long-term, consider respeccing ${lbl} to 8; otherwise switch to Bloodlust/Vigilance)`
+                : `${lockLabel}已将${lbl}固定为 ${lockInfo.value}，开卡点的 ${baseActual} 点暂被覆盖（若计划常驻吃药，可洗回 8 转投体/敏；临时喝药换回嗜血/警觉灵药即可）`)
               : (isEn
-                ? `Locked at ${lockInfo.value} by ${lockLabel}, but save base ${lbl} is ${baseActual} (respec base ${lbl} to 8)`
-                : `${lockLabel}已将${lbl}固定为 ${lockInfo.value}，开卡点的 ${baseActual} 点被覆盖（建议洗回 8 转投体/敏）`);
+                ? `Locked at ${lockInfo.value} by ${lockLabel}, while save base ${lbl} is ${baseActual} (if keeping it equipped long-term, consider respeccing base ${lbl} to 8 to free up points)`
+                : `${lockLabel}已将${lbl}固定为 ${lockInfo.value}，开卡点的 ${baseActual} 点暂被覆盖（若计划长期佩戴，可找守墓人洗回 8 转投体/敏；临时换装可忽略）`);
             issues.push({ severity: "warn", code: "un_dumped_base", key: k, msg });
-            respecSteps.push(isEn ? `Base ${lbl}: ${baseActual} → 8` : `开卡${lbl} ${baseActual} → 8`);
+            respecSteps.push(isEn ? `Optional if long-term · Base ${lbl}: ${baseActual} → 8` : `若长期佩戴 · 开卡${lbl} ${baseActual} → 8`);
             lockWarns.push(msg);
           } else if (baseActual === null && planStart > 8 && (o.dumpStrElixir || k === "str" || k === "dex")) {
             const msg = isEn
-              ? `Locked at ${lockInfo.value} by ${lockLabel}; planned dump is 8 (verify base isn't overinvested)`
-              : `受${lockLabel}固定为 ${lockInfo.value}；攻略开卡为 ${planStart}（建议洗回 8 转投体/敏）`;
+              ? `Locked at ${lockInfo.value} by ${lockLabel}; planned start is ${planStart} (if keeping it long-term, consider respeccing base ${lbl} to 8)`
+              : `受${lockLabel}固定为 ${lockInfo.value}；攻略开卡为 ${planStart}（若计划长期佩戴/常驻，可洗回 8 转投体/敏）`;
             issues.push({ severity: "warn", code: "un_dumped_base", key: k, msg });
             lockWarns.push(msg);
           }

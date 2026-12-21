@@ -39,18 +39,18 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=3.4.0"></script>
-  <script src="data/guide_checklist.js?v=3.4.0"></script>
-  <script src="data/builds_db.js?v=3.4.0"></script>
-  <script src="data/quest_guides.js?v=3.4.0"></script>
-  <script src="data/achievements.js?v=3.4.0"></script>
-  <script src="data/maps_meta.js?v=3.4.0"></script>
-  <script src="data/story_romance.js?v=3.4.0"></script>
-  <script src="data/i18n_en.js?v=3.4.0"></script>
-  <script src="data/mechanics_db.js?v=3.4.0"></script>
-  <script src="data/workbench_core.js?v=3.4.0"></script>
-  <script src="data/version.js?v=3.4.0"></script>
-  <script src="data/demo_snapshot.js?v=3.4.0"></script>
+  <script src="data/catalog.js?v=3.4.1"></script>
+  <script src="data/guide_checklist.js?v=3.4.1"></script>
+  <script src="data/builds_db.js?v=3.4.1"></script>
+  <script src="data/quest_guides.js?v=3.4.1"></script>
+  <script src="data/achievements.js?v=3.4.1"></script>
+  <script src="data/maps_meta.js?v=3.4.1"></script>
+  <script src="data/story_romance.js?v=3.4.1"></script>
+  <script src="data/i18n_en.js?v=3.4.1"></script>
+  <script src="data/mechanics_db.js?v=3.4.1"></script>
+  <script src="data/workbench_core.js?v=3.4.1"></script>
+  <script src="data/version.js?v=3.4.1"></script>
+  <script src="data/demo_snapshot.js?v=3.4.1"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -65,7 +65,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="vendor/workbench.css?v=3.4.0" />
+  <link rel="stylesheet" href="vendor/workbench.css?v=3.4.1" />
 </head>
 <body translate="no" class="notranslate">
 <div id="app" v-cloak translate="no" class="notranslate"></div>
@@ -591,6 +591,11 @@
                       <n-button size="tiny" quaternary @click="copySavePath(sp.path)">{{ t('copyBtn', '复制路径') }}</n-button>
                     </div>
                     <div style="margin-top:4px;color:var(--tx-muted);font-size:11.5px;">{{ t('savePathsMacTip', '提示：macOS 默认隐藏 ~/Library（资源库）。复制上方路径后，直接在「访达 (Finder)」或网页弹出的选文件窗口内按 ⌘ + Shift + G 粘贴并回车即可直达；极少数早期迁移存档可能在 ~/Documents/Larian Studios/Baldur\'s Gate 3/PlayerProfiles/Public/Savegames/Story（如改过档案名，请将 Public 替换为对应名称）。') }}</div>
+                  </div>
+                </n-alert>
+                <n-alert v-if="saveDegradedReasons.length > 0" type="warning" size="small" style="margin-top:10px;" :title="t('degradedSaveTitle', '存档局部信息不完整（以下结果仅供参考）')">
+                  <div style="font-size:12px;line-height:1.5;">
+                    {{ t('degradedSaveDesc', '当前存档有部分区块未能完整读取（{reasons}），相关板块会标注为「无法确认」，不会按未完成或遗漏处理。', { reasons: saveDegradedReasons.join(' · ') }) }}
                   </div>
                 </n-alert>
                 <div style="margin-top:8px;padding:6px 10px;border-radius:6px;background:var(--bg-deep);border:1px solid var(--bd-soft);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
@@ -2866,8 +2871,8 @@
           >
             <div class="ach-kpi-label">
               <span>{{ t('storyKpiQueue', '🌙 营地队列 & 好感总览') }}</span>
-              <n-tag size="tiny" :type="storySummary.queuedNights.length > 0 ? 'warning' : 'success'" :bordered="false">
-                {{ storySummary.available ? (storySummary.queuedNights.length > 0 ? t('storyKpiQueueNeed', '需睡 {n} 次', { n: storySummary.estimatedRestsNeeded }) : t('storyKpiQueueClear', '队列已清')) : t('storyKpiQueueWiki', '百科模式') }}
+              <n-tag size="tiny" :type="storySummary.available ? (storySummary.queuedNights.length > 0 ? 'warning' : 'success') : (isStorySaveDegraded ? 'warning' : 'default')" :bordered="false">
+                {{ storySummary.available ? (storySummary.queuedNights.length > 0 ? t('storyKpiQueueNeed', '需睡 {n} 次', { n: storySummary.estimatedRestsNeeded }) : t('storyKpiQueueClear', '队列已清')) : (isStorySaveDegraded ? t('storyKpiQueueDegraded', '无法确认') : t('storyKpiQueueWiki', '百科模式')) }}
               </n-tag>
             </div>
             <div class="ach-kpi-val">{{ storySummary.available ? t('storyKpiQueueVal', '{n} 个待播剧情', { n: storySummary.queuedNights.length }) : t('storyKpiQueueWikiVal', '10 位队友') }}</div>
@@ -2972,6 +2977,9 @@
             </template>
             <div v-else-if="storySummary.available" style="font-size:13px;color:var(--tx-green);padding:6px 0;">
               {{ t('storyQueueEmptyLive', '✓ 以你当前的全局进度、好感度及所在营地检查，暂无压在队列里尚未播放的营地长休剧情，可以放心推进地图！') }}
+            </div>
+            <div v-else-if="isStorySaveDegraded" style="font-size:12.5px;color:#f59e0b;padding:6px 0;line-height:1.55;">
+              ⚠ {{ t('storyQueueDegradedBanner', '无法从此存档读取营地长休与好感剧情库（{reason}）。以下队友好感与待播长休状态暂无法确认，不代表你的任务或恋爱线受损。', { reason: (currentSave && currentSave.storyRomance && currentSave.storyRomance.reason) || 'StorySave.bin unavailable' }) }}
             </div>
             <div v-else style="font-size:12.5px;color:var(--tx-sub);padding:4px 0;">
               {{ t('storyQueueEmptyWiki', '载入本地新版本解析的存档后，此处将精确模拟下 1～8 次长休即将触发的事件顺序与「需要部分休息几次清空队列」。') }}
@@ -3742,9 +3750,13 @@
               {{ t('githubReleasesBtn', 'Releases') }}
             </n-button>
           </a>
-          <n-button v-if="isLive" size="small" secondary :loading="updateState.checking" @click="checkForUpdates(true)">
+          <n-button v-if="isLive" size="small" secondary :loading="updateState.checking" :disabled="updateState.applying" @click="checkForUpdates(true)">
             <template #icon><l-icon name="RefreshCw" :size="13" /></template>
             {{ t('updateCheckBtn', '检查更新') }}
+          </n-button>
+          <n-button v-if="isLive" size="small" secondary :loading="updateState.applying && updateState.repairMode" :disabled="updateState.applying || updateState.checking" @click="applyOnlineUpdate({ repair: true })">
+            <template #icon><l-icon name="Wrench" :size="13" /></template>
+            {{ t('updateRepairBtn', '校验并修复文件') }}
           </n-button>
         </n-space>
       </div>
@@ -3770,8 +3782,21 @@
       </div>
 
       <!-- Update Apply Success Banner -->
-      <n-alert v-if="updateState.appliedOk" type="success" size="small" style="margin-bottom:12px;" :title="t('updateAppliedTitle', '已成功更新至 v{ver}', { ver: updateState.appliedVersion }) + ' (' + updateState.appliedFiles.length + ')'">
-        <div v-if="updateState.autoRestarting" style="font-size:12px;">{{ t('updateAutoRestarting', '本地服务正在自动重启加载新脚本，页面将在数秒后自动刷新...') }}</div>
+      <n-alert
+        v-if="updateState.appliedOk"
+        type="success"
+        size="small"
+        style="margin-bottom:12px;"
+        :title="updateState.repairMode
+          ? (updateState.appliedFiles.length === 0
+              ? t('updateRepairCleanTitle', '全部本地文件校验通过')
+              : t('updateRepairDoneTitle', '已修复 {cnt} 个本地文件 (v{ver})', { cnt: updateState.appliedFiles.length, ver: updateState.appliedVersion }))
+          : (t('updateAppliedTitle', '已成功更新至 v{ver}', { ver: updateState.appliedVersion }) + ' (' + updateState.appliedFiles.length + ')')"
+      >
+        <div v-if="updateState.repairMode && updateState.appliedFiles.length === 0" style="font-size:12px;">
+          {{ t('updateRepairCleanMsg', '已核对全部 {total} 个核心文件，哈希与官方清单完全一致，无需修复。', { total: updateState.checkedCount || 149 }) }}
+        </div>
+        <div v-else-if="updateState.autoRestarting" style="font-size:12px;">{{ t('updateAutoRestarting', '本地服务正在自动重启加载新脚本，页面将在数秒后自动刷新...') }}</div>
         <div v-else-if="updateState.needsRestart" style="font-size:12px;" v-html="t('updateNeedsRestart', '本次包含本地服务脚本更新，请关闭终端窗口后重新双击 <b>启动存档工作台.bat</b> 生效。')"></div>
         <div v-else style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;">
           <span style="font-size:12px;">{{ t('updateHotReloadReady', '全部页面与图鉴数据已热更新完成，点击右侧立即刷新生效！') }}</span>
@@ -5782,7 +5807,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "3.4.0";
+  const APP_FALLBACK_VERSION = "3.4.1";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -5954,7 +5979,7 @@
   }
 
   const ICON_PX = 46;
-  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.4.0" };
+  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.4.1" };
   function getIconStyleGlobal(it, sizePx = ICON_PX) {
     if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
     const cols = SPRITE_META.cols || 24;
@@ -5963,7 +5988,7 @@
     const r = it.spr[1] || 0;
     const px = sizePx || ICON_PX;
     return {
-      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.4.0'}")`,
+      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.4.1'}")`,
       backgroundSize: `${cols * px}px ${rows * px}px`,
       backgroundPosition: `${-c * px}px ${-r * px}px`
     };
@@ -6976,6 +7001,39 @@
       const peekedPermaIds = reactive({});
       const revealFutureCompanions = ref(false);
 
+      // Clear temporary spoiler peeks whenever switching to a different save to prevent cross-playthrough leaks
+      function resetSpoilerPeeks() {
+        Object.keys(peekedNightIds).forEach(k => delete peekedNightIds[k]);
+        Object.keys(peekedQuestIds).forEach(k => delete peekedQuestIds[k]);
+        Object.keys(peekedPermaIds).forEach(k => delete peekedPermaIds[k]);
+        revealFutureCompanions.value = false;
+      }
+      watch(() => {
+        const s = currentSave.value;
+        if (!s) return "";
+        return String(s.cacheKey || s.lsvPath || s.folderName || s.saveName || "");
+      }, (nextKey, prevKey) => {
+        if (nextKey !== prevKey) resetSpoilerPeeks();
+      });
+
+      const isStorySaveDegraded = computed(() => {
+        const s = currentSave.value;
+        return !!(s && s.storyRomance && s.storyRomance.available === false);
+      });
+      const saveDegradedReasons = computed(() => {
+        const s = currentSave.value;
+        if (!s) return [];
+        const reasons = [];
+        if (s.storyRomance && s.storyRomance.available === false) {
+          reasons.push(t("degradedReasonStory", "营地长休与好感剧情库未能读取"));
+        }
+        const party = Array.isArray(s.party) ? s.party : [];
+        if (party.length > 0 && party.some(pm => !pm || !pm.abilities || typeof pm.abilities !== "object" || Object.keys(pm.abilities).length < 6)) {
+          reasons.push(t("degradedReasonAbilities", "部分角色六维属性缺失"));
+        }
+        return reasons;
+      });
+
       watch(spoilerManualAct, v => {
         try { localStorage.setItem("bg3_spoiler_manual_act_v1", String(v)); } catch {}
         if (profileHydrated) schedulePersistProfile();
@@ -7135,6 +7193,8 @@
         bannerDismissed: false,
         applying: false,
         appliedOk: false,
+        repairMode: false,
+        checkedCount: 0,
         appliedVersion: "",
         appliedFiles: [],
         needsRestart: false,
@@ -7327,13 +7387,16 @@
           updateState.checking = false;
         }
       }
-      async function applyOnlineUpdate() {
+      async function applyOnlineUpdate(opts = null) {
         if (!isLive.value || updateState.applying) return;
+        const repair = !!(opts && typeof opts === "object" && opts.repair === true);
         updateState.applying = true;
+        updateState.repairMode = repair;
+        updateState.checkedCount = 0;
         updateState.errorMsg = "";
         updateState.appliedOk = false;
         updateState.progress = 2;
-        updateState.progressStage = "checking";
+        updateState.progressStage = repair ? "verifying" : "checking";
         updateState.progressFile = "";
         updateState.progressFileIndex = 0;
         updateState.progressFileTotal = 0;
@@ -7341,7 +7404,8 @@
         updateState.progressTotalBytes = 0;
         updateState.modalOpen = true;
         try {
-          const r = await fetch("/api/update/apply?stream=1", { method: "POST", headers: { "Content-Type": "application/json" } });
+          const url = repair ? "/api/update/apply?stream=1&repair=1" : "/api/update/apply?stream=1";
+          const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" } });
           let finalResult = null;
           if (r.body && typeof r.body.getReader === "function") {
             const reader = r.body.getReader();
@@ -7381,13 +7445,23 @@
           if (!j || !j.ok) throw new Error((j && j.error) || t("errUpdateGeneric", "更新失败"));
           updateState.progress = 100;
           updateState.appliedOk = true;
-          updateState.appliedVersion = j.updatedVersion || updateState.remoteVersion;
+          updateState.repairMode = !!(repair || j.repairMode);
+          updateState.checkedCount = Number(j.checkedCount) || 0;
+          updateState.appliedVersion = j.updatedVersion || updateState.remoteVersion || localVersion.value;
           updateState.appliedFiles = Array.isArray(j.updatedFiles) ? j.updatedFiles : [];
           updateState.needsRestart = !!j.needsRestart;
           updateState.autoRestarting = !!j.autoRestarting;
           updateState.hasUpdate = false;
           updateState.modalOpen = true;
-          message.success(t("toastUpdateOk", `成功更新至 v${updateState.appliedVersion}！`, { ver: updateState.appliedVersion }));
+          if (updateState.repairMode) {
+            if (updateState.appliedFiles.length === 0) {
+              message.success(t("toastRepairClean", "全部本地文件校验通过，未发现缺失或损坏。"));
+            } else {
+              message.success(t("toastRepairDone", `已修复 ${updateState.appliedFiles.length} 个缺失或损坏的本地文件！`, { cnt: updateState.appliedFiles.length }));
+            }
+          } else {
+            message.success(t("toastUpdateOk", `成功更新至 v${updateState.appliedVersion}！`, { ver: updateState.appliedVersion }));
+          }
           if (j.autoRestarting) {
             setTimeout(async () => {
               for (let attempt = 0; attempt < 20; attempt++) {
@@ -7405,7 +7479,10 @@
             }, 900);
           }
         } catch (e) {
-          updateState.errorMsg = t("toastUpdateErr", "在线更新失败：" + (e.message || e), { err: e.message || e });
+          const errStr = e.message || String(e);
+          updateState.errorMsg = repair
+            ? t("toastRepairErr", "本地文件校验/修复失败：" + errStr, { err: errStr })
+            : t("toastUpdateErr", "在线更新失败：" + errStr, { err: errStr });
           updateState.modalOpen = true;
         } finally {
           updateState.applying = false;
@@ -13440,7 +13517,7 @@
             const img = new Image();
             img.onload = () => resolve(img);
             img.onerror = () => { _spriteImgPromise = null; resolve(null); };
-            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.4.0";
+            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.4.1";
           });
         }
         return _spriteImgPromise;
@@ -16458,6 +16535,7 @@
         spoilerSafeMode, showPlaystyleModal, spoilerManualAct, spoilerCapAct, spoilerCapStage, peekedNightIds, peekedQuestIds, peekedPermaIds, revealFutureCompanions,
         isActWithinSpoilerCap, visibleStoryCompanions, hiddenStoryCompanionsCount, visibleQuestGuideTotal,
         toggleSpoilerSafeMode, applyPlaystyleChoice, onDismissPlaystyleModal, togglePeekNight, togglePeekQuest, togglePeekPerma, getSpoilerMaskedNightTitle,
+        isStorySaveDegraded, saveDegradedReasons,
         autoFollowLatest, isFollowingLatest, pendingNewSave, watchSyncState,
         toggleAutoFollowLatest, jumpToLatestSave, dismissPendingNewSave,
         onSelectSave, refreshSaves, forceReparse, runDiff

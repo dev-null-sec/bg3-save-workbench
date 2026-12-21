@@ -1,28 +1,36 @@
 {
-    "version":  "3.4.0",
-    "tag":  "v3.4.0",
+    "version":  "3.4.1",
+    "tag":  "v3.4.1",
     "releasedAt":  "2026-12-21",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "手机端底部导航改版、互动地图切页保留与存档及 BD 判定修复",
-    "titleEn":  "Mobile Bottom Navigation Bar, Map Tab Persistence \u0026 Save/BD Accuracy Fixes",
+    "title":  "属性叠加口径统一、英文 BD 补全、防剧透与本地修复增强",
+    "titleEn":  "Unified Stat Stacking, Complete English BDs, Spoiler Reset \u0026 Local File Repair",
     "highlights":  [
-                       "手机端底部导航改版：手机浏览器新增固定底部 5 项核心导航栏与「更多」2×2 弹出面板，收简顶部操作栏为紧凑工具条，并优化移动端任务总览卡片排布与互动地图触控提示。",
-                       "互动地图切页保活与交互修复：切去图鉴、任务等页签再回互动地图时自动保留当前缩放倍率、拖拽位置与已打开弹窗，修复点弹窗穿透误关、搜索词未同步分类计数、首次开防剧透未生效及拖出画布卡死问题（PR #16）。",
-                       "存档解析与剧情判定纠偏：修复德语/法语等逗号小数系统下地图坐标归零与带 BOM 存档读取失败，截断损坏档改为明确报错；修复倒地队友误判阵亡、钢铁王座误报错过第三幕关口、序章抬升为第一幕、已死/已定情同伴误触发双暧昧锁定与已看营地夜重复入队（PR #16）。",
-                       "BD 配装审计与网页读档修复：锁属性装备未生效时明确提示而非反推洗点，缺失属性不再伪装通过，鬼婆头皮与失落之镜按实际分配属性计算；修正重甲大师空格重复加点、灰矮人中甲、无连字符半精灵熟练、卡利德礼物凑偶误报与异常开卡数值显示；网页读档补齐 90 秒超时与切档防串档（PR #16）。",
-                       "诊断包安全与一键更新加固：导入他人诊断包改为纯文本安全展示并限制 32 MB 上限，补全 macOS/Linux/局域网路径与超深层对象脱敏；修复本地在线更新中途失败无法真回滚的问题，新增更新并发锁与更新包体积上限，并同步更新网页版内置解析引擎（PR #16）。"
+                       "统一鬼婆头皮、失落之镜、永恒活力药水与带上限装备的叠加顺序：BD 规划面板与存档实况体检共用同一套实机结算顺序（先算装备上限再叠加失落之镜与活力药水），修正「天赋神权 + 失落之镜」24 魅及「力量布衣 + 永恒活力药水」22 力的计算偏差。",
+                       "补齐全部 20 套英文版 BD 攻略卡片的核心法术、战技、戏法与种族背景英文翻译，移除全部 `see CN` 占位。",
+                       "新增存档局部信息不完整提示：当重度 Mod 档或损坏档未能读出长休剧情库或角色六维时，总览与剧情页会明确标为「无法确认」而非按未完成或队列为空处理。",
+                       "优化防剧透与锁属性提示细节：切换不同存档时自动清空此前点击的「临时偷看」展开状态防止跨周目串剧透；锁属性装备的洗点提示改为条件式温和建议，方便临时换装/喝药玩家。",
+                       "本地在线更新弹窗新增「校验并修复文件」按钮，可在版本号未变时逐一核对 149 个核心文件并自动修复缺失或损坏项；同步修正「寻找摩尔」第二幕坐标落点并统一「永恒活力药水」命名。"
                    ],
     "highlightsEn":  [
-                         "Mobile Bottom Navigation Redesign: Added a fixed 5-tab mobile bottom dock with a 2x2 More sheet, compacted the mobile header into a clean action bar, and refined mobile quest overview cards and map touch hints.",
-                         "Interactive Map State Persistence \u0026 Controls: Switching between tabs now preserves your map zoom, pan position, and open popover; fixed popover/zoom click-through, search-synced category counts, initial Spoiler Shield enforcement, and pointer-release stuck dragging (PR #16).",
-                         "Save Parsing \u0026 Story/Romance Accuracy: Fixed zeroed coordinates on comma-decimal locales, UTF-8 BOM SaveInfo.json failures, and silent truncated-save parsing; downed allies no longer read as dead, Iron Throne no longer trips Act 3 missable gates, Prologue stays Act 0, and dead/partnered companions or UUID-suffixed seen camp nights no longer cause false warnings (PR #16).",
-                         "Build Audit \u0026 Browser Parser Hardening: Inactive stat-lock gear now warns clearly instead of suggesting respecs, missing save abilities display cleanly instead of passing, and Hag\u0027s Hair/Mirror of Loss use actual assigned stats; fixed Heavy Armour Master/Duergar/Half-Elf/Khalid\u0027s Gift/point-buy edge cases and added a 90s browser WASM parse timeout with race-condition guards (PR #16).",
-                         "Diagnostic Bundle Safety \u0026 Real Updater Rollback: Escaped imported diagnostic companion thresholds with a 32 MB cap and expanded macOS/Linux/UNC redaction; fixed in-app updater multi-file rollback, added update concurrency locking and ZIP limits, and synced the in-browser WASM engine (PR #16)."
+                         "Unified BG3 Stat Stacking Order Across Planner \u0026 Save Audit: Build Planner and Save Audit now share the exact in-game calculation order (base/feats/Hag -\u003e capped gear -\u003e Mirror of Loss -\u003e Everlasting Vigour), fixing 24 CHA (Birthright + Mirror) and 22 STR (Mighty Cloth + Everlasting Vigour) discrepancies.",
+                         "Completed English Build Guide Translations: Translated all 20 remaining English build cards\u0027 core spells, fighting styles, cantrips, illithid powers, and race/background notes, removing every \u0027see CN\u0027 placeholder.",
+                         "Degraded Save Transparency: When a heavily modded or partial save lacks its camp-night database or character ability scores, Overview and Story views clearly display an \u0027Unable to Verify\u0027 warning instead of silently treating them as missed or cleared.",
+                         "Spoiler Peek \u0026 Lock-Gear Polish: Switching between saves now automatically resets temporary spoiler peeks to prevent cross-playthrough leaks; stat-lock gear hints now use conditional wording for players swapping gear or elixirs temporarily.",
+                         "Local File Verification \u0026 Repair + Data Fixes: Added a \u0027Verify \u0026 Repair Files\u0027 button in the local Update modal to checksum all 149 tracked files and repair missing/damaged files even when already on the latest version; fixed Act 2 \u0027Find Mol\u0027 map coordinates and unified Potion of Everlasting Vigour naming."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.4.0",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.4.0/bg3-save-workbench-v3.4.0-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.4.1",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.4.1/bg3-save-workbench-v3.4.1-win.zip",
     "history":  [
+                    {
+                        "version":  "3.4.1",
+                        "date":  "2026-12-21",
+                        "title":  "属性叠加口径统一、英文 BD 补全、防剧透与本地修复增强",
+                        "titleEn":  "Unified Stat Stacking, Complete English BDs, Spoiler Reset \u0026 Local File Repair",
+                        "summary":  "统一头皮/失落之镜/活力药水与装备叠加顺序，补齐 20 套英文 BD 翻译，新增存档局部缺失提示、跨档清空临时偷看、锁属性温和措辞及本地文件校验修复。",
+                        "summaryEn":  "Unified BG3 stat stacking order across Planner \u0026 Audit, completed 20 English build guides, added degraded-save notices, cross-save spoiler peek reset, softer stat-lock hints, and local file verify/repair."
+                    },
                     {
                         "version":  "3.4.0",
                         "date":  "2026-12-21",
@@ -643,18 +651,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  946954,
-                      "sha256":  "0c61b321461cbce17fb3706bb2ea0428e5f37622f9f70f088e22bbd6b872c6ab"
+                      "size":  951931,
+                      "sha256":  "ddedb480246ecf0de28adc2af9a41fccf943e5dff9a1e4e81e8c224c07253316"
                   },
                   {
                       "path":  "README.md",
                       "size":  12887,
-                      "sha256":  "68fbec6e5457039c3ef36c26115f77c25959bd7075b79c4fd491a88d3b488dc7"
+                      "sha256":  "6258a1bbc38e0401b476ef3aa95e43021c1436724f4bce5fabc408e590c9a61c"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  11794,
-                      "sha256":  "447cf1f57f4d0accc31b54d392952d42cadac09e210ea33f7958a7980134a484"
+                      "sha256":  "6a56d65189ac2406330058a6ad18bfed0c04f1bafc3a6bda6c9582a5223f4eed"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -683,8 +691,8 @@
                   },
                   {
                       "path":  "bin/server.ps1",
-                      "size":  81281,
-                      "sha256":  "a1ae2b0e3470eb1ad8a52feef67b5d7c88c6326c52d377c0a43165aa466b58d3"
+                      "size":  82342,
+                      "sha256":  "02f243f07f4aeddb06e2a1e4e23ed5ee467f79ed0b4bd1b08e954f566dac8992"
                   },
                   {
                       "path":  "data/achievements.js",
@@ -733,13 +741,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  896234,
-                      "sha256":  "773678c018af45fd22493b2c1c5adf7cb3757914170e071b5262e074c04c3153"
+                      "size":  902154,
+                      "sha256":  "c5e6f01aece104f8bf720db70948344421ff036003250705195999b3556d5679"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  896208,
-                      "sha256":  "343a8ca229570c3dff78717e194961a0291cd9ac0519fce723e5ef652d1e2381"
+                      "size":  902128,
+                      "sha256":  "fac9055f5a697bca28e4de318e26c28e8e782a469f8e146a2f44bc0e70ef237b"
                   },
                   {
                       "path":  "data/item_catalog.json",
@@ -768,13 +776,13 @@
                   },
                   {
                       "path":  "data/quest_guides.js",
-                      "size":  151346,
-                      "sha256":  "9dd32bb3c63056125b8a5fe68a5322978cdd56341ac7de4c8b7be6d90382792f"
+                      "size":  151457,
+                      "sha256":  "a64e089d2691eae478ec1c5d3b88c5dc514716942dfa9717554e6387fbfe3501"
                   },
                   {
                       "path":  "data/quest_guides.json",
-                      "size":  151315,
-                      "sha256":  "212406d2a9c360f5d9613587134c2f6306fd4892c1076d45dcc7e31f1350c919"
+                      "size":  151426,
+                      "sha256":  "cb45e752ccf85b28af25ca43353371412a6982083281f5ac2dd6a382942be33f"
                   },
                   {
                       "path":  "data/story_romance.js",
@@ -788,8 +796,8 @@
                   },
                   {
                       "path":  "data/workbench_core.js",
-                      "size":  59550,
-                      "sha256":  "de4e688395ac5459421701f8580db31c1a4f371a8805d3a4244f3a1991ebafc3"
+                      "size":  62980,
+                      "sha256":  "fddd9f7268b664245b5d0f36d3321ff74ebd303359e74895634de180d999c350"
                   },
                   {
                       "path":  "vendor/workbench.css",

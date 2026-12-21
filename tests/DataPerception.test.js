@@ -258,4 +258,12 @@ test("CSS structural perception guards: mobile bottom nav dock and opaque light-
   assert.ok(/opacity\s*:\s*1/i.test(lightModalBlock[1]), "Light modal opacity must be 1");
 });
 
+test("English i18n has zero 'see CN' placeholders and LOW_FindMol routes to Act 2 map cleanly", () => {
+  const enRaw = fs.readFileSync(path.join(rootDir, "data", "i18n_en.json"), "utf8");
+  assert.ok(!/see CN/i.test(enRaw), "Found leftover 'see CN' placeholder in data/i18n_en.json");
+  const mol = (questGuides.guides || []).find((q) => q.id === "LOW_FindMol");
+  assert.ok(mol, "Missing LOW_FindMol in quest_guides.json");
+  assert.strictEqual(mol.coords, "X: -66, Y: 146", `LOW_FindMol Act 2 coords should point to Last Light Inn, got ${mol.coords}`);
+});
+
 console.log(`DataPerception: ${passed} checks passed`);

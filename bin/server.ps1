@@ -1140,7 +1140,8 @@ try {
                         }
                     }
                     $minOnlineVer = if ($remoteMeta.minOnlineUpdateVersion) { [string]$remoteMeta.minOnlineUpdateVersion } else { "" }
-                    $mustFullZip = [bool]$remoteMeta.requiresFullZip -or ($minOnlineVer -and (Compare-SemVer -A $localVer -B $minOnlineVer) -lt 0)
+                    $mustFullZip = (-not $repairMode) -and ([bool]$remoteMeta.requiresFullZip -or ($minOnlineVer -and (Compare-SemVer -A $localVer -B $minOnlineVer) -lt 0))
+                    $checkedCount = @($remoteMeta.files).Count
                     $canAutoZip = [bool]([string]$remoteMeta.zipUrl)
                     $hasMissingLocalFiles = [bool]($changedFiles | Where-Object { -not (Test-Path -LiteralPath (Join-Path $RootDir ($_ -replace '/', '\'))) })
                     Send-Json -Ctx $ctx -Obj ([ordered]@{
@@ -1179,6 +1180,7 @@ try {
                     continue
                 }
                 $streamMode = ($qp["stream"] -eq "1")
+                $repairMode = ($qp["repair"] -eq "1")
                 $outStream = $null
                 $streamState = @{ broken = $false }
                 if ($streamMode) {
@@ -1221,7 +1223,8 @@ try {
                         throw "拒绝降级更新：远程版本 ($($remoteMeta.version)) 低于当前版本 ($localVer)"
                     }
                     $minOnlineVer = if ($remoteMeta.minOnlineUpdateVersion) { [string]$remoteMeta.minOnlineUpdateVersion } else { "" }
-                    $mustFullZip = [bool]$remoteMeta.requiresFullZip -or ($minOnlineVer -and (Compare-SemVer -A $localVer -B $minOnlineVer) -lt 0)
+                    $mustFullZip = (-not $repairMode) -and ([bool]$remoteMeta.requiresFullZip -or ($minOnlineVer -and (Compare-SemVer -A $localVer -B $minOnlineVer) -lt 0))
+                    $checkedCount = @($remoteMeta.files).Count
                     if ([System.IO.Directory]::Exists($stageDir)) { Remove-Item -LiteralPath $stageDir -Recurse -Force }
                     [System.IO.Directory]::CreateDirectory($stageDir) | Out-Null
                     $backupDir = Join-Path $stageDir "backup"
@@ -1336,6 +1339,10 @@ try {
                             $updatedRels += $rel
                         }
                     } else {
+                        if ($repairMode) {
+                            $updateMode = "repair"
+                            & $emitEvent ([ordered]@{ type = "progress"; percent = 8; stage = "verifying"; file = "local files"; fileIndex = 0; fileTotal = $checkedCount; loadedBytes = 0; totalBytes = 0 })
+                        }
                         $todoFiles = @()
                         [int64]$totalBytes = 0
                         foreach ($f in $remoteMeta.files) {
@@ -1387,10 +1394,15 @@ try {
                             $updatedRels += $st.rel
                         }
                     }
-                    # Write updated version.json and data/version.js last (participate in rollback guard)
-                    & $commitFileSafe (Join-Path $RootDir "version.json") ($Utf8NoBom.GetBytes($remoteText))
-                    $vJs = "window.__BG3_VERSION__ = " + (ConvertTo-Json -InputObject $remoteMeta -Depth 10 -Compress) + ";"
-                    & $commitFileSafe (Join-Path $RootDir "data\version.js") ($Utf8NoBom.GetBytes($vJs))
+                    # Write updated version.json and data/version.js last (participate in rollback guard; skip if repair found zero diffs and manifest matches)
+                    $remoteBytesUtf8 = $Utf8NoBom.GetBytes($remoteText)
+                    $verPath = Join-Path $RootDir "version.json"
+                    $needWriteManifest = (-not $repairMode) -or ($updatedRels.Count -gt 0) -or ((Get-FileSha256Hex $verPath) -ne (Get-BytesSha256Hex -Bytes $remoteBytesUtf8))
+                    if ($needWriteManifest) {
+                        & $commitFileSafe $verPath $remoteBytesUtf8
+                        $vJs = "window.__BG3_VERSION__ = " + (ConvertTo-Json -InputObject $remoteMeta -Depth 10 -Compress) + ";"
+                        & $commitFileSafe (Join-Path $RootDir "data\version.js") ($Utf8NoBom.GetBytes($vJs))
+                    }
                     } catch {
                         # Roll back partially applied files in reverse order to prevent half-updated broken install
                         for ($ri = $appliedBackups.Count - 1; $ri -ge 0; $ri--) {
@@ -1412,6 +1424,8 @@ try {
                     $donePayload = [ordered]@{
                         type = "done"
                         ok = $true
+                        repairMode = $repairMode
+                        checkedCount = $checkedCount
                         updatedVersion = [string]$remoteMeta.version
                         updatedCount = $updatedRels.Count
                         updatedFiles = $updatedRels
