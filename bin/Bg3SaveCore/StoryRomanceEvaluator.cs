@@ -145,8 +145,20 @@ public static class StoryRomanceEvaluator
 
     public static JObject BuildSummary(Story? story, JObject? srData, string levelId, string? storyLoadError = null)
     {
-        var dbs = story != null ? ExtractWantedDbs(story) : null;
-        return BuildSummaryFromDbs(dbs, srData, levelId, storyLoadError);
+        Dictionary<string, List<List<object?>>>? dbs = null;
+        string? err = storyLoadError;
+        if (story != null)
+        {
+            try
+            {
+                dbs = ExtractWantedDbs(story);
+            }
+            catch (Exception ex)
+            {
+                err = $"剧情数据库提取失败：{ex.Message}";
+            }
+        }
+        return BuildSummaryFromDbs(dbs, srData, levelId, err);
     }
 
     public static JObject BuildSummaryFromDbs(Dictionary<string, List<List<object?>>>? dbs, JObject? srData, string levelId, string? storyLoadError = null)

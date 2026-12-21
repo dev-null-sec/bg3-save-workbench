@@ -16,6 +16,7 @@ public sealed class NewAgeData
     public Dictionary<string, List<ClassSplitMeta>> ClassSplitsByEntityGuid { get; } = new(StringComparer.OrdinalIgnoreCase);
     public Dictionary<string, List<ChosenFeatMeta>> ChosenFeatsByEntityGuid { get; } = new(StringComparer.OrdinalIgnoreCase);
     public Dictionary<string, List<string>> ScriptPassivesByEntityGuid { get; } = new(StringComparer.OrdinalIgnoreCase);
+    public bool HasWieldingComponent { get; set; }
 }
 
 public static class LsmfReader
@@ -302,6 +303,10 @@ public static class LsmfReader
                 }
             }
 
+            if (wgc != null && wgc.ElementSize >= 8)
+            {
+                result.HasWieldingComponent = (wgc.Count == 0) || compEntities.ContainsKey(wgc.Idx);
+            }
             if (wgc != null && wgc.ElementSize >= 8 && compEntities.TryGetValue(wgc.Idx, out int[]? wgcOwners))
             {
                 for (int k = 0; k < wgc.Count && k < wgcOwners.Length; k++)
