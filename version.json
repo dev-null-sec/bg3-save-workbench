@@ -1,28 +1,36 @@
 {
-    "version":  "3.4.1",
-    "tag":  "v3.4.1",
+    "version":  "3.4.2",
+    "tag":  "v3.4.2",
     "releasedAt":  "2026-12-21",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "属性叠加口径统一、英文 BD 补全、防剧透与本地修复增强",
-    "titleEn":  "Unified Stat Stacking, Complete English BDs, Spoiler Reset \u0026 Local File Repair",
+    "title":  "存档局部损坏降级、缓存自动清理、修复状态隔离与 BD 体检边界修复",
+    "titleEn":  "Partial Save Degradation, Auto Cache Pruning, Repair Scope Fix \u0026 BD Edge Cases",
     "highlights":  [
-                       "统一鬼婆头皮、失落之镜、永恒活力药水与带上限装备的叠加顺序：BD 规划面板与存档实况体检共用同一套实机结算顺序（先算装备上限再叠加失落之镜与活力药水），修正「天赋神权 + 失落之镜」24 魅及「力量布衣 + 永恒活力药水」22 力的计算偏差。",
-                       "补齐全部 20 套英文版 BD 攻略卡片的核心法术、战技、戏法与种族背景英文翻译，移除全部 `see CN` 占位。",
-                       "新增存档局部信息不完整提示：当重度 Mod 档或损坏档未能读出长休剧情库或角色六维时，总览与剧情页会明确标为「无法确认」而非按未完成或队列为空处理。",
-                       "优化防剧透与锁属性提示细节：切换不同存档时自动清空此前点击的「临时偷看」展开状态防止跨周目串剧透；锁属性装备的洗点提示改为条件式温和建议，方便临时换装/喝药玩家。",
-                       "本地在线更新弹窗新增「校验并修复文件」按钮，可在版本号未变时逐一核对 149 个核心文件并自动修复缺失或损坏项；同步修正「寻找摩尔」第二幕坐标落点并统一「永恒活力药水」命名。"
+                       "存档局部损坏独立降级：存档元数据或全局物品/状态区块损坏时不再导致整份存档打不开，会尽量保留队伍与基础信息并在总览横幅标注具体受影响区块；缺少穿戴检测数据时自动隐藏「实穿同步」按钮防止同步出空装（PR #18）。",
+                       "修复在线「校验并修复文件」后的更新状态残留：此前运行一次本地文件修复后，后续点常规「检查更新」可能受修复状态影响误判整包升级，现已彻底隔离（PR #18）。",
+                       "本地缓存自动清理与原子写盘：本地读档缓存改为原子写入避免中断损坏，并自动清理超龄旧缓存（保留最近 60 份 / 200 MB 内且始终保护当前正在查看的存档）；网页版直读缓存同步加上 12 份上限（PR #18）。",
+                       "静态预览零报错与浏览器读档细节修复：纯静态网页方式打开时不再闪出多余的 404 报错条；补齐网页读档重试按钮的错误提示与界面刷新、里程碑关联任务未设具体步骤时的完成校验与残留证据清理，并同步更新网页版内置解析引擎（PR #18）。",
+                       "BD 属性体检边界修正：修复戴锁属性装备同时带失落之镜时漏报「天然属性已超锁值」、多件重叠锁属性提醒被吞、中文双选专长（如「智力或感知+2」）与缺职业拆分时的纯战士/游荡者专长计数偏差（PR #18）。"
                    ],
     "highlightsEn":  [
-                         "Unified BG3 Stat Stacking Order Across Planner \u0026 Save Audit: Build Planner and Save Audit now share the exact in-game calculation order (base/feats/Hag -\u003e capped gear -\u003e Mirror of Loss -\u003e Everlasting Vigour), fixing 24 CHA (Birthright + Mirror) and 22 STR (Mighty Cloth + Everlasting Vigour) discrepancies.",
-                         "Completed English Build Guide Translations: Translated all 20 remaining English build cards\u0027 core spells, fighting styles, cantrips, illithid powers, and race/background notes, removing every \u0027see CN\u0027 placeholder.",
-                         "Degraded Save Transparency: When a heavily modded or partial save lacks its camp-night database or character ability scores, Overview and Story views clearly display an \u0027Unable to Verify\u0027 warning instead of silently treating them as missed or cleared.",
-                         "Spoiler Peek \u0026 Lock-Gear Polish: Switching between saves now automatically resets temporary spoiler peeks to prevent cross-playthrough leaks; stat-lock gear hints now use conditional wording for players swapping gear or elixirs temporarily.",
-                         "Local File Verification \u0026 Repair + Data Fixes: Added a \u0027Verify \u0026 Repair Files\u0027 button in the local Update modal to checksum all 149 tracked files and repair missing/damaged files even when already on the latest version; fixed Act 2 \u0027Find Mol\u0027 map coordinates and unified Potion of Everlasting Vigour naming."
+                         "Graceful Isolation for Partially Corrupted Saves: Corrupted save metadata or global world-state blocks no longer abort the entire load; party info is preserved with clear degraded-section notices, and the Sync Equipped Gear button hides when wielding data is absent (PR #18).",
+                         "Fixed Post-Repair Update Check Leakage: Running \"Verify \u0026 Repair Files\" no longer leaves a residual flag affecting subsequent regular update checks (PR #18).",
+                         "Automatic Local Cache Pruning \u0026 Atomic Writes: Desktop save caches now write atomically and automatically prune stale entries (keeping the latest 60 saves within 200 MB while protecting the active save); browser in-memory saves now enforce a 12-save LRU cap (PR #18).",
+                         "Cleaner Static Preview \u0026 Browser Parser Fixes: Opening the app on a static web server no longer flashes spurious 404 error banners; fixed browser WASM retry error reporting, milestone completion/evidence cleanup, and synced the rebuilt browser WASM engine (PR #18).",
+                         "Build Audit Edge Cases: Fixed Mirror of Loss + stat-lock gear missing \"natural stat exceeds lock\" warnings, preserved overlapping lock-source alerts, added Chinese dual-option ASI parsing, and improved pure Fighter/Rogue feat fallback counts (PR #18)."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.4.1",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.4.1/bg3-save-workbench-v3.4.1-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.4.2",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.4.2/bg3-save-workbench-v3.4.2-win.zip",
     "history":  [
+                    {
+                        "version":  "3.4.2",
+                        "date":  "2026-12-21",
+                        "title":  "存档局部损坏降级、缓存自动清理、修复状态隔离与 BD 体检边界修复",
+                        "titleEn":  "Partial Save Degradation, Auto Cache Pruning, Repair Scope Fix \u0026 BD Edge Cases",
+                        "summary":  "合入 PR #18 并同步网页版 WASM：支持存档局部损坏隔离降级、缓存自动清理与原子写盘、修复文件校验后状态残留、消除静态预览 404 及多处 BD 体检边界。",
+                        "summaryEn":  "Merged PR #18 with synced WASM: isolated partial save corruption, added automatic cache pruning \u0026 atomic writes, fixed post-repair update check leakage, eliminated static-host 404 noise, and fixed BD audit edge cases."
+                    },
                     {
                         "version":  "3.4.1",
                         "date":  "2026-12-21",
@@ -652,17 +660,17 @@
                   {
                       "path":  "index.html",
                       "size":  953547,
-                      "sha256":  "d9b7554b311a40532ec30c3726e98f083961b1ef654ea2c929d8455f0b4fc962"
+                      "sha256":  "3ba65abae0b2ffadd670311b3eff96cc5e857bfe9ec218318511eb27e2cdd5e2"
                   },
                   {
                       "path":  "README.md",
-                      "size":  14531,
-                      "sha256":  "44a4a98185c6f578d7abaa811d5bedbba034d55abf52add5964d49845fce0625"
+                      "size":  14608,
+                      "sha256":  "caa8a1294d373563a41e044215d32c2b8a974dad20f83c0d3034986f6c0d0ef1"
                   },
                   {
                       "path":  "README.en.md",
-                      "size":  14200,
-                      "sha256":  "007f9d63c629eea98d5fefcc8e6370f91acd7bbb47378e17e3b9c42c19b5df4c"
+                      "size":  14277,
+                      "sha256":  "6841ef5fbfffaa1546faf1a19886bf310da399f5f61e57b2c5f80cc77fd41cfc"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -1041,18 +1049,18 @@
                   },
                   {
                       "path":  "wasm/_framework/Bg3SaveCore.wasm",
-                      "size":  172309,
-                      "sha256":  "68d5c8515ff8b3ab00cf314543a1263ab060a2f705c7be8507b6c661c980dfeb"
+                      "size":  173333,
+                      "sha256":  "5e3f2a0bc7994040b7a65b3e47b81ba09bce03a534d6cae526f1533ce4bd21c5"
                   },
                   {
                       "path":  "wasm/_framework/Bg3SaveWasm.wasm",
                       "size":  10005,
-                      "sha256":  "697998380907e459d72e63540229948790f7b6e79e06bc6056e6eb360ec10fe3"
+                      "sha256":  "09b4bac1b8bf5748dee81fd9583b7dd8a1f8b543ce1c456111d9bd0547912667"
                   },
                   {
                       "path":  "wasm/_framework/blazor.boot.json",
                       "size":  6652,
-                      "sha256":  "39bce69b004421b22d0c4482898fa6eb056c3e384d6ea1c850c2e6568252aca0"
+                      "sha256":  "314b13c0147c0afb9a0d8e4e6fd6d5177e10ba9caf783bf4d5ab102b9d408741"
                   },
                   {
                       "path":  "wasm/_framework/dotnet.js",

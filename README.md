@@ -12,7 +12,7 @@
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v3.4.1-C9A45C?style=flat-square" alt="Release v3.4.1" />
+    <img src="https://img.shields.io/badge/Release-v3.4.2-C9A45C?style=flat-square" alt="Release v3.4.2" />
   </a>
   <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
@@ -220,7 +220,7 @@
         <sub><b>@luo-5</b></sub>
       </a><br />
       <sub>核心贡献者</sub><br />
-      <sub>安全加固 · 存档/BD 审计修复 · 体验测评 (<a href="https://github.com/dev-null-sec/bg3-save-workbench/pull/15">#15</a> <a href="https://github.com/dev-null-sec/bg3-save-workbench/pull/16">#16</a> <a href="https://github.com/dev-null-sec/bg3-save-workbench/issues/17">#17</a>)</sub>
+      <sub>安全加固 · 存档/BD 审计修复 · 体验测评 (<a href="https://github.com/dev-null-sec/bg3-save-workbench/pull/15">#15</a> <a href="https://github.com/dev-null-sec/bg3-save-workbench/pull/16">#16</a> <a href="https://github.com/dev-null-sec/bg3-save-workbench/issues/17">#17</a> <a href="https://github.com/dev-null-sec/bg3-save-workbench/pull/18">#18</a>)</sub>
     </td>
     <td align="center" width="240" valign="top">
       <a href="https://github.com/attack-delete">
