@@ -6,8 +6,9 @@
   <img src="docs/logo.png" alt="BG3读档查漏助手 · BG3 Save Companion" width="560" />
 </picture>
 
-<p><strong>离线只读的《博德之门3》存档检查与攻略辅助工具</strong><br/>
-导入本地 <code>.lsv</code> 存档（Windows 版支持游戏内按 <code>F5</code> 自动刷新），用于查看当前幕次的装备收集进度、地图位置、任务红线、长休剧情队列、成就条件与四人配装方案。</p>
+<p><strong>《博德之门3》（Patch 8）离线存档查漏与配装辅助工具</strong><br/>
+拖入本地 <code>.lsv</code> 存档即可查看当前幕次漏了哪些装备、地图标点在哪、长休队列还压着几段剧情、跨幕前会绝版什么，以及队伍加点和配装对照。<br/>
+全程只读本地存档，不改游戏和原档，不影响荣誉模式与成就；手头没存档也能直接用网页自带的示例档先试。</p>
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
@@ -17,8 +18,8 @@
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
   </a>
   <img src="https://img.shields.io/badge/Platforms-Mac%20%C2%B7%20Linux%20%C2%B7%20Steam%20Deck%20%C2%B7%20Win-0EA5E9?style=flat-square" alt="Cross-Platform Support" />
-  <img src="https://img.shields.io/badge/Baldur's%20Gate%203-Patch%208%20Ready-6B46C1?style=flat-square" alt="Patch 8 Ready" />
-  <img src="https://img.shields.io/badge/Save%20Safety-100%25%20Read--Only%20%C2%B7%20Honour%20Safe-2F855A?style=flat-square" alt="100% Read-Only & Honour Safe" />
+  <img src="https://img.shields.io/badge/Baldur's%20Gate%203-Patch%208-6B46C1?style=flat-square" alt="Patch 8 Ready" />
+  <img src="https://img.shields.io/badge/Save%20Safety-Read--Only%20%C2%B7%20Honour%20Safe-2F855A?style=flat-square" alt="Read-Only & Honour Safe" />
   <img src="https://img.shields.io/badge/i18n-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%20%2F%20English-D97706?style=flat-square" alt="Bilingual ZH/EN" />
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-4B5563?style=flat-square" alt="MIT License" />
@@ -41,42 +42,39 @@
 <p>
   <a href="#-操作演示">🎬 操作演示</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#-主要功能">🧩 主要功能</a>
+  <a href="#-能用来做什么">🧭 能用来做什么</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#-使用方式">🚀 使用方式</a>
+  <a href="#-怎么用">🚀 怎么用</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="#-界面截图">📸 界面截图</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="#-常见问题">❓ 常见问题</a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="#-贡献者与致谢">🤝 贡献者与致谢</a>
 </p>
 
 </div>
 
 ---
 
-> [!IMPORTANT]
-> **存档安全性说明**：本工具全程只读取 `.lsv` 存档文件内容，不修改游戏程序、不写入游戏目录或原存档，也不会触发 `Modded` 标记，荣誉模式与原版成就均可正常使用。Windows 本地版会将手动勾选、配装方案和防剧透设置备份在本地 `data/user_profile.json` 中，不依赖浏览器缓存。
-
----
-
 ## 🎬 操作演示
 
-### 1. 存档查漏与地图定位
-在总览页点选对应幕次即可筛选该幕未获取装备，点击条目中的坐标徽章可直接跳转到互动大地图并显示具体获取点位与前置条件。
+### 1. 读档查漏与地图定位
+在总览页点开当前幕次就能筛出还没拿的装备，点坐标直接跳到对应的原版小地图位置并查看获取条件。
 
 <p align="center">
   <img src="docs/screenshots/demos/overview_to_map_zh.gif" alt="从存档总览跳转到图鉴与互动地图定位" width="840" />
 </p>
 
-### 2. 四人配装与存档加点对照
-按当前队伍职业匹配流派配置，自动对比存档内角色等级对应的属性、专长与装备持有状态（已穿、已有或未获取），并支持在不撞车的前提下挑选替补装备。
+### 2. 配装规划与存档加点对照
+按队里实际职业匹配参考配装，直接对照存档里当前的等级、属性、专长和持装状态，冲突装备可以直接挑替补。
 
 <p align="center">
   <img src="docs/screenshots/demos/bd_live_audit_zh.gif" alt="四人配装、存档洗点对照与替补选装演示" width="840" />
 </p>
 
-### 3. 防剧透模式、长休队列与机制速查
-开启防剧透后，会依据当前存档进度隐藏后续幕次的装备、地图、任务及未入队同伴；同时可查看近期长休剧情排队情况，以及残响、奥术敏锐、灼热等原版状态说明。
+### 3. 防剧透锁幕、长休队列与机制速查
+开荒周目可以打开防剧透，按当前进度隐藏后面幕次的地图、任务和队友；同时查看近期长休待播剧情和残响、奥术敏锐、灼热等原版机制说明。
 
 <p align="center">
   <img src="docs/screenshots/demos/spoiler_story_mech_zh.gif" alt="防剧透模式、长休队列与原版机制说明演示" width="840" />
@@ -84,44 +82,49 @@
 
 ---
 
-## 🧩 主要功能
+## 🧭 能用来做什么
 
-工具围绕当前读入的 `.lsv` 存档状态组织资料，减少玩家自行对照图文攻略的繁琐：
+### 1. 读档查装备与自动隐藏已拿地图标点
+- 覆盖全三幕 563 件可获取装备与 37 位商人，直接读出每件装备现在穿在谁身上、在谁背包、在旅人箱、在营地队友手里，还是还没捡。
+- 商人页按地区和商人归类货单，统计未买核心装和所需金币；已经喂给盖尔或卖掉的装备可以手动勾掉。
+- 内置 47 张原版小地图，标出装备、地狱铁、秘银矿、精金模具和灵吸怪标本位置。切到「未获取」后已拿标点会自动隐藏，站内任意 `(X, Y)` 坐标点一下就能直接定位。
 
-- **⚔️ 全三幕 563 件可获取装备与 37 位商人**
-  自动识别装备当前处于穿戴中、角色背包、营地旅人箱、营地待命同伴还是尚未拾取的地图实体；按地区和商人汇总货单并统计核心装备花费。支持按流派标签筛选、拼音/名称搜索及手动勾选已处理装备。
-- **🗺️ 47 张原版高清互动地图（382 处标点）**
-  包含第 1 至 3 幕小地图底图及装备、地狱铁、秘银矿、精金模具、灵吸怪标本位置。点击「未获取」时已拿标点自动隐藏；点击站内任意 `(X, Y)` 坐标可直接定位到对应位置。
-- **🏆 主支线进度、红线预警与成就检查**
-  覆盖 158 条主支线进度及奖励装备关联，在进入山隘、莎尔神殿等剧情节点前标注会错过的任务与物品；内置「无人掉队」（15 名提夫林存活追踪）、「放了她！」（萨扎三救）、「波尔的恩惠」、荣誉模式金骰子资格与 21 场高危 Boss 应对参考。
-- **💖 队友精确好感与长休事件预测**
-  读取存档中的队友关系数值（`-50 ~ 100`）、暧昧/挚爱状态和恋爱人数上限提示，并列出接下来 1～8 次长休的待播剧情队列与 116 条全幕营地事件清单。
-- **🧠 24 套 Patch 8 流派配装与冲突检测**
-  支持四人（及扩编多人 Mod）队伍规划、鬼婆头皮 / 力量药水 / 失落之镜联动算点、与存档实穿加点对照，以及导出单人或整队配装图片。
-- **🛡️ 一周目防剧透与游戏内查看**
-  可按存档推进到的幕次遮蔽后续内容与待播长休剧透；Windows 版支持在游戏中按 `Shift + Tab` 打开 Steam 内置浏览器访问本地地址并钉选画面，配合 `F5` 快速保存自动刷新页面。
+### 2. 长休队列、好感进度与跨幕绝版检查
+- 直接读取存档里的队友好感数值、暧昧/挚爱状态和双暧昧上限，列出接下来 1～8 次长休待播的营地事件队列，方便决定要不要用部分休息清队列。
+- 推进山隘、暗影界水池、变形池等关键节点前，集中列出即将绝版的装备、永久增益和支线任务；内置「无人掉队」15 名提夫林存活状态、萨扎三救、「波尔的恩惠」与荣誉模式金骰子资格检查。
+
+### 3. 存档实况对照与配装沙盘
+- 按当前角色等级把存档里的真实开卡加点、已选专长和穿戴装备跟配装方案做对照，提醒覆盖属性、奇数点数浪费和唯一装备撞车。
+- 支持四人（及扩编多人 Mod）队伍规划，联动计算鬼婆头皮、永恒活力药水、失落之镜和带上限装备的叠加结果，并可导出单人或整队高清配装图。
+
+### 4. 顺带整合的参考与多端兼容
+- 内置 24 套 Patch 8 参考配装、21 场高危 Boss 应对要点，以及原版状态词条速查，当作翻手可查的参考。
+- **一周目防剧透**：按当前存档幕次遮蔽后续内容和待播长休剧透，切换不同存档时会自动清空临时偷看记录。
+- **联机与 Mod 兼容**：支持扩编超 4 人小队、非原版装备标记，联机存档会区分各玩家自建角色名和多口旅人箱；手机浏览器自带底部导航栏，躺着查图鉴和地图也顺手。
 
 ---
 
-## 🚀 使用方式
+## 🚀 怎么用
 
-### 方式一：🌐 在线网页版（Mac / Linux / Steam Deck / Windows 通用，免安装）
-1. 打开 **[在线网页版](https://dev-null-sec.github.io/bg3-save-workbench/)**。
-2. 点击页面顶部的 **「导入 .lsv 存档」** 或直接把 `.lsv` 文件拖进页面。所有解析均在浏览器本地完成，不会上传任何存档数据。
+### 方式一：🌐 在线网页版（Mac / Linux / Steam Deck / Windows 通用）
+1. 直接打开 **[在线网页版](https://dev-null-sec.github.io/bg3-save-workbench/)**。
+2. 点顶部 **「导入 .lsv 存档」**，或把存档文件直接拖进页面。
+   - **选文件提醒**：请进入 `Story` 目录下对应存档名称的**子文件夹**，选中里面的 `.lsv` 文件（不要选外层文件夹，也不要选 `meta.lsf`）。
 
 <details>
-<summary>📂 各平台默认存档路径（网页内也可一键复制）</summary>
+<summary>📂 各系统默认存档目录（网页内也可一键复制）</summary>
 
 - **Windows**：`%LOCALAPPDATA%\Larian Studios\Baldur's Gate 3\PlayerProfiles\Public\Savegames\Story`
-- **macOS**：`~/Library/Application Support/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story`（在访达或文件选择框按 `⌘ + Shift + G` 粘贴即可前往）
+- **macOS**：`~/Library/Application Support/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story`（在访达或选文件窗口按 `⌘ + Shift + G` 粘贴回车直达）
 - **Steam Deck / Linux**：`~/.local/share/Steam/steamapps/compatdata/1086940/pfx/drive_c/users/steamuser/AppData/Local/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public/Savegames/Story`
 
 </details>
 
-### 方式二：💻 Windows 本地版（支持 `F5` 自动同步与 Steam 游戏内浮窗）
-1. 从 **[CNB 镜像](https://cnb.cool/dev-null-sec/bg3-save-workbench/-/releases)** 或 **[GitHub Releases](https://github.com/dev-null-sec/bg3-save-workbench/releases/latest)** 下载压缩包并解压到本地普通目录。
-2. 双击运行 **`启动存档工作台.bat`**（英文界面可运行 **`Launch_BG3_Save_Companion.bat`**），程序会自动扫描本机存档并打开网页。
-3. 游玩期间保持启动后的黑色控制台窗口开启，游戏内按 `F5` 保存后网页会自动同步最新状态；也可在游戏中按 `Shift + Tab` 打开 Steam 浏览器访问 `http://127.0.0.1:18333/` 并固定在屏幕上。
+### 方式二：💻 Windows 本地版（游戏内按 `F5` 自动同步）
+1. 从 **[CNB 国内镜像](https://cnb.cool/dev-null-sec/bg3-save-workbench/-/releases)** 或 **[GitHub Releases](https://github.com/dev-null-sec/bg3-save-workbench/releases/latest)** 下载压缩包，**先完整解压到普通文件夹**（别在压缩包预览里直接双击）。
+2. 双击 **`启动存档工作台.bat`**（英文界面用 **`Launch_BG3_Save_Companion.bat`**），会自动扫描本地存档并打开页面。第一次打开如果 Windows 弹安全提示，点「更多信息 → 仍要运行」即可；介意的话直接用上面的在线网页版，核心功能一致。
+3. 游玩时保持小黑框开着，游戏里按 `F5` 保存后页面会自动刷新；也可以在游戏里按 `Shift + Tab` 打开 Steam 内置浏览器访问 `http://127.0.0.1:18333/`，钉在画面上边玩边看。
+4. 本地版支持页面内一键在线更新，更新弹窗里也带了「校验并修复文件」，误删或文件损坏时可以一键补回。
 
 ---
 
@@ -161,41 +164,78 @@
 ## ❓ 常见问题
 
 <details>
-<summary><strong>1. 会不会影响荣誉模式或导致存档变成 Modded（无法解锁成就）？</strong></summary>
+<summary><strong>1. 会影响荣誉模式或成就解锁吗？</strong></summary>
 
-**不会。** 工具仅以只读方式读取 `.lsv` 存档文件，不写入存档也不改动游戏文件或内存，不会影响原版纯净存档的成就解锁资格。
-
-</details>
-
-<details>
-<summary><strong>2. 已经喂给盖尔、卖掉或刻意跳过的装备怎么处理？</strong></summary>
-
-可以在对应装备卡片右下角勾选 **「手动标记已拿」**，后续在未获取列表与配装选装中会自动记住状态。使用 Windows 本地版时，手动标记与配装记录会额外保存到本地配置文件，清除浏览器缓存也不会丢失。
+**不会。** 工具只读取 `.lsv` 存档，不会改游戏文件和原存档，也不会给存档打 Mod 标记。
 
 </details>
 
 <details>
-<summary><strong>3. 网页版首次拖入存档加载较慢或超时怎么办？</strong></summary>
+<summary><strong>2. 已经喂给盖尔、卖掉或打算跳过的装备怎么标？</strong></summary>
 
-网页端首次解析 `.lsv` 需要下载约 10 MB 的本地解析组件（仅首次打开需要）。如果网络环境访问 GitHub 较慢，可切换网络后重试，或直接使用 **CNB 国内镜像** 下载 Windows 本地版本。
-
-</details>
-
-<details>
-<summary><strong>4. 装了扩编多人 Mod（超过 4 人）、联机或非原版装备 Mod 能正常使用吗？</strong></summary>
-
-**可以。** 配装页支持展开超 4 人队伍查看加点与穿戴情况；遇到非原版装备时会标为 Mod 装备而不报错中断；联机存档也能区分各玩家自建角色名字与营地内多口旅人箱。
+点装备卡片右下角的 **「手动标记已拿」**，后续在未获取列表和配装选装里就会自动跳过。Windows 本地版会把勾选和配装存在本地配置文件里，清浏览器缓存也不会丢。
 
 </details>
 
 <details>
-<summary><strong>5. 手头没有存档文件，只想查装备、看地图或排配装能用吗？</strong></summary>
+<summary><strong>3. 网页版第一次导档加载慢或超时怎么办？</strong></summary>
 
-**可以。** 网页打开后内置了一份示例存档数据，也可以在顶部栏随时切换为「空白图鉴规划模式」，直接在电脑或手机浏览器中查装备、看地图标点和配装。
+网页端首次读档会下载一次约 10 MB 的本地解析组件（之后走缓存）。访问 GitHub 慢的话可以换网络重试，或者直接去 **CNB 国内镜像** 下 Windows 本地版。
+
+</details>
+
+<details>
+<summary><strong>4. 装了多人扩编 Mod、联机档或自定义装备 Mod 能用吗？</strong></summary>
+
+**可以。** 配装页支持展开超 4 人队伍，非原版装备会标为 Mod 装备，联机档也能自动区分不同玩家和营地多口旅人箱。
+
+</details>
+
+<details>
+<summary><strong>5. 手头没存档，只想查装备、看地图或排配装可以吗？</strong></summary>
+
+**可以。** 打开网页默认带了一份示例荣誉档，也可以切到「空白图鉴规划模式」当普通图鉴和配装器用。
 
 </details>
 
 ---
+
+## 🤝 贡献者与致谢
+
+感谢每一位提交修复、补充数据与参与体验测评的贡献者，欢迎继续提 Issue 或 PR：
+
+<table>
+  <tr>
+    <td align="center" width="240" valign="top">
+      <a href="https://github.com/dev-null-sec">
+        <img src="https://avatars.githubusercontent.com/u/62527393?v=4&s=144" width="76" height="76" alt="dev-null-sec" /><br />
+        <sub><b>@dev-null-sec</b></sub>
+      </a><br />
+      <sub>项目作者与主维护</sub><br />
+      <sub>架构设计 · 解析器 · 数据与双语维护</sub>
+    </td>
+    <td align="center" width="240" valign="top">
+      <a href="https://github.com/luo-5">
+        <img src="https://avatars.githubusercontent.com/u/174707270?v=4&s=144" width="76" height="76" alt="luo-5" /><br />
+        <sub><b>@luo-5</b></sub>
+      </a><br />
+      <sub>核心贡献者</sub><br />
+      <sub>安全加固 · 存档/BD 审计修复 · 体验测评 (<a href="https://github.com/dev-null-sec/bg3-save-workbench/pull/15">#15</a> <a href="https://github.com/dev-null-sec/bg3-save-workbench/pull/16">#16</a> <a href="https://github.com/dev-null-sec/bg3-save-workbench/issues/17">#17</a>)</sub>
+    </td>
+    <td align="center" width="240" valign="top">
+      <a href="https://github.com/attack-delete">
+        <img src="https://avatars.githubusercontent.com/u/225828020?v=4&s=144" width="76" height="76" alt="attack-delete" /><br />
+        <sub><b>@attack-delete</b></sub>
+      </a><br />
+      <sub>代码与数据贡献者</sub><br />
+      <sub>双手武器 · 双语地图定位与重名消歧 (<a href="https://github.com/dev-null-sec/bg3-save-workbench/pull/13">#13</a>)</sub>
+    </td>
+  </tr>
+</table>
+
+- 存档解包基于开源项目 **[Norbyte/lslib](https://github.com/Norbyte/lslib)**；装备词条、游戏机制与任务条件对照自解包数据与 **[bg3.wiki](https://bg3.wiki/)**。
+- 全三幕装备流派分类与收集核对部分参考了社区作者 **Gatorix（贴吧 / B站）** 整理的《博德之门3 全装备收集图鉴》（仅作核对参考，未附带或分发原表文件）。
+- 本项目使用 **[MIT License](LICENSE)** 开源协议，允许转载与二次开发，请保留原作者署名与协议声明。
 
 <details>
 <summary>📁 项目目录结构（开发与贡献参考）</summary>
@@ -218,9 +258,3 @@ bg3-save-workbench/
 ```
 
 </details>
-
-## 🙏 致谢与协议
-
-- 存档解包基于开源项目 **[Norbyte/lslib](https://github.com/Norbyte/lslib)**；装备词条、游戏机制与任务条件对照自解包数据与 **[bg3.wiki](https://bg3.wiki/)**。
-- 全三幕装备流派分类与收集核对部分参考了社区作者 **Gatorix（贴吧 / B站）** 整理的《博德之门3 全装备收集图鉴》（仅作核对参考，未附带或分发原表文件）。
-- 本项目使用 **[MIT License](LICENSE)** 开源协议。
