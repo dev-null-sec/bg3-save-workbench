@@ -443,7 +443,7 @@
 
     <!-- Primary Tab Panes -->
     <n-tabs v-model:value="activeTab" type="line" size="large" class="wb-tabs-headless" style="margin-bottom: 14px;">
-      <n-tab-pane name="overview" :tab="t('tabOverview', '存档总览')">
+      <n-tab-pane key="overview" name="overview" :tab="t('tabOverview', '存档总览')">
         <template #tab>
           <n-space align="center" :size="6"><l-icon name="Compass" :size="15" /><span>{{ t('tabOverview', '存档总览') }}</span></n-space>
         </template>
@@ -730,7 +730,7 @@
       </n-tab-pane>
 
       <!-- Tab 2: Universal Catalog -->
-      <n-tab-pane name="catalog" :tab="t('tabCatalog', '装备与商人图鉴')">
+      <n-tab-pane key="catalog" name="catalog" :tab="t('tabCatalog', '装备与商人图鉴')">
         <template #tab>
           <n-space align="center" :size="6"><l-icon name="Sword" :size="15" /><span>{{ t('tabCatalog', '装备与商人图鉴') }}</span></n-space>
         </template>
@@ -1106,7 +1106,7 @@
       </n-tab-pane>
 
       <!-- Tab: Interactive BG3 World Map -->
-      <n-tab-pane name="worldmap" :tab="t('tabMap', '互动地图')">
+      <n-tab-pane key="worldmap" name="worldmap" display-directive="show:lazy" :tab="t('tabMap', '互动地图')">
         <template #tab>
           <n-space align="center" :size="6">
             <l-icon name="Map" :size="15" />
@@ -1122,6 +1122,7 @@
             :focus-request="tabMapFocus"
             :is-mobile="isMobile"
             :max-act-num="spoilerSafeMode ? spoilerCapAct : 99"
+            @focus-consumed="tabMapFocus = null"
             @toggle-manual="(ev) => setManualCheck(ev.key, ev.val)"
             @jump-item="(nm) => openItemDetail(nm)"
             @jump-materials="() => jumpToMilestones('materials')"
@@ -1131,7 +1132,7 @@
       </n-tab-pane>
 
       <!-- Tab 3: Smart Quest Assistant -->
-      <n-tab-pane name="quests" :tab="t('tabQuests', '任务进度')">
+      <n-tab-pane key="quests" name="quests" :tab="t('tabQuests', '任务进度')">
         <template #tab>
           <n-space align="center" :size="6">
             <l-icon name="ScrollText" :size="15" />
@@ -1262,7 +1263,7 @@
         <template v-else-if="currentSave || questFilter === 'all'">
           <n-alert v-if="questFilter === 'active' && missedSideQuests.length > 0" type="warning" size="small" style="margin-bottom:10px;" :show-icon="false">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
-              <span v-html="t('questBannerMissed', '🔍 检测到你在「{act}」还有 <strong>{n}</strong> 条高价值支线尚未触发（含关键装备或永久增益）。', { act: LAct(currentSaveActLabel), n: missedSideQuests.length })"></span>
+              <span v-html="t('questBannerMissed', '🔍 检测到你在「{act}」还有 <strong>{n}</strong> 条高价值支线尚未触发（含关键装备或永久增益）。', { act: escHtml(LAct(currentSaveActLabel)), n: escHtml(missedSideQuests.length) })"></span>
               <n-button size="tiny" type="warning" secondary @click="questFilter = 'missed'">{{ t('questBannerMissedBtn', '查看待触发支线清单 →') }}</n-button>
             </div>
           </n-alert>
@@ -1371,7 +1372,7 @@
       </n-tab-pane>
 
       <!-- Tab 4: Permanent Bonuses & Honour Boss Tips -->
-      <n-tab-pane name="milestones" :tab="t('tabMilestones', '永久增益 & 避坑')">
+      <n-tab-pane key="milestones" name="milestones" :tab="t('tabMilestones', '永久增益 & 避坑')">
         <template #tab>
           <n-space align="center" :size="6"><l-icon name="Sparkles" :size="15" /><span>{{ t('tabMilestones', '永久增益 & 避坑') }}</span></n-space>
         </template>
@@ -2030,7 +2031,7 @@
         </template>
       </n-tab-pane>
       <!-- Tab 5: Backpack & Camp Storage Overview (+ Collapsible Save Diff) -->
-      <n-tab-pane name="inventory" :tab="t('tabInventory', '装备与旅人箱汇总')">
+      <n-tab-pane key="inventory" name="inventory" :tab="t('tabInventory', '装备与旅人箱汇总')">
         <template #tab>
           <n-space align="center" :size="6"><l-icon name="Backpack" :size="15" /><span>{{ t('tabInventory', '装备与旅人箱汇总') }}</span></n-space>
         </template>
@@ -2192,7 +2193,7 @@
       </n-tab-pane>
 
       <!-- Tab 6: Smart 4-Player BD Planner & Conflict Resolver -->
-      <n-tab-pane name="loadout" :tab="t('tabLoadout', '智能 BD 规划')">
+      <n-tab-pane key="loadout" name="loadout" :tab="t('tabLoadout', '智能 BD 规划')">
         <template #tab>
           <n-space align="center" :size="6">
             <l-icon name="Users" :size="15" />
@@ -2748,7 +2749,7 @@
       </n-tab-pane>
 
       <!-- Tab: Companion Approval, Romance & Long Rest Queue Diagnostics -->
-      <n-tab-pane name="story" :tab="t('tabStory', '剧情与好感')">
+      <n-tab-pane key="story" name="story" :tab="t('tabStory', '剧情与好感')">
         <template #tab>
           <n-space align="center" :size="6">
             <l-icon name="HeartPulse" :size="15" />
@@ -2950,7 +2951,7 @@
                       {{ c.visibleNextThreshold.reached ? t('storyCompSpoilerReached', '✓ 已达到当前阶段关键好感门槛') : t('storyCompSpoilerNeed', '🎯 距离当前阶段下一个好感门槛还差 {pts} 分（需 ≥ {min}）', { pts: c.visibleNextThreshold.pointsNeeded, min: c.visibleNextThreshold.min }) }}
                     </template>
                     <template v-else-if="!c.visibleNextThreshold.reached">
-                      <span v-html="t('storyCompNextTarget', '🎯 下个节点：<b>{label}</b>（需好感 ≥ {min}）', { label: LCompThresh(c, c.visibleNextThreshold).label, min: c.visibleNextThreshold.min })"></span>
+                      <span v-html="t('storyCompNextTarget', '🎯 下个节点：<b>{label}</b>（需好感 ≥ {min}）', { label: escHtml(LCompThresh(c, c.visibleNextThreshold).label), min: escHtml(c.visibleNextThreshold.min) })"></span>
                     </template>
                     <template v-else>
                       ✓ {{ LCompThresh(c, c.visibleNextThreshold).label }} ({{ LCompThresh(c, c.visibleNextThreshold).note }})
@@ -3113,7 +3114,7 @@
       </n-tab-pane>
 
       <!-- Tab: Achievements Missable Tracker -->
-      <n-tab-pane name="achievements" :tab="t('tabAchievements', '成就防漏')">
+      <n-tab-pane key="achievements" name="achievements" :tab="t('tabAchievements', '成就防漏')">
         <template #tab>
           <n-space align="center" :size="6">
             <l-icon name="Trophy" :size="15" />
@@ -5364,14 +5365,14 @@
       </div>
 
       <!-- Zoom Controls -->
-      <div class="bg3-map-zoom-ctrl" @pointerdown.stop @touchstart.stop>
+      <div class="bg3-map-zoom-ctrl" @pointerdown.stop @touchstart.stop @click.stop>
         <button type="button" class="bg3-map-zbtn" :title="t('mapZoomIn', '放大')" @click="zoomBy(1.3)">+</button>
         <button type="button" class="bg3-map-zbtn" :title="t('mapZoomOut', '缩小')" @click="zoomBy(1 / 1.3)">−</button>
         <button type="button" class="bg3-map-zbtn" :title="t('mapFit', '适应窗口')" style="font-size:12px;" @click="fitMap">⛶</button>
       </div>
 
       <!-- Floating Detail Card (KCD2 Gamersky style) -->
-      <div v-if="selectedCluster" class="bg3-map-popover" @pointerdown.stop @touchstart.stop @touchmove.stop @wheel.stop>
+      <div v-if="selectedCluster" class="bg3-map-popover" @pointerdown.stop @touchstart.stop @touchmove.stop @wheel.stop @click.stop>
         <div class="bg3-map-pop-hd">
           <div style="min-width:0;">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -5496,11 +5497,13 @@
   const isLightTheme = ref((() => {
     try { return localStorage.getItem(LS_THEME_KEY) === "light"; } catch { return false; }
   })());
-  function syncThemeDom(light) {
+  function syncThemeDom(light, persist = true) {
     document.documentElement.classList.toggle("theme-light", !!light);
-    try { localStorage.setItem(LS_THEME_KEY, light ? "light" : "dark"); } catch {}
+    if (persist) {
+      try { localStorage.setItem(LS_THEME_KEY, light ? "light" : "dark"); } catch {}
+    }
   }
-  syncThemeDom(isLightTheme.value);
+  syncThemeDom(isLightTheme.value, false);
   function toggleTheme() {
     document.documentElement.classList.add("theme-switching");
     isLightTheme.value = !isLightTheme.value;
@@ -5530,12 +5533,14 @@
     }
   })();
   const lang = ref(initialLang);
-  function syncLangDom(l) {
+  function syncLangDom(l, persist = true) {
     document.documentElement.lang = l === "en" ? "en" : "zh-CN";
     document.title = l === "en" ? "BG3 Save Companion" : "《博德之门3》读档查漏助手";
-    try { localStorage.setItem(LS_LANG_KEY, l); } catch {}
+    if (persist) {
+      try { localStorage.setItem(LS_LANG_KEY, l); } catch {}
+    }
   }
-  syncLangDom(lang.value);
+  syncLangDom(lang.value, false);
   function setLang(nextLang) {
     const normalized = nextLang === "en" ? "en" : "zh";
     if (lang.value === normalized) return;
@@ -5654,20 +5659,6 @@
     }
     if (isEn()) return it.en || it.name || it.zh || it.id || "";
     return it.zh || it.name || it.en || it.id || "";
-  }
-  function LItemMeta(it) {
-    if (!it) return { effect: "", desc: "", source: "", tierNote: "", alsoInSource: "" };
-    if (!isEn()) return it;
-    const tr = I18N_EN.items && I18N_EN.items[it.id];
-    if (!tr) return it;
-    return {
-      ...it,
-      effect: tr.effect || it.effect || "",
-      desc: tr.desc || it.desc || "",
-      source: tr.source || it.source || "",
-      tierNote: tr.tierNote || it.tierNote || "",
-      alsoInSource: tr.alsoInSource || ""
-    };
   }
   function LSpell(sp) {
     if (!sp || !isEn()) return sp;
@@ -6043,7 +6034,7 @@
       isMobile: { type: Boolean, default: false },
       maxActNum: { type: Number, default: 99 }
     },
-    emits: ["toggle-manual", "jump-item", "jump-materials", "copy-coord"],
+    emits: ["toggle-manual", "jump-item", "jump-materials", "copy-coord", "focus-consumed"],
     setup(props, { emit }) {
       const stageRef = ref(null);
       const sidebarCollapsed = ref(!!props.isMobile);
@@ -6096,7 +6087,7 @@
           const first = actFilteredMaps.value.find(m => m.primary) || actFilteredMaps.value[0] || list[0];
           if (first) switchMap(first.id);
         }
-      });
+      }, { immediate: true });
       const activeMap = computed(() => {
         const list = props.maps || [];
         return list.find(m => m.id === activeMapId.value) || list[0] || null;
@@ -6137,11 +6128,13 @@
 
       const catCounts = computed(() => {
         const counts = { weapon: 0, armor: 0, accessory: 0, iron: 0, mithral: 0, mould: 0, tadpole: 0 };
+        const kw = kwFilter.value.trim().toLowerCase();
         currentMapPinsRaw.value.forEach(p => {
           const done = !!(p.owned || p.manualDone);
           if (statusMode.value === "TODO" && done) return;
           if (statusMode.value === "DONE" && !done) return;
           if (onlyCore.value && p.kind === "item" && !p.isCore) return;
+          if (kw && !String(p._search || "").toLowerCase().includes(kw)) return;
           counts[p.catKey] = (counts[p.catKey] || 0) + 1;
         });
         return counts;
@@ -6465,6 +6458,10 @@
         }
 
         if (!dragState || dragState.pointerId !== e.pointerId) return;
+        if (e.pointerType !== "touch" && e.buttons === 0) {
+          onPointerUp(e);
+          return;
+        }
         const dx = e.clientX - dragState.sx;
         const dy = e.clientY - dragState.sy;
         if (!dragState.moved) {
@@ -6628,7 +6625,10 @@
       }
 
       watch(() => props.focusRequest, (req) => {
-        if (req) applyFocusRequest(req);
+        if (req) {
+          applyFocusRequest(req);
+          emit("focus-consumed");
+        }
       }, { immediate: true });
 
       onMounted(() => {
@@ -6859,11 +6859,12 @@
       function getActNumFromStr(actStr) {
         const s = String(actStr || "").trim();
         if (!s) return 1;
-        if (s.includes("序章") || s === "0") return 0;
+        const low = s.toLowerCase();
+        if (s.includes("第三幕") || s.includes("终章") || s.includes("终战") || s === "3" || /\bact\s*3\b/i.test(s) || /\bfinale\b/i.test(s)) return 3;
+        if (s.includes("第二幕") || s === "2" || /\bact\s*2\b/i.test(s)) return 2;
         if (s.includes("1.5")) return 1.5;
-        if (s.includes("第一幕") || s === "1" || s === "Act 1") return 1;
-        if (s.includes("第二幕") || s === "2" || s === "Act 2") return 2;
-        if (s.includes("第三幕") || s.includes("终章") || s.includes("终战") || s === "3" || s === "Act 3" || s === "Finale") return 3;
+        if (s.includes("第一幕") || s === "1" || /\bact\s*1\b/i.test(s)) return 1;
+        if (s.includes("序章") || s === "0" || low.includes("prologue")) return 0;
         return 1;
       }
 
@@ -7209,7 +7210,7 @@
         updateState.progressTotalBytes = 0;
         updateState.modalOpen = true;
         try {
-          const r = await fetch("/api/update/apply?stream=1", { method: "POST" });
+          const r = await fetch("/api/update/apply?stream=1", { method: "POST", headers: { "Content-Type": "application/json" } });
           let finalResult = null;
           if (r.body && typeof r.body.getReader === "function") {
             const reader = r.body.getReader();
@@ -7484,7 +7485,12 @@
         activeJumpBanner.value = null;
         replaceCurrentNavState();
       }
+      let goBackFallbackTimer = null;
       function onPopState(ev) {
+        if (goBackFallbackTimer) {
+          clearTimeout(goBackFallbackTimer);
+          goBackFallbackTimer = null;
+        }
         const st = ev && ev.state;
         if (!st || typeof st.wbSeq !== "number" || !st.snap) return;
         const targetSeq = st.wbSeq;
@@ -7506,11 +7512,16 @@
       }
       function goBackNav() {
         if (navBackStack.value.length === 0) return;
+        if (goBackFallbackTimer) {
+          clearTimeout(goBackFallbackTimer);
+          goBackFallbackTimer = null;
+        }
         const target = navBackStack.value[navBackStack.value.length - 1];
         const prevSeq = currentNavSeq;
         if (window.history && window.history.state && window.history.state.wbSeq === currentNavSeq && currentNavSeq > 0) {
           window.history.back();
-          setTimeout(() => {
+          goBackFallbackTimer = setTimeout(() => {
+            goBackFallbackTimer = null;
             if (currentNavSeq === prevSeq && navBackStack.value.length > 0) {
               const popped = navBackStack.value[navBackStack.value.length - 1];
               navBackStack.value = navBackStack.value.slice(0, -1);
@@ -7919,7 +7930,7 @@
             if (hasLS) return;
           }
           Object.keys(target).forEach(k => delete target[k]);
-          Object.entries(incoming).forEach(([k, v]) => { if (v) target[k] = v; });
+          Object.entries(incoming).forEach(([k, v]) => { if (v !== undefined && v !== null) target[k] = v; });
           try { localStorage.setItem(lsKey, JSON.stringify({ ...target })); } catch {}
           touched = true;
         };
@@ -7939,12 +7950,13 @@
                 bdTouched = true;
               }
             }
-        if (Array.isArray(src.loadoutParty) && src.loadoutParty.length >= 4) {
+        if (Array.isArray(src.loadoutParty) && src.loadoutParty.length >= 1) {
           let hasLS = false;
           try { hasLS = localStorage.getItem(LS_LOADOUT_KEY) !== null; } catch {}
           if (!mergeMissing || !hasLS) {
-            ensureLoadoutSize(src.loadoutParty.length, playableParty.value);
-            for (let i = 0; i < src.loadoutParty.length; i++) {
+            const clampedLen = Math.min(src.loadoutParty.length, 8);
+            ensureLoadoutSize(clampedLen, playableParty.value);
+            for (let i = 0; i < clampedLen; i++) {
               const m = src.loadoutParty[i];
               if (!m || typeof m !== "object") continue;
               loadoutParty[i].name = String(m.name || loadoutParty[i].name);
@@ -8092,6 +8104,9 @@
           } catch (err) {
             message.error(t("toastBackupErr", "导入备份失败: " + (err && err.message ? err.message : String(err)), { err: err && err.message ? err.message : String(err) }));
           }
+        };
+        r.onerror = () => {
+          message.error(t("toastBackupErr", "导入备份失败: 读取文件失败", { err: "File read error" }));
         };
         r.readAsText(f);
         e.target.value = "";
@@ -9461,6 +9476,9 @@
             message.error(t("toastJsonInvalid", "JSON 格式无效: " + err.message, { err: err.message }));
           }
         };
+        r.onerror = () => {
+          message.error(t("toastJsonInvalid", "JSON 格式无效: 读取文件失败", { err: "File read error" }));
+        };
         r.readAsText(f);
         e.target.value = "";
       }
@@ -9947,6 +9965,8 @@
       async function loadSave(lsvPath, force = false, opts = {}) {
         if (!lsvPath) return;
         const reqSeq = ++saveLoadSeq;
+        wasmLoading.value = false;
+        wasmProgressText.value = "";
         const silent = !!(opts && opts.silent);
         if (!silent) {
           if (force) forceLoading.value = true;
@@ -9954,9 +9974,10 @@
         }
         try {
           const res = await fetch(`/api/parse?path=${encodeURIComponent(lsvPath)}&force=${force ? "1" : "0"}`);
-          const j = await res.json();
+          let j = null;
+          try { j = await res.json(); } catch {}
           if (reqSeq !== saveLoadSeq) return;
-          if (!j.ok) throw new Error(j.error || t("errParseFailed", "解析失败"));
+          if (!res.ok || !j || !j.ok) throw new Error((j && j.error) || `HTTP ${res.status}`);
           isDiagReplay.value = false;
           isLocalBrowserSave.value = false;
           diagReplayMeta.value = null;
@@ -9975,7 +9996,7 @@
           const msg = err && err.message ? err.message : String(err);
           if (isMissingDotnetError(msg)) {
             try {
-              const wRes = await fetchAndParseLiveSaveViaWasm(lsvPath, { showLoading: !silent });
+              const wRes = await fetchAndParseLiveSaveViaWasm(lsvPath, { showLoading: !silent, reqSeq });
               if (reqSeq !== saveLoadSeq) return;
               isDiagReplay.value = false;
               isLocalBrowserSave.value = false;
@@ -10027,6 +10048,8 @@
         ++saveLoadSeq;
         loadingSave.value = false;
         forceLoading.value = false;
+        wasmLoading.value = false;
+        wasmProgressText.value = "";
         isLive.value = false;
         isDiagReplay.value = false;
         diagReplayMeta.value = null;
@@ -10067,6 +10090,8 @@
           ++saveLoadSeq;
           loadingSave.value = false;
           forceLoading.value = false;
+          wasmLoading.value = false;
+          wasmProgressText.value = "";
           currentSave.value = null;
           thumbUrl.value = "";
           isDiagReplay.value = false;
@@ -10113,14 +10138,24 @@
         return 28000;
       }
 
-      function abortHungWasmInit(elapsedMs) {
+      function terminateWasmWorker(errObj) {
         clearWasmInitTimer();
-        const phase = wasmCurrentPhase.value || "init_runtime";
         if (wasmWorker) {
           try { wasmWorker.terminate(); } catch {}
           wasmWorker = null;
         }
         wasmRuntimeReady = false;
+        const pending = Array.from(wasmPendingJobs.values());
+        wasmPendingJobs.clear();
+        const err = errObj instanceof Error ? errObj : new Error(String(errObj || t("errWasmWorkerCrashed", "浏览器解析引擎加载失败")));
+        for (const job of pending) {
+          if (job.parseTimer) { clearTimeout(job.parseTimer); job.parseTimer = null; }
+          job.reject(err);
+        }
+      }
+
+      function abortHungWasmInit(elapsedMs) {
+        const phase = wasmCurrentPhase.value || "init_runtime";
         const sec = Math.max(1, Math.round(elapsedMs / 1000));
         wasmTimeoutNotice.active = true;
         wasmTimeoutNotice.phase = phase;
@@ -10128,9 +10163,7 @@
         wasmTimeoutNotice.errorDetail = `timeout:${phase}:${sec}s`;
         const err = new Error(t("wasmTimeoutShortErr", "下载 GitHub 解析引擎超时（{sec} 秒），请检查网络代理、换用 Chrome/Edge 或改用本地压缩包。", { sec }));
         err.isWasmTimeout = true;
-        const pending = Array.from(wasmPendingJobs.values());
-        wasmPendingJobs.clear();
-        for (const job of pending) job.reject(err);
+        terminateWasmWorker(err);
       }
 
       function ensureWasmWorker() {
@@ -10139,9 +10172,11 @@
           throw new Error(t("errWasmFileProtocol", "浏览器禁止直接在本地 file:// 下加载后台解析引擎，请使用 GitHub Pages 在线版，或通过本地 HTTP 服务打开本页。"));
         }
         const workerUrl = "wasm/worker.js?v=" + encodeURIComponent(localVersion.value || APP_FALLBACK_VERSION);
-        wasmWorker = new Worker(workerUrl, { type: "module" });
+        const w = new Worker(workerUrl, { type: "module" });
+        wasmWorker = w;
         wasmRuntimeReady = false;
-        wasmWorker.onmessage = (e) => {
+        w.onmessage = (e) => {
+          if (e.target !== wasmWorker) return;
           const d = e.data || {};
           if (d.type === "progress") {
             wasmCurrentPhase.value = d.phase || wasmCurrentPhase.value;
@@ -10165,40 +10200,39 @@
             return;
           }
           if (d.type === "warmup_error") {
-            wasmRuntimeReady = false;
-            clearWasmInitTimer();
-            if (wasmWorker) {
-              try { wasmWorker.terminate(); } catch {}
-              wasmWorker = null;
-            }
+            terminateWasmWorker(d.error || t("errWasmWorkerCrashed", "浏览器解析引擎加载失败"));
             return;
           }
           if (d.type === "result" && d.id != null) {
             if (d.ok) wasmRuntimeReady = true;
             clearWasmInitTimer();
-            if (!d.ok && !wasmRuntimeReady && wasmWorker) {
-              try { wasmWorker.terminate(); } catch {}
-              wasmWorker = null;
-            }
             const job = wasmPendingJobs.get(d.id);
             if (job) {
               wasmPendingJobs.delete(d.id);
+              if (job.parseTimer) { clearTimeout(job.parseTimer); job.parseTimer = null; }
               job.resolve(d);
+            }
+            if (!d.ok && !wasmRuntimeReady && wasmWorker === w) {
+              terminateWasmWorker(d.error || t("errWasmWorkerCrashed", "浏览器解析引擎加载失败"));
             }
           }
         };
-        wasmWorker.onerror = (err) => {
+        w.onerror = (err) => {
+          if (err && err.target && err.target !== wasmWorker) return;
           clearWasmInitTimer();
           wasmRuntimeReady = false;
           console.error("[WASM Worker Error]", err);
           const pending = Array.from(wasmPendingJobs.values());
           wasmPendingJobs.clear();
-          if (wasmWorker) {
-            try { wasmWorker.terminate(); } catch {}
+          if (wasmWorker === w) {
+            try { w.terminate(); } catch {}
+            wasmWorker = null;
           }
-          wasmWorker = null;
           const finishErr = (msg) => {
-            for (const job of pending) job.reject(new Error(msg));
+            for (const job of pending) {
+              if (job.parseTimer) { clearTimeout(job.parseTimer); job.parseTimer = null; }
+              job.reject(new Error(msg));
+            }
           };
           if (err && err.message) {
             finishErr(err.message);
@@ -10218,7 +10252,7 @@
               finishErr(t("errWasmWorkerCrashed", "浏览器解析引擎加载失败"));
             });
         };
-        return wasmWorker;
+        return w;
       }
 
       async function runWasmParseBuffer(buf, fname, lastModifiedMs = 0) {
@@ -10233,7 +10267,12 @@
           }, limitMs);
         }
         const res = await new Promise((resolve, reject) => {
-          wasmPendingJobs.set(id, { resolve, reject });
+          const parseTimer = setTimeout(() => {
+            if (wasmPendingJobs.has(id)) {
+              terminateWasmWorker(t("errWasmParseTimeout", "浏览器解析存档超时（90 秒），存档可能过大或已损坏"));
+            }
+          }, 90000);
+          wasmPendingJobs.set(id, { resolve, reject, parseTimer });
           try {
             worker.postMessage({
               type: "parse",
@@ -10244,6 +10283,7 @@
               ver: localVersion.value || APP_FALLBACK_VERSION
             }, [buf]);
           } catch (postErr) {
+            clearTimeout(parseTimer);
             wasmPendingJobs.delete(id);
             if (wasmPendingJobs.size === 0) clearWasmInitTimer();
             reject(postErr);
@@ -10267,6 +10307,7 @@
 
       async function fetchAndParseLiveSaveViaWasm(lsvPath, opts = {}) {
         const showLoading = !(opts && opts.showLoading === false);
+        const reqSeq = (opts && typeof opts.reqSeq === "number") ? opts.reqSeq : saveLoadSeq;
         const fname = String(lsvPath || "").split(/[\\/]/).pop() || "save.lsv";
         lastWasmRetryFn = () => fetchAndParseLiveSaveViaWasm(lsvPath, opts);
         if (showLoading) {
@@ -10278,13 +10319,15 @@
           const r = await fetch(`/api/save-bytes?path=${encodeURIComponent(lsvPath)}`);
           if (!r.ok) throw new Error(`HTTP ${r.status}`);
           const buf = await r.arrayBuffer();
+          if (reqSeq !== saveLoadSeq) return { parsed: null, thumbDataUrl: "", elapsedMs: 0 };
           const res = await runWasmParseBuffer(buf, fname, Date.now());
+          if (reqSeq !== saveLoadSeq) return { parsed: null, thumbDataUrl: "", elapsedMs: 0 };
           const parsed = res.parsed;
           const thumbDataUrl = res.thumbDataUrl || "";
           localBrowserSavesMap.set(lsvPath, { parsed, thumbDataUrl });
           return { parsed, thumbDataUrl, elapsedMs: res.elapsedMs || 0 };
         } finally {
-          if (showLoading) {
+          if (showLoading && reqSeq === saveLoadSeq) {
             wasmLoading.value = false;
             wasmProgressText.value = "";
           }
@@ -10415,6 +10458,7 @@
 
       async function pollWatchOnce() {
         if (!isLive.value || isDemoMode.value || isDiagReplay.value || isLocalBrowserSave.value || loadingSave.value || forceLoading.value || wasmLoading.value || watchBusy.value) return;
+        watchBusy.value = true;
         try {
           const res = await fetch("/api/watch?withSaves=1");
           if (!res.ok) return;
@@ -10435,14 +10479,12 @@
             return;
           }
           if (autoFollowLatest.value && isFollowingLatest.value) {
-            watchBusy.value = true;
             watchSyncState.value = "syncing";
             try {
               selectedSavePath.value = j.latest.path;
               await loadSave(j.latest.path, false, { silent: true, fingerprint: j.fingerprint });
             } finally {
               watchSyncState.value = "idle";
-              watchBusy.value = false;
             }
           } else {
             watchSyncState.value = "idle";
@@ -10453,7 +10495,9 @@
               mtime: j.latest.mtime || ""
             };
           }
-        } catch {}
+        } catch {} finally {
+          watchBusy.value = false;
+        }
       }
 
       function onSelectSave(val) {
@@ -10461,6 +10505,8 @@
           const hit = localBrowserSavesMap.get(val);
           if (hit && hit.parsed) {
             ++saveLoadSeq;
+            wasmLoading.value = false;
+            wasmProgressText.value = "";
             isDiagReplay.value = false;
             diagReplayMeta.value = null;
             isDemoMode.value = false;
@@ -10487,6 +10533,8 @@
         }
         if (val === "demo://empty") {
           ++saveLoadSeq;
+          wasmLoading.value = false;
+          wasmProgressText.value = "";
           currentSave.value = null;
           thumbUrl.value = "";
           isDiagReplay.value = false;
@@ -12489,8 +12537,10 @@
               asiBonus: asi,
               halfByKey: inferred.halfByKey,
               hasHag,
+              hagStatKey: (savePm && savePm.hagHairStat) || "",
               hasAraj,
               hasMirror,
+              mirrorStatKey: (savePm && savePm.mirrorStat) || "",
               hasMirrorMinorCha,
               slotItemIds,
               elixirStr,
@@ -13060,6 +13110,9 @@
           } catch (err) {
             message.error(t("toastLoadoutInvalid", "配装 JSON 格式无效: " + err.message, { err: err.message }));
           }
+        };
+        r.onerror = () => {
+          message.error(t("toastLoadoutInvalid", "配装 JSON 格式无效: 读取文件失败", { err: "File read error" }));
         };
         r.readAsText(f);
         e.target.value = "";
@@ -14648,22 +14701,27 @@
       }
 
       // === Sanitized Diagnostic Bundle Exporter & Replay Loader ===
-      const DIAG_SENSITIVE_KEYS = new Set(["lsvPath", "saveRoot", "roots", "path", "savePath", "filePath", "fullPath", "fingerprint"]);
+      const DIAG_SENSITIVE_KEYS = new Set(["lsvpath", "saveroot", "roots", "path", "savepath", "filepath", "fullpath", "fingerprint"]);
       function sanitizeDiagString(str) {
         return String(str)
           .replace(/[A-Za-z]:\\{1,2}Users\\{1,2}[^\\/"'\r\n]+/gi, "C:\\Users\\<USER>")
           .replace(/[A-Za-z]:\/Users\/[^/"'\r\n]+/gi, "C:/Users/<USER>")
+          .replace(/\\{2}[^\\/\s"'\r\n]+\\[^\\/\s"'\r\n]+/g, "\\\\<HOST>\\<SHARE>")
           .replace(/\/Users\/[^/"'\r\n]+/g, "/Users/<USER>")
-          .replace(/\/home\/[^/"'\r\n]+/g, "/home/<USER>");
+          .replace(/\/home\/[^/"'\r\n]+/g, "/home/<USER>")
+          .replace(/\/root(?:\/[^/"'\r\n]+)?/g, "/root/<REDACTED>")
+          .replace(/\/mnt\/[a-zA-Z]\/Users\/[^/"'\r\n]+/g, "/mnt/<DRIVE>/Users/<USER>")
+          .replace(/\/Volumes\/[^/"'\r\n]+/g, "/Volumes/<VOL>");
       }
       function sanitizeDiagValue(val, depth = 0) {
-        if (depth > 8 || val === null || val === undefined) return val;
+        if (val === null || val === undefined) return val;
         if (typeof val === "string") return sanitizeDiagString(val);
         if (typeof val !== "object") return val;
+        if (depth > 8) return "[Truncated]";
         if (Array.isArray(val)) return val.map(v => sanitizeDiagValue(v, depth + 1));
         const out = {};
         for (const [k, v] of Object.entries(val)) {
-          if (DIAG_SENSITIVE_KEYS.has(k)) continue;
+          if (DIAG_SENSITIVE_KEYS.has(String(k).toLowerCase())) continue;
           out[k] = sanitizeDiagValue(v, depth + 1);
         }
         return out;
@@ -14758,6 +14816,9 @@
         const file = e.target && e.target.files && e.target.files[0];
         if (!file) return;
         try {
+          if (typeof file.size === "number" && file.size > 32 * 1024 * 1024) {
+            throw new Error(t("errDiagTooLarge", "诊断包文件过大（上限 32 MB）"));
+          }
           const text = await file.text();
           const parsed = JSON.parse(text);
           if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) || !parsed.diagSchema || !("save" in parsed)) {
@@ -14770,10 +14831,15 @@
             ["party", "quests", "ownedItems", "permaBonuses", "waypoints"].forEach(k => {
               if (Array.isArray(parsed.save[k])) parsed.save[k] = parsed.save[k].filter(x => x !== null && x !== undefined);
             });
+            if (parsed.save.storyRomance && Array.isArray(parsed.save.storyRomance.companions)) {
+              parsed.save.storyRomance.companions = parsed.save.storyRomance.companions.filter(x => x && typeof x === "object");
+            }
           }
           ++saveLoadSeq;
           loadingSave.value = false;
           forceLoading.value = false;
+          wasmLoading.value = false;
+          wasmProgressText.value = "";
           isDiagReplay.value = true;
           isDemoMode.value = false;
           isLocalBrowserSave.value = false;
@@ -14817,6 +14883,8 @@
           ++saveLoadSeq;
           loadingSave.value = false;
           forceLoading.value = false;
+          wasmLoading.value = false;
+          wasmProgressText.value = "";
           currentSave.value = null;
           thumbUrl.value = "";
         }
@@ -15133,8 +15201,9 @@
               const inParty = party.some(p => p && (p.origin === "Karlach" || p.name === "卡菈克" || p.nameEn === "Karlach"));
               const inCamp = camp.some(c => c === "卡菈克" || /^karlach$/i.test(String(c || ""))) || campEn.some(c => /^karlach$/i.test(String(c || "")));
               const ironCnt = (s.keyMaterials && Number(s.keyMaterials.infernalIronOwned)) || 0;
-              const q1 = saveQuestMap.value.get("ORI_COM_Karlach_SUB_ForgingOfTheHeart") || saveQuestMap.value.get("ORI_Avatar_Karlach_SUB_ForgingOfTheHeart");
-              const steps = getQuestStepSet(q1);
+              const qCom = saveQuestMap.value.get("ORI_COM_Karlach_SUB_ForgingOfTheHeart");
+              const qAv = saveQuestMap.value.get("ORI_Avatar_Karlach_SUB_ForgingOfTheHeart");
+              const steps = new Set([...getQuestStepSet(qCom), ...getQuestStepSet(qAv)]);
               if (steps.has("DammonPermadefeated") || steps.has("ForgingOfTheHeart_KarlachPermanentlyDies")) {
                 state = "fail"; tagType = "error"; statusText = t("auditHotFail", "⚠ 戴摩或卡菈克已亡");
                 detailLines.push(t("auditHotFailSub", "任务日志检测到戴摩或卡菈克永久死亡，恋爱线已断！"));
@@ -15256,13 +15325,13 @@
               || (Array.isArray(pm.permaStatuses) && pm.permaStatuses.some(st => String(st).includes("塞尔死灵之语")))
             );
             const hasAct3Status = partyList.some(pm =>
-              (Array.isArray(pm.rawStatuses) && pm.rawStatuses.some(st => /THARCHIATE|DANSE_MACABRE/i.test(st)))
-              || (Array.isArray(pm.permaStatuses) && pm.permaStatuses.some(st => /萨奇亚特|死亡之舞/.test(String(st))))
+              (Array.isArray(pm.rawStatuses) && pm.rawStatuses.some(st => /^LOW_SORCEROUSSUNDRIES_THARCHIATEABILITY$/i.test(st) || /THARCHIATE_VIGOUR|DANSE_MACABRE/i.test(st)))
+              || (Array.isArray(pm.permaStatuses) && pm.permaStatuses.some(st => /萨奇亚特活力|死亡之舞/.test(String(st))))
             );
             const thayRuined = useSteps.includes("UseTome_Destroyed") || useSteps.includes("UseTome_TharchiateDestroyed") || useSteps.includes("UseTome_LostTome")
               || bookSteps.includes("DestroyedTome") || bookSteps.includes("TharchiateDestroyed") || bookSteps.includes("LostTome");
             const act1Done = !thayRuined && (hasThayBuff || useSteps.includes("InvestigateMissingKnowledge") || bookSteps.includes("ReachedLastPage"));
-            const act3Done = hasAct3Status || (!thayRuined && (useSteps.includes("LearnedSpell") || bookSteps.includes("FinishedTome")));
+            const act3Done = !thayRuined && (hasAct3Status || useSteps.includes("LearnedSpell") || bookSteps.includes("FinishedTome"));
             const hasEvidence = !thayRuined && (!!(Array.isArray(p.evidence) && p.evidence.length > 0) || act1Done || !!(useQ && useQ.unlocked) || !!(bookQ && bookQ.unlocked));
             if (act3Done) {
               out.acquired = true;
@@ -15912,6 +15981,9 @@
         document.removeEventListener("mouseover", handleGlobalTipMouseOver);
         document.removeEventListener("mouseout", handleGlobalTipMouseOut);
         window.removeEventListener("popstate", onPopState);
+        if (profileSaveTimer) { clearTimeout(profileSaveTimer); profileSaveTimer = null; }
+        if (goBackFallbackTimer) { clearTimeout(goBackFallbackTimer); goBackFallbackTimer = null; }
+        if (wasmWorker) terminateWasmWorker("unmounted");
       });
 
       function LItemMeta(it) {

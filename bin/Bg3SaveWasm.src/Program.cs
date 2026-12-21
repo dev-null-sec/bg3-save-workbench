@@ -37,7 +37,7 @@ public static partial class SaveWasmBridge
             {
                 ["ok"] = false,
                 ["error"] = ex.Message,
-                ["detail"] = ex.ToString(),
+                ["detail"] = ex.GetType().Name,
             }.ToString(Formatting.None);
         }
     }
@@ -99,7 +99,7 @@ public static partial class SaveWasmBridge
             {
                 ["ok"] = false,
                 ["error"] = ex.Message,
-                ["detail"] = ex.ToString(),
+                ["detail"] = ex.GetType().Name,
             }.ToString(Formatting.None);
         }
     }

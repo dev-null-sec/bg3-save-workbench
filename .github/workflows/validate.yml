@@ -80,7 +80,7 @@ jobs:
           }
 
           $demoRaw = Get-Content 'data/demo_snapshot.js' -Raw -Encoding UTF8
-          if ($demoRaw -match 'C:\\Users|AppData\\Local|Larian Studios') {
+          if ($demoRaw -match 'C:\\\\Users|C:\\Users|AppData\\\\Local|AppData\\Local|Larian Studios') {
             throw 'data/demo_snapshot.js leaks local filesystem paths'
           }
 
@@ -98,7 +98,7 @@ jobs:
             throw 'bin/parse_save.ps1 missing cached schemaVersion check'
           }
           $psSchema = [int]$Matches[1]
-          if ($psSchema -gt $csSchema) {
+          if ($psSchema -ne $csSchema) {
             throw "schemaVersion mismatch: parse_save.ps1 expects >= $psSchema while SaveAnalyzer.cs writes $csSchema"
           }
 
@@ -110,7 +110,7 @@ jobs:
             throw 'bin/server.ps1 missing schemaVersion check'
           }
           $srvSchema = [int]$Matches[1]
-          if ($srvSchema -gt $csSchema) {
+          if ($srvSchema -ne $csSchema) {
             throw "schemaVersion mismatch: server.ps1 expects >= $srvSchema while SaveAnalyzer.cs writes $csSchema"
           }
 
@@ -247,9 +247,9 @@ jobs:
           } catch { $changed = @() }
           $csChanged = @($changed | Where-Object { $_ -match '^bin/(Bg3SaveCore|Bg3SaveTool\.src|Bg3SaveWasm\.src)/.*\.cs$' })
           if ($csChanged.Count -gt 0) {
-            $binSynced = @($changed | Where-Object { $_ -in @('bin/Bg3SaveCore.dll', 'wasm/_framework/Bg3SaveCore.wasm') })
-            if ($binSynced.Count -lt 2) {
-              Write-Output "::warning::C# sources changed ($($csChanged -join ', ')) without updating both bin/Bg3SaveCore.dll and wasm/_framework/Bg3SaveCore.wasm."
+            $binSynced = @($changed | Where-Object { $_ -in @('bin/Bg3SaveCore.dll', 'bin/Bg3SaveTool.dll', 'wasm/_framework/Bg3SaveCore.wasm') })
+            if ($binSynced.Count -lt 3) {
+              Write-Output "::warning::C# sources changed ($($csChanged -join ', ')) without updating bin/Bg3SaveCore.dll, bin/Bg3SaveTool.dll, and wasm/_framework/Bg3SaveCore.wasm."
             }
           }
 

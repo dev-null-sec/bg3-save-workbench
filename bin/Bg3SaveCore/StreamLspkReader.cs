@@ -24,6 +24,7 @@ public static class StreamLspkReader
     private const int EntrySizeV18 = 272;
     private const uint MaxListBytes = 64u * 1024 * 1024;
     private const uint MaxEntryBytes = 512u * 1024 * 1024;
+    private const long MaxTotalExtractedBytes = 512L * 1024 * 1024;
 
     public static (IReadOnlyList<LspkEntry> Entries, Dictionary<string, byte[]> Files) ReadSelected(
         Stream stream,
@@ -91,6 +92,7 @@ public static class StreamLspkReader
         }
 
         var extracted = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
+        long totalExtractedBytes = 0;
         foreach (LspkEntry entry in entries)
         {
             if (!shouldExtract(entry.Name)) continue;
@@ -101,12 +103,19 @@ public static class StreamLspkReader
             if (entry.Offset > (ulong)stream.Length || entry.SizeOnDisk > (ulong)stream.Length - entry.Offset)
                 throw new InvalidDataException($"存档子文件 {entry.Name} 数据越界，存档可能未保存完整。");
 
+            long remainingBudget = MaxTotalExtractedBytes - totalExtractedBytes;
+            long expectedCost = entry.UncompressedSize > 0 ? entry.UncompressedSize : entry.SizeOnDisk;
+            if (expectedCost > remainingBudget)
+                throw new InvalidDataException($"存档累计解压大小超出安全上限 ({MaxTotalExtractedBytes} bytes)，已中止解压。");
+
             stream.Position = (long)entry.Offset;
             byte[] diskBytes = ReadExactBytes(br, (int)entry.SizeOnDisk);
             byte method = (byte)(entry.Flags & 0x0F);
             byte[] payload;
             if (method == 0)
             {
+                if (entry.UncompressedSize > 0 && entry.SizeOnDisk != entry.UncompressedSize)
+                    throw new InvalidDataException($"存档未压缩子文件 {entry.Name} 长度不一致 ({entry.SizeOnDisk}/{entry.UncompressedSize} bytes)。");
                 payload = diskBytes;
             }
             else if (entry.UncompressedSize == 0)
@@ -115,13 +124,19 @@ public static class StreamLspkReader
             }
             else if (method == (byte)CompressionFlags.MethodZlib || method == (byte)CompressionFlags.MethodZstd)
             {
-                long maxAllowed = Math.Min((long)MaxEntryBytes, (long)entry.UncompressedSize + 1024L * 1024L);
-                payload = DecompressBounded(diskBytes, method, maxAllowed, entry.Name);
+                long maxAllowed = Math.Min(remainingBudget, Math.Min((long)MaxEntryBytes, (long)entry.UncompressedSize + 1024L * 1024L));
+                payload = DecompressBounded(diskBytes, method, maxAllowed, entry.UncompressedSize, entry.Name);
             }
             else
             {
                 payload = CompressionHelpers.Decompress(diskBytes, (int)entry.UncompressedSize, (CompressionFlags)entry.Flags, false);
+                if (entry.UncompressedSize > 0 && payload.Length != entry.UncompressedSize)
+                    throw new InvalidDataException($"存档子文件 {entry.Name} 解压长度不匹配 ({payload.Length}/{entry.UncompressedSize} bytes)。");
             }
+
+            totalExtractedBytes += payload.Length;
+            if (totalExtractedBytes > MaxTotalExtractedBytes)
+                throw new InvalidDataException($"存档累计解压大小超出安全上限 ({MaxTotalExtractedBytes} bytes)，已中止解压。");
 
             extracted[entry.Name] = payload;
         }
@@ -129,7 +144,7 @@ public static class StreamLspkReader
         return (entries, extracted);
     }
 
-    private static byte[] DecompressBounded(byte[] compressed, byte method, long maxBytes, string entryName)
+    private static byte[] DecompressBounded(byte[] compressed, byte method, long maxBytes, uint expectedBytes, string entryName)
     {
         using var input = new MemoryStream(compressed, writable: false);
         using Stream decomp = method == (byte)CompressionFlags.MethodZlib
@@ -146,6 +161,8 @@ public static class StreamLspkReader
                 throw new InvalidDataException($"存档子文件 {entryName} 解压大小超出安全上限 ({maxBytes} bytes)，已中止解压。");
             output.Write(chunk, 0, read);
         }
+        if (expectedBytes > 0 && total != expectedBytes)
+            throw new InvalidDataException($"存档子文件 {entryName} 解压不完整 ({total}/{expectedBytes} bytes)，存档可能已截断损坏。");
         return output.ToArray();
     }
 

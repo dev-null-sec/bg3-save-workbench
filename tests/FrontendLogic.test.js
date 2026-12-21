@@ -769,4 +769,119 @@ test("Regression: Chinese prefix half-feats, eb_sorlock Lv5/6 multiclass, actual
   }
 });
 
+test("Regression: lock_not_active, missing abilities, saveFeats null guard, Khalid Gift even WIS, HAM/prefix+2, Duergar/HalfElf, and Hag/Mirror stat keys", () => {
+  // 1) Inactive lock (Amulet of Greater Health equipped in list but live CON still 14 < 23) must warn lock_not_active instead of counterfactual respec/ok
+  const inactiveLock = core.auditSaveMemberAgainstBd({
+    stMap: { str: 8, dex: 16, con: 14, int: 8, wis: 12, cha: 16 },
+    primaryKey: "cha",
+    featsStr: "4级警觉",
+    classHints: ["术士"],
+    buildName: "火龙术",
+    saveEquippedIds: ["MAG_ofGreaterHealth_Amulet"],
+    saveMember: {
+      level: 10,
+      classes: "术士",
+      classSplits: [{ key: "sorcerer", zh: "术士", level: 10 }],
+      baseAbilities: { str: 8, dex: 16, con: 14, int: 8, wis: 12, cha: 16 },
+      abilities: { str: 8, dex: 16, con: 14, int: 8, wis: 12, cha: 16 }
+    }
+  });
+  assert.strictEqual(inactiveLock.overall, "warn");
+  assert.ok(inactiveLock.issues.some(i => i.code === "lock_not_active" && i.key === "con"), "Expected lock_not_active on CON");
+  assert.ok(!inactiveLock.issues.some(i => i.code === "un_dumped_base" && i.key === "con"), "Must not emit counterfactual un_dumped_base when lock is not active");
+
+  // 2) Missing abilities object must NOT fabricate saveVal and mark overall=ok
+  const missingAb = core.auditSaveMemberAgainstBd({
+    stMap: { str: 8, dex: 16, con: 14, int: 8, wis: 12, cha: 16 },
+    primaryKey: "cha",
+    featsStr: "4级警觉",
+    classHints: ["术士"],
+    buildName: "火龙术",
+    saveMember: { level: 4, classes: "术士", classSplits: [null, { key: "sorcerer", zh: "术士", level: 4 }], saveFeats: [null], abilities: {} }
+  });
+  assert.strictEqual(missingAb.overall, "warn");
+  assert.ok(missingAb.issues.some(i => i.code === "missing_ability"), "Missing abilities must warn instead of fabricating ok");
+  assert.strictEqual(missingAb.cells[0].saveVal, null, "Missing ability cell saveVal must be null");
+
+  // 3) Khalid's Gift (+1 WIS) evening out base 15 -> 16 must NOT raise odd_waste saying 16 is odd
+  const khalid = core.auditSaveMemberAgainstBd({
+    stMap: { str: 8, dex: 14, con: 14, int: 8, wis: 15, cha: 16 },
+    primaryKey: "cha",
+    featsStr: "4级警觉",
+    classHints: ["术士"],
+    buildName: "火龙术",
+    saveEquippedIds: ["SCE_KhalidsGift"],
+    saveMember: {
+      level: 10,
+      classes: "术士",
+      classSplits: [{ key: "sorcerer", zh: "术士", level: 10 }],
+      baseAbilities: { str: 8, dex: 14, con: 14, int: 8, wis: 15, cha: 16 },
+      abilities: { str: 8, dex: 14, con: 14, int: 8, wis: 16, cha: 16 }
+    }
+  });
+  assert.ok(!khalid.issues.some(i => i.code === "odd_waste" && i.key === "wis"), "Khalid's Gift making WIS 16 even must not trigger odd_waste");
+
+  // 4) Heavy Armour Master space/full-EN variants and Chinese prefix +2
+  assert.strictEqual(core.inferAsiAndHalfFeats("重甲大师 力+1", "str").asi, 1, "HAM space variant must not double-count");
+  assert.strictEqual(core.inferAsiAndHalfFeats("Heavy Armour Master STR +1", "str").asi, 1, "EN HAM space variant must not double-count");
+  assert.strictEqual(core.inferAsiAndHalfFeats("Heavy Armour Master (+1 Strength)", "str").asi, 1, "EN HAM full stat name must count +1");
+  assert.strictEqual(core.inferAsiAndHalfFeats("+2 敏捷", "dex").asi, 2, "Chinese prefix +2 must count +2");
+
+  // 5) Armor proficiency: Duergar/Gold Dwarf no medium armor; HalfElf (no hyphen) gets light+shield; Shield Dwarf gets medium
+  assert.strictEqual(core.getArmorShieldProficiency("法师", "Duergar").medium, false, "Duergar Wizard should not get Medium Armour");
+  assert.strictEqual(core.getArmorShieldProficiency("法师", "灰矮人").medium, false, "灰矮人 Wizard should not get Medium Armour");
+  assert.strictEqual(core.getArmorShieldProficiency("法师", "Shield Dwarf").medium, true, "Shield Dwarf Wizard gets Medium Armour");
+  const halfElf = core.getArmorShieldProficiency("法师", "HalfElf");
+  assert.strictEqual(halfElf.light, true, "HalfElf should gain Light Armour");
+  assert.strictEqual(halfElf.shield, true, "HalfElf should gain Shield proficiency");
+
+  // 6) computeMemberStatBreakdown respects explicit hagStatKey & mirrorStatKey over primaryKey
+  const customKeys = core.computeMemberStatBreakdown({
+    stMap: { str: 8, dex: 16, con: 14, int: 8, wis: 10, cha: 16 },
+    primaryKey: "cha",
+    hasHag: true,
+    hagStatKey: "dex",
+    hasMirror: true,
+    mirrorStatKey: "dex"
+  });
+  assert.strictEqual(customKeys.finals.dex, 19, "Hag +1 and Mirror +2 should apply to explicit dex key");
+  assert.strictEqual(customKeys.finals.cha, 16, "Primary cha should remain unchanged when Hag/Mirror target dex");
+
+  // 7) computePointBuyMeta exposes pbValid=false for impossible all-8 spread and audit avoids '999/27' sentinel leak
+  const all8Meta = core.computePointBuyMeta({ str: 8, dex: 8, con: 8, int: 8, wis: 8, cha: 8 }, "str", "zh");
+  assert.strictEqual(all8Meta.pbValid, false);
+  const all8Audit = core.auditSaveMemberAgainstBd({
+    stMap: { str: 16, dex: 14, con: 14, int: 8, wis: 12, cha: 10 },
+    primaryKey: "str",
+    featsStr: "",
+    classHints: ["战士"],
+    buildName: "战士",
+    saveMember: {
+      level: 1,
+      classes: "战士",
+      classSplits: [{ key: "fighter", zh: "战士", level: 1 }],
+      baseAbilities: { str: 8, dex: 8, con: 8, int: 8, wis: 8, cha: 8 },
+      abilities: { str: 8, dex: 8, con: 8, int: 8, wis: 8, cha: 8 }
+    }
+  });
+  assert.ok(!JSON.stringify(all8Audit.issues).includes("999/27"), "Audit must not leak 999/27 sentinel");
+
+  // 8) lateral-swap rejects under-invested drop (plan CON 14 -> save CON 12 with unspent points)
+  const underDrop = core.auditSaveMemberAgainstBd({
+    stMap: { str: 8, dex: 16, con: 14, int: 8, wis: 12, cha: 16 },
+    primaryKey: "cha",
+    featsStr: "",
+    classHints: ["术士"],
+    buildName: "火龙术",
+    saveMember: {
+      level: 1,
+      classes: "术士",
+      classSplits: [{ key: "sorcerer", zh: "术士", level: 1 }],
+      baseAbilities: { str: 8, dex: 16, con: 12, int: 8, wis: 12, cha: 16 },
+      abilities: { str: 8, dex: 16, con: 12, int: 8, wis: 12, cha: 16 }
+    }
+  });
+  assert.strictEqual(underDrop.overall, "warn", "Under-invested CON drop (14->12, 24/27 points) must not pass as ok lateral-swap");
+});
+
 console.log(`FrontendLogic.test.js PASSED (${passed} tests).`);

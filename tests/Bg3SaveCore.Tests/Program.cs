@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO.Compression;
 using System.Text;
 using Bg3SaveCore;
@@ -6,6 +7,7 @@ using LSLib.LS;
 using Newtonsoft.Json.Linq;
 
 int passed = 0;
+int failed = 0;
 
 void Assert(bool cond, string msg)
 {
@@ -14,8 +16,16 @@ void Assert(bool cond, string msg)
 
 void Test(string name, Action fn)
 {
-    fn();
-    passed++;
+    try
+    {
+        fn();
+        passed++;
+    }
+    catch (Exception ex)
+    {
+        failed++;
+        Console.Error.WriteLine($"[FAIL] {name}: {ex.Message}");
+    }
 }
 
 static string FindRepoRoot()
@@ -894,4 +904,180 @@ Test("Regression: StoryRomanceEvaluator respects levelAct floor, approval clampi
     Assert(errSummary["reason"]!.Value<string>()!.Contains("corrupt header"), "Story load error should be surfaced in reason");
 });
 
+Test("Regression: StreamLspkReader rejects truncated zlib payloads and zero-uncompressed non-empty entries", () =>
+{
+    byte[] rawPayload = Encoding.UTF8.GetBytes(new string('A', 4096));
+    byte[] fullZlib;
+    using (var zms = new MemoryStream())
+    {
+        using (var zs = new ZLibStream(zms, CompressionLevel.Optimal, leaveOpen: true))
+            zs.Write(rawPayload, 0, rawPayload.Length);
+        fullZlib = zms.ToArray();
+    }
+    // Truncate zlib payload to half length while keeping declared UncompressedSize = 4096
+    byte[] truncatedZlib = fullZlib[..(fullZlib.Length / 2)];
+
+    byte[] BuildSingleEntryLspk(string name, byte[] diskBytes, uint uncompSize, byte flags)
+    {
+        using var ms = new MemoryStream();
+        using var bw = new BinaryWriter(ms, Encoding.UTF8, leaveOpen: true);
+        bw.Write(new byte[40]);
+        long off = ms.Position;
+        bw.Write(diskBytes);
+
+        byte[] rawList = new byte[272];
+        byte[] nb = Encoding.UTF8.GetBytes(name);
+        Array.Copy(nb, 0, rawList, 0, nb.Length);
+        BitConverter.GetBytes((uint)((ulong)off & 0xFFFFFFFF)).CopyTo(rawList, 256);
+        BitConverter.GetBytes((ushort)(((ulong)off >> 32) & 0xFFFF)).CopyTo(rawList, 260);
+        rawList[262] = 0;
+        rawList[263] = flags;
+        BitConverter.GetBytes((uint)diskBytes.Length).CopyTo(rawList, 264);
+        BitConverter.GetBytes(uncompSize).CopyTo(rawList, 268);
+
+        byte[] compList = new byte[LZ4Codec.MaximumOutputSize(rawList.Length)];
+        int compLen = LZ4Codec.Encode(rawList, 0, rawList.Length, compList, 0, compList.Length);
+        Array.Resize(ref compList, compLen);
+
+        ulong listOff = (ulong)ms.Position;
+        bw.Write(1u);
+        bw.Write((uint)compList.Length);
+        bw.Write(compList);
+
+        ms.Position = 0;
+        bw.Write(0x4B50534Cu);
+        bw.Write(18u);
+        bw.Write(listOff);
+        bw.Write((uint)(8 + compList.Length));
+        bw.Write((byte)0);
+        bw.Write((byte)0);
+        bw.Write(new byte[16]);
+        bw.Write((ushort)1);
+        bw.Flush();
+        return ms.ToArray();
+    }
+
+    using var truncMs = new MemoryStream(BuildSingleEntryLspk("SaveInfo.json", truncatedZlib, (uint)rawPayload.Length, (byte)CompressionFlags.MethodZlib));
+    bool threwTrunc = false;
+    try { StreamLspkReader.ReadSelected(truncMs, _ => true); } catch (InvalidDataException) { threwTrunc = true; }
+    Assert(threwTrunc, "Expected InvalidDataException on truncated zlib payload");
+
+    using var mismatchMs = new MemoryStream(BuildSingleEntryLspk("SaveInfo.json", rawPayload[..100], (uint)rawPayload.Length, 0));
+    bool threwMismatch = false;
+    try { StreamLspkReader.ReadSelected(mismatchMs, _ => true); } catch (InvalidDataException) { threwMismatch = true; }
+    Assert(threwMismatch, "Expected InvalidDataException when uncompressed entry SizeOnDisk != UncompressedSize");
+});
+
+Test("Regression: SaveAnalyzer SafeCoord parses decimal coordinates under comma-decimal culture (de-DE) and BOM SaveInfo.json", () =>
+{
+    string repoRoot = FindRepoRoot();
+    var refs = new SaveRefData(
+        JObject.Parse(File.ReadAllText(Path.Combine(repoRoot, "data", "game_dict.json"), Encoding.UTF8)),
+        JObject.Parse(File.ReadAllText(Path.Combine(repoRoot, "data", "guide_checklist.json"), Encoding.UTF8)),
+        JObject.Parse(File.ReadAllText(Path.Combine(repoRoot, "data", "story_romance.json"), Encoding.UTF8)));
+
+    string saveInfoJson = """
+    {
+      "Save Name": "CultureTest",
+      "Current Level": "WLD_Main_A",
+      "Active Party": {
+        "Characters": [
+          {
+            "Origin": "DarkUrge",
+            "Name": "TavDE",
+            "Level": 4,
+            "Position": [-633.910095, 12.5, 421.75],
+            "Classes": [{ "Main": "Fighter", "Sub": "BattleMaster", "Level": 4 }]
+          }
+        ]
+      }
+    }
+    """;
+    byte[] saveInfoBytes = [.. Encoding.UTF8.GetPreamble(), .. Encoding.UTF8.GetBytes(saveInfoJson)];
+
+    using var ms = new MemoryStream();
+    using var bw = new BinaryWriter(ms, Encoding.UTF8, leaveOpen: true);
+    bw.Write(new byte[40]);
+    long off = ms.Position;
+    bw.Write(saveInfoBytes);
+
+    byte[] rawList = new byte[272];
+    byte[] nb = Encoding.UTF8.GetBytes("SaveInfo.json");
+    Array.Copy(nb, 0, rawList, 0, nb.Length);
+    BitConverter.GetBytes((uint)((ulong)off & 0xFFFFFFFF)).CopyTo(rawList, 256);
+    BitConverter.GetBytes((ushort)(((ulong)off >> 32) & 0xFFFF)).CopyTo(rawList, 260);
+    rawList[262] = 0;
+    rawList[263] = 0;
+    BitConverter.GetBytes((uint)saveInfoBytes.Length).CopyTo(rawList, 264);
+    BitConverter.GetBytes((uint)saveInfoBytes.Length).CopyTo(rawList, 268);
+
+    byte[] compList = new byte[LZ4Codec.MaximumOutputSize(rawList.Length)];
+    int compLen = LZ4Codec.Encode(rawList, 0, rawList.Length, compList, 0, compList.Length);
+    Array.Resize(ref compList, compLen);
+
+    ulong listOff = (ulong)ms.Position;
+    bw.Write(1u);
+    bw.Write((uint)compList.Length);
+    bw.Write(compList);
+    ms.Position = 0;
+    bw.Write(0x4B50534Cu);
+    bw.Write(18u);
+    bw.Write(listOff);
+    bw.Write((uint)(8 + compList.Length));
+    bw.Write((byte)0);
+    bw.Write((byte)0);
+    bw.Write(new byte[16]);
+    bw.Write((ushort)1);
+    bw.Flush();
+
+    var prevCulture = CultureInfo.CurrentCulture;
+    try
+    {
+        CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("de-DE");
+        ms.Position = 0;
+        var outData = SaveAnalyzer.Analyze(ms, refs, "CultureTest.lsv", "CultureTest", "", "TESTKEY000000001");
+        var pos = (JArray)outData.Parsed["party"]![0]!["pos"]!;
+        Assert(Math.Abs(pos[0]!.Value<double>() - (-633.910095)) < 0.001, $"de-DE SafeCoord X corrupted: {pos[0]}");
+        Assert(Math.Abs(pos[2]!.Value<double>() - 421.75) < 0.001, $"de-DE SafeCoord Z corrupted: {pos[2]}");
+    }
+    finally
+    {
+        CultureInfo.CurrentCulture = prevCulture;
+    }
+});
+
+Test("Regression: StoryRomanceEvaluator TUT act=0, _Patch stripping, UUID doneNights, and dead/partnered dating filter", () =>
+{
+    string repoRoot = FindRepoRoot();
+    var srData = JObject.Parse(File.ReadAllText(Path.Combine(repoRoot, "data", "story_romance.json"), Encoding.UTF8));
+    var tutSummary = StoryRomanceEvaluator.BuildSummaryFromDbs(new Dictionary<string, List<List<object?>>>(), srData, "TUT_Avernus_C");
+    Assert(tutSummary["currentAct"]!.Value<double>() == 0, $"TUT_Avernus_C should have currentAct=0, got {tutSummary["currentAct"]}");
+
+    string av = "S_Player_Tav_00000000-0000-0000-0000-000000000001";
+    string sh = "S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679";
+    string ast = "S_Player_Astarion_c7c13742-bacd-460a-8f65-f864fe41f255";
+    string gale = "S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604";
+    var dbs = new Dictionary<string, List<List<object?>>>(StringComparer.Ordinal)
+    {
+        ["DB_Avatars"] = [[av]],
+        ["DB_Dead"] = [[gale]],
+        ["DB_ORI_Partnered"] = [[av, sh]],
+        ["DB_ORI_Dating"] = [[av, sh], [av, ast], [av, gale]],
+        ["DB_CampNight_Completed"] = [["NIGHT_Astarion_Mirror_11111111-1111-1111-1111-111111111111"]],
+        ["DB_CampNight"] = [["NIGHT_Astarion_Mirror_22222222-2222-2222-2222-222222222222", 500]],
+        ["DB_CampNight_CFM"] = [["NIGHT_Astarion_Mirror_22222222-2222-2222-2222-222222222222"]],
+    };
+    var summary = StoryRomanceEvaluator.BuildSummaryFromDbs(dbs, srData, "WLD_Main_A");
+    Assert(summary["doubleDatingCapped"]!.Value<bool>() == false, "Dead or already-partnered companions must not trigger doubleDatingCapped");
+    Assert(summary["datingCount"]!.Value<int>() == 1, $"Expected datingCount=1 (only Astarion), got {summary["datingCount"]}");
+    var queued = ((JArray)summary["queuedNights"]!).OfType<JObject>().Select(x => x["key"]?.Value<string>()).ToList();
+    Assert(!queued.Contains("NIGHT_Astarion_Mirror"), "UUID-variant completed night must not re-queue");
+});
+
+if (failed > 0)
+{
+    Console.Error.WriteLine($"Bg3SaveCore.Tests FAILED ({passed} passed, {failed} failed).");
+    return 1;
+}
 Console.WriteLine($"Bg3SaveCore.Tests PASSED ({passed} tests).");
+return 0;

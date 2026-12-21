@@ -631,8 +631,8 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  934577,
-                      "sha256":  "92086a9a6356fedc58ceddc1f71372d3a155148c9dfd6bca84a918d775ba4b11"
+                      "size":  938983,
+                      "sha256":  "1e38c6c9ce08e2a8becb1d13ee2dd23866ae2c5430150144cdca8d92d03ceee4"
                   },
                   {
                       "path":  "README.md",
@@ -646,13 +646,13 @@
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
-                      "size":  171008,
-                      "sha256":  "7424a1179cadeefb4eb7074a240998c9e3b2f2a8218e79b72d0e5b3b2ba22e6a"
+                      "size":  172544,
+                      "sha256":  "3ba0c181e67a506cb284d45d9ae1fe910058cd315c1652ec708c866f6cd8eb3b"
                   },
                   {
                       "path":  "bin/Bg3SaveTool.dll",
-                      "size":  10752,
-                      "sha256":  "e18bb17dcb21d78b0e26e45d37b3c9a74bd94d8743c5bc8be71c6cfd447e34d7"
+                      "size":  11264,
+                      "sha256":  "4230cf1b73eb3fab12d6828801e47844d33e5f6016c9f87ac565e009a80092e1"
                   },
                   {
                       "path":  "bin/Bg3SaveTool.deps.json",
@@ -666,13 +666,13 @@
                   },
                   {
                       "path":  "bin/parse_save.ps1",
-                      "size":  8067,
-                      "sha256":  "2d02a43b6e6aca523533ffb152295d5bf51f29a3a14e4aeef6718537f34cb713"
+                      "size":  8886,
+                      "sha256":  "763d079d55f27cebee0ac836cffe5a434bbd5cc51b28bb3b6ec8882c4f60e4c9"
                   },
                   {
                       "path":  "bin/server.ps1",
-                      "size":  73361,
-                      "sha256":  "641da0b41e981f3d1a72ca7200d46c7d107a8dde3f16fbeaaaf58b8bc8ef7d9a"
+                      "size":  81281,
+                      "sha256":  "a1ae2b0e3470eb1ad8a52feef67b5d7c88c6326c52d377c0a43165aa466b58d3"
                   },
                   {
                       "path":  "data/achievements.js",
@@ -687,12 +687,12 @@
                   {
                       "path":  "data/builds_db.js",
                       "size":  399019,
-                      "sha256":  "5def43121f06bf9228c00df2c035578436514ef40e01f6709c48616ff88166f2"
+                      "sha256":  "483b4522764905434babdff428463318c19f1e375a16263bcc1470416763516e"
                   },
                   {
                       "path":  "data/builds_db.json",
                       "size":  398991,
-                      "sha256":  "fe28fb86df614c8f6137f81620033e9d2893fde2882ceb19dfb040cbc838b60e"
+                      "sha256":  "9a8dde8f95dc299fc73fcb8aa0b888afe9b36f25d3b4fb27e8590bcdb00d85fb"
                   },
                   {
                       "path":  "data/catalog.js",
@@ -711,13 +711,13 @@
                   },
                   {
                       "path":  "data/guide_checklist.js",
-                      "size":  191905,
-                      "sha256":  "c40b85d354a00739a3aad6bc885f184b92d1c721701bfdef7d437ff133bd65bc"
+                      "size":  192023,
+                      "sha256":  "d85b1cce51d177864fe0d3ffef2577de55bfb9ff2fe115286addf733d26a3cf2"
                   },
                   {
                       "path":  "data/guide_checklist.json",
-                      "size":  191871,
-                      "sha256":  "d0674917b5eb5522a47d5796c0068df354e857740c49b2ea033ec023df8e8789"
+                      "size":  191989,
+                      "sha256":  "bb083204d20e8e537936b3c7b3b1d5311702b2317f61a1c8b463e30c65bbe082"
                   },
                   {
                       "path":  "data/i18n_en.js",
@@ -776,8 +776,8 @@
                   },
                   {
                       "path":  "data/workbench_core.js",
-                      "size":  57031,
-                      "sha256":  "3e7b5365556220cb4c846f68f5d1b4b69ba658e787e8b3c1867be655c2f47a4d"
+                      "size":  59550,
+                      "sha256":  "de4e688395ac5459421701f8580db31c1a4f371a8805d3a4244f3a1991ebafc3"
                   },
                   {
                       "path":  "vendor/workbench.css",

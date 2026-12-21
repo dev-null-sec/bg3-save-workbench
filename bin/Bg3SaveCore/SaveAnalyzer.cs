@@ -122,17 +122,26 @@ public static class SaveAnalyzer
         string cacheKey,
         DateTime? fallbackLocalTime = null)
     {
+        bool extractedWebp = false;
         var wanted = StreamLspkReader.ReadSelected(lsvStream, name =>
-            name.Equals("SaveInfo.json", StringComparison.OrdinalIgnoreCase) ||
-            name.Equals("meta.lsf", StringComparison.OrdinalIgnoreCase) ||
-            name.Equals("Globals.lsf", StringComparison.OrdinalIgnoreCase) ||
-            name.Equals("StorySave.bin", StringComparison.OrdinalIgnoreCase) ||
-            name.EndsWith(".WebP", StringComparison.OrdinalIgnoreCase));
+        {
+            if (name.Equals("SaveInfo.json", StringComparison.OrdinalIgnoreCase) ||
+                name.Equals("meta.lsf", StringComparison.OrdinalIgnoreCase) ||
+                name.Equals("Globals.lsf", StringComparison.OrdinalIgnoreCase) ||
+                name.Equals("StorySave.bin", StringComparison.OrdinalIgnoreCase))
+                return true;
+            if (name.EndsWith(".WebP", StringComparison.OrdinalIgnoreCase) && !extractedWebp)
+            {
+                extractedWebp = true;
+                return true;
+            }
+            return false;
+        });
 
         if (!wanted.Files.TryGetValue("SaveInfo.json", out byte[]? saveInfoBytes))
             throw new InvalidDataException("存档缺少 SaveInfo.json，无法解析基础队伍信息。");
 
-        var saveInfo = JObject.Parse(Encoding.UTF8.GetString(saveInfoBytes));
+        var saveInfo = JObject.Parse(Encoding.UTF8.GetString(saveInfoBytes).TrimStart('\uFEFF'));
 
         // 2. Read meta.lsf
         var metaAttrs = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -179,7 +188,7 @@ public static class SaveAnalyzer
             var epoch = DateTimeOffset.FromUnixTimeSeconds(stEpoch).ToLocalTime();
             saveTimeStr = epoch.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
         }
-        int playSec = metaAttrs.TryGetValue("TimeStamp", out string? tsRaw) && int.TryParse(tsRaw, out int tsVal) ? tsVal : 0;
+        int playSec = metaAttrs.TryGetValue("TimeStamp", out string? tsRaw) && int.TryParse(tsRaw, out int tsVal) ? Math.Max(0, tsVal) : 0;
         int hrs = playSec / 3600;
         int mins = (playSec % 3600) / 60;
         string playStr = $"{hrs}时{mins:D2}分";
@@ -474,8 +483,16 @@ public static class SaveAnalyzer
         bool quasitSummoned = false;
         string leaderName = metaAttrs.GetValueOrDefault("LeaderName", "");
 
-        static double SafeCoord(JToken? tok) =>
-            tok != null && tok.Type != JTokenType.Null && double.TryParse(tok.ToString(), NumberStyles.Float, CultureInfo.InvariantCulture, out double v) ? v : 0;
+        static double SafeCoord(JToken? tok)
+        {
+            if (tok == null || tok.Type == JTokenType.Null) return 0;
+            if (tok.Type is JTokenType.Float or JTokenType.Integer)
+            {
+                double dv = tok.Value<double>();
+                return double.IsFinite(dv) ? dv : 0;
+            }
+            return double.TryParse(tok.Value<string>(), NumberStyles.Float, CultureInfo.InvariantCulture, out double v) && double.IsFinite(v) ? v : 0;
+        }
 
         var saveChars = saveInfo["Active Party"]?["Characters"] as JArray ?? new JArray();
         int idx = 0;
@@ -811,7 +828,7 @@ public static class SaveAnalyzer
             if (rc.Lvl == "SYS_Hirelings") continue;
             if (!string.IsNullOrEmpty(rc.EntityGuid) && claimedPartyGuids.Contains(rc.EntityGuid)) continue;
             bool rcIsDead = (rc.HasFlags && (rc.Flags & DeadBitMask) != 0) ||
-                            rc.Statuses.Any(s => s is "DYING" or "DEAD" or "DEAD_TECHNICAL");
+                            rc.Statuses.Any(s => s is "DEAD" or "DEAD_TECHNICAL");
             if (rcIsDead) continue;
             if (partyAnchors.Any(pa =>
                 (string.IsNullOrEmpty(pa.Lvl) || string.IsNullOrEmpty(rc.Lvl) || string.Equals(pa.Lvl, rc.Lvl, StringComparison.OrdinalIgnoreCase)) &&
@@ -1292,7 +1309,9 @@ public static class SaveAnalyzer
         var missingElixir = new List<string>();
         var partyRawStatuses = new List<HashSet<string>>(partyList.Count);
 
-        bool isShadowheartEnemyOfShar = storyFlagsSet.Any(f => f.Contains("EnemyOfShar", StringComparison.OrdinalIgnoreCase));
+        bool isShadowheartEnemyOfShar = storyFlagsSet.Any(f =>
+            f.Contains("EnemyOfShar", StringComparison.OrdinalIgnoreCase) &&
+            !f.Contains("NotEnemyOfShar", StringComparison.OrdinalIgnoreCase));
 
         foreach (var pm in partyList)
         {
@@ -1614,9 +1633,18 @@ public static class SaveAnalyzer
             if (string.IsNullOrEmpty(rc.Tpl)) continue;
             string tKey = rc.Tpl.ToLowerInvariant();
             bool isDeadEntry = (rc.HasFlags && (rc.Flags & DeadBitMask) != 0) ||
-                rc.Statuses.Any(s => s is "DYING" or "DEAD" or "DEAD_TECHNICAL");
-            if (!charByTpl.ContainsKey(tKey) || isDeadEntry)
+                rc.Statuses.Any(s => s is "DEAD" or "DEAD_TECHNICAL");
+            if (!charByTpl.TryGetValue(tKey, out var existing))
+            {
                 charByTpl[tKey] = rc;
+            }
+            else
+            {
+                bool existingDead = (existing.HasFlags && (existing.Flags & DeadBitMask) != 0) ||
+                    existing.Statuses.Any(s => s is "DEAD" or "DEAD_TECHNICAL");
+                if (existingDead && !isDeadEntry)
+                    charByTpl[tKey] = rc;
+            }
         }
 
         string? HasQuestStep(string[] qids, string[] steps)
@@ -1652,7 +1680,7 @@ public static class SaveAnalyzer
                 deadFlag = rc.HasFlags && (rc.Flags & DeadBitMask) != 0;
                 foreach (string stId in rc.Statuses)
                 {
-                    if (stId is "DYING" or "DEAD" or "DEAD_TECHNICAL") deadStatus = true;
+                    if (stId is "DEAD" or "DEAD_TECHNICAL") deadStatus = true;
                     if (stId is "FORCE_KNOCKED_OUT_TEMPORARILY" or "FORCE_KNOCKED_OUT_PERMANENTLY" or "KNOCKED_OUT") knockedOut = true;
                 }
             }
@@ -1664,7 +1692,7 @@ public static class SaveAnalyzer
                 var pZh = new List<string>();
                 var pEn = new List<string>();
                 if (deadFlag) { pZh.Add("角色已标记死亡"); pEn.Add("Dead bit flagged on save character"); }
-                if (deadStatus) { pZh.Add("角色处于濒死/死亡状态"); pEn.Add("Character has DYING/DEAD status"); }
+                if (deadStatus) { pZh.Add("角色处于死亡状态"); pEn.Add("Character has DEAD status"); }
                 if (!string.IsNullOrEmpty(questHit)) { pZh.Add($"任务状态已记录阵亡({questHit})"); pEn.Add($"Quest step recorded death ({questHit})"); }
                 ev = string.Join(" + ", pZh);
                 evEn = string.Join(" + ", pEn);

@@ -37,15 +37,23 @@ internal static class Program
         }
         Directory.CreateDirectory(outDir);
 
-        if (mode == "parse")
+        try
         {
-            string dataDir = args.Length >= 4
-                ? args[3]
-                : Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "data"));
-            return RunParseMode(lsvPath, outDir, dataDir);
-        }
+            if (mode == "parse")
+            {
+                string dataDir = args.Length >= 4
+                    ? args[3]
+                    : Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "data"));
+                return RunParseMode(lsvPath, outDir, dataDir);
+            }
 
-        return RunExtractMode(mode, lsvPath, outDir);
+            return RunExtractMode(mode, lsvPath, outDir);
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Bg3SaveTool error ({ex.GetType().Name}): {ex.Message}");
+            return 1;
+        }
     }
 
     private static int RunParseMode(string lsvPath, string outDir, string dataDir)
@@ -93,14 +101,16 @@ internal static class Program
             (mode == "full" && nm.Equals("Globals.lsf", StringComparison.OrdinalIgnoreCase)) ||
             (mode == "full" && nm.Equals("StorySave.bin", StringComparison.OrdinalIgnoreCase)));
 
+        bool thumbWritten = false;
         foreach (var (nm, bytes) in files)
         {
             if (nm.Equals("SaveInfo.json", StringComparison.OrdinalIgnoreCase))
             {
                 File.WriteAllBytes(Path.Combine(outDir, "SaveInfo.json"), bytes);
             }
-            else if (nm.EndsWith(".WebP", StringComparison.OrdinalIgnoreCase))
+            else if (nm.EndsWith(".WebP", StringComparison.OrdinalIgnoreCase) && !thumbWritten)
             {
+                thumbWritten = true;
                 File.WriteAllBytes(Path.Combine(outDir, "thumb.webp"), bytes);
             }
             else if (nm.Equals("meta.lsf", StringComparison.OrdinalIgnoreCase))

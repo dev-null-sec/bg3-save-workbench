@@ -15,7 +15,13 @@ $DataDir = Join-Path $RootDir "data"
 $CacheDir = Join-Path $RootDir "cache"
 $SaveToolDll = Join-Path $BinDir "Bg3SaveTool.dll"
 $SaveToolExe = Join-Path $BinDir "Bg3SaveTool.exe"
-$DefaultSaveRoot = if ($env:BG3_SAVE_DIR) { $env:BG3_SAVE_DIR } else { Join-Path $env:LOCALAPPDATA "Larian Studios\Baldur's Gate 3\PlayerProfiles\Public\Savegames\Story" }
+$DefaultSaveRoot = if ($env:BG3_SAVE_DIR) {
+    $env:BG3_SAVE_DIR
+} elseif ($env:LOCALAPPDATA) {
+    Join-Path $env:LOCALAPPDATA "Larian Studios\Baldur's Gate 3\PlayerProfiles\Public\Savegames\Story"
+} else {
+    ""
+}
 
 function Get-SaveSearchRoots {
     param([string]$SaveRoot)
@@ -23,7 +29,7 @@ function Get-SaveSearchRoots {
     if ($SaveRoot -and (Test-Path -LiteralPath $SaveRoot -PathType Container)) {
         $roots += $SaveRoot
     }
-    if ((-not $env:BG3_SAVE_DIR) -and (-not $PSBoundParameters.ContainsKey('SaveRoot') -or $SaveRoot -eq $DefaultSaveRoot)) {
+    if ((-not $env:BG3_SAVE_DIR) -and $env:LOCALAPPDATA -and (-not $PSBoundParameters.ContainsKey('SaveRoot') -or $SaveRoot -eq $DefaultSaveRoot)) {
         $profilesDir = Join-Path $env:LOCALAPPDATA "Larian Studios\Baldur's Gate 3\PlayerProfiles"
         if (Test-Path -LiteralPath $profilesDir -PathType Container) {
             Get-ChildItem -LiteralPath $profilesDir -Directory | ForEach-Object {
@@ -155,12 +161,26 @@ if ($MyInvocation.InvocationName -ne '.') {
             current = $latest
             thumbDataUrl = $thumbB64
         }
-        $js = "window.__BG3_SNAPSHOT__ = " + ($snapObj | ConvertTo-Json -Depth 10 -Compress) + ";"
-        [System.IO.File]::WriteAllText((Join-Path $DataDir "snapshot.js"), $js, $Utf8NoBom)
+        $js = "window.__BG3_SNAPSHOT__ = " + ($snapObj | ConvertTo-Json -Depth 32 -Compress) + ";"
+        $snapPath = Join-Path $DataDir "snapshot.js"
+        $snapTmp = "$snapPath.tmp.$([Guid]::NewGuid().ToString('N').Substring(0, 8))"
+        try {
+            [System.IO.File]::WriteAllText($snapTmp, $js, $Utf8NoBom)
+            Move-Item -LiteralPath $snapTmp -Destination $snapPath -Force
+        } finally {
+            if ([System.IO.File]::Exists($snapTmp)) { Remove-Item -LiteralPath $snapTmp -Force -ErrorAction SilentlyContinue }
+        }
         $catPath = Join-Path $DataDir "item_catalog.json"
         if (Test-Path -LiteralPath $catPath -PathType Leaf) {
             $catRaw = [System.IO.File]::ReadAllText($catPath, $Utf8NoBom)
-            [System.IO.File]::WriteAllText((Join-Path $DataDir "catalog.js"), "window.__BG3_CATALOG__ = $catRaw;", $Utf8NoBom)
+            $catJsPath = Join-Path $DataDir "catalog.js"
+            $catTmp = "$catJsPath.tmp.$([Guid]::NewGuid().ToString('N').Substring(0, 8))"
+            try {
+                [System.IO.File]::WriteAllText($catTmp, "window.__BG3_CATALOG__ = $catRaw;", $Utf8NoBom)
+                Move-Item -LiteralPath $catTmp -Destination $catJsPath -Force
+            } finally {
+                if ([System.IO.File]::Exists($catTmp)) { Remove-Item -LiteralPath $catTmp -Force -ErrorAction SilentlyContinue }
+            }
         }
         Write-Output "Snapshot written for: $($latest.saveName) (Party=$($latest.party.Count), Quests=$($latest.questStats.total), OwnedNotable=$($latest.ownedItems.Count))"
         exit 0

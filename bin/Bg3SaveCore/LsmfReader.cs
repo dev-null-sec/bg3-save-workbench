@@ -136,6 +136,8 @@ public static class LsmfReader
             int omEnd = BaseOffset + (int)omEndRel;
             int omCount = (omEnd - omStart) / 32;
             var compEntities = new Dictionary<int, int[]>();
+            long totalOwnershipInts = 0;
+            const long MaxTotalOwnershipInts = 20_000_000;
             for (int j = 0; j < omCount; j++)
             {
                 int p = omStart + j * 32;
@@ -146,13 +148,15 @@ public static class LsmfReader
                 if (idxStart != ulong.MaxValue && cIdxU64 != ulong.MaxValue && eCntU64 > 0 && eCntU64 <= 5_000_000 && cIdxU64 < (ulong)cnt)
                 {
                     int cIdx = (int)cIdxU64;
-                    if (wantedIdxSet.Contains(cIdx))
+                    if (wantedIdxSet.Contains(cIdx) && !compEntities.ContainsKey(cIdx))
                     {
                         if (idxStart > (ulong)(b.Length - BaseOffset)) continue;
                         long basePLong = BaseOffset + (long)idxStart;
                         long byteLen = (long)eCntU64 * 4;
                         if (basePLong < BaseOffset || basePLong + byteLen > b.Length) continue;
                         int eCnt = (int)eCntU64;
+                        if (totalOwnershipInts + eCnt > MaxTotalOwnershipInts) break;
+                        totalOwnershipInts += eCnt;
                         int[] arr = new int[eCnt];
                         int baseP = (int)basePLong;
                         for (int k = 0; k < eCnt; k++) arr[k] = BitConverter.ToInt32(b, baseP + k * 4);

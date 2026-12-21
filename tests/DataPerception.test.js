@@ -213,8 +213,9 @@ test("Cross-file item ID references in builds_db, quest_guides, and guide_checkl
 test("Every version.json manifest file passes server.ps1 Test-AllowedUpdateRelPath", () => {
   assert.ok(serverPs1.includes("function Test-AllowedUpdateRelPath"), "Missing Test-AllowedUpdateRelPath in server.ps1");
   const isAllowed = (rel) => {
-    const norm = String(rel || "").replace(/\\/g, "/").trim();
-    if (!norm || norm.includes("..") || norm.startsWith("/") || norm.includes(":") || norm.includes("//") || /(^|\/)\.(?:\/|$)/.test(norm)) {
+    if (!rel || rel !== String(rel).trim()) return false;
+    const norm = String(rel).replace(/\\/g, "/");
+    if (!norm || norm.includes("..") || norm.startsWith("/") || norm.includes(":") || norm.includes("//") || /(^|\/)\./.test(norm)) {
       return false;
     }
     if (/^(cache\/|\.git\/|\.agents\/|\.github\/|docs\/)/.test(norm) || /^data\/(user_profile\.json|user_tags\.json|snapshot\.js)$/.test(norm) || /\.lsv$/.test(norm)) {
@@ -223,8 +224,17 @@ test("Every version.json manifest file passes server.ps1 Test-AllowedUpdateRelPa
     if (/^(index\.html|README(\.en)?\.md|version\.json|LICENSE|启动存档工作台\.bat|Launch_BG3_Save_Companion\.bat)$/.test(norm)) {
       return true;
     }
-    return /^(bin|data|vendor)\/[A-Za-z0-9_./-]+\.(ps1|js|json|css|jpg|jpeg|png|webp|svg|woff2|dll|exe|txt|md)$/.test(norm) || /^wasm\/[A-Za-z0-9_./-]+\.(js|mjs|json|wasm)$/.test(norm);
+    return (
+      /^bin\/[A-Za-z0-9_./-]+\.(ps1|dll|exe|json|txt|md)$/.test(norm) ||
+      /^data\/[A-Za-z0-9_./-]+\.(js|json|css|jpg|jpeg|png|webp|svg|woff2|txt|md)$/.test(norm) ||
+      /^vendor\/[A-Za-z0-9_./-]+\.(js|css|woff2|svg|png|json|txt|md)$/.test(norm) ||
+      /^wasm\/[A-Za-z0-9_./-]+\.(js|mjs|json|wasm)$/.test(norm)
+    );
   };
+
+  assert.strictEqual(isAllowed("data/.hidden.js"), false);
+  assert.strictEqual(isAllowed("data/evil.ps1"), false);
+  assert.strictEqual(isAllowed("index.html "), false);
 
   const filesList = Array.isArray(versionManifest.files)
     ? versionManifest.files.map((x) => (typeof x === "string" ? x : x.path))
