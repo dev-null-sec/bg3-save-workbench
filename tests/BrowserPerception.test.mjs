@@ -487,7 +487,7 @@ async function run() {
     await clickNavTab(6);
     await runAudit("1120-dark-zh-loadout", null);
 
-    // 5. Mobile Portrait 390x844 (Light ZH + Dark EN)
+    // 5. Mobile Portrait 390x844 (Light ZH + Dark EN, Fixed Bottom Tab Bar + Top Menu + More Sheet + WorldMap)
     await cdp.eval(`document.querySelector('.wb-theme-btn')?.click()`);
     await cdp.send("Emulation.setDeviceMetricsOverride", {
       width: 390,
@@ -496,12 +496,35 @@ async function run() {
       mobile: true
     });
     await clickNavTab(0);
+    const dockMetrics = await cdp.eval(`(() => {
+      const bar = document.querySelector('.wb-nav-bar');
+      const r = bar.getBoundingClientRect();
+      const visBtns = Array.from(bar.querySelectorAll('.wb-nav-item')).filter(el => getComputedStyle(el).display !== 'none');
+      return { bottom: r.bottom, height: r.height, visCount: visBtns.length, innerH: window.innerHeight };
+    })()`);
+    assert.ok(dockMetrics.bottom >= 842 && dockMetrics.height <= 64, `Mobile bottom dock invalid rect: ${JSON.stringify(dockMetrics)}`);
+    assert.strictEqual(dockMetrics.visCount, 6, `Mobile bottom dock expected 6 visible slots (5 core + More), got ${dockMetrics.visCount}`);
     await runAudit("390-light-zh-overview", "12_mobile_390_light_zh_overview.png");
-    await cdp.eval(`document.querySelector('.wb-theme-btn')?.click()`);
-    await sleep(250);
-    await switchLanguage("English");
+
+    // Toggle Dark Theme & English Language via mobile [...] header dropdown menu
+    const clickMobileMenuItem = async (rxSource) => {
+      await mouseClickCenter(`document.querySelector('.wb-header-utils button[aria-label*="更多工具"], .wb-header-utils button[aria-label*="Tools"]')`);
+      await sleep(300);
+      await mouseClickCenter(`Array.from(document.querySelectorAll('.n-dropdown-option-body')).find(el => new RegExp(${JSON.stringify(rxSource)}, 'i').test(el.textContent || ''))`);
+      await sleep(400);
+    };
+    await clickMobileMenuItem("暗夜|Dark");
+    await clickMobileMenuItem("English");
     await clickNavTab(3);
     await runAudit("390-dark-en-quests", "13_mobile_390_dark_en_quests.png");
+
+    // Open Mobile "More" 2x2 Sheet and inspect WorldMap
+    await cdp.eval(`document.querySelector('.wb-nav-more-btn')?.click()`);
+    await runAudit("390-dark-en-more-sheet", "14_mobile_390_dark_en_more_sheet.png");
+    await cdp.eval(`document.querySelectorAll('.wb-mobile-more-card')[3]?.click()`);
+    await runAudit("390-dark-en-achievements", null);
+    await clickNavTab(2);
+    await runAudit("390-dark-en-worldmap", "15_mobile_390_dark_en_worldmap.png");
 
     // Check runtime exceptions & unexpected failed network requests
     const runtimeExceptions = cdp.events

@@ -245,10 +245,12 @@ test("Every version.json manifest file passes server.ps1 Test-AllowedUpdateRelPa
   }
 });
 
-test("CSS structural perception guards: mobile multi-row nav and opaque light-theme modals", () => {
-  const mobileBlock = /@media\s*\(\s*max-width:\s*768px\s*\)\s*\{[\s\S]*?\.wb-nav-bar\s*\{([^}]*)\}/.exec(workbenchCss);
-  assert.ok(mobileBlock, "Missing @media (max-width: 768px) .wb-nav-bar rule in vendor/workbench.css");
-  assert.ok(/flex-wrap\s*:\s*wrap/.test(mobileBlock[1]), "Mobile .wb-nav-bar must use flex-wrap: wrap");
+test("CSS structural perception guards: mobile bottom nav dock and opaque light-theme modals", () => {
+  const mobileBlock = /@media\s*\(\s*max-width:\s*768px\s*\)\s*\{[\s\S]*?\/\* Native bottom navigation dock[\s\S]*?\.wb-nav-bar\s*\{([^}]*)\}/.exec(workbenchCss);
+  assert.ok(mobileBlock, "Missing @media (max-width: 768px) bottom-dock .wb-nav-bar rule in vendor/workbench.css");
+  assert.ok(/position\s*:\s*fixed/.test(mobileBlock[1]), "Mobile .wb-nav-bar must use position: fixed");
+  assert.ok(/bottom\s*:\s*0/.test(mobileBlock[1]), "Mobile .wb-nav-bar must dock to bottom: 0");
+  assert.ok(/flex-wrap\s*:\s*nowrap/.test(mobileBlock[1]), "Mobile .wb-nav-bar must use flex-wrap: nowrap");
 
   const lightModalBlock = /html\.theme-light\s+\.n-modal[\s\S]*?\{([^}]*)\}/.exec(workbenchCss);
   assert.ok(lightModalBlock, "Missing html.theme-light .n-modal rule in vendor/workbench.css");

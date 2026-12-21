@@ -39,18 +39,18 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=3.3.6"></script>
-  <script src="data/guide_checklist.js?v=3.3.6"></script>
-  <script src="data/builds_db.js?v=3.3.6"></script>
-  <script src="data/quest_guides.js?v=3.3.6"></script>
-  <script src="data/achievements.js?v=3.3.6"></script>
-  <script src="data/maps_meta.js?v=3.3.6"></script>
-  <script src="data/story_romance.js?v=3.3.6"></script>
-  <script src="data/i18n_en.js?v=3.3.6"></script>
-  <script src="data/mechanics_db.js?v=3.3.6"></script>
-  <script src="data/workbench_core.js?v=3.3.6"></script>
-  <script src="data/version.js?v=3.3.6"></script>
-  <script src="data/demo_snapshot.js?v=3.3.6"></script>
+  <script src="data/catalog.js?v=3.4.0"></script>
+  <script src="data/guide_checklist.js?v=3.4.0"></script>
+  <script src="data/builds_db.js?v=3.4.0"></script>
+  <script src="data/quest_guides.js?v=3.4.0"></script>
+  <script src="data/achievements.js?v=3.4.0"></script>
+  <script src="data/maps_meta.js?v=3.4.0"></script>
+  <script src="data/story_romance.js?v=3.4.0"></script>
+  <script src="data/i18n_en.js?v=3.4.0"></script>
+  <script src="data/mechanics_db.js?v=3.4.0"></script>
+  <script src="data/workbench_core.js?v=3.4.0"></script>
+  <script src="data/version.js?v=3.4.0"></script>
+  <script src="data/demo_snapshot.js?v=3.4.0"></script>
   <script>
     if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -65,7 +65,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="vendor/workbench.css?v=3.3.6" />
+  <link rel="stylesheet" href="vendor/workbench.css?v=3.4.0" />
 </head>
 <body translate="no" class="notranslate">
 <div id="app" v-cloak translate="no" class="notranslate"></div>
@@ -85,7 +85,8 @@
       <div class="wb-header-top">
         <div class="wb-brand-block">
           <h1 class="brand-title">
-            {{ lang === 'en' ? 'BG3 Save Companion' : '《博德之门3》读档查漏助手' }}
+            <span class="wb-title-full">{{ lang === 'en' ? 'BG3 Save Companion' : '《博德之门3》读档查漏助手' }}</span>
+            <span class="wb-title-short">{{ lang === 'en' ? 'BG3 Companion' : 'BG3 查漏助手' }}</span>
             <button class="ver-pill-btn" @click="openUpdateModal" :title="t('verPillTitle', '查看更新公告 / 检查在线更新')">v{{ localVersion }}</button>
             <button v-if="updateState.hasUpdate" class="ver-new-btn" @click="openUpdateModal" :title="t('verNewTitle', '点击一键在线更新')">
               {{ lang === 'en' ? '🔔 Update v' : '🔔 新版 v' }}{{ updateState.remoteVersion }}
@@ -96,7 +97,7 @@
         <div class="wb-header-utils">
           <button
             type="button"
-            class="wb-util-btn"
+            class="wb-util-btn wb-desktop-only"
             @click="openGuideModal('save')"
             :title="t('guideHeaderTip', '搜索存档路径、BD 操作、图鉴判定与防剧透等具体问题')"
             :aria-label="t('guideHeaderBtn', '使用答疑')"
@@ -112,7 +113,7 @@
           >
             <button
               type="button"
-              class="wb-util-btn wb-lang-btn"
+              class="wb-util-btn wb-lang-btn wb-desktop-only"
               :title="t('switchLangTitle', 'Switch Language / 切换语言')"
               :aria-label="t('switchLangTitle', 'Switch Language / 切换语言')"
             >
@@ -123,20 +124,53 @@
           </n-dropdown>
           <button
             type="button"
-            class="wb-util-btn wb-theme-btn"
+            class="wb-util-btn wb-theme-btn wb-desktop-only"
             @click="toggleTheme"
             :aria-label="isLightTheme ? t('darkThemeTitle', '切换到暗夜模式') : t('lightThemeTitle', '切换到白天模式')"
             :title="isLightTheme ? t('darkThemeTitle', '切换到暗夜模式') : t('lightThemeTitle', '切换到白天模式')"
           >
             <l-icon :name="isLightTheme ? 'Sun' : 'Moon'" :size="14" />
           </button>
+          <button
+            type="button"
+            class="wb-util-btn wb-util-primary wb-mobile-only"
+            @click="triggerLocalLsvPicker"
+            :disabled="wasmLoading"
+            :aria-label="t('mobileImportBtn', '导入')"
+          >
+            <l-icon name="FolderOpen" :size="14" />
+            <span>{{ t('mobileImportBtn', '导入') }}</span>
+          </button>
+          <button
+            v-if="isLive"
+            type="button"
+            class="wb-util-btn wb-theme-btn wb-mobile-only"
+            @click="refreshSaves"
+            :aria-label="t('refreshSaves', '刷新存档')"
+          >
+            <l-icon name="RefreshCw" :size="14" />
+          </button>
+          <n-dropdown
+            trigger="click"
+            placement="bottom-end"
+            :options="mobileHeaderMenuOptions"
+            @select="onSelectMobileHeaderMenu"
+          >
+            <button
+              type="button"
+              class="wb-util-btn wb-theme-btn wb-mobile-only"
+              :aria-label="t('moreToolsBtn', '更多工具')"
+            >
+              <l-icon name="MoreHorizontal" :size="16" />
+            </button>
+          </n-dropdown>
         </div>
       </div>
 
-      <div class="wb-header-toolbar">
+      <div class="wb-header-toolbar" :class="{ 'wb-mobile-empty': saveOptions.length === 0 }">
         <input ref="localLsvFileRef" type="file" accept=".lsv" style="display:none;" @change="onSelectLocalLsvFile" />
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <n-tag key="conn-tag" :type="connTagType" size="small" round :bordered="true">
+          <n-tag key="conn-tag" :type="connTagType" size="small" round :bordered="true" class="wb-desktop-only">
             <template #icon><l-icon :name="isLive ? 'Radio' : 'FileText'" :size="13" /></template>
             {{ connPillText }}
           </n-tag>
@@ -151,62 +185,64 @@
             :placeholder="t('saveSelectPlaceholder', '选择存档或切换模式...')"
             @update:value="onSelectSave"
           />
-          <n-button v-if="!isLive && hasStaticDemo" key="static-demo" type="warning" secondary size="small" @click="toggleStaticSaveMode">
-            <template #icon><l-icon :name="currentSave ? 'Layers' : 'Play'" :size="14" /></template>
-            {{ currentSave ? t('blankModeBtn', '切到纯空白图鉴') : t('demoPreviewBtn', '载入示例存档') }}
-          </n-button>
-          <n-button
-            key="open-lsv"
-            :type="!isLive && !isLocalBrowserSave ? 'primary' : 'default'"
-            :secondary="isLive || isLocalBrowserSave"
-            size="small"
-            :loading="wasmLoading"
-            @click="triggerLocalLsvPicker"
-            :title="t('openLsvBtnTitle', '直接选择或拖拽本机 .lsv 存档（Mac / Linux / Steam Deck / Windows 均可纯浏览器本地解析）')"
-          >
-            <template #icon><l-icon name="FolderOpen" :size="14" /></template>
-            {{ t('openLsvBtn', '导入 .lsv 存档') }}
-          </n-button>
-          <n-button v-if="isLive" key="refresh" type="primary" size="small" :loading="loadingSave" @click="refreshSaves">
-            <template #icon><l-icon name="RefreshCw" :size="14" /></template>
-            {{ t('refreshSaves', '刷新存档') }}
-          </n-button>
-          <n-button
-            v-if="isLive"
-            key="f5-follow"
-            size="small"
-            :secondary="!autoFollowLatest || !isFollowingLatest"
-            :type="autoFollowLatest ? (isFollowingLatest ? 'success' : 'warning') : 'default'"
-            @click="toggleAutoFollowLatest"
-            :title="autoFollowLatest ? (isFollowingLatest ? t('f5AutoOn', '已开启无感监听：仅在当前查看最新档时随 F5 自动刷新') : t('f5ViewingOld', '当前正查看历史旧档，已暂停自动切档（点击可开关监听）')) : t('f5AutoOff', '开启按 F5 自动无声刷新最新存档')"
-          >
-            <template #icon><l-icon :name="watchSyncState === 'syncing' ? 'RefreshCw' : (autoFollowLatest ? (isFollowingLatest ? 'Radio' : 'Lock') : 'Lock')" :size="14" /></template>
-            {{ watchSyncState === 'syncing' ? t('f5Syncing', '同步新档中...') : (watchSyncState === 'writing' ? t('f5Writing', '写入防抖中...') : (autoFollowLatest ? (isFollowingLatest ? t('f5AutoOn', 'F5 自动跟进') : t('f5ViewingOld', '查看旧档中')) : t('f5AutoOff', 'F5 跟进: 关'))) }}
-          </n-button>
-          <n-button
-            key="spoiler"
-            size="small"
-            :secondary="!spoilerSafeMode"
-            :type="spoilerSafeMode ? 'info' : 'default'"
-            @click="toggleSpoilerSafeMode"
-            :title="spoilerSafeMode ? t('spoilerBannerDesc', '一周目防剧透已开启：自动屏蔽后续幕次内容、未结识同伴与待播长休剧透') : t('spoilerOff', '开启一周目防剧透模式（按当前进度遮蔽后续剧透与待播长休名）')"
-          >
-            <template #icon><l-icon name="ShieldCheck" :size="14" /></template>
-            {{ spoilerSafeMode ? (t('spoilerOn', '防剧透: 开 (Act {act})', { act: spoilerCapAct })) : t('spoilerOff', '防剧透: 关') }}
-          </n-button>
-          <n-dropdown
-            key="more-tools"
-            trigger="click"
-            placement="bottom-end"
-            :options="headerToolsDropdownOptions"
-            @select="onSelectHeaderTool"
-          >
-            <n-button secondary size="small" :loading="forceLoading">
-              <template #icon><l-icon name="Wrench" :size="14" /></template>
-              {{ t('moreToolsBtn', '更多工具') }}
-              <l-icon name="ChevronDown" :size="12" style="margin-left:3px;opacity:0.72;" />
+          <div class="wb-desktop-only" style="display:contents;">
+            <n-button v-if="!isLive && hasStaticDemo" key="static-demo" type="warning" secondary size="small" @click="toggleStaticSaveMode">
+              <template #icon><l-icon :name="currentSave ? 'Layers' : 'Play'" :size="14" /></template>
+              {{ currentSave ? t('blankModeBtn', '切到纯空白图鉴') : t('demoPreviewBtn', '载入示例存档') }}
             </n-button>
-          </n-dropdown>
+            <n-button
+              key="open-lsv"
+              :type="!isLive && !isLocalBrowserSave ? 'primary' : 'default'"
+              :secondary="isLive || isLocalBrowserSave"
+              size="small"
+              :loading="wasmLoading"
+              @click="triggerLocalLsvPicker"
+              :title="t('openLsvBtnTitle', '直接选择或拖拽本机 .lsv 存档（Mac / Linux / Steam Deck / Windows 均可纯浏览器本地解析）')"
+            >
+              <template #icon><l-icon name="FolderOpen" :size="14" /></template>
+              {{ t('openLsvBtn', '导入 .lsv 存档') }}
+            </n-button>
+            <n-button v-if="isLive" key="refresh" type="primary" size="small" :loading="loadingSave" @click="refreshSaves">
+              <template #icon><l-icon name="RefreshCw" :size="14" /></template>
+              {{ t('refreshSaves', '刷新存档') }}
+            </n-button>
+            <n-button
+              v-if="isLive"
+              key="f5-follow"
+              size="small"
+              :secondary="!autoFollowLatest || !isFollowingLatest"
+              :type="autoFollowLatest ? (isFollowingLatest ? 'success' : 'warning') : 'default'"
+              @click="toggleAutoFollowLatest"
+              :title="autoFollowLatest ? (isFollowingLatest ? t('f5AutoOn', '已开启无感监听：仅在当前查看最新档时随 F5 自动刷新') : t('f5ViewingOld', '当前正查看历史旧档，已暂停自动切档（点击可开关监听）')) : t('f5AutoOff', '开启按 F5 自动无声刷新最新存档')"
+            >
+              <template #icon><l-icon :name="watchSyncState === 'syncing' ? 'RefreshCw' : (autoFollowLatest ? (isFollowingLatest ? 'Radio' : 'Lock') : 'Lock')" :size="14" /></template>
+              {{ watchSyncState === 'syncing' ? t('f5Syncing', '同步新档中...') : (watchSyncState === 'writing' ? t('f5Writing', '写入防抖中...') : (autoFollowLatest ? (isFollowingLatest ? t('f5AutoOn', 'F5 自动跟进') : t('f5ViewingOld', '查看旧档中')) : t('f5AutoOff', 'F5 跟进: 关'))) }}
+            </n-button>
+            <n-button
+              key="spoiler"
+              size="small"
+              :secondary="!spoilerSafeMode"
+              :type="spoilerSafeMode ? 'info' : 'default'"
+              @click="toggleSpoilerSafeMode"
+              :title="spoilerSafeMode ? t('spoilerBannerDesc', '一周目防剧透已开启：自动屏蔽后续幕次内容、未结识同伴与待播长休剧透') : t('spoilerOff', '开启一周目防剧透模式（按当前进度遮蔽后续剧透与待播长休名）')"
+            >
+              <template #icon><l-icon name="ShieldCheck" :size="14" /></template>
+              {{ spoilerSafeMode ? (t('spoilerOn', '防剧透: 开 (Act {act})', { act: spoilerCapAct })) : t('spoilerOff', '防剧透: 关') }}
+            </n-button>
+            <n-dropdown
+              key="more-tools"
+              trigger="click"
+              placement="bottom-end"
+              :options="headerToolsDropdownOptions"
+              @select="onSelectHeaderTool"
+            >
+              <n-button secondary size="small" :loading="forceLoading">
+                <template #icon><l-icon name="Wrench" :size="14" /></template>
+                {{ t('moreToolsBtn', '更多工具') }}
+                <l-icon name="ChevronDown" :size="12" style="margin-left:3px;opacity:0.72;" />
+              </n-button>
+            </n-dropdown>
+          </div>
         </div>
       </div>
     </n-card>
@@ -386,50 +422,97 @@
       </n-space>
     </div>
 
-    <!-- Primary Navigation Pill Bar (All 9 Modules Visible at a Glance) -->
+    <!-- Primary Navigation Bar (Top Pill Bar on Desktop, Native Fixed Bottom Tab Bar on Mobile) -->
     <nav class="wb-nav-bar" :aria-label="t('navAriaLabel', '功能板块导航')">
       <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'overview' }" @click="switchTab('overview')">
-        <l-icon name="Compass" :size="15" />
-        <span>{{ t('navOverview', '存档总览') }}</span>
+        <l-icon name="Compass" :size="16" />
+        <span class="wb-nav-label-full">{{ t('navOverview', '存档总览') }}</span>
+        <span class="wb-nav-label-short">{{ t('navShortOverview', '总览') }}</span>
       </button>
       <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'catalog' }" @click="switchTab('catalog')">
-        <l-icon name="Sword" :size="15" />
-        <span>{{ t('navCatalog', '装备与商人图鉴') }}</span>
+        <l-icon name="Sword" :size="16" />
+        <span class="wb-nav-label-full">{{ t('navCatalog', '装备与商人图鉴') }}</span>
+        <span class="wb-nav-label-short">{{ t('navShortCatalog', '图鉴') }}</span>
       </button>
       <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'worldmap' }" @click="switchTab('worldmap')">
-        <l-icon name="Map" :size="15" />
-        <span>{{ t('navMap', '互动地图') }}</span>
+        <l-icon name="Map" :size="16" />
+        <span class="wb-nav-label-full">{{ t('navMap', '互动地图') }}</span>
+        <span class="wb-nav-label-short">{{ t('navShortMap', '地图') }}</span>
         <span class="wb-nav-badge is-warn tabular">{{ mapRemainingCount }}</span>
       </button>
       <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'quests' }" @click="switchTab('quests')">
-        <l-icon name="ScrollText" :size="15" />
-        <span>{{ t('navQuests', '任务进度') }}</span>
+        <l-icon name="ScrollText" :size="16" />
+        <span class="wb-nav-label-full">{{ t('navQuests', '任务进度') }}</span>
+        <span class="wb-nav-label-short">{{ t('navShortQuests', '任务') }}</span>
         <span v-if="questStats.urgent > 0" class="wb-nav-badge is-err tabular">{{ questStats.urgent }}{{ t('badgeUrgentSuffix', ' 紧迫') }}</span>
+        <span v-if="questStats.urgent > 0" class="wb-nav-dot is-err" aria-hidden="true"></span>
       </button>
-      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'milestones' }" @click="switchTab('milestones')">
+      <button type="button" class="wb-nav-item wb-nav-secondary" :class="{ 'is-active': activeTab === 'milestones' }" @click="switchTab('milestones')">
         <l-icon name="Sparkles" :size="15" />
         <span>{{ t('navMilestones', '永久增益 & 避坑') }}</span>
       </button>
-      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'inventory' }" @click="switchTab('inventory')">
+      <button type="button" class="wb-nav-item wb-nav-secondary" :class="{ 'is-active': activeTab === 'inventory' }" @click="switchTab('inventory')">
         <l-icon name="Backpack" :size="15" />
         <span>{{ t('navInventory', '装备与旅人箱汇总') }}</span>
       </button>
       <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'loadout' }" @click="switchTab('loadout')">
-        <l-icon name="Users" :size="15" />
-        <span>{{ t('navLoadout', '智能 BD 规划') }}</span>
+        <l-icon name="Users" :size="16" />
+        <span class="wb-nav-label-full">{{ t('navLoadout', '智能 BD 规划') }}</span>
+        <span class="wb-nav-label-short">{{ t('navShortLoadout', '配装') }}</span>
         <span v-if="loadoutConflicts.length > 0" class="wb-nav-badge is-err tabular">{{ loadoutConflicts.length }}{{ t('badgeConflictSuffix', ' 冲突') }}</span>
+        <span v-if="loadoutConflicts.length > 0" class="wb-nav-dot is-err" aria-hidden="true"></span>
       </button>
-      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'story' }" @click="switchTab('story')">
+      <button type="button" class="wb-nav-item wb-nav-secondary" :class="{ 'is-active': activeTab === 'story' }" @click="switchTab('story')">
         <l-icon name="HeartPulse" :size="15" />
         <span>{{ t('navStory', '剧情与好感') }}</span>
         <span v-if="storySummary.available && storySummary.queuedNights.length > 0" class="wb-nav-badge is-warn tabular">{{ t('badgeQueuePrefix', '队列 +') }}{{ storySummary.queuedNights.length }}</span>
       </button>
-      <button type="button" class="wb-nav-item" :class="{ 'is-active': activeTab === 'achievements' }" @click="switchTab('achievements')">
+      <button type="button" class="wb-nav-item wb-nav-secondary" :class="{ 'is-active': activeTab === 'achievements' }" @click="switchTab('achievements')">
         <l-icon name="Trophy" :size="15" />
         <span>{{ t('navAchievements', '成就防漏') }}</span>
         <span v-if="pinnedAchievementsList.length > 0" class="wb-nav-badge is-gold tabular">★{{ pinnedAchievementsList.length }}</span>
       </button>
+      <button
+        type="button"
+        class="wb-nav-item wb-nav-more-btn wb-mobile-only"
+        :class="{ 'is-active': mobileMoreActive, 'is-sheet-open': mobileMoreOpen }"
+        :aria-expanded="mobileMoreOpen ? 'true' : 'false'"
+        @click="mobileMoreOpen = !mobileMoreOpen"
+      >
+        <l-icon name="LayoutGrid" :size="16" />
+        <span class="wb-nav-label-short">{{ t('navMore', '更多') }}</span>
+        <span v-if="(storySummary.available && storySummary.queuedNights.length > 0) || pinnedAchievementsList.length > 0" class="wb-nav-dot is-warn" aria-hidden="true"></span>
+      </button>
     </nav>
+
+    <!-- Mobile Bottom-Sheet Drawer for Secondary Sections -->
+    <div v-if="isMobile && mobileMoreOpen" class="wb-mobile-more-backdrop" @click="mobileMoreOpen = false"></div>
+    <div v-if="isMobile && mobileMoreOpen" class="wb-mobile-more-sheet" role="dialog" :aria-label="t('mobileMoreSheetTitle', '更多功能板块')">
+      <div class="wb-mobile-more-hd">
+        <span>{{ t('mobileMoreSheetTitle', '更多功能板块') }}</span>
+        <button type="button" class="wb-mobile-more-close" @click="mobileMoreOpen = false" aria-label="Close">✕</button>
+      </div>
+      <div class="wb-mobile-more-grid">
+        <button type="button" class="wb-mobile-more-card" :class="{ 'is-active': activeTab === 'milestones' }" @click="switchTab('milestones')">
+          <l-icon name="Sparkles" :size="18" />
+          <span>{{ t('navMilestones', '永久增益 & 避坑') }}</span>
+        </button>
+        <button type="button" class="wb-mobile-more-card" :class="{ 'is-active': activeTab === 'inventory' }" @click="switchTab('inventory')">
+          <l-icon name="Backpack" :size="18" />
+          <span>{{ t('navInventory', '装备与旅人箱汇总') }}</span>
+        </button>
+        <button type="button" class="wb-mobile-more-card" :class="{ 'is-active': activeTab === 'story' }" @click="switchTab('story')">
+          <l-icon name="HeartPulse" :size="18" />
+          <span>{{ t('navStory', '剧情与好感') }}</span>
+          <span v-if="storySummary.available && storySummary.queuedNights.length > 0" class="wb-nav-badge is-warn tabular">{{ t('badgeQueuePrefix', '队列 +') }}{{ storySummary.queuedNights.length }}</span>
+        </button>
+        <button type="button" class="wb-mobile-more-card" :class="{ 'is-active': activeTab === 'achievements' }" @click="switchTab('achievements')">
+          <l-icon name="Trophy" :size="18" />
+          <span>{{ t('navAchievements', '成就防漏') }}</span>
+          <span v-if="pinnedAchievementsList.length > 0" class="wb-nav-badge is-gold tabular">★{{ pinnedAchievementsList.length }}</span>
+        </button>
+      </div>
+    </div>
 
     <!-- Floating Bottom-Right Return Pill (Shown Only After Explicit Cross-View Jumps) -->
     <div v-if="activeJumpBanner && canNavBack" class="wb-float-return" role="region" :aria-label="t('returnBarBackBtn', '返回「{tab}」', { tab: navBackTabLabel })">
@@ -527,7 +610,7 @@
           <!-- Act Progress -->
           <n-card size="small" style="margin-bottom: 14px;">
             <template #header>{{ t('actOverviewTitle', '分幕核心 & 全图鉴收集总览') }}</template>
-            <n-grid :x-gap="10" :y-gap="10" cols="1 s:2 m:5" responsive="screen">
+            <n-grid :x-gap="10" :y-gap="10" cols="2 s:2 m:5" responsive="screen">
               <n-gi v-for="act in actSummaryList" :key="act.name">
                 <n-card size="small" class="act-summary-card" @click="jumpToAct(act.name)">
                   <n-space justify="space-between" align="center" style="margin-bottom:6px;">
@@ -1114,7 +1197,7 @@
             <n-tag size="tiny" type="warning" :bordered="false" round class="tabular">{{ mapRemainingCount }}</n-tag>
           </n-space>
         </template>
-        <div :style="isMobile ? 'height: min(74dvh, 620px); min-height: 440px;' : 'height: clamp(480px, calc(100vh - 235px), 780px); min-height: 480px;'">
+        <div :style="isMobile ? 'height: min(62dvh, 480px); min-height: 360px;' : 'height: clamp(480px, calc(100vh - 235px), 780px); min-height: 480px;'">
           <bg3-map-board
             :maps="spoilerMapsMeta"
             :pins="mapAllPins"
@@ -2457,7 +2540,7 @@
                             ? 'background:rgba(96,165,250,0.12);border-color:rgba(96,165,250,0.4);color:var(--tx-title);'
                             : 'background:rgba(74,222,128,0.08);border-color:rgba(74,222,128,0.28);color:var(--tx-sub);'))"
                     >
-                      {{ c.lbl }}{{ c.saveVal }}{{ c.isLocked ? '*' : (c.status === 'bad' || c.status === 'warn' ? '!' : (c.planStart !== c.expectedAtSave ? '✓' : '')) }}
+                      {{ c.lbl }}{{ c.saveVal ?? '—' }}{{ c.isLocked ? '*' : (c.status === 'bad' || c.status === 'warn' ? '!' : (c.planStart !== c.expectedAtSave ? '✓' : '')) }}
                     </span>
                   </div>
                   <div v-if="getMemberSaveComparison(mIdx).audit && getMemberSaveComparison(mIdx).audit.issues.length > 0" style="display:flex;flex-direction:column;gap:2px;line-height:1.45;">
@@ -4097,7 +4180,7 @@
                 <div v-if="c.baseActual !== null && c.baseActual !== undefined && c.baseActual !== c.saveVal" style="color:var(--tx-muted);font-size:10px;">{{ t('bdAuditBaseLbl', '开卡') }} {{ c.baseActual }}</div>
                 <div style="color:var(--tx-muted);">{{ t('bdAuditExpLbl', '攻略') }} {{ c.expectedAtSave }}</div>
                 <div :style="c.status === 'bad' ? 'color:var(--tx-red);font-weight:700;' : (c.status === 'warn' ? 'color:#f59e0b;font-weight:700;' : 'color:var(--tx-green);font-weight:700;')">
-                  {{ t('bdAuditRealLbl', '当前') }} {{ c.saveVal }}{{ c.isLocked ? '*' : '' }}
+                  {{ t('bdAuditRealLbl', '当前') }} {{ c.saveVal ?? '—' }}{{ c.isLocked ? '*' : '' }}
                 </div>
               </div>
             </div>
@@ -5115,7 +5198,7 @@
       </div>
     </n-modal>
 
-    <n-back-top :right="isMobile ? 8 : 10" :bottom="isMobile ? 12 : 16" />
+    <n-back-top :right="10" :bottom="isMobile ? 74 : 16" />
     <!-- Shared Floating Spell Detail Popover (0 per-row component overhead) -->
     <div v-if="spellTip.visible" class="spell-floating-pop" :style="{ left: spellTip.x + 'px', top: spellTip.y + 'px' }">
       <div class="spell-pop-hd">
@@ -5365,10 +5448,13 @@
       </div>
 
       <!-- Zoom Controls -->
-      <div class="bg3-map-zoom-ctrl" @pointerdown.stop @touchstart.stop @click.stop>
+      <div class="bg3-map-zoom-ctrl" :class="{ 'is-pop-open': !!selectedCluster }" @pointerdown.stop @touchstart.stop @click.stop>
         <button type="button" class="bg3-map-zbtn" :title="t('mapZoomIn', '放大')" @click="zoomBy(1.3)">+</button>
         <button type="button" class="bg3-map-zbtn" :title="t('mapZoomOut', '缩小')" @click="zoomBy(1 / 1.3)">−</button>
         <button type="button" class="bg3-map-zbtn" :title="t('mapFit', '适应窗口')" style="font-size:12px;" @click="fitMap">⛶</button>
+      </div>
+      <div v-if="isMobile && !selectedCluster" class="bg3-map-touch-hint">
+        {{ t('mobileMapTouchHint', '单指拖动 · 双指缩放') }}
       </div>
 
       <!-- Floating Detail Card (KCD2 Gamersky style) -->
@@ -5696,7 +5782,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "3.3.6";
+  const APP_FALLBACK_VERSION = "3.4.0";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -5868,7 +5954,7 @@
   }
 
   const ICON_PX = 46;
-  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.3.6" };
+  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.4.0" };
   function getIconStyleGlobal(it, sizePx = ICON_PX) {
     if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
     const cols = SPRITE_META.cols || 24;
@@ -5877,7 +5963,7 @@
     const r = it.spr[1] || 0;
     const px = sizePx || ICON_PX;
     return {
-      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.3.6'}")`,
+      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.4.0'}")`,
       backgroundSize: `${cols * px}px ${rows * px}px`,
       backgroundPosition: `${-c * px}px ${-r * px}px`
     };
@@ -6762,6 +6848,7 @@
 
       const isMobile = ref(typeof window !== "undefined" ? window.innerWidth <= 768 : false);
       const isCompactViewport = ref(typeof window !== "undefined" ? window.innerWidth < 1200 : false);
+      const mobileMoreOpen = ref(false);
       const bdPresetsOpen = ref((() => {
         try { return localStorage.getItem("bg3_bd_presets_open_v1") !== "0"; } catch { return true; }
       })());
@@ -6784,6 +6871,50 @@
         if (key === "exportReport") { exportCleanHtmlReport(); return; }
         if (key === "exportDiag") { exportDiagnosticBundle(); return; }
         if (key === "reportBug") { openBugReportModal(); }
+      }
+      const mobileHeaderMenuOptions = computed(() => {
+        const opts = [];
+        if (!isLive.value && hasStaticDemo.value) {
+          opts.push({ key: "toggleStatic", label: currentSave.value ? t("blankModeBtn", "切到纯空白图鉴") : t("demoPreviewBtn", "载入示例存档") });
+        }
+        if (isLive.value) {
+          opts.push({
+            key: "f5Follow",
+            label: autoFollowLatest.value ? t("f5AutoOn", "F5 自动跟进") : t("f5AutoOff", "F5 跟进: 关")
+          });
+        }
+        opts.push({
+          key: "spoiler",
+          label: spoilerSafeMode.value
+            ? t("spoilerOn", "防剧透: 开 (Act {act})", { act: spoilerCapAct.value })
+            : t("spoilerOff", "防剧透: 关")
+        });
+        opts.push({ key: "guide", label: t("guideHeaderBtn", "使用答疑") });
+        opts.push({
+          key: "langSwitch",
+          label: lang.value === "zh" ? t("mobileLangToEn", "Language: Switch to English") : t("mobileLangToZh", "语言：切换简体中文")
+        });
+        opts.push({
+          key: "themeSwitch",
+          label: isLightTheme.value ? t("mobileThemeToDark", "外观：切换暗夜模式") : t("mobileThemeToLight", "外观：切换浅色模式")
+        });
+        opts.push({ type: "divider", key: "m_div1" });
+        if (isLive.value) {
+          opts.push({ key: "reparse", label: t("reparse", "重解析"), disabled: !currentSave.value });
+        }
+        opts.push({ key: "exportReport", label: t("exportReport", "导出纯净战报") });
+        opts.push({ key: "exportDiag", label: t("exportDiag", "导出诊断包") });
+        opts.push({ key: "reportBug", label: t("reportBugMenuBtn", "反馈 Bug / 提 Issue") });
+        return opts;
+      });
+      function onSelectMobileHeaderMenu(key) {
+        if (key === "toggleStatic") { toggleStaticSaveMode(); return; }
+        if (key === "f5Follow") { toggleAutoFollowLatest(); return; }
+        if (key === "spoiler") { toggleSpoilerSafeMode(); return; }
+        if (key === "guide") { openGuideModal("save"); return; }
+        if (key === "langSwitch") { setLang(lang.value === "zh" ? "en" : "zh"); return; }
+        if (key === "themeSwitch") { toggleTheme(); return; }
+        onSelectHeaderTool(key);
       }
       const isLive = ref(false);
       const isLocalBrowserSave = ref(false);
@@ -7468,9 +7599,11 @@
           nextTick(() => window.scrollTo({ top: 0, behavior: "auto" }));
         }
       }
+      const mobileMoreActive = computed(() => ["milestones", "inventory", "story", "achievements"].includes(activeTab.value));
       function switchTab(tab) {
+        mobileMoreOpen.value = false;
         if (!tab || tab === activeTab.value) return;
-        commitNavTransition(() => { activeTab.value = tab; }, { scrollToTop: false });
+        commitNavTransition(() => { activeTab.value = tab; }, { scrollToTop: isMobile.value });
       }
       function jumpToMilestones(subView = "perma") {
         const reason = subView === "materials"
@@ -13307,7 +13440,7 @@
             const img = new Image();
             img.onload = () => resolve(img);
             img.onerror = () => { _spriteImgPromise = null; resolve(null); };
-            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.3.6";
+            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.4.0";
           });
         }
         return _spriteImgPromise;
@@ -16266,7 +16399,7 @@
         lang, setLang, toggleLang, langDropdownOptions, onSelectLang, t, escHtml, LAct, LSlot, LRarity, LRegion, LTag, getTagTone, LVendor, LClass, LClassCombo, LOwner, LElixir, LPermaStatus, LItemName, LItemMeta, LSpell, LMap, LRouteTag, LSaveType, LMemberName, DEFAULT_MEMBER_EN,
         LQuestGuide, LQuestDisplay, LPermaBonus, LMilestone, LBossTip, LFatalChoice, LGate, LTeamPreset, LPermaMeta, LBuild, LStoryComp, LStoryNight, LCompThresh, LApprovalTier, LRomanceLabel, LActiveCamp, LCampSlot, LAchTrack, LAchStep, LAchAudit, LAchChall, LMat, LTieflingRow, LEvidence,
         isLightTheme, toggleTheme,
-        isMobile, isCompactViewport, bdPresetsOpen, toggleBdPresetsOpen, headerToolsDropdownOptions, onSelectHeaderTool, isDemoMode, isLocalBrowserSave, hasStaticDemo, toggleStaticSaveMode,
+        isMobile, isCompactViewport, mobileMoreOpen, mobileMoreActive, bdPresetsOpen, toggleBdPresetsOpen, headerToolsDropdownOptions, onSelectHeaderTool, mobileHeaderMenuOptions, onSelectMobileHeaderMenu, isDemoMode, isLocalBrowserSave, hasStaticDemo, toggleStaticSaveMode,
         localLsvFileRef, wasmLoading, wasmProgressText, wasmCurrentPhase, wasmLoadedFiles, wasmTotalFiles, wasmLoadedBytes, wasmProgressPct, wasmTimeoutNotice, retryLastWasmLoad, dragOverlayActive, showSavePathHelper, savePathsList,
         copySavePath, triggerLocalLsvPicker, onSelectLocalLsvFile,
         isDiagReplay, diagReplayMeta, lastDiagError, importDiagFileRef,

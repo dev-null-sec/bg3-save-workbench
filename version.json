@@ -1,24 +1,36 @@
 {
-    "version":  "3.3.6",
-    "tag":  "v3.3.6",
-    "releasedAt":  "2026-12-18",
+    "version":  "3.4.0",
+    "tag":  "v3.4.0",
+    "releasedAt":  "2026-12-21",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "任务地图定位、英文海报排版修复与界面文案整理",
-    "titleEn":  "Act 3 Quest Map Routing, English Poster Wrapping \u0026 Clearer UI Copy",
+    "title":  "手机端底部导航改版、互动地图切页保留与存档及 BD 判定修复",
+    "titleEn":  "Mobile Bottom Navigation Bar, Map Tab Persistence \u0026 Save/BD Accuracy Fixes",
     "highlights":  [
-                       "任务地图定位修复：修正第三幕「为溺死鬼复仇」等跨区任务跳转地图时被后续「铁王座」关键词抢先命中、错跳至钢铁王座底图的问题，现优先按任务起始区域准确落回下城区主图。",
-                       "英文高清配装长图排版修复：修正英文模式下生成单人或 4 人备忘海报时左侧 Main Hand 与 Ranged Weapon 槽位标签超出列宽被右侧装备卡遮挡的问题，并将英文长句改为按完整词组自动换行。",
-                       "界面提示文案整理：将「绝版预警雷达」「防漏雷达」「实时对齐体检」「防剧透护航」「逃课外挂」「翻车红线」等生硬用语统一改为「跨幕绝版关口提醒」「尚未触发的重要支线」「与存档加点与专长对照」「实用物件」等清晰直观的表述。"
+                       "手机端底部导航改版：手机浏览器新增固定底部 5 项核心导航栏与「更多」2×2 弹出面板，收简顶部操作栏为紧凑工具条，并优化移动端任务总览卡片排布与互动地图触控提示。",
+                       "互动地图切页保活与交互修复：切去图鉴、任务等页签再回互动地图时自动保留当前缩放倍率、拖拽位置与已打开弹窗，修复点弹窗穿透误关、搜索词未同步分类计数、首次开防剧透未生效及拖出画布卡死问题（PR #16）。",
+                       "存档解析与剧情判定纠偏：修复德语/法语等逗号小数系统下地图坐标归零与带 BOM 存档读取失败，截断损坏档改为明确报错；修复倒地队友误判阵亡、钢铁王座误报错过第三幕关口、序章抬升为第一幕、已死/已定情同伴误触发双暧昧锁定与已看营地夜重复入队（PR #16）。",
+                       "BD 配装审计与网页读档修复：锁属性装备未生效时明确提示而非反推洗点，缺失属性不再伪装通过，鬼婆头皮与失落之镜按实际分配属性计算；修正重甲大师空格重复加点、灰矮人中甲、无连字符半精灵熟练、卡利德礼物凑偶误报与异常开卡数值显示；网页读档补齐 90 秒超时与切档防串档（PR #16）。",
+                       "诊断包安全与一键更新加固：导入他人诊断包改为纯文本安全展示并限制 32 MB 上限，补全 macOS/Linux/局域网路径与超深层对象脱敏；修复本地在线更新中途失败无法真回滚的问题，新增更新并发锁与更新包体积上限，并同步更新网页版内置解析引擎（PR #16）。"
                    ],
     "highlightsEn":  [
-                         "Act 3 Quest Map Routing Fix: Fixed cross-region Act 3 quests (such as Avenge the Drowned) jumping to the Iron Throne map instead of the Lower City Water Queen\u0027s House area.",
-                         "English Infographic Layout Fix: Expanded left-hand slot label widths (Main Hand, Off-Hand, Ranged) and switched Canvas text wrapping to word-boundary breaks so English build posters no longer clip labels or split words mid-word.",
-                         "Clearer Chinese UI Labels: Replaced overly technical or jargon-heavy Chinese headings and badges with direct, plain wording across overview gates, quest reminders, save comparisons, and achievement checks."
+                         "Mobile Bottom Navigation Redesign: Added a fixed 5-tab mobile bottom dock with a 2x2 More sheet, compacted the mobile header into a clean action bar, and refined mobile quest overview cards and map touch hints.",
+                         "Interactive Map State Persistence \u0026 Controls: Switching between tabs now preserves your map zoom, pan position, and open popover; fixed popover/zoom click-through, search-synced category counts, initial Spoiler Shield enforcement, and pointer-release stuck dragging (PR #16).",
+                         "Save Parsing \u0026 Story/Romance Accuracy: Fixed zeroed coordinates on comma-decimal locales, UTF-8 BOM SaveInfo.json failures, and silent truncated-save parsing; downed allies no longer read as dead, Iron Throne no longer trips Act 3 missable gates, Prologue stays Act 0, and dead/partnered companions or UUID-suffixed seen camp nights no longer cause false warnings (PR #16).",
+                         "Build Audit \u0026 Browser Parser Hardening: Inactive stat-lock gear now warns clearly instead of suggesting respecs, missing save abilities display cleanly instead of passing, and Hag\u0027s Hair/Mirror of Loss use actual assigned stats; fixed Heavy Armour Master/Duergar/Half-Elf/Khalid\u0027s Gift/point-buy edge cases and added a 90s browser WASM parse timeout with race-condition guards (PR #16).",
+                         "Diagnostic Bundle Safety \u0026 Real Updater Rollback: Escaped imported diagnostic companion thresholds with a 32 MB cap and expanded macOS/Linux/UNC redaction; fixed in-app updater multi-file rollback, added update concurrency locking and ZIP limits, and synced the in-browser WASM engine (PR #16)."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.3.6",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.3.6/bg3-save-workbench-v3.3.6-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.4.0",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.4.0/bg3-save-workbench-v3.4.0-win.zip",
     "history":  [
+                    {
+                        "version":  "3.4.0",
+                        "date":  "2026-12-21",
+                        "title":  "手机端底部导航改版、互动地图切页保留与存档及 BD 判定修复",
+                        "titleEn":  "Mobile Bottom Navigation Bar, Map Tab Persistence \u0026 Save/BD Accuracy Fixes",
+                        "summary":  "手机端升级固定底部导航与紧凑顶栏；合入 PR #16 修复地图切页保活、逗号小数坐标、诊断包安全、更新真回滚及多处剧情与 BD 审计边界，并同步网页版 WASM。",
+                        "summaryEn":  "Added mobile bottom navigation dock and compact header; merged PR #16 fixing map persistence, comma-decimal coords, diagnostic safety, real updater rollback, and story/BD audit edge cases, with synced WASM."
+                    },
                     {
                         "version":  "3.3.6",
                         "date":  "2026-12-18",
@@ -631,18 +643,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  938983,
-                      "sha256":  "1e38c6c9ce08e2a8becb1d13ee2dd23866ae2c5430150144cdca8d92d03ceee4"
+                      "size":  946954,
+                      "sha256":  "0c61b321461cbce17fb3706bb2ea0428e5f37622f9f70f088e22bbd6b872c6ab"
                   },
                   {
                       "path":  "README.md",
                       "size":  12887,
-                      "sha256":  "0afe4a236a4d43405cd80e44be54966f70daa11de3174099d4fc7487ff407c1b"
+                      "sha256":  "68fbec6e5457039c3ef36c26115f77c25959bd7075b79c4fd491a88d3b488dc7"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  11794,
-                      "sha256":  "d5ba2cf18fb999e158573b880d656dfe5e833457cad5c6ded74f9e6cff79578c"
+                      "sha256":  "447cf1f57f4d0accc31b54d392952d42cadac09e210ea33f7958a7980134a484"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -721,13 +733,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  895546,
-                      "sha256":  "a06b37d327b679114c3ed055c1323cd634ddb599acd16329e12fc6421c3cdbba"
+                      "size":  896234,
+                      "sha256":  "773678c018af45fd22493b2c1c5adf7cb3757914170e071b5262e074c04c3153"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  895520,
-                      "sha256":  "4b9981496b9e9fe8849d4fe59d560ac7a2af74d81bcd2e0413bef834f462f982"
+                      "size":  896208,
+                      "sha256":  "343a8ca229570c3dff78717e194961a0291cd9ac0519fce723e5ef652d1e2381"
                   },
                   {
                       "path":  "data/item_catalog.json",
@@ -781,8 +793,8 @@
                   },
                   {
                       "path":  "vendor/workbench.css",
-                      "size":  140540,
-                      "sha256":  "562d0957b01916ee434f11fc98ccb77f9ebd5aa84fa349781db6c0f405266f7f"
+                      "size":  146417,
+                      "sha256":  "f71696de3dc6b1ebe0f3775aeea02cd6678f3feedb2589b2fef731f2a0a99634"
                   },
                   {
                       "path":  "data/maps/bgo_ansur.jpg",
@@ -1021,18 +1033,18 @@
                   },
                   {
                       "path":  "wasm/_framework/Bg3SaveCore.wasm",
-                      "size":  170773,
-                      "sha256":  "345eb586c79da96b7c3450eeb22a0420691f1d83401e9600d7808a3a30208f12"
+                      "size":  172309,
+                      "sha256":  "68d5c8515ff8b3ab00cf314543a1263ab060a2f705c7be8507b6c661c980dfeb"
                   },
                   {
                       "path":  "wasm/_framework/Bg3SaveWasm.wasm",
                       "size":  10005,
-                      "sha256":  "fc5ba6cb6e454fa3821ee55edaf5edb9d4a79b67df4046919674cc016ca410ed"
+                      "sha256":  "697998380907e459d72e63540229948790f7b6e79e06bc6056e6eb360ec10fe3"
                   },
                   {
                       "path":  "wasm/_framework/blazor.boot.json",
                       "size":  6652,
-                      "sha256":  "36b9d5977a7b94e88b5e968d43bf280901e71f7eb29a3fa5334864f34bef934e"
+                      "sha256":  "39bce69b004421b22d0c4482898fa6eb056c3e384d6ea1c850c2e6568252aca0"
                   },
                   {
                       "path":  "wasm/_framework/dotnet.js",
