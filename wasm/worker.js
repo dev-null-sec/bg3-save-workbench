@@ -1,9 +1,12 @@
 // Dedicated Web Worker for pure-client BG3 .lsv save parsing (Mac / Linux / Steam Deck / Web)
 let initPromise = null;
+let initVer = null;
 let dotnetRuntime = null;
 
 async function ensureReady(ver) {
-  if (initPromise) return initPromise;
+  const targetVer = String(ver || "");
+  if (initPromise && initVer === targetVer) return initPromise;
+  initVer = targetVer;
   initPromise = (async () => {
     const q = ver ? `?v=${encodeURIComponent(ver)}` : "";
     let totalFiles = 72;
@@ -106,7 +109,7 @@ self.addEventListener("message", async (e) => {
       }
       const buf = msg.bytes instanceof Uint8Array ? msg.bytes : new Uint8Array(msg.buffer);
       if (buf.byteLength === 0) {
-        throw new Error("Empty save file buffer");
+        throw new Error("Empty or detached save file buffer");
       }
       const raw = exports.SaveWasmBridge.ParseLsvBytes(buf, msg.fileName || "save.lsv", Number(msg.lastModifiedMs || 0));
       const res = JSON.parse(raw);
@@ -118,7 +121,7 @@ self.addEventListener("message", async (e) => {
       id,
       ok: false,
       error: (err && err.message) ? err.message : String(err),
-      detail: (err && err.stack) ? err.stack : ""
+      detail: (err && err.name) ? err.name : ""
     });
   }
 });

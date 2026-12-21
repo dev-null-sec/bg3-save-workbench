@@ -142,43 +142,55 @@ public static class SaveAnalyzer
             throw new InvalidDataException("存档缺少 SaveInfo.json，无法解析基础队伍信息。");
 
         var saveInfo = JObject.Parse(Encoding.UTF8.GetString(saveInfoBytes).TrimStart('\uFEFF'));
+        var degradedSections = new JArray();
 
-        // 2. Read meta.lsf
+        // 2. Read meta.lsf (isolated so corrupted metadata degrades gracefully instead of aborting save load)
         var metaAttrs = new Dictionary<string, string>(StringComparer.Ordinal);
         var mods = new JArray();
         if (wanted.Files.TryGetValue("meta.lsf", out byte[]? metaBytes))
         {
-            using var mms = new MemoryStream(metaBytes, writable: false);
-            using var lr = new LSFReader(mms);
-            Resource metaRes = lr.Read();
-            if (metaRes.Regions.TryGetValue("MetaData", out var metaRegion) &&
-                metaRegion.Children.TryGetValue("MetaData", out var metaNodes) &&
-                metaNodes.Count > 0)
+            try
             {
-                Node metaNode = metaNodes[0];
-                foreach (var kv in metaNode.Attributes)
-                    metaAttrs[kv.Key] = kv.Value.AsString(Lsn) ?? "";
-
-                void CollectMods(Node node)
+                using var mms = new MemoryStream(metaBytes, writable: false);
+                using var lr = new LSFReader(mms);
+                Resource metaRes = lr.Read();
+                if (metaRes.Regions.TryGetValue("MetaData", out var metaRegion) &&
+                    metaRegion.Children.TryGetValue("MetaData", out var metaNodes) &&
+                    metaNodes.Count > 0)
                 {
-                    if (node.Name == "ModuleShortDesc")
+                    Node metaNode = metaNodes[0];
+                    foreach (var kv in metaNode.Attributes)
+                        metaAttrs[kv.Key] = kv.Value.AsString(Lsn) ?? "";
+
+                    void CollectMods(Node node)
                     {
-                        string mName = AttrStr(node, "Name");
-                        if (!string.IsNullOrEmpty(mName) && !CoreModules.Contains(mName))
+                        if (node.Name == "ModuleShortDesc")
                         {
-                            mods.Add(new JObject
+                            string mName = AttrStr(node, "Name");
+                            if (!string.IsNullOrEmpty(mName) && !CoreModules.Contains(mName))
                             {
-                                ["name"] = mName,
-                                ["folder"] = AttrStr(node, "Folder"),
-                                ["uuid"] = AttrStr(node, "UUID"),
-                            });
+                                mods.Add(new JObject
+                                {
+                                    ["name"] = mName,
+                                    ["folder"] = AttrStr(node, "Folder"),
+                                    ["uuid"] = AttrStr(node, "UUID"),
+                                });
+                            }
                         }
+                        foreach (var cl in node.Children.Values)
+                            foreach (var ch in cl)
+                                CollectMods(ch);
                     }
-                    foreach (var cl in node.Children.Values)
-                        foreach (var ch in cl)
-                            CollectMods(ch);
+                    CollectMods(metaNode);
                 }
-                CollectMods(metaNode);
+            }
+            catch (Exception ex)
+            {
+                degradedSections.Add(new JObject
+                {
+                    ["section"] = "meta",
+                    ["reason"] = ex.Message,
+                });
             }
         }
 
@@ -210,9 +222,11 @@ public static class SaveAnalyzer
 
         if (wanted.Files.TryGetValue("Globals.lsf", out byte[]? globalsBytes))
         {
-            using var gms = new MemoryStream(globalsBytes, writable: false);
-            using var glr = new LSFReader(gms);
-            Resource gRes = glr.Read();
+            try
+            {
+                using var gms = new MemoryStream(globalsBytes, writable: false);
+                using var glr = new LSFReader(gms);
+                Resource gRes = glr.Read();
 
             // Characters
             if (gRes.Regions.TryGetValue("Characters", out var chReg) &&
@@ -455,6 +469,15 @@ public static class SaveAnalyzer
                 naAttr.Value is byte[] naBytes)
             {
                 newAgeData = LsmfReader.Parse(naBytes);
+            }
+            }
+            catch (Exception ex)
+            {
+                degradedSections.Add(new JObject
+                {
+                    ["section"] = "globals",
+                    ["reason"] = ex.Message,
+                });
             }
         }
 
@@ -855,7 +878,7 @@ public static class SaveAnalyzer
             }
         }
 
-        bool hasEquippedDetection = newAgeData != null;
+        bool hasEquippedDetection = newAgeData != null && newAgeData.HasWieldingComponent;
 
         // 7. Attribute items to Party / Camp vs World
         var specialStatsSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -1185,7 +1208,7 @@ public static class SaveAnalyzer
                                     if (emqSteps.Contains(eds)) { state = "completed"; evidence.Add($"{eqid}:{eds}"); }
                                 }
                             }
-                            else
+                            else if (string.Equals(emq["status"]?.Value<string>(), "completed", StringComparison.OrdinalIgnoreCase))
                             {
                                 state = "completed"; evidence.Add($"任务:{eqid}");
                             }
@@ -1211,6 +1234,11 @@ public static class SaveAnalyzer
                         else if (state == "pending") state = "active";
                         evidence.AddRange(hits);
                     }
+                }
+
+                if (state == "completed")
+                {
+                    evidence.RemoveAll(e => e.StartsWith("进行中 (", StringComparison.Ordinal));
                 }
 
                 evalMilestones.Add(new JObject
@@ -1821,6 +1849,7 @@ public static class SaveAnalyzer
         {
             ["schemaVersion"] = 29,
             ["hasEquippedDetection"] = hasEquippedDetection,
+            ["degradedSections"] = degradedSections,
             ["cacheKey"] = cacheKey,
             ["saveName"] = saveName,
             ["folderName"] = folderName,

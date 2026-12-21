@@ -651,8 +651,8 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  951931,
-                      "sha256":  "ddedb480246ecf0de28adc2af9a41fccf943e5dff9a1e4e81e8c224c07253316"
+                      "size":  953547,
+                      "sha256":  "d9b7554b311a40532ec30c3726e98f083961b1ef654ea2c929d8455f0b4fc962"
                   },
                   {
                       "path":  "README.md",
@@ -666,13 +666,13 @@
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
-                      "size":  172544,
-                      "sha256":  "3ba0c181e67a506cb284d45d9ae1fe910058cd315c1652ec708c866f6cd8eb3b"
+                      "size":  173568,
+                      "sha256":  "3886942dbc2a1f6ff2d99ff6767b8ed0b9514ed8a315d899c81e3b1844eacbe8"
                   },
                   {
                       "path":  "bin/Bg3SaveTool.dll",
-                      "size":  11264,
-                      "sha256":  "4230cf1b73eb3fab12d6828801e47844d33e5f6016c9f87ac565e009a80092e1"
+                      "size":  11776,
+                      "sha256":  "a72f5e0ee49d50c4c9a9a9b8d2774acfb71fff2431f860484e81d9e4ca09c4fd"
                   },
                   {
                       "path":  "bin/Bg3SaveTool.deps.json",
@@ -686,13 +686,13 @@
                   },
                   {
                       "path":  "bin/parse_save.ps1",
-                      "size":  8886,
-                      "sha256":  "763d079d55f27cebee0ac836cffe5a434bbd5cc51b28bb3b6ec8882c4f60e4c9"
+                      "size":  11099,
+                      "sha256":  "7e14a865c1ade6b39d18886629a23101919bbbd37bed2ef5632d665cd249787c"
                   },
                   {
                       "path":  "bin/server.ps1",
-                      "size":  82342,
-                      "sha256":  "02f243f07f4aeddb06e2a1e4e23ed5ee467f79ed0b4bd1b08e954f566dac8992"
+                      "size":  82301,
+                      "sha256":  "df97255741fbb7d4bfccf39071bb91bd42c972a13eee721e6a2bc11151c123e1"
                   },
                   {
                       "path":  "data/achievements.js",
@@ -741,13 +741,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  902154,
-                      "sha256":  "c5e6f01aece104f8bf720db70948344421ff036003250705195999b3556d5679"
+                      "size":  902302,
+                      "sha256":  "7daf2b66f0c1f19def2ff471d5cebca1583d67d1ddc9a5d16be9dceda31679df"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  902128,
-                      "sha256":  "fac9055f5a697bca28e4de318e26c28e8e782a469f8e146a2f44bc0e70ef237b"
+                      "size":  902276,
+                      "sha256":  "b53ec12fb7569637c04083c9b1e6343253b4cb04fad71d69042e34878b4af89b"
                   },
                   {
                       "path":  "data/item_catalog.json",
@@ -796,8 +796,8 @@
                   },
                   {
                       "path":  "data/workbench_core.js",
-                      "size":  62980,
-                      "sha256":  "fddd9f7268b664245b5d0f36d3321ff74ebd303359e74895634de180d999c350"
+                      "size":  64300,
+                      "sha256":  "3f86f2783a2e4d528ad3a3d12bc54b008dd8b627ed28c753c392ffe1cde55d8e"
                   },
                   {
                       "path":  "vendor/workbench.css",
@@ -1391,8 +1391,8 @@
                   },
                   {
                       "path":  "wasm/worker.js",
-                      "size":  4650,
-                      "sha256":  "ce1d42dcd3c9589a2e91dddfca9e1263bc81d7fa03d5e1edcae347e982085802"
+                      "size":  4767,
+                      "sha256":  "661bfb57b35000080fa0d7240230997ad5e9318b76e68ed778d0df2412f682c3"
                   }
               ]
 }

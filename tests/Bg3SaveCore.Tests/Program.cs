@@ -307,6 +307,7 @@ Test("LsmfReader.Parse decodes synthetic LSMF equipped slots and Co-op display n
 
     var parsed = LsmfReader.Parse(buf);
     Assert(parsed != null, "LsmfReader.Parse returned null");
+    Assert(parsed!.HasWieldingComponent, "LsmfReader.Parse with WieldingComponent must set HasWieldingComponent=true");
     string entKey = $"{wearerGuid}|mag_test_sword_tpl";
     Assert(parsed!.EquippedByEntityAndItem.TryGetValue(entKey, out var eq) && eq.Count == 1 && eq.Peek().Key == "main",
         "EquippedByEntityAndItem missing main hand slot");
@@ -789,7 +790,8 @@ Test("Regression: LsmfReader survives corrupted offsets and parses saves without
     BitConverter.GetBytes((ushort)wNames.Length).CopyTo(wrapBuf, 36);
     var wrapParsed = LsmfReader.Parse(wrapBuf);
     Assert(wrapParsed != null, "LsmfReader.Parse must survive DisplayNames ulong wrap");
-    Assert(!wrapParsed!.DisplayNamesByEntityGuid.ContainsKey(heroGuid.ToString()),
+    Assert(!wrapParsed!.HasWieldingComponent, "LsmfReader.Parse without WieldingComponent must set HasWieldingComponent=false");
+    Assert(!wrapParsed.DisplayNamesByEntityGuid.ContainsKey(heroGuid.ToString()),
         "DisplayNames ulong wrap-around must NOT leak LSMF header bytes as character name");
 });
 
@@ -1072,6 +1074,278 @@ Test("Regression: StoryRomanceEvaluator TUT act=0, _Patch stripping, UUID doneNi
     Assert(summary["datingCount"]!.Value<int>() == 1, $"Expected datingCount=1 (only Astarion), got {summary["datingCount"]}");
     var queued = ((JArray)summary["queuedNights"]!).OfType<JObject>().Select(x => x["key"]?.Value<string>()).ToList();
     Assert(!queued.Contains("NIGHT_Astarion_Mirror"), "UUID-variant completed night must not re-queue");
+});
+
+Test("Regression: SaveAnalyzer isolates corrupted meta.lsf, Globals.lsf & StorySave.bin into degradedSections", () =>
+{
+    string repoRoot = FindRepoRoot();
+    var refs = new SaveRefData(
+        JObject.Parse(File.ReadAllText(Path.Combine(repoRoot, "data", "game_dict.json"), Encoding.UTF8)),
+        JObject.Parse(File.ReadAllText(Path.Combine(repoRoot, "data", "guide_checklist.json"), Encoding.UTF8)),
+        JObject.Parse(File.ReadAllText(Path.Combine(repoRoot, "data", "story_romance.json"), Encoding.UTF8)));
+
+    byte[] saveInfoBytes = Encoding.UTF8.GetBytes("""
+    {
+      "Save Name": "DegradedTest",
+      "Current Level": "WLD_Main_A",
+      "Active Party": {
+        "Characters": [
+          {
+            "Origin": "DarkUrge",
+            "Name": "Survivor",
+            "Level": 5,
+            "Position": [10.0, 0.0, 20.0],
+            "Classes": [{ "Main": "Fighter", "Sub": "BattleMaster", "Level": 5 }]
+          }
+        ]
+      }
+    }
+    """);
+    byte[] badMeta = Encoding.ASCII.GetBytes("NOT_A_VALID_LSF_META");
+    byte[] badGlobals = Encoding.ASCII.GetBytes("NOT_A_VALID_LSF_GLOBALS");
+    byte[] badStory = Encoding.ASCII.GetBytes("NOT_A_VALID_STORY_BIN");
+
+    var payloads = new (string Name, byte[] Data)[]
+    {
+        ("SaveInfo.json", saveInfoBytes),
+        ("meta.lsf", badMeta),
+        ("Globals.lsf", badGlobals),
+        ("StorySave.bin", badStory),
+    };
+
+    using var ms = new MemoryStream();
+    using var bw = new BinaryWriter(ms, Encoding.UTF8, leaveOpen: true);
+    bw.Write(new byte[40]);
+    byte[] rawList = new byte[payloads.Length * 272];
+    for (int i = 0; i < payloads.Length; i++)
+    {
+        long off = ms.Position;
+        bw.Write(payloads[i].Data);
+        int baseOff = i * 272;
+        byte[] nb = Encoding.UTF8.GetBytes(payloads[i].Name);
+        Array.Copy(nb, 0, rawList, baseOff, nb.Length);
+        BitConverter.GetBytes((uint)((ulong)off & 0xFFFFFFFF)).CopyTo(rawList, baseOff + 256);
+        BitConverter.GetBytes((ushort)(((ulong)off >> 32) & 0xFFFF)).CopyTo(rawList, baseOff + 260);
+        rawList[baseOff + 262] = 0;
+        rawList[baseOff + 263] = 0;
+        BitConverter.GetBytes((uint)payloads[i].Data.Length).CopyTo(rawList, baseOff + 264);
+        BitConverter.GetBytes((uint)payloads[i].Data.Length).CopyTo(rawList, baseOff + 268);
+    }
+    byte[] compList = new byte[LZ4Codec.MaximumOutputSize(rawList.Length)];
+    int compLen = LZ4Codec.Encode(rawList, 0, rawList.Length, compList, 0, compList.Length);
+    Array.Resize(ref compList, compLen);
+    ulong listOff = (ulong)ms.Position;
+    bw.Write((uint)payloads.Length);
+    bw.Write((uint)compList.Length);
+    bw.Write(compList);
+    ms.Position = 0;
+    bw.Write(0x4B50534Cu);
+    bw.Write(18u);
+    bw.Write(listOff);
+    bw.Write((uint)(8 + compList.Length));
+    bw.Write((byte)0);
+    bw.Write((byte)0);
+    bw.Write(new byte[16]);
+    bw.Write((ushort)1);
+    bw.Flush();
+
+    ms.Position = 0;
+    var outData = SaveAnalyzer.Analyze(ms, refs, "DegradedTest.lsv", "DegradedTest", "", "DEGRADEDKEY00001");
+    Assert(outData.Parsed["saveName"]?.Value<string>() == "DegradedTest", "Degraded save should still preserve SaveInfo saveName");
+    Assert((outData.Parsed["party"] as JArray)?.Count == 1, "Degraded save should still preserve party from SaveInfo");
+    Assert(outData.Parsed["hasEquippedDetection"]?.Value<bool>() == false, "Degraded Globals must yield hasEquippedDetection=false");
+    Assert(outData.Parsed["storyRomance"]?["available"]?.Value<bool>() == false, "Corrupted StorySave must yield storyRomance.available=false");
+    var degraded = (outData.Parsed["degradedSections"] as JArray)?.OfType<JObject>().Select(x => x["section"]?.Value<string>()).ToHashSet(StringComparer.Ordinal) ?? [];
+    Assert(degraded.Contains("meta") && degraded.Contains("globals"), $"Expected meta & globals in degradedSections, got [{string.Join(",", degraded)}]");
+});
+
+Test("Regression: Milestones empty extraQuests.doneSteps requires completed status and clears stale active evidence", () =>
+{
+    var miniDict = new JObject
+    {
+        ["quests"] = new JObject
+        {
+            ["Q_MAIN"] = new JObject { ["title"] = "MainQuest", ["steps"] = new JObject() },
+            ["Q_ACTIVE"] = new JObject { ["title"] = "ActiveExtra", ["steps"] = new JObject() },
+            ["Q_DONE"] = new JObject { ["title"] = "DoneExtra", ["steps"] = new JObject() },
+        },
+        ["itemsByStats"] = new JObject(),
+        ["itemsByTpl"] = new JObject(),
+        ["charsByTpl"] = new JObject(),
+    };
+    var miniGuide = new JObject
+    {
+        ["milestones"] = new JArray
+        {
+            new JObject
+            {
+                ["id"] = "ms_active_extra_should_not_complete",
+                ["act"] = "Act 1",
+                ["name"] = "ExtraActiveTest",
+                ["extraQuests"] = new JArray { new JObject { ["questId"] = "Q_ACTIVE" } },
+            },
+            new JObject
+            {
+                ["id"] = "ms_upgraded_clears_active_evidence",
+                ["act"] = "Act 1",
+                ["name"] = "UpgradeCleanupTest",
+                ["questId"] = "Q_MAIN",
+                ["doneSteps"] = new JArray { "UNREACHED_STEP" },
+                ["extraQuests"] = new JArray { new JObject { ["questId"] = "Q_DONE" } },
+            },
+        },
+        ["permaBonuses"] = new JArray(),
+        ["builds"] = new JArray(),
+        ["missableGates"] = new JArray(),
+    };
+    var miniStory = new JObject
+    {
+        ["companions"] = new JArray(),
+        ["campNights"] = new JArray(),
+        ["camps"] = new JObject(),
+    };
+    var refs = new SaveRefData(miniDict, miniGuide, miniStory);
+
+    // Build authentic BG3 Globals.lsf via LSXReader -> LSFWriter containing Q_MAIN (active), Q_ACTIVE (active), Q_DONE (completed)
+    string lsxXml = """
+    <?xml version="1.0" encoding="utf-8"?>
+    <save>
+      <version major="4" minor="0" revision="9" build="0" lslib_meta="v1,bswap_guids" />
+      <region id="Journal">
+        <node id="Journal">
+          <children>
+            <node id="QuestCategories">
+              <children>
+                <node id="QuestCategory">
+                  <attribute id="QuestID" type="FixedString" value="Q_DONE" />
+                  <attribute id="CategoryID" type="FixedString" value="CompletedQuests" />
+                </node>
+              </children>
+            </node>
+            <node id="Quests">
+              <children>
+                <node id="Quests">
+                  <children>
+                    <node id="QuestsProgress">
+                      <attribute id="MapKey" type="FixedString" value="Q_MAIN" />
+                      <children>
+                        <node id="MapValue">
+                          <children>
+                            <node id="Quest">
+                              <attribute id="QuestUnlocked" type="bool" value="true" />
+                              <attribute id="QuestDisabled" type="bool" value="false" />
+                              <attribute id="UnlockedByStepID" type="FixedString" value="STEP_IN_PROGRESS" />
+                            </node>
+                          </children>
+                        </node>
+                      </children>
+                    </node>
+                    <node id="QuestsProgress">
+                      <attribute id="MapKey" type="FixedString" value="Q_ACTIVE" />
+                      <children>
+                        <node id="MapValue">
+                          <children>
+                            <node id="Quest">
+                              <attribute id="QuestUnlocked" type="bool" value="true" />
+                              <attribute id="QuestDisabled" type="bool" value="false" />
+                              <attribute id="UnlockedByStepID" type="FixedString" value="STEP_ACTIVE" />
+                            </node>
+                          </children>
+                        </node>
+                      </children>
+                    </node>
+                    <node id="QuestsProgress">
+                      <attribute id="MapKey" type="FixedString" value="Q_DONE" />
+                      <children>
+                        <node id="MapValue">
+                          <children>
+                            <node id="Quest">
+                              <attribute id="QuestUnlocked" type="bool" value="true" />
+                              <attribute id="QuestDisabled" type="bool" value="false" />
+                              <attribute id="UnlockedByStepID" type="FixedString" value="STEP_FINISHED" />
+                            </node>
+                          </children>
+                        </node>
+                      </children>
+                    </node>
+                  </children>
+                </node>
+              </children>
+            </node>
+          </children>
+        </node>
+      </region>
+    </save>
+    """;
+    Resource gRes;
+    using (var xms = new MemoryStream(Encoding.UTF8.GetBytes(lsxXml), writable: false))
+    using (var xr = new LSXReader(xms))
+    {
+        gRes = xr.Read();
+    }
+
+    byte[] globalsBytes;
+    using (var lsfMs = new MemoryStream())
+    {
+        var writer = new LSFWriter(lsfMs)
+        {
+            Version = LSLib.LS.Enums.LSFVersion.VerBG3,
+            Compression = CompressionMethod.None,
+        };
+        writer.Write(gRes);
+        globalsBytes = lsfMs.ToArray();
+    }
+
+    byte[] saveInfoBytes = Encoding.UTF8.GetBytes("""{"Save Name":"MilestoneTest","Current Level":"WLD_Main_A","Active Party":{"Characters":[]}}""");
+    var payloads = new (string Name, byte[] Data)[] { ("SaveInfo.json", saveInfoBytes), ("Globals.lsf", globalsBytes) };
+    using var ms = new MemoryStream();
+    using var bw = new BinaryWriter(ms, Encoding.UTF8, leaveOpen: true);
+    bw.Write(new byte[40]);
+    byte[] rawList = new byte[payloads.Length * 272];
+    for (int i = 0; i < payloads.Length; i++)
+    {
+        long off = ms.Position;
+        bw.Write(payloads[i].Data);
+        int baseOff = i * 272;
+        byte[] nb = Encoding.UTF8.GetBytes(payloads[i].Name);
+        Array.Copy(nb, 0, rawList, baseOff, nb.Length);
+        BitConverter.GetBytes((uint)((ulong)off & 0xFFFFFFFF)).CopyTo(rawList, baseOff + 256);
+        BitConverter.GetBytes((ushort)(((ulong)off >> 32) & 0xFFFF)).CopyTo(rawList, baseOff + 260);
+        rawList[baseOff + 262] = 0;
+        rawList[baseOff + 263] = 0;
+        BitConverter.GetBytes((uint)payloads[i].Data.Length).CopyTo(rawList, baseOff + 264);
+        BitConverter.GetBytes((uint)payloads[i].Data.Length).CopyTo(rawList, baseOff + 268);
+    }
+    byte[] compList = new byte[LZ4Codec.MaximumOutputSize(rawList.Length)];
+    int compLen = LZ4Codec.Encode(rawList, 0, rawList.Length, compList, 0, compList.Length);
+    Array.Resize(ref compList, compLen);
+    ulong listOff = (ulong)ms.Position;
+    bw.Write((uint)payloads.Length);
+    bw.Write((uint)compList.Length);
+    bw.Write(compList);
+    ms.Position = 0;
+    bw.Write(0x4B50534Cu);
+    bw.Write(18u);
+    bw.Write(listOff);
+    bw.Write((uint)(8 + compList.Length));
+    bw.Write((byte)0);
+    bw.Write((byte)0);
+    bw.Write(new byte[16]);
+    bw.Write((ushort)1);
+    bw.Flush();
+
+    ms.Position = 0;
+    var res = SaveAnalyzer.Analyze(ms, refs, "MilestoneTest.lsv", "MilestoneTest", "", "MSKEY00000000001");
+    Assert((res.Parsed["degradedSections"] as JArray)?.Count == 0, $"Synthetic Globals.lsf must not degrade: {res.Parsed["degradedSections"]}");
+    Assert((res.Parsed["quests"] as JArray)?.Count == 3, $"Expected 3 quests parsed from synthetic Globals.lsf, got {(res.Parsed["quests"] as JArray)?.Count}");
+    var msArr = (JArray)res.Parsed["milestones"]!;
+    var m1 = msArr.OfType<JObject>().First(x => x["id"]?.Value<string>() == "ms_active_extra_should_not_complete");
+    Assert(m1["state"]?.Value<string>() != "completed", $"Active extraQuest without doneSteps must NOT mark completed, got {m1["state"]}");
+    var m2 = msArr.OfType<JObject>().First(x => x["id"]?.Value<string>() == "ms_upgraded_clears_active_evidence");
+    Assert(m2["state"]?.Value<string>() == "completed", $"Completed extraQuest must mark completed, got {m2["state"]}");
+    var m2Ev = ((JArray)m2["evidence"]!).Select(x => x.Value<string>() ?? "").ToList();
+    Assert(!m2Ev.Any(e => e.StartsWith("进行中 (", StringComparison.Ordinal)), $"Completed milestone must clear stale active evidence, got [{string.Join(", ", m2Ev)}]");
+    Assert(m2Ev.Any(e => e.Contains("Q_DONE", StringComparison.Ordinal)), $"Completed milestone must retain completion evidence, got [{string.Join(", ", m2Ev)}]");
 });
 
 if (failed > 0)

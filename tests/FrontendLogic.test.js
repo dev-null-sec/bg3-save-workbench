@@ -976,4 +976,61 @@ test("Regression: Unified BG3 stacking order parity (Birthright+Mirror=24, Might
   assert.ok(conIss && conIss.msg.includes("若计划长期佩戴"), `Expected conditional ZH lock wording, got: ${conIss && conIss.msg}`);
 });
 
+test("Regression: parseStatStringToMap word boundary, invalid primaryKey, gear dedup, prototype guard, feat fallback & redundant lock under high natural stat", () => {
+  // 1) Word boundary prevents matching inside Chinese compounds or English words
+  const parsedNoise = core.parseStatStringToMap("护力16 ASTR 14 敏16 体14 智8 感12 魅14");
+  assert.strictEqual(parsedNoise.str, 8, `Noise '护力16 ASTR 14' must not match STR, got ${parsedNoise.str}`);
+  assert.strictEqual(parsedNoise.dex, 16, "Valid '敏16' must still match");
+
+  // 2) Invalid primaryKey must not silently mark STR as primary
+  const badPk = core.computePointBuyMeta({ str: 8, dex: 16, con: 14, int: 8, wis: 12, cha: 16 }, "invalid_key", "zh");
+  assert.strictEqual(badPk.pbOk, true, "Valid 27-point split must remain pbOk");
+  assert.ok(badPk.cells.every(c => !c.isPrim), "Invalid primaryKey must not falsely mark any stat cell as primary");
+
+  // 3) Duplicate additive gear IDs in slotItemIds must not double-apply, and prototype keys like 'constructor' must be ignored
+  const dupGear = core.computeMemberStatBreakdown({
+    stMap: { str: 8, dex: 16, con: 14, int: 8, wis: 12, cha: 14 },
+    primaryKey: "dex",
+    asiBonus: 0,
+    slotItemIds: ["MAG_BarbMonk_Defensive_Cloth", "MAG_BarbMonk_Defensive_Cloth", "constructor", "toString"]
+  });
+  assert.strictEqual(dupGear.finals.dex, 18, `Duplicate Graceful Cloth must only add +2 once -> 18 DEX, got ${dupGear.finals.dex}`);
+
+  // 4) Dual-option Chinese ASI '智力或感知+2'
+  const dualZh = core.inferAsiAndHalfFeats("4级智力或感知+2", "wis");
+  assert.strictEqual(dualZh.asi, 2, "Dual-option Chinese ASI must route to primaryKey wis");
+  assert.strictEqual(dualZh.halfByKey.int, 0, "Dual-option Chinese ASI must not double-add int");
+
+  // 5) countSaveEarnedFeats fallback without classSplits handles pure Fighter/Rogue but not multiclass
+  assert.strictEqual(core.countSaveEarnedFeats([], 6, "战士"), 2, "Pure Lv6 Fighter fallback must earn 2 feats");
+  assert.strictEqual(core.countSaveEarnedFeats([], 10, "游荡者"), 3, "Pure Lv10 Rogue fallback must earn 3 feats");
+  assert.strictEqual(core.countSaveEarnedFeats([], 10, "战士 / 游荡者"), 2, "Multiclass fallback without splits must not over-count");
+
+  // 6) Redundant overlapping lock sources still reported even when natural stat exceeds the highest lock
+  const natBeatsRedundant = core.auditSaveMemberAgainstBd({
+    stMap: { str: 16, dex: 14, con: 14, int: 8, wis: 10, cha: 10 },
+    primaryKey: "str",
+    featsStr: "4级力量+2 / 8级力量+2",
+    classHints: ["战士"],
+    buildName: "战士",
+    saveEquippedIds: ["UNI_ARM_OfGiantHillStrength_Gloves", "UND_StrengthChair_Leg", "constructor"],
+    savePermaAcquired: { arajForSelf: true },
+    saveMember: {
+      level: 12,
+      classes: "战士",
+      classSplits: [{ key: "fighter", zh: "战士", level: 12 }],
+      mirrorStat: "str",
+      elixir: "山丘巨人力量灵药",
+      baseAbilities: { str: 16, dex: 14, con: 14, int: 8, wis: 10, cha: 10 },
+      saveFeats: [
+        { level: 4, key: "AbilityImprovement", zh: "属性提升", adds: { str: 2 } },
+        { level: 8, key: "AbilityImprovement", zh: "属性提升", adds: { str: 2 } }
+      ],
+      abilities: { str: 24, dex: 14, con: 14, int: 8, wis: 10, cha: 10 }
+    }
+  });
+  assert.ok(natBeatsRedundant.issues.some(i => i.code === "lock_exceeded_by_natural"), "Expected lock_exceeded_by_natural");
+  assert.ok(natBeatsRedundant.issues.some(i => i.code === "redundant_lock_source"), "Expected redundant_lock_source even when natural STR beats lock");
+});
+
 console.log(`FrontendLogic.test.js PASSED (${passed} tests).`);

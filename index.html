@@ -52,7 +52,7 @@
   <script src="data/version.js?v=3.4.1"></script>
   <script src="data/demo_snapshot.js?v=3.4.1"></script>
   <script>
-    if (location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost") {
+    if (location.protocol === "file:") {
       document.write('<script src="data/snapshot.js"><\/script>');
     }
   </script>
@@ -6969,6 +6969,23 @@
         { os: "Windows", path: "%LOCALAPPDATA%\\Larian Studios\\Baldur's Gate 3\\PlayerProfiles\\Public\\Savegames\\Story" }
       ];
       const localBrowserSavesMap = new Map();
+      const MAX_LOCAL_BROWSER_SAVES = 12;
+      function putLocalBrowserSave(key, entry) {
+        if (!key) return;
+        if (localBrowserSavesMap.has(key)) localBrowserSavesMap.delete(key);
+        localBrowserSavesMap.set(key, entry);
+        while (localBrowserSavesMap.size > MAX_LOCAL_BROWSER_SAVES) {
+          let evicted = false;
+          for (const k of localBrowserSavesMap.keys()) {
+            if (k !== selectedSavePath.value && k !== key) {
+              localBrowserSavesMap.delete(k);
+              evicted = true;
+              break;
+            }
+          }
+          if (!evicted) break;
+        }
+      }
       let wasmWorker = null;
       let wasmJobSeq = 0;
       const wasmPendingJobs = new Map();
@@ -7024,6 +7041,13 @@
         const s = currentSave.value;
         if (!s) return [];
         const reasons = [];
+        const degradedList = Array.isArray(s.degradedSections) ? s.degradedSections : [];
+        if (degradedList.some(d => d && d.section === "meta")) {
+          reasons.push(t("degradedReasonMeta", "存档元数据（meta.lsf）未能读取"));
+        }
+        if (degradedList.some(d => d && d.section === "globals")) {
+          reasons.push(t("degradedReasonGlobals", "全局状态与物品库（Globals.lsf）未能读取"));
+        }
         if (s.storyRomance && s.storyRomance.available === false) {
           reasons.push(t("degradedReasonStory", "营地长休与好感剧情库未能读取"));
         }
@@ -10509,7 +10533,13 @@
         wasmTimeoutNotice.active = false;
         wasmTimeoutMsOverride = 28000;
         if (typeof lastWasmRetryFn === "function") {
-          await lastWasmRetryFn();
+          try {
+            await lastWasmRetryFn();
+          } catch (err) {
+            const msg = (err && err.message) ? err.message : String(err);
+            lastDiagError.value = t("errParseFailed", "解析存档失败") + ": " + msg;
+            message.error(t("toastParseErr", "解析存档失败: " + msg, { err: msg }), { duration: 5000 });
+          }
         } else {
           triggerLocalLsvPicker();
         }
@@ -10519,7 +10549,7 @@
         const showLoading = !(opts && opts.showLoading === false);
         const reqSeq = (opts && typeof opts.reqSeq === "number") ? opts.reqSeq : saveLoadSeq;
         const fname = String(lsvPath || "").split(/[\\/]/).pop() || "save.lsv";
-        lastWasmRetryFn = () => fetchAndParseLiveSaveViaWasm(lsvPath, opts);
+        lastWasmRetryFn = () => loadSave(lsvPath, false, opts);
         if (showLoading) {
           wasmTimeoutNotice.active = false;
           wasmLoading.value = true;
@@ -10534,7 +10564,7 @@
           if (reqSeq !== saveLoadSeq) return { parsed: null, thumbDataUrl: "", elapsedMs: 0 };
           const parsed = res.parsed;
           const thumbDataUrl = res.thumbDataUrl || "";
-          localBrowserSavesMap.set(lsvPath, { parsed, thumbDataUrl });
+          putLocalBrowserSave(lsvPath, { parsed, thumbDataUrl });
           return { parsed, thumbDataUrl, elapsedMs: res.elapsedMs || 0 };
         } finally {
           if (showLoading && reqSeq === saveLoadSeq) {
@@ -10581,7 +10611,7 @@
           const parsed = res.parsed;
           const thumbDataUrl = res.thumbDataUrl || "";
           const vPath = "wasm://" + (parsed.cacheKey || fname);
-          localBrowserSavesMap.set(vPath, { parsed, thumbDataUrl });
+          putLocalBrowserSave(vPath, { parsed, thumbDataUrl });
 
           const entryMeta = {
             type: parsed.isHonour ? "荣誉存档" : "本地存档",
@@ -10829,13 +10859,19 @@
           }
         }
         const aItemCounts = new Map();
-        for (const it of (a.ownedItems || [])) aItemCounts.set(it.stats, (aItemCounts.get(it.stats) || 0) + 1);
+        for (const it of (a.ownedItems || [])) {
+          const ik = it && (it.stats || it.tpl) ? String(it.stats || it.tpl) : "";
+          if (!ik) continue;
+          aItemCounts.set(ik, (aItemCounts.get(ik) || 0) + 1);
+        }
         const bItemCounts = new Map();
         const newItems = [];
         for (const it of (b.ownedItems || [])) {
-          const nextCnt = (bItemCounts.get(it.stats) || 0) + 1;
-          bItemCounts.set(it.stats, nextCnt);
-          if (nextCnt > (aItemCounts.get(it.stats) || 0)) newItems.push(it);
+          const ik = it && (it.stats || it.tpl) ? String(it.stats || it.tpl) : "";
+          if (!ik) continue;
+          const nextCnt = (bItemCounts.get(ik) || 0) + 1;
+          bItemCounts.set(ik, nextCnt);
+          if (nextCnt > (aItemCounts.get(ik) || 0)) newItems.push(it);
         }
         const aWps = new Set(a.waypoints || []);
         const newWaypoints = (b.waypoints || []).filter(w => !aWps.has(w));
@@ -16090,22 +16126,23 @@
         }
         if (location.protocol.startsWith("http") && (location.hostname === "127.0.0.1" || location.hostname === "localhost")) {
           try {
-            const [resSaves, resCat, resProf] = await Promise.all([
-              fetch("/api/saves"),
-              fetch("/api/catalog").catch(() => null),
-              fetch("/api/profile").catch(() => null)
-            ]);
-            if (resCat && resCat.ok) {
-              const cj = await resCat.json();
-              if (cj.ok && Array.isArray(cj.catalog)) catalog.value = cj.catalog;
-              if (cj.userTags && cj.userTags.items && Object.keys(cj.userTags.items).length > 0) {
-                userTags.items = { ...cj.userTags.items, ...userTags.items };
-                userTags.customTags = Array.from(new Set([...(cj.userTags.customTags || []), ...userTags.customTags]));
-              }
-            }
-            if (resSaves.ok) {
+            const resSaves = await fetch("/api/saves");
+            const savesCt = (resSaves.headers && resSaves.headers.get ? (resSaves.headers.get("content-type") || "") : "").toLowerCase();
+            if (resSaves.ok && savesCt.includes("json")) {
               const sj = await resSaves.json();
-              if (sj.ok && Array.isArray(sj.saves)) {
+              if (sj && sj.ok && Array.isArray(sj.saves)) {
+                const [resCat, resProf] = await Promise.all([
+                  fetch("/api/catalog").catch(() => null),
+                  fetch("/api/profile").catch(() => null)
+                ]);
+                if (resCat && resCat.ok) {
+                  const cj = await resCat.json();
+                  if (cj.ok && Array.isArray(cj.catalog)) catalog.value = cj.catalog;
+                  if (cj.userTags && cj.userTags.items && Object.keys(cj.userTags.items).length > 0) {
+                    userTags.items = { ...cj.userTags.items, ...userTags.items };
+                    userTags.customTags = Array.from(new Set([...(cj.userTags.customTags || []), ...userTags.customTags]));
+                  }
+                }
                 isLive.value = true;
                 saves.value = sj.saves;
                 if (resProf && resProf.ok) {
@@ -16136,12 +16173,10 @@
                 const errStr = (sj && sj.error) || "unknown";
                 lastDiagError.value = t("errSavesApi", "存档列表接口异常: " + errStr, { err: errStr });
               }
-            } else {
+            } else if (resSaves.status >= 500) {
               lastDiagError.value = t("errHttpStatus", `存档列表 HTTP ${resSaves.status}`, { status: resSaves.status });
             }
           } catch (e) {
-            const msg = e && e.message ? e.message : String(e);
-            lastDiagError.value = t("errLocalConnect", "本地服务连接失败: " + msg, { err: msg });
             console.warn("Live API unavailable, falling back to static mode", e);
           }
         }

@@ -18,7 +18,7 @@ internal static class Program
     {
         if (args.Length < 3)
         {
-            Console.WriteLine("Usage: Bg3SaveTool <info|full|parse> <lsvPath> <outDir> [dataDir]");
+            Console.WriteLine("Usage: Bg3SaveTool <info|full|parse> <lsvPath> <outDir> [dataDir] [cacheKey]");
             return 1;
         }
 
@@ -27,7 +27,7 @@ internal static class Program
         string outDir = args[2];
         if (mode is not ("info" or "full" or "parse"))
         {
-            Console.Error.WriteLine($"Unknown mode: {mode}. Usage: Bg3SaveTool <info|full|parse> <lsvPath> <outDir> [dataDir]");
+            Console.Error.WriteLine($"Unknown mode: {mode}. Usage: Bg3SaveTool <info|full|parse> <lsvPath> <outDir> [dataDir] [cacheKey]");
             return 1;
         }
         if (!File.Exists(lsvPath))
@@ -41,10 +41,13 @@ internal static class Program
         {
             if (mode == "parse")
             {
-                string dataDir = args.Length >= 4
+                string dataDir = args.Length >= 4 && !string.IsNullOrWhiteSpace(args[3])
                     ? args[3]
                     : Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "data"));
-                return RunParseMode(lsvPath, outDir, dataDir);
+                string? cacheKeyOverride = args.Length >= 5 && !string.IsNullOrWhiteSpace(args[4])
+                    ? args[4].Trim()
+                    : null;
+                return RunParseMode(lsvPath, outDir, dataDir, cacheKeyOverride);
             }
 
             return RunExtractMode(mode, lsvPath, outDir);
@@ -56,12 +59,30 @@ internal static class Program
         }
     }
 
-    private static int RunParseMode(string lsvPath, string outDir, string dataDir)
+    private static void WriteAllBytesAtomic(string targetPath, byte[] bytes)
+    {
+        string tmp = $"{targetPath}.tmp.{Guid.NewGuid():N}";
+        try
+        {
+            File.WriteAllBytes(tmp, bytes);
+            File.Move(tmp, targetPath, overwrite: true);
+        }
+        finally
+        {
+            try
+            {
+                if (File.Exists(tmp)) File.Delete(tmp);
+            }
+            catch { }
+        }
+    }
+
+    private static int RunParseMode(string lsvPath, string outDir, string dataDir, string? cacheKeyOverride = null)
     {
         var fi = new FileInfo(lsvPath);
         if (!fi.Exists) throw new FileNotFoundException("Save file not found", lsvPath);
 
-        string cacheKey = ComputeCacheKey(fi);
+        string cacheKey = !string.IsNullOrEmpty(cacheKeyOverride) ? cacheKeyOverride : ComputeCacheKey(fi);
         var refs = new SaveRefData(
             JObject.Parse(File.ReadAllText(Path.Combine(dataDir, "game_dict.json"), Utf8NoBom)),
             JObject.Parse(File.ReadAllText(Path.Combine(dataDir, "guide_checklist.json"), Utf8NoBom)),
@@ -77,9 +98,9 @@ internal static class Program
             cacheKey,
             fi.LastWriteTime);
 
-        File.WriteAllText(Path.Combine(outDir, "parsed.json"), output.Parsed.ToString(Formatting.Indented), Utf8NoBom);
+        WriteAllBytesAtomic(Path.Combine(outDir, "parsed.json"), Utf8NoBom.GetBytes(output.Parsed.ToString(Formatting.Indented)));
         if (output.ThumbWebp != null && output.ThumbWebp.Length > 0)
-            File.WriteAllBytes(Path.Combine(outDir, "thumb.webp"), output.ThumbWebp);
+            WriteAllBytesAtomic(Path.Combine(outDir, "thumb.webp"), output.ThumbWebp);
 
         return 0;
     }
@@ -102,6 +123,7 @@ internal static class Program
             (mode == "full" && nm.Equals("StorySave.bin", StringComparison.OrdinalIgnoreCase)));
 
         bool thumbWritten = false;
+        bool storyFailed = false;
         foreach (var (nm, bytes) in files)
         {
             if (nm.Equals("SaveInfo.json", StringComparison.OrdinalIgnoreCase))
@@ -133,11 +155,12 @@ internal static class Program
                 }
                 catch (Exception ex)
                 {
-                    Console.Error.WriteLine("StorySave skip: " + ex.Message);
+                    storyFailed = true;
+                    Console.Error.WriteLine("StorySave error: " + ex.Message);
                 }
             }
         }
-        return 0;
+        return storyFailed ? 2 : 0;
     }
 
     private static void WriteLsfAsLsx(byte[] lsfBytes, string outPath)
