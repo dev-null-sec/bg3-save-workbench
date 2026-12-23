@@ -39,18 +39,18 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=3.4.3"></script>
-  <script src="data/guide_checklist.js?v=3.4.3"></script>
-  <script src="data/builds_db.js?v=3.4.3"></script>
-  <script src="data/quest_guides.js?v=3.4.3"></script>
-  <script src="data/achievements.js?v=3.4.3"></script>
-  <script src="data/maps_meta.js?v=3.4.3"></script>
-  <script src="data/story_romance.js?v=3.4.3"></script>
-  <script src="data/i18n_en.js?v=3.4.3"></script>
-  <script src="data/mechanics_db.js?v=3.4.3"></script>
-  <script src="data/workbench_core.js?v=3.4.3"></script>
-  <script src="data/version.js?v=3.4.3"></script>
-  <script src="data/demo_snapshot.js?v=3.4.3"></script>
+  <script src="data/catalog.js?v=3.4.4"></script>
+  <script src="data/guide_checklist.js?v=3.4.4"></script>
+  <script src="data/builds_db.js?v=3.4.4"></script>
+  <script src="data/quest_guides.js?v=3.4.4"></script>
+  <script src="data/achievements.js?v=3.4.4"></script>
+  <script src="data/maps_meta.js?v=3.4.4"></script>
+  <script src="data/story_romance.js?v=3.4.4"></script>
+  <script src="data/i18n_en.js?v=3.4.4"></script>
+  <script src="data/mechanics_db.js?v=3.4.4"></script>
+  <script src="data/workbench_core.js?v=3.4.4"></script>
+  <script src="data/version.js?v=3.4.4"></script>
+  <script src="data/demo_snapshot.js?v=3.4.4"></script>
   <script>
     if (location.protocol === "file:") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -65,7 +65,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="vendor/workbench.css?v=3.4.3" />
+  <link rel="stylesheet" href="vendor/workbench.css?v=3.4.4" />
 </head>
 <body translate="no" class="notranslate">
 <div id="app" v-cloak translate="no" class="notranslate"></div>
@@ -5807,7 +5807,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "3.4.3";
+  const APP_FALLBACK_VERSION = "3.4.4";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -5979,7 +5979,7 @@
   }
 
   const ICON_PX = 46;
-  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.4.3" };
+  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.4.4" };
   function getIconStyleGlobal(it, sizePx = ICON_PX) {
     if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
     const cols = SPRITE_META.cols || 24;
@@ -5988,7 +5988,7 @@
     const r = it.spr[1] || 0;
     const px = sizePx || ICON_PX;
     return {
-      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.4.3'}")`,
+      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.4.4'}")`,
       backgroundSize: `${cols * px}px ${rows * px}px`,
       backgroundPosition: `${-c * px}px ${-r * px}px`
     };
@@ -6043,7 +6043,23 @@
     MAG_WATCHER_Human_Greataxe: { mapId: "cty_ramazith", x: 4975, y: 705 },
     MAG_Fire_BonusActionOnFireSpell_Circlet: { mapId: "cty_ramazith", x: 4975, y: 705 },
     MAG_TheDestroyer_Maul: { mapId: "cty_ramazith", x: 4975, y: 705 },
-    UNI_ARM_Debtor_Body: { mapId: "cty_hoh", x: -6482, y: 2890 }
+    UNI_ARM_Debtor_Body: { mapId: "cty_hoh", x: -6482, y: 2890 },
+    MAG_Violence_ViolenceOnDash_Boots: { mapId: "wld_goblin_int", x: 342, y: -12 },
+    MAG_Moonlight_Glaive: { mapId: "scl_shar", x: -748, y: -915 },
+    UNI_GLO_Orin_TeleportRing: { mapId: "cty_sewers", x: -60, y: 1006 },
+    MAG_TheBulwark_Shield: { mapId: "cty_lowercity", x: -272, y: 3 },
+    MAG_Viconia_Mace: { mapId: "cty_lowercity", x: -272, y: 3 },
+    MAG_Viconia_Robe: { mapId: "cty_lowercity", x: -272, y: 3 },
+    MAG_GreaterSilver_Greatsword: { mapId: "cty_sewers", x: -73, y: 825 },
+    MAG_Primeval_Silver_Longsword: { mapId: "cty_sewers", x: -73, y: 825 },
+    MAG_TheCrimson_Shortsword: { mapId: "cty_sewers", x: -60, y: 1006 },
+    MAG_Orin_Cloth: { mapId: "cty_sewers", x: -60, y: 1006 },
+    MAG_WYR_Orin_Bhaalist_Dagger: { mapId: "cty_sewers", x: -60, y: 1006 },
+    UNI_LOW_CurriculumOfStrategyScroll: { mapId: "cty_ramazith", x: 4975, y: 705 },
+    MAG_LC_CazadorVampiric_Quarterstaff: { mapId: "cty_cazador", x: -1280, y: 990 },
+    MAG_Gortash_Boots: { mapId: "bgo_wyrm", x: -28, y: 196 },
+    MAG_Gortash_Cloth: { mapId: "bgo_wyrm", x: -28, y: 196 },
+    MAG_Gortash_HeavyCrossbow: { mapId: "bgo_wyrm", x: -28, y: 196 }
   };
 
   function parseCoordXY(coordStr) {
@@ -8856,7 +8872,7 @@
         const byId = Object.fromEntries(maps.map(m => [m.id, m]));
         const pins = [];
 
-        // 1. Equipment coordinates (340 catalog items)
+        // 1. Equipment coordinates (catalog items with verified coords)
         effectiveCatalog.value.forEach(it => {
           if (!it.coords || !isActWithinSpoilerCap(it.act)) return;
           const ov = PIN_MAP_OVERRIDES[it.id] || null;
@@ -13765,7 +13781,7 @@
             const img = new Image();
             img.onload = () => resolve(img);
             img.onerror = () => { _spriteImgPromise = null; resolve(null); };
-            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.4.3";
+            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.4.4";
           });
         }
         return _spriteImgPromise;

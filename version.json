@@ -1,24 +1,34 @@
 {
-    "version":  "3.4.3",
-    "tag":  "v3.4.3",
-    "releasedAt":  "2026-12-21",
+    "version":  "3.4.4",
+    "tag":  "v3.4.4",
+    "releasedAt":  "2026-12-24",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "修复智能 BD 规划重开网页/换序后角色互换与营地换人丢配置",
-    "titleEn":  "Fix Build Planner Swapping Companions on Reload \u0026 Camp Bench Persistence",
+    "title":  "补齐 211 件装备互动地图坐标与室内定位修正",
+    "titleEn":  "Backfill 211 Equipment Map Coordinates \u0026 Interior Pin Fixes",
     "highlights":  [
-                       "修复智能 BD 规划在重开网页、按 F5 同步或更换队伍顺序后角色 BD 互换的问题：每张配装卡改为按角色唯一身份与起源绑定，不再依赖小队数组下标，拖换头像顺序或重开页面时自动按角色归位。",
-                       "支持营地换人保留队友原配装与永久增益归属：将队友换回营地待命时，其 BD、装备槽位及鬼婆头皮/活力药水/失落之镜分配自动保存在周目角色库中，不会错套给新入队队友，拉回队伍后自动还原。",
-                       "加固多周目隔离键与本地持久化：周目绑定改为优先锚定玩家主角而非当前第一位队友，切操控同伴存盘不再误判为新周目；Windows 本地配置同步备份多周目角色配装库。"
+                       "补齐全三幕 211 件装备的互动地图坐标，地图可定位装备从 340 件增至 551 件（总计 563 件，核心装备 105 / 107 件），第一幕、第 1.5 幕、第二幕与第三幕覆盖率分别达到 97.8%、100%、98.6% 和 97.5%。",
+                       "补全 97 件固定商人货单定位（覆盖戴摩一至三幕、罗阿·月光、布尔格、德里丝、勃姆、埃斯特女士、巴克斯、麦蒂斯、阿拉杰、瓦罗、巫术杂货铺、赫尔西克、粘手吉格斯、夏芮丝酒保等），重叠标点按现有机制自动聚合显示数量角标。",
+                       "补全 114 件固定 NPC 携带/掉落、宝箱与任务奖励坐标，包含「正义神剑」「斯瓦特比的探伤者」「弯曲的智力头带」「法术火花」「哈罗德」「咆哮恶犬手套」「暗夜之矛」「威能长袍」「烙印护符」「战争艺术卷轴」等常用装备；所有点位均按游戏内位置核对，无独立室内底图的首领/密室统一标在入口或对应底图上。",
+                       "保留 12 件不适合标固定位置的道具留空（序章「永燃之刃」、豪华版旅人箱「变形生物面具」、营地/剧情触发奖励、神圣干预召唤武器、终局星界棱镜及高公爵动态随剧情转移装备），避免误导定位。"
                    ],
     "highlightsEn":  [
-                         "Fixed Build Planner Cards Swapping Between Companions: Each build card now binds to character identity (entity GUID / origin / name) instead of positional party index, so dragging portraits, reloading the page, or F5 auto-sync keeps every companion\u0027s build attached to the right hero.",
-                         "Camp Bench Roster \u0026 Permanent Bonus Preservation: Swapping a companion out at camp keeps their build, gear slots, and Hag\u0027s Hair / Everlasting Vigour / Mirror of Loss assignments safely stored in the campaign roster instead of leaking onto the replacement ally, and restores them automatically when the companion rejoins.",
-                         "Stable Campaign Workspace Key \u0026 Desktop Backup: Workspace isolation now anchors to the campaign protagonist rather than whoever sits in party slot 0, preventing saves made while controlling a companion from resetting builds; Windows local profile backups now include per-campaign build rosters."
+                         "Backfilled verified interactive map coordinates for 211 equipment items across all acts, raising mapped coverage from 340 to 551 of 563 catalog items (105 / 107 Core items; Act 1: 97.8%, Act 1.5: 100%, Act 2: 98.6%, Act 3: 97.5%).",
+                         "Added pins for 97 fixed vendor items covering Dammon (Acts 1–3), Roah Moonglow, Blurg, Derryth, Brem, Lady Esther, Barcus, Mattis, Araj Oblodra, Volo, Sorcerous Sundries, Helsik, Slick, Hoots Hooligan, and Echo of Abazigal; overlapping vendor pins cluster automatically with item counts.",
+                         "Added pins for 114 fixed NPC drops, chests, and quest rewards including Sword of Justice, Svartlebee\u0027s Woundseeker, Warped Headband of Intellect, The Spellsparkler, Harold, Gloves of the Growling Underdog, Spear of Night, Potent Robe, Amulet of Branding, and Scroll of Artistry of War. Areas without standalone interior maps (such as House of Grief, Wyrm\u0027s Rock upper floor, Bhaal Temple, Sorcerous Vault, and Shadowfell entry) pin to their entrance or matching floor map.",
+                         "Intentionally left 12 non-fixed items unpinned (Everburn Blade in the Prologue, Deluxe DLC Mask of the Shapeshifter, camp/cutscene rewards, Divine Intervention summon Devotee\u0027s Mace, endgame Astral Prism items, and Duke Ravengard\u0027s shifting gear) to avoid misleading pins."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.4.3",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.4.3/bg3-save-workbench-v3.4.3-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.4.4",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.4.4/bg3-save-workbench-v3.4.4-win.zip",
     "history":  [
+                    {
+                        "version":  "3.4.4",
+                        "date":  "2026-12-24",
+                        "title":  "补齐 211 件装备互动地图坐标与室内定位修正",
+                        "titleEn":  "Backfill 211 Equipment Map Coordinates \u0026 Interior Pin Fixes",
+                        "summary":  "补齐 211 件商人货单与固定 NPC/宝箱/任务装备坐标（地图覆盖 340→551/563，核心 105/107），修正部分无室内底图点位的地图归属。",
+                        "summaryEn":  "Backfilled 211 verified vendor and fixed NPC/chest/quest item coordinates (340-\u003e551/563 mapped, 105/107 Core) and added interior map routing overrides."
+                    },
                     {
                         "version":  "3.4.3",
                         "date":  "2026-12-21",
@@ -663,18 +673,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  965331,
-                      "sha256":  "08b755972921ae9bc2d8166a29411d6d1fa64f4c188b0fafa11dcfdb12ac7dd0"
+                      "size":  966497,
+                      "sha256":  "fe99f69a71722d5da1cb16357ff4dc78075de44936f78008b1e87f45d420d38a"
                   },
                   {
                       "path":  "README.md",
                       "size":  14608,
-                      "sha256":  "c04f51608abccb3d6f7cde0f03b7ca50798408391dbccc494087cf327bf28ff6"
+                      "sha256":  "7c6bb920c4e580232026774bab876494e47b49fab12bf5e17330b4a55d27b762"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  14277,
-                      "sha256":  "c749fbfbda921a31894090b2b400dd49736754a39f99c6234e47a6fe034aeff0"
+                      "sha256":  "5ae98b92c82cabd8db5d82b931dfbdc5c3c5e55910de9e9feb67eedbaf6120c8"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -728,8 +738,8 @@
                   },
                   {
                       "path":  "data/catalog.js",
-                      "size":  457414,
-                      "sha256":  "7ca9a8c666c38e420521bf784cb248ea68ca9b54e94a0780511bdb0d789df934"
+                      "size":  463002,
+                      "sha256":  "342d70cf1882d4ff66c046d0d4736e2affcb58259ffbf39489554192881675d6"
                   },
                   {
                       "path":  "data/demo_snapshot.js",
@@ -763,8 +773,8 @@
                   },
                   {
                       "path":  "data/item_catalog.json",
-                      "size":  457388,
-                      "sha256":  "8bab66d8b70ba2d236111dcfcadc3c203c2c291b4077d5b9b1390ccba6d611e9"
+                      "size":  462976,
+                      "sha256":  "4b2994311478fcbff7fbd83e7881ce20ff2037a65748adc0f712f2473f00565c"
                   },
                   {
                       "path":  "data/items_sprite.jpg",
