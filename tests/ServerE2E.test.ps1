@@ -319,8 +319,97 @@ try {
             $p2 = ($rParse2.Text | ConvertFrom-Json).data
             Assert-True ($p2.cacheKey -eq $p1.cacheKey) "Warm parse cacheKey changed"
         }
+
+        Invoke-TestCase "HTTP /mcp reads real save with equipped items, zero path leaks, and /api/ai/brief generates ZH/EN Markdown" {
+            $rListSaves = Invoke-HttpRaw -Url "$baseUrl/mcp" -Method "POST" -Body '{"jsonrpc":"2.0","id":11,"method":"tools/call","params":{"name":"list_saves","arguments":{"limit":5}}}'
+            Assert-True ($rListSaves.StatusCode -eq 200) "POST /mcp list_saves returned $($rListSaves.StatusCode)"
+            Assert-True (-not $rListSaves.Text.Contains($savesRoot)) "list_saves leaked local savesRoot path!"
+            Assert-True (-not $rListSaves.Text.Contains(":\\")) "list_saves leaked Windows drive path!"
+
+            $rOv = Invoke-HttpRaw -Url "$baseUrl/mcp" -Method "POST" -Body '{"jsonrpc":"2.0","id":12,"method":"tools/call","params":{"name":"get_save_overview","arguments":{}}}'
+            Assert-True ($rOv.StatusCode -eq 200) "POST /mcp get_save_overview returned $($rOv.StatusCode)"
+            $ovWrap = ($rOv.Text | ConvertFrom-Json).result
+            Assert-True ($ovWrap.isError -eq $false) "get_save_overview returned isError=true: $($rOv.Text)"
+            $ovData = $ovWrap.content[0].text | ConvertFrom-Json
+            Assert-True ($ovData.party[0].name -eq "冷") "get_save_overview hero mismatch"
+            Assert-True ($ovData.party[0].equipped.PSObject.Properties.Name.Count -ge 10) "get_save_overview expected >=10 equipped slots, got $($ovData.party[0].equipped.PSObject.Properties.Name.Count)"
+
+            $rBriefZh = Invoke-HttpRaw -Url "$baseUrl/api/ai/brief?lang=zh"
+            Assert-True ($rBriefZh.StatusCode -eq 200) "GET /api/ai/brief?lang=zh returned $($rBriefZh.StatusCode)"
+            $bz = $rBriefZh.Text | ConvertFrom-Json
+            Assert-True ($bz.ok -eq $true -and $bz.markdown.Contains("博德之门3 存档简报") -and $bz.markdown.Contains("Equipped:")) "ZH briefing missing expected sections"
+
+            $rBriefEn = Invoke-HttpRaw -Url "$baseUrl/api/ai/brief?lang=en&format=md"
+            Assert-True ($rBriefEn.StatusCode -eq 200) "GET /api/ai/brief?lang=en&format=md returned $($rBriefEn.StatusCode)"
+            Assert-True ($rBriefEn.Text.Contains("# BG3 Save Briefing") -and $rBriefEn.Text.Contains("Orphic Hammer")) "EN Markdown briefing missing expected content"
+        }
     } else {
         Write-Host "  [INFO] Skipping real .lsv /api/parse & /api/save-bytes checks (tests/local_saves/patch8_solo_epilogue_honour.lsv absent in CI)." -ForegroundColor Yellow
+    }
+
+    Invoke-TestCase "HTTP /mcp enforces security, JSON-RPC 2.0, UTF-8 search, reversible BD write-back, and /api/watch profileRev sync" {
+        $rGetMcp = Invoke-HttpRaw -Url "$baseUrl/mcp" -Method "GET"
+        Assert-True ($rGetMcp.StatusCode -eq 405) "GET /mcp expected 405, got $($rGetMcp.StatusCode)"
+
+        $rDelMcp = Invoke-HttpRaw -Url "$baseUrl/mcp" -Method "DELETE"
+        Assert-True ($rDelMcp.StatusCode -eq 204) "DELETE /mcp expected 204, got $($rDelMcp.StatusCode)"
+
+        $rEvilMcp = Invoke-HttpRaw -Url "$baseUrl/mcp" -Method "POST" -Headers @{ "Origin" = "https://evil.example" } -Body '{"jsonrpc":"2.0","id":1,"method":"ping"}'
+        Assert-True ($rEvilMcp.StatusCode -eq 403) "Foreign Origin POST /mcp expected 403, got $($rEvilMcp.StatusCode)"
+
+        $rInit = Invoke-HttpRaw -Url "$baseUrl/mcp" -Method "POST" -Body '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"e2e","version":"1.0"}}}'
+        Assert-True ($rInit.StatusCode -eq 200) "POST /mcp initialize returned $($rInit.StatusCode)"
+        $initObj = $rInit.Text | ConvertFrom-Json
+        Assert-True ($initObj.result.serverInfo.name -eq "bg3-save-companion") "MCP serverInfo.name mismatch"
+
+        $rNotif = Invoke-HttpRaw -Url "$baseUrl/mcp" -Method "POST" -Body '{"jsonrpc":"2.0","method":"notifications/initialized"}'
+        Assert-True ($rNotif.StatusCode -eq 202) "POST /mcp notification expected 202, got $($rNotif.StatusCode)"
+
+        $rTools = Invoke-HttpRaw -Url "$baseUrl/mcp" -Method "POST" -Body '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
+        Assert-True ($rTools.StatusCode -eq 200) "POST /mcp tools/list returned $($rTools.StatusCode)"
+        $toolsObj = ($rTools.Text | ConvertFrom-Json).result.tools
+        Assert-True ($toolsObj.Count -eq 10) "Expected 10 MCP tools, got $($toolsObj.Count)"
+
+        # UTF-8 Chinese query over HTTP -> PowerShell -> dotnet stdin/stdout
+        $rSearch = Invoke-HttpRaw -Url "$baseUrl/mcp" -Method "POST" -Body '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"search_catalog","arguments":{"query":"泰坦弦弓","limit":3}}}'
+        Assert-True ($rSearch.StatusCode -eq 200) "POST /mcp search_catalog returned $($rSearch.StatusCode)"
+        $searchPayload = (($rSearch.Text | ConvertFrom-Json).result.content[0].text) | ConvertFrom-Json
+        Assert-True ($searchPayload.count -ge 1 -and $searchPayload.items[0].id -eq "MAG_StrongString_Longbow") "UTF-8 search_catalog failed: $($rSearch.Text)"
+
+        # Reject hallucinated item ID
+        $rBadBd = Invoke-HttpRaw -Url "$baseUrl/mcp" -Method "POST" -Body '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"update_bd_loadout","arguments":{"stage":"Act 1","members":[{"memberIndex":0,"slots":{"ranged":"FAKE_HALLUCINATED_BOW"}}]}}}'
+        Assert-True ($rBadBd.StatusCode -eq 200) "POST /mcp invalid update_bd_loadout HTTP error"
+        Assert-True ((($rBadBd.Text | ConvertFrom-Json).result.isError) -eq $true) "update_bd_loadout must reject hallucinated item IDs"
+
+        # Valid BD write-back + /api/watch live sync propagation + web save preserves undo snapshot + undo reverts cleanly
+        $rOkBd = Invoke-HttpRaw -Url "$baseUrl/mcp" -Method "POST" -Body '{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"update_bd_loadout","arguments":{"stage":"Act 1.5","note":"E2E弓手测试","members":[{"memberIndex":0,"name":"测试弓手","slots":{"ranged":"MAG_StrongString_Longbow"}}]}}}'
+        Assert-True ($rOkBd.StatusCode -eq 200) "POST /mcp valid update_bd_loadout HTTP error"
+        $okRes = ($rOkBd.Text | ConvertFrom-Json).result
+        Assert-True ($okRes.isError -eq $false) "Valid update_bd_loadout failed: $($rOkBd.Text)"
+        $okBody = $okRes.content[0].text | ConvertFrom-Json
+        Assert-True ($okBody.ok -eq $true -and $okBody.undoAvailable -eq $true) "update_bd_loadout response missing ok/undoAvailable"
+
+        $rWatchAi = Invoke-HttpRaw -Url "$baseUrl/api/watch"
+        $wAi = $rWatchAi.Text | ConvertFrom-Json
+        Assert-True ($wAi.profileRev -eq $okBody.profileRev) "/api/watch profileRev mismatch ($($wAi.profileRev) vs $($okBody.profileRev))"
+        Assert-True ($wAi.profileUpdatedBy -eq "ai_mcp") "/api/watch profileUpdatedBy expected ai_mcp, got $($wAi.profileUpdatedBy)"
+        Assert-True ($wAi.hasAiUndo -eq $true) "/api/watch hasAiUndo expected true"
+
+        # Web UI POST /api/profile must preserve _aiUndoSnapshot and return fresh profileRev
+        $rWebSave = Invoke-HttpRaw -Url "$baseUrl/api/profile" -Method "POST" -Body '{"schema":1,"manualChecks":{"cat:MAG_StrongString_Longbow":true}}'
+        Assert-True ($rWebSave.StatusCode -eq 200) "POST /api/profile after AI write failed"
+        $webSaveObj = $rWebSave.Text | ConvertFrom-Json
+        Assert-True ($webSaveObj.hasAiUndo -eq $true -and $webSaveObj.profileRev.Length -gt 0) "POST /api/profile did not preserve hasAiUndo/profileRev"
+
+        # Undo AI change restores pre-AI profile and clears hasAiUndo
+        $rUndo = Invoke-HttpRaw -Url "$baseUrl/mcp" -Method "POST" -Body '{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"undo_last_bd_loadout","arguments":{}}}'
+        Assert-True ($rUndo.StatusCode -eq 200) "POST /mcp undo_last_bd_loadout HTTP error"
+        $undoRes = ($rUndo.Text | ConvertFrom-Json).result
+        Assert-True ($undoRes.isError -eq $false) "undo_last_bd_loadout returned isError=true: $($rUndo.Text)"
+
+        $rWatchAfterUndo = Invoke-HttpRaw -Url "$baseUrl/api/watch"
+        $wUndo = $rWatchAfterUndo.Text | ConvertFrom-Json
+        Assert-True ($wUndo.profileUpdatedBy -eq "ai_mcp_undo" -and $wUndo.hasAiUndo -eq $false) "/api/watch after undo mismatch"
     }
 
     Write-Host "ServerE2E: $Passed checks passed" -ForegroundColor Cyan

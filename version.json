@@ -1,28 +1,34 @@
 {
-    "version":  "3.4.5",
-    "tag":  "v3.4.5",
+    "version":  "3.5.0",
+    "tag":  "v3.5.0",
     "releasedAt":  "2026-12-25",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "全量功能修复、商人货单校准、浅色对比度与手机端排版优化",
-    "titleEn":  "Save/BD Bug Fixes, Merchant Catalog Accuracy, Light Contrast \u0026 Mobile Layout Polish",
+    "title":  "新增 AI 存档简报与本地 MCP 接入（支持同步 BD 沙盘）",
+    "titleEn":  "AI Save Briefing \u0026 Local MCP Server (With Live BD Planner Sync)",
     "highlights":  [
-                       "修复移动端互动地图展开侧栏与顶部标点栏及操作提示重叠的问题，侧栏改为带遮罩与关闭按钮的独立抽屉，并在手机端默认折叠图鉴二级筛选与 BD 快捷阵容模板，首屏可直接浏览装备与配装卡。",
-                       "全面调优浅色模式下的各类状态标签、按钮与警示文字对比度，补齐「未喝每日灵药」胶囊底色与浅色手机底栏「更多」展开态高亮；深色模式复选框与互动地图选中标签同步改为暗金配色。",
-                       "修复个人备份/诊断包在未打开更新弹窗时无法直接导入的问题，修复离队营地同伴的永久增益在后续编辑中被清除或误分给在队队友的问题，并让同周目 F5 读档自动同步新获取的永久增益及真实锁定属性标签。",
-                       "修复开启防剧透后切换互动地图报错、防剧透对阵亡或分手同伴仍提示下一恋爱阈值、主角阵亡时同伴好感与恋爱状态被清空、Mod 大小写冲突导致读档异常，以及拆点专长（如 敏+1/体+1）漏算后半属性等问题。",
-                       "校准商人货单与地图坐标：补齐第二幕月出之塔「阿拉吉」遗漏的 6 件商店装并统一译名，拆出下城区「巴雷基」独立货单，剔除 8 件混入商人的首领掉落与宝箱装，修正罗洛安塔顶及 9 处旧坐标偏移，地图顶栏同步显示装备数与标点数。"
+                       "顶部「更多工具」与 BD 规划「配装管理」新增「复制 AI 存档简报」：一键整理当前存档的章节进度、小队属性/专长/实穿装备、临近绝版关口漏项、本幕未拿核心装、背包与旅人箱闲置装备及进行中任务，自动遵循防剧透与中英文设置并剔除本机路径，网页版与本地版均可直接粘贴给任意 AI 讨论路线与配装。",
+                       "Windows 本地版内置只读 MCP 接口（支持本地 HTTP 与独立命令行两种接入方式），可直接接入 Codex CLI、Claude Code、Cursor、Cherry Studio 等客户端，提供 10 个工具（涵盖存档总览、关口与路线查漏、背包与配装查询、全图鉴与流派检索、任务与营地队列及存档对比），无需额外安装 Python 或 Node.js。",
+                       "支持 AI 将核验后的配装与永久增益分配方案直接写回工作台「智能 BD 规划」沙盘：写入前自动校验装备与流派名称防止编造，打开中的浏览器页面会在数秒内自动同步并在顶部展示修改说明，随时支持一键撤销恢复原配装；全过程严格只读游戏存档，不会修改任何 .lsv 文件。",
+                       "新增「AI / MCP 接入指南」弹窗：内置 Codex CLI、Claude Code 与 Cursor 等常见客户端的即抄配置、常用提问模板与本机连接自检按钮，方便快速完成接入。"
                    ],
     "highlightsEn":  [
-                         "Fixed mobile interactive map sidebar overlapping the top HUD and touch hint by turning it into a dismissible overlay drawer; collapsed secondary Catalog dropdowns and Build Planner quick presets on mobile so items and party cards appear above the fold.",
-                         "Darkened Light Mode tags, buttons, and warning indicators for clearer readability across all tabs, added visible pill styling for No Elixir and the open Light Mode mobile More button, and unified dark-mode checkboxes and map active filters in dark gold.",
-                         "Fixed backup and diagnostic bundle imports failing before opening the Update modal, preserved benched camp companions\u0027 permanent bonus ownership across subsequent edits, auto-synced newly acquired permanent bonuses on F5 reloads, and aligned locked Hag\u0027s Hair/Mirror stat badges with odd-stat tips.",
-                         "Fixed interactive map errors under Spoiler-Safe mode, prevented Spoiler-Safe mode from showing romance thresholds for dead or broken-up companions, preserved companion approval/romance when the avatar is dead, fixed case-colliding modded item stats, and fixed split +1/+1 ASI feat parsing (e.g. DEX+1/CON+1).",
-                         "Audited vendor inventories and coordinates: added 6 missing Act 2 Araj Oblodra shop items, split Bareki into a dedicated Lower City merchant (38 vendors total), removed 8 boss-drop/chest items from vendor lists, corrected Lorroakan\u0027s Ramazith\u0027s Tower coordinates and 9 legacy offsets, and added item-vs-pin counts plus per-item coordinates in multi-coord map clusters."
+                         "Added Copy AI Save Briefing (Markdown) to the header Tools menu, mobile menu, and Build Planner Manage menu: exports a compact, path-scrubbed summary of current Act progress, active party stats/feats/equipped gear, upcoming missable cutoffs, missing Act core items, unequipped bag/camp gear, and active quests—respecting current language and Spoiler-Safe settings on both Web and Desktop editions.",
+                         "Built a zero-dependency read-only MCP server into the Windows Desktop app (supporting both local Streamable HTTP and standalone stdio modes) for Codex CLI, Claude Code, Cursor, Cherry Studio, and other MCP clients, exposing 10 tools covering save overview, missable routes, inventory/loadout inspection, catalog \u0026 build search, quests/camp queue, and save diffing.",
+                         "Enabled reversible AI write-back into the Build Planner workspace: validates every item and build ID against the catalog before saving, auto-syncs open browser tabs within seconds with a change banner and 1-click Undo, and preserves strict read-only safety on all game .lsv saves.",
+                         "Added an in-app AI / MCP Setup Guide modal with live endpoint detection, ready-to-copy Codex CLI / Claude Code / Cursor configs, starter prompts, and a 1-click local MCP connectivity test."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.4.5",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.4.5/bg3-save-workbench-v3.4.5-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.5.0",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.5.0/bg3-save-workbench-v3.5.0-win.zip",
     "history":  [
+                    {
+                        "version":  "3.5.0",
+                        "date":  "2026-12-25",
+                        "title":  "新增 AI 存档简报与本地 MCP 接入（支持同步 BD 沙盘）",
+                        "titleEn":  "AI Save Briefing \u0026 Local MCP Server (With Live BD Planner Sync)",
+                        "summary":  "新增一键复制脱敏 AI 存档简报、本地只读 MCP 接口（10 个工具）及 AI 写回 BD 沙盘实时同步与一键撤销，内置 Codex / Claude Code / Cursor 接入指南。",
+                        "summaryEn":  "Added 1-click sanitized AI Save Briefing (Markdown), built-in read-only local MCP server (10 tools) with live reversible BD Planner sync, and an in-app Codex / Claude Code / Cursor setup guide."
+                    },
                     {
                         "version":  "3.4.5",
                         "date":  "2026-12-25",
@@ -683,18 +689,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  981918,
-                      "sha256":  "e51fa80bc58feb18a8c86cdfe9204a184b6d93ab327ab2eb7d80b54c47450404"
+                      "size":  1015551,
+                      "sha256":  "849114d84b05b821cceb95d2ce6c3f4df656f8e3cbd083c22a29960cdc58c854"
                   },
                   {
                       "path":  "README.md",
-                      "size":  14608,
-                      "sha256":  "22b40e2f14150e8750c78b4438e5cdb6521c7dc13e58769a9c8e5329df59fc62"
+                      "size":  15243,
+                      "sha256":  "031d3fe8c7fc9d8603c8a2a1865ca3cf1d76152f214d0acfc50a533ef60b03ca"
                   },
                   {
                       "path":  "README.en.md",
-                      "size":  14277,
-                      "sha256":  "30014722d6fb6213efac63047f9a23f9f1ea76cd8677cdc4d6d3b64a7b84ba19"
+                      "size":  14917,
+                      "sha256":  "00e2d0d6950a5529c965e95bb40200b21ad51f3702c2bdb1f88fb88172656c9b"
                   },
                   {
                       "path":  "启动存档工作台.bat",
@@ -713,8 +719,8 @@
                   },
                   {
                       "path":  "bin/Bg3SaveTool.dll",
-                      "size":  11776,
-                      "sha256":  "73eea6ccaece732175cd4cf23f0007754c56a5243a57f475e6e32e752fd261f2"
+                      "size":  102912,
+                      "sha256":  "4a2b3d599b58b69b463af8cbb651757b333a3691dfed3aba9b16200ca035e566"
                   },
                   {
                       "path":  "bin/Bg3SaveTool.deps.json",
@@ -733,8 +739,8 @@
                   },
                   {
                       "path":  "bin/server.ps1",
-                      "size":  82366,
-                      "sha256":  "4153911d5c38a2f627d242a8c1275de09fd98727894de5ac347f29effc4ef12b"
+                      "size":  92565,
+                      "sha256":  "c32c923eb52586ca422ea19d889f666a8eeb1b93496312a1af5752e228e6fa48"
                   },
                   {
                       "path":  "data/achievements.js",
@@ -783,13 +789,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  902918,
-                      "sha256":  "51f494099952d29ff354899bd3763012b9b0f3a528098df4f92cc1cc10839a14"
+                      "size":  906109,
+                      "sha256":  "a7abf85066cf59a7413af7fd3d1a12e60ada96abc1c26b6fca0f211d01e072d5"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  902892,
-                      "sha256":  "329009365ccd165a154fd795ef1b24d75978d3a9d57ed8277668a8061bd3d3a0"
+                      "size":  906083,
+                      "sha256":  "c7123458589214f7d237a93dfa8fa74d593234c5c629d82e4cdae30e95dc6968"
                   },
                   {
                       "path":  "data/item_catalog.json",
@@ -863,8 +869,8 @@
                   },
                   {
                       "path":  "vendor/workbench.css",
-                      "size":  148942,
-                      "sha256":  "bda7ce07ac5549eb7f4470c56735a8cbf3a59d88dc4395ec9e51f8b2ff65a81a"
+                      "size":  151877,
+                      "sha256":  "e46de72f4d308184db09ec065322aa1112ccfde6dfc29af1d1b133a16a9e8eb3"
                   },
                   {
                       "path":  "data/maps/bgo_ansur.jpg",

@@ -39,18 +39,18 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=3.4.5"></script>
-  <script src="data/guide_checklist.js?v=3.4.5"></script>
-  <script src="data/builds_db.js?v=3.4.5"></script>
-  <script src="data/quest_guides.js?v=3.4.5"></script>
-  <script src="data/achievements.js?v=3.4.5"></script>
-  <script src="data/maps_meta.js?v=3.4.5"></script>
-  <script src="data/story_romance.js?v=3.4.5"></script>
-  <script src="data/i18n_en.js?v=3.4.5"></script>
-  <script src="data/mechanics_db.js?v=3.4.5"></script>
-  <script src="data/workbench_core.js?v=3.4.5"></script>
-  <script src="data/version.js?v=3.4.5"></script>
-  <script src="data/demo_snapshot.js?v=3.4.5"></script>
+  <script src="data/catalog.js?v=3.5.0"></script>
+  <script src="data/guide_checklist.js?v=3.5.0"></script>
+  <script src="data/builds_db.js?v=3.5.0"></script>
+  <script src="data/quest_guides.js?v=3.5.0"></script>
+  <script src="data/achievements.js?v=3.5.0"></script>
+  <script src="data/maps_meta.js?v=3.5.0"></script>
+  <script src="data/story_romance.js?v=3.5.0"></script>
+  <script src="data/i18n_en.js?v=3.5.0"></script>
+  <script src="data/mechanics_db.js?v=3.5.0"></script>
+  <script src="data/workbench_core.js?v=3.5.0"></script>
+  <script src="data/version.js?v=3.5.0"></script>
+  <script src="data/demo_snapshot.js?v=3.5.0"></script>
   <script>
     if (location.protocol === "file:") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -65,7 +65,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="vendor/workbench.css?v=3.4.5" />
+  <link rel="stylesheet" href="vendor/workbench.css?v=3.5.0" />
 </head>
 <body translate="no" class="notranslate">
 <div id="app" v-cloak translate="no" class="notranslate"></div>
@@ -2370,6 +2370,26 @@
             </div>
           </div>
 
+          <!-- Live AI MCP Sync Notice & 1-Click Undo Bar -->
+          <div v-if="aiSyncNotice.visible" class="ai-sync-banner">
+            <div style="display:flex;align-items:center;gap:7px;min-width:0;flex:1 1 220px;">
+              <l-icon name="Sparkles" :size="15" style="color:var(--tx-gold-hi);flex-shrink:0;" />
+              <span>
+                <strong style="color:var(--tx-gold-hi);">{{ t('aiSyncBannerPrefix', 'AI 已同步配装：') }}</strong>
+                <span>{{ aiSyncNotice.note }}</span>
+              </span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+              <n-button v-if="isLive && hasAiUndoAvailable" size="tiny" type="warning" secondary :loading="aiUndoBusy" @click="undoLastAiBdUpdate">
+                <template #icon><l-icon name="RotateCcw" :size="12" /></template>
+                {{ t('aiUndoBtn', '撤销 AI 修改') }}
+              </n-button>
+              <n-button size="tiny" quaternary circle @click="aiSyncNotice.visible = false">
+                <template #icon><l-icon name="X" :size="12" /></template>
+              </n-button>
+            </div>
+          </div>
+
           <!-- 4 Curated Team Presets -->
           <div style="margin-bottom:8px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px;">
@@ -4655,6 +4675,179 @@
       </div>
     </n-modal>
 
+    <!-- AI / MCP Integration & Briefing Guide Modal -->
+    <n-modal
+      v-model:show="aiMcpModalOpen"
+      preset="card"
+      :auto-focus="false"
+      :title="t('aiMcpModalTitle', '🤖 AI / MCP 接入指南')"
+      style="width: min(94vw, 760px);"
+    >
+      <div class="ai-mcp-box">
+        <div class="ai-mcp-safety">
+          <l-icon name="ShieldCheck" :size="17" style="color:var(--tx-green);margin-top:2px;flex-shrink:0;" />
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+              <n-tag :type="isLive ? 'success' : 'info'" size="small" :bordered="false">
+                {{ isLive ? t('aiMcpLiveReady', '本地 MCP 服务已就绪') : t('aiMcpWebOnly', '网页版（简报可用）') }}
+              </n-tag>
+              <n-tag v-if="aiMcpTestStatus" :type="aiMcpTestStatus.ok ? 'success' : 'error'" size="small" :bordered="false">
+                {{ aiMcpTestStatus.text }}
+              </n-tag>
+            </div>
+            <div>{{ t('aiMcpSafetyText', '游戏存档 (.lsv) 100% 只读且绝不暴露本机磁盘路径；AI 仅可向工作台 BD 规划沙盘写入配装方案，浏览器自动同步并支持一键撤销。') }}</div>
+          </div>
+        </div>
+
+        <n-alert v-if="!isLive" type="info" :bordered="false" style="font-size:12.5px;">
+          {{ t('aiMcpWebHint', '在线网页版无法直接向本地 CLI 暴露 MCP 接口；你可以点击下方按钮一键复制 Markdown 存档简报粘贴给任意 AI，或运行 Windows 本地版开启 Codex / Claude Code / Cursor 实时 MCP 联动。') }}
+        </n-alert>
+
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <n-button size="small" type="primary" :disabled="!currentSave" @click="copyAiSaveBriefing">
+            <template #icon><l-icon name="Copy" :size="14" /></template>
+            {{ t('aiMcpCopyBriefBtn', '一键复制当前存档 AI 简报 (Markdown)') }}
+          </n-button>
+          <n-button v-if="isLive" size="small" secondary :loading="aiMcpTestBusy" @click="testLocalMcpConnection">
+            <template #icon><l-icon name="Plug" :size="14" /></template>
+            {{ t('aiMcpTestBtn', '测试本地 MCP 连接') }}
+          </n-button>
+        </div>
+
+        <div class="ai-mcp-endpoint">
+          <div style="min-width:0;flex:1;">
+            <div style="font-size:11.5px;color:var(--tx-muted);margin-bottom:2px;">{{ t('aiMcpEndpointLabel', '本地 Streamable HTTP MCP 接口地址') }}</div>
+            <code class="wb-save-path-code">{{ mcpEndpointUrl }}</code>
+          </div>
+          <n-button size="tiny" secondary @click="copySnippetText(mcpEndpointUrl)">
+            <template #icon><l-icon name="Copy" :size="12" /></template>
+            {{ t('aiMcpCopyBtn', '复制') }}
+          </n-button>
+        </div>
+
+        <n-tabs v-model:value="aiMcpTab" type="segment" size="small">
+          <n-tab-pane name="codex" :tab="t('aiMcpTabCodex', 'Codex CLI')">
+            <div style="font-size:12px;color:var(--tx-sub);margin-top:6px;">
+              {{ t('aiMcpHttpModeHint', '本地工作台窗口运行时推荐（直接复制进配置即可）：') }}
+            </div>
+            <div class="ai-mcp-code-wrap">
+              <div class="ai-mcp-code-hd">
+                <span>~/.codex/config.toml (HTTP)</span>
+                <n-button size="tiny" quaternary @click="copySnippetText(aiMcpSnippets.codexHttp)">
+                  <template #icon><l-icon name="Copy" :size="12" /></template>
+                  {{ t('aiMcpCopyBtn', '复制') }}
+                </n-button>
+              </div>
+              <pre class="ai-mcp-pre">{{ aiMcpSnippets.codexHttp }}</pre>
+            </div>
+            <div style="font-size:12px;color:var(--tx-sub);margin-top:10px;">
+              {{ t('aiMcpStdioModeHint', '独立 stdio 模式（不开工作台窗口也能直接给 AI 读档；请将 <INSTALL_DIR> 换成你的解压目录）：') }}
+            </div>
+            <div class="ai-mcp-code-wrap">
+              <div class="ai-mcp-code-hd">
+                <span>~/.codex/config.toml (stdio)</span>
+                <n-button size="tiny" quaternary @click="copySnippetText(aiMcpSnippets.codexStdio)">
+                  <template #icon><l-icon name="Copy" :size="12" /></template>
+                  {{ t('aiMcpCopyBtn', '复制') }}
+                </n-button>
+              </div>
+              <pre class="ai-mcp-pre">{{ aiMcpSnippets.codexStdio }}</pre>
+            </div>
+          </n-tab-pane>
+
+          <n-tab-pane name="claude" :tab="t('aiMcpTabClaude', 'Claude Code')">
+            <div style="font-size:12px;color:var(--tx-sub);margin-top:6px;">
+              {{ t('aiMcpHttpModeHint', '本地工作台窗口运行时推荐（终端执行一条命令即可接入）：') }}
+            </div>
+            <div class="ai-mcp-code-wrap">
+              <div class="ai-mcp-code-hd">
+                <span>Terminal (HTTP)</span>
+                <n-button size="tiny" quaternary @click="copySnippetText(aiMcpSnippets.claudeHttp)">
+                  <template #icon><l-icon name="Copy" :size="12" /></template>
+                  {{ t('aiMcpCopyBtn', '复制') }}
+                </n-button>
+              </div>
+              <pre class="ai-mcp-pre">{{ aiMcpSnippets.claudeHttp }}</pre>
+            </div>
+            <div style="font-size:12px;color:var(--tx-sub);margin-top:10px;">
+              {{ t('aiMcpStdioModeHint', '独立 stdio 模式（请将 <INSTALL_DIR> 换成你的解压目录）：') }}
+            </div>
+            <div class="ai-mcp-code-wrap">
+              <div class="ai-mcp-code-hd">
+                <span>Terminal (stdio)</span>
+                <n-button size="tiny" quaternary @click="copySnippetText(aiMcpSnippets.claudeStdio)">
+                  <template #icon><l-icon name="Copy" :size="12" /></template>
+                  {{ t('aiMcpCopyBtn', '复制') }}
+                </n-button>
+              </div>
+              <pre class="ai-mcp-pre">{{ aiMcpSnippets.claudeStdio }}</pre>
+            </div>
+          </n-tab-pane>
+
+          <n-tab-pane name="editors" :tab="t('aiMcpTabEditors', 'Cursor / 其他')">
+            <div style="font-size:12px;color:var(--tx-sub);margin-top:6px;">
+              {{ t('aiMcpHttpModeHint', '本地工作台窗口运行时推荐（粘贴到 MCP JSON 配置中）：') }}
+            </div>
+            <div class="ai-mcp-code-wrap">
+              <div class="ai-mcp-code-hd">
+                <span>mcp.json (HTTP)</span>
+                <n-button size="tiny" quaternary @click="copySnippetText(aiMcpSnippets.jsonHttp)">
+                  <template #icon><l-icon name="Copy" :size="12" /></template>
+                  {{ t('aiMcpCopyBtn', '复制') }}
+                </n-button>
+              </div>
+              <pre class="ai-mcp-pre">{{ aiMcpSnippets.jsonHttp }}</pre>
+            </div>
+            <div style="font-size:12px;color:var(--tx-sub);margin-top:10px;">
+              {{ t('aiMcpStdioModeHint', '独立 stdio 模式（请将 <INSTALL_DIR> 换成你的解压目录）：') }}
+            </div>
+            <div class="ai-mcp-code-wrap">
+              <div class="ai-mcp-code-hd">
+                <span>mcp.json (stdio)</span>
+                <n-button size="tiny" quaternary @click="copySnippetText(aiMcpSnippets.jsonStdio)">
+                  <template #icon><l-icon name="Copy" :size="12" /></template>
+                  {{ t('aiMcpCopyBtn', '复制') }}
+                </n-button>
+              </div>
+              <pre class="ai-mcp-pre">{{ aiMcpSnippets.jsonStdio }}</pre>
+            </div>
+          </n-tab-pane>
+        </n-tabs>
+
+        <div>
+          <div style="font-size:12.5px;font-weight:700;color:var(--tx-title);margin-bottom:6px;">
+            {{ t('aiMcpPromptsTitle', '常用提问示例（点击即可复制）') }}
+          </div>
+          <div class="ai-mcp-prompt-grid">
+            <button
+              v-for="pr in aiMcpPrompts"
+              :key="pr.id"
+              type="button"
+              class="ai-mcp-prompt-card"
+              @click="copySnippetText(pr.text)"
+            >
+              <span style="font-size:12.5px;font-weight:700;color:var(--tx-gold-hi);">{{ pr.title }}</span>
+              <span style="font-size:11.5px;color:var(--tx-muted);line-height:1.45;">{{ pr.text }}</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:12.5px;font-weight:700;color:var(--tx-title);margin-bottom:6px;">
+            {{ t('aiMcpToolsTitle', '内置 10 个 MCP 工具（8 只读查档 + 2 可撤销 BD 同步）') }}
+          </div>
+          <div class="ai-mcp-tools-grid">
+            <div v-for="tl in aiMcpToolsList" :key="tl.name" class="ai-mcp-tool-pill">
+              <code style="font-size:11.5px;color:var(--tx-title);">{{ tl.name }}</code>
+              <n-tag :type="tl.write ? 'warning' : 'default'" size="tiny" :bordered="false">
+                {{ tl.write ? t('aiMcpToolsWriteBadge', '仅改 BD · 可撤销') : t('aiMcpToolsReadBadge', '只读') }}
+              </n-tag>
+            </div>
+          </div>
+        </div>
+      </div>
+    </n-modal>
+
     <!-- Vanilla Mechanics & Status Compendium Reader (Bounded Scroll Editorial Wiki) -->
     <n-modal
       v-model:show="mechanicsModalOpen"
@@ -5833,7 +6026,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "3.4.5";
+  const APP_FALLBACK_VERSION = "3.5.0";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -6005,7 +6198,7 @@
   }
 
   const ICON_PX = 46;
-  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.4.5" };
+  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.5.0" };
   function getIconStyleGlobal(it, sizePx = ICON_PX) {
     if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
     const cols = SPRITE_META.cols || 24;
@@ -6014,7 +6207,7 @@
     const r = it.spr[1] || 0;
     const px = sizePx || ICON_PX;
     return {
-      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.4.5'}")`,
+      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.5.0'}")`,
       backgroundSize: `${cols * px}px ${rows * px}px`,
       backgroundPosition: `${-c * px}px ${-r * px}px`
     };
@@ -6943,6 +7136,9 @@
       }
       const headerToolsDropdownOptions = computed(() => {
         const opts = [];
+        opts.push({ key: "copyAiBrief", label: t("aiCopyBriefMenu", "复制 AI 存档简报 (MD)"), disabled: !currentSave.value });
+        opts.push({ key: "aiMcpGuide", label: t("aiMcpGuideMenu", "AI / MCP 接入指南") });
+        opts.push({ type: "divider", key: "h_div_ai" });
         if (isLive.value) {
           opts.push({ key: "reparse", label: t("reparse", "重解析"), disabled: !currentSave.value });
         }
@@ -6952,6 +7148,8 @@
         return opts;
       });
       function onSelectHeaderTool(key) {
+        if (key === "copyAiBrief") { copyAiSaveBriefing(); return; }
+        if (key === "aiMcpGuide") { openAiMcpModal(); return; }
         if (key === "reparse") { forceReparse(); return; }
         if (key === "exportReport") { exportCleanHtmlReport(); return; }
         if (key === "exportDiag") { exportDiagnosticBundle(); return; }
@@ -6984,6 +7182,8 @@
           label: isLightTheme.value ? t("mobileThemeToDark", "外观：切换暗夜模式") : t("mobileThemeToLight", "外观：切换浅色模式")
         });
         opts.push({ type: "divider", key: "m_div1" });
+        opts.push({ key: "copyAiBrief", label: t("aiCopyBriefMenu", "复制 AI 存档简报 (MD)"), disabled: !currentSave.value });
+        opts.push({ key: "aiMcpGuide", label: t("aiMcpGuideMenu", "AI / MCP 接入指南") });
         if (isLive.value) {
           opts.push({ key: "reparse", label: t("reparse", "重解析"), disabled: !currentSave.value });
         }
@@ -8243,14 +8443,406 @@
         };
       }
 
+      const LS_LAST_AI_REV_KEY = "bg3_last_ai_profile_rev_v1";
+      const lastKnownProfileRev = ref("");
+      const hasAiUndoAvailable = ref(false);
+      const aiUndoBusy = ref(false);
+      const aiSyncNotice = reactive({ visible: false, note: "" });
+      const aiMcpModalOpen = ref(false);
+      const aiMcpTab = ref("codex");
+      const aiMcpTestBusy = ref(false);
+      const aiMcpTestStatus = ref(null);
+      let aiSyncInFlight = false;
+
+      const mcpEndpointUrl = computed(() => {
+        if (isLive.value && typeof window !== "undefined" && window.location && /^https?:$/.test(window.location.protocol)) {
+          return `${window.location.origin}/mcp`;
+        }
+        return "http://127.0.0.1:18333/mcp";
+      });
+
+      const aiMcpSnippets = computed(() => {
+        const url = mcpEndpointUrl.value;
+        return {
+          codexHttp: `[mcp_servers.bg3-save-companion]\nurl = "${url}"`,
+          codexStdio: `[mcp_servers.bg3-save-companion]\ncommand = "dotnet"\nargs = ["exec", "--roll-forward", "LatestMajor", "<INSTALL_DIR>/bin/Bg3SaveTool.dll", "mcp", "--root", "<INSTALL_DIR>"]`,
+          claudeHttp: `claude mcp add --transport http bg3-save-companion ${url}`,
+          claudeStdio: `claude mcp add bg3-save-companion -- dotnet exec --roll-forward LatestMajor "<INSTALL_DIR>/bin/Bg3SaveTool.dll" mcp --root "<INSTALL_DIR>"`,
+          jsonHttp: JSON.stringify({
+            mcpServers: {
+              "bg3-save-companion": {
+                url
+              }
+            }
+          }, null, 2),
+          jsonStdio: JSON.stringify({
+            mcpServers: {
+              "bg3-save-companion": {
+                command: "dotnet",
+                args: ["exec", "--roll-forward", "LatestMajor", "<INSTALL_DIR>/bin/Bg3SaveTool.dll", "mcp", "--root", "<INSTALL_DIR>"]
+              }
+            }
+          }, null, 2)
+        };
+      });
+
+      const aiMcpPrompts = computed(() => [
+        {
+          id: "route",
+          title: t("aiMcpPromptRouteTitle", "🗺️ 关口查漏与最优路线"),
+          text: t("aiMcpPromptRouteText", "用 bg3-save-companion 检查我最新的博德之门3存档，对照当前幕绝版关口、未拿核心装备、永久增益和进行中任务，按最顺路的顺序给我列一份带坐标的清图路线。")
+        },
+        {
+          id: "build",
+          title: t("aiMcpPromptBuildTitle", "⚔️ 按现有库存配 4 人 BD 并写回沙盘"),
+          text: t("aiMcpPromptBuildText", "用 bg3-save-companion 读取我最新存档的小队现状和背包/旅人箱全部装备，帮我设计一套零唯一装备冲突的 4 人配装方案和接下来几级的升级/专长路线，并用 update_bd_loadout 直接写入我的工作台 BD 沙盘。")
+        },
+        {
+          id: "camp",
+          title: t("aiMcpPromptCampTitle", "🏕️ 营地长休与洗点体检"),
+          text: t("aiMcpPromptCampText", "用 bg3-save-companion 帮我体检最新存档：看看有没有积压的长休剧情需要清、谁漏了常驻 Buff/灵药，以及当前小队属性点和专长有没有浪费、怎么洗点更强。")
+        }
+      ]);
+
+      const aiMcpToolsList = [
+        { name: "list_saves", write: false },
+        { name: "get_save_overview", write: false },
+        { name: "get_missable_and_route_plan", write: false },
+        { name: "get_inventory_and_loadout", write: false },
+        { name: "search_catalog", write: false },
+        { name: "get_quests_and_story", write: false },
+        { name: "get_build_templates", write: false },
+        { name: "compare_saves", write: false },
+        { name: "update_bd_loadout", write: true },
+        { name: "undo_last_bd_loadout", write: true }
+      ];
+
+      async function copyTextSafe(text) {
+        const str = String(text || "");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(str);
+            return true;
+          } catch {}
+        }
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = str;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return !!ok;
+        } catch {
+          return false;
+        }
+      }
+
+      async function copySnippetText(text) {
+        const ok = await copyTextSafe(text);
+        if (ok) message.success(t("toastSnippetCopied", "已复制到剪贴板"));
+        else message.warning(t("toastCopyFailed", "剪贴板权限受限，请手动选中复制"));
+      }
+
+      function openAiMcpModal() {
+        aiMcpTestStatus.value = null;
+        aiMcpModalOpen.value = true;
+      }
+
+      async function testLocalMcpConnection() {
+        if (!isLive.value || aiMcpTestBusy.value) return;
+        aiMcpTestBusy.value = true;
+        aiMcpTestStatus.value = null;
+        try {
+          const initRes = await fetch("/mcp", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              jsonrpc: "2.0",
+              id: 1,
+              method: "initialize",
+              params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "workbench-ui", version: localVersion.value } }
+            })
+          });
+          const initJson = await initRes.json();
+          if (!initRes.ok || initJson.error) throw new Error((initJson.error && initJson.error.message) || `HTTP ${initRes.status}`);
+          const listRes = await fetch("/mcp", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} })
+          });
+          const listJson = await listRes.json();
+          const toolCount = (listJson && listJson.result && Array.isArray(listJson.result.tools)) ? listJson.result.tools.length : 0;
+          const srvName = (initJson && initJson.result && initJson.result.serverInfo && initJson.result.serverInfo.name) || "bg3-save-companion";
+          aiMcpTestStatus.value = {
+            ok: true,
+            text: t("aiMcpTestOk", "已连通：{server} · {count} 个工具可用", { server: srvName, count: toolCount })
+          };
+        } catch (err) {
+          aiMcpTestStatus.value = {
+            ok: false,
+            text: t("aiMcpTestFail", "连接测试失败：{err}", { err: (err && err.message) || String(err) })
+          };
+        } finally {
+          aiMcpTestBusy.value = false;
+        }
+      }
+
+      function buildClientAiSaveBriefingMarkdown() {
+        const d = currentSave.value;
+        if (!d) return "";
+        const isEn = lang.value === "en";
+        const actRank = (s) => {
+          const str = String(s || "");
+          if (str.includes("1.5") || str.includes("山隘") || str.includes("养育间")) return 1.5;
+          if (str.includes("三") || str.includes("3") || str.includes("终章")) return 3;
+          if (str.includes("二") || str.includes("2")) return 2;
+          return 1;
+        };
+        const lvlToAct = { TUT_Avernus_C: 1, WLD_Main_A: 1, CRE_Main_A: 1.5, SCL_Main_A: 2, INT_Main_A: 2, BGO_Main_A: 3, CTY_Main_A: 3, IRN_Main_A: 3, END_Main: 3, EPI_Main_A: 3 };
+        const curAct = lvlToAct[d.level] || actRank(d.levelZh);
+        const catList = effectiveCatalog.value || [];
+        const catById = new Map(catList.map(x => [x.id, x]));
+        const visibleCat = spoilerSafeMode.value ? catList.filter(x => actRank(x.act) <= curAct) : catList;
+        const coreAll = visibleCat.filter(x => x.isCore);
+        const coreOwned = coreAll.filter(x => x._own.owned || x._manualDone).length;
+        const totalOwned = visibleCat.filter(x => x._own.owned || x._manualDone).length;
+        const queuedNights = toArr(d.storyRomance && d.storyRomance.queuedNights).length;
+
+        const lines = [];
+        lines.push(isEn
+          ? `# BG3 Save Briefing — ${d.saveName || "Save"} (Act ${curAct})`
+          : `# 博德之门3 存档简报 — ${d.saveName || "当前存档"}（第 ${curAct} 幕）`);
+        lines.push(isEn
+          ? `- **Region**: ${d.levelEn || d.levelZh || d.level || ""} | **Time**: ${d.playTime || ""} | **Honour**: ${d.isHonour ? "Yes" : "No"} | **Mods**: ${toArr(d.mods).length}`
+          : `- **当前位置**：${d.levelZh || d.level || ""} | **游戏时长**：${d.playTime || ""} | **荣誉模式**：${d.isHonour ? "是" : "否"} | **Mod**：${toArr(d.mods).length} 个`);
+        lines.push(isEn
+          ? `- **Collection**: Core BiS ${coreOwned}/${coreAll.length} | Catalog ${totalOwned}/${visibleCat.length} | Queued Camp Nights: ${queuedNights}`
+          : `- **收集进度**：核心装 ${coreOwned}/${coreAll.length} | 全图鉴 ${totalOwned}/${visibleCat.length} | 待播营地长休事件：${queuedNights} 个`);
+        lines.push("");
+
+        // Equipped lookup from ownedItems
+        const eqByGuid = new Map();
+        const eqByName = new Map();
+        for (const oi of toArr(d.ownedItems)) {
+          if (!oi || !oi.equipped) continue;
+          if (oi.ownerGuid) {
+            if (!eqByGuid.has(oi.ownerGuid)) eqByGuid.set(oi.ownerGuid, []);
+            eqByGuid.get(oi.ownerGuid).push(oi);
+          }
+          if (oi.owner) {
+            if (!eqByName.has(oi.owner)) eqByName.set(oi.owner, []);
+            eqByName.get(oi.owner).push(oi);
+          }
+        }
+
+        lines.push(isEn ? "## Active Party" : "## 出战小队实况");
+        for (const p of playableParty.value) {
+          const nm = (isEn && p.nameEn) ? p.nameEn : (p.name || "");
+          const cls = (isEn && p.classesEn) ? p.classesEn : (p.classes || "");
+          const ab = p.abilities || {};
+          const bab = p.baseAbilities || {};
+          const baseStr = bab.str !== undefined ? ` (Base: ${bab.str}/${bab.dex}/${bab.con}/${bab.int}/${bab.wis}/${bab.cha})` : "";
+          lines.push(`### ${nm} — Lv${p.level || 1} ${cls}`);
+          lines.push(`- Stats: STR ${ab.str ?? "?"} DEX ${ab.dex ?? "?"} CON ${ab.con ?? "?"} INT ${ab.int ?? "?"} WIS ${ab.wis ?? "?"} CHA ${ab.cha ?? "?"}${baseStr}`);
+          const feats = toArr(p.saveFeats).map(f => `Lv${f.level} ${(isEn ? (f.en || f.key || f.zh) : (f.zh || f.en || f.key)) || ""}`);
+          if (feats.length > 0) lines.push(`- Feats: ${feats.join(" -> ")}`);
+          const elix = isEn ? (p.elixirEn || p.elixir) : p.elixir;
+          if (elix) lines.push(`- Elixir: ${elix}`);
+          const permas = isEn && toArr(p.permaStatusesEn).length > 0 ? toArr(p.permaStatusesEn) : toArr(p.permaStatuses);
+          if (permas.length > 0) lines.push(`- Perma: ${permas.join(", ")}`);
+          const heroEq = (p.entityGuid && eqByGuid.get(p.entityGuid)) || eqByName.get(p.name) || [];
+          if (heroEq.length > 0) {
+            const eqStrs = [...heroEq]
+              .sort((a, b) => (a.equipOrder ?? 99) - (b.equipOrder ?? 99))
+              .map(eq => {
+                const cat = catById.get(eq.stats);
+                const sLbl = isEn ? (eq.equipSlotEn || eq.equipSlotKey || "") : (eq.equipSlot || eq.equipSlotKey || "");
+                const iNm = isEn ? ((cat && cat.en) || eq.en || eq.zh || eq.stats) : ((cat && cat.zh) || eq.zh || eq.stats);
+                return `${sLbl}: ${iNm}`;
+              });
+            lines.push(`- Equipped: ${eqStrs.join(" | ")}`);
+          }
+        }
+        lines.push("");
+
+        // Immediate & current missable gates (<= curAct)
+        const gates = (evaluatedGates.value || []).filter(g => actRank(g.act) <= curAct && Number(g.missingCount || 0) > 0);
+        if (gates.length > 0) {
+          lines.push(isEn ? "## Upcoming Missable Gates" : "## 绝版关口待查漏");
+          for (const g of gates) {
+            const missP = toArr(g.perma).filter(x => !x.acquired).map(x => x.name || x.id);
+            const missI = toArr(g.items).filter(x => !x.owned).map(x => {
+              const c = catById.get(x.stats);
+              const n = isEn ? ((c && c.en) || x.zh || x.stats) : ((c && c.zh) || x.zh || x.stats);
+              const coord = (c && c.coords) ? `(${c.coords})` : "";
+              return `${n}${coord}`;
+            });
+            const pPrefix = missP.length > 0 ? `Perma[${missP.join(", ")}] ` : "";
+            lines.push(`- **${g.title || g.id}**: ${pPrefix}${missI.join(isEn ? ", " : "、")}`);
+          }
+          lines.push("");
+        }
+
+        // Missing core gear in current Act
+        const missCore = visibleCat.filter(x => x.isCore && !x._own.owned && !x._manualDone && Math.abs(actRank(x.act) - curAct) < 0.01).slice(0, 18);
+        if (missCore.length > 0) {
+          lines.push(isEn ? "## Missing Core Gear (Current Act)" : "## 当前幕未拿核心装备");
+          for (const mg of missCore) {
+            const nm = isEn ? (mg.en || mg.zh) : mg.zh;
+            lines.push(`- ${nm} [${mg.slot || ""}] — ${mg.region || ""} (${mg.coords || ""}): ${mg.source || ""}`);
+          }
+          lines.push("");
+        }
+
+        // Unequipped notable gear in bags / camp chest
+        const idleBySlot = new Map();
+        const seenIdle = new Set();
+        for (const oi of toArr(d.ownedItems)) {
+          if (!oi || oi.equipped || !oi.stats) continue;
+          const cat = catById.get(oi.stats);
+          if (!cat) continue;
+          const dk = `${oi.stats}|${oi.owner || ""}`;
+          if (seenIdle.has(dk)) continue;
+          seenIdle.add(dk);
+          const sKey = cat.slot || (isEn ? "Other" : "其他");
+          if (!idleBySlot.has(sKey)) idleBySlot.set(sKey, []);
+          const arr = idleBySlot.get(sKey);
+          if (arr.length < 12) arr.push(isEn ? (cat.en || cat.zh) : cat.zh);
+        }
+        if (idleBySlot.size > 0) {
+          lines.push(isEn ? "## Unequipped Notable Gear (Bags / Camp Chest)" : "## 背包与旅人箱闲置魔法装");
+          for (const [slotName, names] of idleBySlot.entries()) {
+            lines.push(`- **${slotName}**: ${names.join(isEn ? ", " : "、")}`);
+          }
+          lines.push("");
+        }
+
+        // Active quests (excluding internal tutorials)
+        const guideMap = new Map(toArr(questGuidesDb && questGuidesDb.guides).map(g => [g.id, g]));
+        const activeQs = toArr(d.quests)
+          .filter(q => q && q.status === "active" && !/^(HIDDEN_TUT_|TUT_)/i.test(String(q.id || "")))
+          .slice(0, 15);
+        if (activeQs.length > 0) {
+          lines.push(isEn ? "## Active Quests" : "## 当前进行中任务");
+          for (const q of activeQs) {
+            const g = guideMap.get(q.id);
+            const title = (isEn && q.titleEn) ? q.titleEn : (q.title || q.id);
+            const hint = (g && g.nextHint) ? ` — ${g.nextHint}` : "";
+            lines.push(`- ${title}${hint}`);
+          }
+          lines.push("");
+        }
+
+        lines.push(isEn
+          ? "> Generated by BG3 Save Companion (read-only save inspection · zero local paths)."
+          : "> 由《博德之门3》读档查漏助手生成（只读解析 · 不含本机路径）。");
+        return lines.join("\n");
+      }
+
+      async function copyAiSaveBriefing() {
+        if (!currentSave.value) {
+          message.warning(t("toastAiBriefNeedSave", "请先加载一个存档（或示例荣誉档）再复制 AI 简报"));
+          return;
+        }
+        const md = buildClientAiSaveBriefingMarkdown();
+        const ok = await copyTextSafe(md);
+        if (ok) {
+          message.success(t("toastAiBriefCopied", "已复制 AI 存档简报（{chars} 字），可直接粘贴给 Codex / Claude / ChatGPT", { chars: md.length }));
+        } else {
+          message.warning(t("toastCopyFailed", "剪贴板权限受限，请重试或改用本地 MCP 接口"));
+        }
+      }
+
+      async function syncProfileFromAiChange(rev, updatedBy, noteText = "") {
+        if (!isLive.value || aiSyncInFlight) return;
+        aiSyncInFlight = true;
+        try {
+          const res = await fetch("/api/profile");
+          if (!res.ok) return;
+          const pj = await res.json();
+          if (!pj || !pj.ok || !pj.profile) return;
+          const prof = pj.profile;
+          const appliedRev = String(prof.profileRev || rev || "");
+          lastKnownProfileRev.value = appliedRev;
+          hasAiUndoAvailable.value = !!prof._aiUndoSnapshot;
+          if (appliedRev) {
+            try { localStorage.setItem(LS_LAST_AI_REV_KEY, appliedRev); } catch {}
+          }
+          if (prof.bdWorkspaces && typeof prof.bdWorkspaces === "object" && !Array.isArray(prof.bdWorkspaces)) {
+            try { localStorage.setItem(LS_BD_WORKSPACES_KEY, JSON.stringify(prof.bdWorkspaces)); } catch {}
+            const curKey = activeBdWorkspaceKey.value;
+            const targetWs = (curKey && prof.bdWorkspaces[curKey])
+              ? prof.bdWorkspaces[curKey]
+              : { stage: prof.loadoutStage, party: prof.loadoutParty, permaPlan: prof.permaPlan };
+            applyBdWorkspaceObject(targetWs);
+          } else if (Array.isArray(prof.loadoutParty) && prof.loadoutParty.length >= 1) {
+            applyBdWorkspaceObject({ stage: prof.loadoutStage, party: prof.loadoutParty, permaPlan: prof.permaPlan });
+          }
+          const finalNote = String(noteText || prof.aiUpdateNote || "").trim();
+          if (updatedBy === "ai_mcp") {
+            aiSyncNotice.note = finalNote || t("aiSyncDefaultNote", "AI 已更新 BD 规划沙盘");
+            aiSyncNotice.visible = true;
+            message.success(t("toastAiSynced", "AI 已同步更新 BD 规划：{note}", { note: aiSyncNotice.note }));
+          } else if (updatedBy === "ai_mcp_undo") {
+            aiSyncNotice.visible = false;
+            message.info(t("toastAiUndoOk", "已撤销上一次 AI 配装修改"));
+          }
+        } catch (e) {
+          console.warn("syncProfileFromAiChange failed", e);
+        } finally {
+          aiSyncInFlight = false;
+        }
+      }
+
+      async function undoLastAiBdUpdate() {
+        if (!isLive.value || aiUndoBusy.value) return;
+        aiUndoBusy.value = true;
+        try {
+          const res = await fetch("/mcp", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              jsonrpc: "2.0",
+              id: Date.now(),
+              method: "tools/call",
+              params: { name: "undo_last_bd_loadout", arguments: {} }
+            })
+          });
+          const j = await res.json();
+          if (!res.ok || j.error || (j.result && j.result.isError)) {
+            const errTxt = (j.error && j.error.message)
+              || (j.result && j.result.content && j.result.content[0] && j.result.content[0].text)
+              || `HTTP ${res.status}`;
+            throw new Error(errTxt);
+          }
+          await syncProfileFromAiChange("", "ai_mcp_undo", "");
+        } catch (err) {
+          message.error(t("toastAiUndoErr", "撤销 AI 修改失败：{err}", { err: (err && err.message) || String(err) }));
+        } finally {
+          aiUndoBusy.value = false;
+        }
+      }
+
       async function persistProfileNow() {
         if (!isLive.value) return;
         try {
-          await fetch("/api/profile", {
+          const res = await fetch("/api/profile", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(buildUserBackupPayload())
           });
+          if (res && res.ok) {
+            try {
+              const j = await res.json();
+              if (j && j.profileRev) lastKnownProfileRev.value = String(j.profileRev);
+              if (j && typeof j.hasAiUndo === "boolean") hasAiUndoAvailable.value = j.hasAiUndo;
+            } catch {}
+          }
         } catch (e) { console.warn("persist /api/profile failed", e); }
       }
 
@@ -10891,6 +11483,10 @@
           if (!res.ok) return;
           const j = await res.json();
           if (!j || !j.ok || isDemoMode.value || isDiagReplay.value || isLocalBrowserSave.value) return;
+          if (typeof j.hasAiUndo === "boolean") hasAiUndoAvailable.value = j.hasAiUndo;
+          if (j.profileRev && j.profileRev !== lastKnownProfileRev.value && (j.profileUpdatedBy === "ai_mcp" || j.profileUpdatedBy === "ai_mcp_undo")) {
+            await syncProfileFromAiChange(j.profileRev, j.profileUpdatedBy, j.aiUpdateNote || "");
+          }
           if (Array.isArray(j.saves) && j.saves.length > 0) {
             const localWasm = (saves.value || []).filter(s => s && String(s.path || "").startsWith("wasm://"));
             saves.value = [...localWasm, ...j.saves];
@@ -11739,6 +12335,12 @@
       const bdCustomModal = reactive({ open: false, mIdx: 0 });
       const bdManageDropdownOptions = computed(() => {
         const opts = [];
+        opts.push({ key: "copyAiBrief", label: t("aiCopyBriefMenu", "复制 AI 存档简报 (MD)"), disabled: !currentSave.value });
+        opts.push({ key: "aiMcpGuide", label: t("aiMcpGuideMenu", "AI / MCP 接入指南") });
+        if (isLive.value && hasAiUndoAvailable.value) {
+          opts.push({ key: "undoAiLoadout", label: t("bdUndoAiMenu", "撤销上次 AI 配装修改") });
+        }
+        opts.push({ type: "divider", key: "d_ai" });
         if (currentSave.value) {
           opts.push({ key: "syncNames", label: t("bdSyncNames", "仅同步角色名") });
         }
@@ -11750,6 +12352,9 @@
         return opts;
       });
       function onSelectBdManageAction(key) {
+        if (key === "copyAiBrief") { copyAiSaveBriefing(); return; }
+        if (key === "aiMcpGuide") { openAiMcpModal(); return; }
+        if (key === "undoAiLoadout") { undoLastAiBdUpdate(); return; }
         if (key === "syncNames") { syncPartyNamesToLoadout(); return; }
         if (key === "mechanics") { openMechanicsModal("matrices"); return; }
         if (key === "exportJson") { exportLoadoutJson(); return; }
@@ -13420,7 +14025,7 @@
           activeLoadoutStageRef = ws.stage;
           try { localStorage.setItem(LS_LOADOUT_STAGE_KEY, ws.stage); } catch {}
         }
-        if (Array.isArray(ws.party) && ws.party.length >= 4) {
+        if (Array.isArray(ws.party) && ws.party.length >= 1) {
           ensureLoadoutSize(ws.party.length, playableParty.value);
           for (let i = 0; i < ws.party.length; i++) {
             const src = ws.party[i];
@@ -13449,12 +14054,14 @@
             permaPlan.owners.astarion_str = ws.permaPlan.owners.astarion_str ?? null;
             permaPlan.owners.necromancy_thay = ws.permaPlan.owners.necromancy_thay ?? null;
           }
-          if (Array.isArray(ws.permaPlan.mirrors) && ws.permaPlan.mirrors.length >= 4) {
+          if (Array.isArray(ws.permaPlan.mirrors) && ws.permaPlan.mirrors.length >= 1) {
             permaPlan.mirrors = ws.permaPlan.mirrors.map(x => !!x);
           }
-          if (Array.isArray(ws.permaPlan.mirrorMinorCha) && ws.permaPlan.mirrorMinorCha.length >= 4) {
+          if (Array.isArray(ws.permaPlan.mirrorMinorCha) && ws.permaPlan.mirrorMinorCha.length >= 1) {
             permaPlan.mirrorMinorCha = ws.permaPlan.mirrorMinorCha.map(x => !!x);
           }
+          while (permaPlan.mirrors.length < loadoutParty.length) permaPlan.mirrors.push(true);
+          while (permaPlan.mirrorMinorCha.length < loadoutParty.length) permaPlan.mirrorMinorCha.push(false);
           if (typeof ws.permaPlan.boooal === "boolean") permaPlan.boooal = ws.permaPlan.boooal;
           try {
             localStorage.setItem(LS_PERMA_PLAN_KEY, JSON.stringify({
@@ -13973,7 +14580,7 @@
             const img = new Image();
             img.onload = () => resolve(img);
             img.onerror = () => { _spriteImgPromise = null; resolve(null); };
-            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.4.5";
+            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.5.0";
           });
         }
         return _spriteImgPromise;
@@ -16580,7 +17187,23 @@
                   try {
                     const pj = await resProf.json();
                     if (pj && pj.ok && pj.profile) {
+                      lastKnownProfileRev.value = String(pj.profile.profileRev || "");
+                      hasAiUndoAvailable.value = !!pj.profile._aiUndoSnapshot;
                       applyUserBackupPayload(pj.profile, { mergeOnlyIfMissing: true });
+                      // If AI wrote to user_profile.json while browser was closed, apply that newer AI BD update immediately
+                      let lastSeenAiRev = "";
+                      try { lastSeenAiRev = localStorage.getItem(LS_LAST_AI_REV_KEY) || ""; } catch {}
+                      if (pj.profile.updatedBy === "ai_mcp" && pj.profile.profileRev && String(pj.profile.profileRev) !== lastSeenAiRev) {
+                        if (pj.profile.bdWorkspaces && typeof pj.profile.bdWorkspaces === "object") {
+                          try { localStorage.setItem(LS_BD_WORKSPACES_KEY, JSON.stringify(pj.profile.bdWorkspaces)); } catch {}
+                          const curKey = activeBdWorkspaceKey.value;
+                          const ws = (curKey && pj.profile.bdWorkspaces[curKey]) || { stage: pj.profile.loadoutStage, party: pj.profile.loadoutParty, permaPlan: pj.profile.permaPlan };
+                          applyBdWorkspaceObject(ws);
+                        }
+                        try { localStorage.setItem(LS_LAST_AI_REV_KEY, String(pj.profile.profileRev)); } catch {}
+                        aiSyncNotice.note = String(pj.profile.aiUpdateNote || "").trim() || t("aiSyncDefaultNote", "AI 已更新 BD 规划沙盘");
+                        aiSyncNotice.visible = true;
+                      }
                     } else if (pj && pj.ok && !pj.profile) {
                       persistProfileNow();
                     }
@@ -17004,6 +17627,9 @@
         isStorySaveDegraded, saveDegradedReasons,
         autoFollowLatest, isFollowingLatest, pendingNewSave, watchSyncState,
         toggleAutoFollowLatest, jumpToLatestSave, dismissPendingNewSave,
+        aiMcpModalOpen, aiMcpTab, aiMcpTestBusy, aiMcpTestStatus, mcpEndpointUrl, aiMcpSnippets, aiMcpPrompts, aiMcpToolsList,
+        hasAiUndoAvailable, aiUndoBusy, aiSyncNotice,
+        openAiMcpModal, testLocalMcpConnection, copySnippetText, copyAiSaveBriefing, undoLastAiBdUpdate,
         onSelectSave, refreshSaves, forceReparse, runDiff
       };
     }

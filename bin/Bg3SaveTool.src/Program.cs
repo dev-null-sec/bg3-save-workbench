@@ -16,9 +16,13 @@ internal static class Program
 
     public static int Main(string[] args)
     {
+        if (args.Length >= 1 && args[0] is "mcp" or "mcp-once" or "ai-brief")
+        {
+            return RunMcpCli(args);
+        }
         if (args.Length < 3)
         {
-            Console.WriteLine("Usage: Bg3SaveTool <info|full|parse> <lsvPath> <outDir> [dataDir] [cacheKey]");
+            Console.WriteLine("Usage: Bg3SaveTool <info|full|parse|mcp|mcp-once|ai-brief> ...");
             return 1;
         }
 
@@ -175,5 +179,74 @@ internal static class Program
             PrettyPrint = true,
         };
         xw.Write(res);
+    }
+
+    private static int RunMcpCli(string[] args)
+    {
+        string mode = args[0];
+        string rootDir = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, ".."));
+        string? savesDir = null;
+        string? saveId = null;
+        string lang = "zh";
+        bool spoilerSafe = false;
+
+        for (int i = 1; i < args.Length; i++)
+        {
+            string a = args[i];
+            if (a == "--root" && i + 1 < args.Length) { rootDir = args[++i]; }
+            else if (a == "--saves-dir" && i + 1 < args.Length) { savesDir = args[++i]; }
+            else if (a == "--save" && i + 1 < args.Length) { saveId = args[++i]; }
+            else if (a == "--lang" && i + 1 < args.Length) { lang = args[++i]; }
+            else if (a == "--spoiler-safe") { spoilerSafe = true; }
+        }
+
+        Console.InputEncoding = Utf8NoBom;
+        Console.OutputEncoding = Utf8NoBom;
+        var engine = new McpEngine(rootDir, savesDir);
+
+        if (mode == "ai-brief")
+        {
+            try
+            {
+                string md = engine.BuildMarkdownBriefing(saveId, lang, spoilerSafe);
+                using var outWriter = new StreamWriter(Console.OpenStandardOutput(), Utf8NoBom) { AutoFlush = true };
+                outWriter.Write(md);
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"ai-brief error: {ex.Message}");
+                return 1;
+            }
+        }
+
+        if (mode == "mcp-once")
+        {
+            using var inReader = new StreamReader(Console.OpenStandardInput(), Utf8NoBom, detectEncodingFromByteOrderMarks: true);
+            string body = inReader.ReadToEnd();
+            string? resp = engine.HandleJsonRpcLine(body);
+            if (!string.IsNullOrEmpty(resp))
+            {
+                using var outWriter = new StreamWriter(Console.OpenStandardOutput(), Utf8NoBom) { AutoFlush = true };
+                outWriter.Write(resp);
+            }
+            return 0;
+        }
+
+        // Standard MCP stdio server (newline-delimited JSON-RPC 2.0)
+        using var reader = new StreamReader(Console.OpenStandardInput(), Utf8NoBom, detectEncodingFromByteOrderMarks: true);
+        using var writer = new StreamWriter(Console.OpenStandardOutput(), Utf8NoBom) { AutoFlush = true, NewLine = "\n" };
+        while (true)
+        {
+            string? line = reader.ReadLine();
+            if (line == null) break;
+            if (string.IsNullOrWhiteSpace(line)) continue;
+            string? resp = engine.HandleJsonRpcLine(line);
+            if (!string.IsNullOrEmpty(resp))
+            {
+                writer.WriteLine(resp);
+            }
+        }
+        return 0;
     }
 }

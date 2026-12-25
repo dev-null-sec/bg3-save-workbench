@@ -12,7 +12,7 @@
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v3.4.5-C9A45C?style=flat-square" alt="Release v3.4.5" />
+    <img src="https://img.shields.io/badge/Release-v3.5.0-C9A45C?style=flat-square" alt="Release v3.5.0" />
   </a>
   <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
@@ -101,6 +101,7 @@
 - 内置 24 套 Patch 8 参考配装、21 场高危 Boss 应对要点，以及原版状态词条速查，当作翻手可查的参考。
 - **一周目防剧透**：按当前存档幕次遮蔽后续内容和待播长休剧透，切换不同存档时会自动清空临时偷看记录。
 - **联机与 Mod 兼容**：支持扩编超 4 人小队、非原版装备标记，联机存档会区分各玩家自建角色名和多口旅人箱；手机浏览器自带底部导航栏，躺着查图鉴和地图也顺手。
+- **AI 存档简报与本地 MCP 接入**：网页版与本地版均可一键复制脱敏的 Markdown 存档简报直接粘贴给任意 AI 讨论路线与配装；Windows 本地版内置只读 MCP 服务，可接入 Codex CLI / Claude Code / Cursor / Cherry Studio，让 AI 直接查档规划并把配装方案同步回工作台 BD 沙盘（支持一键撤销，绝不修改游戏存档）。
 
 ---
 
@@ -125,6 +126,7 @@
 2. 双击 **`启动存档工作台.bat`**（英文界面用 **`Launch_BG3_Save_Companion.bat`**），会自动扫描本地存档并打开页面。第一次打开如果 Windows 弹安全提示，点「更多信息 → 仍要运行」即可；介意的话直接用上面的在线网页版，核心功能一致。
 3. 游玩时保持小黑框开着，游戏里按 `F5` 保存后页面会自动刷新；也可以在游戏里按 `Shift + Tab` 打开 Steam 内置浏览器访问 `http://127.0.0.1:18333/`，钉在画面上边玩边看。
 4. 本地版支持页面内一键在线更新，更新弹窗里也带了「校验并修复文件」，误删或文件损坏时可以一键补回。
+5. 如需搭配 AI 工具规划路线或配装，在页面顶部「更多工具 → AI / MCP 接入指南」里可直接复制 Codex CLI / Claude Code / Cursor 的配置文件与常用提问模板，也支持一键复制当前存档简报。
 
 ---
 

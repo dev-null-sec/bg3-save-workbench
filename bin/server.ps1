@@ -382,6 +382,109 @@ function Resolve-AllowedSavePath {
     return $null
 }
 
+function Resolve-Bg3SaveToolCommand {
+    $exe = Join-Path $BinDir "Bg3SaveTool.exe"
+    $dll = Join-Path $BinDir "Bg3SaveTool.dll"
+    if (Test-Path -LiteralPath $exe -PathType Leaf) {
+        return @{ FileName = $exe; PrefixArgs = @() }
+    }
+    $dotnetBin = $null
+    $cmdDotnet = Get-Command dotnet -ErrorAction SilentlyContinue
+    if ($cmdDotnet) {
+        $dotnetBin = $cmdDotnet.Source
+    } else {
+        $fallbackDotnet = Join-Path $env:ProgramFiles "dotnet\dotnet.exe"
+        if (Test-Path -LiteralPath $fallbackDotnet -PathType Leaf) { $dotnetBin = $fallbackDotnet }
+    }
+    if (-not $dotnetBin) {
+        throw "未检测到 .NET 8 运行时（未找到 dotnet 命令），请安装 .NET 8.0 Desktop Runtime x64 后重试。"
+    }
+    return @{ FileName = $dotnetBin; PrefixArgs = @("exec", "--roll-forward", "LatestMajor", $dll) }
+}
+
+function Format-WinProcessArg {
+    param([string]$Arg)
+    if ($null -eq $Arg) { return '""' }
+    if ($Arg.Length -eq 0) { return '""' }
+    if ($Arg -notmatch '[\s"]') { return $Arg }
+    $escaped = [System.Text.RegularExpressions.Regex]::Replace($Arg, '(\\*)"', '$1$1\"')
+    $escaped = [System.Text.RegularExpressions.Regex]::Replace($escaped, '(\\+)$', '$1$1')
+    return '"' + $escaped + '"'
+}
+
+function Invoke-Bg3SaveToolUtf8 {
+    param(
+        [string[]]$ToolArgs,
+        [string]$StdinText = $null,
+        [int]$TimeoutMs = 35000
+    )
+    $cmd = Resolve-Bg3SaveToolCommand
+    $allArgs = @($cmd.PrefixArgs) + @($ToolArgs)
+    $argLine = ($allArgs | ForEach-Object { Format-WinProcessArg ([string]$_) }) -join ' '
+
+    $psi = New-Object System.Diagnostics.ProcessStartInfo
+    $psi.FileName = $cmd.FileName
+    $psi.Arguments = $argLine
+    $psi.WorkingDirectory = $RootDir
+    $psi.UseShellExecute = $false
+    $psi.CreateNoWindow = $true
+    $psi.RedirectStandardInput = $true
+    $psi.RedirectStandardOutput = $true
+    $psi.RedirectStandardError = $true
+    $psi.StandardOutputEncoding = $Utf8NoBom
+    $psi.StandardErrorEncoding = $Utf8NoBom
+
+    $proc = New-Object System.Diagnostics.Process
+    $proc.StartInfo = $psi
+    try {
+        $null = $proc.Start()
+        if ($null -ne $StdinText) {
+            $inBytes = $Utf8NoBom.GetBytes($StdinText)
+            if ($inBytes.Length -gt 0) {
+                $proc.StandardInput.BaseStream.Write($inBytes, 0, $inBytes.Length)
+                $proc.StandardInput.BaseStream.Flush()
+            }
+            $proc.StandardInput.Close()
+        } else {
+            $proc.StandardInput.Close()
+        }
+        $outTask = $proc.StandardOutput.ReadToEndAsync()
+        $errTask = $proc.StandardError.ReadToEndAsync()
+        if (-not $proc.WaitForExit($TimeoutMs)) {
+            try { $proc.Kill() } catch {}
+            throw "Bg3SaveTool 执行超时 (${TimeoutMs}ms)"
+        }
+        $proc.WaitForExit()
+        $stdout = if ($outTask.Wait(3000)) { $outTask.Result } else { "" }
+        $stderr = if ($errTask.Wait(3000)) { $errTask.Result } else { "" }
+        return @{ ExitCode = $proc.ExitCode; StdOut = $stdout; StdErr = $stderr }
+    } finally {
+        $proc.Dispose()
+    }
+}
+
+function Get-ProfileSyncMeta {
+    $profPath = Join-Path $RootDir "data\user_profile.json"
+    $meta = [ordered]@{
+        profileRev = ""
+        profileUpdatedBy = ""
+        aiUpdateNote = ""
+        hasAiUndo = $false
+    }
+    if (-not (Test-Path -LiteralPath $profPath -PathType Leaf)) { return $meta }
+    try {
+        $raw = [System.IO.File]::ReadAllText($profPath, $Utf8NoBom)
+        if ([string]::IsNullOrWhiteSpace($raw)) { return $meta }
+        $p = $raw | ConvertFrom-Json
+        if ($null -eq $p) { return $meta }
+        if ($p.PSObject.Properties["profileRev"]) { $meta.profileRev = [string]$p.profileRev }
+        if ($p.PSObject.Properties["updatedBy"]) { $meta.profileUpdatedBy = [string]$p.updatedBy }
+        if ($p.PSObject.Properties["aiUpdateNote"]) { $meta.aiUpdateNote = [string]$p.aiUpdateNote }
+        if ($p.PSObject.Properties["_aiUndoSnapshot"] -and $null -ne $p._aiUndoSnapshot) { $meta.hasAiUndo = $true }
+    } catch {}
+    return $meta
+}
+
 function Get-LatestSaveWatchState {
     $saves = Get-SavesList
     if ($saves.Count -eq 0) {
@@ -473,6 +576,7 @@ if ($null -eq $listener) {
 Write-Host "============================================================" -ForegroundColor Yellow
 Write-Host " BG3 读档查漏助手 / BG3 Save Companion 已启动" -ForegroundColor Green
 Write-Host " 访问地址: $prefix" -ForegroundColor Cyan
+Write-Host " AI / MCP 接口: ${prefix}mcp (支持 Codex / Claude Code / Cursor)" -ForegroundColor DarkCyan
 Write-Host " 只读模式: 绝不修改任何游戏存档 (.lsv) 或游戏文件" -ForegroundColor Gray
 Write-Host " 游戏内浮窗: 不想切屏可在游戏内按 Shift+Tab 打开 Steam 浏览器访问上述地址并点图钉 Pin" -ForegroundColor DarkGray
 Write-Host " In-Game Pin: Press Shift+Tab in Steam, open the URL above, and click Pin (no Alt-Tab needed)" -ForegroundColor DarkGray
@@ -552,13 +656,13 @@ try {
                     continue
                 }
                 $resp.StatusCode = 204
-                $resp.Headers.Add("Access-Control-Allow-Methods", "GET, HEAD, POST, OPTIONS")
-                $resp.Headers.Add("Access-Control-Allow-Headers", "Content-Type")
+                $resp.Headers.Add("Access-Control-Allow-Methods", "GET, HEAD, POST, DELETE, OPTIONS")
+                $resp.Headers.Add("Access-Control-Allow-Headers", "Content-Type, Accept, Mcp-Session-Id, MCP-Protocol-Version")
                 $resp.Close()
                 continue
             }
 
-            if (($req.HttpMethod -eq "POST" -or $pathLower.StartsWith("/api/") -or $pathLower -eq "/data/snapshot.js") -and -not (Test-LocalOriginAllowed $req)) {
+            if (($req.HttpMethod -eq "POST" -or $req.HttpMethod -eq "DELETE" -or $pathLower.StartsWith("/api/") -or $pathLower -eq "/mcp" -or $pathLower -eq "/data/snapshot.js") -and -not (Test-LocalOriginAllowed $req)) {
                 Send-Json -Ctx $ctx -Code 403 -Obj ([ordered]@{ ok = $false; error = "Forbidden cross-origin API request" })
                 continue
             }
@@ -950,9 +1054,28 @@ try {
                         Send-Json -Ctx $ctx -Code 400 -Obj ([ordered]@{ ok = $false; error = "Body must be a JSON object" })
                         continue
                     }
+                    # Preserve server-managed AI undo snapshot when web UI saves profile changes
+                    $hasAiUndo = $false
+                    if (-not $parsedProf.PSObject.Properties["_aiUndoSnapshot"] -and (Test-Path -LiteralPath $profPath -PathType Leaf)) {
+                        try {
+                            $prevRaw = [System.IO.File]::ReadAllText($profPath, $Utf8NoBom)
+                            if (-not [string]::IsNullOrWhiteSpace($prevRaw)) {
+                                $prevProf = $prevRaw | ConvertFrom-Json
+                                if ($prevProf -and $prevProf.PSObject.Properties["_aiUndoSnapshot"] -and $null -ne $prevProf._aiUndoSnapshot) {
+                                    $parsedProf | Add-Member -NotePropertyName "_aiUndoSnapshot" -NotePropertyValue $prevProf._aiUndoSnapshot -Force
+                                    $hasAiUndo = $true
+                                }
+                            }
+                        } catch {}
+                    } elseif ($parsedProf.PSObject.Properties["_aiUndoSnapshot"] -and $null -ne $parsedProf._aiUndoSnapshot) {
+                        $hasAiUndo = $true
+                    }
+                    $newRev = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds().ToString([System.Globalization.CultureInfo]::InvariantCulture)
+                    $parsedProf | Add-Member -NotePropertyName "profileRev" -NotePropertyValue $newRev -Force
+                    $parsedProf | Add-Member -NotePropertyName "updatedBy" -NotePropertyValue "web_ui" -Force
                     $profJson = (ConvertTo-Json -InputObject $parsedProf -Depth 32 -Compress) -replace "`r`n", "`n"
                     Write-Utf8Atomic -TargetPath $profPath -Content $profJson
-                    Send-Json -Ctx $ctx -Obj ([ordered]@{ ok = $true })
+                    Send-Json -Ctx $ctx -Obj ([ordered]@{ ok = $true; profileRev = $newRev; hasAiUndo = $hasAiUndo })
                 } else {
                     $profData = $null
                     if (Test-Path -LiteralPath $profPath -PathType Leaf) {
@@ -966,12 +1089,71 @@ try {
                     Send-Json -Ctx $ctx -Obj ([ordered]@{ ok = $true; profile = $profData })
                 }
             }
+            elseif ($pathLower -eq "/mcp") {
+                if ($req.HttpMethod -eq "DELETE") {
+                    Send-Response -Ctx $ctx -StatusCode 204 -ContentType "application/json; charset=utf-8" -Bytes ([byte[]]@())
+                    continue
+                }
+                if ($req.HttpMethod -ne "POST") {
+                    Send-Response -Ctx $ctx -StatusCode 405 -ContentType "application/json; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes('{"ok":false,"error":"Method Not Allowed: use POST /mcp with JSON-RPC 2.0"}')) -ExtraHeaders @{ "Allow" = "POST, DELETE, OPTIONS" }
+                    continue
+                }
+                try {
+                    $mcpBody = Read-RequestBodyUtf8Limited -InputStream $req.InputStream -MaxBytes 2097152
+                } catch {
+                    if ($_.Exception.Message -like "PAYLOAD_TOO_LARGE:*") {
+                        Send-Json -Ctx $ctx -Code 413 -Obj ([ordered]@{ ok = $false; error = "MCP request body too large" })
+                        continue
+                    }
+                    throw
+                }
+                if ([string]::IsNullOrWhiteSpace($mcpBody)) {
+                    Send-Json -Ctx $ctx -Code 400 -Obj ([ordered]@{ jsonrpc = "2.0"; id = $null; error = [ordered]@{ code = -32700; message = "Empty JSON-RPC body" } })
+                    continue
+                }
+                $mcpArgs = @("mcp-once", "--root", $RootDir)
+                if ($env:BG3_SAVE_DIR) { $mcpArgs += @("--saves-dir", $env:BG3_SAVE_DIR) }
+                $res = Invoke-Bg3SaveToolUtf8 -ToolArgs $mcpArgs -StdinText $mcpBody -TimeoutMs 35000
+                if ($res.ExitCode -ne 0) {
+                    $errDetail = if (-not [string]::IsNullOrWhiteSpace($res.StdErr)) { $res.StdErr.Trim() } else { "MCP tool exited with code $($res.ExitCode)" }
+                    Send-Json -Ctx $ctx -Code 500 -Obj ([ordered]@{ jsonrpc = "2.0"; id = $null; error = [ordered]@{ code = -32603; message = $errDetail } })
+                    continue
+                }
+                $outText = ([string]$res.StdOut).Trim()
+                if ([string]::IsNullOrEmpty($outText)) {
+                    Send-Response -Ctx $ctx -StatusCode 202 -ContentType "application/json; charset=utf-8" -Bytes ([byte[]]@())
+                } else {
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/json; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes($outText))
+                }
+            }
+            elseif ($pathLower -eq "/api/ai/brief") {
+                $briefLang = if ($qp["lang"] -eq "en") { "en" } else { "zh" }
+                $briefSave = [string]$qp["save"]
+                $briefSpoiler = ($qp["spoilerSafe"] -eq "1" -or $qp["spoilerSafe"] -eq "true")
+                $briefFmt = [string]$qp["format"]
+                $briefArgs = @("ai-brief", "--root", $RootDir, "--lang", $briefLang)
+                if ($env:BG3_SAVE_DIR) { $briefArgs += @("--saves-dir", $env:BG3_SAVE_DIR) }
+                if (-not [string]::IsNullOrWhiteSpace($briefSave)) { $briefArgs += @("--save", $briefSave) }
+                if ($briefSpoiler) { $briefArgs += "--spoiler-safe" }
+                $res = Invoke-Bg3SaveToolUtf8 -ToolArgs $briefArgs -TimeoutMs 35000
+                if ($res.ExitCode -ne 0) {
+                    $errMsg = if (-not [string]::IsNullOrWhiteSpace($res.StdErr)) { $res.StdErr.Trim() } else { "Failed to generate AI save briefing" }
+                    Send-Json -Ctx $ctx -Code 400 -Obj ([ordered]@{ ok = $false; error = $errMsg })
+                    continue
+                }
+                if ($briefFmt -eq "md" -or $briefFmt -eq "markdown" -or $briefFmt -eq "text") {
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType "text/markdown; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes($res.StdOut))
+                } else {
+                    Send-Json -Ctx $ctx -Obj ([ordered]@{ ok = $true; lang = $briefLang; spoilerSafe = $briefSpoiler; markdown = $res.StdOut })
+                }
+            }
             elseif ($path -eq "/api/saves") {
                 $saves = Get-SavesList
                 Send-Json -Ctx $ctx -Obj ([ordered]@{ ok = $true; saves = $saves })
             }
             elseif ($path -eq "/api/watch") {
                 $ws = Get-LatestSaveWatchState
+                $pMeta = Get-ProfileSyncMeta
                 $includeSaves = ($qp["withSaves"] -eq "1")
                 $payload = [ordered]@{
                     ok = $true
@@ -980,6 +1162,10 @@ try {
                     ready = $ws.ready
                     cached = $ws.cached
                     reason = $ws.reason
+                    profileRev = $pMeta.profileRev
+                    profileUpdatedBy = $pMeta.profileUpdatedBy
+                    aiUpdateNote = $pMeta.aiUpdateNote
+                    hasAiUndo = $pMeta.hasAiUndo
                 }
                 if ($includeSaves) { $payload["saves"] = $ws.saves }
                 Send-Json -Ctx $ctx -Obj $payload

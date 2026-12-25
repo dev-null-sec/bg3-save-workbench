@@ -12,7 +12,7 @@ Strictly read-only—never touches game files or saves, never flags Honour Mode 
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v3.4.5-C9A45C?style=flat-square" alt="Release v3.4.5" />
+    <img src="https://img.shields.io/badge/Release-v3.5.0-C9A45C?style=flat-square" alt="Release v3.5.0" />
   </a>
   <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
@@ -101,6 +101,7 @@ Turn on Spoiler-Safe mode to hide later acts and unrecruited companions, inspect
 - Ships with 24 Patch 8 Honour reference builds, 21 Boss encounter summaries, and a searchable vanilla mechanics glossary.
 - **First-Playthrough Spoiler Shield**: Locks future acts, maps, and queued camp spoilers to your current save progress, and resets temporary peeks when switching saves.
 - **Co-op, Mod & Mobile Friendly**: Expands beyond 4 party members, labels non-vanilla Mod items safely, separates Co-op custom Tav names and multiple Traveller's Chests, and adapts to phones with a bottom navigation bar.
+- **AI Save Briefing & Local MCP Server**: Copy a sanitized Markdown briefing of your save from either the Web App or Desktop App to share with any AI assistant; on Windows Desktop, connect Codex CLI, Claude Code, Cursor, or Cherry Studio to the built-in read-only MCP server to inspect saves, plan routes, and sync conflict-free loadouts straight into the Build Planner (with 1-click Undo; `.lsv` saves remain strictly untouched).
 
 ---
 
@@ -125,6 +126,7 @@ Turn on Spoiler-Safe mode to hide later acts and unrecruited companions, inspect
 2. Double-click **`Launch_BG3_Save_Companion.bat`** (or **`启动存档工作台.bat`** for Chinese). If Windows SmartScreen prompts on first launch, click **More info → Run anyway**—or simply use the zero-install Web App above.
 3. Keep the small console window open while playing so pressing `F5` refreshes the page automatically. You can also open `http://127.0.0.1:18333/` inside Steam's `Shift + Tab` overlay and pin it in-game.
 4. Supports one-click in-app updates plus **Verify & Repair Files** in the Update modal if any local file goes missing or gets modified.
+5. Want to plan routes or builds with an AI assistant? Open **Tools → AI / MCP Setup Guide** in the header for ready-to-copy Codex CLI, Claude Code, and Cursor configs (or one-click Copy AI Save Briefing).
 
 ---
 
