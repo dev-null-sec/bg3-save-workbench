@@ -1129,4 +1129,24 @@ test("Regression: BD party identity realignment prevents companion swap on reloa
   assert.strictEqual(resBlank.party[1].memberGuid, "guid-laezel-002");
 });
 
+test("Regression: Split +1/+1 ASI parsing and Mirror of Loss evidence localization", () => {
+  const splitEn = core.inferAsiAndHalfFeats("Lv4 Ability Improvement(DEX+1/CON+1)", "dex");
+  assert.strictEqual(splitEn.asi, 1, "DEX+1 in split ASI must add +1 to primary DEX");
+  assert.strictEqual(splitEn.halfByKey.con, 1, "CON+1 after slash in split ASI must not be dropped");
+
+  const splitZh = core.inferAsiAndHalfFeats("4级属性提升(敏+1/体+1) → 8级魅力+1、感知+1", "dex");
+  assert.strictEqual(splitZh.asi, 1);
+  assert.strictEqual(splitZh.halfByKey.str, 0, "魅力+1 must NOT falsely trigger str via trailing 力+1");
+  assert.strictEqual(splitZh.halfByKey.con, 1);
+  assert.strictEqual(splitZh.halfByKey.cha, 1);
+  assert.strictEqual(splitZh.halfByKey.wis, 1);
+
+  const ownerMap = { "影心": "Shadowheart", "盖尔": "Gale" };
+  const mapFn = x => ownerMap[x] || x;
+  assert.strictEqual(
+    core.localizeEvidence("失落之镜:影心(+2CHA), 盖尔(+2INT)", "en", mapFn),
+    "Mirror of Loss: Shadowheart (+2CHA), Gale (+2INT)"
+  );
+});
+
 console.log(`FrontendLogic.test.js PASSED (${passed} tests).`);

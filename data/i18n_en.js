@@ -1419,7 +1419,15 @@ window.__BG3_I18N_EN__ = {
     "toastRepairClean": "All local files verified OK (0 damaged files).",
     "toastRepairDone": "Repaired {cnt} missing or modified local file(s)!",
     "toastRepairErr": "File verification/repair failed: {err}",
-    "progressStageVerifying": "Verifying local file checksums..."
+    "progressStageVerifying": "Verifying local file checksums...",
+    "catMobileFilterToggle": "Filters",
+    "catMobileFilterActiveFmt": "Filters ({n})",
+    "catCrossActNoteFmt": "Includes {n} cross-act obtainable",
+    "mapHudItemsPinsFmt": "{items} items · {pins} pins",
+    "bdStatLockHintFmt": "Save locked {stat}",
+    "bdPermaBenchedTag": "Benched (Preserved)",
+    "bdOddLockedHintFmt": "{stat} ends at odd {val} (save permanently locked another stat — consider adjusting base or half-feat)",
+    "faqSearchPlaceholderShort": "Search: path / xbow / tabs..."
   },
   "enums": {
     "acts": {
@@ -1534,7 +1542,8 @@ window.__BG3_I18N_EN__ = {
       "下城区 · 菲茨 (Fytz the Firecracker)": "Lower City · Fytz the Firecracker",
       "下城区 · 公会大厅粘手吉格斯 (Slick)": "Guildhall · Sticky Dondo / Slick",
       "下城区 · 音乐商店 / 公会酒保 / 卡迈兹": "Lower City · Thomas C. Quirkilious / Karmysz",
-      "下城区 · 风暴海岸圣所牧师 (Vicar Humbletoes)": "Stormshore Tabernacle · Vicar Humbletoes"
+      "下城区 · 风暴海岸圣所牧师 (Vicar Humbletoes)": "Stormshore Tabernacle · Vicar Humbletoes",
+      "下城区 · 无言忏悔者巴雷基 (Bareki)": "Lower City · Voiceless Penitent Bareki (Undercity)"
     },
     "classes": {
       "吟游诗人": "Bard",

@@ -116,7 +116,7 @@ jobs:
 
           foreach ($f in $ver.files) {
             if (-not (Test-Path $f.path)) { throw "Missing tracked file: $($f.path)" }
-            if ($f.path -notmatch '\.(jpg|png|dll|exe|wasm)$') {
+            if ($f.path -notmatch '\.(jpg|png|dll|exe|wasm|bat)$') {
               $bytes = [IO.File]::ReadAllBytes($f.path)
               $hasBom = ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF)
               if ($f.path -match '\.ps1$') {

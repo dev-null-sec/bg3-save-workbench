@@ -39,18 +39,18 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=3.4.4"></script>
-  <script src="data/guide_checklist.js?v=3.4.4"></script>
-  <script src="data/builds_db.js?v=3.4.4"></script>
-  <script src="data/quest_guides.js?v=3.4.4"></script>
-  <script src="data/achievements.js?v=3.4.4"></script>
-  <script src="data/maps_meta.js?v=3.4.4"></script>
-  <script src="data/story_romance.js?v=3.4.4"></script>
-  <script src="data/i18n_en.js?v=3.4.4"></script>
-  <script src="data/mechanics_db.js?v=3.4.4"></script>
-  <script src="data/workbench_core.js?v=3.4.4"></script>
-  <script src="data/version.js?v=3.4.4"></script>
-  <script src="data/demo_snapshot.js?v=3.4.4"></script>
+  <script src="data/catalog.js?v=3.4.5"></script>
+  <script src="data/guide_checklist.js?v=3.4.5"></script>
+  <script src="data/builds_db.js?v=3.4.5"></script>
+  <script src="data/quest_guides.js?v=3.4.5"></script>
+  <script src="data/achievements.js?v=3.4.5"></script>
+  <script src="data/maps_meta.js?v=3.4.5"></script>
+  <script src="data/story_romance.js?v=3.4.5"></script>
+  <script src="data/i18n_en.js?v=3.4.5"></script>
+  <script src="data/mechanics_db.js?v=3.4.5"></script>
+  <script src="data/workbench_core.js?v=3.4.5"></script>
+  <script src="data/version.js?v=3.4.5"></script>
+  <script src="data/demo_snapshot.js?v=3.4.5"></script>
   <script>
     if (location.protocol === "file:") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -65,7 +65,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="vendor/workbench.css?v=3.4.4" />
+  <link rel="stylesheet" href="vendor/workbench.css?v=3.4.5" />
 </head>
 <body translate="no" class="notranslate">
 <div id="app" v-cloak translate="no" class="notranslate"></div>
@@ -80,6 +80,8 @@
 
 <script type="text/x-template" id="workbench-tpl">
   <div class="app-shell notranslate" translate="no">
+    <input ref="importDiagFileRef" type="file" accept=".json" style="display:none;" @change="onImportDiagFile" />
+    <input ref="importBackupFileRef" type="file" accept=".json" style="display:none;" @change="onImportAllBackupFile" />
     <!-- Top Header -->
     <n-card class="header-card" size="small" :bordered="true" style="margin-bottom: 10px;">
       <div class="wb-header-top">
@@ -830,13 +832,13 @@
                 {{ t('catCountVendors', '{vendors} 位商人 · 共 {total} 件（核心 {core} · 已拿 {owned} · 标价为底价）', { vendors: vendorGroups.length, total: vendorStats.total, core: vendorStats.coreTotal, owned: vendorStats.ownedTotal }) }}
               </template>
               <template v-else-if="catalogViewMode === 'grid'">
-                {{ t('catCountGrid', '筛选 {total} 件（核心 {core} · 已拿 {owned}）· 点击卡片看详情', { total: filteredStats.uniqueCount, core: filteredStats.coreTotal, owned: filteredStats.ownedTotal }) }}
+                {{ t('catCountGrid', '筛选 {total} 件（核心 {core} · 已拿 {owned}）· 点击卡片看详情', { total: filteredStats.uniqueCount, core: filteredStats.coreTotal, owned: filteredStats.ownedTotal }) }}<span v-if="activeAct !== 'ALL' && filteredStats.crossActCount > 0" style="color:var(--tx-muted);font-weight:500;">{{ t('catCrossActNoteFmt', ' · 含 {n} 件跨幕可拿', { n: filteredStats.crossActCount }) }}</span>
               </template>
               <template v-else-if="filteredCatalog.length > filteredStats.uniqueCount">
-                {{ t('catCountItemsAlt', '筛选 {total} 件 · {entries} 条途径（核心 {core} · 已拿 {owned}）', { total: filteredStats.uniqueCount, entries: filteredCatalog.length, core: filteredStats.coreTotal, owned: filteredStats.ownedTotal }) }}
+                {{ t('catCountItemsAlt', '筛选 {total} 件 · {entries} 条途径（核心 {core} · 已拿 {owned}）', { total: filteredStats.uniqueCount, entries: filteredCatalog.length, core: filteredStats.coreTotal, owned: filteredStats.ownedTotal }) }}<span v-if="activeAct !== 'ALL' && filteredStats.crossActCount > 0" style="color:var(--tx-muted);font-weight:500;">{{ t('catCrossActNoteFmt', ' · 含 {n} 件跨幕可拿', { n: filteredStats.crossActCount }) }}</span>
               </template>
               <template v-else>
-                {{ t('catCountItems', '筛选 {total} 件（核心 {core} · 已拿 {owned}）', { total: filteredStats.uniqueCount, core: filteredStats.coreTotal, owned: filteredStats.ownedTotal }) }}
+                {{ t('catCountItems', '筛选 {total} 件（核心 {core} · 已拿 {owned}）', { total: filteredStats.uniqueCount, core: filteredStats.coreTotal, owned: filteredStats.ownedTotal }) }}<span v-if="activeAct !== 'ALL' && filteredStats.crossActCount > 0" style="color:var(--tx-muted);font-weight:500;">{{ t('catCrossActNoteFmt', ' · 含 {n} 件跨幕可拿', { n: filteredStats.crossActCount }) }}</span>
               </template>
             </div>
             <n-space :size="8" wrap align="center">
@@ -884,20 +886,39 @@
             <n-tab name="第三幕" :tab="spoilerSafeMode && !isActWithinSpoilerCap('第三幕') ? ('🔒 ' + LAct('第三幕')) : LAct('第三幕')" :disabled="spoilerSafeMode && !isActWithinSpoilerCap('第三幕')" />
           </n-tabs>
 
-          <div class="cat-filter-row">
-            <n-grid :x-gap="8" :y-gap="8" cols="1 s:2 m:6" responsive="screen" style="flex:1;min-width:0;">
+          <div class="cat-filter-row" :class="{ 'is-mobile-compact': isMobile }">
+            <div v-if="isMobile" class="cat-mobile-search-bar">
+              <div style="flex:1;min-width:0;" :class="{ 'filter-engaged': !!(filterKeyword && filterKeyword.trim()) }">
+                <n-input v-model:value="filterKeyword" size="small" clearable :placeholder="t('catSearchPlaceholder', '搜装备 / 拼音 / 出处')">
+                  <template #prefix><l-icon name="Search" :size="13" /></template>
+                </n-input>
+              </div>
+              <n-button
+                size="small"
+                :type="(mobileCatalogFiltersOpen || mobileCatActiveDropdownCount > 0) ? 'primary' : 'default'"
+                secondary
+                @click="mobileCatalogFiltersOpen = !mobileCatalogFiltersOpen"
+              >
+                <template #icon><l-icon name="SlidersHorizontal" :size="13" /></template>
+                {{ mobileCatActiveDropdownCount > 0 ? t('catMobileFilterActiveFmt', '筛选 ({n})', { n: mobileCatActiveDropdownCount }) : t('catMobileFilterToggle', '筛选') }}
+              </n-button>
+              <n-button v-if="hasActiveFilter" size="small" type="warning" secondary :title="t('catReset', '重置筛选')" @click="resetCatalogFilters">
+                <template #icon><l-icon name="RotateCcw" :size="13" /></template>
+              </n-button>
+            </div>
+            <n-grid v-if="!isMobile || mobileCatalogFiltersOpen" :x-gap="8" :y-gap="8" cols="1 s:2 m:6" responsive="screen" style="flex:1;min-width:0;width:100%;">
               <n-gi :class="{ 'filter-engaged': filterRegion !== 'ALL' }"><n-select v-model:value="filterRegion" :options="regionFilterOptions" size="small" filterable :consistent-menu-width="false" /></n-gi>
               <n-gi :class="{ 'filter-engaged': filterTag !== 'ALL' }"><n-select v-model:value="filterTag" :options="tagFilterOptions" :render-label="renderTagLabel" size="small" filterable :consistent-menu-width="false" /></n-gi>
               <n-gi :class="{ 'filter-engaged': filterTier !== 'ALL' }"><n-select v-model:value="filterTier" :options="tierFilterOptions" :render-label="renderTierLabel" size="small" :consistent-menu-width="false" /></n-gi>
               <n-gi :class="{ 'filter-engaged': filterSlot !== 'ALL' }"><n-select v-model:value="filterSlot" :options="slotFilterOptions" size="small" :consistent-menu-width="false" /></n-gi>
               <n-gi :class="{ 'filter-engaged': filterOwn !== 'ALL' }"><n-select v-model:value="filterOwn" :options="ownFilterOptions" size="small" :consistent-menu-width="false" /></n-gi>
-              <n-gi :class="{ 'filter-engaged': !!(filterKeyword && filterKeyword.trim()) }">
+              <n-gi v-if="!isMobile" :class="{ 'filter-engaged': !!(filterKeyword && filterKeyword.trim()) }">
                 <n-input v-model:value="filterKeyword" size="small" clearable :placeholder="t('catSearchPlaceholder', '搜装备 / 拼音 / 出处')">
                   <template #prefix><l-icon name="Search" :size="13" /></template>
                 </n-input>
               </n-gi>
             </n-grid>
-            <n-button v-if="hasActiveFilter" size="small" type="warning" secondary :title="t('catReset', '重置筛选')" @click="resetCatalogFilters">
+            <n-button v-if="!isMobile && hasActiveFilter" size="small" type="warning" secondary :title="t('catReset', '重置筛选')" @click="resetCatalogFilters">
               <template #icon><l-icon name="RotateCcw" :size="13" /></template>
               {{ t('catResetShort', '重置') }}
             </n-button>
@@ -1165,6 +1186,7 @@
                               >✦ {{ LSpell(sp).name }}</span>
                             </div>
                           </div>
+                          <div v-if="it.note" style="font-size:12px;color:var(--tx-gold-hi);">{{ t('metaNote', '备注：') }}{{ it.note }}</div>
                           <template v-if="showExtraMeta">
                             <div v-if="LItemMeta(it).desc" class="lore-txt">{{ LItemMeta(it).desc }}</div>
                             <div class="mono" style="color:var(--tx-dim);font-size:11px;">Stats ID: {{ it.id }}</div>
@@ -1780,7 +1802,7 @@
                   <div v-if="isAchRowExpanded('msnode_' + m.id, false)" class="ach-step-body">
                     <div style="font-size:12px;color:var(--tx-body);line-height:1.5;">
                       <b>{{ t('msNodeRewardLabel', '关键奖励：') }}</b>{{ LMilestone(m).reward }}
-                      <span v-if="m.evidence && m.evidence.length" style="color:var(--tx-green);">{{ t('msNodeDetectLabel', ' · [检测依据: {ev}]', { ev: Array.isArray(m.evidence) ? m.evidence.join(', ') : m.evidence }) }}</span>
+                      <span v-if="m.evidence && m.evidence.length" style="color:var(--tx-green);">{{ t('msNodeDetectLabel', ' · [检测依据: {ev}]', { ev: Array.isArray(m.evidence) ? m.evidence.map(e => LEvidence(e)).join(', ') : LEvidence(m.evidence) }) }}</span>
                     </div>
                     <div v-if="LMilestone(m).warn" class="ach-danger-line" style="display:flex;align-items:flex-start;gap:6px;">
                       <l-icon name="AlertTriangle" :size="13" style="flex-shrink:0;margin-top:2px;" />
@@ -1903,7 +1925,7 @@
                       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px;">
                         <n-tag size="tiny" type="info" :bordered="false">{{ LMat('adamantineMoulds', m).act }}</n-tag>
                         <strong style="font-size:12.5px;color:var(--tx-title);">{{ LMat('adamantineMoulds', m).where }}</strong>
-                        <span v-if="isMouldOwned(m)" class="ui-pill ui-pill-owned" style="font-size:10.5px;">{{ t('ownedTag', '已持有/已锻造') }}</span>
+                        <span v-if="isMouldOwned(m)" class="ui-pill ui-pill-done" style="font-size:10.5px;">{{ t('ownedTag', '已持有/已锻造') }}</span>
                       </div>
                       <div style="font-size:11.5px;color:var(--tx-sub);line-height:1.45;" v-html="formatTipHtml(LMat('adamantineMoulds', m).note)"></div>
                     </div>
@@ -2497,7 +2519,7 @@
                   <span v-if="getMemberDisplaySpec(mIdx).feats"><b>{{ t('bdCardFeatsLbl', '专长:') }}</b> {{ getMemberDisplaySpec(mIdx).feats }}</span>
                   <span v-if="getMemberDisplaySpec(mIdx).elixir" style="color:var(--tx-muted);">· {{ LQuickElixir(getMemberDisplaySpec(mIdx).elixir) }}</span>
                   <span v-if="getMemberDisplaySpec(mIdx).effectiveNote" style="color:var(--tx-gold);font-weight:600;">· {{ getMemberDisplaySpec(mIdx).effectiveNote }}</span>
-                  <span v-if="getMemberDisplaySpec(mIdx).oddTip" style="color:#f59e0b;font-weight:600;">· ⚠ {{ getMemberDisplaySpec(mIdx).oddTip }}</span>
+                  <span v-if="getMemberDisplaySpec(mIdx).oddTip" style="color:var(--tx-warn);font-weight:600;">· ⚠ {{ getMemberDisplaySpec(mIdx).oddTip }}</span>
                 </div>
                 <div v-if="getMemberSaveComparison(mIdx)" style="display:flex;flex-direction:column;gap:6px;padding:8px 10px;margin-bottom:8px;border-radius:6px;background:var(--bg-inset);border:1px solid var(--bd-soft);font-size:12.5px;">
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
@@ -2540,7 +2562,7 @@
                       :style="c.status === 'bad'
                         ? 'background:rgba(248,113,113,0.16);border-color:rgba(248,113,113,0.55);color:var(--tx-red);font-weight:700;'
                         : (c.status === 'warn'
-                          ? 'background:rgba(245,158,11,0.14);border-color:rgba(245,158,11,0.5);color:#f59e0b;font-weight:700;'
+                          ? 'background:rgba(245,158,11,0.14);border-color:rgba(245,158,11,0.5);color:var(--tx-warn);font-weight:700;'
                           : (c.status === 'lock'
                             ? 'background:rgba(96,165,250,0.12);border-color:rgba(96,165,250,0.4);color:var(--tx-title);'
                             : 'background:rgba(74,222,128,0.08);border-color:rgba(74,222,128,0.28);color:var(--tx-sub);'))"
@@ -2552,7 +2574,7 @@
                     <div
                       v-for="(iss, iIdx) in getMemberSaveComparison(mIdx).audit.issues.slice(0, 3)"
                       :key="iIdx"
-                      :style="iss.severity === 'bad' ? 'color:var(--tx-red);font-weight:600;' : (iss.severity === 'warn' ? 'color:#f59e0b;' : 'color:var(--tx-muted);')"
+                      :style="iss.severity === 'bad' ? 'color:var(--tx-red);font-weight:600;' : (iss.severity === 'warn' ? 'color:var(--tx-warn);' : 'color:var(--tx-muted);')"
                     >
                       {{ iss.severity === 'bad' ? '• ' : (iss.severity === 'warn' ? '• ' : '· ') }}{{ iss.msg }}
                     </div>
@@ -2764,8 +2786,8 @@
                 <div style="font-size:12px;color:var(--tx-gold-hi);margin-bottom:6px;">
                   {{ t('bdPermaCalcLabel', '当前计算方案：') }}<strong>{{ pa.winnerText }}</strong>
                 </div>
-                <div v-if="pa.id === 'hag_hair' || pa.id === 'astarion_str' || pa.id === 'necromancy_thay'" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">
-                  <button type="button" class="bd-swap-btn" :style="permaPlan.owners[pa.id] === null ? 'background:rgba(212,167,84,0.28);border-color:rgba(212,167,84,0.7);' : ''" @click="setPermaSingleOwner(pa.id, null)">{{ t('bdPermaAutoBtn', '自动推荐') }}</button>
+                <div v-if="pa.id === 'hag_hair' || pa.id === 'astarion_str' || pa.id === 'necromancy_thay'" style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:6px;">
+                  <button type="button" class="bd-swap-btn" :style="(permaPlan.owners[pa.id] === null && !isPermaOwnerBenched(pa.id)) ? 'background:rgba(212,167,84,0.28);border-color:rgba(212,167,84,0.7);' : ''" @click="setPermaSingleOwner(pa.id, null)">{{ t('bdPermaAutoBtn', '自动推荐') }}</button>
                   <button
                     v-for="(m, idx) in loadoutParty"
                     :key="idx"
@@ -2775,6 +2797,7 @@
                     @click="setPermaSingleOwner(pa.id, idx)"
                   >{{ LMemberName(m.name) }}</button>
                   <button type="button" class="bd-swap-btn" :style="permaPlan.owners[pa.id] === -1 ? 'background:rgba(248,113,113,0.18);border-color:rgba(248,113,113,0.5);' : ''" @click="setPermaSingleOwner(pa.id, -1)">{{ t('bdPermaSkipBtn', '均不拿') }}</button>
+                  <span v-if="isPermaOwnerBenched(pa.id)" class="ui-pill ui-pill-info" style="font-size:10.5px;">⛺ {{ t('bdPermaBenchedTag', '当前由营地同伴保留（入队自动恢复）') }}</span>
                 </div>
                 <div v-else-if="pa.id === 'mirror_of_loss'" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">
                   <div v-for="(m, idx) in loadoutParty" :key="idx" style="display:inline-flex;align-items:center;gap:2px;">
@@ -2978,7 +3001,7 @@
             <div v-else-if="storySummary.available" style="font-size:13px;color:var(--tx-green);padding:6px 0;">
               {{ t('storyQueueEmptyLive', '✓ 以你当前的全局进度、好感度及所在营地检查，暂无压在队列里尚未播放的营地长休剧情，可以放心推进地图！') }}
             </div>
-            <div v-else-if="isStorySaveDegraded" style="font-size:12.5px;color:#f59e0b;padding:6px 0;line-height:1.55;">
+            <div v-else-if="isStorySaveDegraded" style="font-size:12.5px;color:var(--tx-warn);padding:6px 0;line-height:1.55;">
               ⚠ {{ t('storyQueueDegradedBanner', '无法从此存档读取营地长休与好感剧情库（{reason}）。以下队友好感与待播长休状态暂无法确认，不代表你的任务或恋爱线受损。', { reason: (currentSave && currentSave.storyRomance && currentSave.storyRomance.reason) || 'StorySave.bin unavailable' }) }}
             </div>
             <div v-else style="font-size:12.5px;color:var(--tx-sub);padding:4px 0;">
@@ -3435,7 +3458,7 @@
                   </div>
                   <div v-if="tf.levelZh && currentSave && tf.levelZh !== currentSave.levelZh" style="font-size:11px;color:var(--tx-blue);">{{ t('achT15LocationPrefix', '位置：') }}{{ LTieflingRow(tf).levelLabel }}</div>
                   <div style="font-size:11.5px;color:var(--tx-sub);line-height:1.45;">{{ LTieflingRow(tf).note }}</div>
-                  <div v-if="tf.status === 'dead' && tf.evidence" style="font-size:11px;color:#f87171;">{{ t('achT15EvidencePrefix', '判定依据：') }}{{ LTieflingRow(tf).evidence }}</div>
+                  <div v-if="tf.status === 'dead' && tf.evidence" style="font-size:11px;color:var(--tx-red);">{{ t('achT15EvidencePrefix', '判定依据：') }}{{ LTieflingRow(tf).evidence }}</div>
                 </div>
               </div>
             </div>
@@ -3885,8 +3908,6 @@
               <template #icon><l-icon name="AlertTriangle" :size="13" /></template>
               {{ t('reportBugShortBtn', '反馈 Bug') }}
             </n-button>
-            <input ref="importDiagFileRef" type="file" accept=".json" style="display:none;" @change="onImportDiagFile" />
-            <input ref="importBackupFileRef" type="file" accept=".json" style="display:none;" @change="onImportAllBackupFile" />
           </n-space>
           <n-button size="small" type="primary" secondary @click="closeUpdateModal">{{ t('gotIt', '知道了') }}</n-button>
         </div>
@@ -4139,7 +4160,7 @@
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
             <span class="ps-field-lbl" style="margin-bottom:0;">{{ t('bdCustStatsHint', '开卡 6 维起点 (点击属性名设为主属性 · 终值自动含头皮/药水/镜子/专长)') }}</span>
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <span style="font-size:10.5px;font-weight:600;" :style="getMemberStatMeta(bdCustomModal.mIdx).pbOk ? 'color:var(--tx-green);' : 'color:#f59e0b;'">
+              <span style="font-size:10.5px;font-weight:600;" :style="getMemberStatMeta(bdCustomModal.mIdx).pbOk ? 'color:var(--tx-green);' : 'color:var(--tx-warn);'">
                 {{ getMemberStatMeta(bdCustomModal.mIdx).pbLabel }}
               </span>
               <span v-if="getMemberStatMeta(bdCustomModal.mIdx).pbSplitText" style="font-size:10.5px;color:var(--tx-muted);">
@@ -4204,7 +4225,7 @@
                 <div style="font-weight:700;color:var(--tx-title);">{{ c.lbl }}</div>
                 <div v-if="c.baseActual !== null && c.baseActual !== undefined && c.baseActual !== c.saveVal" style="color:var(--tx-muted);font-size:10px;">{{ t('bdAuditBaseLbl', '开卡') }} {{ c.baseActual }}</div>
                 <div style="color:var(--tx-muted);">{{ t('bdAuditExpLbl', '攻略') }} {{ c.expectedAtSave }}</div>
-                <div :style="c.status === 'bad' ? 'color:var(--tx-red);font-weight:700;' : (c.status === 'warn' ? 'color:#f59e0b;font-weight:700;' : 'color:var(--tx-green);font-weight:700;')">
+                <div :style="c.status === 'bad' ? 'color:var(--tx-red);font-weight:700;' : (c.status === 'warn' ? 'color:var(--tx-warn);font-weight:700;' : 'color:var(--tx-green);font-weight:700;')">
                   {{ t('bdAuditRealLbl', '当前') }} {{ c.saveVal ?? '—' }}{{ c.isLocked ? '*' : '' }}
                 </div>
               </div>
@@ -4212,7 +4233,7 @@
             <div v-if="getMemberSaveComparison(bdCustomModal.mIdx).audit.respecSteps.length > 0" style="color:var(--tx-gold);margin-bottom:4px;">
               <b>{{ t('bdAuditRespecHdr', '守墓人洗点对照：') }}</b>{{ getMemberSaveComparison(bdCustomModal.mIdx).audit.respecSteps.join(' · ') }}
             </div>
-            <div v-for="(iss, idx) in getMemberSaveComparison(bdCustomModal.mIdx).audit.issues" :key="idx" :style="iss.severity === 'bad' ? 'color:var(--tx-red);' : (iss.severity === 'warn' ? 'color:#f59e0b;' : 'color:var(--tx-muted);')">
+            <div v-for="(iss, idx) in getMemberSaveComparison(bdCustomModal.mIdx).audit.issues" :key="idx" :style="iss.severity === 'bad' ? 'color:var(--tx-red);' : (iss.severity === 'warn' ? 'color:var(--tx-warn);' : 'color:var(--tx-muted);')">
               • {{ iss.msg }}
             </div>
           </div>
@@ -4549,7 +4570,7 @@
             v-model:value="guideSearch"
             size="small"
             clearable
-            :placeholder="t('guideSearchPlaceholder', '搜问题：路径 / 手弩 / 切幕 / 缓存...')"
+            :placeholder="t('faqSearchPlaceholderShort', '搜路径 / 切幕 / 手弩...')"
           />
           <div class="mech-rail-kicker">{{ t('guideRailKicker', 'FAQ · 分类') }}</div>
           <div class="mech-nav-list">
@@ -4726,7 +4747,7 @@
             </div>
 
             <div>
-              <div class="mech-sec-title"><l-icon name="ShieldAlert" :size="14" style="color:#f59e0b;" /><span>{{ t('mechSecCcTable', '控制 / 弱化状态横向对比表') }}</span></div>
+              <div class="mech-sec-title"><l-icon name="ShieldAlert" :size="14" style="color:var(--tx-warn);" /><span>{{ t('mechSecCcTable', '控制 / 弱化状态横向对比表') }}</span></div>
               <div class="mech-tbl-wrap">
                 <table class="mech-tbl">
                   <thead>
@@ -4829,7 +4850,7 @@
           <template v-else-if="mechSection === 'myths'">
             <div class="mech-stage-hd">
               <div class="mech-stage-title">
-                <l-icon name="AlertTriangle" :size="15" style="color:#f87171;" />
+                <l-icon name="AlertTriangle" :size="15" style="color:var(--tx-red);" />
                 <span>{{ t('mechSecMyths', '最常踩坑的 7 个 BG3 正式版机制误区') }}</span>
               </div>
               <div class="mech-stage-sub">{{ t('mechMythsSub', '重点区分早期 EA 版误传、DND 5e 桌游规则差异，以及正式版兼职底层判定。') }}</div>
@@ -4857,7 +4878,7 @@
       v-model:show="bdGuideModal.open"
       preset="card"
       class="bd-onepager-modal"
-      style="width: min(1120px, calc(100vw - 24px));"
+      style="width: min(1220px, calc(100vw - 24px));"
       :bordered="true"
     >
       <template #header>
@@ -5236,16 +5257,19 @@
 </script>
 
 <script type="text/x-template" id="bg3-map-board-tpl">
-  <div class="bg3-map-shell notranslate" translate="no">
+  <div class="bg3-map-shell notranslate" :class="{ 'is-sidebar-open': !sidebarCollapsed }" translate="no">
     <!-- Collapsible Left Filter Sidebar (KCD2 Gamersky Layout) -->
     <aside class="bg3-map-sidebar" :class="{ 'is-collapsed': sidebarCollapsed }">
       <div class="bg3-map-side-sec">
         <div class="bg3-map-side-hd">
           <span>{{ t('mapSwitcherTitle', '🗺️ 地图切换') }}</span>
-          <label style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;color:var(--tx-sub);cursor:pointer;">
-            <span>{{ t('mapShowNames', '显示标点名') }}</span>
-            <input type="checkbox" v-model="showLabels" style="accent-color:#d4a754;cursor:pointer;" />
-          </label>
+          <div style="display:inline-flex;align-items:center;gap:8px;">
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;color:var(--tx-sub);cursor:pointer;">
+              <span>{{ t('mapShowNames', '显示标点名') }}</span>
+              <input type="checkbox" v-model="showLabels" style="accent-color:#d4a754;cursor:pointer;" />
+            </label>
+            <button v-if="isMobile" type="button" class="bg3-map-side-close" @click="sidebarCollapsed = true" aria-label="Close">✕</button>
+          </div>
         </div>
         <div class="bg3-map-act-pills">
           <button
@@ -5272,7 +5296,7 @@
             @click="switchMap(m.id)"
           >
             <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
-              <span v-if="m.primary" style="color:#f0bc52;margin-right:3px;">★</span>{{ LMap(m).name }}
+              <span v-if="m.primary" style="color:var(--tx-gold);margin-right:3px;">★</span>{{ LMap(m).name }}
             </span>
             <span class="tabular" style="font-size:11px;opacity:0.82;flex-shrink:0;">
               {{ mapTodoCounts[m.id] || 0 }}
@@ -5361,6 +5385,7 @@
         </div>
       </div>
     </aside>
+    <div v-if="isMobile && !sidebarCollapsed" class="bg3-map-mobile-backdrop" @click="sidebarCollapsed = true"></div>
 
     <!-- Main Pan & Zoom Map Canvas -->
     <div
@@ -5380,15 +5405,15 @@
       @gesturestart.prevent
       @wheel.prevent="onWheel"
     >
-      <button type="button" class="bg3-map-collapse-btn" @pointerdown.stop @touchstart.stop @click.stop="sidebarCollapsed = !sidebarCollapsed">
+      <button v-show="!(isMobile && !sidebarCollapsed)" type="button" class="bg3-map-collapse-btn" @pointerdown.stop @touchstart.stop @click.stop="sidebarCollapsed = !sidebarCollapsed">
         {{ sidebarCollapsed ? t('mapSidebarExpand', '展开 »') : t('mapSidebarCollapse', '« 收起') }}
       </button>
 
-      <div class="bg3-map-hud-top" @pointerdown.stop @touchstart.stop>
+      <div v-show="!(isMobile && !sidebarCollapsed)" class="bg3-map-hud-top" @pointerdown.stop @touchstart.stop>
         <div class="bg3-map-hud-pill" v-if="activeMap">
           <strong style="color:#f5ebd6;">{{ LMap(activeMap).act }} · {{ LMap(activeMap).name }}</strong>
           <span style="color:#9ca3af;font-size:11px;" v-if="!isMobile">{{ LMap(activeMap).sub }}</span>
-          <span class="ui-pill ui-pill-warning" style="padding:0 6px;font-size:10.5px;">{{ t('mapPinCountPill', '本图 {n} 个标点', { n: visibleClusters.length }) }}</span>
+          <span class="ui-pill ui-pill-warning" style="padding:0 6px;font-size:10.5px;">{{ visiblePinCount > visibleClusters.length ? t('mapHudItemsPinsFmt', '本图 {items} 项 · {pins} 处标点', { items: visiblePinCount, pins: visibleClusters.length }) : t('mapPinCountPill', '本图 {n} 个标点', { n: visibleClusters.length }) }}</span>
         </div>
         <div class="bg3-map-hud-pill mono" v-if="hoverWorld && !isMobile" style="font-size:11px;">
           X: {{ hoverWorld.x }}, Y: {{ hoverWorld.y }}
@@ -5478,7 +5503,7 @@
         <button type="button" class="bg3-map-zbtn" :title="t('mapZoomOut', '缩小')" @click="zoomBy(1 / 1.3)">−</button>
         <button type="button" class="bg3-map-zbtn" :title="t('mapFit', '适应窗口')" style="font-size:12px;" @click="fitMap">⛶</button>
       </div>
-      <div v-if="isMobile && !selectedCluster" class="bg3-map-touch-hint">
+      <div v-if="isMobile && !selectedCluster && sidebarCollapsed" class="bg3-map-touch-hint">
         {{ t('mobileMapTouchHint', '单指拖动 · 双指缩放') }}
       </div>
 
@@ -5491,7 +5516,7 @@
               <span v-if="selectedCluster.items && selectedCluster.items.length > 1" class="ui-pill ui-pill-core" style="font-size:10.5px;">{{ t('mapClusterMultiPill', '共 {n} 项', { n: selectedCluster.items.length }) }}</span>
             </div>
             <div style="display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap;">
-              <span class="mono" style="font-size:11px;color:#f0bc52;">📍 {{ selectedCluster.coords }}</span>
+              <span class="mono" style="font-size:11px;color:var(--tx-gold);">📍 {{ selectedCluster.coords }}</span>
               <button
                 type="button"
                 class="bg3-map-act-btn"
@@ -5531,9 +5556,10 @@
               <div style="flex:1;min-width:0;">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
                   <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0;">
-                    <span v-if="entry.isCore" style="color:#f5c76e;font-size:12px;">★</span>
+                    <span v-if="entry.isCore" style="color:var(--tx-gold);font-size:12px;">★</span>
                     <strong style="font-size:13px;" :class="entry.kind === 'item' ? ('rarity-' + (entry.rarity || 'Common')) : ''">{{ entry.name }}</strong>
                     <span class="ui-pill ui-pill-slot" style="padding:0 5px;font-size:10px;">{{ entry.catLabel }}</span>
+                    <span v-if="selectedCluster.hasMultiCoords && entry.coords" class="mono" style="font-size:10px;color:var(--tx-gold);">{{ entry.coords }}</span>
                   </div>
                   <span v-if="entry.owned" class="ui-pill ui-pill-done" style="font-size:10px;padding:0 6px;">{{ t('mapOwnedMark', '✓ 存档已拿') }}</span>
                   <span v-else-if="entry.manualDone" class="ui-pill ui-pill-done" style="font-size:10px;padding:0 6px;">{{ t('mapManualMark', '✓ 手动已拿') }}</span>
@@ -5807,7 +5833,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "3.4.4";
+  const APP_FALLBACK_VERSION = "3.4.5";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -5979,7 +6005,7 @@
   }
 
   const ICON_PX = 46;
-  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.4.4" };
+  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.4.5" };
   function getIconStyleGlobal(it, sizePx = ICON_PX) {
     if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
     const cols = SPRITE_META.cols || 24;
@@ -5988,7 +6014,7 @@
     const r = it.spr[1] || 0;
     const px = sizePx || ICON_PX;
     return {
-      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.4.4'}")`,
+      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.4.5'}")`,
       backgroundSize: `${cols * px}px ${rows * px}px`,
       backgroundPosition: `${-c * px}px ${-r * px}px`
     };
@@ -6201,20 +6227,6 @@
         if (act === "ALL") return false;
         return (mapActOrder[act] || 1) > Number(props.maxActNum ?? 99);
       }
-      watch(() => props.maxActNum, () => {
-        if (isActLocked(selectedAct.value)) {
-          selectAct("ALL");
-        }
-        const list = props.maps || [];
-        if (list.length === 0) {
-          selectedCluster.value = null;
-          adHocPin.value = null;
-          pendingCenter = null;
-        } else if (!list.some(m => m.id === activeMapId.value)) {
-          const first = actFilteredMaps.value.find(m => m.primary) || actFilteredMaps.value[0] || list[0];
-          if (first) switchMap(first.id);
-        }
-      }, { immediate: true });
       const activeMap = computed(() => {
         const list = props.maps || [];
         return list.find(m => m.id === activeMapId.value) || list[0] || null;
@@ -6319,8 +6331,13 @@
             target.glyph = meta.glyph;
           }
         }
+        clusters.forEach(cl => {
+          const cSet = new Set((cl.items || []).map(x => String(x.coords || "").trim()).filter(Boolean));
+          cl.hasMultiCoords = cSet.size > 1;
+        });
         return clusters;
       });
+      const visiblePinCount = computed(() => visibleClusters.value.reduce((s, cl) => s + (cl.items ? cl.items.length : 0), 0));
 
       // Keep open cluster popover live-synced when user ticks checkbox inside it!
       watch(visibleClusters, (list) => {
@@ -6641,6 +6658,7 @@
       }
 
       function switchMap(mapId) {
+        if (props.isMobile) sidebarCollapsed.value = true;
         if (activeMapId.value === mapId) { fitMap(); return; }
         imgLoadedForMap = "";
         didInitialFit = false;
@@ -6651,6 +6669,25 @@
         const mp = (props.maps || []).find(m => m.id === mapId);
         if (mp && selectedAct.value !== "ALL") selectedAct.value = mp.act;
       }
+
+      watch(() => props.maxActNum, () => {
+        if (isActLocked(selectedAct.value)) {
+          selectAct("ALL");
+        }
+        const list = props.maps || [];
+        if (list.length === 0) {
+          selectedCluster.value = null;
+          adHocPin.value = null;
+          pendingCenter = null;
+        } else if (!list.some(m => m.id === activeMapId.value)) {
+          const first = actFilteredMaps.value.find(m => m.primary) || actFilteredMaps.value[0] || list[0];
+          if (first) switchMap(first.id);
+        }
+      }, { immediate: true });
+
+      watch(() => props.isMobile, (mob) => {
+        if (mob) sidebarCollapsed.value = true;
+      });
 
       function setAllCats(val) {
         Object.keys(catEnabled).forEach(k => { catEnabled[k] = val; });
@@ -6673,6 +6710,7 @@
 
       function focusPin(p) {
         if (!p) return;
+        if (props.isMobile) sidebarCollapsed.value = true;
         const pDone = !!(p.owned || p.manualDone);
         if ((statusMode.value === "TODO" && pDone) || (statusMode.value === "DONE" && !pDone)) {
           statusMode.value = "ALL";
@@ -6788,7 +6826,7 @@
         statusMode, onlyCore, showLabels, kwFilter, catEnabled, view, isDragging, hoverWorld,
         equipCats: MAP_CAT_EQUIP, matCats: MAP_CAT_MAT,
         mapTodoCounts, currentMapAllCount, currentMapDoneCount, currentMapTodoCount, catCounts,
-        visibleClusters, selectedCluster, adHocPin, partyInActiveMap, globalSearchHits,
+        visibleClusters, visiblePinCount, selectedCluster, adHocPin, partyInActiveMap, globalSearchHits,
         onImgLoad, zoomBy, fitMap, onWheel, onTouchStart, onTouchMove, onTouchEnd, onPointerDown, onPointerMove, onPointerUp, onEmptyMapClick,
         selectAct, switchMap, setAllCats, selectCluster, onPinClick, onAdHocPinClick, focusPin
       };
@@ -6891,8 +6929,14 @@
       const isCompactViewport = ref(typeof window !== "undefined" ? window.innerWidth < 1200 : false);
       const mobileMoreOpen = ref(false);
       const bdPresetsOpen = ref((() => {
-        try { return localStorage.getItem("bg3_bd_presets_open_v1") !== "0"; } catch { return true; }
+        try {
+          const v = localStorage.getItem("bg3_bd_presets_open_v1");
+          if (v === "0") return false;
+          if (v === "1") return true;
+        } catch {}
+        return !isMobile.value;
       })());
+      const mobileCatalogFiltersOpen = ref(false);
       function toggleBdPresetsOpen() {
         bdPresetsOpen.value = !bdPresetsOpen.value;
         try { localStorage.setItem("bg3_bd_presets_open_v1", bdPresetsOpen.value ? "1" : "0"); } catch {}
@@ -7970,6 +8014,19 @@
         mirrors: {},
         mirrorMinorCha: {}
       };
+      const bdPermaByIdRev = ref(0);
+      function isPermaOwnerBenched(pid) {
+        void bdPermaByIdRev.value;
+        if (permaPlan.owners[pid] !== null && permaPlan.owners[pid] !== undefined) return false;
+        const saved = activeBdPermaById && activeBdPermaById.owners ? activeBdPermaById.owners[pid] : null;
+        if (typeof saved !== "string" || !saved || saved === "all") return false;
+        if (!_WC.getMemberIdentityKeys) return false;
+        const w = saved.toLowerCase();
+        return !loadoutParty.some(m => {
+          const info = _WC.getMemberIdentityKeys(m);
+          return info.primary === w || info.keys.includes(w);
+        });
+      }
       const bdWorkspaceBadgeText = computed(() => {
         if (!currentSave.value) return "";
         if (isDemoMode.value) return t("bdWsDemo", "示例沙盘方案");
@@ -7978,7 +8035,7 @@
         const nm = currentSave.value.leaderName || (avatar && avatar.name) || currentSave.value.saveName || "";
         return t("bdWsBoundFmt", "已隔离绑定存档：{name}", { name: LMemberName(nm) });
       });
-      function syncActivePermaByIdentity() {
+      function syncActivePermaByIdentity(explicitPid) {
         if (!_WC.getMemberIdentityKeys) return;
         const idByIdx = loadoutParty.map(m => _WC.getMemberIdentityKeys(m));
         idByIdx.forEach((info, idx) => {
@@ -7994,10 +8051,16 @@
           const ov = permaPlan.owners[ok];
           if (typeof ov === "number" && ov >= 0 && idByIdx[ov] && idByIdx[ov].primary) {
             activeBdPermaById.owners[ok] = idByIdx[ov].primary;
-          } else if (ov === -1 || ov === "all" || ov === null) {
+          } else if (ov === -1 || ov === "all") {
             activeBdPermaById.owners[ok] = ov;
+          } else if (ov === null) {
+            const prev = activeBdPermaById.owners[ok];
+            if (explicitPid === ok || typeof prev !== "string" || !prev || prev === "all") {
+              activeBdPermaById.owners[ok] = null;
+            }
           }
         });
+        bdPermaByIdRev.value++;
       }
       function persistBdWorkspaceSnapshot(wsKey) {
         if (!wsKey) return;
@@ -8020,8 +8083,8 @@
           localStorage.setItem(LS_BD_WORKSPACES_KEY, JSON.stringify(map));
         } catch {}
       }
-      function persistPermaPlan() {
-        syncActivePermaByIdentity();
+      function persistPermaPlan(skipSync) {
+        if (!skipSync) syncActivePermaByIdentity();
         try {
           localStorage.setItem(LS_PERMA_PLAN_KEY, JSON.stringify({
             mode: permaCalcMode.value,
@@ -8257,6 +8320,20 @@
               ensureMemberStageState(loadoutParty[i], loadoutStage.value);
               normalizeMemberCustomLang(loadoutParty[i], lang.value);
             }
+            for (let i = clampedLen; i < loadoutParty.length; i++) {
+              const blank = makeEmptyLoadoutMember(i);
+              loadoutParty[i].name = blank.name;
+              loadoutParty[i].role = "";
+              loadoutParty[i].buildId = "";
+              loadoutParty[i].custom = null;
+              loadoutParty[i].slots = {};
+              loadoutParty[i].stageSlots = {};
+              loadoutParty[i].customStages = {};
+              loadoutParty[i].memberGuid = "";
+              loadoutParty[i].memberOrigin = "";
+              loadoutParty[i].memberIdKey = "";
+              loadoutParty[i].customName = false;
+            }
             trimExtraLoadoutSlots(src.loadoutParty.length);
             try { localStorage.setItem(LS_LOADOUT_KEY, JSON.stringify(loadoutParty)); } catch {}
             touched = true;
@@ -8273,6 +8350,32 @@
                 ? { ...src.bdWorkspaces, ...curWs }
                 : { ...src.bdWorkspaces };
               localStorage.setItem(LS_BD_WORKSPACES_KEY, JSON.stringify(mergedWs));
+              const curKey = activeBdWorkspaceKey.value;
+              const restoredWs = curKey ? mergedWs[curKey] : null;
+              if (restoredWs && typeof restoredWs === "object") {
+                activeBdRosterMap = (restoredWs.rosterMap && typeof restoredWs.rosterMap === "object" && !Array.isArray(restoredWs.rosterMap))
+                  ? JSON.parse(JSON.stringify(restoredWs.rosterMap))
+                  : {};
+                activeBdPermaById = (restoredWs.permaByIdentity && typeof restoredWs.permaByIdentity === "object" && !Array.isArray(restoredWs.permaByIdentity))
+                  ? {
+                      owners: {
+                        hag_hair: restoredWs.permaByIdentity.owners && restoredWs.permaByIdentity.owners.hag_hair !== undefined ? restoredWs.permaByIdentity.owners.hag_hair : null,
+                        astarion_str: restoredWs.permaByIdentity.owners && restoredWs.permaByIdentity.owners.astarion_str !== undefined ? restoredWs.permaByIdentity.owners.astarion_str : null,
+                        necromancy_thay: restoredWs.permaByIdentity.owners && restoredWs.permaByIdentity.owners.necromancy_thay !== undefined ? restoredWs.permaByIdentity.owners.necromancy_thay : null
+                      },
+                      mirrors: (restoredWs.permaByIdentity.mirrors && typeof restoredWs.permaByIdentity.mirrors === "object") ? { ...restoredWs.permaByIdentity.mirrors } : {},
+                      mirrorMinorCha: (restoredWs.permaByIdentity.mirrorMinorCha && typeof restoredWs.permaByIdentity.mirrorMinorCha === "object") ? { ...restoredWs.permaByIdentity.mirrorMinorCha } : {}
+                    }
+                  : { owners: { hag_hair: null, astarion_str: null, necromancy_thay: null }, mirrors: {}, mirrorMinorCha: {} };
+                bdPermaByIdRev.value++;
+                if (!Array.isArray(src.loadoutParty) || src.loadoutParty.length === 0) {
+                  applyBdWorkspaceObject(restoredWs);
+                }
+              } else if (!mergeMissing) {
+                activeBdRosterMap = {};
+                activeBdPermaById = { owners: { hag_hair: null, astarion_str: null, necromancy_thay: null }, mirrors: {}, mirrorMinorCha: {} };
+                bdPermaByIdRev.value++;
+              }
               touched = true;
             } catch {}
           }
@@ -9626,14 +9729,30 @@
       const filteredStats = computed(() => {
         let coreTotal = 0, ownedTotal = 0;
         const seen = new Set();
+        const primarySeen = new Set();
+        const altOnly = new Set();
         filteredCatalog.value.forEach(it => {
+          if (it._isAltRoute) {
+            if (!primarySeen.has(it.id)) altOnly.add(it.id);
+          } else {
+            primarySeen.add(it.id);
+            altOnly.delete(it.id);
+          }
           if (seen.has(it.id)) return;
           seen.add(it.id);
           if (it.isCore) coreTotal++;
           if (it._own.owned || it._manualDone) ownedTotal++;
         });
-        return { uniqueCount: seen.size, coreTotal, ownedTotal };
+        const crossActCount = activeAct.value !== "ALL" ? altOnly.size : 0;
+        return { uniqueCount: seen.size, coreTotal, ownedTotal, crossActCount };
       });
+      const mobileCatActiveDropdownCount = computed(() =>
+        (filterRegion.value !== "ALL" ? 1 : 0)
+        + (filterTag.value !== "ALL" ? 1 : 0)
+        + (filterTier.value !== "ALL" ? 1 : 0)
+        + (filterSlot.value !== "ALL" ? 1 : 0)
+        + (filterOwn.value !== "ALL" ? 1 : 0)
+      );
 
       const flatCompactCatalog = computed(() => {
         const byId = new Map();
@@ -10059,13 +10178,14 @@
               const esteps = getQuestStepSet(emq);
               const eDone = toArr(eq.doneSteps);
               const hits = eDone.filter(ds => esteps.has(ds));
-              if (hits.length > 0 || eDone.length === 0) {
+              if (eDone.length > 0 ? hits.length > 0 : (emq && emq.status === "completed")) {
                 state = "completed";
                 (hits.length > 0 ? hits : [eq.questId]).forEach(h => addEv(`${eq.questId}:${h}`));
               }
             }
           }
-          return { ...m, state, evidence: ev };
+          const finalEv = state === "completed" ? ev.filter(x => !/^进行中\s*\(/.test(String(x || ""))) : ev;
+          return { ...m, state, evidence: finalEv };
         });
       });
 
@@ -10613,9 +10733,10 @@
 
       async function fetchAndParseLiveSaveViaWasm(lsvPath, opts = {}) {
         const showLoading = !(opts && opts.showLoading === false);
+        const ignoreSaveSeq = !!(opts && opts.ignoreSaveSeq);
         const reqSeq = (opts && typeof opts.reqSeq === "number") ? opts.reqSeq : saveLoadSeq;
         const fname = String(lsvPath || "").split(/[\\/]/).pop() || "save.lsv";
-        lastWasmRetryFn = () => loadSave(lsvPath, false, opts);
+        if (!ignoreSaveSeq) lastWasmRetryFn = () => loadSave(lsvPath, false, opts);
         if (showLoading) {
           wasmTimeoutNotice.active = false;
           wasmLoading.value = true;
@@ -10625,15 +10746,15 @@
           const r = await fetch(`/api/save-bytes?path=${encodeURIComponent(lsvPath)}`);
           if (!r.ok) throw new Error(`HTTP ${r.status}`);
           const buf = await r.arrayBuffer();
-          if (reqSeq !== saveLoadSeq) return { parsed: null, thumbDataUrl: "", elapsedMs: 0 };
+          if (!ignoreSaveSeq && reqSeq !== saveLoadSeq) return { parsed: null, thumbDataUrl: "", elapsedMs: 0 };
           const res = await runWasmParseBuffer(buf, fname, Date.now());
-          if (reqSeq !== saveLoadSeq) return { parsed: null, thumbDataUrl: "", elapsedMs: 0 };
+          if (!ignoreSaveSeq && reqSeq !== saveLoadSeq) return { parsed: null, thumbDataUrl: "", elapsedMs: 0 };
           const parsed = res.parsed;
           const thumbDataUrl = res.thumbDataUrl || "";
           putLocalBrowserSave(lsvPath, { parsed, thumbDataUrl });
           return { parsed, thumbDataUrl, elapsedMs: res.elapsedMs || 0 };
         } finally {
-          if (showLoading && reqSeq === saveLoadSeq) {
+          if (showLoading && (ignoreSaveSeq || reqSeq === saveLoadSeq)) {
             wasmLoading.value = false;
             wasmProgressText.value = "";
           }
@@ -10771,7 +10892,8 @@
           const j = await res.json();
           if (!j || !j.ok || isDemoMode.value || isDiagReplay.value || isLocalBrowserSave.value) return;
           if (Array.isArray(j.saves) && j.saves.length > 0) {
-            saves.value = j.saves;
+            const localWasm = (saves.value || []).filter(s => s && String(s.path || "").startsWith("wasm://"));
+            saves.value = [...localWasm, ...j.saves];
           }
           if (!j.latest || !j.fingerprint) return;
           if (j.fingerprint === activeSaveFingerprint.value) {
@@ -10826,13 +10948,14 @@
         }
         if (isLive.value) {
           isLocalBrowserSave.value = false;
-          isFollowingLatest.value = !!(saves.value.length > 0 && val === saves.value[0].path);
+          const firstLive = (saves.value || []).find(s => s && !String(s.path || "").startsWith("wasm://"));
+          isFollowingLatest.value = !!(firstLive && val === firstLive.path);
           if (isFollowingLatest.value) {
             pendingNewSave.value = null;
             dismissedWatchFingerprint.value = "";
-          } else if (saves.value.length > 0) {
+          } else if (firstLive) {
             pendingNewSave.value = null;
-            dismissedWatchFingerprint.value = getSaveFingerprintFromList(saves.value[0].path);
+            dismissedWatchFingerprint.value = getSaveFingerprintFromList(firstLive.path);
           }
           loadSave(val, false);
           return;
@@ -10869,13 +10992,17 @@
           const res = await fetch("/api/saves");
           const j = await res.json();
           if (j.ok && j.saves) {
-            saves.value = j.saves;
+            const localWasm = (saves.value || []).filter(s => s && String(s.path || "").startsWith("wasm://"));
+            saves.value = [...localWasm, ...j.saves];
             if (j.saves.length > 0) {
-              if (!selectedSavePath.value || !j.saves.some(s => s.path === selectedSavePath.value)) {
-                selectedSavePath.value = j.saves[0].path;
+              const keepWasm = selectedSavePath.value && String(selectedSavePath.value).startsWith("wasm://") && localWasm.some(s => s.path === selectedSavePath.value);
+              if (!keepWasm) {
+                if (!selectedSavePath.value || !j.saves.some(s => s.path === selectedSavePath.value)) {
+                  selectedSavePath.value = j.saves[0].path;
+                }
+                isFollowingLatest.value = (selectedSavePath.value === j.saves[0].path);
+                await loadSave(selectedSavePath.value, false);
               }
-              isFollowingLatest.value = (selectedSavePath.value === j.saves[0].path);
-              await loadSave(selectedSavePath.value, false);
               message.success(t("toastSavesRefreshed", "存档列表已刷新"));
             } else {
               message.info(t("toastNoSaves", "当前存档目录下暂无 .lsv 存档"));
@@ -10893,8 +11020,9 @@
       }
 
       async function forceReparse() {
-        if (isLive.value && currentSave.value) {
-          await loadSave(currentSave.value.lsvPath, true);
+        const targetPath = (currentSave.value && currentSave.value.lsvPath) || selectedSavePath.value;
+        if (isLive.value && targetPath && !String(targetPath).startsWith("wasm://")) {
+          await loadSave(targetPath, true);
         }
       }
 
@@ -10974,8 +11102,9 @@
           const msg = err && err.message ? err.message : String(err);
           if (isMissingDotnetError(msg)) {
             try {
-              const aParsed = memA || (await fetchAndParseLiveSaveViaWasm(diffPathA.value)).parsed;
-              const bParsed = memB || (await fetchAndParseLiveSaveViaWasm(diffPathB.value)).parsed;
+              const aParsed = memA || (await fetchAndParseLiveSaveViaWasm(diffPathA.value, { ignoreSaveSeq: true })).parsed;
+              const bParsed = memB || (await fetchAndParseLiveSaveViaWasm(diffPathB.value, { ignoreSaveSeq: true })).parsed;
+              if (!aParsed || !bParsed) throw new Error(t("errDiffCancelled", "存档读取中断，请重试"));
               diffResult.value = computeClientSaveDiff(aParsed, bParsed);
               return;
             } catch (fbErr) {
@@ -12504,7 +12633,11 @@
         const owners = {};
         ["hag_hair", "astarion_str", "necromancy_thay"].forEach(pid => {
           const ov = permaPlan.owners[pid];
-          owners[pid] = (ov === null || ov === undefined) ? computeBestOwnerIdx(pid) : ov;
+          if (ov === null || ov === undefined) {
+            owners[pid] = isPermaOwnerBenched(pid) ? -1 : computeBestOwnerIdx(pid);
+          } else {
+            owners[pid] = ov;
+          }
         });
         return {
           owners,
@@ -12514,33 +12647,43 @@
         };
       });
 
-      function syncPermaPlanFromSave(silent) {
+      function syncPermaPlanFromSave(silent, opts = {}) {
         const sv = currentSave.value;
         if (!sv) {
           if (!silent) message.warning(t("toastPermaSyncNeedSave", "请先加载存档后再同步永久增益状态"));
-          return;
+          return false;
         }
+        const factsOnly = !!(opts && opts.saveFactsOnly);
         const facts = savePermaFacts.value;
         const updates = [];
+        let changed = false;
         const hagOwner = resolveSaveOwnerIdx("hag_hair");
         if (hagOwner !== null) {
+          if (permaPlan.owners.hag_hair !== hagOwner) changed = true;
           permaPlan.owners.hag_hair = hagOwner;
           updates.push(`${t("permaSyncHag", "鬼婆头皮")}→${LMemberName(loadoutParty[hagOwner]?.name || "")}`);
-        } else if (facts.byId.hag_hair && !facts.byId.hag_hair.acquired && permaPlan.owners.hag_hair === -1) {
+        } else if (!factsOnly && facts.byId.hag_hair && !facts.byId.hag_hair.acquired && permaPlan.owners.hag_hair === -1) {
           permaPlan.owners.hag_hair = null;
+          changed = true;
         }
         const arajOwner = resolveSaveOwnerIdx("astarion_str");
         if (arajOwner !== null) {
+          if (permaPlan.owners.astarion_str !== arajOwner) changed = true;
           permaPlan.owners.astarion_str = arajOwner;
           updates.push(`${t("permaSyncAraj", "活力药")}→${LMemberName(loadoutParty[arajOwner]?.name || "")}`);
         }
         const thayOwner = resolveSaveOwnerIdx("necromancy_thay");
         if (thayOwner !== null) {
+          if (permaPlan.owners.necromancy_thay !== thayOwner) changed = true;
           permaPlan.owners.necromancy_thay = thayOwner;
           updates.push(`${t("permaSyncThay", "死灵书")}→${LMemberName(loadoutParty[thayOwner]?.name || "")}`);
         }
         if (facts.byId.boooal_benediction) {
-          permaPlan.boooal = !!facts.byId.boooal_benediction.acquired;
+          const acq = !!facts.byId.boooal_benediction.acquired;
+          if (!factsOnly || acq) {
+            if (permaPlan.boooal !== acq) changed = true;
+            permaPlan.boooal = acq;
+          }
         }
         const pList = playableParty.value;
         const anyMirrorStat = pList.some(pm => !!(pm && pm.mirrorStat));
@@ -12548,39 +12691,49 @@
         pList.forEach((pm, idx) => {
           if (idx >= permaPlan.mirrors.length || !pm) return;
           if (pm.mirrorStat) {
+            if (!permaPlan.mirrors[idx]) changed = true;
             permaPlan.mirrors[idx] = true;
             const stObj = BD_STAT_KEYS.find(s => s.key === pm.mirrorStat);
             const lbl = stObj ? LStatLabel(stObj) : String(pm.mirrorStat).toUpperCase();
             updates.push(`${LMemberName(loadoutParty[idx]?.name || pm.name)}:${t("permaSyncMirrorStat", `镜子+2${lbl}`, { stat: lbl })}`);
-          } else if (anyMirrorStat) {
+          } else if (!factsOnly && anyMirrorStat) {
+            if (permaPlan.mirrors[idx]) changed = true;
             permaPlan.mirrors[idx] = false;
           }
           if (pm.hasMinorChaBoon) {
+            if (!permaPlan.mirrorMinorCha[idx]) changed = true;
             permaPlan.mirrorMinorCha[idx] = true;
             updates.push(`${LMemberName(loadoutParty[idx]?.name || pm.name)}:${t("permaSyncMirrorMinor", "贵族+1魅")}`);
-          } else if (anyMirrorStat || anyMinorCha) {
+          } else if (!factsOnly && (anyMirrorStat || anyMinorCha)) {
+            if (permaPlan.mirrorMinorCha[idx]) changed = true;
             permaPlan.mirrorMinorCha[idx] = false;
           }
         });
         if (facts.whiteShadowheartIdx >= 0 && facts.whiteShadowheartIdx < loadoutParty.length) {
+          if (permaPlan.mirrors[facts.whiteShadowheartIdx] || permaPlan.mirrorMinorCha[facts.whiteShadowheartIdx]) changed = true;
           permaPlan.mirrors[facts.whiteShadowheartIdx] = false;
           permaPlan.mirrorMinorCha[facts.whiteShadowheartIdx] = false;
           updates.push(t("permaSyncWhiteShLock", "白毛影心已禁用失落之镜"));
         }
-        if (permaCalcMode.value !== "linked") permaCalcMode.value = "linked";
-        persistPermaPlan();
+        if (!factsOnly && permaCalcMode.value !== "linked") {
+          permaCalcMode.value = "linked";
+          changed = true;
+        }
+        if (!factsOnly || changed) persistPermaPlan();
         if (!silent) {
           const msg = updates.length > 0
             ? t("toastPermaSynced", `已从存档同步永久增益状态 (${updates.join(" · ")})`, { detail: updates.join(" · ") })
             : t("toastPermaSyncedBasic", "已同步当前存档的布阿尔/镜子资格状态");
           message.success(msg);
         }
+        return changed;
       }
 
       function setPermaSingleOwner(pid, val) {
         permaPlan.owners[pid] = val;
         if (permaCalcMode.value !== "linked") permaCalcMode.value = "linked";
-        persistPermaPlan();
+        syncActivePermaByIdentity(pid);
+        persistPermaPlan(true);
       }
 
       function togglePermaMirror(mIdx) {
@@ -12622,10 +12775,15 @@
         const rawStat = pc.primaryStat || (rawB.permCalc && rawB.permCalc.primaryStat) || "";
         const statObj = BD_STAT_KEYS.find(s => s.zh === rawStat || s.en === rawStat || s.key === rawStat || (rawStat && String(rawStat).startsWith(s.zh)));
         const statLbl = statObj ? LStatLabel(statObj) : rawStat;
+        const savePm = playableParty.value[mIdx];
+        const hagStatObj = (savePm && savePm.hagHairStat) ? BD_STAT_KEYS.find(s => s.key === savePm.hagHairStat) : null;
+        const mirrorStatObj = (savePm && savePm.mirrorStat) ? BD_STAT_KEYS.find(s => s.key === savePm.mirrorStat) : null;
+        const hagStatLbl = hagStatObj ? LStatLabel(hagStatObj) : statLbl;
+        const mirrorStatLbl = mirrorStatObj ? LStatLabel(mirrorStatObj) : statLbl;
         const tags = [];
-        if (hasHag) tags.push(t("permaTagHair", `鬼婆头皮 +1${statLbl}`, { stat: statLbl }));
+        if (hasHag) tags.push(t("permaTagHair", `鬼婆头皮 +1${hagStatLbl}`, { stat: hagStatLbl }));
         if (hasAraj) tags.push(t("permaTagAraj", "活力药水 +2力"));
-        if (hasMirror) tags.push(t("permaTagMirror", `失落之镜 +2${statLbl}`, { stat: statLbl }));
+        if (hasMirror) tags.push(t("permaTagMirror", `失落之镜 +2${mirrorStatLbl}`, { stat: mirrorStatLbl }));
         if (hasMirrorMinorCha) tags.push(t("permaTagMirrorCha", "贵族记忆 +1魅"));
         if (st.boooal) tags.push(t("permaTagBoooal", "布阿尔祝福(对流血优势)"));
         if (hasThay) tags.push(t("permaTagThay", "塞尔死灵书"));
@@ -12874,7 +13032,12 @@
         if (overCappedNatural[pKeyObj.key]) {
           oddTip = t("bdCapOverflowWarn", `${LStatLabel(pKeyObj)}自然/专长/头皮已溢出 ${overCappedNatural[pKeyObj.key]} 点（上限20）`, { stat: LStatLabel(pKeyObj), n: overCappedNatural[pKeyObj.key] });
         } else if (!lockedByKey[pKeyObj.key] && primNatFinal >= 13 && primNatFinal % 2 === 1 && !(pKeyObj.key === "cha" && hasMirrorMinorCha && ((primNatFinal - 1) % 2 === 0))) {
-          oddTip = t("bdOddWaste", `${LStatLabel(pKeyObj)}终值 ${primNatFinal} 为单数`, { stat: LStatLabel(pKeyObj), val: primNatFinal });
+          const lockedHagObj = (hasHag && savePm && savePm.hagHairStat && savePm.hagHairStat !== pKeyObj.key)
+            ? BD_STAT_KEYS.find(s => s.key === savePm.hagHairStat)
+            : null;
+          oddTip = lockedHagObj
+            ? t("bdOddLockedHintFmt", `${LStatLabel(pKeyObj)}终值 ${primNatFinal} 为单数（存档头皮已锁在 ${LStatLabel(lockedHagObj)}，建议将起手调偶）`, { stat: LStatLabel(pKeyObj), val: primNatFinal, locked: LStatLabel(lockedHagObj) })
+            : t("bdOddWaste", `${LStatLabel(pKeyObj)}终值 ${primNatFinal} 为单数`, { stat: LStatLabel(pKeyObj), val: primNatFinal });
         }
 
         const boostNotes = [];
@@ -13091,10 +13254,15 @@
 
         const primStatObj = BD_STAT_KEYS.find(s => s.key === sm.primKey) || BD_STAT_KEYS[1];
         const primStatLbl = LStatLabel(primStatObj);
+        const savePm = playableParty.value[mIdx];
+        const hagStatObj = (savePm && savePm.hagHairStat) ? BD_STAT_KEYS.find(s => s.key === savePm.hagHairStat) : null;
+        const mirrorStatObj = (savePm && savePm.mirrorStat) ? BD_STAT_KEYS.find(s => s.key === savePm.mirrorStat) : null;
+        const hagStatLbl = hagStatObj ? LStatLabel(hagStatObj) : primStatLbl;
+        const mirrorStatLbl = mirrorStatObj ? LStatLabel(mirrorStatObj) : primStatLbl;
         const tags = [];
-        if (sm.hasHag) tags.push(t("permaTagHair", `鬼婆头皮 +1${primStatLbl}`, { stat: primStatLbl }));
+        if (sm.hasHag) tags.push(t("permaTagHair", `鬼婆头皮 +1${hagStatLbl}`, { stat: hagStatLbl }));
         if (sm.hasAraj) tags.push(t("permaTagAraj", "活力药水 +2力"));
-        if (sm.hasMirror) tags.push(t("permaTagMirror", `失落之镜 +2${primStatLbl}`, { stat: primStatLbl }));
+        if (sm.hasMirror) tags.push(t("permaTagMirror", `失落之镜 +2${mirrorStatLbl}`, { stat: mirrorStatLbl }));
         if (sm.hasMirrorMinorCha) tags.push(t("permaTagMirrorCha", "贵族记忆 +1魅"));
         if (sm.hasBoooal) tags.push(t("permaTagBoooal", "布阿尔祝福(对流血优势)"));
         if (resolvedPermaState.value.owners.necromancy_thay === "all" || resolvedPermaState.value.owners.necromancy_thay === mIdx) {
@@ -13165,7 +13333,9 @@
             winnerText = t("permaFullText", "满配模拟中（需此增益的流派均按已吃满计算）");
           } else {
             const oIdx = st.owners[pm.id];
-            if (oIdx === -1 || oIdx === undefined || !loadoutParty[oIdx]) {
+            if (oIdx === -1 && isPermaOwnerBenched(pm.id)) {
+              winnerText = t("bdPermaBenchedTag", "当前由营地同伴保留（入队自动恢复）");
+            } else if (oIdx === -1 || oIdx === undefined || !loadoutParty[oIdx]) {
               winnerText = t("permaSkipText", "已设为「暂不拿 / 不分配」（相关角色自动降级为无此增益加点）");
             } else {
               const cand = candidates.find(x => x.idx === oIdx);
@@ -13244,6 +13414,7 @@
               mirrorMinorCha: (ws.permaByIdentity.mirrorMinorCha && typeof ws.permaByIdentity.mirrorMinorCha === "object") ? { ...ws.permaByIdentity.mirrorMinorCha } : {}
             }
           : { owners: { hag_hair: null, astarion_str: null, necromancy_thay: null }, mirrors: {}, mirrorMinorCha: {} };
+        bdPermaByIdRev.value++;
         if (LOADOUT_STAGE_LIST.includes(ws.stage)) {
           loadoutStage.value = ws.stage;
           activeLoadoutStageRef = ws.stage;
@@ -13320,6 +13491,7 @@
         });
         activeBdRosterMap = aligned.rosterMap || {};
         activeBdPermaById = aligned.permaByIdentity || activeBdPermaById;
+        bdPermaByIdRev.value++;
         ensureLoadoutSize(aligned.party.length, p);
         for (let i = 0; i < aligned.party.length; i++) {
           const src = aligned.party[i];
@@ -13362,6 +13534,17 @@
       }
 
       watch(currentSave, (nextSv) => {
+        if (invOwner.value !== "ALL") {
+          const nextItems = (nextSv && Array.isArray(nextSv.ownedItems)) ? nextSv.ownedItems : [];
+          if (!nextSv || !nextItems.some(it => it && it.owner === invOwner.value)) {
+            invOwner.value = "ALL";
+          }
+        }
+        if (!nextSv) {
+          diffResult.value = null;
+          if (slotPicker.open) slotPicker.open = false;
+          if (bdCustomModal.open) bdCustomModal.open = false;
+        }
         if (isDiagReplay.value) return;
         const all = loadJsonLS(LS_BD_WORKSPACES_KEY, {});
         const map = (all && typeof all === "object" && !Array.isArray(all)) ? all : {};
@@ -13373,26 +13556,35 @@
           // re-align BD cards & permanent bonus ownership to the current party order by character identity!
           if (nextSv && nextKey !== "__default__") {
             const alignedChanged = realignActiveLoadoutToSave(nextSv);
-            if (alignedChanged) {
+            const permaSynced = syncPermaPlanFromSave(true, { saveFactsOnly: true });
+            if (alignedChanged || permaSynced) {
               persistBdWorkspaceSnapshot(nextKey);
               if (profileHydrated) schedulePersistProfile();
             }
           }
+          if (slotPicker.open && slotPicker.mIdx >= loadoutParty.length) slotPicker.open = false;
+          if (bdCustomModal.open && bdCustomModal.mIdx >= loadoutParty.length) bdCustomModal.open = false;
           return;
         }
+        if (slotPicker.open) slotPicker.open = false;
+        if (bdCustomModal.open) bdCustomModal.open = false;
         persistBdWorkspaceSnapshot(prevKey);
         activeBdWorkspaceKey.value = nextKey;
         bdShowEmptyBenchSlots.value = false;
         const existingWs = map[nextKey] || (keyInfo.migrateFromKey ? map[keyInfo.migrateFromKey] : null);
         if (existingWs) {
           applyBdWorkspaceObject(existingWs);
-          if (nextSv) realignActiveLoadoutToSave(nextSv);
+          if (nextSv) {
+            realignActiveLoadoutToSave(nextSv);
+            syncPermaPlanFromSave(true, { saveFactsOnly: true });
+          }
           persistBdWorkspaceSnapshot(nextKey);
         } else if (nextKey !== "__default__" && nextKey !== "demo") {
           const existingCampaignKeys = Object.keys(map).filter(k => k !== "__default__" && k !== "demo");
           const hasManualEdits = loadoutParty.some(m => !!(m && (m.buildId || m.custom || (m.slots && Object.keys(m.slots).length > 0))));
           activeBdRosterMap = {};
           activeBdPermaById = { owners: { hag_hair: null, astarion_str: null, necromancy_thay: null }, mirrors: {}, mirrorMinorCha: {} };
+          bdPermaByIdRev.value++;
           if (existingCampaignKeys.length > 0 || !hasManualEdits) {
             // Fresh campaign workspace: hydrate party names/classes/identities & stage cleanly from save
             const defs = DEFAULT_LOADOUT_PARTY();
@@ -13781,7 +13973,7 @@
             const img = new Image();
             img.onload = () => resolve(img);
             img.onerror = () => { _spriteImgPromise = null; resolve(null); };
-            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.4.4";
+            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.4.5";
           });
         }
         return _spriteImgPromise;
@@ -14987,7 +15179,7 @@
                       owned: !!(it._own && (it._own.owned || it._manualDone))
                     } : null;
                     const compactLbl = isEn
-                      ? (sl.key === "rangedOff" ? "Off Xbow" : (sl.key === "ranged" ? "Ranged" : (sl.key === "offhand" ? "Off-Hand" : LSlot(sl.label))))
+                      ? (sl.key === "rangedOff" ? "Off Xbow" : (sl.key === "ranged" ? "Ranged" : (sl.key === "off" ? "Off-Hand" : LSlot(sl.label))))
                       : LSlot(sl.label);
                     ctx.fillStyle = th.muted;
                     ctx.font = `600 10.5px ${fontSans}`;
@@ -15393,8 +15585,14 @@
       }, { flush: "post", immediate: true });
 
       function onViewportResize() {
+        const wasMob = isMobile.value;
         isMobile.value = window.innerWidth <= 768;
         isCompactViewport.value = window.innerWidth < 1200;
+        if (!wasMob && isMobile.value) {
+          let hasExplicitPref = false;
+          try { hasExplicitPref = localStorage.getItem("bg3_bd_presets_open_v1") !== null; } catch {}
+          if (!hasExplicitPref) bdPresetsOpen.value = false;
+        }
       }
 
       // ===== Achievements Auto-Evaluation Engine =====
@@ -15618,7 +15816,9 @@
               else { state = "none"; tagType = "info"; statusText = t("auditFoeNone", "非荣誉存档"); }
               const rulesVal = s.isHonour ? t("honourModeLabel", "荣誉模式 (Honour)") : (diffs.join(", ") || t("auditDiffCustom", "普通"));
               detailLines.push(t("auditFoeLineRules", `规则集：${rulesVal}`, { val: rulesVal }));
-              detailLines.push(t("auditFoeLineSingle", `单存档铁人保护：${s.disabledSingleSave ? "❌ 已失效" : "✓ 完好"}`, { val: s.disabledSingleSave ? t("auditFoeLineSingleBad", "❌ 已失效（单存档保护已解除）") : t("auditFoeLineSingleOk", "✓ 完好") }));
+              if (s.isHonour || s.disabledSingleSave) {
+                detailLines.push(t("auditFoeLineSingle", `单存档铁人保护：${s.disabledSingleSave ? "❌ 已失效" : "✓ 完好"}`, { val: s.disabledSingleSave ? t("auditFoeLineSingleBad", "❌ 已失效（单存档保护已解除）") : t("auditFoeLineSingleOk", "✓ 完好") }));
+              }
               const modStatusVal = (s.modded || s.hasUnofficialMods) ? t("auditFoeLineModsWarn", "⚠ 检测到已加载 Mod（需确认成就解锁补丁生效）") : t("auditFoeLineModsClean", "✓ 原版纯净");
               detailLines.push(t("auditFoeLineMods", `第三方 Mod 状态：${modStatusVal}`, { val: modStatusVal }));
             } else if (au.kind === "tactician") {
@@ -15805,7 +16005,7 @@
             const thayRuined = useSteps.includes("UseTome_Destroyed") || useSteps.includes("UseTome_TharchiateDestroyed") || useSteps.includes("UseTome_LostTome")
               || bookSteps.includes("DestroyedTome") || bookSteps.includes("TharchiateDestroyed") || bookSteps.includes("LostTome");
             const act1Done = !thayRuined && (hasThayBuff || useSteps.includes("InvestigateMissingKnowledge") || bookSteps.includes("ReachedLastPage"));
-            const act3Done = !thayRuined && (hasAct3Status || useSteps.includes("LearnedSpell") || bookSteps.includes("FinishedTome"));
+            const act3Done = !thayRuined && (!!p.acquired || hasAct3Status || useSteps.includes("LearnedSpell") || bookSteps.includes("FinishedTome"));
             const hasEvidence = !thayRuined && (!!(Array.isArray(p.evidence) && p.evidence.length > 0) || act1Done || !!(useQ && useQ.unlocked) || !!(bookQ && bookQ.unlocked));
             if (act3Done) {
               out.acquired = true;
@@ -16130,20 +16330,23 @@
 
       const visibleStoryCompanions = computed(() => {
         const list = storySummary.value.companions || [];
+        const curActFloor = Math.floor(Number((storySummary.value && storySummary.value.currentAct) || 1));
         return list.filter(isCompanionSpoilerVisible).map(c => {
           const vThresh = (c.thresholds || []).filter(t => !spoilerSafeMode.value || Number(t.act || 1) <= spoilerCapAct.value);
           let vNext = c.nextThreshold || null;
           if (spoilerSafeMode.value) {
             vNext = null;
-            if (c.approval !== null && c.approval !== undefined && vThresh.length > 0) {
-              const sorted = vThresh.slice().sort((a, b) => Number(a.min) - Number(b.min));
+            if (!c.isAvatar && !c.isDead && c.romanceState !== "was_dating" && c.approval !== null && c.approval !== undefined && vThresh.length > 0) {
+              const actElig = vThresh.filter(t => Number(t.act || 1) >= curActFloor);
+              const pool = actElig.length > 0 ? actElig : [];
+              const sorted = pool.slice().sort((a, b) => Number(a.min) - Number(b.min));
               for (const t of sorted) {
                 if (c.approval < Number(t.min)) {
                   vNext = { min: Number(t.min), pointsNeeded: Number(t.min) - c.approval, act: Number(t.act || 1), label: t.label, note: t.note, reached: false };
                   break;
                 }
               }
-              if (!vNext) {
+              if (!vNext && sorted.length > 0) {
                 const lastT = sorted[sorted.length - 1];
                 vNext = { min: Number(lastT.min), pointsNeeded: 0, act: Number(lastT.act || 1), label: lastT.label, note: lastT.note, reached: c.approval >= Number(lastT.min) };
               }
@@ -16739,7 +16942,7 @@
         lang, setLang, toggleLang, langDropdownOptions, onSelectLang, t, escHtml, LAct, LSlot, LRarity, LRegion, LTag, getTagTone, LVendor, LClass, LClassCombo, LOwner, LElixir, LPermaStatus, LItemName, LItemMeta, LSpell, LMap, LRouteTag, LSaveType, LMemberName, DEFAULT_MEMBER_EN,
         LQuestGuide, LQuestDisplay, LPermaBonus, LMilestone, LBossTip, LFatalChoice, LGate, LTeamPreset, LPermaMeta, LBuild, LStoryComp, LStoryNight, LCompThresh, LApprovalTier, LRomanceLabel, LActiveCamp, LCampSlot, LAchTrack, LAchStep, LAchAudit, LAchChall, LMat, LTieflingRow, LEvidence,
         isLightTheme, toggleTheme,
-        isMobile, isCompactViewport, mobileMoreOpen, mobileMoreActive, bdPresetsOpen, toggleBdPresetsOpen, headerToolsDropdownOptions, onSelectHeaderTool, mobileHeaderMenuOptions, onSelectMobileHeaderMenu, isDemoMode, isLocalBrowserSave, hasStaticDemo, toggleStaticSaveMode,
+        isMobile, isCompactViewport, mobileMoreOpen, mobileMoreActive, bdPresetsOpen, toggleBdPresetsOpen, mobileCatalogFiltersOpen, mobileCatActiveDropdownCount, headerToolsDropdownOptions, onSelectHeaderTool, mobileHeaderMenuOptions, onSelectMobileHeaderMenu, isDemoMode, isLocalBrowserSave, hasStaticDemo, toggleStaticSaveMode,
         localLsvFileRef, wasmLoading, wasmProgressText, wasmCurrentPhase, wasmLoadedFiles, wasmTotalFiles, wasmLoadedBytes, wasmProgressPct, wasmTimeoutNotice, retryLastWasmLoad, dragOverlayActive, showSavePathHelper, savePathsList,
         copySavePath, triggerLocalLsvPicker, onSelectLocalLsvFile,
         isDiagReplay, diagReplayMeta, lastDiagError, importDiagFileRef,
@@ -16757,7 +16960,7 @@
         CUSTOM_BUILD_ID, BD_STAT_KEYS, BD_QUICK_FEATS, BD_QUICK_ELIXIRS, BD_QUICK_SKILLS, bdCustOpen, bdCustomModal, activeBdCustomView, bdPrimaryStatOptions, bdAsiBonusOptions, bdManageDropdownOptions, onSelectBdManageAction, LStatLabel, LQuickFeat, LQuickElixir, LQuickSkill,
         openMemberCustomModal, setMemberCustField, toggleMemberCustomDrawer, resetMemberCustom, nudgeMemberStat, isQuickFeatOn, toggleMemberCustomFeat, isQuickElixirOn, selectMemberCustomElixir, isQuickSkillOn, toggleMemberCustomSkill, getMemberStatMeta, getMemberDisplaySpec, getMemberSaveComparison, adoptSaveToMemberCustom, fillPartyFromOwnedInventory, syncEquippedFromSaveToLoadout, syncMemberEquippedToLoadout,
         buildsDb, teamPresetsList, buildSelectOptions, playableParty, getBuildById, getCatalogItem, getSlotDisplayItem, saveEquippedItemForSlot, getSlotSavePreviewItem, getMemberSaveEquippedCount, expandLoadoutToSaveParty, getMemberPermSpec, savePermaFacts, bdWorkspaceBadgeText,
-        setPermaSingleOwner, togglePermaMirror, togglePermaMirrorMinorCha, togglePermaBoooal, syncPermaPlanFromSave, persistPermaPlan,
+        setPermaSingleOwner, isPermaOwnerBenched, togglePermaMirror, togglePermaMirrorMinorCha, togglePermaBoooal, syncPermaPlanFromSave, persistPermaPlan,
         selectMemberBuild, onLoadoutStageChange, applyTeamPreset, autoMatchPartyBuilds, autoMatchSingleMember,
         loadoutConflicts, loadoutSummary,
         isLoadoutSlotConflicted, loadoutItemStatus, getSlotFallbackOption, swapMemberSlot, clearMemberSlot, applyConflictSuggestion, autoResolveAllConflicts,
@@ -16871,14 +17074,30 @@
           fontSizeSmall: "13.5px",
           fontSizeMini: "12.5px",
           fontSizeLarge: "15.5px",
-          primaryColor: "#a8741a",
-          primaryColorHover: "#bc8522",
-          primaryColorPressed: "#8c5e12",
-          primaryColorSuppl: "#a8741a",
+          primaryColor: "#9a6612",
+          primaryColorHover: "#b07718",
+          primaryColorPressed: "#7d510b",
+          primaryColorSuppl: "#9a6612",
+          infoColor: "#1d4ed8",
+          infoColorHover: "#2563eb",
+          infoColorPressed: "#1e40af",
+          infoColorSuppl: "#1d4ed8",
+          successColor: "#15803d",
+          successColorHover: "#16a34a",
+          successColorPressed: "#166534",
+          successColorSuppl: "#15803d",
+          warningColor: "#b45309",
+          warningColorHover: "#c2610c",
+          warningColorPressed: "#92400e",
+          warningColorSuppl: "#b45309",
+          errorColor: "#b91c1c",
+          errorColorHover: "#dc2626",
+          errorColorPressed: "#991b1b",
+          errorColorSuppl: "#b91c1c",
           textColorBase: "#18202c",
           textColor1: "#18202c",
           textColor2: "#2c3545",
-          textColor3: "#647185",
+          textColor3: "#556275",
           bodyColor: "#e7ebf1",
           cardColor: "#f4f6f9",
           modalColor: "#f7f9fc",
@@ -16903,7 +17122,15 @@
         },
         Tag: {
           fontSizeTiny: "11.5px",
-          fontSizeSmall: "12.5px"
+          fontSizeSmall: "12.5px",
+          textColorWarning: "#8c3d02",
+          colorWarning: "rgba(180, 83, 9, 0.14)",
+          textColorSuccess: "#0b5c30",
+          colorSuccess: "rgba(21, 128, 61, 0.13)",
+          textColorInfo: "#1e3a8a",
+          colorInfo: "rgba(29, 78, 216, 0.12)",
+          textColorError: "#991b1b",
+          colorError: "rgba(185, 28, 28, 0.13)"
         },
         Table: {
           tdColor: "#f4f6f9",

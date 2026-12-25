@@ -1224,7 +1224,8 @@ try {
                         throw "拒绝降级更新：远程版本 ($($remoteMeta.version)) 低于当前版本 ($localVer)"
                     }
                     $minOnlineVer = if ($remoteMeta.minOnlineUpdateVersion) { [string]$remoteMeta.minOnlineUpdateVersion } else { "" }
-                    $mustFullZip = (-not $repairMode) -and ([bool]$remoteMeta.requiresFullZip -or ($minOnlineVer -and (Compare-SemVer -A $localVer -B $minOnlineVer) -lt 0))
+                    $belowMinOnline = $minOnlineVer -and (Compare-SemVer -A $localVer -B $minOnlineVer) -lt 0
+                    $mustFullZip = $belowMinOnline -or ((-not $repairMode) -and [bool]$remoteMeta.requiresFullZip)
                     $checkedCount = @($remoteMeta.files).Count
                     if ([System.IO.Directory]::Exists($stageDir)) { Remove-Item -LiteralPath $stageDir -Recurse -Force }
                     [System.IO.Directory]::CreateDirectory($stageDir) | Out-Null
@@ -1329,13 +1330,13 @@ try {
                             $dstFile = Resolve-SafeRootUpdatePath $rel
                             if (-not $dstFile) { continue }
                             if ($rel -eq "version.json" -or $rel -eq "data/version.js") { continue }
-                            # Reject unverified executable/script payloads absent from remote manifest unless whole-zip SHA-256 was verified
-                            if (-not $expectedZipSha -and -not $manifestRelSet.Contains($rel) -and $rel -match '\.(exe|ps1|psm1|psd1|bat|cmd|vbs|vbe|js|jse|mjs|wsf|hta|scr|com|pif)$') {
-                                throw "拒绝安装未在版本清单中校验的可执行/脚本文件：$rel"
-                            }
                             $srcHash = Get-FileSha256Hex $sf.FullName
                             $dstHash = Get-FileSha256Hex $dstFile
                             if ($srcHash -eq $dstHash) { continue }
+                            # Reject unverified new/modified executable/script payloads absent from remote manifest unless whole-zip SHA-256 was verified
+                            if (-not $expectedZipSha -and -not $manifestRelSet.Contains($rel) -and $rel -match '\.(exe|ps1|psm1|psd1|bat|cmd|vbs|vbe|js|jse|mjs|wsf|hta|scr|com|pif)$') {
+                                throw "拒绝安装未在版本清单中校验的可执行/脚本文件：$rel"
+                            }
                             & $commitFileSafe $dstFile ([System.IO.File]::ReadAllBytes($sf.FullName))
                             $updatedRels += $rel
                         }

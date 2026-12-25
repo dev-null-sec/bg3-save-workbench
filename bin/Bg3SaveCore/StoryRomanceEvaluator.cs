@@ -320,7 +320,6 @@ public static class StoryRomanceEvaluator
             if (r.Count < 3) continue;
             string compG = AsStr(r[0]), avG = AsStr(r[1]);
             int sc = AsInt(r[2]);
-            if (deadSet.Contains(avG)) continue;
             if (avatars.Count == 0 || avatars.Contains(avG))
             {
                 approvalByPair[(compG, avG)] = sc;
@@ -335,7 +334,7 @@ public static class StoryRomanceEvaluator
         {
             if (r.Count < 2) continue;
             string av = AsStr(r[0]), co = AsStr(r[1]);
-            if (deadSet.Contains(av) || deadSet.Contains(co)) continue;
+            if (deadSet.Contains(co)) continue;
             partnerMap[co] = av;
             if (!partneredAvatars.TryGetValue(av, out var pset)) { pset = new HashSet<string>(StringComparer.Ordinal); partneredAvatars[av] = pset; }
             pset.Add(co);
@@ -347,7 +346,7 @@ public static class StoryRomanceEvaluator
         {
             if (r.Count < 2) continue;
             string av = AsStr(r[0]), co = AsStr(r[1]);
-            if (deadSet.Contains(av) || deadSet.Contains(co) || partnerMap.ContainsKey(co)) continue;
+            if (deadSet.Contains(co) || partnerMap.ContainsKey(co)) continue;
             if (datingMap.TryAdd(co, av))
                 datingByAvatar[av] = datingByAvatar.GetValueOrDefault(av) + 1;
         }

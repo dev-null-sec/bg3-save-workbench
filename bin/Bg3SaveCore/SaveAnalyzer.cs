@@ -914,8 +914,8 @@ public static class SaveAnalyzer
         }
 
         var ownedItems = new JArray();
-        var ownedByStats = new Dictionary<string, List<string>>(StringComparer.Ordinal);
-        var worldByStats = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+        var ownedByStats = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+        var worldByStats = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
         int infernalIronOwned = 0;
         int mithralOreOwned = 0;
         int quasitScrollOwned = 0;

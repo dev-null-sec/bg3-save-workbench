@@ -1074,6 +1074,24 @@ Test("Regression: StoryRomanceEvaluator TUT act=0, _Patch stripping, UUID doneNi
     Assert(summary["datingCount"]!.Value<int>() == 1, $"Expected datingCount=1 (only Astarion), got {summary["datingCount"]}");
     var queued = ((JArray)summary["queuedNights"]!).OfType<JObject>().Select(x => x["key"]?.Value<string>()).ToList();
     Assert(!queued.Contains("NIGHT_Astarion_Mirror"), "UUID-variant completed night must not re-queue");
+
+    // Dead avatar must NOT wipe companion approvals or romance status
+    var deadAvDbs = new Dictionary<string, List<List<object?>>>(StringComparer.Ordinal)
+    {
+        ["DB_Avatars"] = [[av]],
+        ["DB_Dead"] = [[av]],
+        ["DB_ApprovalRating"] = [[sh, av, 65L], [ast, av, 40L]],
+        ["DB_ORI_Partnered"] = [[av, sh]],
+        ["DB_ORI_Dating"] = [[av, ast]]
+    };
+    var deadAvSummary = StoryRomanceEvaluator.BuildSummaryFromDbs(deadAvDbs, srData, "SCL_Main_A");
+    var deadAvComps = ((JArray)deadAvSummary["companions"]!).OfType<JObject>().ToList();
+    var shRow = deadAvComps.FirstOrDefault(c => c["id"]?.Value<string>() == "shadowheart");
+    var astRow = deadAvComps.FirstOrDefault(c => c["id"]?.Value<string>() == "astarion");
+    Assert(shRow != null && shRow["approval"]?.Value<int>() == 65 && shRow["romanceState"]?.Value<string>() == "partnered",
+        $"Dead avatar should preserve Shadowheart approval=65 & partnered, got {shRow}");
+    Assert(astRow != null && astRow["approval"]?.Value<int>() == 40 && astRow["romanceState"]?.Value<string>() == "dating",
+        $"Dead avatar should preserve Astarion approval=40 & dating, got {astRow}");
 });
 
 Test("Regression: SaveAnalyzer isolates corrupted meta.lsf, Globals.lsf & StorySave.bin into degradedSections", () =>

@@ -87,12 +87,12 @@
       if (k) adds[k] += 2;
     }
     const halfSpecs = [
-      ["str", /(?:(?:\(|（|\s|^)(?:力量|力|STR|Strength)\s*\+1|\+1\s*(?:(?:力量|力)|(?:STR|Strength)\b))/gi],
-      ["dex", /(?:(?:\(|（|\s|^)(?:敏捷|敏|DEX|Dexterity)\s*\+1|\+1\s*(?:(?:敏捷|敏)|(?:DEX|Dexterity)\b))/gi],
-      ["con", /(?:(?:\(|（|\s|^)(?:体质|体|CON|Constitution)\s*\+1|\+1\s*(?:(?:体质|体)|(?:CON|Constitution)\b))/gi],
-      ["int", /(?:(?:\(|（|\s|^)(?:智力|智|INT|Intelligence)\s*\+1|\+1\s*(?:(?:智力|智)|(?:INT|Intelligence)\b))/gi],
-      ["wis", /(?:(?:\(|（|\s|^)(?:感知|感|WIS|Wisdom)\s*\+1|\+1\s*(?:(?:感知|感)|(?:WIS|Wisdom)\b))/gi],
-      ["cha", /(?:(?:\(|（|\s|^)(?:魅力|魅|CHA|Charisma)\s*\+1|\+1\s*(?:(?:魅力|魅)|(?:CHA|Charisma)\b))/gi]
+      ["str", /(?:(?:力量|(?:\(|（|\/|／|,|，|、|\+|＋|级|\s|^)(?:力|STR|Strength))\s*\+1(?![0-9])|\+1\s*(?:(?:力量|力)|(?:STR|Strength)\b))/gi],
+      ["dex", /(?:(?:敏捷|(?:\(|（|\/|／|,|，|、|\+|＋|级|\s|^)(?:敏|DEX|Dexterity))\s*\+1(?![0-9])|\+1\s*(?:(?:敏捷|敏)|(?:DEX|Dexterity)\b))/gi],
+      ["con", /(?:(?:体质|(?:\(|（|\/|／|,|，|、|\+|＋|级|\s|^)(?:体|CON|Constitution))\s*\+1(?![0-9])|\+1\s*(?:(?:体质|体)|(?:CON|Constitution)\b))/gi],
+      ["int", /(?:(?:智力|(?:\(|（|\/|／|,|，|、|\+|＋|级|\s|^)(?:智|INT|Intelligence))\s*\+1(?![0-9])|\+1\s*(?:(?:智力|智)|(?:INT|Intelligence)\b))/gi],
+      ["wis", /(?:(?:感知|(?:\(|（|\/|／|,|，|、|\+|＋|级|\s|^)(?:感|WIS|Wisdom))\s*\+1(?![0-9])|\+1\s*(?:(?:感知|感)|(?:WIS|Wisdom)\b))/gi],
+      ["cha", /(?:(?:魅力|(?:\(|（|\/|／|,|，|、|\+|＋|级|\s|^)(?:魅|CHA|Charisma))\s*\+1(?![0-9])|\+1\s*(?:(?:魅力|魅)|(?:CHA|Charisma)\b))/gi]
     ];
     halfSpecs.forEach(([k, re]) => {
       let mHalf;
@@ -229,6 +229,16 @@
     if (s.startsWith("全队增益:")) {
       const owners = s.slice(5).split(",").map(o => resolveOwner(o.trim())).filter(Boolean).join(", ");
       return "Party Bonus: " + owners;
+    }
+    if (s.startsWith("失落之镜:")) {
+      const entries = s.slice(5).split(",").map(raw => {
+        const part = raw.trim();
+        if (!part) return "";
+        const m = part.match(/^(.+?)(\([^)]*\))$/);
+        if (m) return `${resolveOwner(m[1].trim())} ${m[2]}`;
+        return resolveOwner(part);
+      }).filter(Boolean).join(", ");
+      return "Mirror of Loss: " + entries;
     }
     if (s.startsWith("世界:")) return "World: " + s.slice(3);
     if (s.startsWith("永久状态:")) return "Permanent Status: " + s.slice(5);

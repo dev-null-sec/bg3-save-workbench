@@ -12,7 +12,7 @@
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v3.4.4-C9A45C?style=flat-square" alt="Release v3.4.4" />
+    <img src="https://img.shields.io/badge/Release-v3.4.5-C9A45C?style=flat-square" alt="Release v3.4.5" />
   </a>
   <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
@@ -85,7 +85,7 @@
 ## 🧭 能用来做什么
 
 ### 1. 读档查装备与自动隐藏已拿地图标点
-- 覆盖全三幕 563 件可获取装备与 37 位商人，直接读出每件装备现在穿在谁身上、在谁背包、在旅人箱、在营地队友手里，还是还没捡。
+- 覆盖全三幕 563 件可获取装备与 38 位商人，直接读出每件装备现在穿在谁身上、在谁背包、在旅人箱、在营地队友手里，还是还没捡。
 - 商人页按地区和商人归类货单，统计未买核心装和所需金币；已经喂给盖尔或卖掉的装备可以手动勾掉。
 - 内置 47 张原版小地图，标出装备、地狱铁、秘银矿、精金模具和灵吸怪标本位置。切到「未获取」后已拿标点会自动隐藏，站内任意 `(X, Y)` 坐标点一下就能直接定位。
 

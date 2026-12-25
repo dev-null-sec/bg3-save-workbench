@@ -12,7 +12,7 @@ Strictly read-only—never touches game files or saves, never flags Honour Mode 
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v3.4.4-C9A45C?style=flat-square" alt="Release v3.4.4" />
+    <img src="https://img.shields.io/badge/Release-v3.4.5-C9A45C?style=flat-square" alt="Release v3.4.5" />
   </a>
   <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
@@ -85,7 +85,7 @@ Turn on Spoiler-Safe mode to hide later acts and unrecruited companions, inspect
 ## 🧭 What It Does
 
 ### 1. Save-Synced Gear Audit & Auto-Hiding Interactive Maps
-- Covers 563 obtainable items and 37 merchants across Acts 1–3, showing whether each item is equipped, in party backpacks, inside Camp Traveller's Chests, held by camp companions, or still uncollected.
+- Covers 563 obtainable items and 38 merchants across Acts 1–3, showing whether each item is equipped, in party backpacks, inside Camp Traveller's Chests, held by camp companions, or still uncollected.
 - Groups merchant stock by region with total `gp` needed for missing core gear, and lets you manually check off items fed to Gale or skipped.
 - Includes 47 unpacked mini-maps plotting gear, Infernal Iron, Mithral Ore, Adamantine Moulds, and Mind Flayer Parasites. Owned items hide automatically in the Missing filter, and clicking any `(X, Y)` coordinate jumps straight to that pin.
 
