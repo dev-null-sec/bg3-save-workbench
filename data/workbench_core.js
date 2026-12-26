@@ -1563,6 +1563,574 @@
     };
   }
 
+  // ==================== Community Mod & BD Data Packs (schemaVersion: 1) ====================
+  const PACK_UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  const PACK_SLUG_RE = /^[A-Za-z0-9._-]{3,64}$/;
+  const PACK_ITEM_ID_RE = /^[A-Za-z0-9_.:+-]{1,128}$/;
+  const PACK_BUILD_ID_RE = /^[A-Za-z0-9_.-]{2,64}$/;
+  const PACK_VER64_RE = /^\d{1,24}$/;
+  const PACK_ALLOWED_SLOTS = new Set([
+    "近战武器", "远程武器", "头盔/饰环", "护甲/服装", "手套", "鞋子", "披风", "戒指", "项链", "盾牌", "乐器", "特殊/永久道具"
+  ]);
+  const PACK_ALLOWED_ACTS = new Set(["序章", "第一幕", "第1.5幕", "第二幕", "第三幕"]);
+  const PACK_ALLOWED_RULE_KINDS = new Set([
+    "status", "passive", "spell", "feat", "class", "resource", "mechanic", "quest", "bonus", "note"
+  ]);
+  const PACK_ALLOWED_RARITIES = new Set(["Common", "Uncommon", "Rare", "VeryRare", "Legendary"]);
+  const PACK_MAX_BYTES = 2 * 1024 * 1024;
+
+  function packActToNum(act) {
+    const s = String(act || "").trim();
+    if (s === "序章" || s === "第一幕" || s === "Act 1" || s === "1") return 1;
+    if (s === "第1.5幕" || s === "Act 1.5" || s === "1.5") return 1.5;
+    if (s === "第二幕" || s === "Act 2" || s === "2") return 2;
+    if (s === "第三幕" || s === "Act 3" || s === "3") return 3;
+    return 1;
+  }
+
+  function normalizeCommunityPackKey(modObj) {
+    if (!modObj || typeof modObj !== "object") return "";
+    const uuid = String(modObj.uuid || "").trim().toLowerCase();
+    if (PACK_UUID_RE.test(uuid)) return uuid;
+    const slug = String(modObj.packId || modObj.id || "").trim().toLowerCase();
+    if (PACK_SLUG_RE.test(slug)) return "community_" + slug;
+    return "";
+  }
+
+  function validateCommunityPack(pack, rawByteLength = 0) {
+    const errors = [];
+    if (!pack || typeof pack !== "object" || Array.isArray(pack)) {
+      return { ok: false, errors: ["Pack must be a JSON object."], packKey: "", isStandalone: false };
+    }
+    if (rawByteLength > PACK_MAX_BYTES) {
+      errors.push(`Pack exceeds 2 MiB size limit (${rawByteLength} bytes).`);
+    }
+    if (!Number.isInteger(pack.schemaVersion) || pack.schemaVersion !== 1) {
+      errors.push("schemaVersion must be integer 1.");
+    }
+    if (!Number.isInteger(pack.revision) || pack.revision < 1) {
+      errors.push("revision must be a positive integer (>= 1).");
+    }
+    const mod = pack.mod;
+    if (!mod || typeof mod !== "object" || Array.isArray(mod)) {
+      errors.push("mod object is required.");
+      return { ok: false, errors, packKey: "", isStandalone: false };
+    }
+    const uuidRaw = String(mod.uuid || "").trim();
+    const isUuid = PACK_UUID_RE.test(uuidRaw);
+    const isStandalone = !isUuid && (uuidRaw.toLowerCase() === "__community__" || uuidRaw === "");
+    const packKey = normalizeCommunityPackKey(mod);
+    if (!packKey) {
+      errors.push("mod.uuid must be a valid BG3 Mod UUID (or set mod.uuid='__community__' with a valid mod.packId).");
+    }
+    if (!String(mod.name || "").trim()) errors.push("mod.name is required.");
+    if (!String(mod.source || "").trim()) errors.push("mod.source is required.");
+    if (mod.version64 !== undefined && mod.version64 !== null) {
+      if (typeof mod.version64 !== "string" || !PACK_VER64_RE.test(mod.version64.trim())) {
+        errors.push("mod.version64 must be a decimal string (never a JS number).");
+      }
+    }
+
+    const catArr = Array.isArray(pack.catalog) ? pack.catalog : [];
+    const rulesArr = Array.isArray(pack.rules) ? pack.rules : [];
+    const buildsArr = Array.isArray(pack.builds) ? pack.builds : [];
+    const xpObj = (pack.xp && typeof pack.xp === "object" && !Array.isArray(pack.xp)) ? pack.xp : null;
+    const hasXp = !!(xpObj && Array.isArray(xpObj.thresholds) && xpObj.thresholds.length >= 2);
+
+    if (catArr.length === 0 && rulesArr.length === 0 && buildsArr.length === 0 && !hasXp) {
+      errors.push("Pack must include at least one item in catalog, rule in rules, build in builds, or xp.thresholds.");
+    }
+    if (catArr.length > 1200) errors.push("catalog exceeds max 1200 items.");
+    if (rulesArr.length > 2000) errors.push("rules exceeds max 2000 entries.");
+    if (buildsArr.length > 50) errors.push("builds exceeds max 50 entries.");
+
+    const seenIds = new Set();
+    for (let i = 0; i < catArr.length && errors.length < 15; i++) {
+      const it = catArr[i];
+      if (!it || typeof it !== "object") { errors.push(`catalog[${i}] must be an object.`); continue; }
+      const id = String(it.id || "").trim();
+      if (!PACK_ITEM_ID_RE.test(id)) errors.push(`catalog[${i}].id invalid: '${id}'.`);
+      else if (seenIds.has(id.toLowerCase())) errors.push(`Duplicate catalog item id '${id}'.`);
+      else seenIds.add(id.toLowerCase());
+      if (!String(it.zh || "").trim()) errors.push(`catalog[${i}].zh is required.`);
+      if (!PACK_ALLOWED_SLOTS.has(String(it.slot || "").trim())) errors.push(`catalog[${i}].slot unsupported: '${it.slot || ""}'.`);
+      if (!PACK_ALLOWED_ACTS.has(String(it.act || "").trim())) errors.push(`catalog[${i}].act unsupported: '${it.act || ""}'.`);
+      if (!String(it.effect || "").trim()) errors.push(`catalog[${i}].effect is required.`);
+      if (!String(it.source || "").trim()) errors.push(`catalog[${i}].source is required.`);
+      const rar = String(it.rarity || "").trim();
+      if (rar && !PACK_ALLOWED_RARITIES.has(rar)) errors.push(`catalog[${i}].rarity invalid: '${rar}'.`);
+    }
+
+    const seenRules = new Set();
+    for (let i = 0; i < rulesArr.length && errors.length < 15; i++) {
+      const r = rulesArr[i];
+      if (!r || typeof r !== "object") { errors.push(`rules[${i}] must be an object.`); continue; }
+      const kind = String(r.kind || "").trim().toLowerCase();
+      if (!PACK_ALLOWED_RULE_KINDS.has(kind)) errors.push(`rules[${i}].kind invalid: '${kind}'.`);
+      const rid = String(r.id || "").trim();
+      if (!PACK_ITEM_ID_RE.test(rid)) errors.push(`rules[${i}].id invalid: '${rid}'.`);
+      else if (seenRules.has(`${kind}:${rid.toLowerCase()}`)) errors.push(`Duplicate rule (${kind}, ${rid}).`);
+      else seenRules.add(`${kind}:${rid.toLowerCase()}`);
+      if (!String(r.zh || "").trim()) errors.push(`rules[${i}].zh is required.`);
+      if (!String(r.effect || "").trim()) errors.push(`rules[${i}].effect is required.`);
+      if (!String(r.source || "").trim()) errors.push(`rules[${i}].source is required.`);
+      if (kind === "class") {
+        if (!String(r.className || "").trim()) errors.push(`rules[${i}].className is required for kind=class.`);
+        if (!Number.isInteger(r.level) || r.level < 1 || r.level > 40) errors.push(`rules[${i}].level must be 1..40.`);
+      }
+    }
+
+    const seenBuilds = new Set();
+    for (let i = 0; i < buildsArr.length && errors.length < 15; i++) {
+      const b = buildsArr[i];
+      if (!b || typeof b !== "object") { errors.push(`builds[${i}] must be an object.`); continue; }
+      const bid = String(b.id || "").trim();
+      if (!PACK_BUILD_ID_RE.test(bid)) errors.push(`builds[${i}].id invalid: '${bid}'.`);
+      else if (seenBuilds.has(bid.toLowerCase())) errors.push(`Duplicate build id '${bid}'.`);
+      else seenBuilds.add(bid.toLowerCase());
+      if (!String(b.name || "").trim()) errors.push(`builds[${i}].name is required.`);
+      if (!b.stages || typeof b.stages !== "object" || Array.isArray(b.stages)) errors.push(`builds[${i}].stages object is required.`);
+    }
+
+    if (xpObj) {
+      if (!Array.isArray(xpObj.thresholds) || xpObj.thresholds.length < 2 || xpObj.thresholds.length > 30) {
+        errors.push("xp.thresholds must be an array of 2..30 non-negative integers.");
+      } else {
+        let prev = -1;
+        for (let i = 0; i < xpObj.thresholds.length; i++) {
+          const val = xpObj.thresholds[i];
+          if (!Number.isInteger(val) || val < 0) { errors.push(`xp.thresholds[${i}] must be a non-negative integer.`); break; }
+          if (i === 0 && val !== 0) { errors.push("xp.thresholds[0] must be 0."); break; }
+          if (val < prev) { errors.push(`xp.thresholds[${i}] must be non-decreasing.`); break; }
+          prev = val;
+        }
+      }
+    }
+
+    return { ok: errors.length === 0, errors, packKey, isStandalone };
+  }
+
+  function resolveCommunityPacksForSave(opts) {
+    const o = opts || {};
+    const entries = Array.isArray(o.entries) ? o.entries : [];
+    const disabledSet = new Set((Array.isArray(o.disabledKeys) ? o.disabledKeys : []).map(k => String(k || "").trim().toLowerCase()));
+    const sv = o.save || null;
+    const curAct = Number(o.currentActNum) || 99;
+    const spoilerSafe = !!o.spoilerSafe;
+    const vanillaCat = new Set(Array.from(o.vanillaCatalogIds || []).map(x => String(x || "").toLowerCase()));
+    const vanillaBuilds = new Set(Array.from(o.vanillaBuildIds || []).map(x => String(x || "").toLowerCase()));
+    const ownedSet = o.ownedItemIds ? new Set(Array.from(o.ownedItemIds).map(x => String(x || "").toLowerCase())) : null;
+
+    const saveModsByUuid = new Map();
+    if (sv && Array.isArray(sv.mods)) {
+      sv.mods.forEach(m => {
+        if (!m) return;
+        const u = String(m.uuid || "").trim().toLowerCase();
+        if (u) saveModsByUuid.set(u, m);
+      });
+    }
+
+    const heroStatuses = [];
+    if (sv && Array.isArray(sv.party)) {
+      sv.party.forEach(p => {
+        if (!p || !p.name) return;
+        const set = new Set((Array.isArray(p.rawStatuses) ? p.rawStatuses : []).map(s => String(s || "").trim().toLowerCase()).filter(Boolean));
+        heroStatuses.push({ name: String(p.name), statuses: set });
+      });
+    }
+
+    const packViews = [];
+    const coveredUuids = new Set();
+    const activeItemOwners = new Map();
+    const activeBuildOwners = new Map();
+    const ruleSources = new Map();
+
+    entries.forEach(ent => {
+      if (!ent || !ent.pack || !ent.pack.mod) return;
+      const pack = ent.pack;
+      const mod = pack.mod;
+      const packKey = String(ent.packKey || normalizeCommunityPackKey(mod) || "").trim().toLowerCase();
+      if (!packKey) return;
+      const uuidRaw = String(mod.uuid || "").trim().toLowerCase();
+      const isStandalone = typeof ent.isStandalone === "boolean" ? ent.isStandalone : !PACK_UUID_RE.test(uuidRaw);
+      const isDisabled = !!ent.disabled || disabledSet.has(packKey);
+      const packName = String(mod.name || packKey);
+      const packVer = String(mod.version64 || "").trim();
+      let saveModName = "";
+      let saveVer = "";
+      let matchStatus = "not_in_save";
+      let active = false;
+
+      if (isDisabled) {
+        matchStatus = "disabled";
+        active = false;
+        if (!isStandalone && saveModsByUuid.has(packKey)) {
+          coveredUuids.add(packKey);
+          const smd = saveModsByUuid.get(packKey);
+          saveModName = String(smd.name || "");
+          saveVer = String(smd.version64 || "").trim();
+        }
+      } else if (isStandalone) {
+        matchStatus = "standalone";
+        active = true;
+      } else if (!sv) {
+        matchStatus = "no_save";
+        active = true;
+      } else if (!saveModsByUuid.has(packKey)) {
+        matchStatus = "not_in_save";
+        active = false;
+      } else {
+        coveredUuids.add(packKey);
+        const sm = saveModsByUuid.get(packKey);
+        saveModName = String(sm.name || "");
+        saveVer = String(sm.version64 || "").trim();
+        if (saveVer && packVer) {
+          if (saveVer === packVer) { matchStatus = "version_exact"; active = true; }
+          else { matchStatus = "version_mismatch"; active = false; }
+        } else {
+          matchStatus = "uuid_only";
+          active = true;
+        }
+      }
+
+      const visibleItems = [];
+      (Array.isArray(pack.catalog) ? pack.catalog : []).forEach(rawIt => {
+        if (!rawIt || typeof rawIt !== "object") return;
+        if (spoilerSafe && rawIt.spoiler === true) return;
+        if (spoilerSafe && sv && packActToNum(rawIt.act) > curAct) return;
+        const item = {
+          ...rawIt,
+          _fromPack: true,
+          _packKey: packKey,
+          _packName: packName,
+          _packMatchStatus: matchStatus
+        };
+        if (active && ownedSet) item.owned = ownedSet.has(String(rawIt.id || "").toLowerCase());
+        visibleItems.push(item);
+        const idLow = String(rawIt.id || "").toLowerCase();
+        if (active && idLow) {
+          if (!activeItemOwners.has(idLow)) activeItemOwners.set(idLow, []);
+          activeItemOwners.get(idLow).push({ packKey, packName, item });
+        }
+      });
+
+      const visibleRules = [];
+      const matchedStatuses = new Set();
+      const matchedHeroes = new Set();
+      (Array.isArray(pack.rules) ? pack.rules : []).forEach(rawR => {
+        if (!rawR || typeof rawR !== "object") return;
+        if (spoilerSafe && rawR.spoiler === true) return;
+        if (spoilerSafe && sv && rawR.act && packActToNum(rawR.act) > curAct) return;
+        const kind = String(rawR.kind || "").trim().toLowerCase();
+        const rid = String(rawR.id || "").trim();
+        const statusKey = (kind === "status" ? rid : String(rawR.matchStatus || "").trim()).toLowerCase();
+        const holders = [];
+        if (active && statusKey && heroStatuses.length > 0) {
+          heroStatuses.forEach(hs => {
+            if (hs.statuses.has(statusKey)) {
+              holders.push(hs.name);
+              matchedStatuses.add(kind === "status" ? rid : String(rawR.matchStatus || rid));
+              matchedHeroes.add(hs.name);
+            }
+          });
+        }
+        const rClone = { ...rawR, _packKey: packKey, _packName: packName, holders };
+        visibleRules.push(rClone);
+        if (active && kind !== "note" && rid) {
+          const rk = `${kind}:${rid.toLowerCase()}`;
+          if (!ruleSources.has(rk)) ruleSources.set(rk, []);
+          ruleSources.get(rk).push({
+            packKey,
+            packName,
+            matchStatus,
+            zh: rawR.zh || rid,
+            effect: rawR.effect || "",
+            source: rawR.source || ""
+          });
+        }
+      });
+
+      const visibleBuilds = [];
+      (Array.isArray(pack.builds) ? pack.builds : []).forEach(rawB => {
+        if (!rawB || typeof rawB !== "object") return;
+        const bClone = { ...rawB, _fromPack: true, _packKey: packKey, _packName: packName };
+        visibleBuilds.push(bClone);
+        const bidLow = String(rawB.id || "").toLowerCase();
+        if (active && bidLow) {
+          if (!activeBuildOwners.has(bidLow)) activeBuildOwners.set(bidLow, []);
+          activeBuildOwners.get(bidLow).push({ packKey, packName, build: bClone });
+        }
+      });
+
+      packViews.push({
+        packKey,
+        fileName: ent.fileName || `${packKey}.json`,
+        isStandalone,
+        disabled: isDisabled,
+        matchStatus,
+        active,
+        name: packName,
+        uuid: String(mod.uuid || ""),
+        version: String(mod.version || ""),
+        version64: packVer,
+        saveModName,
+        saveVersion64: saveVer,
+        revision: Number(pack.revision) || 1,
+        author: String(mod.author || ""),
+        description: String(mod.description || ""),
+        source: String(mod.source || ""),
+        items: visibleItems,
+        rules: visibleRules,
+        builds: visibleBuilds,
+        xp: (pack.xp && Array.isArray(pack.xp.thresholds)) ? pack.xp : null,
+        matchedStatuses: Array.from(matchedStatuses).sort(),
+        matchedHeroes: Array.from(matchedHeroes).sort(),
+        rawPack: pack
+      });
+    });
+
+    const missingMods = [];
+    saveModsByUuid.forEach((sm, u) => {
+      if (coveredUuids.has(u)) return;
+      missingMods.push({
+        uuid: u,
+        name: String(sm.name || u),
+        folder: String(sm.folder || ""),
+        version64: String(sm.version64 || "")
+      });
+    });
+
+    const activeItems = [];
+    const activeItemsById = new Map();
+    const conflicts = [];
+    activeItemOwners.forEach((owners, idLow) => {
+      const origId = owners[0].item.id;
+      if (vanillaCat.has(idLow)) {
+        conflicts.push({ kind: "catalog", id: origId, reason: "vanilla_preserved", packs: owners.map(x => x.packName) });
+        return;
+      }
+      if (owners.length > 1) {
+        conflicts.push({ kind: "catalog", id: origId, reason: "multi_pack_conflict", packs: owners.map(x => x.packName) });
+        return;
+      }
+      activeItems.push(owners[0].item);
+      activeItemsById.set(origId, owners[0].item);
+    });
+
+    const activeBuilds = [];
+    const activeBuildsById = new Map();
+    activeBuildOwners.forEach((owners, bidLow) => {
+      const origId = owners[0].build.id;
+      if (vanillaBuilds.has(bidLow)) {
+        conflicts.push({ kind: "build", id: origId, reason: "vanilla_preserved", packs: owners.map(x => x.packName) });
+        return;
+      }
+      if (owners.length > 1) {
+        conflicts.push({ kind: "build", id: origId, reason: "multi_pack_conflict", packs: owners.map(x => x.packName) });
+        return;
+      }
+      activeBuilds.push(owners[0].build);
+      activeBuildsById.set(origId, owners[0].build);
+    });
+
+    const sharedRuleGroups = [];
+    ruleSources.forEach((sources, rk) => {
+      if (sources.length < 2) return;
+      const idx = rk.indexOf(":");
+      sharedRuleGroups.push({
+        kind: idx > 0 ? rk.slice(0, idx) : "",
+        id: idx > 0 ? rk.slice(idx + 1) : rk,
+        sourceCount: sources.length,
+        sources
+      });
+    });
+
+    const coverage = {
+      totalPacks: packViews.length,
+      activePacks: packViews.filter(p => p.active).length,
+      versionExact: packViews.filter(p => p.matchStatus === "version_exact").length,
+      uuidOnly: packViews.filter(p => p.matchStatus === "uuid_only").length,
+      versionMismatch: packViews.filter(p => p.matchStatus === "version_mismatch").length,
+      notInSave: packViews.filter(p => p.matchStatus === "not_in_save").length,
+      standalone: packViews.filter(p => p.matchStatus === "standalone").length,
+      disabled: packViews.filter(p => p.matchStatus === "disabled").length,
+      missingModCount: missingMods.length,
+      activePackItems: activeItems.length,
+      activePackBuilds: activeBuilds.length,
+      activePackRules: packViews.filter(p => p.active).reduce((acc, p) => acc + p.rules.length, 0),
+      liveStatusHits: packViews.filter(p => p.active).reduce((acc, p) => acc + p.matchedStatuses.length, 0),
+      conflictCount: conflicts.length,
+      sharedRuleGroupCount: sharedRuleGroups.length
+    };
+
+    return {
+      packViews,
+      missingMods,
+      activeItems,
+      activeItemsById,
+      activeBuilds,
+      activeBuildsById,
+      conflicts,
+      sharedRuleGroups,
+      coverage
+    };
+  }
+
+  function createSampleCommunityPack() {
+    return {
+      schemaVersion: 1,
+      revision: 1,
+      mod: {
+        uuid: "__community__",
+        packId: "demo-astral-armory",
+        name: "示例资料包 · 星界兵工厂与星刃流派 (Demo)",
+        version: "1.0.0",
+        author: "BG3 Save Companion",
+        description: "内置演示用虚构社区资料包，展示 Mod 装备入图鉴、自定义规则与社区流派在 BD 沙盘与 MCP 中的无缝联动（随时可删）。",
+        source: "Built-in fictional demonstration pack for BG3 Save Companion v3.6"
+      },
+      catalog: [
+        {
+          id: "MOD_DEMO_Astral_Signet",
+          zh: "星界聚焦指环 (示例)",
+          en: "Astral Focus Signet (Demo)",
+          slot: "戒指",
+          act: "第一幕",
+          region: "第一幕 · 翠绿林地 / 废墟沙滩",
+          rarity: "Rare",
+          isCore: true,
+          gp: 360,
+          effect: "专注豁免 +2；每回合首次施放戏法后，下一次近战攻击附加 1d4 力场伤害。",
+          source: "示例资料包演示条目：翠绿林地石门附近演示宝箱（仅作格式演示）",
+          tags: ["法术剑", "示例Mod"]
+        },
+        {
+          id: "MOD_DEMO_Starlight_Blade",
+          zh: "星辉弧刃 (示例)",
+          en: "Starlight Arcblade (Demo)",
+          slot: "近战武器",
+          act: "第二幕",
+          region: "第二幕 · 终焉光芒旅店",
+          rarity: "VeryRare",
+          isCore: true,
+          gp: 1450,
+          effect: "+2 长剑（灵巧）。命中带有发光法球或妖火的目标时，额外造成 1d6 光耀伤害并回复 1 点法术专注稳定值。",
+          source: "示例资料包演示条目：终焉光芒铁匠铺演示锻造（仅作格式演示）",
+          tags: ["灵巧长剑", "法术剑", "示例Mod"]
+        }
+      ],
+      rules: [
+        {
+          kind: "status",
+          id: "DEMO_ASTRAL_FOCUS_AURA",
+          zh: "星界专注灵光 (示例)",
+          en: "Astral Focus Aura",
+          effect: "处于专注状态时，近战武器附加 1d4 力场伤害且移动速度 +1.5m。",
+          source: "示例资料包 · rules.status 演示",
+          act: "第一幕"
+        },
+        {
+          kind: "class",
+          id: "DEMO_ASTRAL_BLADE_LV6",
+          zh: "星刃连携 (6级)",
+          en: "Astral Blade Weave (Lv6)",
+          className: "星界刃师 (示例)",
+          level: 6,
+          effect: "施放戏法后可用附赠动作发动一次主手武器攻击。",
+          source: "示例资料包 · rules.class 演示"
+        }
+      ],
+      builds: [
+        {
+          id: "demo_astral_blade",
+          tier: "T1",
+          category: "社区示例 / 法术剑",
+          name: "星界法术剑 (社区资料包示例)",
+          role: "近战法术剑 / 灵巧光耀输出",
+          abilityStats: "力8 敏17(+2) 体14 智10 感10 魅16(+1)",
+          feats: "4级 凶蛮打手 -> 8级 敏+2",
+          elixir: "嗜血灵药",
+          classHints: ["吟游诗人", "邪术师", "战士"],
+          summary: "演示社区资料包如何向 BD 规划器新增流派，并直接引用资料包自带的 Mod 装备与原版装备混搭。",
+          stages: {
+            "Act 1": {
+              main: ["UND_SocietyOfBrilliance_DarkvisionRing"],
+              ring1: ["MOD_DEMO_Astral_Signet"]
+            },
+            "Act 2": {
+              main: ["MOD_DEMO_Starlight_Blade"],
+              ring1: ["MOD_DEMO_Astral_Signet"]
+            },
+            "Act 3": {
+              main: ["MOD_DEMO_Starlight_Blade"],
+              ring1: ["MOD_DEMO_Astral_Signet"]
+            }
+          }
+        }
+      ],
+      xp: {
+        thresholds: [0, 300, 900, 2700, 6500, 14000, 23000, 34000, 48000, 64000, 85000, 100000, 120000],
+        source: "示例资料包 · 自定义 1–13 级经验曲线演示"
+      }
+    };
+  }
+
+  function createBlankCommunityPackTemplate(modInfo) {
+    const m = modInfo || {};
+    const hasUuid = PACK_UUID_RE.test(String(m.uuid || "").trim());
+    return {
+      schemaVersion: 1,
+      revision: 1,
+      mod: {
+        uuid: hasUuid ? String(m.uuid).trim() : "__community__",
+        ...(hasUuid ? {} : { packId: "my-custom-pack" }),
+        name: String(m.name || "My BG3 Mod / Build Pack"),
+        ...(m.version64 ? { version64: String(m.version64).trim() } : {}),
+        version: "1.0.0",
+        author: "YourName",
+        description: "Describe what items, rules, builds, or XP curves this pack documents.",
+        source: "Extracted from local Mod .pak / Nexus description (verifiable facts only)"
+      },
+      catalog: [
+        {
+          id: "MOD_Example_Item_Id",
+          zh: "示例装备名称",
+          en: "Example Mod Item",
+          slot: "戒指",
+          act: "第一幕",
+          region: "第一幕 · 翠绿林地 / 废墟沙滩",
+          rarity: "Rare",
+          isCore: false,
+          effect: "写明装备的实际数值与触发条件（基于解包或作者文档核实）。",
+          source: "获取方式与所在区域"
+        }
+      ],
+      rules: [
+        {
+          kind: "status",
+          id: "MOD_EXAMPLE_STATUS_ID",
+          zh: "示例状态名",
+          en: "Example Status",
+          effect: "写明该状态在战斗中的实际效果。",
+          source: "Stats/Status_BOOST.txt"
+        }
+      ],
+      builds: []
+    };
+  }
+
+  function buildModPackAuthorPrompt(modInfo, lang = "zh") {
+    const m = modInfo || {};
+    const isEn = lang === "en";
+    const name = String(m.name || "Target Mod");
+    const uuid = String(m.uuid || "<MOD_UUID>");
+    const ver64 = String(m.version64 || "");
+    if (isEn) {
+      return `Please generate a BG3 Save Companion Community Data Pack (schemaVersion: 1) JSON file for the following Baldur's Gate 3 Mod:\n- Mod Name: ${name}\n- Mod UUID: ${uuid}${ver64 ? `\n- version64: "${ver64}" (keep as exact decimal string!)` : ""}\n\nRules:\n1. Only include facts verified from the Mod's local .pak files, official docs, or Nexus description — never fabricate stats or drop locations.\n2. Required top-level fields: schemaVersion (1), revision (1), mod ({ uuid, name, ${ver64 ? "version64, " : ""}version, author, description, source }), and at least one of catalog[], rules[], builds[], or xp.thresholds.\n3. For catalog[], each item must have id (Stats ID), zh, en, slot (use BG3 Save Companion slot names like "近战武器", "远程武器", "头盔/饰环", "护甲/服装", "手套", "鞋子", "披风", "戒指", "项链", "盾牌", "乐器", "特殊/永久道具"), act ("序章"/"第一幕"/"第1.5幕"/"第二幕"/"第三幕"), rarity, effect, source.\n4. For rules[], use kind in status|passive|spell|feat|class|resource|mechanic|quest|bonus|note; if it modifies a status visible in saves, set id or matchStatus to the exact BG3 Status ID so live character matching works.\n5. Output pure UTF-8 JSON ready to import into BG3 Save Companion -> Community Packs.`;
+    }
+    return `请帮我为下面这个《博德之门3》Mod 生成一份符合 BG3 Save Companion 规范（schemaVersion: 1）的社区资料包 JSON：\n- Mod 名称：${name}\n- Mod UUID：${uuid}${ver64 ? `\n- version64："${ver64}"（必须保持精确十进制字符串，不要转成数字）` : ""}\n\n要求：\n1. 所有装备属性、规则、职业改动和获取方式必须基于我提供的本地 .pak 解包文本或官方说明核实，绝不脑补编造。\n2. 顶层必须包含 schemaVersion (1)、revision (1)、mod ({ uuid, name, ${ver64 ? "version64, " : ""}version, author, description, source })，以及至少一项 catalog[] / rules[] / builds[] / xp.thresholds。\n3. catalog[] 每件装备需含 id（实际 Stats ID）、zh、en、slot（使用标准槽位名：近战武器/远程武器/头盔/饰环/护甲/服装/手套/鞋子/披风/戒指/项链/盾牌/乐器/特殊/永久道具）、act（序章/第一幕/第1.5幕/第二幕/第三幕）、rarity、effect、source。\n4. rules[] 使用 status/passive/spell/feat/class/resource/mechanic/quest/bonus/note；若对应存档里的状态 ID，把 id 或 matchStatus 填为精确状态 ID 以便自动核对角色是否已触发。\n5. 直接输出完整、合法的 UTF-8 JSON，方便我直接导入工作台「社区资料包」。`;
+  }
+
   const api = {
     BD_STAT_KEYS,
     GEAR_STAT_EFFECTS,
@@ -1584,7 +2152,13 @@
     getMemberIdentityKeys,
     computeStableSaveWorkspaceKey,
     hasLoadoutCardConfig,
-    realignLoadoutToSaveParty
+    realignLoadoutToSaveParty,
+    normalizeCommunityPackKey,
+    validateCommunityPack,
+    resolveCommunityPacksForSave,
+    createSampleCommunityPack,
+    createBlankCommunityPackTemplate,
+    buildModPackAuthorPrompt
   };
 
   if (root) root.__BG3_WORKBENCH_CORE__ = api;

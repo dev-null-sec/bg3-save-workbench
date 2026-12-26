@@ -16,13 +16,13 @@ internal static class Program
 
     public static int Main(string[] args)
     {
-        if (args.Length >= 1 && args[0] is "mcp" or "mcp-once" or "ai-brief")
+        if (args.Length >= 1 && args[0] is "mcp" or "mcp-once" or "ai-brief" or "dump" or "saves-list" or "packs-list" or "packs-mutate")
         {
             return RunMcpCli(args);
         }
         if (args.Length < 3)
         {
-            Console.WriteLine("Usage: Bg3SaveTool <info|full|parse|mcp|mcp-once|ai-brief> ...");
+            Console.WriteLine("Usage: Bg3SaveTool <info|full|parse|mcp|mcp-once|ai-brief|dump|saves-list|packs-list|packs-mutate> ...");
             return 1;
         }
 
@@ -189,6 +189,10 @@ internal static class Program
         string? saveId = null;
         string lang = "zh";
         bool spoilerSafe = false;
+        bool includeRawStatuses = false;
+        bool includeModItems = false;
+        bool forceReparse = false;
+        int limit = 50;
 
         for (int i = 1; i < args.Length; i++)
         {
@@ -197,12 +201,85 @@ internal static class Program
             else if (a == "--saves-dir" && i + 1 < args.Length) { savesDir = args[++i]; }
             else if (a == "--save" && i + 1 < args.Length) { saveId = args[++i]; }
             else if (a == "--lang" && i + 1 < args.Length) { lang = args[++i]; }
+            else if (a == "--limit" && i + 1 < args.Length && int.TryParse(args[++i], out int lim)) { limit = lim; }
             else if (a == "--spoiler-safe") { spoilerSafe = true; }
+            else if (a == "--include-raw-statuses") { includeRawStatuses = true; }
+            else if (a == "--include-mod-items") { includeModItems = true; }
+            else if (a == "--force-reparse") { forceReparse = true; }
         }
 
         Console.InputEncoding = Utf8NoBom;
         Console.OutputEncoding = Utf8NoBom;
         var engine = new McpEngine(rootDir, savesDir);
+
+        if (mode == "dump")
+        {
+            try
+            {
+                var dump = engine.BuildPublicDump(saveId, includeRawStatuses, includeModItems, spoilerSafe, forceReparse);
+                using var outWriter = new StreamWriter(Console.OpenStandardOutput(), Utf8NoBom) { AutoFlush = true };
+                outWriter.Write(dump.ToString(Formatting.Indented));
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"dump error: {ex.Message}");
+                return 1;
+            }
+        }
+
+        if (mode == "saves-list")
+        {
+            try
+            {
+                var listObj = engine.BuildPublicSavesList(limit);
+                using var outWriter = new StreamWriter(Console.OpenStandardOutput(), Utf8NoBom) { AutoFlush = true };
+                outWriter.Write(listObj.ToString(Formatting.None));
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"saves-list error: {ex.Message}");
+                return 1;
+            }
+        }
+
+        if (mode == "packs-list")
+        {
+            try
+            {
+                var libObj = engine.GetPacksLibraryJson();
+                using var outWriter = new StreamWriter(Console.OpenStandardOutput(), Utf8NoBom) { AutoFlush = true };
+                outWriter.Write(libObj.ToString(Formatting.None));
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"packs-list error: {ex.Message}");
+                return 1;
+            }
+        }
+
+        if (mode == "packs-mutate")
+        {
+            try
+            {
+                using var inReader = new StreamReader(Console.OpenStandardInput(), Utf8NoBom, detectEncodingFromByteOrderMarks: true);
+                string rawBody = inReader.ReadToEnd().Trim().TrimStart('\uFEFF');
+                var reqObj = JObject.Parse(rawBody);
+                var respObj = engine.MutatePacksLibraryJson(reqObj);
+                using var outWriter = new StreamWriter(Console.OpenStandardOutput(), Utf8NoBom) { AutoFlush = true };
+                outWriter.Write(respObj.ToString(Formatting.None));
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                var errObj = new JObject { ["ok"] = false, ["error"] = ex.Message };
+                using var outWriter = new StreamWriter(Console.OpenStandardOutput(), Utf8NoBom) { AutoFlush = true };
+                outWriter.Write(errObj.ToString(Formatting.None));
+                return 1;
+            }
+        }
 
         if (mode == "ai-brief")
         {

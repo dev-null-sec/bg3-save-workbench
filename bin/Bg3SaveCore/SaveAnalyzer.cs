@@ -174,6 +174,8 @@ public static class SaveAnalyzer
                                     ["name"] = mName,
                                     ["folder"] = AttrStr(node, "Folder"),
                                     ["uuid"] = AttrStr(node, "UUID"),
+                                    ["version64"] = AttrStr(node, "Version64"),
+                                    ["md5"] = AttrStr(node, "MD5"),
                                 });
                             }
                         }
@@ -1010,7 +1012,11 @@ public static class SaveAnalyzer
 
                 bool inCatalog = itemsByStatsDict != null && !string.IsNullOrEmpty(lookupStats) &&
                                  (itemsByStatsDict.ContainsKey(it.Stats) || itemsByStatsDict.ContainsKey(lookupStats));
-                bool isNotable = (it.Type == "Unique") || NotableRarities.Contains(rarity) ||
+                bool isCustomModItem = !inCatalog && tMeta == null && !string.IsNullOrEmpty(it.Stats) &&
+                                       !JunkStatsRegex.IsMatch(it.Stats) &&
+                                       !it.Stats.StartsWith("BOOK_", StringComparison.OrdinalIgnoreCase) &&
+                                       !it.Stats.StartsWith("KEY_", StringComparison.OrdinalIgnoreCase);
+                bool isNotable = (it.Type == "Unique") || NotableRarities.Contains(rarity) || isCustomModItem ||
                                  (!string.IsNullOrEmpty(it.Stats) && NotableStatsRegex.IsMatch(it.Stats));
                 bool keepEquippedGear = isEq && eqOrder < 16 &&
                     !it.Stats.StartsWith("ARM_Camp_", StringComparison.OrdinalIgnoreCase) &&
@@ -1023,7 +1029,7 @@ public static class SaveAnalyzer
                         : ownerKind == "camp_companion" ? "camp_companion"
                         : "bag";
 
-                    ownedItems.Add(new JObject
+                    var itemObj = new JObject
                     {
                         ["stats"] = lookupStats,
                         ["zh"] = zhName,
@@ -1041,7 +1047,9 @@ public static class SaveAnalyzer
                         ["equipSlotKey"] = eqKey,
                         ["equipOrder"] = eqOrder,
                         ["container"] = containerKind,
-                    });
+                    };
+                    if (isCustomModItem) itemObj["isModItem"] = true;
+                    ownedItems.Add(itemObj);
                 }
             }
             else if (!string.IsNullOrEmpty(it.Stats))
@@ -1850,7 +1858,7 @@ public static class SaveAnalyzer
 
         var parsed = new JObject
         {
-            ["schemaVersion"] = 30,
+            ["schemaVersion"] = 31,
             ["hasEquippedDetection"] = hasEquippedDetection,
             ["degradedSections"] = degradedSections,
             ["cacheKey"] = cacheKey,

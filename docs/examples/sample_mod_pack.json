@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "mod": {
+    "uuid": "__community__",
+    "packId": "demo-astral-armory",
+    "name": "示例资料包 · 星界兵工厂与星刃流派 (Demo)",
+    "version": "1.0.0",
+    "author": "BG3 Save Companion",
+    "description": "虚构的格式示范资料包，展示 catalog 装备、rules 规则、builds 社区流派和 xp 经验曲线的完整写法（导入即可试用，随时可删）。",
+    "source": "docs/examples/sample_mod_pack.json (fictional format example)"
+  },
+  "catalog": [
+    {
+      "id": "MOD_DEMO_Astral_Signet",
+      "zh": "星界聚焦指环 (示例)",
+      "en": "Astral Focus Signet (Demo)",
+      "slot": "戒指",
+      "act": "第一幕",
+      "region": "第一幕 · 翠绿林地 / 废墟沙滩",
+      "rarity": "Rare",
+      "isCore": true,
+      "gp": 360,
+      "effect": "专注豁免 +2；每回合首次施放戏法后，下一次近战攻击附加 1d4 力场伤害。",
+      "source": "示例资料包演示条目：翠绿林地石门附近演示宝箱（仅作格式演示）",
+      "tags": ["法术剑", "示例Mod"]
+    },
+    {
+      "id": "MOD_DEMO_Starlight_Blade",
+      "zh": "星辉弧刃 (示例)",
+      "en": "Starlight Arcblade (Demo)",
+      "slot": "近战武器",
+      "act": "第二幕",
+      "region": "第二幕 · 终焉光芒旅店",
+      "rarity": "VeryRare",
+      "isCore": true,
+      "gp": 1450,
+      "effect": "+2 长剑（灵巧）。命中带有发光法球或妖火的目标时，额外造成 1d6 光耀伤害并回复 1 点法术专注稳定值。",
+      "source": "示例资料包演示条目：终焉光芒铁匠铺演示锻造（仅作格式演示）",
+      "tags": ["灵巧长剑", "法术剑", "示例Mod"]
+    }
+  ],
+  "rules": [
+    {
+      "kind": "status",
+      "id": "DEMO_ASTRAL_FOCUS_AURA",
+      "zh": "星界专注灵光 (示例)",
+      "en": "Astral Focus Aura",
+      "effect": "处于专注状态时，近战武器附加 1d4 力场伤害且移动速度 +1.5m。",
+      "source": "示例资料包 · rules.status 演示",
+      "act": "第一幕"
+    },
+    {
+      "kind": "class",
+      "id": "DEMO_ASTRAL_BLADE_LV6",
+      "zh": "星刃连携 (6级)",
+      "en": "Astral Blade Weave (Lv6)",
+      "className": "星界刃师 (示例)",
+      "level": 6,
+      "effect": "施放戏法后可用附赠动作发动一次主手武器攻击。",
+      "source": "示例资料包 · rules.class 演示"
+    }
+  ],
+  "builds": [
+    {
+      "id": "demo_astral_blade",
+      "tier": "T1",
+      "category": "社区示例 / 法术剑",
+      "name": "星界法术剑 (社区资料包示例)",
+      "role": "近战法术剑 / 灵巧光耀输出",
+      "abilityStats": "力8 敏17(+2) 体14 智10 感10 魅16(+1)",
+      "feats": "4级 凶蛮打手 -> 8级 敏+2",
+      "elixir": "嗜血灵药",
+      "classHints": ["吟游诗人", "邪术师", "战士"],
+      "summary": "演示社区资料包如何向 BD 规划器新增流派，并直接引用资料包自带的 Mod 装备与原版装备混搭。",
+      "stages": {
+        "Act 1": {
+          "ring1": ["MOD_DEMO_Astral_Signet"]
+        },
+        "Act 2": {
+          "main": ["MOD_DEMO_Starlight_Blade"],
+          "ring1": ["MOD_DEMO_Astral_Signet"]
+        },
+        "Act 3": {
+          "main": ["MOD_DEMO_Starlight_Blade"],
+          "ring1": ["MOD_DEMO_Astral_Signet"]
+        }
+      }
+    }
+  ],
+  "xp": {
+    "thresholds": [0, 300, 900, 2700, 6500, 14000, 23000, 34000, 48000, 64000, 85000, 100000, 120000],
+    "source": "示例资料包 · 自定义 1-13 级经验曲线演示"
+  }
+}

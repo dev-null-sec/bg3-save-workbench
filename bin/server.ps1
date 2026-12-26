@@ -93,7 +93,7 @@ function Test-AllowedUpdateRelPath {
     if (-not $Rel -or $Rel -ne $Rel.Trim()) { return $false }
     $norm = $Rel -replace '\\', '/'
     if (-not $norm -or $norm.Contains('..') -or $norm.StartsWith('/') -or $norm.Contains(':') -or $norm.Contains('//') -or $norm -match '(^|/)\.') { return $false }
-    if ($norm -match '^(cache/|\.git/|\.agents/|\.github/|docs/)' -or $norm -match '^data/(user_profile\.json|user_tags\.json|snapshot\.js)$' -or $norm -match '\.lsv$') {
+    if ($norm -match '^(cache/|packs/|\.git/|\.agents/|\.github/|docs/)' -or $norm -match '^data/(user_profile\.json|user_tags\.json|snapshot\.js)$' -or $norm -match '\.lsv$') {
         return $false
     }
     if ($norm -match '^(index\.html|README(\.en)?\.md|version\.json|LICENSE|启动存档工作台\.bat|Launch_BG3_Save_Companion\.bat)$') {
@@ -485,6 +485,18 @@ function Get-ProfileSyncMeta {
     return $meta
 }
 
+function Get-PacksSyncRev {
+    $stPath = Join-Path $RootDir "packs\_state.json"
+    if (-not (Test-Path -LiteralPath $stPath -PathType Leaf)) { return "" }
+    try {
+        $raw = [System.IO.File]::ReadAllText($stPath, $Utf8NoBom)
+        if ([string]::IsNullOrWhiteSpace($raw)) { return "" }
+        $st = $raw | ConvertFrom-Json
+        if ($st -and $st.PSObject.Properties["revision"]) { return [string]$st.revision }
+    } catch {}
+    return ""
+}
+
 function Get-LatestSaveWatchState {
     $saves = Get-SavesList
     if ($saves.Count -eq 0) {
@@ -523,7 +535,7 @@ function Get-LatestSaveWatchState {
                         $buf = New-Object char[] 512
                         $nRead = $sr.Read($buf, 0, 512)
                         $head = -join $buf[0..([Math]::Max(0, $nRead - 1))]
-                        if ($head -match '"schemaVersion"\s*:\s*(\d+)' -and [int]$Matches[1] -ge 30) {
+                        if ($head -match '"schemaVersion"\s*:\s*(\d+)' -and [int]$Matches[1] -ge 31) {
                             $cached = $true
                         }
                     } finally { $sr.Dispose() }
@@ -577,6 +589,7 @@ Write-Host "============================================================" -Foreg
 Write-Host " BG3 读档查漏助手 / BG3 Save Companion 已启动" -ForegroundColor Green
 Write-Host " 访问地址: $prefix" -ForegroundColor Cyan
 Write-Host " AI / MCP 接口: ${prefix}mcp (支持 Codex / Claude Code / Cursor)" -ForegroundColor DarkCyan
+Write-Host " 扩展 API v1: ${prefix}api/v1/info (支持本地只读读取与社区资料包)" -ForegroundColor DarkCyan
 Write-Host " 只读模式: 绝不修改任何游戏存档 (.lsv) 或游戏文件" -ForegroundColor Gray
 Write-Host " 游戏内浮窗: 不想切屏可在游戏内按 Shift+Tab 打开 Steam 浏览器访问上述地址并点图钉 Pin" -ForegroundColor DarkGray
 Write-Host " In-Game Pin: Press Shift+Tab in Steam, open the URL above, and click Pin (no Alt-Tab needed)" -ForegroundColor DarkGray
@@ -1147,6 +1160,107 @@ try {
                     Send-Json -Ctx $ctx -Obj ([ordered]@{ ok = $true; lang = $briefLang; spoilerSafe = $briefSpoiler; markdown = $res.StdOut })
                 }
             }
+            elseif ($pathLower -eq "/api/v1/info") {
+                $appVer = "3.6.0"
+                try {
+                    $vp = Join-Path $RootDir "version.json"
+                    if (Test-Path -LiteralPath $vp -PathType Leaf) {
+                        $vj = ([System.IO.File]::ReadAllText($vp, $Utf8NoBom)) | ConvertFrom-Json
+                        if ($vj -and $vj.version) { $appVer = [string]$vj.version }
+                    }
+                } catch {}
+                Send-Json -Ctx $ctx -Obj ([ordered]@{
+                    ok = $true
+                    apiVersion = 1
+                    appVersion = $appVer
+                    schemaVersion = 31
+                    readOnlySaves = $true
+                    endpoints = [ordered]@{
+                        info = "/api/v1/info"
+                        saves = "/api/v1/saves"
+                        saveDump = "/api/v1/saves/{saveId}"
+                        packs = "/api/v1/packs"
+                        mcp = "/mcp"
+                        aiBrief = "/api/ai/brief"
+                    }
+                    capabilities = [ordered]@{
+                        communityPacks = $true
+                        packSchemaVersion = 1
+                        mcpTools = 11
+                        mcpResources = 3
+                        mcpPrompts = 4
+                    }
+                })
+            }
+            elseif ($pathLower -eq "/api/v1/saves") {
+                $slArgs = @("saves-list", "--root", $RootDir)
+                if ($env:BG3_SAVE_DIR) { $slArgs += @("--saves-dir", $env:BG3_SAVE_DIR) }
+                if ($qp["limit"] -and $qp["limit"] -match '^\d+$') { $slArgs += @("--limit", [string]$qp["limit"]) }
+                $res = Invoke-Bg3SaveToolUtf8 -ToolArgs $slArgs -TimeoutMs 25000
+                if ($res.ExitCode -ne 0) {
+                    $errMsg = if (-not [string]::IsNullOrWhiteSpace($res.StdErr)) { $res.StdErr.Trim() } else { "Failed to list saves" }
+                    Send-Json -Ctx $ctx -Code 500 -Obj ([ordered]@{ ok = $false; error = $errMsg })
+                    continue
+                }
+                Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/json; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes($res.StdOut))
+            }
+            elseif ($path -match '^/api/v1/saves/([^/]+)$') {
+                $reqSaveId = [System.Uri]::UnescapeDataString($Matches[1])
+                $dumpArgs = @("dump", "--root", $RootDir, "--save", $reqSaveId)
+                if ($env:BG3_SAVE_DIR) { $dumpArgs += @("--saves-dir", $env:BG3_SAVE_DIR) }
+                if ($qp["includeRawStatuses"] -eq "1" -or $qp["includeRawStatuses"] -eq "true") { $dumpArgs += "--include-raw-statuses" }
+                if ($qp["includeModItems"] -eq "1" -or $qp["includeModItems"] -eq "true") { $dumpArgs += "--include-mod-items" }
+                if ($qp["spoilerSafe"] -eq "1" -or $qp["spoilerSafe"] -eq "true") { $dumpArgs += "--spoiler-safe" }
+                if ($qp["force"] -eq "1" -or $qp["force"] -eq "true") { $dumpArgs += "--force-reparse" }
+                $res = Invoke-Bg3SaveToolUtf8 -ToolArgs $dumpArgs -TimeoutMs 40000
+                if ($res.ExitCode -ne 0) {
+                    $errMsg = if (-not [string]::IsNullOrWhiteSpace($res.StdErr)) { $res.StdErr.Trim() } else { "Failed to dump save" }
+                    $code = if ($errMsg -match '未找到匹配|未在本地') { 404 } else { 400 }
+                    Send-Json -Ctx $ctx -Code $code -Obj ([ordered]@{ ok = $false; error = $errMsg })
+                    continue
+                }
+                Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/json; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes($res.StdOut))
+            }
+            elseif ($pathLower -eq "/api/v1/packs") {
+                if ($req.HttpMethod -eq "POST") {
+                    try {
+                        $packBody = Read-RequestBodyUtf8Limited -InputStream $req.InputStream -MaxBytes 2621440
+                    } catch {
+                        if ($_.Exception.Message -like "PAYLOAD_TOO_LARGE:*") {
+                            Send-Json -Ctx $ctx -Code 413 -Obj ([ordered]@{ ok = $false; error = "Pack payload too large (max 2.5 MiB)" })
+                            continue
+                        }
+                        throw
+                    }
+                    if ([string]::IsNullOrWhiteSpace($packBody)) {
+                        Send-Json -Ctx $ctx -Code 400 -Obj ([ordered]@{ ok = $false; error = "Empty body" })
+                        continue
+                    }
+                    $pmArgs = @("packs-mutate", "--root", $RootDir)
+                    $res = Invoke-Bg3SaveToolUtf8 -ToolArgs $pmArgs -StdinText $packBody -TimeoutMs 25000
+                    $outTxt = ([string]$res.StdOut).Trim()
+                    if ($res.ExitCode -ne 0) {
+                        $code = if ($outTxt -match '已存在') { 409 } else { 400 }
+                        if (-not [string]::IsNullOrEmpty($outTxt) -and $outTxt.StartsWith('{')) {
+                            Send-Response -Ctx $ctx -StatusCode $code -ContentType "application/json; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes($outTxt))
+                        } else {
+                            $errMsg = if (-not [string]::IsNullOrWhiteSpace($res.StdErr)) { $res.StdErr.Trim() } else { "Pack mutation failed" }
+                            Send-Json -Ctx $ctx -Code $code -Obj ([ordered]@{ ok = $false; error = $errMsg })
+                        }
+                        continue
+                    }
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/json; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes($outTxt))
+                } else {
+                    $plArgs = @("packs-list", "--root", $RootDir)
+                    $res = Invoke-Bg3SaveToolUtf8 -ToolArgs $plArgs -TimeoutMs 20000
+                    if ($res.ExitCode -ne 0) {
+                        $errMsg = if (-not [string]::IsNullOrWhiteSpace($res.StdErr)) { $res.StdErr.Trim() } else { "Failed to load packs" }
+                        Send-Json -Ctx $ctx -Code 500 -Obj ([ordered]@{ ok = $false; error = $errMsg })
+                        continue
+                    }
+                    Send-Response -Ctx $ctx -StatusCode 200 -ContentType "application/json; charset=utf-8" -Bytes ($Utf8NoBom.GetBytes($res.StdOut))
+                }
+            }
             elseif ($path -eq "/api/saves") {
                 $saves = Get-SavesList
                 Send-Json -Ctx $ctx -Obj ([ordered]@{ ok = $true; saves = $saves })
@@ -1154,6 +1268,7 @@ try {
             elseif ($path -eq "/api/watch") {
                 $ws = Get-LatestSaveWatchState
                 $pMeta = Get-ProfileSyncMeta
+                $packsRev = Get-PacksSyncRev
                 $includeSaves = ($qp["withSaves"] -eq "1")
                 $payload = [ordered]@{
                     ok = $true
@@ -1166,6 +1281,7 @@ try {
                     profileUpdatedBy = $pMeta.profileUpdatedBy
                     aiUpdateNote = $pMeta.aiUpdateNote
                     hasAiUndo = $pMeta.hasAiUndo
+                    packsRev = $packsRev
                 }
                 if ($includeSaves) { $payload["saves"] = $ws.saves }
                 Send-Json -Ctx $ctx -Obj $payload

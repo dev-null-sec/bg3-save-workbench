@@ -7,6 +7,9 @@ data/snapshot.js
 data/user_tags.json
 data/user_profile.json
 
+# Local player-installed Community Mod/BD Data Packs
+packs/
+
 # OS / temp files
 *.lsv
 *.tmp

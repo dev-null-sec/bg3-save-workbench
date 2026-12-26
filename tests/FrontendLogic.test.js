@@ -1149,4 +1149,113 @@ test("Regression: Split +1/+1 ASI parsing and Mirror of Loss evidence localizati
   );
 });
 
+test("Community Data Packs: schema validation, UUID+version64 matching, conflict isolation, live status hits, and EN prompt parity", () => {
+  const sample = core.createSampleCommunityPack();
+  const sampleCheck = core.validateCommunityPack(sample, 4096);
+  assert.strictEqual(sampleCheck.ok, true, `Sample pack must validate cleanly: ${sampleCheck.errors.join("; ")}`);
+  assert.strictEqual(sampleCheck.isStandalone, true);
+  assert.strictEqual(sampleCheck.packKey, "community_demo-astral-armory");
+
+  // Reject numeric version64 (64-bit precision trap) & non-monotonic XP
+  const badPack = {
+    schemaVersion: 1,
+    revision: 1,
+    mod: { uuid: "11111111-2222-3333-4444-555555555555", name: "Bad", version64: 72057594037927942, source: "x" },
+    xp: { thresholds: [0, 300, 200] }
+  };
+  const badCheck = core.validateCommunityPack(badPack, 512);
+  assert.strictEqual(badCheck.ok, false);
+  assert.ok(badCheck.errors.some(e => e.includes("version64")));
+  assert.ok(badCheck.errors.some(e => e.includes("non-decreasing")));
+
+  // Resolution test: exact version match, version mismatch (paused), missing mod, live rawStatuses hit, vanilla protection, multi-pack rule grouping, spoilerSafe
+  const modExactUuid = "aaaaaaaa-1111-2222-3333-444444444444";
+  const modMismatchUuid = "bbbbbbbb-1111-2222-3333-444444444444";
+  const modMissingUuid = "cccccccc-1111-2222-3333-444444444444";
+  const fakeSave = {
+    mods: [
+      { uuid: modExactUuid, name: "Copperleaf Pack", version64: "72057594037927942" },
+      { uuid: modMismatchUuid, name: "Old Version Mod", version64: "36028797018963968" },
+      { uuid: modMissingUuid, name: "Uncovered Mod", version64: "36028797018963969" }
+    ],
+    party: [
+      { name: "莱埃泽尔", rawStatuses: ["MOD_COPPER_BLESSING", "LONGSTRIDER"] }
+    ]
+  };
+  const entries = [
+    {
+      packKey: modExactUuid,
+      isStandalone: false,
+      disabled: false,
+      pack: {
+        schemaVersion: 1,
+        revision: 1,
+        mod: { uuid: modExactUuid, name: "Copperleaf", version64: "72057594037927942", source: "pak" },
+        catalog: [
+          { id: "MOD_COPPER_RING", zh: "铜叶戒", slot: "戒指", act: "第一幕", effect: "+1 AC", source: "Act 1" },
+          { id: "MOD_FUTURE_SPOILER", zh: "第三幕剧透装", slot: "戒指", act: "第三幕", effect: "Spoiler", source: "Act 3", spoiler: true },
+          { id: "MAG_StrongString_Longbow", zh: "冲突原版弓", slot: "远程武器", act: "第一幕", effect: "Nope", source: "test" }
+        ],
+        rules: [
+          { kind: "status", id: "MOD_COPPER_BLESSING", zh: "铜叶祝福", effect: "+1 命中", source: "pak" }
+        ]
+      }
+    },
+    {
+      packKey: modMismatchUuid,
+      isStandalone: false,
+      disabled: false,
+      pack: {
+        schemaVersion: 1,
+        revision: 1,
+        mod: { uuid: modMismatchUuid, name: "Mismatch Mod", version64: "99999999999999999", source: "pak" },
+        catalog: [{ id: "MOD_STALE_ITEM", zh: "过时装", slot: "戒指", act: "第一幕", effect: "stale", source: "pak" }]
+      }
+    },
+    {
+      packKey: "community_second-rule",
+      isStandalone: true,
+      disabled: false,
+      pack: {
+        schemaVersion: 1,
+        revision: 1,
+        mod: { uuid: "__community__", packId: "second-rule", name: "Companion Notes", source: "guide" },
+        rules: [
+          { kind: "status", id: "MOD_COPPER_BLESSING", zh: "铜叶祝福(补充)", effect: "可与祝福术叠加", source: "guide" }
+        ]
+      }
+    }
+  ];
+
+  const resolved = core.resolveCommunityPacksForSave({
+    entries,
+    disabledKeys: [],
+    save: fakeSave,
+    currentActNum: 1,
+    vanillaCatalogIds: ["MAG_StrongString_Longbow"],
+    vanillaBuildIds: ["tb_oh_monk"],
+    ownedItemIds: ["MOD_COPPER_RING"],
+    spoilerSafe: true
+  });
+
+  assert.strictEqual(resolved.coverage.versionExact, 1);
+  assert.strictEqual(resolved.coverage.versionMismatch, 1);
+  assert.strictEqual(resolved.coverage.standalone, 1);
+  assert.strictEqual(resolved.coverage.activePacks, 2);
+  assert.strictEqual(resolved.missingMods.length, 1);
+  assert.strictEqual(resolved.missingMods[0].uuid, modMissingUuid);
+  assert.ok(resolved.activeItemsById.has("MOD_COPPER_RING"));
+  assert.ok(!resolved.activeItemsById.has("MOD_FUTURE_SPOILER"), "spoilerSafe must hide spoiler/future-Act pack items");
+  assert.ok(!resolved.activeItemsById.has("MOD_STALE_ITEM"), "version_mismatch pack must NOT auto-merge");
+  assert.ok(!resolved.activeItemsById.has("MAG_StrongString_Longbow"), "vanilla ID must be protected");
+  assert.ok(resolved.conflicts.some(c => c.id === "MAG_StrongString_Longbow" && c.reason === "vanilla_preserved"));
+  assert.ok(resolved.sharedRuleGroups.some(g => g.id === "mod_copper_blessing" && g.sourceCount === 2));
+  const exactView = resolved.packViews.find(p => p.packKey === modExactUuid);
+  assert.deepStrictEqual(exactView.matchedHeroes, ["莱埃泽尔"]);
+  assert.deepStrictEqual(exactView.rules[0].holders, ["莱埃泽尔"]);
+
+  const enPrompt = core.buildModPackAuthorPrompt({ name: "MyMod", uuid: modMissingUuid, version64: "36028797018963969" }, "en");
+  assert.ok(enPrompt.includes(modMissingUuid) && enPrompt.includes("36028797018963969"));
+});
+
 console.log(`FrontendLogic.test.js PASSED (${passed} tests).`);

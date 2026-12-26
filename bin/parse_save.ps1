@@ -153,7 +153,7 @@ function Parse-SingleSave {
     if ((-not $ForceParse) -and (Test-Path -LiteralPath $parsedJsonPath -PathType Leaf)) {
         try {
             $cachedObj = [System.IO.File]::ReadAllText($parsedJsonPath, $Utf8NoBom) | ConvertFrom-Json
-            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 30) {
+            if ($cachedObj -and $cachedObj.PSObject.Properties["schemaVersion"] -and [int]$cachedObj.schemaVersion -ge 31) {
                 return $cachedObj
             }
         } catch {}

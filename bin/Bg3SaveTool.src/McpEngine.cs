@@ -43,6 +43,7 @@ internal sealed class McpEngine
     private readonly string _dataDir;
     private readonly string _cacheDir;
     private readonly string? _explicitSavesDir;
+    private readonly PackEngine _packEngine;
 
     private JArray? _catalog;
     private Dictionary<string, JObject>? _catalogById;
@@ -55,7 +56,7 @@ internal sealed class McpEngine
     private JObject? _storyRomance;
     private JObject? _achievements;
     private JObject? _gameDict;
-    private string _appVersion = "3.5.0";
+    private string _appVersion = "3.6.0";
 
     public sealed record SaveEntry(
         string SaveId,
@@ -74,6 +75,7 @@ internal sealed class McpEngine
         _dataDir = Path.Combine(_rootDir, "data");
         _cacheDir = Path.Combine(_rootDir, "cache");
         _explicitSavesDir = string.IsNullOrWhiteSpace(explicitSavesDir) ? null : explicitSavesDir.Trim();
+        _packEngine = new PackEngine(_rootDir);
         TryLoadVersion();
     }
 
@@ -291,7 +293,7 @@ internal sealed class McpEngine
             int n = sr.Read(buf, 0, buf.Length);
             string head = new string(buf, 0, n);
             var m = System.Text.RegularExpressions.Regex.Match(head, @"""schemaVersion""\s*:\s*(\d+)");
-            return m.Success && int.TryParse(m.Groups[1].Value, out int sv) && sv >= 30;
+            return m.Success && int.TryParse(m.Groups[1].Value, out int sv) && sv >= 31;
         }
         catch { return false; }
     }
@@ -330,7 +332,7 @@ internal sealed class McpEngine
             try
             {
                 var cached = JObject.Parse(File.ReadAllText(pJson, Utf8NoBom));
-                if ((cached["schemaVersion"]?.Value<int>() ?? 0) >= 30)
+                if ((cached["schemaVersion"]?.Value<int>() ?? 0) >= 31)
                     return (hit, cached);
             }
             catch { }
@@ -527,6 +529,57 @@ internal sealed class McpEngine
         return "camp:" + (!string.IsNullOrEmpty(lName) ? lName : (!string.IsNullOrEmpty(fPref) ? fPref : "save")) + ":" + (anchor["origin"]?.Value<string>() ?? "Custom");
     }
 
+    private PackEngine.ResolvedLibrary ResolvePacks(JObject? sv, HashSet<string>? ownedSet, bool spoilerSafe)
+    {
+        EnsureStaticDataLoaded();
+        var vanillaCatIds = new HashSet<string>(_catalogById!.Keys, StringComparer.OrdinalIgnoreCase);
+        var vanillaBuildIds = new HashSet<string>(_buildsById!.Keys, StringComparer.OrdinalIgnoreCase);
+        double curAct = sv != null ? InferCurrentActNum(sv) : 99;
+        return _packEngine.ResolveForSave(sv, curAct, vanillaCatIds, vanillaBuildIds, ownedSet, spoilerSafe);
+    }
+
+    private static JObject BuildPacksCoverageSummary(PackEngine.ResolvedLibrary res)
+    {
+        int active = 0, exact = 0, uuidOnly = 0, mismatch = 0, notInSave = 0, standalone = 0, disabled = 0, ruleCount = 0, statusHits = 0;
+        foreach (var pv in res.PackViews)
+        {
+            switch (pv.MatchStatus)
+            {
+                case "version_exact": exact++; break;
+                case "uuid_only": uuidOnly++; break;
+                case "version_mismatch": mismatch++; break;
+                case "not_in_save": notInSave++; break;
+                case "standalone": standalone++; break;
+                case "disabled": disabled++; break;
+            }
+            if (pv.Active)
+            {
+                active++;
+                ruleCount += pv.VisibleRules.Count;
+                statusHits += pv.MatchedStatuses.Count;
+            }
+        }
+        return new JObject
+        {
+            ["totalPacks"] = res.PackViews.Count,
+            ["activePacks"] = active,
+            ["versionExact"] = exact,
+            ["uuidOnly"] = uuidOnly,
+            ["versionMismatch"] = mismatch,
+            ["notInSave"] = notInSave,
+            ["standalone"] = standalone,
+            ["disabled"] = disabled,
+            ["missingModCount"] = res.MissingMods.Count,
+            ["activePackItems"] = res.ActiveItemsById.Count,
+            ["activePackBuilds"] = res.ActiveBuildsById.Count,
+            ["activePackRules"] = ruleCount,
+            ["liveStatusHits"] = statusHits,
+            ["conflictCount"] = res.CatalogConflicts.Count,
+            ["sharedRuleGroupCount"] = res.SharedRuleGroups.Count,
+            ["errorCount"] = res.Errors.Count
+        };
+    }
+
     // ==================== JSON-RPC 2.0 / MCP Protocol Handler ====================
 
     public string? HandleJsonRpcLine(string rawJson)
@@ -615,7 +668,7 @@ internal sealed class McpEngine
                 ["name"] = ServerName,
                 ["version"] = _appVersion
             },
-            ["instructions"] = "Baldur's Gate 3 Save Companion MCP Server (read-only on game .lsv saves; can read/write the Workbench BD Planner workspace in user_profile.json with automatic undo backup). Always call get_save_overview first to understand the player's current Act, party builds, and progress. Call search_catalog before recommending or assigning item IDs so every item ID is verified against the 563-item database."
+            ["instructions"] = "Baldur's Gate 3 Save Companion MCP Server (read-only on game .lsv saves; can read/write the Workbench BD Planner workspace in user_profile.json with automatic undo backup). Always call get_save_overview first to understand the player's current Act, party builds, active mods, and progress. If mods or Community Packs are present, call get_mod_reference to read verified Mod items, custom rules/status hits, builds, and XP curves instead of guessing. Call search_catalog before recommending or assigning item IDs so every item ID is verified against the 564-item vanilla database and active Community Packs."
         };
     }
 
@@ -649,11 +702,12 @@ internal sealed class McpEngine
                         ["limit"] = new JObject { ["type"] = "integer", ["description"] = "Max saves to return (1-50, default 15)." }
                     }),
                 Tool("get_save_overview",
-                    "Get a compact, AI-ready overview of a BG3 save (defaults to newest save after F5): Act, location, Honour integrity, active party members (level, class splits, base & live stats, feats, elixir, camp buffs, permanent buffs, 12-slot equipped gear), camp reserves, materials/tadpoles, missable gate counts, and camp-night queue summary.",
+                    "Get a compact, AI-ready overview of a BG3 save (defaults to newest save after F5): Act, location, Honour integrity, active mods[] (with UUID & exact version64) and Community Pack coverage summary, active party members (level, class splits, base & live stats, feats, elixir, camp buffs, permanent buffs, optional rawStatuses, 12-slot equipped gear), camp reserves, materials/tadpoles, missable gate counts, and camp-night queue summary.",
                     new JObject
                     {
                         ["saveId"] = new JObject { ["type"] = "string", ["description"] = "Save ID from list_saves or 'latest' (default)." },
                         ["spoilerSafe"] = new JObject { ["type"] = "boolean", ["description"] = "If true, masks future-Act hints beyond current Act." },
+                        ["includeRawStatuses"] = new JObject { ["type"] = "boolean", ["description"] = "If true, include each active party member's rawStatuses list for Mod status verification." },
                         ["forceReparse"] = new JObject { ["type"] = "boolean", ["description"] = "Force fresh parse ignoring disk cache." }
                     }),
                 Tool("get_missable_and_route_plan",
@@ -666,15 +720,16 @@ internal sealed class McpEngine
                         ["onlyCoreGear"] = new JObject { ["type"] = "boolean", ["description"] = "If true (default), list Core BiS missing items; false includes all missing items up to 80." }
                     }),
                 Tool("get_inventory_and_loadout",
-                    "Inspect all owned notable magical equipment across party equipped slots, party bags, Camp Traveller's Chest, and camp companions (grouped by slot), PLUS the current Workbench BD Planner workspace and unique-item conflict report.",
+                    "Inspect all owned notable magical equipment across party equipped slots, party bags, Camp Traveller's Chest, and camp companions (grouped by slot), PLUS optional non-vanilla custom Mod items, the current Workbench BD Planner workspace, and unique-item conflict report.",
                     new JObject
                     {
                         ["saveId"] = new JObject { ["type"] = "string", ["description"] = "Save ID or 'latest'." },
                         ["onlyIdle"] = new JObject { ["type"] = "boolean", ["description"] = "If true, return only unequipped items in bags/camp chest/camp companions." },
-                        ["slot"] = new JObject { ["type"] = "string", ["description"] = "Optional slot filter (e.g. '头盔/饰环', 'Helmet', '护甲/服装', '近战武器', '戒指', '项链')." }
+                        ["slot"] = new JObject { ["type"] = "string", ["description"] = "Optional slot filter (e.g. '头盔/饰环', 'Helmet', '护甲/服装', '近战武器', '戒指', '项链')." },
+                        ["includeModItems"] = new JObject { ["type"] = "boolean", ["description"] = "If true, also return non-vanilla custom Mod items detected in inventory, enriched with active Community Pack metadata." }
                     }),
                 Tool("search_catalog",
-                    "Search the verified 563-item BG3 equipment & 38-vendor database with live owned/world status in the selected save. Use this to verify exact item IDs before calling update_bd_loadout.",
+                    "Search the verified 564-item vanilla BG3 equipment database AND active Community Mod Pack items with live owned/world status in the selected save. Use this to verify exact item IDs before calling update_bd_loadout.",
                     new JObject
                     {
                         ["query"] = new JObject { ["type"] = "string", ["description"] = "Keyword matching ZH/EN item name, effect, source, vendor, or item ID." },
@@ -697,11 +752,23 @@ internal sealed class McpEngine
                         ["spoilerSafe"] = new JObject { ["type"] = "boolean", ["description"] = "Mask future Acts and future companions/thresholds." }
                     }),
                 Tool("get_build_templates",
-                    "Browse or inspect the 24 curated Patch 8 Honour Mode build templates (27-point-buy stats, Lv1-12 leveling plan, combat loop, and 4-stage gear matrix).",
+                    "Browse or inspect the 24 curated Patch 8 Honour Mode build templates plus any active Community Pack builds (27-point-buy stats, Lv1-12 leveling plan, combat loop, and 4-stage gear matrix).",
                     new JObject
                     {
                         ["query"] = new JObject { ["type"] = "string", ["description"] = "Optional search keyword (class, role, build name)." },
                         ["buildId"] = new JObject { ["type"] = "string", ["description"] = "Exact build ID to fetch full Lv1-12 leveling steps and 4-stage gear matrix." }
+                    }),
+                Tool("get_mod_reference",
+                    "Inspect player-installed Community Mod/BD Data Packs (packs/*.json) matched against the save's mods[] by UUID and version64. Returns pack coverage, missing save mods, Mod catalog items, Mod rules with live party rawStatuses verification, community builds, XP curves, shared multi-source rule groups, and vanilla/multi-pack conflicts.",
+                    new JObject
+                    {
+                        ["saveId"] = new JObject { ["type"] = "string", ["description"] = "Save ID or 'latest' (default)." },
+                        ["view"] = new JObject { ["type"] = "string", ["description"] = "View slice: 'summary' (default), 'mods', 'catalog', 'rules', 'builds', 'xp', 'pack', or 'all'." },
+                        ["uuid"] = new JObject { ["type"] = "string", ["description"] = "Optional Mod UUID or packKey filter (required for view='pack')." },
+                        ["query"] = new JObject { ["type"] = "string", ["description"] = "Optional keyword filter across pack items, rules, and builds." },
+                        ["spoilerSafe"] = new JObject { ["type"] = "boolean", ["description"] = "Default true: hides spoiler-marked and future-Act pack entries beyond the save's current Act." },
+                        ["limit"] = new JObject { ["type"] = "integer", ["description"] = "Pagination limit (1-100, default 40)." },
+                        ["offset"] = new JObject { ["type"] = "integer", ["description"] = "Pagination offset (>=0, default 0)." }
                     }),
                 Tool("compare_saves",
                     "Compare two saves (defaults to previous save vs latest save) to see newly completed quests, progressed quests, newly acquired items, and newly unlocked waypoints.",
@@ -790,6 +857,7 @@ internal sealed class McpEngine
                 "search_catalog" => ToolSearchCatalog(args),
                 "get_quests_and_story" => ToolGetQuestsAndStory(args),
                 "get_build_templates" => ToolGetBuildTemplates(args),
+                "get_mod_reference" => ToolGetModReference(args),
                 "compare_saves" => ToolCompareSaves(args),
                 "update_bd_loadout" => ToolUpdateBdLoadout(args),
                 "undo_last_bd_loadout" => ToolUndoLastBdLoadout(),
@@ -836,6 +904,13 @@ internal sealed class McpEngine
                 ["name"] = "Current Workbench BD Planner Workspace",
                 ["description"] = "Active campaign BD planner workspace JSON (stage, 4-hero builds/slots, permanent bonus plan).",
                 ["mimeType"] = "application/json"
+            },
+            new JObject
+            {
+                ["uri"] = "bg3://packs/active",
+                ["name"] = "Active Community Mod & BD Data Packs",
+                ["description"] = "Matched Community Pack coverage, active Mod items/rules/builds/XP curves, and missing save mods.",
+                ["mimeType"] = "application/json"
             })
     };
 
@@ -876,6 +951,19 @@ internal sealed class McpEngine
                 })
             };
         }
+        if (uri == "bg3://packs/active")
+        {
+            var refData = ToolGetModReference(new JObject { ["view"] = "summary", ["spoilerSafe"] = true });
+            return new JObject
+            {
+                ["contents"] = new JArray(new JObject
+                {
+                    ["uri"] = uri,
+                    ["mimeType"] = "application/json",
+                    ["text"] = refData.ToString(Formatting.Indented)
+                })
+            };
+        }
         throw new ArgumentException($"Unknown resource URI: {uri}");
     }
 
@@ -900,6 +988,13 @@ internal sealed class McpEngine
             {
                 ["name"] = "camp_and_respec_audit",
                 ["description"] = "Audit active party stat/feat efficiency, missing camp buffs, and queued long-rest camp scenes."
+            },
+            new JObject
+            {
+                ["name"] = "audit_modded_save",
+                ["description"] = "Audit a modded BG3 save using active Community Packs: verify Mod version coverage, active status/rule hits, custom gear/builds, and missing packs.",
+                ["arguments"] = new JArray(
+                    new JObject { ["name"] = "spoilerSafe", ["description"] = "true (default) to hide future-Act or spoiler-marked Mod entries", ["required"] = false })
             })
     };
 
@@ -912,6 +1007,7 @@ internal sealed class McpEngine
             "plan_route" => $"Call get_save_overview(spoilerSafe={(args["spoilerSafe"]?.Value<string>() == "true" ? "true" : "false")}), get_missable_and_route_plan, and get_quests_and_story. Then give a clear, step-by-step route order before the next point-of-no-return gate, listing exact coordinates for missing Core gear, permanent bonuses, and urgent quests.",
             "optimize_party_builds" => $"Call get_save_overview, get_inventory_and_loadout, and get_build_templates. {(string.IsNullOrWhiteSpace(args["goal"]?.Value<string>()) ? "" : "Player preference: " + args["goal"]!.Value<string>() + ". ")}Verify every item ID via search_catalog, design a zero-conflict 4-hero loadout + next-level stat/feat roadmap, and apply it directly to the Workbench with update_bd_loadout.",
             "camp_and_respec_audit" => "Call get_save_overview and get_quests_and_story. Check whether the party should Long Rest now (queued camp scenes), flag missing Longstrider/Aid/Elixirs, and point out any odd-stat waste or suboptimal feats.",
+            "audit_modded_save" => $"Call get_save_overview(includeRawStatuses=true), get_inventory_and_loadout(includeModItems=true), and get_mod_reference(view='all', spoilerSafe={(args["spoilerSafe"]?.Value<string>() == "false" ? "false" : "true")}). Summarize matched Mod rules/statuses actually active on the party, list owned/missing Mod gear, highlight any version_mismatch or missing Mod packs (without fabricating rules for uncovered mods), and recommend next steps.",
             _ => throw new ArgumentException($"Unknown prompt: {name}")
         };
         return new JObject
@@ -955,11 +1051,13 @@ internal sealed class McpEngine
     private JObject ToolGetSaveOverview(JObject args)
     {
         bool spoilerSafe = args["spoilerSafe"]?.Value<bool>() ?? false;
+        bool includeRawStatuses = args["includeRawStatuses"]?.Value<bool>() ?? false;
         bool force = args["forceReparse"]?.Value<bool>() ?? false;
         var (entry, sv) = ResolveAndLoadSave(args["saveId"]?.Value<string>(), force);
         var profile = LoadUserProfile();
         double curAct = InferCurrentActNum(sv);
         var ownedSet = GetOwnedItemIdSet(sv, profile);
+        var resolvedPacks = ResolvePacks(sv, ownedSet, spoilerSafe);
 
         // Index equipped items from sv["ownedItems"] by ownerGuid and owner name (matches SaveAnalyzer schema)
         var eqByGuid = new Dictionary<string, List<JObject>>(StringComparer.OrdinalIgnoreCase);
@@ -997,8 +1095,14 @@ internal sealed class McpEngine
                     string rawSlot = (eq["equipSlotKey"]?.Value<string>() ?? eq["equipSlot"]?.Value<string>() ?? "other").Trim();
                     string slot = SlotAliases.TryGetValue(rawSlot, out var canon) ? canon : rawSlot;
                     string statsId = eq["stats"]?.Value<string>() ?? "";
-                    var cat = !string.IsNullOrEmpty(statsId) && _catalogById!.TryGetValue(statsId, out var cObj) ? cObj : null;
-                    eqCompact[slot] = new JObject
+                    bool fromPack = false;
+                    JObject? cat = !string.IsNullOrEmpty(statsId) && _catalogById!.TryGetValue(statsId, out var cObj) ? cObj : null;
+                    if (cat == null && !string.IsNullOrEmpty(statsId) && resolvedPacks.ActiveItemsById.TryGetValue(statsId, out var pObj))
+                    {
+                        cat = pObj;
+                        fromPack = true;
+                    }
+                    var eqNode = new JObject
                     {
                         ["id"] = statsId,
                         ["zh"] = cat?["zh"] ?? eq["zh"] ?? statsId,
@@ -1007,9 +1111,12 @@ internal sealed class McpEngine
                         ["slotZh"] = eq["equipSlot"] ?? slot,
                         ["slotEn"] = eq["equipSlotEn"] ?? slot
                     };
+                    if (fromPack) eqNode["fromPack"] = true;
+                    if (eq["isModItem"]?.Value<bool>() == true) eqNode["isModItem"] = true;
+                    eqCompact[slot] = eqNode;
                 }
             }
-            partyArr.Add(new JObject
+            var heroNode = new JObject
             {
                 ["name"] = p["name"] ?? "",
                 ["nameEn"] = p["nameEn"] ?? "",
@@ -1032,7 +1139,10 @@ internal sealed class McpEngine
                 ["permaStatuses"] = p["permaStatuses"] ?? new JArray(),
                 ["permaStatusesEn"] = p["permaStatusesEn"] ?? new JArray(),
                 ["equipped"] = eqCompact
-            });
+            };
+            if (includeRawStatuses)
+                heroNode["rawStatuses"] = p["rawStatuses"] ?? new JArray();
+            partyArr.Add(heroNode);
         }
 
         int coreTotal = 0, coreOwned = 0, actOwned = 0, actTotal = 0;
@@ -1051,6 +1161,18 @@ internal sealed class McpEngine
         int activeQuests = quests.Count(q => (q["status"]?.Value<string>() ?? "") == "active");
         int completedQuests = quests.Count(q => (q["status"]?.Value<string>() ?? "") == "completed");
 
+        var modsOut = new JArray();
+        foreach (JObject m in ((sv["mods"] as JArray) ?? new JArray()).OfType<JObject>())
+        {
+            modsOut.Add(new JObject
+            {
+                ["name"] = m["name"] ?? "",
+                ["folder"] = m["folder"] ?? "",
+                ["uuid"] = m["uuid"] ?? "",
+                ["version64"] = m["version64"] ?? ""
+            });
+        }
+
         return new JObject
         {
             ["saveId"] = entry.SaveId,
@@ -1065,7 +1187,9 @@ internal sealed class McpEngine
             ["disabledSingleSave"] = sv["disabledSingleSave"] ?? false,
             ["difficulty"] = sv["difficulty"] ?? new JArray(),
             ["modded"] = sv["modded"] ?? false,
-            ["modCount"] = ((sv["mods"] as JArray) ?? new JArray()).Count,
+            ["modCount"] = modsOut.Count,
+            ["mods"] = modsOut,
+            ["packsSummary"] = BuildPacksCoverageSummary(resolvedPacks),
             ["waypointsUnlocked"] = ((sv["waypoints"] as JArray) ?? new JArray()).Count,
             ["workspaceKey"] = ComputeStableWorkspaceKey(sv),
             ["party"] = partyArr,
@@ -1221,21 +1345,62 @@ internal sealed class McpEngine
     private JObject ToolGetInventoryAndLoadout(JObject args)
     {
         bool onlyIdle = args["onlyIdle"]?.Value<bool>() ?? false;
+        bool includeModItems = args["includeModItems"]?.Value<bool>() ?? false;
         string slotFilter = (args["slot"]?.Value<string>() ?? "").Trim();
         var (entry, sv) = ResolveAndLoadSave(args["saveId"]?.Value<string>());
         var profile = LoadUserProfile();
         string wsKey = ComputeStableWorkspaceKey(sv);
+        var resolvedPacks = ResolvePacks(sv, GetOwnedItemIdSet(sv, profile), false);
 
         var ownedBySlot = new JObject();
+        var modItemsOut = new JArray();
         int totalOwnedNotable = 0;
         var seenKey = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var seenModKey = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (JObject it in ((sv["ownedItems"] as JArray) ?? new JArray()).OfType<JObject>())
         {
             string stats = it["stats"]?.Value<string>() ?? "";
             if (string.IsNullOrEmpty(stats)) continue;
-            if (!_catalogById!.TryGetValue(stats, out var cat)) continue;
             bool isEquipped = it["equipped"]?.Value<bool>() == true;
             if (onlyIdle && isEquipped) continue;
+
+            bool fromPack = false;
+            JObject? cat = _catalogById!.TryGetValue(stats, out var vCat) ? vCat : null;
+            if (cat == null && resolvedPacks.ActiveItemsById.TryGetValue(stats, out var pCat))
+            {
+                cat = pCat;
+                fromPack = true;
+            }
+
+            string owner = it["owner"]?.Value<string>() ?? it["container"]?.Value<string>() ?? "";
+
+            if (includeModItems && (it["isModItem"]?.Value<bool>() == true || fromPack))
+            {
+                string mKey = $"{stats}|{owner}|{isEquipped}";
+                if (seenModKey.Add(mKey))
+                {
+                    var mEntry = new JObject
+                    {
+                        ["id"] = stats,
+                        ["zh"] = cat?["zh"] ?? it["zh"] ?? stats,
+                        ["en"] = cat?["en"] ?? it["en"] ?? "",
+                        ["rarity"] = cat?["rarity"] ?? it["rarity"] ?? "Common",
+                        ["owner"] = owner,
+                        ["equipped"] = isEquipped,
+                        ["equipSlot"] = it["equipSlot"] ?? "",
+                        ["fromPack"] = fromPack
+                    };
+                    if (fromPack && cat != null)
+                    {
+                        mEntry["packName"] = cat["_packName"] ?? "";
+                        mEntry["slot"] = cat["slot"] ?? "";
+                        mEntry["effect"] = Truncate(cat["effect"]?.Value<string>(), 160);
+                    }
+                    modItemsOut.Add(mEntry);
+                }
+            }
+
+            if (cat == null) continue;
 
             string slotZh = cat["slot"]?.Value<string>() ?? "其他";
             if (!string.IsNullOrEmpty(slotFilter) &&
@@ -1245,7 +1410,6 @@ internal sealed class McpEngine
                 continue;
             }
 
-            string owner = it["owner"]?.Value<string>() ?? it["container"]?.Value<string>() ?? "";
             string dedup = $"{stats}|{owner}|{isEquipped}";
             if (!seenKey.Add(dedup)) continue;
 
@@ -1254,7 +1418,7 @@ internal sealed class McpEngine
                 bucket = new JArray();
                 ownedBySlot[slotZh] = bucket;
             }
-            bucket.Add(new JObject
+            var itemEntry = new JObject
             {
                 ["id"] = stats,
                 ["zh"] = cat["zh"] ?? "",
@@ -1264,7 +1428,13 @@ internal sealed class McpEngine
                 ["owner"] = owner,
                 ["equipped"] = isEquipped,
                 ["effect"] = Truncate(cat["effect"]?.Value<string>(), 120)
-            });
+            };
+            if (fromPack)
+            {
+                itemEntry["fromPack"] = true;
+                itemEntry["packName"] = cat["_packName"] ?? "";
+            }
+            bucket.Add(itemEntry);
             totalOwnedNotable++;
         }
 
@@ -1273,9 +1443,9 @@ internal sealed class McpEngine
         JArray currentParty = (activeWs?["party"] as JArray) ?? (profile["loadoutParty"] as JArray) ?? new JArray();
         string currentStage = activeWs?["stage"]?.Value<string>() ?? profile["loadoutStage"]?.Value<string>() ?? InferStageFromAct(InferCurrentActNum(sv));
         JObject currentPerma = (activeWs?["permaPlan"] as JObject) ?? (profile["permaPlan"] as JObject) ?? new JObject();
-        var conflicts = DetectUniqueConflicts(currentParty);
+        var conflicts = DetectUniqueConflicts(currentParty, resolvedPacks.ActiveItemsById);
 
-        return new JObject
+        var resp = new JObject
         {
             ["saveId"] = entry.SaveId,
             ["workspaceKey"] = wsKey,
@@ -1289,6 +1459,12 @@ internal sealed class McpEngine
                 ["uniqueConflicts"] = conflicts
             }
         };
+        if (includeModItems)
+        {
+            resp["modItemsCount"] = modItemsOut.Count;
+            resp["modItems"] = modItemsOut;
+        }
+        return resp;
     }
 
     private JObject ToolSearchCatalog(JObject args)
@@ -1303,52 +1479,57 @@ internal sealed class McpEngine
         bool spoilerSafe = args["spoilerSafe"]?.Value<bool>() ?? false;
         int limit = Math.Clamp(args["limit"]?.Value<int>() ?? 25, 1, 60);
 
+        JObject? loadedSv = null;
         HashSet<string>? ownedSet = null;
         HashSet<string>? worldSet = null;
         double curAct = 99;
         try
         {
             var (_, sv) = ResolveAndLoadSave(args["saveId"]?.Value<string>());
+            loadedSv = sv;
             ownedSet = GetOwnedItemIdSet(sv, LoadUserProfile());
             worldSet = GetWorldItemIdSet(sv);
             curAct = InferCurrentActNum(sv);
         }
         catch { }
 
+        var resolvedPacks = ResolvePacks(loadedSv, ownedSet, spoilerSafe);
         double targetAct = act.Equals("ALL", StringComparison.OrdinalIgnoreCase) ? -1 : ActStringToNum(act);
         var results = new JArray();
-        foreach (JObject it in _catalog!.OfType<JObject>())
+
+        void TryAddCatalogItem(JObject it, bool fromPack)
         {
+            if (results.Count >= limit) return;
             string id = it["id"]?.Value<string>() ?? "";
             double itAct = ActStringToNum(it["act"]?.Value<string>());
-            if (spoilerSafe && itAct > curAct) continue;
+            if (spoilerSafe && itAct > curAct) return;
             if (targetAct >= 0)
             {
                 bool mainMatch = Math.Abs(itAct - targetAct) < 0.01;
                 bool altMatch = ((it["alsoIn"] as JArray) ?? new JArray()).Any(a => Math.Abs(ActStringToNum(a["act"]?.Value<string>()) - targetAct) < 0.01);
-                if (!mainMatch && !altMatch) continue;
+                if (!mainMatch && !altMatch) return;
             }
-            if (coreOnly && it["isCore"]?.Value<bool>() != true) continue;
+            if (coreOnly && it["isCore"]?.Value<bool>() != true) return;
 
             string slotZh = it["slot"]?.Value<string>() ?? "";
             if (!string.IsNullOrEmpty(slot) && !slotZh.Contains(slot, StringComparison.OrdinalIgnoreCase) && !SlotMatchesEn(slotZh, slot))
-                continue;
+                return;
 
             var vendors = ((it["vendors"] as JArray) ?? new JArray()).Select(v => v["vendor"]?.Value<string>() ?? "").Where(s => !string.IsNullOrEmpty(s)).Distinct().ToList();
             if (!string.IsNullOrEmpty(vendor) && !vendors.Any(v => v.Contains(vendor, StringComparison.OrdinalIgnoreCase)))
-                continue;
+                return;
 
             bool isOwned = ownedSet?.Contains(id) ?? false;
-            if (ownedStatus == "OWNED" && !isOwned) continue;
-            if (ownedStatus == "MISSING" && isOwned) continue;
+            if (ownedStatus == "OWNED" && !isOwned) return;
+            if (ownedStatus == "MISSING" && isOwned) return;
 
             if (!string.IsNullOrEmpty(q))
             {
-                string hay = $"{id} {it["zh"]} {it["en"]} {it["aka"]} {it["effect"]} {it["source"]} {string.Join(" ", vendors)} {string.Join(" ", ((it["tags"] as JArray) ?? new JArray()).Select(t => t.Value<string>()))}";
-                if (!hay.Contains(q, StringComparison.OrdinalIgnoreCase)) continue;
+                string hay = $"{id} {it["zh"]} {it["en"]} {it["aka"]} {it["effect"]} {it["source"]} {it["_packName"]} {string.Join(" ", vendors)} {string.Join(" ", ((it["tags"] as JArray) ?? new JArray()).Select(t => t.Value<string>()))}";
+                if (!hay.Contains(q, StringComparison.OrdinalIgnoreCase)) return;
             }
 
-            results.Add(new JObject
+            var row = new JObject
             {
                 ["id"] = id,
                 ["zh"] = it["zh"] ?? "",
@@ -1366,7 +1547,24 @@ internal sealed class McpEngine
                 ["tags"] = it["tags"] ?? new JArray(),
                 ["owned"] = isOwned,
                 ["inWorld"] = worldSet?.Contains(id) ?? false
-            });
+            };
+            if (fromPack)
+            {
+                row["fromPack"] = true;
+                row["packKey"] = it["_packKey"] ?? "";
+                row["packName"] = it["_packName"] ?? "";
+            }
+            results.Add(row);
+        }
+
+        foreach (JObject it in _catalog!.OfType<JObject>())
+        {
+            TryAddCatalogItem(it, false);
+            if (results.Count >= limit) break;
+        }
+        foreach (JObject pit in resolvedPacks.ActiveItemsById.Values)
+        {
+            TryAddCatalogItem(pit, true);
             if (results.Count >= limit) break;
         }
 
@@ -1541,22 +1739,32 @@ internal sealed class McpEngine
         string buildId = (args["buildId"]?.Value<string>() ?? "").Trim();
         string query = (args["query"]?.Value<string>() ?? "").Trim();
 
+        JObject? loadedSv = null;
+        try { (_, loadedSv) = ResolveAndLoadSave(args["saveId"]?.Value<string>()); } catch { }
+        var resolvedPacks = ResolvePacks(loadedSv, null, false);
+
         if (!string.IsNullOrEmpty(buildId))
         {
-            if (!_buildsById!.TryGetValue(buildId, out var b))
-                throw new ArgumentException($"Build template '{buildId}' not found. Call get_build_templates without buildId to list all 24 build IDs.");
-            return new JObject { ["build"] = b };
+            if (_buildsById!.TryGetValue(buildId, out var b))
+                return new JObject { ["build"] = b };
+            if (resolvedPacks.ActiveBuildsById.TryGetValue(buildId, out var pb))
+            {
+                var clone = (JObject)pb.DeepClone();
+                clone["fromPack"] = true;
+                return new JObject { ["build"] = clone };
+            }
+            throw new ArgumentException($"Build template '{buildId}' not found. Call get_build_templates without buildId to list all available build IDs.");
         }
 
         var list = new JArray();
-        foreach (JObject b in ((_buildsDb!["builds"] as JArray) ?? new JArray()).OfType<JObject>())
+        void AddBuildRow(JObject b, bool fromPack)
         {
             if (!string.IsNullOrEmpty(query))
             {
-                string hay = $"{b["id"]} {b["name"]} {b["role"]} {b["category"]} {string.Join(" ", ((b["classHints"] as JArray) ?? new JArray()).Select(x => x.Value<string>()))}";
-                if (!hay.Contains(query, StringComparison.OrdinalIgnoreCase)) continue;
+                string hay = $"{b["id"]} {b["name"]} {b["role"]} {b["category"]} {b["_packName"]} {string.Join(" ", ((b["classHints"] as JArray) ?? new JArray()).Select(x => x.Value<string>()))}";
+                if (!hay.Contains(query, StringComparison.OrdinalIgnoreCase)) return;
             }
-            list.Add(new JObject
+            var row = new JObject
             {
                 ["id"] = b["id"] ?? "",
                 ["tier"] = b["tier"] ?? "",
@@ -1566,13 +1774,179 @@ internal sealed class McpEngine
                 ["feats"] = b["feats"] ?? "",
                 ["elixir"] = b["elixir"] ?? "",
                 ["classHints"] = b["classHints"] ?? new JArray()
-            });
+            };
+            if (fromPack)
+            {
+                row["fromPack"] = true;
+                row["packKey"] = b["_packKey"] ?? "";
+                row["packName"] = b["_packName"] ?? "";
+            }
+            list.Add(row);
         }
+
+        foreach (JObject b in ((_buildsDb!["builds"] as JArray) ?? new JArray()).OfType<JObject>())
+            AddBuildRow(b, false);
+        foreach (JObject pb in resolvedPacks.ActiveBuildsById.Values)
+            AddBuildRow(pb, true);
+
         return new JObject
         {
             ["count"] = list.Count,
             ["builds"] = list
         };
+    }
+
+    private JObject ToolGetModReference(JObject args)
+    {
+        EnsureStaticDataLoaded();
+        string view = (args["view"]?.Value<string>() ?? "summary").Trim().ToLowerInvariant();
+        string uuidFilter = (args["uuid"]?.Value<string>() ?? "").Trim().ToLowerInvariant();
+        string query = (args["query"]?.Value<string>() ?? "").Trim();
+        bool spoilerSafe = args["spoilerSafe"]?.Value<bool>() ?? true;
+        int limit = Math.Clamp(args["limit"]?.Value<int>() ?? 40, 1, 100);
+        int offset = Math.Max(0, args["offset"]?.Value<int>() ?? 0);
+
+        JObject? sv = null;
+        string resolvedSaveId = "";
+        HashSet<string>? ownedSet = null;
+        try
+        {
+            var (entry, parsed) = ResolveAndLoadSave(args["saveId"]?.Value<string>());
+            sv = parsed;
+            resolvedSaveId = entry.SaveId;
+            ownedSet = GetOwnedItemIdSet(parsed, LoadUserProfile());
+        }
+        catch
+        {
+            if (!string.IsNullOrWhiteSpace(args["saveId"]?.Value<string>()))
+                throw;
+        }
+
+        var res = ResolvePacks(sv, ownedSet, spoilerSafe);
+        var filteredViews = res.PackViews
+            .Where(pv => string.IsNullOrEmpty(uuidFilter) ||
+                         pv.Pack.PackKey.Equals(uuidFilter, StringComparison.OrdinalIgnoreCase) ||
+                         ((pv.Pack.Data["mod"]?["uuid"]?.Value<string>() ?? "").Trim().Equals(uuidFilter, StringComparison.OrdinalIgnoreCase)))
+            .ToList();
+
+        var packsSummaryArr = new JArray();
+        foreach (var pv in filteredViews)
+        {
+            var mod = (JObject)pv.Pack.Data["mod"]!;
+            packsSummaryArr.Add(new JObject
+            {
+                ["packKey"] = pv.Pack.PackKey,
+                ["uuid"] = mod["uuid"] ?? "",
+                ["name"] = mod["name"] ?? "",
+                ["version"] = mod["version"] ?? "",
+                ["version64"] = pv.PackVersion64,
+                ["saveModName"] = pv.SaveModName,
+                ["saveVersion64"] = pv.SaveVersion64,
+                ["revision"] = pv.Pack.Data["revision"] ?? 1,
+                ["author"] = mod["author"] ?? "",
+                ["source"] = mod["source"] ?? "",
+                ["isStandalone"] = pv.Pack.IsStandalone,
+                ["disabled"] = pv.Pack.Disabled,
+                ["matchStatus"] = pv.MatchStatus,
+                ["active"] = pv.Active,
+                ["itemCount"] = pv.VisibleItems.Count,
+                ["ruleCount"] = pv.VisibleRules.Count,
+                ["buildCount"] = pv.VisibleBuilds.Count,
+                ["hasXpCurve"] = pv.Xp != null,
+                ["matchedStatuses"] = new JArray(pv.MatchedStatuses.OrderBy(x => x)),
+                ["matchedHeroes"] = new JArray(pv.MatchedHeroes.OrderBy(x => x))
+            });
+        }
+
+        var outObj = new JObject
+        {
+            ["saveId"] = resolvedSaveId,
+            ["view"] = view,
+            ["spoilerSafe"] = spoilerSafe,
+            ["coverage"] = BuildPacksCoverageSummary(res),
+            ["packs"] = packsSummaryArr,
+            ["missingMods"] = new JArray(res.MissingMods),
+            ["conflicts"] = new JArray(res.CatalogConflicts),
+            ["sharedRuleGroups"] = new JArray(res.SharedRuleGroups),
+            ["errors"] = new JArray(res.Errors)
+        };
+
+        bool MatchQuery(JObject obj)
+        {
+            if (string.IsNullOrEmpty(query)) return true;
+            string hay = $"{obj["id"]} {obj["zh"]} {obj["en"]} {obj["name"]} {obj["effect"]} {obj["source"]} {obj["className"]} {obj["_packName"]}";
+            return hay.Contains(query, StringComparison.OrdinalIgnoreCase);
+        }
+
+        if (view is "mods" or "all")
+        {
+            var saveMods = new JArray();
+            foreach (JObject m in ((sv?["mods"] as JArray) ?? new JArray()).OfType<JObject>())
+            {
+                saveMods.Add(new JObject
+                {
+                    ["name"] = m["name"] ?? "",
+                    ["folder"] = m["folder"] ?? "",
+                    ["uuid"] = m["uuid"] ?? "",
+                    ["version64"] = m["version64"] ?? ""
+                });
+            }
+            outObj["saveMods"] = saveMods;
+        }
+
+        if (view is "catalog" or "pack" or "all")
+        {
+            var allItems = filteredViews
+                .Where(pv => pv.Active || view == "pack")
+                .SelectMany(pv => pv.VisibleItems)
+                .Where(MatchQuery)
+                .ToList();
+            outObj["itemsTotal"] = allItems.Count;
+            outObj["items"] = new JArray(allItems.Skip(offset).Take(limit));
+        }
+
+        if (view is "rules" or "pack" or "all")
+        {
+            var allRules = filteredViews
+                .Where(pv => pv.Active || view == "pack")
+                .SelectMany(pv => pv.VisibleRules)
+                .Where(MatchQuery)
+                .ToList();
+            outObj["rulesTotal"] = allRules.Count;
+            outObj["rules"] = new JArray(allRules.Skip(offset).Take(limit));
+        }
+
+        if (view is "builds" or "pack" or "all")
+        {
+            var allBuilds = filteredViews
+                .Where(pv => pv.Active || view == "pack")
+                .SelectMany(pv => pv.VisibleBuilds)
+                .Where(MatchQuery)
+                .ToList();
+            outObj["buildsTotal"] = allBuilds.Count;
+            outObj["builds"] = new JArray(allBuilds.Skip(offset).Take(limit));
+        }
+
+        if (view is "xp" or "pack" or "all")
+        {
+            var xpArr = new JArray();
+            foreach (var pv in filteredViews.Where(pv => (pv.Active || view == "pack") && pv.Xp != null))
+            {
+                var xObj = (JObject)pv.Xp!.DeepClone();
+                xObj["packKey"] = pv.Pack.PackKey;
+                xObj["packName"] = pv.Pack.Data["mod"]?["name"] ?? pv.Pack.PackKey;
+                xObj["matchStatus"] = pv.MatchStatus;
+                xpArr.Add(xObj);
+            }
+            outObj["xpCurves"] = xpArr;
+        }
+
+        if (view is "catalog" or "rules" or "builds" or "pack" or "all")
+        {
+            outObj["pagination"] = new JObject { ["offset"] = offset, ["limit"] = limit };
+        }
+
+        return outObj;
     }
 
     private JObject ToolCompareSaves(JObject args)
@@ -1746,6 +2120,7 @@ internal sealed class McpEngine
             party.Add(card);
         }
 
+        var resolvedPacks = ResolvePacks(sv, null, false);
         bool replaceMissing = args["replaceMissingSlots"]?.Value<bool>() ?? false;
         var invalidItems = new List<string>();
         var invalidBuilds = new List<string>();
@@ -1765,18 +2140,24 @@ internal sealed class McpEngine
                 if (mp["buildId"] != null)
                 {
                     string bid = (mp["buildId"]!.Value<string>() ?? "").Trim();
-                    if (!string.IsNullOrEmpty(bid) && bid != "__custom__" && !_buildsById!.ContainsKey(bid))
+                    JObject? matchedBuild = null;
+                    if (!string.IsNullOrEmpty(bid) && bid != "__custom__")
                     {
-                        invalidBuilds.Add(bid);
-                        continue;
+                        if (!_buildsById!.TryGetValue(bid, out matchedBuild))
+                            resolvedPacks.ActiveBuildsById.TryGetValue(bid, out matchedBuild);
+                        if (matchedBuild == null)
+                        {
+                            invalidBuilds.Add(bid);
+                            continue;
+                        }
                     }
                     card["buildId"] = bid;
-                    if (!string.IsNullOrEmpty(bid) && bid != "__custom__" && _buildsById!.TryGetValue(bid, out var bObj))
+                    if (matchedBuild != null)
                     {
-                        if (mp["role"] == null) card["role"] = bObj["role"]?.Value<string>() ?? card["role"] ?? "";
+                        if (mp["role"] == null) card["role"] = matchedBuild["role"]?.Value<string>() ?? card["role"] ?? "";
                         if (mp["autoFillFromBuild"]?.Value<bool>() == true && mp["slots"] == null && mp["stageSlots"] == null)
                         {
-                            var filled = ExtractPresetStageSlots(bObj, stage);
+                            var filled = ExtractPresetStageSlots(matchedBuild, stage);
                             card["slots"] = filled;
                             ((JObject)card["stageSlots"]!)[stage] = filled.DeepClone();
                             ((JObject)card["customStages"]!)[stage] = false;
@@ -1820,7 +2201,7 @@ internal sealed class McpEngine
                     foreach (var stProp in stageSlotsIn.Properties())
                     {
                         if (!LoadoutStages.Contains(stProp.Name, StringComparer.Ordinal) || stProp.Value is not JObject sMapIn) continue;
-                        var normalized = ValidateAndNormalizeSlots(sMapIn, invalidItems);
+                        var normalized = ValidateAndNormalizeSlots(sMapIn, invalidItems, resolvedPacks.ActiveItemsById);
                         cardStageSlots[stProp.Name] = normalized;
                         cardCustomStages[stProp.Name] = true;
                         if (stProp.Name == stage) card["slots"] = normalized.DeepClone();
@@ -1829,7 +2210,7 @@ internal sealed class McpEngine
 
                 if (mp["slots"] is JObject slotsIn)
                 {
-                    var normalized = ValidateAndNormalizeSlots(slotsIn, invalidItems);
+                    var normalized = ValidateAndNormalizeSlots(slotsIn, invalidItems, resolvedPacks.ActiveItemsById);
                     JObject targetSlots = replaceMissing ? new JObject() : (((card["slots"] as JObject)?.DeepClone() as JObject) ?? new JObject());
                     foreach (var sp in normalized.Properties())
                     {
@@ -1850,7 +2231,7 @@ internal sealed class McpEngine
         {
             throw new ArgumentException(
                 (invalidBuilds.Count > 0 ? $"无效的 buildId: {string.Join(", ", invalidBuilds)}（请调用 get_build_templates 查询有效 ID）。" : "") +
-                (invalidItems.Count > 0 ? $"无效的装备 itemId: {string.Join(", ", invalidItems)}（请先调用 search_catalog 确认 563 件图鉴或 extraGear 内的准确 ID）。" : ""));
+                (invalidItems.Count > 0 ? $"无效的装备 itemId: {string.Join(", ", invalidItems)}（请先调用 search_catalog 确认 564 件图鉴、extraGear 或已启用社区资料包内的准确 ID）。" : ""));
         }
 
         // Permanent bonus plan update
@@ -1954,7 +2335,7 @@ internal sealed class McpEngine
 
         WriteUtf8Atomic(Path.Combine(_dataDir, "user_profile.json"), profile.ToString(Formatting.None));
 
-        var conflicts = DetectUniqueConflicts(finalPartyArr);
+        var conflicts = DetectUniqueConflicts(finalPartyArr, resolvedPacks.ActiveItemsById);
         return new JObject
         {
             ["ok"] = true,
@@ -2108,9 +2489,98 @@ internal sealed class McpEngine
             sb.AppendLine(isEn ? "## Active Quests" : "## 当前进行中任务");
             foreach (var q in activeQs)
                 sb.AppendLine($"- {q["title"]}{(string.IsNullOrWhiteSpace(q["nextHint"]?.Value<string>()) ? "" : " — " + q["nextHint"])}");
+            sb.AppendLine();
+        }
+
+        var modsArr = (ov["mods"] as JArray) ?? new JArray();
+        var packSum = ov["packsSummary"] as JObject;
+        int activePacks = packSum?["activePacks"]?.Value<int>() ?? 0;
+        if (modsArr.Count > 0 || activePacks > 0)
+        {
+            var modRef = ToolGetModReference(new JObject { ["saveId"] = saveId ?? "latest", ["view"] = "summary", ["spoilerSafe"] = spoilerSafe });
+            sb.AppendLine(isEn ? "## Active Mods & Community Packs" : "## 已启用 Mod 与社区资料包");
+            sb.AppendLine(isEn
+                ? $"- Save Mods: {modsArr.Count} | Active Packs: {activePacks} (Items: {packSum?["activePackItems"]}, Rules: {packSum?["activePackRules"]}, Builds: {packSum?["activePackBuilds"]}, Live Status Hits: {packSum?["liveStatusHits"]})"
+                : $"- 存档 Mod：{modsArr.Count} 个 | 生效资料包：{activePacks} 个（装备 {packSum?["activePackItems"]}、规则 {packSum?["activePackRules"]}、流派 {packSum?["activePackBuilds"]}、角色状态实测命中 {packSum?["liveStatusHits"]}）");
+            foreach (JObject pk in ((modRef["packs"] as JArray) ?? new JArray()).OfType<JObject>().Where(x => x["active"]?.Value<bool>() == true).Take(10))
+            {
+                sb.AppendLine($"- [Pack:{pk["matchStatus"]}] {pk["name"]} (items:{pk["itemCount"]}, rules:{pk["ruleCount"]}, builds:{pk["buildCount"]})");
+            }
+            var missMods = ((modRef["missingMods"] as JArray) ?? new JArray()).OfType<JObject>().Take(12).ToList();
+            if (missMods.Count > 0)
+            {
+                string listTxt = string.Join(", ", missMods.Select(m => $"{m["name"]}({m["uuid"]})"));
+                sb.AppendLine(isEn ? $"- Mods without packs: {listTxt}" : $"- 暂无资料包的 Mod：{listTxt}");
+            }
         }
         return sb.ToString();
     }
+
+    // ==================== Public Ecosystem API (CLI dump & Local HTTP v1) ====================
+
+    public JObject BuildPublicSavesList(int limit = 50)
+    {
+        var baseObj = ToolListSaves(new JObject { ["limit"] = Math.Clamp(limit, 1, 50) });
+        baseObj["apiVersion"] = 1;
+        baseObj["schemaVersion"] = 31;
+        baseObj["appVersion"] = _appVersion;
+        return baseObj;
+    }
+
+    public JObject BuildPublicDump(string? saveId, bool includeRawStatuses, bool includeModItems, bool spoilerSafe, bool forceReparse = false)
+    {
+        string sid = string.IsNullOrWhiteSpace(saveId) ? "latest" : saveId.Trim();
+        var overview = ToolGetSaveOverview(new JObject
+        {
+            ["saveId"] = sid,
+            ["spoilerSafe"] = spoilerSafe,
+            ["includeRawStatuses"] = includeRawStatuses,
+            ["forceReparse"] = forceReparse
+        });
+        var inventory = ToolGetInventoryAndLoadout(new JObject
+        {
+            ["saveId"] = sid,
+            ["onlyIdle"] = false,
+            ["includeModItems"] = includeModItems
+        });
+        var missables = ToolGetMissableAndRoutePlan(new JObject
+        {
+            ["saveId"] = sid,
+            ["act"] = "CURRENT",
+            ["spoilerSafe"] = spoilerSafe,
+            ["onlyCoreGear"] = true
+        });
+        var questsAndStory = ToolGetQuestsAndStory(new JObject
+        {
+            ["saveId"] = sid,
+            ["status"] = "active",
+            ["spoilerSafe"] = spoilerSafe
+        });
+        var packs = ToolGetModReference(new JObject
+        {
+            ["saveId"] = sid,
+            ["view"] = "all",
+            ["spoilerSafe"] = spoilerSafe,
+            ["limit"] = 100
+        });
+        return new JObject
+        {
+            ["apiVersion"] = 1,
+            ["schemaVersion"] = 31,
+            ["appVersion"] = _appVersion,
+            ["exportedAt"] = DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture),
+            ["spoilerSafe"] = spoilerSafe,
+            ["save"] = overview,
+            ["inventory"] = inventory,
+            ["missables"] = missables,
+            ["questsAndStory"] = questsAndStory,
+            ["packs"] = packs
+        };
+    }
+
+    public JObject GetPacksLibraryJson() => _packEngine.GetLibraryApiResponse();
+
+    public JObject MutatePacksLibraryJson(JObject req) => _packEngine.HandleMutationRequest(req);
 
     // ==================== Helper Methods ====================
 
@@ -2179,7 +2649,7 @@ internal sealed class McpEngine
         while (arr.Count > len) arr.RemoveAt(arr.Count - 1);
     }
 
-    private JObject ValidateAndNormalizeSlots(JObject slotsIn, List<string> invalidItems)
+    private JObject ValidateAndNormalizeSlots(JObject slotsIn, List<string> invalidItems, Dictionary<string, JObject>? activePackItems = null)
     {
         var outSlots = new JObject();
         foreach (var prop in slotsIn.Properties())
@@ -2198,6 +2668,10 @@ internal sealed class McpEngine
             else if (_extraGearById!.TryGetValue(val, out var eg))
             {
                 outSlots[canonSlot] = eg["id"]!.Value<string>()!;
+            }
+            else if (activePackItems != null && activePackItems.TryGetValue(val, out var pit))
+            {
+                outSlots[canonSlot] = pit["id"]!.Value<string>()!;
             }
             else
             {
@@ -2222,7 +2696,7 @@ internal sealed class McpEngine
         return outSlots;
     }
 
-    private JArray DetectUniqueConflicts(JArray party)
+    private JArray DetectUniqueConflicts(JArray party, Dictionary<string, JObject>? activePackItems = null)
     {
         var holders = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
         for (int i = 0; i < party.Count; i++)
@@ -2235,6 +2709,8 @@ internal sealed class McpEngine
                 if (string.IsNullOrEmpty(id)) continue;
                 if (_extraGearById != null && _extraGearById.TryGetValue(id, out var eg) && eg["isNonUnique"]?.Value<bool>() == true)
                     continue;
+                if (activePackItems != null && activePackItems.TryGetValue(id, out var pit) && pit["isNonUnique"]?.Value<bool>() == true)
+                    continue;
                 if (!holders.TryGetValue(id, out var list)) { list = new List<string>(); holders[id] = list; }
                 list.Add(mName);
             }
@@ -2243,7 +2719,9 @@ internal sealed class McpEngine
         foreach (var (id, list) in holders)
         {
             if (list.Count < 2) continue;
-            var cat = _catalogById != null && _catalogById.TryGetValue(id, out var co) ? co : null;
+            var cat = (_catalogById != null && _catalogById.TryGetValue(id, out var co))
+                ? co
+                : (activePackItems != null && activePackItems.TryGetValue(id, out var po) ? po : null);
             conflicts.Add(new JObject
             {
                 ["id"] = id,

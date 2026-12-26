@@ -368,7 +368,7 @@ try {
         $rTools = Invoke-HttpRaw -Url "$baseUrl/mcp" -Method "POST" -Body '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
         Assert-True ($rTools.StatusCode -eq 200) "POST /mcp tools/list returned $($rTools.StatusCode)"
         $toolsObj = ($rTools.Text | ConvertFrom-Json).result.tools
-        Assert-True ($toolsObj.Count -eq 10) "Expected 10 MCP tools, got $($toolsObj.Count)"
+        Assert-True ($toolsObj.Count -eq 11) "Expected 11 MCP tools, got $($toolsObj.Count)"
 
         # UTF-8 Chinese query over HTTP -> PowerShell -> dotnet stdin/stdout
         $rSearch = Invoke-HttpRaw -Url "$baseUrl/mcp" -Method "POST" -Body '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"search_catalog","arguments":{"query":"泰坦弦弓","limit":3}}}'
@@ -410,6 +410,64 @@ try {
         $rWatchAfterUndo = Invoke-HttpRaw -Url "$baseUrl/api/watch"
         $wUndo = $rWatchAfterUndo.Text | ConvertFrom-Json
         Assert-True ($wUndo.profileUpdatedBy -eq "ai_mcp_undo" -and $wUndo.hasAiUndo -eq $false) "/api/watch after undo mismatch"
+    }
+
+    Invoke-TestCase "HTTP /api/v1/* & Community Packs CRUD enforce origin checks, revision backup, and zero local path leaks" {
+        $rInfo = Invoke-HttpRaw -Url "$baseUrl/api/v1/info"
+        Assert-True ($rInfo.StatusCode -eq 200) "GET /api/v1/info returned $($rInfo.StatusCode)"
+        $infoObj = $rInfo.Text | ConvertFrom-Json
+        Assert-True ($infoObj.apiVersion -eq 1 -and $infoObj.schemaVersion -eq 31 -and $infoObj.capabilities.mcpTools -eq 11) "Invalid /api/v1/info payload"
+
+        $rEvilV1 = Invoke-HttpRaw -Url "$baseUrl/api/v1/packs" -Headers @{ "Origin" = "https://evil.example" }
+        Assert-True ($rEvilV1.StatusCode -eq 403) "Foreign Origin GET /api/v1/packs expected 403, got $($rEvilV1.StatusCode)"
+
+        $sampleJson = [System.IO.File]::ReadAllText((Join-Path $RootDir "docs\examples\sample_mod_pack.json"), $Utf8NoBom)
+        $putBody1 = '{"action":"put","replace":false,"pack":' + $sampleJson + '}'
+        $rPut1 = Invoke-HttpRaw -Url "$baseUrl/api/v1/packs" -Method "POST" -Body $putBody1
+        Assert-True ($rPut1.StatusCode -eq 200) "Initial POST /api/v1/packs put failed: $($rPut1.StatusCode) $($rPut1.Text)"
+
+        # Duplicate put without replace -> 409 Conflict
+        $rPutDup = Invoke-HttpRaw -Url "$baseUrl/api/v1/packs" -Method "POST" -Body $putBody1
+        Assert-True ($rPutDup.StatusCode -eq 409) "Duplicate put without replace expected 409, got $($rPutDup.StatusCode)"
+
+        # Upgrade with revision=2 & replace=true -> 200 + revision backup created
+        $sampleRev2 = $sampleJson -replace '"revision"\s*:\s*1', '"revision": 2'
+        $putBody2 = '{"action":"put","replace":true,"pack":' + $sampleRev2 + '}'
+        $rPut2 = Invoke-HttpRaw -Url "$baseUrl/api/v1/packs" -Method "POST" -Body $putBody2
+        Assert-True ($rPut2.StatusCode -eq 200) "Upgrade put revision 2 failed: $($rPut2.StatusCode) $($rPut2.Text)"
+        Assert-True (Test-Path -LiteralPath (Join-Path $runtimeDir "packs\_revisions\community_demo-astral-armory_r1.json")) "Expected r1 backup in packs/_revisions"
+
+        # Disable / Enable / Watch packsRev
+        $rDis = Invoke-HttpRaw -Url "$baseUrl/api/v1/packs" -Method "POST" -Body '{"action":"disable","packKey":"community_demo-astral-armory"}'
+        Assert-True ($rDis.StatusCode -eq 200) "Disable pack failed"
+        $rList = Invoke-HttpRaw -Url "$baseUrl/api/v1/packs"
+        Assert-True ($rList.StatusCode -eq 200) "GET /api/v1/packs failed"
+        $listObj = $rList.Text | ConvertFrom-Json
+        Assert-True ($listObj.packs.Count -eq 1 -and $listObj.packs[0].disabled -eq $true) "Pack should appear disabled"
+
+        $rEn = Invoke-HttpRaw -Url "$baseUrl/api/v1/packs" -Method "POST" -Body '{"action":"enable","packKey":"community_demo-astral-armory"}'
+        Assert-True ($rEn.StatusCode -eq 200) "Enable pack failed"
+        $wAfterPack = (Invoke-HttpRaw -Url "$baseUrl/api/watch").Text | ConvertFrom-Json
+        Assert-True ($wAfterPack.packsRev.Length -gt 0) "/api/watch missing packsRev"
+
+        if ($hasFixture) {
+            $rV1Saves = Invoke-HttpRaw -Url "$baseUrl/api/v1/saves"
+            Assert-True ($rV1Saves.StatusCode -eq 200) "GET /api/v1/saves failed"
+            Assert-True (-not $rV1Saves.Text.Contains($savesRoot) -and -not $rV1Saves.Text.Contains(":\\")) "/api/v1/saves leaked local path!"
+            $v1SavesObj = $rV1Saves.Text | ConvertFrom-Json
+            Assert-True ($v1SavesObj.saves.Count -eq 1) "Expected 1 save in /api/v1/saves"
+            $sid = [Uri]::EscapeDataString([string]$v1SavesObj.saves[0].saveId)
+            $rV1Dump = Invoke-HttpRaw -Url "$baseUrl/api/v1/saves/${sid}?includeRawStatuses=1&includeModItems=1"
+            Assert-True ($rV1Dump.StatusCode -eq 200) "GET /api/v1/saves/{id} failed: $($rV1Dump.StatusCode) $($rV1Dump.Text)"
+            Assert-True (-not $rV1Dump.Text.Contains($savesRoot) -and -not $rV1Dump.Text.Contains(":\\")) "/api/v1/saves/{id} leaked local path!"
+            $dumpObj = $rV1Dump.Text | ConvertFrom-Json
+            Assert-True ($dumpObj.schemaVersion -eq 31 -and $dumpObj.packs.coverage.activePacks -eq 1) "Unexpected /api/v1/saves/{id} payload"
+        }
+
+        $rDel = Invoke-HttpRaw -Url "$baseUrl/api/v1/packs" -Method "POST" -Body '{"action":"delete","packKey":"community_demo-astral-armory"}'
+        Assert-True ($rDel.StatusCode -eq 200) "Delete pack failed"
+        $listEmpty = (Invoke-HttpRaw -Url "$baseUrl/api/v1/packs").Text | ConvertFrom-Json
+        Assert-True ($listEmpty.packs.Count -eq 0) "Expected 0 packs after delete"
     }
 
     Write-Host "ServerE2E: $Passed checks passed" -ForegroundColor Cyan

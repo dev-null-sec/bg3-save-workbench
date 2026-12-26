@@ -39,18 +39,18 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=3.5.1"></script>
-  <script src="data/guide_checklist.js?v=3.5.1"></script>
-  <script src="data/builds_db.js?v=3.5.1"></script>
-  <script src="data/quest_guides.js?v=3.5.1"></script>
-  <script src="data/achievements.js?v=3.5.1"></script>
-  <script src="data/maps_meta.js?v=3.5.1"></script>
-  <script src="data/story_romance.js?v=3.5.1"></script>
-  <script src="data/i18n_en.js?v=3.5.1"></script>
-  <script src="data/mechanics_db.js?v=3.5.1"></script>
-  <script src="data/workbench_core.js?v=3.5.1"></script>
-  <script src="data/version.js?v=3.5.1"></script>
-  <script src="data/demo_snapshot.js?v=3.5.1"></script>
+  <script src="data/catalog.js?v=3.6.0"></script>
+  <script src="data/guide_checklist.js?v=3.6.0"></script>
+  <script src="data/builds_db.js?v=3.6.0"></script>
+  <script src="data/quest_guides.js?v=3.6.0"></script>
+  <script src="data/achievements.js?v=3.6.0"></script>
+  <script src="data/maps_meta.js?v=3.6.0"></script>
+  <script src="data/story_romance.js?v=3.6.0"></script>
+  <script src="data/i18n_en.js?v=3.6.0"></script>
+  <script src="data/mechanics_db.js?v=3.6.0"></script>
+  <script src="data/workbench_core.js?v=3.6.0"></script>
+  <script src="data/version.js?v=3.6.0"></script>
+  <script src="data/demo_snapshot.js?v=3.6.0"></script>
   <script>
     if (location.protocol === "file:") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -65,7 +65,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="vendor/workbench.css?v=3.5.1" />
+  <link rel="stylesheet" href="vendor/workbench.css?v=3.6.0" />
 </head>
 <body translate="no" class="notranslate">
 <div id="app" v-cloak translate="no" class="notranslate"></div>
@@ -82,6 +82,7 @@
   <div class="app-shell notranslate" translate="no">
     <input ref="importDiagFileRef" type="file" accept=".json" style="display:none;" @change="onImportDiagFile" />
     <input ref="importBackupFileRef" type="file" accept=".json" style="display:none;" @change="onImportAllBackupFile" />
+    <input ref="packFileInputRef" type="file" accept=".json,application/json" style="display:none;" @change="onImportCommunityPackFile" />
     <!-- Top Header -->
     <n-card class="header-card" size="small" :bordered="true" style="margin-bottom: 10px;">
       <div class="wb-header-top">
@@ -972,6 +973,7 @@
                   </button>
                   <span class="cat-mini-name" :class="'rarity-' + (it.rarity || 'Common')" :title="LItemName(it)">{{ LItemName(it) }}</span>
                   <span v-if="it.isCore" class="ui-pill ui-pill-core" style="font-size:10px;padding:0 4px;">{{ t('coreTag', '核心') }}</span>
+                  <span v-if="it._fromPack" class="ui-pill ui-pill-mod" style="font-size:10px;padding:0 5px;" :title="it._packName">{{ t('modPackBadge', 'Mod') }}</span>
                 </div>
                 <div class="cat-mini-sub">
                   {{ LAct(it.act) }} · {{ LSlot(it.slot) }}<template v-if="it.gp"> · {{ it.gp }} gp</template>
@@ -1036,6 +1038,7 @@
                           </button>
                           <span :class="'rarity-' + (it.rarity || 'Common')" style="font-weight:700;font-size:15.5px;line-height:1.3;">{{ LItemName(it) }}</span>
                           <span v-if="it.isCore" class="ui-pill ui-pill-core">{{ t('coreTag', '核心') }}</span>
+                          <span v-if="it._fromPack" class="ui-pill ui-pill-mod" :title="it._packName">{{ t('modPackBadge', 'Mod') }}</span>
                           <span v-if="it._routeTag" class="ui-pill" :class="'ui-pill-' + (it._routeType || 'warning')">{{ LRouteTag(it._routeTag) }}</span>
                         </div>
                         <div class="item-card-right">
@@ -1149,6 +1152,7 @@
                             </button>
                             <span :class="'rarity-' + (it.rarity || 'Common')" style="font-weight:700;font-size:15.5px;line-height:1.3;">{{ LItemName(it) }}</span>
                             <span v-if="it.isCore" class="ui-pill ui-pill-core">{{ t('coreTag', '核心') }}</span>
+                            <span v-if="it._fromPack" class="ui-pill ui-pill-mod" :title="it._packName">{{ t('modPackBadge', 'Mod') }}</span>
                           </div>
                           <div class="item-card-right">
                             <span v-if="it.gp" class="ui-pill ui-pill-gp tabular notranslate" translate="no">{{ it.gp }} gp</span>
@@ -2223,6 +2227,7 @@
                       <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
                         <span :class="'rarity-' + ((it._cat && it._cat.rarity) || it.rarity || 'Common')" style="font-weight:700;font-size:12.5px;line-height:1.3;">{{ it._cat ? LItemName(it._cat) : LItemName(it) }}</span>
                         <span v-if="it._cat && it._cat.isCore" class="ui-pill ui-pill-core" style="font-size:10px;padding:0 5px;">{{ t('coreTag', '核心') }}</span>
+                        <span v-if="it.isModItem || (it._cat && it._cat._fromPack)" class="ui-pill ui-pill-mod" style="font-size:10px;padding:0 5px;" :title="(it._cat && it._cat._packName) || 'Mod'">{{ t('modPackBadge', 'Mod') }}</span>
                       </div>
                       <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:3px;">
                         <span v-if="it.equipped && it.equipSlot" class="ui-pill ui-pill-done" style="font-size:10px;padding:0 5px;">{{ lang === 'en' && it.equipSlotEn ? it.equipSlotEn : it.equipSlot }}</span>
@@ -2482,7 +2487,7 @@
                     filterable
                     clearable
                     size="small"
-                    :placeholder="t('bdBuildPlaceholder', '选择模板或自定义构筑 ({n}套)...', { n: (buildsDb.builds || []).length })"
+                    :placeholder="t('bdBuildPlaceholder', '选择模板或自定义构筑 ({n}套)...', { n: allBuildsList.length })"
                     @update:value="val => selectMemberBuild(mIdx, val)"
                   />
                   <div class="bd-member-hd-actions">
@@ -4098,6 +4103,7 @@
                 <span v-if="row.recRank === 1" class="ui-pill ui-pill-core">{{ t('bdPickerBest', '★ 本BD首选') }}</span>
                 <span v-else-if="row.recRank > 1" class="ui-pill ui-pill-info">{{ t('bdPickerAlt', 'BD替补 #{n}', { n: row.recRank - 1 }) }}</span>
                 <span v-if="row.isCore && !row.recRank" class="ui-pill ui-pill-warning">{{ t('bdPickerCore', '核心') }}</span>
+                <span v-if="row._fromPack" class="ui-pill ui-pill-mod" style="padding:0 5px;font-size:10.5px;" :title="row._packName">{{ t('modPackBadge', 'Mod') }}</span>
                 <span v-if="row.gearKind === 'spell'" class="ui-pill ui-pill-info" style="padding:0 5px;font-size:10.5px;">{{ t('bdPickerSpellTag', '法术召唤') }}</span>
                 <span v-else-if="row.gearKind === 'generic'" class="ui-pill ui-pill-slot" style="padding:0 5px;font-size:10.5px;">{{ t('bdPickerExtraTag', '非唯一通用') }}</span>
                 <span v-if="row.isTwoHanded" class="ui-pill ui-pill-warning" style="padding:0 5px;font-size:10.5px;">{{ t('bdPicker2H', '双手') }}</span>
@@ -4355,6 +4361,7 @@
               </button>
               <span :class="'rarity-' + (detailModalItem.rarity || 'Common')" style="font-weight:700;font-size:16px;line-height:1.25;">{{ LItemName(detailModalItem) }}</span>
               <span v-if="detailModalItem.isCore" class="ui-pill ui-pill-core">{{ t('coreTag', '核心') }}</span>
+              <span v-if="detailModalItem._fromPack" class="ui-pill ui-pill-mod" :title="detailModalItem._packName">{{ t('modPackBadge', 'Mod') }} · {{ detailModalItem._packName }}</span>
               <span v-if="detailModalItem.gearKind === 'spell'" class="ui-pill ui-pill-info">{{ t('bdPickerSpellTag', '法术召唤') }}</span>
               <span v-else-if="detailModalItem.gearKind === 'generic'" class="ui-pill ui-pill-slot">{{ t('bdPickerExtraTag', '非唯一通用') }}</span>
             </div>
@@ -4712,6 +4719,10 @@
             <template #icon><l-icon name="Plug" :size="14" /></template>
             {{ t('aiMcpTestBtn', '测试本地 MCP 连接') }}
           </n-button>
+          <n-button size="small" secondary @click="aiMcpModalOpen = false; openPacksModal()">
+            <template #icon><l-icon name="Package" :size="14" /></template>
+            {{ t('aiMcpOpenPacksBtn', '管理社区资料包') }}
+          </n-button>
         </div>
 
         <div class="ai-mcp-endpoint">
@@ -4834,7 +4845,7 @@
 
         <div>
           <div style="font-size:12.5px;font-weight:700;color:var(--tx-title);margin-bottom:6px;">
-            {{ t('aiMcpToolsTitle', '内置 10 个 MCP 工具（8 只读查档 + 2 可撤销 BD 同步）') }}
+            {{ t('aiMcpToolsTitle', '内置 11 个 MCP 工具（9 只读查档 + 2 可撤销 BD 同步）') }}
           </div>
           <div class="ai-mcp-tools-grid">
             <div v-for="tl in aiMcpToolsList" :key="tl.name" class="ai-mcp-tool-pill">
@@ -4845,6 +4856,242 @@
             </div>
           </div>
         </div>
+      </div>
+    </n-modal>
+
+    <!-- Community Mod & BD Data Packs Manager Modal -->
+    <n-modal
+      v-model:show="packsModalOpen"
+      preset="card"
+      :auto-focus="false"
+      :title="t('packsModalTitle', '📦 社区资料包 (Mod / BD)')"
+      style="width: min(95vw, 820px);"
+    >
+      <div class="pack-modal-shell">
+        <div class="ai-mcp-safety">
+          <l-icon name="Package" :size="17" style="color:var(--tx-green);margin-top:2px;flex-shrink:0;" />
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+              <n-tag :type="isLive ? 'success' : 'info'" size="small" :bordered="false">
+                {{ isLive ? t('packsStorageLocal', '本地 packs/ 目录（与 MCP 实时共用）') : t('packsStorageWeb', '浏览器本地存储（网页版）') }}
+              </n-tag>
+              <n-tag size="small" :bordered="false">schemaVersion: 1</n-tag>
+            </div>
+            <div>{{ t('packsSafetyNote', '纯声明式 UTF-8 JSON（绝不执行任何脚本）。原版 564 件装备与 24 套流派始终受保护不被覆盖；多包同 ID 冲突自动隔离。') }}</div>
+          </div>
+        </div>
+
+        <div class="pack-toolbar">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <n-button size="small" type="primary" @click="triggerImportCommunityPack">
+              <template #icon><l-icon name="Upload" :size="14" /></template>
+              {{ t('packsImportBtn', '导入资料包 (.json)') }}
+            </n-button>
+            <n-button size="small" secondary @click="loadSampleCommunityPack">
+              <template #icon><l-icon name="Sparkles" :size="14" /></template>
+              {{ t('packsLoadDemoBtn', '载入示例资料包') }}
+            </n-button>
+            <n-button size="small" quaternary @click="downloadCommunityPackTemplate(null)">
+              <template #icon><l-icon name="Download" :size="14" /></template>
+              {{ t('packsDownloadTplBtn', '下载空白模板') }}
+            </n-button>
+          </div>
+          <label class="ui-chk" style="font-size:12px;">
+            <input type="checkbox" v-model="packsImportReplace" />
+            {{ t('packsReplaceToggle', '允许高 revision 覆盖更新') }}
+          </label>
+        </div>
+
+        <div class="pack-kpi-strip">
+          <div class="pack-kpi-cell">
+            <span class="pack-kpi-lbl">{{ t('packsKpiActive', '已生效资料包') }}</span>
+            <span class="pack-kpi-val">{{ resolvedCommunityPacks.coverage.activePacks }} / {{ resolvedCommunityPacks.coverage.totalPacks }}</span>
+          </div>
+          <div class="pack-kpi-cell">
+            <span class="pack-kpi-lbl">{{ t('packsKpiMerged', '合并装备与流派') }}</span>
+            <span class="pack-kpi-val">{{ resolvedCommunityPacks.coverage.activePackItems }} / {{ resolvedCommunityPacks.coverage.activePackBuilds }}</span>
+          </div>
+          <div class="pack-kpi-cell">
+            <span class="pack-kpi-lbl">{{ t('packsKpiRules', '规则 / 角色命中') }}</span>
+            <span class="pack-kpi-val">{{ resolvedCommunityPacks.coverage.activePackRules }} / {{ resolvedCommunityPacks.coverage.liveStatusHits }}</span>
+          </div>
+          <div class="pack-kpi-cell">
+            <span class="pack-kpi-lbl">{{ t('packsKpiMissing', '存档缺包 Mod') }}</span>
+            <span class="pack-kpi-val">{{ resolvedCommunityPacks.coverage.missingModCount }}</span>
+          </div>
+        </div>
+
+        <n-tabs v-model:value="packsModalTab" type="segment" size="small">
+          <n-tab-pane name="installed" :tab="t('packsTabInstalled', '已安装 ({n})', { n: resolvedCommunityPacks.packViews.length })">
+            <div v-if="resolvedCommunityPacks.packViews.length === 0" style="padding:24px 12px;text-align:center;color:var(--tx-muted);">
+              <div style="font-size:14px;font-weight:700;color:var(--tx-title);margin-bottom:6px;">{{ t('packsEmptyTitle', '暂未安装社区资料包') }}</div>
+              <div style="font-size:12.5px;line-height:1.6;max-width:520px;margin:0 auto;">{{ t('packsEmptyDesc', '导入符合 schemaVersion: 1 规范的 JSON 资料包，即可让图鉴、BD 规划器和 AI MCP 共用 Mod 装备、规则、经验曲线和自定义流派。') }}</div>
+            </div>
+            <div v-else style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+              <div
+                v-for="pv in resolvedCommunityPacks.packViews"
+                :key="pv.packKey"
+                class="pack-card"
+                :class="{ 'is-active': pv.active, 'is-mismatch': pv.matchStatus === 'version_mismatch', 'is-disabled': pv.disabled }"
+              >
+                <div class="pack-card-hd">
+                  <div style="min-width:0;flex:1;">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+                      <span class="pack-card-title">{{ pv.name }}</span>
+                      <n-tag :type="packMatchTagType(pv.matchStatus)" size="tiny" :bordered="false">
+                        {{ packMatchStatusLabel(pv.matchStatus) }}
+                      </n-tag>
+                      <span class="ui-pill ui-pill-slot" style="padding:0 6px;font-size:10.5px;">r{{ pv.revision }}</span>
+                    </div>
+                    <div class="pack-card-meta">
+                      <span>{{ t('packsMetaCounts', '{items} 装备 · {rules} 规则 · {builds} 流派', { items: pv.items.length, rules: pv.rules.length, builds: pv.builds.length }) }}</span>
+                      <span v-if="pv.xp">· XP×{{ pv.xp.thresholds.length }}</span>
+                      <span v-if="pv.author">· {{ pv.author }}</span>
+                      <code v-if="!pv.isStandalone" style="font-size:11px;color:var(--tx-dim);">{{ pv.uuid }}</code>
+                    </div>
+                  </div>
+                  <div class="pack-card-actions">
+                    <n-button size="tiny" secondary @click="toggleCommunityPack(pv)">
+                      {{ pv.disabled ? t('packsBtnEnable', '启用') : t('packsBtnDisable', '停用') }}
+                    </n-button>
+                    <n-button size="tiny" quaternary @click="packsExpandedKey = (packsExpandedKey === pv.packKey ? '' : pv.packKey)">
+                      {{ packsExpandedKey === pv.packKey ? t('packsBtnCollapse', '收起') : t('packsBtnInspect', '详情') }}
+                    </n-button>
+                    <n-button size="tiny" quaternary @click="exportCommunityPack(pv)">
+                      {{ t('packsBtnExport', '导出') }}
+                    </n-button>
+                    <n-button size="tiny" quaternary type="error" @click="deleteCommunityPack(pv)">
+                      {{ t('packsBtnDelete', '删除') }}
+                    </n-button>
+                  </div>
+                </div>
+
+                <div v-if="pv.description" style="font-size:12px;color:var(--tx-sub);line-height:1.5;">{{ pv.description }}</div>
+                <n-alert v-if="pv.matchStatus === 'version_mismatch'" type="warning" :bordered="false" style="font-size:12px;padding:6px 10px;">
+                  {{ t('packsVersionMismatchHint', '存档 version64 ({saveVer}) 与资料包 ({packVer}) 不一致，已暂停自动合并以防过时规则误导。', { saveVer: pv.saveVersion64, packVer: pv.version64 }) }}
+                </n-alert>
+                <div v-if="pv.matchedStatuses.length > 0" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;">
+                  <span style="color:var(--tx-green);font-weight:600;">{{ t('packsLiveHitsLabel', '当前小队状态实测命中：') }}</span>
+                  <span v-for="ms in pv.matchedStatuses" :key="ms" class="ui-pill ui-pill-done" style="font-size:10.5px;">✓ {{ ms }}</span>
+                </div>
+
+                <div v-if="packsExpandedKey === pv.packKey" class="pack-detail-box">
+                  <div v-if="pv.items.length > 0">
+                    <div class="pack-sub-sec-hd">{{ t('packsItemsHeading', '装备图鉴条目 ({n})', { n: pv.items.length }) }}</div>
+                    <div style="display:flex;flex-direction:column;gap:5px;">
+                      <div v-for="it in pv.items.slice(0, 15)" :key="it.id" class="pack-entry-row">
+                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                          <strong :class="'rarity-' + (it.rarity || 'Rare')">{{ LItemName(it) }}</strong>
+                          <span class="ui-pill ui-pill-slot" style="padding:0 5px;font-size:10px;">{{ LSlot(it.slot) }} · {{ LAct(it.act) }}</span>
+                          <code style="font-size:10.5px;color:var(--tx-muted);">{{ it.id }}</code>
+                        </div>
+                        <div style="margin-top:2px;color:var(--tx-sub);">{{ it.effect }}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div v-if="pv.rules.length > 0">
+                    <div class="pack-sub-sec-hd">{{ t('packsRulesHeading', '规则与状态说明 ({n})', { n: pv.rules.length }) }}</div>
+                    <div style="display:flex;flex-direction:column;gap:5px;">
+                      <div v-for="rl in pv.rules.slice(0, 20)" :key="rl.kind + ':' + rl.id" class="pack-entry-row">
+                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                          <span class="ui-pill ui-pill-mod" style="padding:0 5px;font-size:10px;">{{ rl.kind }}</span>
+                          <strong>{{ (lang === 'en' && rl.en) ? rl.en : rl.zh }}</strong>
+                          <span v-if="rl.holders && rl.holders.length > 0" class="ui-pill ui-pill-done" style="padding:0 5px;font-size:10px;">✓ {{ rl.holders.join(', ') }}</span>
+                        </div>
+                        <div style="margin-top:2px;color:var(--tx-sub);">{{ rl.effect }}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div v-if="pv.builds.length > 0">
+                    <div class="pack-sub-sec-hd">{{ t('packsBuildsHeading', '社区流派模板 ({n})', { n: pv.builds.length }) }}</div>
+                    <div style="display:flex;flex-direction:column;gap:5px;">
+                      <div v-for="bd in pv.builds" :key="bd.id" class="pack-entry-row">
+                        <strong>{{ bd.name }}</strong>
+                        <span v-if="bd.role" style="color:var(--tx-muted);margin-left:6px;">{{ bd.role }}</span>
+                        <div v-if="bd.summary" style="margin-top:2px;color:var(--tx-sub);">{{ bd.summary }}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div v-if="pv.xp">
+                    <div class="pack-sub-sec-hd">{{ t('packsXpHeading', '自定义经验曲线') }}</div>
+                    <div class="pack-entry-row">
+                      <code style="font-size:11px;word-break:break-all;">{{ pv.xp.thresholds.join(', ') }}</code>
+                      <div v-if="pv.xp.source" style="font-size:11px;color:var(--tx-muted);margin-top:3px;">{{ pv.xp.source }}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </n-tab-pane>
+
+          <n-tab-pane name="saveMods" :tab="t('packsTabSaveMods', '存档 Mod ({n})', { n: currentSaveModsList.length })">
+            <div v-if="currentSaveModsList.length === 0" style="padding:20px 12px;text-align:center;color:var(--tx-muted);font-size:12.5px;">
+              {{ t('packsSaveModsEmpty', '当前存档未检测到第三方 Mod（纯净原版存档）。') }}
+            </div>
+            <div v-else style="display:flex;flex-direction:column;gap:7px;margin-top:8px;">
+              <div v-for="sm in currentSaveModsList" :key="sm.uuid" class="pack-missing-row">
+                <div style="min-width:0;flex:1;">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <strong style="font-size:13px;color:var(--tx-title);">{{ sm.name }}</strong>
+                    <n-tag :type="sm.covered ? 'success' : 'warning'" size="tiny" :bordered="false">
+                      {{ sm.covered ? t('packsModCovered', '已有资料包') : t('packsModMissing', '缺少资料包') }}
+                    </n-tag>
+                  </div>
+                  <div style="font-size:11px;color:var(--tx-muted);margin-top:2px;word-break:break-all;">
+                    UUID: <code>{{ sm.uuid }}</code>
+                    <span v-if="sm.version64"> · version64: <code>{{ sm.version64 }}</code></span>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <n-button size="tiny" secondary @click="copyModPackAuthorPrompt(sm)">
+                    <template #icon><l-icon name="Copy" :size="12" /></template>
+                    {{ t('packsCopyAiPromptBtn', '复制 AI 适配指令') }}
+                  </n-button>
+                  <n-button size="tiny" quaternary @click="downloadCommunityPackTemplate(sm)">
+                    {{ t('packsDlModTplBtn', '下载模板') }}
+                  </n-button>
+                </div>
+              </div>
+            </div>
+          </n-tab-pane>
+
+          <n-tab-pane name="conflicts" :tab="t('packsTabConflicts', '对比与冲突 ({n})', { n: resolvedCommunityPacks.conflicts.length + resolvedCommunityPacks.sharedRuleGroups.length + communityPacksErrors.length })">
+            <div v-if="resolvedCommunityPacks.conflicts.length === 0 && resolvedCommunityPacks.sharedRuleGroups.length === 0 && communityPacksErrors.length === 0" style="padding:20px 12px;text-align:center;color:var(--tx-muted);font-size:12.5px;">
+              {{ t('packsConflictsEmpty', '当前零冲突、零多源规则重叠，所有已生效资料包干净合并。') }}
+            </div>
+            <div v-else style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
+              <div v-if="resolvedCommunityPacks.sharedRuleGroups.length > 0">
+                <div class="pack-sub-sec-hd">{{ t('packsSharedRulesHeading', '多包同名规则并列展示 ({n})', { n: resolvedCommunityPacks.sharedRuleGroups.length }) }}</div>
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                  <div v-for="sg in resolvedCommunityPacks.sharedRuleGroups" :key="sg.kind + ':' + sg.id" class="pack-entry-row">
+                    <div style="font-weight:700;margin-bottom:4px;">{{ sg.kind }} · <code>{{ sg.id }}</code></div>
+                    <div v-for="src in sg.sources" :key="src.packKey" style="font-size:11.5px;color:var(--tx-sub);margin-top:3px;padding-left:8px;border-left:2px solid var(--bd-soft);">
+                      <strong>[{{ src.packName }}]</strong> {{ src.effect }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div v-if="resolvedCommunityPacks.conflicts.length > 0">
+                <div class="pack-sub-sec-hd">{{ t('packsConflictsHeading', '已隔离的 ID 冲突 ({n})', { n: resolvedCommunityPacks.conflicts.length }) }}</div>
+                <div style="display:flex;flex-direction:column;gap:5px;">
+                  <div v-for="cf in resolvedCommunityPacks.conflicts" :key="cf.kind + ':' + cf.id" class="pack-entry-row">
+                    <code>{{ cf.id }}</code>
+                    <span class="ui-pill ui-pill-warning" style="margin-left:6px;font-size:10.5px;">
+                      {{ cf.reason === 'vanilla_preserved' ? t('packsReasonVanilla', '原版受保护，未覆盖') : t('packsReasonMulti', '多包同 ID 已隔离') }}
+                    </span>
+                    <span style="margin-left:6px;font-size:11.5px;color:var(--tx-muted);">{{ (cf.packs || []).join(' / ') }}</span>
+                  </div>
+                </div>
+              </div>
+              <div v-if="communityPacksErrors.length > 0">
+                <div class="pack-sub-sec-hd">{{ t('packsErrorsHeading', '资料包校验错误 ({n})', { n: communityPacksErrors.length }) }}</div>
+                <div v-for="(er, idx) in communityPacksErrors" :key="idx" class="pack-entry-row" style="color:var(--tx-red);">
+                  <strong>{{ er.file || '*' }}:</strong> {{ er.error }}
+                </div>
+              </div>
+            </div>
+          </n-tab-pane>
+        </n-tabs>
       </div>
     </n-modal>
 
@@ -6026,7 +6273,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "3.5.1";
+  const APP_FALLBACK_VERSION = "3.6.0";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -6198,7 +6445,7 @@
   }
 
   const ICON_PX = 46;
-  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.5.1" };
+  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.6.0" };
   function getIconStyleGlobal(it, sizePx = ICON_PX) {
     if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
     const cols = SPRITE_META.cols || 24;
@@ -6207,7 +6454,7 @@
     const r = it.spr[1] || 0;
     const px = sizePx || ICON_PX;
     return {
-      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.5.1'}")`,
+      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.6.0'}")`,
       backgroundSize: `${cols * px}px ${rows * px}px`,
       backgroundPosition: `${-c * px}px ${-r * px}px`
     };
@@ -7136,8 +7383,15 @@
       }
       const headerToolsDropdownOptions = computed(() => {
         const opts = [];
+        const activePacksN = resolvedCommunityPacks.value.coverage.activePacks;
         opts.push({ key: "copyAiBrief", label: t("aiCopyBriefMenu", "复制 AI 存档简报 (MD)"), disabled: !currentSave.value });
         opts.push({ key: "aiMcpGuide", label: t("aiMcpGuideMenu", "AI / MCP 接入指南") });
+        opts.push({
+          key: "communityPacks",
+          label: activePacksN > 0
+            ? t("packsMenuLabelCount", "社区资料包 ({n} 生效)", { n: activePacksN })
+            : t("packsMenuLabel", "社区资料包 (Mod / BD)")
+        });
         opts.push({ type: "divider", key: "h_div_ai" });
         if (isLive.value) {
           opts.push({ key: "reparse", label: t("reparse", "重解析"), disabled: !currentSave.value });
@@ -7150,6 +7404,7 @@
       function onSelectHeaderTool(key) {
         if (key === "copyAiBrief") { copyAiSaveBriefing(); return; }
         if (key === "aiMcpGuide") { openAiMcpModal(); return; }
+        if (key === "communityPacks") { openPacksModal(); return; }
         if (key === "reparse") { forceReparse(); return; }
         if (key === "exportReport") { exportCleanHtmlReport(); return; }
         if (key === "exportDiag") { exportDiagnosticBundle(); return; }
@@ -7182,8 +7437,15 @@
           label: isLightTheme.value ? t("mobileThemeToDark", "外观：切换暗夜模式") : t("mobileThemeToLight", "外观：切换浅色模式")
         });
         opts.push({ type: "divider", key: "m_div1" });
+        const activePacksN = resolvedCommunityPacks.value.coverage.activePacks;
         opts.push({ key: "copyAiBrief", label: t("aiCopyBriefMenu", "复制 AI 存档简报 (MD)"), disabled: !currentSave.value });
         opts.push({ key: "aiMcpGuide", label: t("aiMcpGuideMenu", "AI / MCP 接入指南") });
+        opts.push({
+          key: "communityPacks",
+          label: activePacksN > 0
+            ? t("packsMenuLabelCount", "社区资料包 ({n} 生效)", { n: activePacksN })
+            : t("packsMenuLabel", "社区资料包 (Mod / BD)")
+        });
         if (isLive.value) {
           opts.push({ key: "reparse", label: t("reparse", "重解析"), disabled: !currentSave.value });
         }
@@ -8447,6 +8709,290 @@
       const lastKnownProfileRev = ref("");
       const hasAiUndoAvailable = ref(false);
       const aiUndoBusy = ref(false);
+      // === Community Mod & BD Data Packs (schemaVersion: 1) ===
+      const LS_COMMUNITY_PACKS_KEY = "bg3_community_packs_v1";
+      const packFileInputRef = ref(null);
+      const packsModalOpen = ref(false);
+      const packsModalTab = ref("installed");
+      const packsExpandedKey = ref("");
+      const packsImportReplace = ref(true);
+      const communityPacksEntries = ref([]);
+      const communityPacksDisabled = ref([]);
+      const communityPacksErrors = ref([]);
+      const communityPacksRev = ref("");
+
+      function loadWebCommunityPacksState() {
+        try {
+          const raw = localStorage.getItem(LS_COMMUNITY_PACKS_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.packs)) communityPacksEntries.value = parsed.packs;
+          if (parsed && Array.isArray(parsed.disabled)) communityPacksDisabled.value = parsed.disabled;
+        } catch {}
+      }
+      function saveWebCommunityPacksState() {
+        try {
+          localStorage.setItem(LS_COMMUNITY_PACKS_KEY, JSON.stringify({
+            schemaVersion: 1,
+            packs: communityPacksEntries.value,
+            disabled: communityPacksDisabled.value
+          }));
+        } catch {}
+      }
+      loadWebCommunityPacksState();
+
+      async function fetchCommunityPacks() {
+        if (!isLive.value) {
+          loadWebCommunityPacksState();
+          return;
+        }
+        try {
+          const res = await fetch("/api/v1/packs");
+          if (!res.ok) return;
+          const j = await res.json();
+          if (!j || !j.ok) return;
+          communityPacksEntries.value = Array.isArray(j.packs) ? j.packs : [];
+          communityPacksDisabled.value = Array.isArray(j.disabled) ? j.disabled : [];
+          communityPacksErrors.value = Array.isArray(j.errors) ? j.errors : [];
+          communityPacksRev.value = String(j.revision || "");
+        } catch {}
+      }
+
+      const resolvedCommunityPacks = computed(() => {
+        const core = window.__BG3_WORKBENCH_CORE__ || {};
+        if (typeof core.resolveCommunityPacksForSave !== "function") {
+          return {
+            packViews: [], missingMods: [], activeItems: [], activeItemsById: new Map(),
+            activeBuilds: [], activeBuildsById: new Map(), conflicts: [], sharedRuleGroups: [],
+            coverage: { totalPacks: 0, activePacks: 0, versionExact: 0, uuidOnly: 0, versionMismatch: 0, notInSave: 0, standalone: 0, disabled: 0, missingModCount: 0, activePackItems: 0, activePackBuilds: 0, activePackRules: 0, liveStatusHits: 0, conflictCount: 0, sharedRuleGroupCount: 0 }
+          };
+        }
+        const sv = currentSave.value;
+        const ownedIds = new Set();
+        if (sv) {
+          if (sv.ownedOwnersMap && typeof sv.ownedOwnersMap === "object") {
+            Object.entries(sv.ownedOwnersMap).forEach(([k, v]) => { if (Array.isArray(v) && v.length > 0) ownedIds.add(k); });
+          }
+          toArr(sv.ownedItems).forEach(oi => { if (oi && oi.stats) ownedIds.add(oi.stats); });
+        }
+        Object.entries(manualChecks).forEach(([k, v]) => {
+          if (v && k.startsWith("cat:")) ownedIds.add(k.slice(4));
+        });
+        const vanillaCatIds = (catalog.value || []).map(x => x && x.id).filter(Boolean);
+        const rawBuildsDb = window.__BG3_BUILDS_DB__ || { builds: [] };
+        const vanillaBuildIds = (rawBuildsDb.builds || []).map(b => b && b.id).filter(Boolean);
+        return core.resolveCommunityPacksForSave({
+          entries: communityPacksEntries.value,
+          disabledKeys: communityPacksDisabled.value,
+          save: sv,
+          currentActNum: spoilerCapAct.value || 3,
+          vanillaCatalogIds: vanillaCatIds,
+          vanillaBuildIds,
+          ownedItemIds: ownedIds,
+          spoilerSafe: spoilerSafeMode.value
+        });
+      });
+
+      const currentSaveModsList = computed(() => {
+        const sv = currentSave.value;
+        if (!sv || !Array.isArray(sv.mods)) return [];
+        const coveredSet = new Set(resolvedCommunityPacks.value.packViews.filter(p => !p.isStandalone).map(p => p.packKey));
+        return sv.mods
+          .filter(m => m && m.uuid)
+          .map(m => ({
+            uuid: String(m.uuid || "").trim().toLowerCase(),
+            name: String(m.name || m.folder || m.uuid || ""),
+            folder: String(m.folder || ""),
+            version64: String(m.version64 || ""),
+            covered: coveredSet.has(String(m.uuid || "").trim().toLowerCase())
+          }));
+      });
+
+      function packMatchTagType(st) {
+        if (st === "version_exact" || st === "standalone") return "success";
+        if (st === "uuid_only" || st === "no_save") return "info";
+        if (st === "version_mismatch") return "warning";
+        return "default";
+      }
+      function packMatchStatusLabel(st) {
+        if (st === "version_exact") return t("packsStatusExact", "版本精确一致");
+        if (st === "uuid_only") return t("packsStatusUuid", "UUID 匹配");
+        if (st === "version_mismatch") return t("packsStatusMismatch", "版本不一致");
+        if (st === "standalone") return t("packsStatusStandalone", "独立社区包");
+        if (st === "no_save") return t("packsStatusNoSave", "就绪（未载存档）");
+        if (st === "not_in_save") return t("packsStatusNotInSave", "当前存档未启用");
+        if (st === "disabled") return t("packsStatusDisabled", "已停用");
+        return st || "";
+      }
+      function openPacksModal(tab = "installed") {
+        packsModalTab.value = tab;
+        packsModalOpen.value = true;
+        if (isLive.value) fetchCommunityPacks();
+      }
+      function triggerImportCommunityPack() {
+        if (packFileInputRef.value) {
+          packFileInputRef.value.value = "";
+          packFileInputRef.value.click();
+        }
+      }
+      async function upsertCommunityPackObject(packObj, replaceFlag = true) {
+        const core = window.__BG3_WORKBENCH_CORE__ || {};
+        const serialized = JSON.stringify(packObj, null, 2);
+        const check = typeof core.validateCommunityPack === "function"
+          ? core.validateCommunityPack(packObj, new Blob([serialized]).size)
+          : { ok: true, errors: [], packKey: String((packObj && packObj.mod && packObj.mod.uuid) || "").toLowerCase(), isStandalone: false };
+        if (!check.ok) {
+          throw new Error(check.errors.join(" "));
+        }
+        if (isLive.value) {
+          const res = await fetch("/api/v1/packs", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "put", replace: !!replaceFlag, pack: packObj })
+          });
+          const j = await res.json();
+          if (!res.ok || !j.ok) throw new Error((j && j.error) || `HTTP ${res.status}`);
+          await fetchCommunityPacks();
+          return check.packKey;
+        }
+        const idx = communityPacksEntries.value.findIndex(e => String(e.packKey || "").toLowerCase() === check.packKey);
+        if (idx >= 0) {
+          const oldRev = Number((communityPacksEntries.value[idx].pack && communityPacksEntries.value[idx].pack.revision) || 0);
+          const newRev = Number(packObj.revision || 0);
+          if (!replaceFlag) throw new Error(`资料包 '${check.packKey}' 已存在 (r${oldRev})，请勾选覆盖更新并提高 revision。`);
+          if (newRev <= oldRev) throw new Error(`覆盖更新需要更高的 revision（当前 r${oldRev}，新提交 r${newRev}）。`);
+          communityPacksEntries.value.splice(idx, 1, {
+            packKey: check.packKey,
+            fileName: `${check.packKey}.json`,
+            isStandalone: check.isStandalone,
+            disabled: communityPacksDisabled.value.includes(check.packKey),
+            pack: packObj
+          });
+        } else {
+          communityPacksEntries.value.push({
+            packKey: check.packKey,
+            fileName: `${check.packKey}.json`,
+            isStandalone: check.isStandalone,
+            disabled: false,
+            pack: packObj
+          });
+        }
+        saveWebCommunityPacksState();
+        return check.packKey;
+      }
+      async function onImportCommunityPackFile(ev) {
+        const file = ev && ev.target && ev.target.files && ev.target.files[0];
+        if (!file) return;
+        try {
+          if (file.size > 2 * 1024 * 1024) throw new Error("Pack exceeds 2 MiB size limit.");
+          const txt = (await file.text()).replace(/^\uFEFF/, "");
+          const obj = JSON.parse(txt);
+          const key = await upsertCommunityPackObject(obj, packsImportReplace.value);
+          packsExpandedKey.value = key;
+          message.success(t("toastPackImported", "已导入资料包：{name}", { name: (obj.mod && obj.mod.name) || key }));
+        } catch (err) {
+          message.error(t("toastPackInvalid", "资料包校验失败：{err}", { err: (err && err.message) || String(err) }));
+        }
+      }
+      async function loadSampleCommunityPack() {
+        const core = window.__BG3_WORKBENCH_CORE__ || {};
+        if (typeof core.createSampleCommunityPack !== "function") return;
+        const sample = core.createSampleCommunityPack();
+        const existing = communityPacksEntries.value.find(e => e.packKey === "community_demo-astral-armory");
+        if (existing) {
+          sample.revision = Number((existing.pack && existing.pack.revision) || 1) + 1;
+        }
+        try {
+          const key = await upsertCommunityPackObject(sample, true);
+          packsExpandedKey.value = key;
+          packsModalTab.value = "installed";
+          message.success(t("toastPackDemoLoaded", "已载入示例资料包（装备已并入图鉴与 BD 选装，流派已加入下拉菜单）"));
+        } catch (err) {
+          message.error(t("toastPackInvalid", "资料包校验失败：{err}", { err: (err && err.message) || String(err) }));
+        }
+      }
+      async function toggleCommunityPack(pv) {
+        const action = pv.disabled ? "enable" : "disable";
+        try {
+          if (isLive.value) {
+            const res = await fetch("/api/v1/packs", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ action, packKey: pv.packKey })
+            });
+            const j = await res.json();
+            if (!res.ok || !j.ok) throw new Error((j && j.error) || `HTTP ${res.status}`);
+            await fetchCommunityPacks();
+          } else {
+            const set = new Set(communityPacksDisabled.value);
+            if (action === "disable") set.add(pv.packKey);
+            else set.delete(pv.packKey);
+            communityPacksDisabled.value = Array.from(set);
+            communityPacksEntries.value = communityPacksEntries.value.map(e =>
+              e.packKey === pv.packKey ? { ...e, disabled: action === "disable" } : e
+            );
+            saveWebCommunityPacksState();
+          }
+          message.info(t("toastPackToggled", "{name}：{state}", { name: pv.name, state: action === "enable" ? t("packsBtnEnable", "已启用") : t("packsBtnDisable", "已停用") }));
+        } catch (err) {
+          message.error((err && err.message) || String(err));
+        }
+      }
+      async function deleteCommunityPack(pv) {
+        try {
+          if (isLive.value) {
+            const res = await fetch("/api/v1/packs", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ action: "delete", packKey: pv.packKey })
+            });
+            const j = await res.json();
+            if (!res.ok || !j.ok) throw new Error((j && j.error) || `HTTP ${res.status}`);
+            await fetchCommunityPacks();
+          } else {
+            communityPacksEntries.value = communityPacksEntries.value.filter(e => e.packKey !== pv.packKey);
+            communityPacksDisabled.value = communityPacksDisabled.value.filter(k => k !== pv.packKey);
+            saveWebCommunityPacksState();
+          }
+          if (packsExpandedKey.value === pv.packKey) packsExpandedKey.value = "";
+          message.success(t("toastPackDeleted", "已移除资料包：{name}", { name: pv.name }));
+        } catch (err) {
+          message.error((err && err.message) || String(err));
+        }
+      }
+      function downloadJsonBlob(obj, fileName) {
+        const blob = new Blob([JSON.stringify(obj, null, 2) + "\n"], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+      function exportCommunityPack(pv) {
+        if (!pv || !pv.rawPack) return;
+        downloadJsonBlob(pv.rawPack, pv.fileName || `${pv.packKey}.json`);
+        message.success(t("toastPackExported", "已导出资料包：{name}", { name: pv.name }));
+      }
+      function downloadCommunityPackTemplate(modInfo) {
+        const core = window.__BG3_WORKBENCH_CORE__ || {};
+        if (typeof core.createBlankCommunityPackTemplate !== "function") return;
+        const tpl = core.createBlankCommunityPackTemplate(modInfo);
+        const stem = (modInfo && modInfo.uuid) ? String(modInfo.uuid).replace(/[^a-zA-Z0-9._-]/g, "_") : "bg3_pack_template";
+        downloadJsonBlob(tpl, `${stem}.json`);
+        message.success(t("toastPackTplDownloaded", "已下载社区资料包模板 JSON"));
+      }
+      async function copyModPackAuthorPrompt(modInfo) {
+        const core = window.__BG3_WORKBENCH_CORE__ || {};
+        if (typeof core.buildModPackAuthorPrompt !== "function") return;
+        const txt = core.buildModPackAuthorPrompt(modInfo, lang.value);
+        const ok = await copyTextSafe(txt);
+        if (ok) message.success(t("toastPackAiPromptCopied", "已复制 AI 资料包适配指令（已自动带入 UUID 与 version64）"));
+        else message.warning(t("toastCopyFailed", "剪贴板权限受限，请手动复制"));
+      }
+
       const aiSyncNotice = reactive({ visible: false, note: "" });
       const aiMcpModalOpen = ref(false);
       const aiMcpTab = ref("codex");
@@ -8501,6 +9047,11 @@
           id: "camp",
           title: t("aiMcpPromptCampTitle", "🏕️ 营地长休与洗点体检"),
           text: t("aiMcpPromptCampText", "用 bg3-save-companion 帮我体检最新存档：看看有没有积压的长休剧情需要清、谁漏了常驻 Buff/灵药，以及当前小队属性点和专长有没有浪费、怎么洗点更强。")
+        },
+        {
+          id: "mod",
+          title: t("aiMcpPromptModTitle", "🧩 审阅 Mod 存档与资料包"),
+          text: t("aiMcpPromptModText", "用 bg3-save-companion 调用 get_save_overview(includeRawStatuses=true)、get_inventory_and_loadout(includeModItems=true) 和 get_mod_reference(view='all') 帮我检查当前 Mod 存档里生效的 Mod 装备、状态规则命中情况，以及哪些 Mod 还缺资料包。")
         }
       ]);
 
@@ -8512,6 +9063,7 @@
         { name: "search_catalog", write: false },
         { name: "get_quests_and_story", write: false },
         { name: "get_build_templates", write: false },
+        { name: "get_mod_reference", write: false },
         { name: "compare_saves", write: false },
         { name: "update_bd_loadout", write: true },
         { name: "undo_last_bd_loadout", write: true }
@@ -8734,6 +9286,23 @@
             const title = (isEn && q.titleEn) ? q.titleEn : (q.title || q.id);
             const hint = (g && g.nextHint) ? ` — ${g.nextHint}` : "";
             lines.push(`- ${title}${hint}`);
+          }
+          lines.push("");
+        }
+
+        const rp = resolvedCommunityPacks.value;
+        const saveMods = toArr(d.mods);
+        if (saveMods.length > 0 || rp.coverage.activePacks > 0) {
+          lines.push(isEn ? "## Active Mods & Community Packs" : "## 已启用 Mod 与社区资料包");
+          lines.push(isEn
+            ? `- Save Mods: ${saveMods.length} | Active Packs: ${rp.coverage.activePacks} (Items: ${rp.coverage.activePackItems}, Rules: ${rp.coverage.activePackRules}, Builds: ${rp.coverage.activePackBuilds})`
+            : `- 存档 Mod：${saveMods.length} 个 | 生效资料包：${rp.coverage.activePacks} 个（装备 ${rp.coverage.activePackItems}、规则 ${rp.coverage.activePackRules}、流派 ${rp.coverage.activePackBuilds}）`);
+          rp.packViews.filter(p => p.active).slice(0, 10).forEach(pk => {
+            lines.push(`- [Pack:${pk.matchStatus}] ${pk.name} (items:${pk.items.length}, rules:${pk.rules.length}, builds:${pk.builds.length})`);
+          });
+          if (rp.missingMods.length > 0) {
+            const missTxt = rp.missingMods.slice(0, 12).map(m => `${m.name}(${m.uuid})`).join(", ");
+            lines.push(isEn ? `- Mods without packs: ${missTxt}` : `- 暂无资料包的 Mod：${missTxt}`);
           }
           lines.push("");
         }
@@ -9138,21 +9707,68 @@
         return { owned: owners.length > 0, owners, world: toArr(wMap[itemId]) };
       }
 
-      const effectiveCatalog = computed(() => catalog.value.map(item => {
-        const ov = userTags.items[item.id] || null;
-        const regName = ov && ov.region ? ov.region : item.region;
-        const regObj = REGIONS_LIST.find(r => r.region === regName);
-        const act = regObj ? regObj.act : item.act;
-        const regionOrder = regObj ? regObj.order : item.regionOrder;
-        const isCore = (ov && typeof ov.core === "boolean") ? ov.core : !!item.isCore;
-        const tags = toArr((ov && ov.tags !== undefined && ov.tags !== null) ? ov.tags : item.tags);
-        const note = (ov && ov.note) ? ov.note : "";
-        const source = (ov && ov.source) ? ov.source : (item.source || "");
-        const effect = (ov && ov.effect) ? ov.effect : (item.effect || "");
-        const _own = getSaveOwnership(item.id);
-        const _manualDone = !!manualChecks["cat:" + item.id];
-        return { ...item, act, region: regName, regionOrder, isCore, tags, note, source, effect, _own, _manualDone };
-      }));
+      const DEFAULT_ACT_REGION = {
+        "序章": "序章 · 螺壳舰",
+        "第一幕": "第一幕 · 翠绿林地 / 废墟沙滩",
+        "第1.5幕": "第1.5幕 · 山隘 & 养育间",
+        "第二幕": "第二幕 · 终焉光芒旅店",
+        "第三幕": "第三幕 · 下城区 & 终章"
+      };
+      const effectiveCatalog = computed(() => {
+        const baseList = catalog.value.map(item => {
+          const ov = userTags.items[item.id] || null;
+          const regName = ov && ov.region ? ov.region : item.region;
+          const regObj = REGIONS_LIST.find(r => r.region === regName);
+          const act = regObj ? regObj.act : item.act;
+          const regionOrder = regObj ? regObj.order : item.regionOrder;
+          const isCore = (ov && typeof ov.core === "boolean") ? ov.core : !!item.isCore;
+          const tags = toArr((ov && ov.tags !== undefined && ov.tags !== null) ? ov.tags : item.tags);
+          const note = (ov && ov.note) ? ov.note : "";
+          const source = (ov && ov.source) ? ov.source : (item.source || "");
+          const effect = (ov && ov.effect) ? ov.effect : (item.effect || "");
+          const _own = getSaveOwnership(item.id);
+          const _manualDone = !!manualChecks["cat:" + item.id];
+          return { ...item, act, region: regName, regionOrder, isCore, tags, note, source, effect, _own, _manualDone };
+        });
+        const packItems = (resolvedCommunityPacks.value.activeItems || []).map(item => {
+          const ov = userTags.items[item.id] || null;
+          const fallbackAct = item.act || "第一幕";
+          const regName = (ov && ov.region) || item.region || DEFAULT_ACT_REGION[fallbackAct] || "第一幕 · 翠绿林地 / 废墟沙滩";
+          const regObj = REGIONS_LIST.find(r => r.region === regName);
+          const act = regObj ? regObj.act : fallbackAct;
+          const regionOrder = regObj ? regObj.order : 99;
+          const isCore = (ov && typeof ov.core === "boolean") ? ov.core : !!item.isCore;
+          const rawTags = toArr((ov && ov.tags !== undefined && ov.tags !== null) ? ov.tags : item.tags);
+          const tags = rawTags.length > 0 ? rawTags : ["Mod"];
+          const note = (ov && ov.note) ? ov.note : "";
+          const source = (ov && ov.source) ? ov.source : (item.source || "");
+          const effect = (ov && ov.effect) ? ov.effect : (item.effect || "");
+          const _own = getSaveOwnership(item.id);
+          const _manualDone = !!manualChecks["cat:" + item.id];
+          return {
+            en: "",
+            rarity: "Rare",
+            gp: 0,
+            coords: "",
+            vendors: [],
+            alsoIn: [],
+            spells: [],
+            ...item,
+            act,
+            region: regName,
+            regionOrder,
+            isCore,
+            tags,
+            note,
+            source,
+            effect,
+            _own,
+            _manualDone,
+            _fromPack: true
+          };
+        });
+        return packItems.length > 0 ? [...baseList, ...packItems] : baseList;
+      });
 
       const overviewStats = computed(() => {
         let ownedTotal = 0, coreTotal = 0, coreOwned = 0;
@@ -11484,6 +12100,9 @@
           const j = await res.json();
           if (!j || !j.ok || isDemoMode.value || isDiagReplay.value || isLocalBrowserSave.value) return;
           if (typeof j.hasAiUndo === "boolean") hasAiUndoAvailable.value = j.hasAiUndo;
+          if (j.packsRev && j.packsRev !== communityPacksRev.value) {
+            await fetchCommunityPacks();
+          }
           if (j.profileRev && j.profileRev !== lastKnownProfileRev.value && (j.profileUpdatedBy === "ai_mcp" || j.profileUpdatedBy === "ai_mcp_undo")) {
             await syncProfileFromAiChange(j.profileRev, j.profileUpdatedBy, j.aiUpdateNote || "");
           }
@@ -11718,7 +12337,9 @@
       // === Smart 4-Player BD Planner & Conflict Resolver ===
       const catalogById = computed(() => new Map(effectiveCatalog.value.map(x => [x.id, x])));
       const buildsDb = window.__BG3_BUILDS_DB__ || { version: "2.1", twoHandedIds: [], extraGear: [], permaMeta: [], teamPresets: [], builds: [] };
+      const allBuildsList = computed(() => [...(buildsDb.builds || []), ...(resolvedCommunityPacks.value.activeBuilds || [])]);
       const buildsById = new Map((buildsDb.builds || []).map(b => [b.id, b]));
+      const allBuildsById = computed(() => new Map(allBuildsList.value.map(b => [b.id, b])));
       const twoHandedSet = new Set(buildsDb.twoHandedIds || []);
       const extraGearCatalog = computed(() => (buildsDb.extraGear || []).map(item => ({
         ...item,
@@ -11852,12 +12473,20 @@
             value: b.id
           });
         });
-        return [
+        const packBuilds = (resolvedCommunityPacks.value.activeBuilds || []).map(b => ({
+          label: `[Mod] ${b.name}${b._packName ? ` (${b._packName})` : ""}`,
+          value: b.id
+        }));
+        const out = [
           customGrp,
           ...tierOrder
             .filter(x => groups.get(x.key).length > 0)
             .map(x => ({ type: "group", label: x.label, key: x.key, children: groups.get(x.key) }))
         ];
+        if (packBuilds.length > 0) {
+          out.push({ type: "group", label: t("bdCommunityGrpLbl", "📦 社区 / Mod 流派"), key: "community_packs", children: packBuilds });
+        }
+        return out;
       });
 
       function ensureMemberStageState(m, activeStage = loadoutStage.value) {
@@ -11952,7 +12581,7 @@
       loadoutParty.forEach(m => ensureMemberStageState(m, loadoutStage.value));
 
       function getBuildById(id) {
-        return id ? (buildsById.get(id) || null) : null;
+        return id ? (allBuildsById.value.get(id) || buildsById.get(id) || null) : null;
       }
 
       function getCatalogItem(id) {
@@ -12337,6 +12966,7 @@
         const opts = [];
         opts.push({ key: "copyAiBrief", label: t("aiCopyBriefMenu", "复制 AI 存档简报 (MD)"), disabled: !currentSave.value });
         opts.push({ key: "aiMcpGuide", label: t("aiMcpGuideMenu", "AI / MCP 接入指南") });
+        opts.push({ key: "communityPacks", label: t("packsMenuLabel", "社区资料包 (Mod / BD)") });
         if (isLive.value && hasAiUndoAvailable.value) {
           opts.push({ key: "undoAiLoadout", label: t("bdUndoAiMenu", "撤销上次 AI 配装修改") });
         }
@@ -12354,6 +12984,7 @@
       function onSelectBdManageAction(key) {
         if (key === "copyAiBrief") { copyAiSaveBriefing(); return; }
         if (key === "aiMcpGuide") { openAiMcpModal(); return; }
+        if (key === "communityPacks") { openPacksModal(); return; }
         if (key === "undoAiLoadout") { undoLastAiBdUpdate(); return; }
         if (key === "syncNames") { syncPartyNamesToLoadout(); return; }
         if (key === "mechanics") { openMechanicsModal("matrices"); return; }
@@ -14580,7 +15211,7 @@
             const img = new Image();
             img.onload = () => resolve(img);
             img.onerror = () => { _spriteImgPromise = null; resolve(null); };
-            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.5.1";
+            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.6.0";
           });
         }
         return _spriteImgPromise;
@@ -17183,6 +17814,7 @@
                 }
                 isLive.value = true;
                 saves.value = sj.saves;
+                await fetchCommunityPacks();
                 if (resProf && resProf.ok) {
                   try {
                     const pj = await resProf.json();
@@ -17630,6 +18262,11 @@
         aiMcpModalOpen, aiMcpTab, aiMcpTestBusy, aiMcpTestStatus, mcpEndpointUrl, aiMcpSnippets, aiMcpPrompts, aiMcpToolsList,
         hasAiUndoAvailable, aiUndoBusy, aiSyncNotice,
         openAiMcpModal, testLocalMcpConnection, copySnippetText, copyAiSaveBriefing, undoLastAiBdUpdate,
+        packFileInputRef, packsModalOpen, packsModalTab, packsExpandedKey, packsImportReplace,
+        communityPacksEntries, communityPacksErrors, resolvedCommunityPacks, currentSaveModsList, allBuildsList,
+        packMatchTagType, packMatchStatusLabel, openPacksModal, triggerImportCommunityPack, onImportCommunityPackFile,
+        loadSampleCommunityPack, toggleCommunityPack, deleteCommunityPack, exportCommunityPack,
+        downloadCommunityPackTemplate, copyModPackAuthorPrompt,
         onSelectSave, refreshSaves, forceReparse, runDiff
       };
     }
