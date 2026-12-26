@@ -951,10 +951,13 @@ public static class SaveAnalyzer
                 }
             }
 
-            string lookupStats = it.Stats is "WYR_MonkAmulet_Amulet_AfterCombat" or "WYR_MonkAmulet_Amulet_NoGhost"
-                ? "UND_MonkAmulet_Amulet"
-                : it.Stats;
+            string lookupStats = it.Stats;
             var sMeta = !string.IsNullOrEmpty(lookupStats) ? itemsByStatsDict?[lookupStats] as JObject : null;
+            if (sMeta == null && it.Stats is "WYR_MonkAmulet_Amulet_AfterCombat" or "WYR_MonkAmulet_Amulet_NoGhost")
+            {
+                lookupStats = "UND_MonkAmulet_Amulet";
+                sMeta = itemsByStatsDict?[lookupStats] as JObject;
+            }
             var tMeta = !string.IsNullOrEmpty(it.Tpl) ? itemsByTplDict?[it.Tpl] as JObject : null;
             string fallbackSpecialName = !string.IsNullOrEmpty(it.Tpl) && specialNameByTpl.TryGetValue(it.Tpl, out string? spNm) ? spNm : it.Stats;
             string zhName = sMeta?["zh"]?.Value<string>() is string sz && sz.Length > 0 ? sz
@@ -1847,7 +1850,7 @@ public static class SaveAnalyzer
 
         var parsed = new JObject
         {
-            ["schemaVersion"] = 29,
+            ["schemaVersion"] = 30,
             ["hasEquippedDetection"] = hasEquippedDetection,
             ["degradedSections"] = degradedSections,
             ["cacheKey"] = cacheKey,

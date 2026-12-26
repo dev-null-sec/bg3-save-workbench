@@ -2920,6 +2920,7 @@ window.__BG3_BUILDS_DB__ = {
             "MAG_Evasive_Shoes"
           ],
           "amulet": [
+            "WYR_MonkAmulet_Amulet_AfterCombat",
             "UND_MonkAmulet_Amulet",
             "SCE_KhalidsGift",
             "MAG_ofGreaterHealth_Amulet"

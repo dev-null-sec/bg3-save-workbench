@@ -1,26 +1,32 @@
 {
-    "version":  "3.5.0",
-    "tag":  "v3.5.0",
-    "releasedAt":  "2026-12-25",
+    "version":  "3.5.1",
+    "tag":  "v3.5.1",
+    "releasedAt":  "2026-12-26",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "新增 AI 存档简报与本地 MCP 接入（支持同步 BD 沙盘）",
-    "titleEn":  "AI Save Briefing \u0026 Local MCP Server (With Live BD Planner Sync)",
+    "title":  "补齐第三幕「感知护符 (珍奇)」升级版、读档识别与坐标",
+    "titleEn":  "Add Act 3 Sentient Amulet (Very Rare), Save Recognition \u0026 Map Pin",
     "highlights":  [
-                       "顶部「更多工具」与 BD 规划「配装管理」新增「复制 AI 存档简报」：一键整理当前存档的章节进度、小队属性/专长/实穿装备、临近绝版关口漏项、本幕未拿核心装、背包与旅人箱闲置装备及进行中任务，自动遵循防剧透与中英文设置并剔除本机路径，网页版与本地版均可直接粘贴给任意 AI 讨论路线与配装。",
-                       "Windows 本地版内置只读 MCP 接口（支持本地 HTTP 与独立命令行两种接入方式），可直接接入 Codex CLI、Claude Code、Cursor、Cherry Studio 等客户端，提供 10 个工具（涵盖存档总览、关口与路线查漏、背包与配装查询、全图鉴与流派检索、任务与营地队列及存档对比），无需额外安装 Python 或 Node.js。",
-                       "支持 AI 将核验后的配装与永久增益分配方案直接写回工作台「智能 BD 规划」沙盘：写入前自动校验装备与流派名称防止编造，打开中的浏览器页面会在数秒内自动同步并在顶部展示修改说明，随时支持一键撤销恢复原配装；全过程严格只读游戏存档，不会修改任何 .lsv 文件。",
-                       "新增「AI / MCP 接入指南」弹窗：内置 Codex CLI、Claude Code 与 Cursor 等常见客户端的即抄配置、常用提问模板与本机连接自检按钮，方便快速完成接入。"
+                       "第三幕「利文顿 / 飞龙关」补齐被诅咒的武僧支线升级装备「感知护符 (珍奇)」（总图鉴 563→564 件）：标注 3 环无反噬粉碎音波、按武术骰回气（1d4/1d6/1d8）效果，以及敞怀神殿地下室希拉·克拉温石棺精确坐标（X: -12, Y: -1010）。",
+                       "修复读档解析器此前将第三幕升级后的「感知护符 (珍奇)」归并成第一幕蓝色「感知护符」的问题，现在本地与在线网页版均可独立识别紫色升级版，同时保留升级后自动计为已拥有第一幕原版的防漏判定（旧存档缓存自动刷新重解析）。",
+                       "同步补齐「帮助护符里的幽灵」任务双分支说明（拒绝承担诅咒并击败武僧升级珍奇护符 / 分担诅咒习得 3 环塔莎狂笑术并使护符失去灵力），修正原任务提示的笔误，并将散打武僧第三幕推荐项链首推更新为升级版「感知护符 (珍奇)」。"
                    ],
     "highlightsEn":  [
-                         "Added Copy AI Save Briefing (Markdown) to the header Tools menu, mobile menu, and Build Planner Manage menu: exports a compact, path-scrubbed summary of current Act progress, active party stats/feats/equipped gear, upcoming missable cutoffs, missing Act core items, unequipped bag/camp gear, and active quests—respecting current language and Spoiler-Safe settings on both Web and Desktop editions.",
-                         "Built a zero-dependency read-only MCP server into the Windows Desktop app (supporting both local Streamable HTTP and standalone stdio modes) for Codex CLI, Claude Code, Cursor, Cherry Studio, and other MCP clients, exposing 10 tools covering save overview, missable routes, inventory/loadout inspection, catalog \u0026 build search, quests/camp queue, and save diffing.",
-                         "Enabled reversible AI write-back into the Build Planner workspace: validates every item and build ID against the catalog before saving, auto-syncs open browser tabs within seconds with a change banner and 1-click Undo, and preserves strict read-only safety on all game .lsv saves.",
-                         "Added an in-app AI / MCP Setup Guide modal with live endpoint detection, ready-to-copy Codex CLI / Claude Code / Cursor configs, starter prompts, and a 1-click local MCP connectivity test."
+                         "Added the Act 3 upgraded Sentient Amulet (Very Rare) from Help the Cursed Monk to the Rivington / Wyrm\u0027s Crossing catalog (563 -\u003e 564 items), complete with Lv 3 Shatter (no Wisdom save backlash), Martial Arts die Ki Restoration (1d4/1d6/1d8), and exact map pin at Shirra Clarwen\u0027s sarcophagus in the Open Hand Temple cellar (X: -12, Y: -1010).",
+                         "Fixed the save parser (both Windows desktop and browser WebAssembly) merging the upgraded Very Rare Sentient Amulet into the Act 1 Rare version; upgraded saves now recognize the purple Very Rare variant independently while keeping the Act 1 Rare entry marked collected (existing save caches auto-refresh).",
+                         "Updated the Help the Spirit of the Amulet quest guide to clarify both Act 3 tomb outcomes (fight monk for Very Rare amulet vs. accept curse for Lv 3 Tasha\u0027s Hideous Laughter) and promoted Sentient Amulet (Very Rare) to the top Act 3 amulet recommendation for Open Hand Monk."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.5.0",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.5.0/bg3-save-workbench-v3.5.0-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.5.1",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.5.1/bg3-save-workbench-v3.5.1-win.zip",
     "history":  [
+                    {
+                        "version":  "3.5.1",
+                        "date":  "2026-12-26",
+                        "title":  "补齐第三幕「感知护符 (珍奇)」升级版、读档识别与坐标",
+                        "titleEn":  "Add Act 3 Sentient Amulet (Very Rare), Save Recognition \u0026 Map Pin",
+                        "summary":  "第三幕补齐被诅咒的武僧支线升级版「感知护符 (珍奇)」（总图鉴 564 件）与敞怀神殿地下精确坐标，修复读档独立识别并同步网页版 WASM 及武僧 BD 推荐。",
+                        "summaryEn":  "Added Act 3 upgraded Sentient Amulet (Very Rare) (564 catalog items) with Open Hand Temple cellar pin, updated desktop/WASM save recognition, and synced quest \u0026 Monk build guides."
+                    },
                     {
                         "version":  "3.5.0",
                         "date":  "2026-12-25",
@@ -690,17 +696,17 @@
                   {
                       "path":  "index.html",
                       "size":  1015551,
-                      "sha256":  "849114d84b05b821cceb95d2ce6c3f4df656f8e3cbd083c22a29960cdc58c854"
+                      "sha256":  "66a1999d59ea86d3eaf524b3a19d0309bc9be53d234b6dbae9fdf3259a694db5"
                   },
                   {
                       "path":  "README.md",
                       "size":  15243,
-                      "sha256":  "031d3fe8c7fc9d8603c8a2a1865ca3cf1d76152f214d0acfc50a533ef60b03ca"
+                      "sha256":  "1ad36b0954098c4eece3382847c88b443bd2ff7660043128484e24fd7574a93f"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  14917,
-                      "sha256":  "00e2d0d6950a5529c965e95bb40200b21ad51f3702c2bdb1f88fb88172656c9b"
+                      "sha256":  "a64f1bd2dd762e8b745fc65a6cf87ec7714ac36781d0df9ffd545aea25979951"
                   },
                   {
                       "path":  "启动存档工作台.bat",
@@ -715,12 +721,12 @@
                   {
                       "path":  "bin/Bg3SaveCore.dll",
                       "size":  173568,
-                      "sha256":  "5afcd93cc306b4ced4fc6f061e4a0097e9ca0d6e3ed0be3860d28549c6b3f9dd"
+                      "sha256":  "5233372388bff45e62b866d7d77d5aef031ca2ba605fbfed8439b4739101cd0b"
                   },
                   {
                       "path":  "bin/Bg3SaveTool.dll",
                       "size":  102912,
-                      "sha256":  "4a2b3d599b58b69b463af8cbb651757b333a3691dfed3aba9b16200ca035e566"
+                      "sha256":  "a22ea884d82857b88841216f81c67526731c8aa57565453c03d8e28d4ddaeabc"
                   },
                   {
                       "path":  "bin/Bg3SaveTool.deps.json",
@@ -735,12 +741,12 @@
                   {
                       "path":  "bin/parse_save.ps1",
                       "size":  11099,
-                      "sha256":  "7e14a865c1ade6b39d18886629a23101919bbbd37bed2ef5632d665cd249787c"
+                      "sha256":  "dbe05813fa79a163cda3ee29945f870f173bef1eeecc45a62b56aed9c799eb03"
                   },
                   {
                       "path":  "bin/server.ps1",
                       "size":  92565,
-                      "sha256":  "c32c923eb52586ca422ea19d889f666a8eeb1b93496312a1af5752e228e6fa48"
+                      "sha256":  "df37f18164658277be7f4ef206d72cbf7f4a56ca114366a63a94d5075eaf2795"
                   },
                   {
                       "path":  "data/achievements.js",
@@ -754,18 +760,18 @@
                   },
                   {
                       "path":  "data/builds_db.js",
-                      "size":  399019,
-                      "sha256":  "483b4522764905434babdff428463318c19f1e375a16263bcc1470416763516e"
+                      "size":  399068,
+                      "sha256":  "960d07b7930292b4f8c2554a5824c072aa218bd8a0dc1d9877bd969b0474ca7c"
                   },
                   {
                       "path":  "data/builds_db.json",
-                      "size":  398991,
-                      "sha256":  "9a8dde8f95dc299fc73fcb8aa0b888afe9b36f25d3b4fb27e8590bcdb00d85fb"
+                      "size":  399040,
+                      "sha256":  "f735ece11ba65801d39fab51a12ff824b178a2a0bd14fb4d0a6e5ab0fae8cb97"
                   },
                   {
                       "path":  "data/catalog.js",
-                      "size":  462816,
-                      "sha256":  "461044b0592fa7772e1e1b1b6233a3d97375895f3206b3c2b519d874847aecda"
+                      "size":  464445,
+                      "sha256":  "3e0e8aef5bfc79d105b58a42f4b352ed52767155effd181802524c53a6a3617e"
                   },
                   {
                       "path":  "data/demo_snapshot.js",
@@ -774,8 +780,8 @@
                   },
                   {
                       "path":  "data/game_dict.json",
-                      "size":  8847020,
-                      "sha256":  "06bc3a773ad14b332b9464c6940c06c265d83d08e5a8c9362968bce43e7f68e7"
+                      "size":  3566674,
+                      "sha256":  "d7935e41df3217905ed204ab33dca6857f9af13f0055f026cd92d4f731ca53f0"
                   },
                   {
                       "path":  "data/guide_checklist.js",
@@ -789,18 +795,18 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  906109,
-                      "sha256":  "a7abf85066cf59a7413af7fd3d1a12e60ada96abc1c26b6fca0f211d01e072d5"
+                      "size":  907786,
+                      "sha256":  "d4af9b0098d3bc77893c35980f2da84b82ace70165bfd177e016aadba8c2c9a5"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  906083,
-                      "sha256":  "c7123458589214f7d237a93dfa8fa74d593234c5c629d82e4cdae30e95dc6968"
+                      "size":  907760,
+                      "sha256":  "39f8088d3ab619892ac4040d8aa73b3d1e9166da2d4ddb5f241b4b137c33dcd2"
                   },
                   {
                       "path":  "data/item_catalog.json",
-                      "size":  462790,
-                      "sha256":  "22e97c971196bb5313cec9052243faeabb4a05eb3581ba27df752569c6fe9b56"
+                      "size":  464419,
+                      "sha256":  "cdece91bfc051d8aa6b01bef7f88406b77a98c3dea471849025c1030d7baf18e"
                   },
                   {
                       "path":  "data/items_sprite.jpg",
@@ -824,13 +830,13 @@
                   },
                   {
                       "path":  "data/quest_guides.js",
-                      "size":  151457,
-                      "sha256":  "a64e089d2691eae478ec1c5d3b88c5dc514716942dfa9717554e6387fbfe3501"
+                      "size":  151834,
+                      "sha256":  "feb91e9405ef81a8ac3300ebbc528f8e895842388d69df4f0d229d116a63733d"
                   },
                   {
                       "path":  "data/quest_guides.json",
-                      "size":  151426,
-                      "sha256":  "cb45e752ccf85b28af25ca43353371412a6982083281f5ac2dd6a382942be33f"
+                      "size":  151803,
+                      "sha256":  "a3dfd5577a370166dac8b278c7fe85fb62a37b7555186f768ee47b2e49f30ee9"
                   },
                   {
                       "path":  "data/story_romance.js",
@@ -1110,17 +1116,17 @@
                   {
                       "path":  "wasm/_framework/Bg3SaveCore.wasm",
                       "size":  173333,
-                      "sha256":  "5e032a0cad497d5ca0958a2ba8e62f476a89adc70452ee9d1a61f7737c9ed508"
+                      "sha256":  "d2b3e9e3b5e02b9a70a15eea53924e67509a4dbe365a9c2c3e7ab9ffb7e985a0"
                   },
                   {
                       "path":  "wasm/_framework/Bg3SaveWasm.wasm",
                       "size":  10005,
-                      "sha256":  "9c7cf5109d87e24d9d68b1513e2c6b480fdc5f73dab52604e44b667a309b4750"
+                      "sha256":  "e215b8df783e9a92c210c927a1727a7643b981cf0bf2de4df901097151ee5251"
                   },
                   {
                       "path":  "wasm/_framework/blazor.boot.json",
                       "size":  6652,
-                      "sha256":  "8cceb6b1b24c26c6abbf4ab6b5755113c96322821160ac500317c914420bc210"
+                      "sha256":  "3962afd5ffc3bf8fe33b67956448c34dd1cf4802dd733b923706f019652f7907"
                   },
                   {
                       "path":  "wasm/_framework/dotnet.js",

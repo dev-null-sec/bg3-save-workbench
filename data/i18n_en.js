@@ -252,7 +252,7 @@ window.__BG3_I18N_EN__ = {
     "onboardVetTitle": "⚔️ Multi-Run / Honour Mode",
     "onboardVetTag": "Full Tracker",
     "onboardVetDesc": "<b>Already beat the game or don't mind spoilers</b> — want full Honour tips, cutoffs & 100% achievements.",
-    "onboardVetB1": "Unlocks all 563 items, 47 interactive maps & all 158 quest guides",
+    "onboardVetB1": "Unlocks all 564 items, 47 interactive maps & all 158 quest guides",
     "onboardVetB2": "Shows cross-Act cutoff warnings & Honour Boss legendary mechanics",
     "onboardVetB3": "Reveals full pending Long Rest queue & all companion romance gates",
     "onboardVetBtn": "Enter Full / Honour Mode →",
@@ -331,7 +331,7 @@ window.__BG3_I18N_EN__ = {
     "tagModalAdvancedTitle": "Advanced: Override Catalog Region / Source / Effect",
     "toastFilledFromOwnedDetail": "Filled/swapped {n} slot(s): {list}",
     "diagToolsMenu": "Diagnostics",
-    "itemDetailGenericNote": "Detected in save inventory (not in the 563-item unique catalog).",
+    "itemDetailGenericNote": "Detected in save inventory (not in the 564-item unique catalog).",
     "itemDetailSaveHolderSrc": "Currently held by: {owner}",
     "returnBarJumpMap": "Map Pin: {name}",
     "actAllLabel": "All Acts",
@@ -450,13 +450,13 @@ window.__BG3_I18N_EN__ = {
     "msKpiSpecialBadge": "Auras / Summons",
     "msKpiSpecialSub": "Resonance Stone / Iron Flask / Runepowder...",
     "msSectionSpecial": "Special Non-Slot Utility & Combat Items ({done} / {total})",
-    "msSpecialIntro": "Tracks high-value non-slot items (inventory auras, free summons, boss-cheese bombs & story tools) without polluting the 563-item equipment catalog.",
+    "msSpecialIntro": "Tracks high-value non-slot items (inventory auras, free summons, boss-cheese bombs & story tools) without polluting the 564-item equipment catalog.",
     "msSpecialSaveOk": "✓ In Save Bag/Chest ({owners})",
     "msSpecialManualOk": "✓ Checked",
     "msSpecialTodo": "Not Tracked / Check",
     "msEmptySpecialSpoiler": "🛡 Spoiler Shield active (up to Act {act}): future-act utility items are locked or all visible ones are checked.",
     "msEmptySpecial": "All filtered special utility items are marked!",
-    "catSpecialRedirectBanner": "Looking for non-equipment utility item(s) ({names})? They are tracked separately under Permas & Pitfalls → Special Utility Items (kept separate from the 563-item gear count).",
+    "catSpecialRedirectBanner": "Looking for non-equipment utility item(s) ({names})? They are tracked separately under Permas & Pitfalls → Special Utility Items (kept separate from the 564-item gear count).",
     "catSpecialRedirectBtn": "Go to Special Utility Items ↗",
     "msKpiNodes": "🧭 Missable Story Nodes",
     "msKpiNodesBadge": "Missables",
@@ -9673,7 +9673,7 @@ window.__BG3_I18N_EN__ = {
         "trigger": "Loot the Sentient Amulet from the Adamantine chest near the Lava Elemental in Grymforge",
         "nextHint": "Kill or sneak past the Lava Elemental to loot the **Sentient Amulet**, then keep it until Act 3's Open Hand Temple basement.",
         "cutoff": "Loot the amulet in Act 1; finish the quest in Act 3 Open Hand Temple basement",
-        "tip": "Great early Monk item (free Ki Point restore + Tasha's Hideous Laughter). Hold onto it until Act 3 to upgrade it beneath the Open Hand Temple in Rivington.",
+        "tip": "Loot the Rare Sentient Amulet (restores 2 Ki + Shatter) in Act 1 and bring it to Shirra Clarwen's sarcophagus in Act 3's Open Hand Temple cellar (X: -12, Y: -1010). Two outcomes: refuse to take on the monk's madness and defeat him to upgrade it into Sentient Amulet (Very Rare) (Martial Arts die Ki Restoration + Lv 3 Shatter with no Wisdom save drawback); or accept the curse to permanently learn Lv 3 Tasha's Hideous Laughter (1/Long Rest) while the amulet loses its magic.",
         "perma": ""
       },
       "GLO_Tadpole_SUB_Society": {
@@ -11916,7 +11916,13 @@ window.__BG3_I18N_EN__ = {
     "UND_MonkAmulet_Amulet": {
       "effect": "Grants spells: Shatter, Talk to the Sentient Amulet, Ki Restoration.",
       "desc": "Warm as sunlight—just looking at this amulet tugs a smile onto your face.",
-      "source": "Act 1 · Grymforge: Adamantine chest on the lava island across from the forge",
+      "source": "Act 1 · Grymforge: Adamantine chest on the lava island across from the forge (upgradeable to Sentient Amulet (Very Rare) in Act 3 Open Hand Temple cellar at Shirra Clarwen's sarcophagus)",
+      "tierNote": ""
+    },
+    "WYR_MonkAmulet_Amulet_AfterCombat": {
+      "effect": "Grants spells: Shatter (Level 3, no Wisdom save backlash), Ki Restoration (restores Ki Points equal to your Martial Arts die: 1d4/1d6/1d8).",
+      "desc": "Warm as sunlight—with the cursed monk defeated, the madness lifts and the amulet's spiritual power grows stronger.",
+      "source": "Act 3 · Rivington Open Hand Temple Cellar (Shirra Clarwen's sarcophagus): Bring the Act 1 Sentient Amulet to conclude Help the Cursed Monk, refuse to take on his madness, and defeat him to upgrade it (accepting the madness instead teaches Lv 3 Tasha's Hideous Laughter while depowering the amulet).",
       "tierNote": ""
     },
     "MAG_Healer_DisengageOnHeal_ChainShirt": {
@@ -15042,6 +15048,11 @@ window.__BG3_I18N_EN__ = {
       "desc": "3m radius burst within 18m dealing 3d8 Thunder damage (CON save halves; inorganic/stone targets have Disadvantage).",
       "meta": "Action · Once per Short Rest"
     },
+    "粉碎音波 (3环)": {
+      "name": "Shatter (Lv 3)",
+      "desc": "3m radius burst within 18m dealing 4d8 Thunder damage (CON save halves; inorganic/stone targets have Disadvantage; upgraded amulet removes the Wisdom save backlash).",
+      "meta": "Action · Once per Long Rest"
+    },
     "与感知护符交谈": {
       "name": "Talk to the Sentient Amulet",
       "desc": "Speak with the consciousness lingering inside the Sentient Amulet.",
@@ -15050,6 +15061,11 @@ window.__BG3_I18N_EN__ = {
     "回气": {
       "name": "Ki Restoration",
       "desc": "Draw on the amulet's spiritual power to restore 2 Ki Points.",
+      "meta": "Action · Once per Long Rest"
+    },
+    "回气 (武术骰)": {
+      "name": "Ki Restoration (Martial Arts Die)",
+      "desc": "Draw on the amulet's spiritual power to restore a number of Ki Points equal to your Martial Arts die (1d4 / 1d6 / 1d8).",
       "meta": "Action · Once per Long Rest"
     },
     "荆雹术": {

@@ -12,7 +12,7 @@
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v3.5.0-C9A45C?style=flat-square" alt="Release v3.5.0" />
+    <img src="https://img.shields.io/badge/Release-v3.5.1-C9A45C?style=flat-square" alt="Release v3.5.1" />
   </a>
   <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
@@ -85,7 +85,7 @@
 ## 🧭 能用来做什么
 
 ### 1. 读档查装备与自动隐藏已拿地图标点
-- 覆盖全三幕 563 件可获取装备与 38 位商人，直接读出每件装备现在穿在谁身上、在谁背包、在旅人箱、在营地队友手里，还是还没捡。
+- 覆盖全三幕 564 件可获取装备与 38 位商人，直接读出每件装备现在穿在谁身上、在谁背包、在旅人箱、在营地队友手里，还是还没捡。
 - 商人页按地区和商人归类货单，统计未买核心装和所需金币；已经喂给盖尔或卖掉的装备可以手动勾掉。
 - 内置 47 张原版小地图，标出装备、地狱铁、秘银矿、精金模具和灵吸怪标本位置。切到「未获取」后已拿标点会自动隐藏，站内任意 `(X, Y)` 坐标点一下就能直接定位。
 
@@ -137,7 +137,7 @@
 | 存档总览与全队状态 | 47 张互动大地图与标点详情 |
 | :---: | :---: |
 | ![存档总览](docs/screenshots/overview.png) | ![互动大地图](docs/screenshots/map.png) |
-| **563 件装备图鉴与获取状态** | **按商人分组采购清单** |
+| **564 件装备图鉴与获取状态** | **按商人分组采购清单** |
 | ![装备图鉴](docs/screenshots/catalog.png) | ![商人采购清单](docs/screenshots/vendors.png) |
 | **四人配装规划与存档洗点对照** | **分幕挑装与替补查询** |
 | ![智能配装](docs/screenshots/loadout.png) | ![槽位挑选](docs/screenshots/loadout_picker.png) |
@@ -254,7 +254,7 @@ bg3-save-workbench/
 │   ├── Bg3SaveWasm.src/           # 浏览器 WebAssembly 桥接层
 │   ├── parse_save.ps1             # 存档扫描与缓存控制
 │   └── server.ps1                 # 本地静态服务、F5 监听与在线更新
-├── data/                          # 563 件装备数据、47 张地图、任务/剧情/配装与英文词库
+├── data/                          # 564 件装备数据、47 张地图、任务/剧情/配装与英文词库
 ├── docs/screenshots/              # README 界面截图与操作演示动图
 └── tests/                         # 回归测试与校验脚本
 ```

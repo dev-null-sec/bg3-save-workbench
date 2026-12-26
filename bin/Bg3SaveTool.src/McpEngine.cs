@@ -291,7 +291,7 @@ internal sealed class McpEngine
             int n = sr.Read(buf, 0, buf.Length);
             string head = new string(buf, 0, n);
             var m = System.Text.RegularExpressions.Regex.Match(head, @"""schemaVersion""\s*:\s*(\d+)");
-            return m.Success && int.TryParse(m.Groups[1].Value, out int sv) && sv >= 29;
+            return m.Success && int.TryParse(m.Groups[1].Value, out int sv) && sv >= 30;
         }
         catch { return false; }
     }
@@ -330,7 +330,7 @@ internal sealed class McpEngine
             try
             {
                 var cached = JObject.Parse(File.ReadAllText(pJson, Utf8NoBom));
-                if ((cached["schemaVersion"]?.Value<int>() ?? 0) >= 29)
+                if ((cached["schemaVersion"]?.Value<int>() ?? 0) >= 30)
                     return (hit, cached);
             }
             catch { }

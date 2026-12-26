@@ -12,7 +12,7 @@ Strictly read-only—never touches game files or saves, never flags Honour Mode 
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v3.5.0-C9A45C?style=flat-square" alt="Release v3.5.0" />
+    <img src="https://img.shields.io/badge/Release-v3.5.1-C9A45C?style=flat-square" alt="Release v3.5.1" />
   </a>
   <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
@@ -85,7 +85,7 @@ Turn on Spoiler-Safe mode to hide later acts and unrecruited companions, inspect
 ## 🧭 What It Does
 
 ### 1. Save-Synced Gear Audit & Auto-Hiding Interactive Maps
-- Covers 563 obtainable items and 38 merchants across Acts 1–3, showing whether each item is equipped, in party backpacks, inside Camp Traveller's Chests, held by camp companions, or still uncollected.
+- Covers 564 obtainable items and 38 merchants across Acts 1–3, showing whether each item is equipped, in party backpacks, inside Camp Traveller's Chests, held by camp companions, or still uncollected.
 - Groups merchant stock by region with total `gp` needed for missing core gear, and lets you manually check off items fed to Gale or skipped.
 - Includes 47 unpacked mini-maps plotting gear, Infernal Iron, Mithral Ore, Adamantine Moulds, and Mind Flayer Parasites. Owned items hide automatically in the Missing filter, and clicking any `(X, Y)` coordinate jumps straight to that pin.
 
@@ -137,7 +137,7 @@ Turn on Spoiler-Safe mode to hide later acts and unrecruited companions, inspect
 | Save Overview & Party Status | 47 Interactive Maps |
 | :---: | :---: |
 | ![Save Overview](docs/screenshots/en/overview.png) | ![Interactive Maps](docs/screenshots/en/map.png) |
-| **563-Item Gear Catalog** | **By-Merchant Shopping List** |
+| **564-Item Gear Catalog** | **By-Merchant Shopping List** |
 | ![Gear Catalog](docs/screenshots/en/catalog.png) | ![Merchants](docs/screenshots/en/vendors.png) |
 | **4-Hero Build Planner & Live Audit** | **Slot Picker & Alternatives** |
 | ![Build Planner](docs/screenshots/en/loadout.png) | ![Slot Picker](docs/screenshots/en/loadout_picker.png) |
@@ -247,7 +247,7 @@ bg3-save-workbench/
 │   ├── Bg3SaveWasm.src/           # Browser WebAssembly bridge
 │   ├── parse_save.ps1             # Save scan & cache coordinator
 │   └── server.ps1                 # Local server, F5 watcher & online updater
-├── data/                          # 563 items, 47 maps, quests, story, builds & EN pack
+├── data/                          # 564 items, 47 maps, quests, story, builds & EN pack
 ├── docs/screenshots/              # Bilingual screenshots & walkthrough GIFs
 └── tests/                         # Regression tests & dataset verification
 ```
