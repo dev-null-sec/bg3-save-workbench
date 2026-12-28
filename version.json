@@ -1,26 +1,34 @@
 {
-    "version":  "3.6.1",
-    "tag":  "v3.6.1",
+    "version":  "3.7.0",
+    "tag":  "v3.7.0",
     "releasedAt":  "2026-12-28",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "全站暗亮主题视觉细节优化、层级降噪与移动端首屏排版改进",
-    "titleEn":  "Dark/Light Visual Polish, Decluttered Controls \u0026 Compact Mobile Layout",
+    "title":  "桌面端左侧分组导航改版、总览与智能配装首屏重构及全站降噪",
+    "titleEn":  "Left Grouped Sidebar Shell, Rebuilt Overview \u0026 Build Planner First-Fold \u0026 Site-Wide Declutter",
     "highlights":  [
-                       "优化全站暗色与浅色主题视觉细节：去掉圆角卡片、提示横幅、任务/图鉴/成就及 Boss 列表的粗彩色左边条与彩色发光，统一改为等宽细边框与柔和底色，并增强卡片顶缘层次与深浅模式对比度。",
-                       "精简总览与智能 BD 规划界面层级：总览「出战小队实况」改用中性底色徽章且仅对缺失增益标红；BD 规划将最高权重留给「按当前存档职业自动匹配」，阶段与算力切换改用微浮雕描边，同时合并去重角色卡内重复显示的永久增益标签。",
-                       "统一各板块图标与精简冗余说明：将总览备份条、BD 快捷阵容、任务/成就/剧情统计卡与弹窗标题中的零散表情替换为统一线条图标徽章，并删去各页签下重复标题的说明文字。",
-                       "改进移动端与无障碍浏览体验：压缩手机端任务与统计卡片高度，首屏即可看到首条任务内容；补充键盘快速跳转主内容区，并自动适配系统的减弱动态效果、降低透明与高对比度设置。"
+                       "桌面端升级为单行极简顶栏与左侧分组导航：撤掉原本占屏的顶部多层操作条，改为 52px 单行顶栏配 216px 左侧分组侧栏（「核心查漏」与「构筑与防漏」），并整体收束在宽屏居中容器内，大屏与带鱼屏下布局始终紧凑居中；手机端保持底部导航不变。",
+                       "重构存档总览与智能配装首屏：总览砍掉 2×3 表格大卡片与独立底栏，改为紧凑页头条、4 张可点击直跳的大数字进度 KPI 卡与单行 5 幕条，让「出战小队实况」直接进入首屏并隐藏空状态杂项；智能配装将 5 套快捷阵容压成单行胶囊（悬停查看明细），首屏一次可看清更多装备槽位。",
+                       "全站 9 大板块统一降噪与排版升级：图鉴、地图、任务、永久增益、背包营地、剧情长休与成就防漏统一改为齐边页头并拆减多层卡片嵌套；未选中的筛选按钮与地图图层开关改为无边框静默样式，互动地图纵向视野增高，成就页默认隐藏内部技术日志串。",
+                       "全站中英文案瘦身与暗亮双主题精调：缩短侧栏导航、按钮与状态提示中的冗长说明，加深暗黑石板与古铜金层次并同步优化浅色模式与手机端 5 幕对称排版，补齐 74 项英文词条保持中英双语一致。"
                    ],
     "highlightsEn":  [
-                         "Refined Dark and Light theme visuals: removed thick colored left stripes and colored glows from rounded cards, update banners, quest/catalog/achievement cards, and the Boss sidebar in favor of uniform semantic borders, subtle top highlights, and cleaner contrast.",
-                         "Decluttered Overview and Build Planner controls: Active Party live status now uses neutral chips with red reserved for missing buffs; Build Planner keeps one solid primary action (Auto-Match Party Classes) with bordered gold segments for Act/bonus modes, and deduplicates repeated permanent bonus pills inside hero cards.",
-                         "Unified icons and trimmed redundant copy: replaced mixed emojis across the backup tray, Build Planner presets, KPI tiles, and modal headers with consistent tinted line-icon badges, and removed subtitles that merely repeated card titles.",
-                         "Improved mobile density and accessibility: compacted mobile KPI tiles so the first quest card fits on screen immediately, added a keyboard Skip-to-Content shortcut, and honored OS reduced-motion, reduced-transparency, and high-contrast preferences."
+                         "New Desktop Shell (52px Slim Topbar + Grouped Left Sidebar): replaced the stacked multi-row top bar with a compact 52px topbar and a 216px grouped left sidebar (Core Tracking \u0026 Builds/Completion) framed inside a centered wide container so 1440p and 2560p ultrawide displays stay tightly composed; mobile keeps its native bottom dock.",
+                         "Rebuilt Overview \u0026 Build Planner First-Fold: Overview replaces the 2x3 metadata table with a sleek save header strip, 4 clickable KPI progress cards, and a single-row 5-Act bar so Active Party gear rises directly above the fold with empty-state noise hidden; Build Planner compacts its 5 team presets into a single scrollable pill row (full details on hover) so far more equipment slots fit on screen.",
+                         "Site-Wide Declutter Across All 9 Views: unified flush page headers and flattened nested cards across Catalog, Map, Quests, Perma Buffs, Camp Stash, Camp Queue, and Achievements; inactive filter pills and map category toggles now stay borderless until active, the interactive map gains vertical height, and internal save log strings are moved out of achievement prose.",
+                         "Streamlined Bilingual Copy \u0026 Dual-Theme Contrast: trimmed verbose labels across navigation, buttons, and status bars, deepened Dark Obsidian/Bronze contrast alongside crisp Light Mode and symmetrical mobile Act cards, and added 74 synced English UI strings."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.6.1",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.6.1/bg3-save-workbench-v3.6.1-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.7.0",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.7.0/bg3-save-workbench-v3.7.0-win.zip",
     "history":  [
+                    {
+                        "version":  "3.7.0",
+                        "date":  "2026-12-28",
+                        "title":  "桌面端左侧分组导航改版、总览与智能配装首屏重构及全站降噪",
+                        "titleEn":  "Left Grouped Sidebar Shell, Rebuilt Overview \u0026 Build Planner First-Fold \u0026 Site-Wide Declutter",
+                        "summary":  "桌面端升级为 52px 单行顶栏与左侧分组导航，总览改为 4 卡 KPI 与单行 5 幕条并将小队实况提进首屏，智能配装压缩快捷阵容为单行胶囊，全站拆减套盒并精简双语文案。",
+                        "summaryEn":  "Upgraded desktop layout to a 52px single-row topbar with grouped left sidebar, rebuilt Overview with 4 KPI cards and compact Act strip bringing party status above the fold, compacted Build Planner presets into a single scrollable row, and decluttered filters and copy site-wide."
+                    },
                     {
                         "version":  "3.6.1",
                         "date":  "2026-12-28",
@@ -713,18 +721,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  1054510,
-                      "sha256":  "ff35173bca09f882a20be36534bca29acb11e5acaedf77af6039588106432f91"
+                      "size":  1053589,
+                      "sha256":  "56292e43a8142a05be70ca20f170ba7999c756d034f13ca5149f8167b8a29a0d"
                   },
                   {
                       "path":  "README.md",
                       "size":  15243,
-                      "sha256":  "a68acd085484067c84f29ead622c4a6ff1620c902be7810428e5e151c7df8f3b"
+                      "sha256":  "53687388c64edfc912649f78fa1c58b257ae046beb0e1ca8f6c43f826636d4d7"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  14917,
-                      "sha256":  "eb96c6f4da6bf26d9ca28e3d0aa9402304d54e47d841abc898bcde92ad532ddc"
+                      "sha256":  "4652376c95044676988c6ebafb4fb9f6451854c26f8e8dee5a70db090b02972d"
                   },
                   {
                       "path":  "启动存档工作台.bat",
@@ -813,13 +821,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  914037,
-                      "sha256":  "ce55292c26f0f2f45b6f230bff6a46ab32c600d9f48385ec42f8b10c42066f8e"
+                      "size":  914375,
+                      "sha256":  "16b1c255d09004dc336d8c9a6138bbb8a7d6e86916ad4d33b875b544f4110474"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  914011,
-                      "sha256":  "875badf492f824a5b4a59322143ec9c4825c7460f4e2e97cd528a3b175efd58e"
+                      "size":  914349,
+                      "sha256":  "9c87abce728dd1c6fddd07bd73ea09aba73bc67955bf4bbef67c218f63187c2e"
                   },
                   {
                       "path":  "data/item_catalog.json",
@@ -893,8 +901,8 @@
                   },
                   {
                       "path":  "vendor/workbench.css",
-                      "size":  170660,
-                      "sha256":  "06f9ab56662e54e922c210a6fc0ed99040be967751b7afacefb00476cd729d29"
+                      "size":  189310,
+                      "sha256":  "e2d3f71da010994a950093fed27ef0ac593c7f5dc051969f0027c1b941d0f942"
                   },
                   {
                       "path":  "data/maps/bgo_ansur.jpg",
