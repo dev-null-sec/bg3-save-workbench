@@ -143,7 +143,7 @@ public static class StoryRomanceEvaluator
         _ => int.TryParse(AsStr(o), NumberStyles.Integer, CultureInfo.InvariantCulture, out int v) ? v : 0
     };
 
-    public static JObject BuildSummary(Story? story, JObject? srData, string levelId, string? storyLoadError = null)
+    public static JObject BuildSummary(Story? story, JObject? srData, string levelId, string? storyLoadError = null, bool storySkipped = false)
     {
         Dictionary<string, List<List<object?>>>? dbs = null;
         string? err = storyLoadError;
@@ -158,22 +158,33 @@ public static class StoryRomanceEvaluator
                 err = $"剧情数据库提取失败：{ex.Message}";
             }
         }
-        return BuildSummaryFromDbs(dbs, srData, levelId, err);
+        return BuildSummaryFromDbs(dbs, srData, levelId, err, storySkipped);
     }
 
-    public static JObject BuildSummaryFromDbs(Dictionary<string, List<List<object?>>>? dbs, JObject? srData, string levelId, string? storyLoadError = null)
+    public static JObject BuildSummaryFromDbs(Dictionary<string, List<List<object?>>>? dbs, JObject? srData, string levelId, string? storyLoadError = null, bool storySkipped = false)
     {
         if (dbs == null || srData == null)
         {
-            string reason = srData == null
-                ? "缺少 story_romance.json 剧情数据库"
-                : !string.IsNullOrEmpty(storyLoadError)
-                    ? $"StorySave.bin 解析失败：{storyLoadError}"
-                    : "存档缺少 StorySave.bin 或未包含剧情数据库";
+            string reason = storySkipped
+                ? "已按兼容模式跳过长休剧情库（不影响装备、地图与任务查漏）"
+                : srData == null
+                    ? "缺少 story_romance.json 剧情数据库"
+                    : !string.IsNullOrEmpty(storyLoadError)
+                        ? $"StorySave.bin 解析失败：{storyLoadError}"
+                        : "存档缺少 StorySave.bin 或未包含剧情数据库";
+            string reasonEn = storySkipped
+                ? "Skipped camp/story database in compatibility mode (gear, map & quest checks unaffected)"
+                : srData == null
+                    ? "Missing story_romance.json reference database"
+                    : !string.IsNullOrEmpty(storyLoadError)
+                        ? $"StorySave.bin parse failed: {storyLoadError}"
+                        : "Save is missing StorySave.bin or story database";
             return new JObject
             {
                 ["available"] = false,
+                ["skipped"] = storySkipped,
                 ["reason"] = reason,
+                ["reasonEn"] = reasonEn,
                 ["longRestCount"] = 0,
                 ["estimatedRestsNeeded"] = 0,
                 ["activeCamp"] = "",

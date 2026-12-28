@@ -1366,6 +1366,139 @@ Test("Regression: Milestones empty extraQuests.doneSteps requires completed stat
     Assert(m2Ev.Any(e => e.Contains("Q_DONE", StringComparison.Ordinal)), $"Completed milestone must retain completion evidence, got [{string.Join(", ", m2Ev)}]");
 });
 
+Test("SaveAnalyzer.Analyze supports skipStory degraded mode and emits ordered sub-stage callbacks with entry sizes", () =>
+{
+    var refs = new SaveRefData(
+        new JObject
+        {
+            ["quests"] = new JObject(),
+            ["itemsByStats"] = new JObject(),
+            ["itemsByTpl"] = new JObject(),
+            ["charsByTpl"] = new JObject(),
+        },
+        new JObject
+        {
+            ["permaBonuses"] = new JArray(),
+            ["milestones"] = new JArray(),
+            ["missableGates"] = new JArray(),
+            ["bossTips"] = new JArray(),
+            ["fatalChoices"] = new JArray(),
+        },
+        new JObject
+        {
+            ["camps"] = new JObject(),
+            ["campNights"] = new JArray(),
+            ["companions"] = new JArray(),
+        });
+
+    string lsxXml = """
+    <?xml version="1.0" encoding="utf-8"?>
+    <save>
+      <version major="4" minor="0" revision="9" build="331" />
+      <region id="Quests">
+        <node id="root" />
+      </region>
+    </save>
+    """;
+    Resource gRes;
+    using (var xms = new MemoryStream(Encoding.UTF8.GetBytes(lsxXml), writable: false))
+    using (var xr = new LSXReader(xms))
+    {
+        gRes = xr.Read();
+    }
+    byte[] globalsBytes;
+    using (var lsfMs = new MemoryStream())
+    {
+        var writer = new LSFWriter(lsfMs)
+        {
+            Version = LSLib.LS.Enums.LSFVersion.VerBG3,
+            Compression = CompressionMethod.None,
+        };
+        writer.Write(gRes);
+        globalsBytes = lsfMs.ToArray();
+    }
+
+    byte[] saveInfoBytes = Encoding.UTF8.GetBytes("""{"Save Name":"SkipStoryTest","Current Level":"WLD_Main_A","Active Party":{"Characters":[]}}""");
+    // Deliberately malformed StorySave.bin payload to verify skipStory never extracts/parses it
+    byte[] badStoryBytes = new byte[4096];
+    Array.Fill(badStoryBytes, (byte)0x5A);
+
+    var payloads = new (string Name, byte[] Data)[]
+    {
+        ("SaveInfo.json", saveInfoBytes),
+        ("Globals.lsf", globalsBytes),
+        ("StorySave.bin", badStoryBytes),
+    };
+    using var ms = new MemoryStream();
+    using var bw = new BinaryWriter(ms, Encoding.UTF8, leaveOpen: true);
+    bw.Write(new byte[40]);
+    byte[] rawList = new byte[payloads.Length * 272];
+    for (int i = 0; i < payloads.Length; i++)
+    {
+        long off = ms.Position;
+        bw.Write(payloads[i].Data);
+        int baseOff = i * 272;
+        byte[] nb = Encoding.UTF8.GetBytes(payloads[i].Name);
+        Array.Copy(nb, 0, rawList, baseOff, nb.Length);
+        BitConverter.GetBytes((uint)((ulong)off & 0xFFFFFFFF)).CopyTo(rawList, baseOff + 256);
+        BitConverter.GetBytes((ushort)(((ulong)off >> 32) & 0xFFFF)).CopyTo(rawList, baseOff + 260);
+        rawList[baseOff + 262] = 0;
+        rawList[baseOff + 263] = 0;
+        BitConverter.GetBytes((uint)payloads[i].Data.Length).CopyTo(rawList, baseOff + 264);
+        BitConverter.GetBytes((uint)payloads[i].Data.Length).CopyTo(rawList, baseOff + 268);
+    }
+    byte[] compList = new byte[LZ4Codec.MaximumOutputSize(rawList.Length)];
+    int compLen = LZ4Codec.Encode(rawList, 0, rawList.Length, compList, 0, compList.Length);
+    Array.Resize(ref compList, compLen);
+    ulong listOff = (ulong)ms.Position;
+    bw.Write((uint)payloads.Length);
+    bw.Write((uint)compList.Length);
+    bw.Write(compList);
+    ms.Position = 0;
+    bw.Write(0x4B50534Cu);
+    bw.Write(18u);
+    bw.Write(listOff);
+    bw.Write((uint)(8 + compList.Length));
+    bw.Write((byte)0);
+    bw.Write((byte)0);
+    bw.Write(new byte[16]);
+    bw.Write((ushort)1);
+    bw.Flush();
+
+    var skipStages = new List<string>();
+    long seenGlobals = 0, seenStory = 0;
+    ms.Position = 0;
+    var skipRes = SaveAnalyzer.Analyze(
+        ms, refs, "SkipStoryTest.lsv", "SkipStoryTest", "", "SKIP000000000001",
+        skipStory: true,
+        onStage: (st, gSz, sSz) =>
+        {
+            skipStages.Add(st);
+            if (gSz > 0) seenGlobals = gSz;
+            if (sSz > 0) seenStory = sSz;
+        });
+
+    Assert(string.Join(",", skipStages) == "unpack,globals,evaluate", $"Expected unpack,globals,evaluate when skipStory=true, got {string.Join(",", skipStages)}");
+    Assert(seenGlobals == globalsBytes.Length && skipRes.GlobalsBytes == globalsBytes.Length, $"GlobalsBytes mismatch: {seenGlobals}/{skipRes.GlobalsBytes}");
+    Assert(seenStory == badStoryBytes.Length && skipRes.StoryBytes == badStoryBytes.Length, $"StoryBytes mismatch: {seenStory}/{skipRes.StoryBytes}");
+    var sr = (JObject)skipRes.Parsed["storyRomance"]!;
+    Assert(sr["available"]?.Value<bool>() == false, "storyRomance.available must be false when skipped");
+    Assert(sr["skipped"]?.Value<bool>() == true, "storyRomance.skipped must be true when skipped");
+    Assert(!string.IsNullOrEmpty(sr["reasonEn"]?.Value<string>()), "storyRomance.reasonEn must be populated when skipped");
+    var deg = (JArray)skipRes.Parsed["degradedSections"]!;
+    Assert(deg.OfType<JObject>().Any(x => x["section"]?.Value<string>() == "story" && x["reason"]?.Value<string>() == "skipped_by_user"), "degradedSections must record story skipped_by_user");
+
+    var fullStages = new List<string>();
+    ms.Position = 0;
+    var fullRes = SaveAnalyzer.Analyze(
+        ms, refs, "SkipStoryTest.lsv", "SkipStoryTest", "", "SKIP000000000002",
+        skipStory: false,
+        onStage: (st, _, _) => fullStages.Add(st));
+    Assert(string.Join(",", fullStages) == "unpack,globals,story,evaluate", $"Expected unpack,globals,story,evaluate when skipStory=false, got {string.Join(",", fullStages)}");
+    var srFull = (JObject)fullRes.Parsed["storyRomance"]!;
+    Assert(srFull["available"]?.Value<bool>() == false && srFull["skipped"]?.Value<bool>() == false, "Corrupt StorySave.bin should degrade with skipped=false");
+});
+
 if (failed > 0)
 {
     Console.Error.WriteLine($"Bg3SaveCore.Tests FAILED ({passed} passed, {failed} failed).");

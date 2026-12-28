@@ -2,6 +2,24 @@
 let initPromise = null;
 let initVer = null;
 let dotnetRuntime = null;
+let activeParseId = null;
+let activeParseLsvKb = 0;
+let activeParseSkipStory = false;
+
+globalThis.__bg3ReportStage = (stage, globalsKb, storyKb) => {
+  try {
+    self.postMessage({
+      type: "progress",
+      id: activeParseId,
+      phase: "parsing",
+      subPhase: String(stage || ""),
+      lsvKb: activeParseLsvKb,
+      globalsKb: Number(globalsKb || 0),
+      storyKb: Number(storyKb || 0),
+      skipStory: activeParseSkipStory
+    });
+  } catch {}
+};
 
 async function ensureReady(ver) {
   const targetVer = String(ver || "");
@@ -103,7 +121,6 @@ self.addEventListener("message", async (e) => {
     }
     if (msg.type === "parse") {
       const exports = await ensureReady(msg.ver || "");
-      self.postMessage({ type: "progress", id, phase: "parsing" });
       if (!(msg.bytes instanceof Uint8Array) && !(msg.buffer instanceof ArrayBuffer)) {
         throw new Error("Missing or detached save buffer");
       }
@@ -111,9 +128,32 @@ self.addEventListener("message", async (e) => {
       if (buf.byteLength === 0) {
         throw new Error("Empty or detached save file buffer");
       }
-      const raw = exports.SaveWasmBridge.ParseLsvBytes(buf, msg.fileName || "save.lsv", Number(msg.lastModifiedMs || 0));
-      const res = JSON.parse(raw);
-      self.postMessage({ type: "result", id, ...res });
+      const skipStory = !!msg.skipStory;
+      activeParseId = id;
+      activeParseLsvKb = Math.max(1, Math.round(buf.byteLength / 1024));
+      activeParseSkipStory = skipStory;
+      self.postMessage({
+        type: "progress",
+        id,
+        phase: "parsing",
+        subPhase: "unpack",
+        lsvKb: activeParseLsvKb,
+        globalsKb: 0,
+        storyKb: 0,
+        skipStory
+      });
+      try {
+        const bridge = exports.SaveWasmBridge;
+        const raw = typeof bridge.ParseLsvBytesWithOptions === "function"
+          ? bridge.ParseLsvBytesWithOptions(buf, msg.fileName || "save.lsv", Number(msg.lastModifiedMs || 0), skipStory)
+          : bridge.ParseLsvBytes(buf, msg.fileName || "save.lsv", Number(msg.lastModifiedMs || 0));
+        const res = JSON.parse(raw);
+        self.postMessage({ type: "result", id, ...res });
+      } finally {
+        activeParseId = null;
+        activeParseLsvKb = 0;
+        activeParseSkipStory = false;
+      }
     }
   } catch (err) {
     self.postMessage({

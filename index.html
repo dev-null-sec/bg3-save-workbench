@@ -39,18 +39,18 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=3.7.0"></script>
-  <script src="data/guide_checklist.js?v=3.7.0"></script>
-  <script src="data/builds_db.js?v=3.7.0"></script>
-  <script src="data/quest_guides.js?v=3.7.0"></script>
-  <script src="data/achievements.js?v=3.7.0"></script>
-  <script src="data/maps_meta.js?v=3.7.0"></script>
-  <script src="data/story_romance.js?v=3.7.0"></script>
-  <script src="data/i18n_en.js?v=3.7.0"></script>
-  <script src="data/mechanics_db.js?v=3.7.0"></script>
-  <script src="data/workbench_core.js?v=3.7.0"></script>
-  <script src="data/version.js?v=3.7.0"></script>
-  <script src="data/demo_snapshot.js?v=3.7.0"></script>
+  <script src="data/catalog.js?v=3.7.1"></script>
+  <script src="data/guide_checklist.js?v=3.7.1"></script>
+  <script src="data/builds_db.js?v=3.7.1"></script>
+  <script src="data/quest_guides.js?v=3.7.1"></script>
+  <script src="data/achievements.js?v=3.7.1"></script>
+  <script src="data/maps_meta.js?v=3.7.1"></script>
+  <script src="data/story_romance.js?v=3.7.1"></script>
+  <script src="data/i18n_en.js?v=3.7.1"></script>
+  <script src="data/mechanics_db.js?v=3.7.1"></script>
+  <script src="data/workbench_core.js?v=3.7.1"></script>
+  <script src="data/version.js?v=3.7.1"></script>
+  <script src="data/demo_snapshot.js?v=3.7.1"></script>
   <script>
     if (location.protocol === "file:") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -65,7 +65,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="vendor/workbench.css?v=3.7.0" />
+  <link rel="stylesheet" href="vendor/workbench.css?v=3.7.1" />
 </head>
 <body translate="no" class="notranslate">
 <div id="app" v-cloak translate="no" class="notranslate"></div>
@@ -374,6 +374,9 @@
             <span v-if="wasmTotalFiles > 0 && wasmLoadedFiles > 0 && wasmCurrentPhase !== 'parsing'" class="mini-tag tabular" style="font-size:11px;color:var(--tx-gold-hi);border-color:rgba(212,167,84,0.38);">
               {{ wasmLoadedFiles }}/{{ wasmTotalFiles }}<template v-if="wasmLoadedBytes > 0"> · {{ (wasmLoadedBytes / 1048576).toFixed(1) }} MB</template>
             </span>
+            <span v-else-if="wasmCurrentPhase === 'parsing' && wasmLastSkippedStory" class="mini-tag" style="font-size:11px;color:var(--tx-gold-hi);border-color:rgba(212,167,84,0.38);">
+              {{ t('wasmSkipStoryBadge', '兼容模式 · 跳过长休剧情库') }}
+            </span>
           </div>
           <span style="font-size:12px;color:var(--tx-sub);">
             {{ t('wasmPrivacyNote', '纯本地运算，存档不上传至任何服务器') }}
@@ -406,7 +409,7 @@
         </div>
       </div>
       <n-space :size="6" align="center" wrap>
-        <n-button size="tiny" type="primary" @click="retryLastWasmLoad">{{ t('wasmTimeoutRetryBtn', '重试加载') }}</n-button>
+        <n-button size="tiny" type="primary" @click="retryLastWasmLoad()">{{ t('wasmTimeoutRetryBtn', '重试加载') }}</n-button>
         <n-button size="tiny" type="success" secondary tag="a" :href="cnbReleasesUrl" target="_blank" rel="noopener noreferrer">{{ t('wasmTimeoutCnbBtn', 'CNB 国内高速包 ↗') }}</n-button>
         <n-button size="tiny" type="info" secondary tag="a" :href="githubReleasesUrl" target="_blank" rel="noopener noreferrer">{{ t('wasmTimeoutZipBtn', 'GitHub Releases ↗') }}</n-button>
         <n-button size="tiny" type="warning" secondary @click="exportDiagnosticBundle">{{ t('exportDiag', '导出诊断包') }}</n-button>
@@ -471,14 +474,16 @@
       </n-space>
     </div>
     <div v-if="lastDiagError && !isDiagReplay" class="update-banner" style="border-color:var(--danger-border);background:var(--danger-bg);">
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1;">
         <strong style="color:var(--tx-red);">{{ t('saveErrorTitle', '存档读取异常') }}</strong>
         <span style="color:var(--tx-body);font-size:12px;">{{ lastDiagError }}</span>
       </div>
-      <n-space :size="6" align="center">
-        <n-button v-if="isLive" size="tiny" type="primary" :loading="loadingSave" @click="refreshSaves">{{ t('retry', '重试') }}</n-button>
+      <n-space :size="6" align="center" wrap>
+        <n-button v-if="canRetryWasmSkipStory" size="tiny" type="primary" :loading="wasmLoading" @click="retryWasmSkipStory">{{ t('retrySkipStory', '跳过长休剧情库重试') }}</n-button>
+        <n-button v-if="isLive" size="tiny" :type="canRetryWasmSkipStory ? 'default' : 'primary'" :secondary="canRetryWasmSkipStory" :loading="loadingSave" @click="refreshSaves">{{ t('retry', '重试') }}</n-button>
+        <n-button v-else-if="canRetryWasmNormal" size="tiny" secondary :loading="wasmLoading" @click="retryLastWasmLoad()">{{ t('retry', '重试') }}</n-button>
         <n-button size="tiny" type="warning" secondary @click="exportDiagnosticBundle">{{ t('exportDiag', '导出诊断包') }}</n-button>
-        <n-button size="tiny" quaternary @click="lastDiagError = ''">{{ t('ignore', '忽略') }}</n-button>
+        <n-button size="tiny" quaternary @click="dismissDiagError">{{ t('ignore', '忽略') }}</n-button>
       </n-space>
     </div>
 
@@ -3129,7 +3134,7 @@
               {{ t('storyQueueEmptyLive', '✓ 以你当前的全局进度、好感度及所在营地检查，暂无压在队列里尚未播放的营地长休剧情，可以放心推进地图！') }}
             </div>
             <div v-else-if="isStorySaveDegraded" style="font-size:12.5px;color:var(--tx-warn);padding:6px 0;line-height:1.55;">
-              ⚠ {{ t('storyQueueDegradedBanner', '无法从此存档读取营地长休与好感剧情库（{reason}）。以下队友好感与待播长休状态暂无法确认，不代表你的任务或恋爱线受损。', { reason: (currentSave && currentSave.storyRomance && currentSave.storyRomance.reason) || 'StorySave.bin unavailable' }) }}
+              ⚠ {{ t('storyQueueDegradedBanner', '无法从此存档读取营地长休与好感剧情库（{reason}）。以下队友好感与待播长休状态暂无法确认，不代表你的任务或恋爱线受损。', { reason: (lang === 'en' && currentSave && currentSave.storyRomance && currentSave.storyRomance.reasonEn) ? currentSave.storyRomance.reasonEn : ((currentSave && currentSave.storyRomance && currentSave.storyRomance.reason) || 'StorySave.bin unavailable') }) }}
             </div>
             <div v-else style="font-size:12.5px;color:var(--tx-sub);padding:4px 0;">
               {{ t('storyQueueEmptyWiki', '载入本地新版本解析的存档后，此处将精确模拟下 1～8 次长休即将触发的事件顺序与「需要部分休息几次清空队列」。') }}
@@ -6388,7 +6393,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "3.7.0";
+  const APP_FALLBACK_VERSION = "3.7.1";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -6560,7 +6565,7 @@
   }
 
   const ICON_PX = 46;
-  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.7.0" };
+  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.7.1" };
   function getIconStyleGlobal(it, sizePx = ICON_PX) {
     if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
     const cols = SPRITE_META.cols || 24;
@@ -6569,7 +6574,7 @@
     const r = it.spr[1] || 0;
     const px = sizePx || ICON_PX;
     return {
-      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.7.0'}")`,
+      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.7.1'}")`,
       backgroundSize: `${cols * px}px ${rows * px}px`,
       backgroundPosition: `${-c * px}px ${-r * px}px`
     };
@@ -7590,6 +7595,14 @@
       const wasmLoading = ref(false);
       const wasmProgressText = ref("");
       const wasmCurrentPhase = ref("");
+      const wasmSubPhase = ref("");
+      const wasmLastFileKb = ref(0);
+      const wasmLastGlobalsKb = ref(0);
+      const wasmLastStoryKb = ref(0);
+      const wasmLastSkippedStory = ref(false);
+      const wasmLastParseTimedOut = ref(false);
+      const canRetryWasmSkipStory = ref(false);
+      const canRetryWasmNormal = ref(false);
       const wasmLoadedFiles = ref(0);
       const wasmTotalFiles = ref(0);
       const wasmLoadedBytes = ref(0);
@@ -7686,7 +7699,9 @@
           reasons.push(t("degradedReasonGlobals", "全局状态与物品库（Globals.lsf）未能读取"));
         }
         if (s.storyRomance && s.storyRomance.available === false) {
-          reasons.push(t("degradedReasonStory", "营地长休与好感剧情库未能读取"));
+          reasons.push(s.storyRomance.skipped
+            ? t("degradedReasonStorySkipped", "已跳过营地长休与好感剧情库（兼容模式）")
+            : t("degradedReasonStory", "营地长休与好感剧情库未能读取"));
         }
         const party = Array.isArray(s.party) ? s.party : [];
         if (party.length > 0 && party.some(pm => !pm || !pm.abilities || typeof pm.abilities !== "object" || Object.keys(pm.abilities).length < 6)) {
@@ -11710,12 +11725,32 @@
         const reqSeq = ++saveLoadSeq;
         wasmLoading.value = false;
         wasmProgressText.value = "";
+        canRetryWasmSkipStory.value = false;
+        canRetryWasmNormal.value = false;
         const silent = !!(opts && opts.silent);
         if (!silent) {
           if (force) forceLoading.value = true;
           else loadingSave.value = true;
         }
         try {
+          if (opts && opts.skipStory) {
+            const wRes = await fetchAndParseLiveSaveViaWasm(lsvPath, { showLoading: !silent, reqSeq, skipStory: true });
+            if (reqSeq !== saveLoadSeq) return;
+            isDiagReplay.value = false;
+            isLocalBrowserSave.value = false;
+            diagReplayMeta.value = null;
+            lastDiagError.value = "";
+            canRetryWasmSkipStory.value = false;
+            canRetryWasmNormal.value = false;
+            currentSave.value = wRes.parsed;
+            thumbUrl.value = wRes.thumbDataUrl || "";
+            const fp = (opts && opts.fingerprint) || getSaveFingerprintFromList(lsvPath);
+            if (fp) activeSaveFingerprint.value = fp;
+            if (saves.value.length > 0 && lsvPath === saves.value[0].path) pendingNewSave.value = null;
+            const secStr = ((Number(wRes.elapsedMs || 0)) / 1000).toFixed(1);
+            message.success(t("toastWasmParsedSkipStory", "已按兼容模式读出「{name}」（跳过长休剧情库，耗时 {sec}s），装备、地图与任务正常可用", { name: wRes.parsed.saveName || "", sec: secStr }), { duration: 4800 });
+            return;
+          }
           const res = await fetch(`/api/parse?path=${encodeURIComponent(lsvPath)}&force=${force ? "1" : "0"}`);
           let j = null;
           try { j = await res.json(); } catch {}
@@ -11725,6 +11760,8 @@
           isLocalBrowserSave.value = false;
           diagReplayMeta.value = null;
           lastDiagError.value = "";
+          canRetryWasmSkipStory.value = false;
+          canRetryWasmNormal.value = false;
           currentSave.value = j.data;
           thumbUrl.value = `/api/thumb?key=${encodeURIComponent(j.data.cacheKey)}&t=${Date.now()}`;
           const fp = (opts && opts.fingerprint) || getSaveFingerprintFromList(lsvPath);
@@ -11745,6 +11782,8 @@
               isLocalBrowserSave.value = false;
               diagReplayMeta.value = null;
               lastDiagError.value = "";
+              canRetryWasmSkipStory.value = false;
+              canRetryWasmNormal.value = false;
               currentSave.value = wRes.parsed;
               thumbUrl.value = wRes.thumbDataUrl || "";
               const fp = (opts && opts.fingerprint) || getSaveFingerprintFromList(lsvPath);
@@ -11768,6 +11807,8 @@
               if (!silent) {
                 const combined = msg + " | WASM: " + fbMsg;
                 lastDiagError.value = t("errParseFailed", "解析存档失败") + ": " + combined;
+                canRetryWasmSkipStory.value = !(opts && opts.skipStory);
+                canRetryWasmNormal.value = true;
                 message.error(t("toastParseErr", "解析存档失败: " + combined, { err: combined }));
               }
               return;
@@ -11776,6 +11817,10 @@
           if (silent && opts && opts.fingerprint) dismissedWatchFingerprint.value = opts.fingerprint;
           if (!silent) {
             lastDiagError.value = t("errParseFailed", "解析存档失败") + ": " + msg;
+            if (opts && opts.skipStory) {
+              canRetryWasmSkipStory.value = false;
+              canRetryWasmNormal.value = true;
+            }
             message.error(t("toastParseErr", "解析存档失败: " + msg, { err: msg }));
           }
         } finally {
@@ -11793,6 +11838,8 @@
         forceLoading.value = false;
         wasmLoading.value = false;
         wasmProgressText.value = "";
+        canRetryWasmSkipStory.value = false;
+        canRetryWasmNormal.value = false;
         isLive.value = false;
         isDiagReplay.value = false;
         diagReplayMeta.value = null;
@@ -11933,7 +11980,31 @@
             } else if (d.phase === "parsing") {
               wasmRuntimeReady = true;
               clearWasmInitTimer();
-              wasmProgressText.value = t("wasmPhaseParsing", "正在本地解包并解析存档数据...");
+              if (d.subPhase) wasmSubPhase.value = String(d.subPhase);
+              if (typeof d.lsvKb === "number" && d.lsvKb > 0) wasmLastFileKb.value = d.lsvKb;
+              if (typeof d.globalsKb === "number" && d.globalsKb > 0) wasmLastGlobalsKb.value = d.globalsKb;
+              if (typeof d.storyKb === "number" && d.storyKb > 0) wasmLastStoryKb.value = d.storyKb;
+              const sp = d.subPhase || "";
+              if (sp === "unpack") {
+                const sz = formatWasmMb(d.lsvKb || wasmLastFileKb.value);
+                wasmProgressText.value = sz
+                  ? t("wasmPhaseSubUnpack", "正在解包 .lsv 存档（{size}）...", { size: sz })
+                  : t("wasmPhaseParsing", "正在本地解包并解析存档数据...");
+              } else if (sp === "globals") {
+                const sz = formatWasmMb(d.globalsKb || wasmLastGlobalsKb.value);
+                wasmProgressText.value = sz
+                  ? t("wasmPhaseSubGlobals", "正在读取装备、队伍与任务（Globals {size}）...", { size: sz })
+                  : t("wasmPhaseSubGlobalsNoSize", "正在读取装备、队伍与任务...");
+              } else if (sp === "story") {
+                const sz = formatWasmMb(d.storyKb || wasmLastStoryKb.value);
+                wasmProgressText.value = sz
+                  ? t("wasmPhaseSubStory", "正在读取长休剧情与好感库（Story {size}）...", { size: sz })
+                  : t("wasmPhaseSubStoryNoSize", "正在读取长休剧情与好感库...");
+              } else if (sp === "evaluate") {
+                wasmProgressText.value = t("wasmPhaseSubEvaluate", "正在汇总全流程查漏与配装数据...");
+              } else {
+                wasmProgressText.value = t("wasmPhaseParsing", "正在本地解包并解析存档数据...");
+              }
             }
             return;
           }
@@ -11998,9 +12069,36 @@
         return w;
       }
 
-      async function runWasmParseBuffer(buf, fname, lastModifiedMs = 0) {
+      function formatWasmMb(kb) {
+        const n = Number(kb || 0);
+        if (!Number.isFinite(n) || n <= 0) return "";
+        return n >= 1024 ? `${(n / 1024).toFixed(1)} MB` : `${Math.round(n)} KB`;
+      }
+
+      function getWasmSubPhaseLabel(subPhase) {
+        if (subPhase === "unpack") return t("wasmSubStageUnpack", "解包存档容器");
+        if (subPhase === "globals") return t("wasmSubStageGlobals", "读取装备、队伍与任务");
+        if (subPhase === "story") return t("wasmSubStageStory", "读取长休剧情与好感库");
+        if (subPhase === "evaluate") return t("wasmSubStageEvaluate", "汇总查漏与配装数据");
+        return t("wasmSubStageGeneric", "解析存档数据");
+      }
+
+      function dismissDiagError() {
+        lastDiagError.value = "";
+        canRetryWasmSkipStory.value = false;
+        canRetryWasmNormal.value = false;
+      }
+
+      async function runWasmParseBuffer(buf, fname, lastModifiedMs = 0, opts = {}) {
+        const skipStory = !!(opts && opts.skipStory);
         const worker = ensureWasmWorker();
         const id = ++wasmJobSeq;
+        wasmSubPhase.value = "unpack";
+        wasmLastFileKb.value = Math.max(1, Math.round(((buf && buf.byteLength) || 0) / 1024));
+        wasmLastGlobalsKb.value = 0;
+        wasmLastStoryKb.value = 0;
+        wasmLastSkippedStory.value = skipStory;
+        wasmLastParseTimedOut.value = false;
         if (!wasmRuntimeReady && !wasmInitTimer) {
           wasmCurrentPhase.value = "init_runtime";
           wasmInitStartedAt = Date.now();
@@ -12012,7 +12110,17 @@
         const res = await new Promise((resolve, reject) => {
           const parseTimer = setTimeout(() => {
             if (wasmPendingJobs.has(id)) {
-              terminateWasmWorker(t("errWasmParseTimeout", "浏览器解析存档超时（90 秒），存档可能过大或已损坏"));
+              wasmLastParseTimedOut.value = true;
+              const stageLabel = getWasmSubPhaseLabel(wasmSubPhase.value);
+              const sizeParts = [];
+              if (wasmLastFileKb.value > 0) sizeParts.push(t("wasmSizeLsv", "存档 {size}", { size: formatWasmMb(wasmLastFileKb.value) }));
+              if (wasmSubPhase.value === "story" && wasmLastStoryKb.value > 0) sizeParts.push(t("wasmSizeStory", "剧情库 {size}", { size: formatWasmMb(wasmLastStoryKb.value) }));
+              else if (wasmSubPhase.value === "globals" && wasmLastGlobalsKb.value > 0) sizeParts.push(t("wasmSizeGlobals", "Globals {size}", { size: formatWasmMb(wasmLastGlobalsKb.value) }));
+              const detailSuffix = sizeParts.length > 0 ? (lang.value === "en" ? `, ${sizeParts.join(" / ")}` : `，${sizeParts.join(" / ")}`) : "";
+              const timeoutMsg = skipStory
+                ? t("errWasmParseTimeoutSkip", "浏览器解析存档超时（90 秒，停留在「{stage}」{detail}），建议改用 Windows 本地整合包原生解析", { stage: stageLabel, detail: detailSuffix })
+                : t("errWasmParseTimeoutStage", "浏览器解析存档超时（90 秒，停留在「{stage}」{detail}），可点右侧「跳过长休剧情库重试」先查看装备、地图与任务", { stage: stageLabel, detail: detailSuffix });
+              terminateWasmWorker(timeoutMsg);
             }
           }, 90000);
           wasmPendingJobs.set(id, { resolve, reject, parseTimer });
@@ -12023,6 +12131,7 @@
               buffer: buf,
               fileName: fname,
               lastModifiedMs: Number(lastModifiedMs || 0),
+              skipStory,
               ver: localVersion.value || APP_FALLBACK_VERSION
             }, [buf]);
           } catch (postErr) {
@@ -12032,18 +12141,22 @@
             reject(postErr);
           }
         });
+        if (res && typeof res.lsvKb === "number" && res.lsvKb > 0) wasmLastFileKb.value = res.lsvKb;
+        if (res && typeof res.globalsKb === "number" && res.globalsKb > 0) wasmLastGlobalsKb.value = res.globalsKb;
+        if (res && typeof res.storyKb === "number" && res.storyKb > 0) wasmLastStoryKb.value = res.storyKb;
+        if (res && typeof res.skippedStory === "boolean") wasmLastSkippedStory.value = res.skippedStory;
         if (!res || !res.ok || !res.parsed) {
           throw new Error((res && res.error) || t("errParseFailed", "解析失败"));
         }
         return res;
       }
 
-      async function retryLastWasmLoad() {
+      async function retryLastWasmLoad(retryOpts = {}) {
         wasmTimeoutNotice.active = false;
         wasmTimeoutMsOverride = 28000;
         if (typeof lastWasmRetryFn === "function") {
           try {
-            await lastWasmRetryFn();
+            await lastWasmRetryFn(retryOpts || {});
           } catch (err) {
             const msg = (err && err.message) ? err.message : String(err);
             lastDiagError.value = t("errParseFailed", "解析存档失败") + ": " + msg;
@@ -12054,12 +12167,17 @@
         }
       }
 
+      async function retryWasmSkipStory() {
+        await retryLastWasmLoad({ skipStory: true });
+      }
+
       async function fetchAndParseLiveSaveViaWasm(lsvPath, opts = {}) {
         const showLoading = !(opts && opts.showLoading === false);
         const ignoreSaveSeq = !!(opts && opts.ignoreSaveSeq);
+        const skipStory = !!(opts && opts.skipStory);
         const reqSeq = (opts && typeof opts.reqSeq === "number") ? opts.reqSeq : saveLoadSeq;
         const fname = String(lsvPath || "").split(/[\\/]/).pop() || "save.lsv";
-        if (!ignoreSaveSeq) lastWasmRetryFn = () => loadSave(lsvPath, false, opts);
+        if (!ignoreSaveSeq) lastWasmRetryFn = (retryOpts) => loadSave(lsvPath, false, { ...opts, ...(retryOpts || {}) });
         if (showLoading) {
           wasmTimeoutNotice.active = false;
           wasmLoading.value = true;
@@ -12070,7 +12188,7 @@
           if (!r.ok) throw new Error(`HTTP ${r.status}`);
           const buf = await r.arrayBuffer();
           if (!ignoreSaveSeq && reqSeq !== saveLoadSeq) return { parsed: null, thumbDataUrl: "", elapsedMs: 0 };
-          const res = await runWasmParseBuffer(buf, fname, Date.now());
+          const res = await runWasmParseBuffer(buf, fname, Date.now(), { skipStory });
           if (!ignoreSaveSeq && reqSeq !== saveLoadSeq) return { parsed: null, thumbDataUrl: "", elapsedMs: 0 };
           const parsed = res.parsed;
           const thumbDataUrl = res.thumbDataUrl || "";
@@ -12095,8 +12213,9 @@
         await parseLocalLsvFile(file);
       }
 
-      async function parseLocalLsvFile(file) {
+      async function parseLocalLsvFile(file, opts = {}) {
         if (!file) return;
+        const skipStory = !!(opts && opts.skipStory);
         const fname = String(file.name || "save.lsv");
         if (!fname.toLowerCase().endsWith(".lsv")) {
           if (fname.toLowerCase().endsWith(".json")) {
@@ -12107,7 +12226,7 @@
           return;
         }
         const reqSeq = ++saveLoadSeq;
-        lastWasmRetryFn = () => parseLocalLsvFile(file);
+        lastWasmRetryFn = (retryOpts) => parseLocalLsvFile(file, retryOpts);
         wasmTimeoutNotice.active = false;
         wasmTimeoutNotice.fileName = fname;
         wasmLoading.value = true;
@@ -12115,7 +12234,7 @@
         try {
           const buf = await file.arrayBuffer();
           if (reqSeq !== saveLoadSeq) return;
-          const res = await runWasmParseBuffer(buf, fname, Number(file.lastModified || 0));
+          const res = await runWasmParseBuffer(buf, fname, Number(file.lastModified || 0), { skipStory });
           if (reqSeq !== saveLoadSeq) return;
 
           const parsed = res.parsed;
@@ -12140,6 +12259,8 @@
           isDiagReplay.value = false;
           diagReplayMeta.value = null;
           lastDiagError.value = "";
+          canRetryWasmSkipStory.value = false;
+          canRetryWasmNormal.value = false;
           wasmTimeoutNotice.active = false;
           isDemoMode.value = false;
           isLocalBrowserSave.value = true;
@@ -12152,15 +12273,23 @@
           if (otherPath) diffPathA.value = otherPath.path;
 
           const secStr = ((Number(res.elapsedMs || 0)) / 1000).toFixed(1);
-          message.success(t("toastWasmParsed", "已直读本地存档「{name}」（纯本地处理，耗时 {sec}s）", { name: parsed.saveName || fname, sec: secStr }), { duration: 3500 });
+          if (skipStory) {
+            message.success(t("toastWasmParsedSkipStory", "已按兼容模式读出「{name}」（跳过长休剧情库，耗时 {sec}s），装备、地图与任务正常可用", { name: parsed.saveName || fname, sec: secStr }), { duration: 4800 });
+          } else {
+            message.success(t("toastWasmParsed", "已直读本地存档「{name}」（纯本地处理，耗时 {sec}s）", { name: parsed.saveName || fname, sec: secStr }), { duration: 3500 });
+          }
         } catch (err) {
           if (reqSeq !== saveLoadSeq) return;
           const msg = (err && err.message) ? err.message : String(err);
           if (err && err.isWasmTimeout) {
             lastDiagError.value = "";
+            canRetryWasmSkipStory.value = false;
+            canRetryWasmNormal.value = false;
             message.warning(msg, { duration: 5000 });
           } else {
             lastDiagError.value = t("errParseFailed", "解析存档失败") + ": " + msg;
+            canRetryWasmSkipStory.value = !skipStory;
+            canRetryWasmNormal.value = true;
             message.error(t("toastParseErr", "解析存档失败: " + msg, { err: msg }), { duration: 5000 });
           }
         } finally {
@@ -15336,7 +15465,7 @@
             const img = new Image();
             img.onload = () => resolve(img);
             img.onerror = () => { _spriteImgPromise = null; resolve(null); };
-            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.7.0";
+            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.7.1";
           });
         }
         return _spriteImgPromise;
@@ -16787,6 +16916,12 @@
             lastDiagError: lastDiagError.value || serverSavesErr || wasmTimeoutNotice.errorDetail || "",
             wasmDiag: {
               phase: wasmCurrentPhase.value || "",
+              subPhase: wasmSubPhase.value || "",
+              lsvKb: wasmLastFileKb.value || 0,
+              globalsKb: wasmLastGlobalsKb.value || 0,
+              storyKb: wasmLastStoryKb.value || 0,
+              skippedStory: !!wasmLastSkippedStory.value,
+              parseTimedOut: !!wasmLastParseTimedOut.value,
               timedOut: !!wasmTimeoutNotice.active,
               timeoutElapsedSec: wasmTimeoutNotice.elapsedSec || 0,
               userAgent: (typeof navigator !== "undefined" && navigator.userAgent) ? navigator.userAgent : ""
@@ -18327,7 +18462,7 @@
         LQuestGuide, LQuestDisplay, LPermaBonus, LMilestone, LBossTip, LFatalChoice, LGate, LTeamPreset, LPermaMeta, LBuild, LStoryComp, LStoryNight, LCompThresh, LApprovalTier, LRomanceLabel, LActiveCamp, LCampSlot, LAchTrack, LAchStep, LAchAudit, LAchChall, LMat, LTieflingRow, LEvidence,
         isLightTheme, themeColors, toggleTheme,
         isMobile, isCompactViewport, mobileMoreOpen, mobileMoreActive, bdPresetsOpen, toggleBdPresetsOpen, mobileCatalogFiltersOpen, mobileCatActiveDropdownCount, headerToolsDropdownOptions, onSelectHeaderTool, mobileHeaderMenuOptions, onSelectMobileHeaderMenu, isDemoMode, isLocalBrowserSave, hasStaticDemo, toggleStaticSaveMode,
-        localLsvFileRef, wasmLoading, wasmProgressText, wasmCurrentPhase, wasmLoadedFiles, wasmTotalFiles, wasmLoadedBytes, wasmProgressPct, wasmTimeoutNotice, retryLastWasmLoad, dragOverlayActive, showSavePathHelper, savePathsList,
+        localLsvFileRef, wasmLoading, wasmProgressText, wasmCurrentPhase, wasmSubPhase, wasmLastSkippedStory, wasmLoadedFiles, wasmTotalFiles, wasmLoadedBytes, wasmProgressPct, wasmTimeoutNotice, retryLastWasmLoad, retryWasmSkipStory, canRetryWasmSkipStory, canRetryWasmNormal, dismissDiagError, dragOverlayActive, showSavePathHelper, savePathsList,
         copySavePath, triggerLocalLsvPicker, onSelectLocalLsvFile,
         isDiagReplay, diagReplayMeta, lastDiagError, importDiagFileRef,
         exportDiagnosticBundle, triggerImportDiag, onImportDiagFile, exitDiagReplay,

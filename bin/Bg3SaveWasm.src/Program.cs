@@ -42,8 +42,15 @@ public static partial class SaveWasmBridge
         }
     }
 
+    [JSImport("globalThis.__bg3ReportStage")]
+    internal static partial void ReportStage(string stage, int globalsKb, int storyKb);
+
     [JSExport]
-    public static string ParseLsvBytes(byte[] lsvBytes, string fileName, double lastModifiedMs)
+    public static string ParseLsvBytes(byte[] lsvBytes, string fileName, double lastModifiedMs) =>
+        ParseLsvBytesWithOptions(lsvBytes, fileName, lastModifiedMs, false);
+
+    [JSExport]
+    public static string ParseLsvBytesWithOptions(byte[] lsvBytes, string fileName, double lastModifiedMs, bool skipStory)
     {
         if (_refs == null)
         {
@@ -78,7 +85,21 @@ public static partial class SaveWasmBridge
                 folderLabel,
                 "", // Sanitized: never expose local user paths in WASM mode
                 cacheKey,
-                fallbackTime);
+                fallbackTime,
+                skipStory,
+                (stage, globalsBytes, storyBytes) =>
+                {
+                    try
+                    {
+                        int gKb = (int)Math.Min(int.MaxValue, Math.Max(0L, (globalsBytes + 512L) / 1024L));
+                        int sKb = (int)Math.Min(int.MaxValue, Math.Max(0L, (storyBytes + 512L) / 1024L));
+                        ReportStage(stage, gKb, sKb);
+                    }
+                    catch
+                    {
+                        // Best-effort progress telemetry; never break save parsing
+                    }
+                });
 
             string thumbDataUrl = output.ThumbWebp != null && output.ThumbWebp.Length > 0
                 ? "data:image/webp;base64," + Convert.ToBase64String(output.ThumbWebp)
@@ -89,6 +110,10 @@ public static partial class SaveWasmBridge
             {
                 ["ok"] = true,
                 ["elapsedMs"] = sw.ElapsedMilliseconds,
+                ["lsvKb"] = (long)((lsvBytes.Length + 512L) / 1024L),
+                ["globalsKb"] = (long)((output.GlobalsBytes + 512L) / 1024L),
+                ["storyKb"] = (long)((output.StoryBytes + 512L) / 1024L),
+                ["skippedStory"] = skipStory,
                 ["parsed"] = output.Parsed,
                 ["thumbDataUrl"] = thumbDataUrl,
             }.ToString(Formatting.None);

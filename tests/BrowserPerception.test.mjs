@@ -281,32 +281,118 @@ async function run() {
       assert.ok(overviewText.p.includes(expected.hero.name), `WASM parsed UI missing hero name in .party-card: ${overviewText.p}`);
       assert.ok(overviewText.p.includes("Lv.12"), `WASM parsed UI missing Lv.12 in .party-card: ${overviewText.p}`);
 
-      // Corrupt .lsv graceful error test directly against Worker
-      const badRes = await cdp.eval(`(async () => {
+      // Corrupt .lsv graceful error test + real skipStory & sub-stage telemetry check directly against Worker
+      const lsvUrl = `${baseUrl}/tests/local_saves/patch8_solo_epilogue_honour.lsv`;
+      const workerCheck = await cdp.eval(`(async () => {
         const w = new Worker('/wasm/worker.js', { type: 'module' });
-        return await new Promise((resolve) => {
-          const timer = setTimeout(() => { w.terminate(); resolve({ ok: false, error: 'timeout' }); }, 20000);
-          w.onmessage = (e) => {
+        const runJob = (id, payload, transfer = []) => new Promise((resolve) => {
+          const stages = [];
+          const timer = setTimeout(() => { resolve({ ok: false, error: 'timeout', stages }); }, 60000);
+          const onMsg = (e) => {
             const d = e.data || {};
-            if (d.type === 'progress') return;
+            if (d.type === 'progress') {
+              if (d.phase === 'parsing' && d.subPhase) {
+                stages.push({ subPhase: d.subPhase, lsvKb: d.lsvKb || 0, globalsKb: d.globalsKb || 0, storyKb: d.storyKb || 0 });
+              }
+              return;
+            }
+            if (d.id !== id) return;
+            w.removeEventListener('message', onMsg);
             clearTimeout(timer);
-            w.terminate();
-            resolve(d);
+            resolve({ ...d, stages });
           };
-          w.onerror = (err) => {
-            clearTimeout(timer);
-            w.terminate();
-            resolve({ type: 'worker_error', error: err.message });
-          };
-          const junk = new TextEncoder().encode('NOT_A_VALID_LSPK_ARCHIVE_PAYLOAD').buffer;
-          w.postMessage({ id: 99, type: 'parse', buffer: junk, ver: 'test' }, [junk]);
+          w.addEventListener('message', onMsg);
+          w.postMessage({ id, type: 'parse', ver: 'test', ...payload }, transfer);
         });
+
+        try {
+          const junk = new TextEncoder().encode('NOT_A_VALID_LSPK_ARCHIVE_PAYLOAD').buffer;
+          const badRes = await runJob(99, { buffer: junk, fileName: 'corrupt.lsv' }, [junk]);
+
+          const rawBuf = await (await fetch(${JSON.stringify(lsvUrl)})).arrayBuffer();
+          const bufFull = rawBuf.slice(0);
+          const fullRes = await runJob(100, { buffer: bufFull, fileName: 'patch8.lsv', skipStory: false }, [bufFull]);
+
+          const bufSkip = rawBuf.slice(0);
+          const skipRes = await runJob(101, { buffer: bufSkip, fileName: 'patch8.lsv', skipStory: true }, [bufSkip]);
+
+          return {
+            badRes: { type: badRes.type, ok: badRes.ok, error: badRes.error },
+            full: {
+              ok: fullRes.ok,
+              elapsedMs: fullRes.elapsedMs,
+              lsvKb: fullRes.lsvKb,
+              globalsKb: fullRes.globalsKb,
+              storyKb: fullRes.storyKb,
+              skippedStory: fullRes.skippedStory,
+              stages: fullRes.stages.map(s => s.subPhase),
+              partyLen: fullRes.parsed && fullRes.parsed.party ? fullRes.parsed.party.length : 0,
+              ownedLen: fullRes.parsed && fullRes.parsed.ownedItems ? fullRes.parsed.ownedItems.length : 0,
+              storyAvail: !!(fullRes.parsed && fullRes.parsed.storyRomance && fullRes.parsed.storyRomance.available)
+            },
+            skip: {
+              ok: skipRes.ok,
+              elapsedMs: skipRes.elapsedMs,
+              lsvKb: skipRes.lsvKb,
+              globalsKb: skipRes.globalsKb,
+              storyKb: skipRes.storyKb,
+              skippedStory: skipRes.skippedStory,
+              stages: skipRes.stages.map(s => s.subPhase),
+              partyLen: skipRes.parsed && skipRes.parsed.party ? skipRes.parsed.party.length : 0,
+              ownedLen: skipRes.parsed && skipRes.parsed.ownedItems ? skipRes.parsed.ownedItems.length : 0,
+              storyAvail: !!(skipRes.parsed && skipRes.parsed.storyRomance && skipRes.parsed.storyRomance.available),
+              storySkipped: !!(skipRes.parsed && skipRes.parsed.storyRomance && skipRes.parsed.storyRomance.skipped)
+            }
+          };
+        } finally {
+          w.terminate();
+        }
       })()`);
+
       assert.ok(
-        badRes && badRes.type === "result" && badRes.ok === false,
-        `Corrupt WASM parse did not return clean result error: ${JSON.stringify(badRes)}`
+        workerCheck.badRes && workerCheck.badRes.type === "result" && workerCheck.badRes.ok === false,
+        `Corrupt WASM parse did not return clean result error: ${JSON.stringify(workerCheck.badRes)}`
       );
-      wasmSummary = `OK (EPI_Main_A / Honour / ${expected.hero.name} + corrupt-byte rejection)`;
+      assert.ok(workerCheck.full.ok, `Full WASM worker parse failed: ${JSON.stringify(workerCheck.full)}`);
+      assert.ok(
+        workerCheck.full.stages.includes("unpack") &&
+        workerCheck.full.stages.includes("globals") &&
+        workerCheck.full.stages.includes("story") &&
+        workerCheck.full.stages.includes("evaluate"),
+        `Full WASM worker missing expected sub-stages: ${JSON.stringify(workerCheck.full.stages)}`
+      );
+      assert.ok(workerCheck.full.lsvKb > 0 && workerCheck.full.globalsKb > 0 && workerCheck.full.storyKb > 0, `Full WASM sizes invalid: ${JSON.stringify(workerCheck.full)}`);
+      assert.ok(workerCheck.skip.ok && workerCheck.skip.skippedStory === true, `skipStory WASM parse failed: ${JSON.stringify(workerCheck.skip)}`);
+      assert.ok(!workerCheck.skip.stages.includes("story"), `skipStory WASM must NOT emit story sub-stage: ${JSON.stringify(workerCheck.skip.stages)}`);
+      assert.ok(workerCheck.skip.stages.includes("globals") && workerCheck.skip.stages.includes("evaluate"), `skipStory WASM missing globals/evaluate stages: ${JSON.stringify(workerCheck.skip.stages)}`);
+      assert.strictEqual(workerCheck.skip.storyAvail, false, "skipStory must mark storyRomance.available = false");
+      assert.strictEqual(workerCheck.skip.storySkipped, true, "skipStory must mark storyRomance.skipped = true");
+      assert.strictEqual(workerCheck.skip.partyLen, workerCheck.full.partyLen, "skipStory party count must match full parse");
+      assert.strictEqual(workerCheck.skip.ownedLen, workerCheck.full.ownedLen, "skipStory ownedItems count must match full parse");
+
+      // Also verify UI error banner surfaces 1-click "跳过长休剧情库重试" button on parse failure, then recover cleanly
+      const badTmpLsv = path.join(userDataDir, "corrupt_probe.lsv");
+      fs.writeFileSync(badTmpLsv, Buffer.from("NOT_A_VALID_LSPK_ARCHIVE_PAYLOAD"));
+      await cdp.send("DOM.setFileInputFiles", { nodeId, files: [badTmpLsv] });
+      let sawSkipBtn = false;
+      for (let i = 0; i < 40; i++) {
+        const txt = await cdp.eval(`document.body.innerText || ''`);
+        if (txt.includes("跳过长休剧情库重试") || txt.includes("Skip Story DB & Retry")) {
+          sawSkipBtn = true;
+          break;
+        }
+        await sleep(200);
+      }
+      assert.ok(sawSkipBtn, "Parse error banner did not surface 1-click Skip Story DB & Retry button");
+      // Dismiss error banner before UI perception audit screenshots
+      await cdp.eval(`(() => {
+        const btns = Array.from(document.querySelectorAll('.update-banner button'));
+        const b = btns.find(el => /忽略|Dismiss/i.test(el.textContent || ''));
+        if (b) b.click();
+      })()`);
+      await sleep(250);
+
+      wasmSummary = `OK (EPI_Main_A / Honour / ${expected.hero.name} | full=${workerCheck.full.elapsedMs}ms vs skipStory=${workerCheck.skip.elapsedMs}ms, story=${workerCheck.full.storyKb}KB)`;
     }
 
     const audits = [];

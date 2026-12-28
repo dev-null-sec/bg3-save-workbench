@@ -10,7 +10,12 @@ namespace Bg3SaveCore;
 
 public sealed record SaveRefData(JObject GameDict, JObject GuideChecklist, JObject StoryRomance);
 
-public sealed record SaveAnalysisOutput(JObject Parsed, byte[]? ThumbWebp, string? ThumbName);
+public sealed record SaveAnalysisOutput(
+    JObject Parsed,
+    byte[]? ThumbWebp,
+    string? ThumbName,
+    long GlobalsBytes = 0,
+    long StoryBytes = 0);
 
 public static class SaveAnalyzer
 {
@@ -120,15 +125,18 @@ public static class SaveAnalyzer
         string folderName,
         string lsvPath,
         string cacheKey,
-        DateTime? fallbackLocalTime = null)
+        DateTime? fallbackLocalTime = null,
+        bool skipStory = false,
+        Action<string, long, long>? onStage = null)
     {
+        onStage?.Invoke("unpack", 0, 0);
         bool extractedWebp = false;
         var wanted = StreamLspkReader.ReadSelected(lsvStream, name =>
         {
             if (name.Equals("SaveInfo.json", StringComparison.OrdinalIgnoreCase) ||
                 name.Equals("meta.lsf", StringComparison.OrdinalIgnoreCase) ||
                 name.Equals("Globals.lsf", StringComparison.OrdinalIgnoreCase) ||
-                name.Equals("StorySave.bin", StringComparison.OrdinalIgnoreCase))
+                (!skipStory && name.Equals("StorySave.bin", StringComparison.OrdinalIgnoreCase)))
                 return true;
             if (name.EndsWith(".WebP", StringComparison.OrdinalIgnoreCase) && !extractedWebp)
             {
@@ -137,6 +145,17 @@ public static class SaveAnalyzer
             }
             return false;
         });
+
+        long globalsEntryBytes = 0;
+        long storyEntryBytes = 0;
+        foreach (var ent in wanted.Entries)
+        {
+            long sz = ent.UncompressedSize > 0 ? ent.UncompressedSize : ent.SizeOnDisk;
+            if (ent.Name.Equals("Globals.lsf", StringComparison.OrdinalIgnoreCase)) globalsEntryBytes = sz;
+            else if (ent.Name.Equals("StorySave.bin", StringComparison.OrdinalIgnoreCase)) storyEntryBytes = sz;
+        }
+        if (globalsEntryBytes == 0 && wanted.Files.TryGetValue("Globals.lsf", out var gbInit)) globalsEntryBytes = gbInit.Length;
+        if (storyEntryBytes == 0 && wanted.Files.TryGetValue("StorySave.bin", out var sbInit)) storyEntryBytes = sbInit.Length;
 
         if (!wanted.Files.TryGetValue("SaveInfo.json", out byte[]? saveInfoBytes))
             throw new InvalidDataException("存档缺少 SaveInfo.json，无法解析基础队伍信息。");
@@ -209,6 +228,7 @@ public static class SaveAnalyzer
         string playStrEn = $"{hrs}h {mins:D2}m";
 
         // 3. Parse Globals.lsf directly via LSLib Resource (no XML round-trip!)
+        onStage?.Invoke("globals", globalsEntryBytes, storyEntryBytes);
         var rawChars = new List<RawChar>();
         var rawItems = new List<RawItem>();
         var waypoints = new List<string>();
@@ -486,8 +506,17 @@ public static class SaveAnalyzer
         // 4. StorySave.bin -> StoryRomance summary
         Story? story = null;
         string? storyLoadError = null;
-        if (wanted.Files.TryGetValue("StorySave.bin", out byte[]? storyBytes))
+        if (skipStory)
         {
+            degradedSections.Add(new JObject
+            {
+                ["section"] = "story",
+                ["reason"] = "skipped_by_user",
+            });
+        }
+        else if (wanted.Files.TryGetValue("StorySave.bin", out byte[]? storyBytes))
+        {
+            onStage?.Invoke("story", globalsEntryBytes, storyEntryBytes);
             try
             {
                 using var sms = new MemoryStream(storyBytes, writable: false);
@@ -500,6 +529,7 @@ public static class SaveAnalyzer
         }
 
         // 5. Active Party & Summons (with Co-op custom player name resolution!)
+        onStage?.Invoke("evaluate", globalsEntryBytes, storyEntryBytes);
         string lvlId = saveInfo["Current Level"]?.Value<string>() ?? "";
         var partyList = new List<JObject>();
         var partySummons = new JArray();
@@ -1067,7 +1097,7 @@ public static class SaveAnalyzer
             if (!string.IsNullOrEmpty(qid)) qMap[qid] = q;
         }
 
-        var storyRomanceSummary = StoryRomanceEvaluator.BuildSummary(story, refs.StoryRomance, lvlId, storyLoadError);
+        var storyRomanceSummary = StoryRomanceEvaluator.BuildSummary(story, refs.StoryRomance, lvlId, storyLoadError, skipStory);
         var storyFlagsSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         if (storyRomanceSummary["storyFlags"] is JArray sfArr)
         {
@@ -1946,6 +1976,6 @@ public static class SaveAnalyzer
         };
 
         var thumbEntry = wanted.Files.FirstOrDefault(kv => kv.Key.EndsWith(".WebP", StringComparison.OrdinalIgnoreCase));
-        return new SaveAnalysisOutput(parsed, thumbEntry.Value, thumbEntry.Key);
+        return new SaveAnalysisOutput(parsed, thumbEntry.Value, thumbEntry.Key, globalsEntryBytes, storyEntryBytes);
     }
 }

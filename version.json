@@ -1,26 +1,32 @@
 {
-    "version":  "3.7.0",
-    "tag":  "v3.7.0",
+    "version":  "3.7.1",
+    "tag":  "v3.7.1",
     "releasedAt":  "2026-12-28",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "桌面端左侧分组导航改版、总览与智能配装首屏重构及全站降噪",
-    "titleEn":  "Left Grouped Sidebar Shell, Rebuilt Overview \u0026 Build Planner First-Fold \u0026 Site-Wide Declutter",
+    "title":  "网页版读档分阶段进度提示与「跳过长休剧情库」兼容模式",
+    "titleEn":  "Staged Browser Save Progress \u0026 Skip-Story Compatibility Fallback",
     "highlights":  [
-                       "桌面端升级为单行极简顶栏与左侧分组导航：撤掉原本占屏的顶部多层操作条，改为 52px 单行顶栏配 216px 左侧分组侧栏（「核心查漏」与「构筑与防漏」），并整体收束在宽屏居中容器内，大屏与带鱼屏下布局始终紧凑居中；手机端保持底部导航不变。",
-                       "重构存档总览与智能配装首屏：总览砍掉 2×3 表格大卡片与独立底栏，改为紧凑页头条、4 张可点击直跳的大数字进度 KPI 卡与单行 5 幕条，让「出战小队实况」直接进入首屏并隐藏空状态杂项；智能配装将 5 套快捷阵容压成单行胶囊（悬停查看明细），首屏一次可看清更多装备槽位。",
-                       "全站 9 大板块统一降噪与排版升级：图鉴、地图、任务、永久增益、背包营地、剧情长休与成就防漏统一改为齐边页头并拆减多层卡片嵌套；未选中的筛选按钮与地图图层开关改为无边框静默样式，互动地图纵向视野增高，成就页默认隐藏内部技术日志串。",
-                       "全站中英文案瘦身与暗亮双主题精调：缩短侧栏导航、按钮与状态提示中的冗长说明，加深暗黑石板与古铜金层次并同步优化浅色模式与手机端 5 幕对称排版，补齐 74 项英文词条保持中英双语一致。"
+                       "网页版解析本地 .lsv 存档时实时展示当前解析阶段（解包存档、读取装备与任务、读取长休剧情库、汇总查漏数据）及对应区块大小；若发生超时会直接标明卡住的阶段。",
+                       "网页版读档异常或超时后，报错提示条新增「跳过长休剧情库重试」一键按钮：遇到 Mod 冲突或长休异常导致剧情库无法在网页端读出时，可直接跳过该区块，正常查看装备查漏、互动地图、任务进度与队伍配装。",
+                       "导出的脱敏诊断包新增网页端解析阶段与区块大小记录（仍自动剔除本机路径），方便定位大存档或 Mod 存档读档超时原因。"
                    ],
     "highlightsEn":  [
-                         "New Desktop Shell (52px Slim Topbar + Grouped Left Sidebar): replaced the stacked multi-row top bar with a compact 52px topbar and a 216px grouped left sidebar (Core Tracking \u0026 Builds/Completion) framed inside a centered wide container so 1440p and 2560p ultrawide displays stay tightly composed; mobile keeps its native bottom dock.",
-                         "Rebuilt Overview \u0026 Build Planner First-Fold: Overview replaces the 2x3 metadata table with a sleek save header strip, 4 clickable KPI progress cards, and a single-row 5-Act bar so Active Party gear rises directly above the fold with empty-state noise hidden; Build Planner compacts its 5 team presets into a single scrollable pill row (full details on hover) so far more equipment slots fit on screen.",
-                         "Site-Wide Declutter Across All 9 Views: unified flush page headers and flattened nested cards across Catalog, Map, Quests, Perma Buffs, Camp Stash, Camp Queue, and Achievements; inactive filter pills and map category toggles now stay borderless until active, the interactive map gains vertical height, and internal save log strings are moved out of achievement prose.",
-                         "Streamlined Bilingual Copy \u0026 Dual-Theme Contrast: trimmed verbose labels across navigation, buttons, and status bars, deepened Dark Obsidian/Bronze contrast alongside crisp Light Mode and symmetrical mobile Act cards, and added 74 synced English UI strings."
+                         "Browser .lsv parsing now shows live sub-stage progress (unpacking, gear \u0026 quests, camp/story database, evaluation) with section sizes, and identifies the exact stalled stage if a timeout occurs.",
+                         "Added a 1-click \"Skip Story DB \u0026 Retry\" button on browser parse timeout or failure so saves with modded or bloated camp/story databases can still load gear, map pins, quests, and builds.",
+                         "Sanitized diagnostic bundles now record browser parse stage and archive/section sizes (while still stripping all local disk paths) to help pinpoint slow or timed-out saves."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.7.0",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.7.0/bg3-save-workbench-v3.7.0-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.7.1",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.7.1/bg3-save-workbench-v3.7.1-win.zip",
     "history":  [
+                    {
+                        "version":  "3.7.1",
+                        "date":  "2026-12-28",
+                        "title":  "网页版读档分阶段进度提示与「跳过长休剧情库」兼容模式",
+                        "titleEn":  "Staged Browser Save Progress \u0026 Skip-Story Compatibility Fallback",
+                        "summary":  "网页版新增读档分阶段进度与超时定位，并支持一键跳过长休剧情库兼容读取。",
+                        "summaryEn":  "Added staged browser parse progress/timeout diagnostics and 1-click Skip Story DB compatibility fallback."
+                    },
                     {
                         "version":  "3.7.0",
                         "date":  "2026-12-28",
@@ -721,18 +727,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  1053589,
-                      "sha256":  "56292e43a8142a05be70ca20f170ba7999c756d034f13ca5149f8167b8a29a0d"
+                      "size":  1062826,
+                      "sha256":  "72c1890832845892aa1c1c2309a76a9137180ed9d82df53a077843178fa6ad0d"
                   },
                   {
                       "path":  "README.md",
                       "size":  15243,
-                      "sha256":  "53687388c64edfc912649f78fa1c58b257ae046beb0e1ca8f6c43f826636d4d7"
+                      "sha256":  "d1453dc8837e8cffda8388ac46a0a7688ffccb757e760a0f11e93cd8faabbc6c"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  14917,
-                      "sha256":  "4652376c95044676988c6ebafb4fb9f6451854c26f8e8dee5a70db090b02972d"
+                      "sha256":  "a883907a98d1f183f6aa144a9d59020978ad52ba01c84755c2492293826653e5"
                   },
                   {
                       "path":  "启动存档工作台.bat",
@@ -746,13 +752,13 @@
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
-                      "size":  174080,
-                      "sha256":  "70bd0a86d692b9aa59085fdb0d8ae875790e9f92f936512018ba5f8d4705dcd9"
+                      "size":  176128,
+                      "sha256":  "571c8b758094b2df7d4332dfead0b86206bd8382c11adf51b168b1c71015f94e"
                   },
                   {
                       "path":  "bin/Bg3SaveTool.dll",
                       "size":  155648,
-                      "sha256":  "de8fee0bb6f788d13b15ccded559625b0431e1782ad1e29663fa5e4e2b342f36"
+                      "sha256":  "357ffa525c1f89256ea6a34801544b95fc0d472cd774df24c3529c4e2f61a35a"
                   },
                   {
                       "path":  "bin/Bg3SaveTool.deps.json",
@@ -821,13 +827,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  914375,
-                      "sha256":  "16b1c255d09004dc336d8c9a6138bbb8a7d6e86916ad4d33b875b544f4110474"
+                      "size":  915884,
+                      "sha256":  "f31ea2158f9d6f36e55e7380edb2416814e088768a61035d048391ac16ddd700"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  914349,
-                      "sha256":  "9c87abce728dd1c6fddd07bd73ea09aba73bc67955bf4bbef67c218f63187c2e"
+                      "size":  915858,
+                      "sha256":  "16ca9b5bb468da22c1034c362f372796de842fafec7ea0dcc61b738b848822b6"
                   },
                   {
                       "path":  "data/item_catalog.json",
@@ -1141,18 +1147,18 @@
                   },
                   {
                       "path":  "wasm/_framework/Bg3SaveCore.wasm",
-                      "size":  173845,
-                      "sha256":  "43ccc376cae5bc153d9df77a19cf9c8aa9eb03647049a1c44ad867001b50d31b"
+                      "size":  175893,
+                      "sha256":  "f5d6b5013ba34ed9712f39adb7fc01639af0b50aef8fb757575a9425e05853ad"
                   },
                   {
                       "path":  "wasm/_framework/Bg3SaveWasm.wasm",
-                      "size":  10005,
-                      "sha256":  "3d1787a18890524e90ac1494665ef9333074c71cd79b2ace2315d172aa45be44"
+                      "size":  12053,
+                      "sha256":  "9a465f1b1eef14572edce65ded67ff73d72106da691946b3dfd9742afacb14b6"
                   },
                   {
                       "path":  "wasm/_framework/blazor.boot.json",
                       "size":  6652,
-                      "sha256":  "bd262d7c653c3198409b93b8ce7256cef7fb00eec74d8044ac78d223e5514e24"
+                      "sha256":  "ccb641d2aa22fe01d082dd7afa18cf5a9f8345180c76e9e0755b0bfd669e8e9a"
                   },
                   {
                       "path":  "wasm/_framework/dotnet.js",
@@ -1491,8 +1497,8 @@
                   },
                   {
                       "path":  "wasm/worker.js",
-                      "size":  4767,
-                      "sha256":  "661bfb57b35000080fa0d7240230997ad5e9318b76e68ed778d0df2412f682c3"
+                      "size":  5921,
+                      "sha256":  "e1a409bed37b7ef6e0657e01f0d0b315d61becdcb35e08581d0f4a8bb4a6cc2e"
                   }
               ]
 }
