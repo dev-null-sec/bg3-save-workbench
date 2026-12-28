@@ -35,7 +35,7 @@
   "teamPresets": [
     {
       "id": "honour_t0_answer",
-      "name": "🌟 Patch 8 T0 版本答案队",
+      "name": "Patch 8 T0 版本答案队",
       "desc": "四大T0同台零撞车：剑咏法拉丁(暗影刃4d8+共鸣石) + 10/1/1诗弓(敏锐控场) + 水电工(造水闪电链) + 散打盗僧(短休点杀)",
       "members": [
         "bladesinger_wiz",
@@ -46,7 +46,7 @@
     },
     {
       "id": "honour_pierce",
-      "name": "🏹 荣誉穿刺/共鸣双易伤速通队",
+      "name": "荣誉穿刺/共鸣双易伤速通队",
       "desc": "10/1/1诗弓定身控场 + 11/1巴尔甲弓战(多靶/屠戮箭8-10射) + 11奥法1咒剑轰雷暗影战 + 星辰光辉法球牧护航",
       "members": [
         "swords_bard_archer",
@@ -57,7 +57,7 @@
     },
     {
       "id": "control_caster",
-      "name": "🔥 法系控场核爆铁桶队",
+      "name": "法系控场核爆铁桶队",
       "desc": "诗弓+火龙术锁双敏锐100%硬控，配水电工潮湿清屏与碰瓷白龙防护法零伤反杀Boss",
       "members": [
         "swords_bard_archer",
@@ -68,7 +68,7 @@
     },
     {
       "id": "lazy_wheelchair",
-      "name": "🛡️ 低长休懒人轮椅队",
+      "name": "低长休懒人轮椅队",
       "desc": "不刷药不搬箭极简爽玩：散打僧(配山丘力棒) + 魔能爆机枪(零耗蓝) + 星辰光辉牧(巨龙灵体) + 12纯奥术射手",
       "members": [
         "tb_oh_monk",
@@ -79,8 +79,8 @@
     },
     {
       "id": "patch8_allstar",
-      "name": "✨ Patch 8 新子职全明星",
-      "desc": "一站式体验 8 号补丁强力新子职：剑咏法拉丁 + 11奥法1咒剑轰雷战 + 星辰德光明牧 + 巨人投掷蛮",
+      "name": "Patch 8 新子职全明星",
+      "desc": "集中体验 8 号补丁强力新子职：剑咏法拉丁 + 11奥法1咒剑轰雷战 + 星辰德光明牧 + 巨人投掷蛮",
       "members": [
         "bladesinger_wiz",
         "ek_hex_melee",

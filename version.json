@@ -1,26 +1,34 @@
 {
-    "version":  "3.6.0",
-    "tag":  "v3.6.0",
-    "releasedAt":  "2026-12-26",
+    "version":  "3.6.1",
+    "tag":  "v3.6.1",
+    "releasedAt":  "2026-12-28",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "新增社区资料包（Mod / BD 共用）与本地开放查询接口",
-    "titleEn":  "Add Community Mod/BD Data Packs \u0026 Local Read-Only Extension API",
+    "title":  "全站暗亮主题视觉细节优化、层级降噪与移动端首屏排版改进",
+    "titleEn":  "Dark/Light Visual Polish, Decluttered Controls \u0026 Compact Mobile Layout",
     "highlights":  [
-                       "新增「社区资料包 (Mod / BD)」管理功能（入口位于顶栏「更多工具」、移动端菜单、BD 规划器「配装管理」与 AI / MCP 指南弹窗）：支持导入纯文本 JSON 资料包，自动按存档已启用的 Mod 与对应版本核对生效；生效后其中的 Mod 装备（带 Mod 标记）和社区流派会自动并入图鉴与 BD 规划器，同时提供一键载入内置示例包、下载空白模板与冲突隔离保护（原版 564 件装备与 24 套内置流派永不被覆盖）。",
-                       "升级本地与网页版读档识别：自动读取存档中已启用 Mod 的完整版本信息，并保留背包与旅人箱中未穿戴的第三方 Mod 装备；对于缺失资料包的存档 Mod，可在弹窗内一键复制已填好识别信息的 AI 适配指令，直接让 AI 对照本地 Mod 说明生成资料包（旧存档缓存自动刷新重解析）。",
-                       "AI / MCP 服务扩展至 11 个工具、3 项资源与 4 项提示词：新增 Mod 资料包查询工具，让图鉴、BD 规划器与 AI 共用同一份社区资料包；同时支持按需读取小队实时状态与 Mod 装备，AI 写回 BD 沙盘现也可直接选用已生效资料包内的装备与流派。",
-                       "新增只读本地接口（/api/v1/info、/api/v1/saves、/api/v1/packs）与无头命令行导出（dump / saves-list / packs-list），全程脱敏不暴露本机磁盘路径且绝不修改游戏存档，便于玩家用外部脚本、直播面板或 AI 工具安全扩展；本地版资料包存于独立 packs/ 目录，在线更新时自动保留。"
+                       "优化全站暗色与浅色主题视觉细节：去掉圆角卡片、提示横幅、任务/图鉴/成就及 Boss 列表的粗彩色左边条与彩色发光，统一改为等宽细边框与柔和底色，并增强卡片顶缘层次与深浅模式对比度。",
+                       "精简总览与智能 BD 规划界面层级：总览「出战小队实况」改用中性底色徽章且仅对缺失增益标红；BD 规划将最高权重留给「按当前存档职业自动匹配」，阶段与算力切换改用微浮雕描边，同时合并去重角色卡内重复显示的永久增益标签。",
+                       "统一各板块图标与精简冗余说明：将总览备份条、BD 快捷阵容、任务/成就/剧情统计卡与弹窗标题中的零散表情替换为统一线条图标徽章，并删去各页签下重复标题的说明文字。",
+                       "改进移动端与无障碍浏览体验：压缩手机端任务与统计卡片高度，首屏即可看到首条任务内容；补充键盘快速跳转主内容区，并自动适配系统的减弱动态效果、降低透明与高对比度设置。"
                    ],
     "highlightsEn":  [
-                         "Added Community Data Packs (Mod / BD) management (accessible from Tools, Mobile Menu, Build Planner Manage, and the AI / MCP Guide modal): import declarative JSON packs that match your save\u0027s active Mods and exact versions automatically, merging Mod gear (with a Mod badge) and custom community builds into the Catalog and Build Planner while protecting all 564 vanilla items and 24 built-in builds from overwrites. Includes a 1-click sample pack and blank template.",
-                         "Upgraded desktop and browser save parsing to capture exact Mod version metadata and preserve unequipped third-party Mod gear in bags and the Traveller\u0027s Chest; for save Mods without a pack yet, copy a pre-filled AI authoring prompt in one click to generate a pack from your Mod docs (existing save caches auto-refresh).",
-                         "Expanded the built-in MCP server to 11 tools, 3 resources, and 4 prompts: added get_mod_reference so the Catalog, Build Planner, and AI share the same Community Packs, added optional live status and Mod-item inspection, and enabled update_bd_loadout to assign active pack items and builds.",
-                         "Added stable read-only local HTTP endpoints (/api/v1/info, /api/v1/saves, /api/v1/packs) and headless CLI commands (dump, saves-list, packs-list) with zero local path exposure so external scripts, overlays, and AI workflows can integrate safely; Windows desktop packs live in a dedicated packs/ folder preserved across online updates."
+                         "Refined Dark and Light theme visuals: removed thick colored left stripes and colored glows from rounded cards, update banners, quest/catalog/achievement cards, and the Boss sidebar in favor of uniform semantic borders, subtle top highlights, and cleaner contrast.",
+                         "Decluttered Overview and Build Planner controls: Active Party live status now uses neutral chips with red reserved for missing buffs; Build Planner keeps one solid primary action (Auto-Match Party Classes) with bordered gold segments for Act/bonus modes, and deduplicates repeated permanent bonus pills inside hero cards.",
+                         "Unified icons and trimmed redundant copy: replaced mixed emojis across the backup tray, Build Planner presets, KPI tiles, and modal headers with consistent tinted line-icon badges, and removed subtitles that merely repeated card titles.",
+                         "Improved mobile density and accessibility: compacted mobile KPI tiles so the first quest card fits on screen immediately, added a keyboard Skip-to-Content shortcut, and honored OS reduced-motion, reduced-transparency, and high-contrast preferences."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.6.0",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.6.0/bg3-save-workbench-v3.6.0-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.6.1",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.6.1/bg3-save-workbench-v3.6.1-win.zip",
     "history":  [
+                    {
+                        "version":  "3.6.1",
+                        "date":  "2026-12-28",
+                        "title":  "全站暗亮主题视觉细节优化、层级降噪与移动端首屏排版改进",
+                        "titleEn":  "Dark/Light Visual Polish, Decluttered Controls \u0026 Compact Mobile Layout",
+                        "summary":  "优化暗亮双主题卡片光影与等宽边框、收束总览小队状态与 BD 规划操作层级，统一各页签图标徽章并压缩手机端统计卡占用高度。",
+                        "summaryEn":  "Refined dark/light card depth and uniform borders, decluttered party status chips and Build Planner controls, unified icon badges across views, and compacted mobile KPI tiles."
+                    },
                     {
                         "version":  "3.6.0",
                         "date":  "2026-12-26",
@@ -705,18 +713,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  1053731,
-                      "sha256":  "20f250ecb4daa7f5d5096b461d090f2738284d3a18e27bf38dea0448a1f768f8"
+                      "size":  1054510,
+                      "sha256":  "ff35173bca09f882a20be36534bca29acb11e5acaedf77af6039588106432f91"
                   },
                   {
                       "path":  "README.md",
                       "size":  15243,
-                      "sha256":  "c2ad6613270b20e5119bf0527449f15b4662e610e7234694ae9591e32d58b866"
+                      "sha256":  "a68acd085484067c84f29ead622c4a6ff1620c902be7810428e5e151c7df8f3b"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  14917,
-                      "sha256":  "a174ba1932070a63efc98609b45f103c9d3ad8649f5d2431bb3dd9a799c64c2c"
+                      "sha256":  "eb96c6f4da6bf26d9ca28e3d0aa9402304d54e47d841abc898bcde92ad532ddc"
                   },
                   {
                       "path":  "启动存档工作台.bat",
@@ -770,13 +778,13 @@
                   },
                   {
                       "path":  "data/builds_db.js",
-                      "size":  399068,
-                      "sha256":  "960d07b7930292b4f8c2554a5824c072aa218bd8a0dc1d9877bd969b0474ca7c"
+                      "size":  399038,
+                      "sha256":  "35459da5832d07ad11753910f4b614b6a5057c39bd3ca474ef424daeb25e7f0b"
                   },
                   {
                       "path":  "data/builds_db.json",
-                      "size":  399040,
-                      "sha256":  "f735ece11ba65801d39fab51a12ff824b178a2a0bd14fb4d0a6e5ab0fae8cb97"
+                      "size":  399010,
+                      "sha256":  "e7e3d0d045001ff30583fff0ba85b4c95e2b15ab3a45e20e2c93a407f78a5a96"
                   },
                   {
                       "path":  "data/catalog.js",
@@ -805,13 +813,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  914470,
-                      "sha256":  "5cf2bd37dd1be54b2938b02a4f94e45bfa0bbeeb21e9950e657d66a6248e1e55"
+                      "size":  914037,
+                      "sha256":  "ce55292c26f0f2f45b6f230bff6a46ab32c600d9f48385ec42f8b10c42066f8e"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  914444,
-                      "sha256":  "bca3c2665c099c3b56a5f5baf2b3672a4591a11fc6e6fae04d1bf4060d49c151"
+                      "size":  914011,
+                      "sha256":  "875badf492f824a5b4a59322143ec9c4825c7460f4e2e97cd528a3b175efd58e"
                   },
                   {
                       "path":  "data/item_catalog.json",
@@ -885,8 +893,8 @@
                   },
                   {
                       "path":  "vendor/workbench.css",
-                      "size":  154785,
-                      "sha256":  "27812b636f9284874348f47c57b0d04f2bbfaafcf8305297a81e66751bb5366c"
+                      "size":  170660,
+                      "sha256":  "06f9ab56662e54e922c210a6fc0ed99040be967751b7afacefb00476cd729d29"
                   },
                   {
                       "path":  "data/maps/bgo_ansur.jpg",
