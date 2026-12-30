@@ -1,24 +1,32 @@
 {
-    "version":  "3.7.2",
-    "tag":  "v3.7.2",
+    "version":  "3.7.3",
+    "tag":  "v3.7.3",
     "releasedAt":  "2026-12-30",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "智能配装新增「642 幽影水电」与「552 爆发锁帕」两套 Patch 8 热门构筑",
-    "titleEn":  "Added 642 Shadow Storm \u0026 552 Burst Lockadin Preset Builds (26 Total)",
+    "title":  "Windows 本地版新增 .NET 8 运行时一键直达下载引导与页面提示",
+    "titleEn":  "One-Click .NET 8 Direct Download Prompt in Windows Launcher \u0026 In-App UI",
     "highlights":  [
-                       "智能 BD 规划内置参考配装由 24 套扩充至 26 套，新增「642 幽影水电 (6风暴牧/4暗影术/2预言法 · 含 6 暗影术凶兆猎犬变体)」与「552 爆发锁帕 (5圣武士/5刃契邪术师/2战士 · 战术及以下三打)」。",
-                       "两套新构筑均配齐 1–12 级逐级加点路线、Act 1–3 分阶段装备矩阵、永久增益联动算点与自动职业匹配，支持存档实况对照与高清备忘图导出。",
-                       "「552 爆发锁帕」及强度说明内明确标注规则差异：战术及以下难度可叠刃契三打与动作如潮单回合 6 刀爆发，荣誉模式不叠加三打且缺 6 级豁免光环，推荐荣誉玩家改选 6/6 术帕或 11 奥法骑/1 咒剑。"
+                       "Windows 启动脚本（启动存档工作台.bat / Launch_BG3_Save_Companion.bat）未检测到 .NET 8 时新增交互引导：支持按 D 用浏览器直达下载微软官方 .NET 8.0 安装包、按 W 自动调用 winget 安装，也可直接跳过（8 秒自动继续，用内置浏览器引擎读档）。",
+                       "修复启动脚本未兜底检查默认安装路径导致刚装完 .NET 8 仍误报未安装的问题，并同步补全报错文案中的官方直达链接。",
+                       "本地版自动切换为内置浏览器引擎读档时，页面顶部新增带官方直达按钮的提示条，同时在「使用答疑」中补入 .NET 8 说明与一键下载入口。"
                    ],
     "highlightsEn":  [
-                         "Expanded built-in Patch 8 reference builds from 24 to 26 with \"642 Shadow Storm Nuker (6 Tempest / 4 Shadow Sorc / 2 Divination, with 6 Shadow Sorc Nimbus Hound notes)\" and \"552 Burst Lockadin (5 Paladin / 5 Blade Warlock / 2 Fighter · Tactician 3-Hit)\".",
-                         "Both presets include complete Lv 1–12 leveling timelines, 4-Act gear matrices, permanent-bonus stat planners, live save comparison \u0026 auto-matching, and poster export.",
-                         "Clearly marked Tactician vs Honour Mode ruleset differences on 552 Lockadin (3-attack Pact stacking on Tactician \u0026 below; recommends 6/6 Sorcadin or 11 EK / 1 Hexblade for Honour Mode)."
+                         "Upgraded the Windows launcher scripts with an interactive missing-.NET 8 prompt: press D for Microsoft\u0027s direct .NET 8.0 installer, W to auto-install via winget (falling back to browser download), or S / wait 8 seconds to launch immediately with the built-in browser parser.",
+                         "Launcher detection now also checks the default Program Files dotnet directory so freshly installed .NET 8 runtimes are recognized without rebooting.",
+                         "Added a dismissible in-app banner (when local desktop mode falls back to the browser engine) and an FAQ item with direct Microsoft .NET 8 download buttons."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.7.2",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.7.2/bg3-save-workbench-v3.7.2-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.7.3",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.7.3/bg3-save-workbench-v3.7.3-win.zip",
     "history":  [
+                    {
+                        "version":  "3.7.3",
+                        "date":  "2026-12-30",
+                        "title":  "Windows 本地版新增 .NET 8 运行时一键直达下载引导与页面提示",
+                        "titleEn":  "One-Click .NET 8 Direct Download Prompt in Windows Launcher \u0026 In-App UI",
+                        "summary":  "Windows 启动脚本与页面内新增微软官方 .NET 8.0 运行时一键直达下载与安装引导，并修复刚安装完误报问题。",
+                        "summaryEn":  "Added interactive Microsoft .NET 8.0 direct download/install prompts to the Windows launchers, in-app fallback banner, and FAQ, and fixed post-install PATH false positives."
+                    },
                     {
                         "version":  "3.7.2",
                         "date":  "2026-12-30",
@@ -735,28 +743,28 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  1062953,
-                      "sha256":  "d7a12e4fc3e936e23f8e2a840dc4d76fb7adbec7366ced7f97686ca6abdb8d1b"
+                      "size":  1065992,
+                      "sha256":  "ddd76ae7090a3f3901c356f596d20c7416d03906ca72b62beef35aa3f1349ec6"
                   },
                   {
                       "path":  "README.md",
-                      "size":  15243,
-                      "sha256":  "90e048a972b0a18ad8245c9df59eb6042da84c18b94af00af67e89df53085ac0"
+                      "size":  15872,
+                      "sha256":  "f2fc80c19a420c3529f3621494e2f18e612f7e17385398e822b46a237d389b4a"
                   },
                   {
                       "path":  "README.en.md",
-                      "size":  14927,
-                      "sha256":  "cf581499e6f025bbae061b9d6458c278f229697aa5c99099b1be1dbb8c1a9a2f"
+                      "size":  15574,
+                      "sha256":  "e37272f10fb428b78f7b6c398691b8e693291b7cb43ab62f213302a34d25b946"
                   },
                   {
                       "path":  "启动存档工作台.bat",
-                      "size":  1264,
-                      "sha256":  "4e1705a192b6839a4f14155a0c4821935e5cb7b9e8c1b7499b2e1ab79c42437c"
+                      "size":  2884,
+                      "sha256":  "8e6cbd30c67bccedcb34c2ec79bd25dc3fa4d084dd9f193858fd503724d04d56"
                   },
                   {
                       "path":  "Launch_BG3_Save_Companion.bat",
-                      "size":  1137,
-                      "sha256":  "582effcc6dbfe54b6f697be554340a478d52d85822e5d9654b5c742480b7ad0c"
+                      "size":  2728,
+                      "sha256":  "1703e4e061333862d8c685bf68be8da052b57ae27b5c6ca61c85e3acf73bdba9"
                   },
                   {
                       "path":  "bin/Bg3SaveCore.dll",
@@ -780,13 +788,13 @@
                   },
                   {
                       "path":  "bin/parse_save.ps1",
-                      "size":  11099,
-                      "sha256":  "c78b3d3f0f4aeb9a1fc05d18891493a8d2431fd6de16cd07dc3bcce8fe77da82"
+                      "size":  11197,
+                      "sha256":  "13fe13b1a8d9d39449d6ee75719133e538589639ef30d60d4bd8fd35f8c162b3"
                   },
                   {
                       "path":  "bin/server.ps1",
-                      "size":  99643,
-                      "sha256":  "411cdf1f3bc66ce1011a748c5fe87daa99c0837788efced743c6cf4ff17531d9"
+                      "size":  99760,
+                      "sha256":  "645ad7c7e1a2c4b962003dbb202e2dde4418e1723000d94688e320a3cef955fb"
                   },
                   {
                       "path":  "data/achievements.js",
@@ -835,13 +843,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  937275,
-                      "sha256":  "bb4439fbabeae39ef80097ac22eb7393af86d5e5a6b404d99d26282bf7800e8b"
+                      "size":  937701,
+                      "sha256":  "86bfe381b590fbd5a2ed28cefb3806bd73dc0e9ec6c37fa17f1513e5d189bdfc"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  937249,
-                      "sha256":  "f4dfa5a1c06331459dfe626d69b503c11cf8e9b72dbab3091f722568f4ee3896"
+                      "size":  937675,
+                      "sha256":  "0ce24ae81404547074fd52c7b1643034d1e100cc2c06f6cb3eea49933bc5b42b"
                   },
                   {
                       "path":  "data/item_catalog.json",
@@ -865,8 +873,8 @@
                   },
                   {
                       "path":  "data/mechanics_db.js",
-                      "size":  49435,
-                      "sha256":  "49edaa34ad6a12a5ebe1f41bfa2155c818bfa887ec8e21df5c058b56b8bbcea6"
+                      "size":  50869,
+                      "sha256":  "5c03421b4ec5ca4a39903d10bf6d0525cf0dbbbc0372a36cf257846626f9bb98"
                   },
                   {
                       "path":  "data/quest_guides.js",

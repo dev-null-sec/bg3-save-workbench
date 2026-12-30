@@ -397,7 +397,7 @@ function Resolve-Bg3SaveToolCommand {
         if (Test-Path -LiteralPath $fallbackDotnet -PathType Leaf) { $dotnetBin = $fallbackDotnet }
     }
     if (-not $dotnetBin) {
-        throw "未检测到 .NET 8 运行时（未找到 dotnet 命令），请安装 .NET 8.0 Desktop Runtime x64 后重试。"
+        throw "未检测到 .NET 8 运行时（未找到 dotnet 命令），请直达下载微软官方安装包 https://aka.ms/dotnet/8.0/dotnet-runtime-win-x64.exe （或运行 winget install Microsoft.DotNet.Runtime.8）后重启工作台。"
     }
     return @{ FileName = $dotnetBin; PrefixArgs = @("exec", "--roll-forward", "LatestMajor", $dll) }
 }

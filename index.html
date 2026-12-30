@@ -39,18 +39,18 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=3.7.2"></script>
-  <script src="data/guide_checklist.js?v=3.7.2"></script>
-  <script src="data/builds_db.js?v=3.7.2"></script>
-  <script src="data/quest_guides.js?v=3.7.2"></script>
-  <script src="data/achievements.js?v=3.7.2"></script>
-  <script src="data/maps_meta.js?v=3.7.2"></script>
-  <script src="data/story_romance.js?v=3.7.2"></script>
-  <script src="data/i18n_en.js?v=3.7.2"></script>
-  <script src="data/mechanics_db.js?v=3.7.2"></script>
-  <script src="data/workbench_core.js?v=3.7.2"></script>
-  <script src="data/version.js?v=3.7.2"></script>
-  <script src="data/demo_snapshot.js?v=3.7.2"></script>
+  <script src="data/catalog.js?v=3.7.3"></script>
+  <script src="data/guide_checklist.js?v=3.7.3"></script>
+  <script src="data/builds_db.js?v=3.7.3"></script>
+  <script src="data/quest_guides.js?v=3.7.3"></script>
+  <script src="data/achievements.js?v=3.7.3"></script>
+  <script src="data/maps_meta.js?v=3.7.3"></script>
+  <script src="data/story_romance.js?v=3.7.3"></script>
+  <script src="data/i18n_en.js?v=3.7.3"></script>
+  <script src="data/mechanics_db.js?v=3.7.3"></script>
+  <script src="data/workbench_core.js?v=3.7.3"></script>
+  <script src="data/version.js?v=3.7.3"></script>
+  <script src="data/demo_snapshot.js?v=3.7.3"></script>
   <script>
     if (location.protocol === "file:") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -65,7 +65,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="vendor/workbench.css?v=3.7.2" />
+  <link rel="stylesheet" href="vendor/workbench.css?v=3.7.3" />
 </head>
 <body translate="no" class="notranslate">
 <div id="app" v-cloak translate="no" class="notranslate"></div>
@@ -484,6 +484,19 @@
         <n-button v-else-if="canRetryWasmNormal" size="tiny" secondary :loading="wasmLoading" @click="retryLastWasmLoad()">{{ t('retry', '重试') }}</n-button>
         <n-button size="tiny" type="warning" secondary @click="exportDiagnosticBundle">{{ t('exportDiag', '导出诊断包') }}</n-button>
         <n-button size="tiny" quaternary @click="dismissDiagError">{{ t('ignore', '忽略') }}</n-button>
+      </n-space>
+    </div>
+
+    <!-- Live Desktop Missing .NET 8 Runtime Speedup Notice Banner -->
+    <div v-if="isLive && dotnetFallbackNotice && !isDiagReplay" class="update-banner" style="border-color:var(--info-border);background:var(--info-bg);">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1;">
+        <strong style="color:var(--tx-blue);">{{ t('dotnetFallbackTitle', '当前使用内置浏览器引擎读档') }}</strong>
+        <span style="color:var(--tx-body);font-size:12px;">{{ t('dotnetFallbackDesc', '未检测到 .NET 8 运行时，已自动切换浏览器引擎读取本地存档；安装微软官方 .NET 8 后大存档解析更快，并支持本地缓存对比与 MCP。') }}</span>
+      </div>
+      <n-space :size="6" align="center" wrap>
+        <n-button size="tiny" type="primary" tag="a" href="https://aka.ms/dotnet/8.0/dotnet-runtime-win-x64.exe" target="_blank" rel="noopener noreferrer">{{ t('dotnetDirectBtn', '直达下载 .NET 8 安装包 ↗') }}</n-button>
+        <n-button size="tiny" secondary tag="a" :href="lang === 'en' ? 'https://dotnet.microsoft.com/en-us/download/dotnet/8.0' : 'https://dotnet.microsoft.com/zh-cn/download/dotnet/8.0'" target="_blank" rel="noopener noreferrer">{{ t('dotnetPageBtn', '微软官方下载页 ↗') }}</n-button>
+        <n-button size="tiny" quaternary @click="dotnetFallbackNotice = false">{{ t('ignore', '忽略') }}</n-button>
       </n-space>
     </div>
 
@@ -4769,7 +4782,22 @@
                     <l-icon name="ChevronRight" :size="14" class="guide-q-chev" />
                   </span>
                 </button>
-                <div v-if="guideActiveFaqId === faq.id" class="guide-q-ans">{{ lang === 'en' ? faq.vEn : faq.vZh }}</div>
+                <div v-if="guideActiveFaqId === faq.id" class="guide-q-ans">
+                  <div>{{ lang === 'en' ? faq.vEn : faq.vZh }}</div>
+                  <div v-if="Array.isArray(faq.links) && faq.links.length > 0" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+                    <n-button
+                      v-for="(lnk, lIdx) in faq.links"
+                      :key="lIdx"
+                      size="tiny"
+                      :type="lIdx === 0 ? 'primary' : 'default'"
+                      secondary
+                      tag="a"
+                      :href="lang === 'en' && lnk.urlEn ? lnk.urlEn : lnk.url"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >{{ lang === 'en' ? lnk.labelEn : lnk.labelZh }}</n-button>
+                  </div>
+                </div>
               </div>
             </div>
           </template>
@@ -4794,7 +4822,22 @@
                   <span>{{ lang === 'en' ? faq.kEn : faq.kZh }}</span>
                   <l-icon name="ChevronRight" :size="14" class="guide-q-chev" />
                 </button>
-                <div v-if="guideActiveFaqId === faq.id" class="guide-q-ans">{{ lang === 'en' ? faq.vEn : faq.vZh }}</div>
+                <div v-if="guideActiveFaqId === faq.id" class="guide-q-ans">
+                  <div>{{ lang === 'en' ? faq.vEn : faq.vZh }}</div>
+                  <div v-if="Array.isArray(faq.links) && faq.links.length > 0" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+                    <n-button
+                      v-for="(lnk, lIdx) in faq.links"
+                      :key="lIdx"
+                      size="tiny"
+                      :type="lIdx === 0 ? 'primary' : 'default'"
+                      secondary
+                      tag="a"
+                      :href="lang === 'en' && lnk.urlEn ? lnk.urlEn : lnk.url"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >{{ lang === 'en' ? lnk.labelEn : lnk.labelZh }}</n-button>
+                  </div>
+                </div>
               </div>
             </div>
           </template>
@@ -6393,7 +6436,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "3.7.2";
+  const APP_FALLBACK_VERSION = "3.7.3";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -6565,7 +6608,7 @@
   }
 
   const ICON_PX = 46;
-  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.7.2" };
+  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.7.3" };
   function getIconStyleGlobal(it, sizePx = ICON_PX) {
     if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
     const cols = SPRITE_META.cols || 24;
@@ -6574,7 +6617,7 @@
     const r = it.spr[1] || 0;
     const px = sizePx || ICON_PX;
     return {
-      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.7.2'}")`,
+      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.7.3'}")`,
       backgroundSize: `${cols * px}px ${rows * px}px`,
       backgroundPosition: `${-c * px}px ${-r * px}px`
     };
@@ -11714,6 +11757,7 @@
       }
 
       let dotnetFallbackNoticeShown = false;
+      const dotnetFallbackNotice = ref(false);
       let saveLoadSeq = 0;
 
       function isMissingDotnetError(msg) {
@@ -11793,7 +11837,8 @@
               }
               if (!dotnetFallbackNoticeShown) {
                 dotnetFallbackNoticeShown = true;
-                message.info(t("toastDotnetFallbackWasm", "未检测到 .NET 8 运行时，已自动切换为内置浏览器引擎读取存档（安装 .NET 8 Runtime 可获得更快本地缓存与对比）"), { duration: 6000 });
+                dotnetFallbackNotice.value = true;
+                message.info(t("toastDotnetFallbackWasm", "未检测到 .NET 8 运行时，已自动切换为内置浏览器引擎读取存档（可在上方横幅一键直达下载 .NET 8 提速）"), { duration: 6000 });
               } else if (force) {
                 message.success(t("toastReparsed", "已完成全量重解析"));
               } else if (silent) {
@@ -15465,7 +15510,7 @@
             const img = new Image();
             img.onload = () => resolve(img);
             img.onerror = () => { _spriteImgPromise = null; resolve(null); };
-            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.7.2";
+            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.7.3";
           });
         }
         return _spriteImgPromise;
@@ -18462,7 +18507,7 @@
         LQuestGuide, LQuestDisplay, LPermaBonus, LMilestone, LBossTip, LFatalChoice, LGate, LTeamPreset, LPermaMeta, LBuild, LStoryComp, LStoryNight, LCompThresh, LApprovalTier, LRomanceLabel, LActiveCamp, LCampSlot, LAchTrack, LAchStep, LAchAudit, LAchChall, LMat, LTieflingRow, LEvidence,
         isLightTheme, themeColors, toggleTheme,
         isMobile, isCompactViewport, mobileMoreOpen, mobileMoreActive, bdPresetsOpen, toggleBdPresetsOpen, mobileCatalogFiltersOpen, mobileCatActiveDropdownCount, headerToolsDropdownOptions, onSelectHeaderTool, mobileHeaderMenuOptions, onSelectMobileHeaderMenu, isDemoMode, isLocalBrowserSave, hasStaticDemo, toggleStaticSaveMode,
-        localLsvFileRef, wasmLoading, wasmProgressText, wasmCurrentPhase, wasmSubPhase, wasmLastSkippedStory, wasmLoadedFiles, wasmTotalFiles, wasmLoadedBytes, wasmProgressPct, wasmTimeoutNotice, retryLastWasmLoad, retryWasmSkipStory, canRetryWasmSkipStory, canRetryWasmNormal, dismissDiagError, dragOverlayActive, showSavePathHelper, savePathsList,
+        localLsvFileRef, wasmLoading, wasmProgressText, wasmCurrentPhase, wasmSubPhase, wasmLastSkippedStory, wasmLoadedFiles, wasmTotalFiles, wasmLoadedBytes, wasmProgressPct, wasmTimeoutNotice, dotnetFallbackNotice, retryLastWasmLoad, retryWasmSkipStory, canRetryWasmSkipStory, canRetryWasmNormal, dismissDiagError, dragOverlayActive, showSavePathHelper, savePathsList,
         copySavePath, triggerLocalLsvPicker, onSelectLocalLsvFile,
         isDiagReplay, diagReplayMeta, lastDiagError, importDiagFileRef,
         exportDiagnosticBundle, triggerImportDiag, onImportDiagFile, exitDiagReplay,

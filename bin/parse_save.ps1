@@ -178,7 +178,7 @@ function Parse-SingleSave {
                 if (Test-Path -LiteralPath $fallbackDotnet -PathType Leaf) { $dotnetBin = $fallbackDotnet }
             }
             if (-not $dotnetBin) {
-                throw "未检测到 .NET 8 运行时（未找到 dotnet 命令），请执行：winget install Microsoft.DotNet.Runtime.8 （或安装 .NET 8.0 Desktop Runtime x64），安装完成后关闭黑框并重新启动工作台。"
+                throw "未检测到 .NET 8 运行时（未找到 dotnet 命令），请直达下载微软官方安装包 https://aka.ms/dotnet/8.0/dotnet-runtime-win-x64.exe （或执行 winget install Microsoft.DotNet.Runtime.8），安装完成后关闭黑框并重新启动工作台。"
             }
             $toolOut = & $dotnetBin exec --roll-forward LatestMajor $SaveToolDll parse $LsvFile $workDir $DataDir $key 2>&1
             $toolExit = $LASTEXITCODE
@@ -189,7 +189,7 @@ function Parse-SingleSave {
     if ($toolExit -ne 0) {
         $toolText = ($toolOut | ForEach-Object { [string]$_ }) -join "`n"
         if ($toolExit -eq -2147450730 -or $toolExit -eq -2147450750 -or $toolText -match 'You must install or update \.NET|FrameworkMissingFailure|was not found') {
-            throw "缺少 .NET 8 运行时 (错误码 $toolExit / 0x80008096)，请执行：winget install Microsoft.DotNet.Runtime.8 （或安装 .NET 8.0 Desktop Runtime x64；已安装的话请关闭旧窗口后重新运行 启动存档工作台.bat）。"
+            throw "缺少 .NET 8 运行时 (错误码 $toolExit / 0x80008096)，请直达下载微软官方安装包 https://aka.ms/dotnet/8.0/dotnet-runtime-win-x64.exe （或执行 winget install Microsoft.DotNet.Runtime.8；已安装的话请关闭旧窗口后重新运行 启动存档工作台.bat）。"
         }
         $detailTail = if ($toolText) { " — $toolText" } else { "" }
         throw "Bg3SaveTool 解析失败 (exit code $toolExit)$detailTail"

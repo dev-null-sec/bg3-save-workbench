@@ -12,7 +12,7 @@
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v3.7.2-C9A45C?style=flat-square" alt="Release v3.7.2" />
+    <img src="https://img.shields.io/badge/Release-v3.7.3-C9A45C?style=flat-square" alt="Release v3.7.3" />
   </a>
   <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
@@ -124,9 +124,10 @@
 ### 方式二：💻 Windows 本地版（游戏内按 `F5` 自动同步）
 1. 从 **[CNB 国内镜像](https://cnb.cool/dev-null-sec/bg3-save-workbench/-/releases)** 或 **[GitHub Releases](https://github.com/dev-null-sec/bg3-save-workbench/releases/latest)** 下载压缩包，**先完整解压到普通文件夹**（别在压缩包预览里直接双击）。
 2. 双击 **`启动存档工作台.bat`**（英文界面用 **`Launch_BG3_Save_Companion.bat`**），会自动扫描本地存档并打开页面。第一次打开如果 Windows 弹安全提示，点「更多信息 → 仍要运行」即可；介意的话直接用上面的在线网页版，核心功能一致。
-3. 游玩时保持小黑框开着，游戏里按 `F5` 保存后页面会自动刷新；也可以在游戏里按 `Shift + Tab` 打开 Steam 内置浏览器访问 `http://127.0.0.1:18333/`，钉在画面上边玩边看。
-4. 本地版支持页面内一键在线更新，更新弹窗里也带了「校验并修复文件」，误删或文件损坏时可以一键补回。
-5. 如需搭配 AI 工具规划路线或配装，在页面顶部「更多工具 → AI / MCP 接入指南」里可直接复制 Codex CLI / Claude Code / Cursor 的配置文件与常用提问模板，也支持一键复制当前存档简报。
+3. **可选提速（推荐安装 .NET 8 运行时）**：未安装 `.NET 8` 也能直接启动，工具会自动改用内置浏览器引擎读取本地存档；安装后大存档解析速度快很多，并支持本地缓存对比与本地 MCP。点击直达 **[微软官方 .NET 8.0 (x64) 安装包](https://aka.ms/dotnet/8.0/dotnet-runtime-win-x64.exe)**（备用：[微软官方下载页](https://dotnet.microsoft.com/zh-cn/download/dotnet/8.0) 或终端运行 `winget install Microsoft.DotNet.Runtime.8`），装完关闭黑框重开即可生效；启动脚本未检测到 `.NET 8` 时也会提供一键下载/安装提示。
+4. 游玩时保持小黑框开着，游戏里按 `F5` 保存后页面会自动刷新；也可以在游戏里按 `Shift + Tab` 打开 Steam 内置浏览器访问 `http://127.0.0.1:18333/`，钉在画面上边玩边看。
+5. 本地版支持页面内一键在线更新，更新弹窗里也带了「校验并修复文件」，误删或文件损坏时可以一键补回。
+6. 如需搭配 AI 工具规划路线或配装，在页面顶部「更多工具 → AI / MCP 接入指南」里可直接复制 Codex CLI / Claude Code / Cursor 的配置文件与常用提问模板，也支持一键复制当前存档简报。
 
 ---
 

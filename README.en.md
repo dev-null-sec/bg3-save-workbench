@@ -12,7 +12,7 @@ Strictly read-only—never touches game files or saves, never flags Honour Mode 
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v3.7.2-C9A45C?style=flat-square" alt="Release v3.7.2" />
+    <img src="https://img.shields.io/badge/Release-v3.7.3-C9A45C?style=flat-square" alt="Release v3.7.3" />
   </a>
   <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
@@ -124,9 +124,10 @@ Turn on Spoiler-Safe mode to hide later acts and unrecruited companions, inspect
 ### Option B: 💻 Windows Desktop App (Auto-Refresh on `F5`)
 1. Download the archive from **[GitHub Releases](https://github.com/dev-null-sec/bg3-save-workbench/releases/latest)** or **[Nexus Mods](https://www.nexusmods.com/baldursgate3/mods/27175)** and **extract it to a normal folder first** (do not launch directly from inside the ZIP preview).
 2. Double-click **`Launch_BG3_Save_Companion.bat`** (or **`启动存档工作台.bat`** for Chinese). If Windows SmartScreen prompts on first launch, click **More info → Run anyway**—or simply use the zero-install Web App above.
-3. Keep the small console window open while playing so pressing `F5` refreshes the page automatically. You can also open `http://127.0.0.1:18333/` inside Steam's `Shift + Tab` overlay and pin it in-game.
-4. Supports one-click in-app updates plus **Verify & Repair Files** in the Update modal if any local file goes missing or gets modified.
-5. Want to plan routes or builds with an AI assistant? Open **Tools → AI / MCP Setup Guide** in the header for ready-to-copy Codex CLI, Claude Code, and Cursor configs (or one-click Copy AI Save Briefing).
+3. **Optional Speedup (.NET 8 Runtime Recommended)**: The desktop app still reads local saves automatically without `.NET 8` via its built-in browser engine, but installing `.NET 8` makes large saves parse much faster and unlocks local caching & the local MCP server. Grab the **[Microsoft .NET 8.0 Runtime (x64) Direct Installer](https://aka.ms/dotnet/8.0/dotnet-runtime-win-x64.exe)** (or [Microsoft Download Page](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) / `winget install Microsoft.DotNet.Runtime.8`) and relaunch the console window. The launcher script will also offer a one-key download/install prompt if `.NET 8` is missing.
+4. Keep the small console window open while playing so pressing `F5` refreshes the page automatically. You can also open `http://127.0.0.1:18333/` inside Steam's `Shift + Tab` overlay and pin it in-game.
+5. Supports one-click in-app updates plus **Verify & Repair Files** in the Update modal if any local file goes missing or gets modified.
+6. Want to plan routes or builds with an AI assistant? Open **Tools → AI / MCP Setup Guide** in the header for ready-to-copy Codex CLI, Claude Code, and Cursor configs (or one-click Copy AI Save Briefing).
 
 ---
 
