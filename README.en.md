@@ -12,7 +12,7 @@ Strictly read-only—never touches game files or saves, never flags Honour Mode 
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v3.7.1-C9A45C?style=flat-square" alt="Release v3.7.1" />
+    <img src="https://img.shields.io/badge/Release-v3.7.2-C9A45C?style=flat-square" alt="Release v3.7.2" />
   </a>
   <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
@@ -98,7 +98,7 @@ Turn on Spoiler-Safe mode to hide later acts and unrecruited companions, inspect
 - Supports 4-hero squads (plus expanded party mods), calculates Hag's Hair, Potion of Everlasting Vigour, Mirror of Loss, and capped-gear stacking, and exports single-hero or full-party PNG cheat sheets.
 
 ### 4. Built-In Reference & Multi-Platform Compatibility
-- Ships with 24 Patch 8 Honour reference builds, 21 Boss encounter summaries, and a searchable vanilla mechanics glossary.
+- Ships with 26 Patch 8 Honour/Tactician reference builds, 21 Boss encounter summaries, and a searchable vanilla mechanics glossary.
 - **First-Playthrough Spoiler Shield**: Locks future acts, maps, and queued camp spoilers to your current save progress, and resets temporary peeks when switching saves.
 - **Co-op, Mod & Mobile Friendly**: Expands beyond 4 party members, labels non-vanilla Mod items safely, separates Co-op custom Tav names and multiple Traveller's Chests, and adapts to phones with a bottom navigation bar.
 - **AI Save Briefing & Local MCP Server**: Copy a sanitized Markdown briefing of your save from either the Web App or Desktop App to share with any AI assistant; on Windows Desktop, connect Codex CLI, Claude Code, Cursor, or Cherry Studio to the built-in read-only MCP server to inspect saves, plan routes, and sync conflict-free loadouts straight into the Build Planner (with 1-click Undo; `.lsv` saves remain strictly untouched).

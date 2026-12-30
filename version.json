@@ -1,24 +1,32 @@
 {
-    "version":  "3.7.1",
-    "tag":  "v3.7.1",
-    "releasedAt":  "2026-12-28",
+    "version":  "3.7.2",
+    "tag":  "v3.7.2",
+    "releasedAt":  "2026-12-30",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "网页版读档分阶段进度提示与「跳过长休剧情库」兼容模式",
-    "titleEn":  "Staged Browser Save Progress \u0026 Skip-Story Compatibility Fallback",
+    "title":  "智能配装新增「642 幽影水电」与「552 爆发锁帕」两套 Patch 8 热门构筑",
+    "titleEn":  "Added 642 Shadow Storm \u0026 552 Burst Lockadin Preset Builds (26 Total)",
     "highlights":  [
-                       "网页版解析本地 .lsv 存档时实时展示当前解析阶段（解包存档、读取装备与任务、读取长休剧情库、汇总查漏数据）及对应区块大小；若发生超时会直接标明卡住的阶段。",
-                       "网页版读档异常或超时后，报错提示条新增「跳过长休剧情库重试」一键按钮：遇到 Mod 冲突或长休异常导致剧情库无法在网页端读出时，可直接跳过该区块，正常查看装备查漏、互动地图、任务进度与队伍配装。",
-                       "导出的脱敏诊断包新增网页端解析阶段与区块大小记录（仍自动剔除本机路径），方便定位大存档或 Mod 存档读档超时原因。"
+                       "智能 BD 规划内置参考配装由 24 套扩充至 26 套，新增「642 幽影水电 (6风暴牧/4暗影术/2预言法 · 含 6 暗影术凶兆猎犬变体)」与「552 爆发锁帕 (5圣武士/5刃契邪术师/2战士 · 战术及以下三打)」。",
+                       "两套新构筑均配齐 1–12 级逐级加点路线、Act 1–3 分阶段装备矩阵、永久增益联动算点与自动职业匹配，支持存档实况对照与高清备忘图导出。",
+                       "「552 爆发锁帕」及强度说明内明确标注规则差异：战术及以下难度可叠刃契三打与动作如潮单回合 6 刀爆发，荣誉模式不叠加三打且缺 6 级豁免光环，推荐荣誉玩家改选 6/6 术帕或 11 奥法骑/1 咒剑。"
                    ],
     "highlightsEn":  [
-                         "Browser .lsv parsing now shows live sub-stage progress (unpacking, gear \u0026 quests, camp/story database, evaluation) with section sizes, and identifies the exact stalled stage if a timeout occurs.",
-                         "Added a 1-click \"Skip Story DB \u0026 Retry\" button on browser parse timeout or failure so saves with modded or bloated camp/story databases can still load gear, map pins, quests, and builds.",
-                         "Sanitized diagnostic bundles now record browser parse stage and archive/section sizes (while still stripping all local disk paths) to help pinpoint slow or timed-out saves."
+                         "Expanded built-in Patch 8 reference builds from 24 to 26 with \"642 Shadow Storm Nuker (6 Tempest / 4 Shadow Sorc / 2 Divination, with 6 Shadow Sorc Nimbus Hound notes)\" and \"552 Burst Lockadin (5 Paladin / 5 Blade Warlock / 2 Fighter · Tactician 3-Hit)\".",
+                         "Both presets include complete Lv 1–12 leveling timelines, 4-Act gear matrices, permanent-bonus stat planners, live save comparison \u0026 auto-matching, and poster export.",
+                         "Clearly marked Tactician vs Honour Mode ruleset differences on 552 Lockadin (3-attack Pact stacking on Tactician \u0026 below; recommends 6/6 Sorcadin or 11 EK / 1 Hexblade for Honour Mode)."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.7.1",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.7.1/bg3-save-workbench-v3.7.1-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.7.2",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.7.2/bg3-save-workbench-v3.7.2-win.zip",
     "history":  [
+                    {
+                        "version":  "3.7.2",
+                        "date":  "2026-12-30",
+                        "title":  "智能配装新增「642 幽影水电」与「552 爆发锁帕」两套 Patch 8 热门构筑",
+                        "titleEn":  "Added 642 Shadow Storm \u0026 552 Burst Lockadin Preset Builds (26 Total)",
+                        "summary":  "智能配装新增「642 幽影水电」与「552 爆发锁帕」两套完整构筑（内置预设增至 26 套），同步补全四幕装备、1–12 级路线与荣誉/战术规则说明。",
+                        "summaryEn":  "Added 642 Shadow Storm and 552 Burst Lockadin presets (26 builds total) with 4-Act gear, 12-level guides, auto-match support, and Tactician vs Honour ruleset notes."
+                    },
                     {
                         "version":  "3.7.1",
                         "date":  "2026-12-28",
@@ -727,18 +735,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  1062826,
-                      "sha256":  "72c1890832845892aa1c1c2309a76a9137180ed9d82df53a077843178fa6ad0d"
+                      "size":  1062953,
+                      "sha256":  "d7a12e4fc3e936e23f8e2a840dc4d76fb7adbec7366ced7f97686ca6abdb8d1b"
                   },
                   {
                       "path":  "README.md",
                       "size":  15243,
-                      "sha256":  "d1453dc8837e8cffda8388ac46a0a7688ffccb757e760a0f11e93cd8faabbc6c"
+                      "sha256":  "90e048a972b0a18ad8245c9df59eb6042da84c18b94af00af67e89df53085ac0"
                   },
                   {
                       "path":  "README.en.md",
-                      "size":  14917,
-                      "sha256":  "a883907a98d1f183f6aa144a9d59020978ad52ba01c84755c2492293826653e5"
+                      "size":  14927,
+                      "sha256":  "cf581499e6f025bbae061b9d6458c278f229697aa5c99099b1be1dbb8c1a9a2f"
                   },
                   {
                       "path":  "启动存档工作台.bat",
@@ -792,13 +800,13 @@
                   },
                   {
                       "path":  "data/builds_db.js",
-                      "size":  399038,
-                      "sha256":  "35459da5832d07ad11753910f4b614b6a5057c39bd3ca474ef424daeb25e7f0b"
+                      "size":  432892,
+                      "sha256":  "2a494e2d3f33060528e723a6419c706686e623a15748aa95549de6c85f9f0d78"
                   },
                   {
                       "path":  "data/builds_db.json",
-                      "size":  399010,
-                      "sha256":  "e7e3d0d045001ff30583fff0ba85b4c95e2b15ab3a45e20e2c93a407f78a5a96"
+                      "size":  432864,
+                      "sha256":  "b0a52fd01c8fba016da6db8c64f7d967d7a7b8aefe06ee54c8ba8632b7da9348"
                   },
                   {
                       "path":  "data/catalog.js",
@@ -827,13 +835,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  915884,
-                      "sha256":  "f31ea2158f9d6f36e55e7380edb2416814e088768a61035d048391ac16ddd700"
+                      "size":  937275,
+                      "sha256":  "bb4439fbabeae39ef80097ac22eb7393af86d5e5a6b404d99d26282bf7800e8b"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  915858,
-                      "sha256":  "16ca9b5bb468da22c1034c362f372796de842fafec7ea0dcc61b738b848822b6"
+                      "size":  937249,
+                      "sha256":  "f4dfa5a1c06331459dfe626d69b503c11cf8e9b72dbab3091f722568f4ee3896"
                   },
                   {
                       "path":  "data/item_catalog.json",

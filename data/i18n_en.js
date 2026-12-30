@@ -546,7 +546,7 @@ window.__BG3_I18N_EN__ = {
     "ownedTag": "Owned / Forged",
     "tabLoadout": "Party Builds",
     "bdHeroTitle": "4-Hero Custom BD Planner · Templates, DIY Builds & Save Gap Tracking",
-    "bdHeroSub": "Use the 24 presets as starting templates or build from scratch: tweak class splits, 6-stat point buy, feats & elixirs per hero, and auto-fill from owned save gear.",
+    "bdHeroSub": "Use the 26 presets as starting templates or build from scratch: tweak class splits, 6-stat point buy, feats & elixirs per hero, and auto-fill from owned save gear.",
     "bdFillOwnedBtn": "Fill From Owned Gear",
     "bdFillOwnedTip": "Keep owned recommended slots and fill only empty or missing slots with usable owned items (never overwrites owned BiS)",
     "bdGuideEntryBtn": "BD FAQ",
@@ -596,10 +596,10 @@ window.__BG3_I18N_EN__ = {
     "bdPermaModeNote": "Unassigned heroes automatically fall back to even-number 16 starts so zero points go to waste.",
     "bdTierBtn": "Patch 8 Honour Tier List, Act 1 Respecs & Ruleset Diffs",
     "bdTierT0": "<b>T0 Meta Carries (Honour Lv 12):</b> Bladesinger Sorcadin (6 BS / 4 Sorc / 2 Pal · Shadow Blade + Resonance Stone), 10/1/1 Control Swords Bard Archer, 11/1 Bhaalist Special-Arrow Fighter, 11 EK / 1 Hexblade, 2 Tempest / 10 Storm Sorc, 11 Fire Draconic / 1 Fiend, 8/9 OH Thief Monk.",
-    "bdTierT1": "<b>T1 Strong Mains:</b> Gloom Assassin (5/4/3), Armor-of-Agathys Abjuration Wizard (1 Sorc / 1 Cleric / 10 Abj), Stars/Light RadOrb Cleric, 6/6 Aura Sorcadin, Pure/Multiclass Hexblade, TB Berserker/Giant Thrower (mind low ceilings), EB Machine Gun.",
+    "bdTierT1": "<b>T1 Strong Mains:</b> Gloom Assassin (5/4/3), Armor-of-Agathys Abjuration Wizard (1 Sorc / 1 Cleric / 10 Abj), Stars/Light RadOrb Cleric, 642 Shadow Storm (6 Tempest / 4 Shadow Sorc / 2 Divination), 6/6 Aura Sorcadin, Pure/Multiclass Hexblade, TB Berserker/Giant Thrower (mind low ceilings), EB Machine Gun.",
     "bdTierT2": "<b>T2 & Caveats:</b> Evocation Magic Missile, Pure Battle Master / Swashbuckler, 12 Arcane Archer (outscaled by Special Arrow Fighter lategame), 11 Hunter (rough Levels 1–10), 12 Frost Draconic, 12 Moon Druid / Death Cleric.",
     "bdTierAct1": "<b>Act 1 (Lv 1–4) Leveling Kings & Respec Plan:</b> Strongest early carries are <b>TB Berserker Thrower (Lv 4), Hexblade (2d8 Shadow Blade at Lv 3), Swashbuckler (Lv 4), Open Hand Monk / Arcane Archer</b>. Let late bloomers (Bladesinger Sorcadin, SSB, Storm Sorc, Fire Sorlock) level with those early templates and respec via Withers at <b>Lv 6–8</b>.",
-    "bdTierRules": "<b>Ruleset Differences:</b> ① <b>Tactician & Below:</b> Pact of the Blade Extra Attack stacks to 3 attacks (<b>6 Hexblade / 6 Pal</b>, 6 Hex / 6 Champion & multi-rider DRS builds dominate); ② <b>Solo Honour:</b> T0 is Gloom Assassin & Abjuration Tank; ③ <b>Low-Micro Picks:</b> OH Monk (+ Club of Hill Giant Strength), EB Warlock, Stars/Light Cleric, Arcane Archer.",
+    "bdTierRules": "<b>Ruleset Differences:</b> ① <b>Tactician & Below:</b> Pact of the Blade Extra Attack stacks to 3 attacks (<b>552 Burst Lockadin (5 Pal / 5 Lock / 2 Ftr)</b>, <b>6 Hexblade / 6 Pal</b>, and multi-rider DRS builds dominate); ② <b>Solo Honour:</b> T0 is Gloom Assassin & Abjuration Tank; ③ <b>Low-Micro Picks:</b> OH Monk (+ Club of Hill Giant Strength), EB Warlock, Stars/Light Cleric, Arcane Archer.",
     "bdConflictBanner": "Detected {n} unique-item conflict(s) (click right to swap to the build's next-best alternative):",
     "bdConflictLine": " • <b class=\"rarity-{rarity}\">{name}</b> is assigned to multiple heroes: <strong>{holders}</strong>",
     "bdConflictBtn": "Keep on [{keep}] | Swap [{swap}] → {alt}",
@@ -8294,6 +8294,455 @@ window.__BG3_I18N_EN__ = {
               "cls": "Spore Druid 6",
               "picks": [
                 "Fungal Infestation zombie army + scribe Cloudkill"
+              ],
+              "tag": "Spike"
+            }
+          ]
+        }
+      },
+      "shadow_storm_642": {
+        "category": "Caster / Nuker",
+        "name": "642 Shadow Storm Nuker (6 Tempest / 4 Shadow Sorc / 2 Divination)",
+        "classHints": [
+          "Cleric",
+          "Sorcerer",
+          "Wizard"
+        ],
+        "subHints": [
+          "Shadow Magic",
+          "Tempest Domain",
+          "Divination",
+          "Evocation"
+        ],
+        "role": "Patch 8 Shadow Magic triple-class Wet-Lightning caster (full 12th-level 6th-lvl slots + 2 feats): Wet 2x + 6 Tempest Cleric (2x short-rest max rolls) + 2 Divination Wizard (scribed Chain Lightning & Portent dice) + Shadow Sorc Darkness sight & 1 HP survival; also supports the 6 Shadow Sorc Nimbus Hound variant.",
+        "progression": "[Standard 642 Portent Double-Max] 1 Shadow Sorc (CON save) -> 2-3 Tempest Cleric 2 -> 4-6 Shadow Sorc 4 (Quickened + Eyes of the Dark + Dual Wielder) -> 7-10 Tempest Cleric 6 (2nd Channel Divinity + INT ASI) -> 11-12 Divination Wizard 2 last (locks INT casting + scribed Chain Lightning + Portent); [Hound Variant] swap Lv 7-10 to 6 Shadow Sorc for Nimbus sorcery-point refunds.",
+        "abilityStats": "STR 8 / DEX 14 / CON 16 / INT 17 / WIS 10 / CHA 8 (16 INT / 12 WIS without Hair; take Divination Wizard 2 last so scribed Chain Lightning & items scale with INT)",
+        "feats": "Dual Wielder (Markoheshkir + Staff of Spellpower / Rhapsody) / INT +2 / Alert",
+        "elixir": "Elixir of Vigilance / Elixir of Bloodlust",
+        "permaNeeds": [
+          {
+            "id": "hag_hair",
+            "stat": "INT +1 (17 -> 18)"
+          },
+          {
+            "id": "mirror_of_loss",
+            "stat": "INT +2"
+          }
+        ],
+        "scenarios": {
+          "endgameTier": "T1 (Ultra-safe Honour carry: double max-roll Wet nukes + Portent + Shadow 1-HP clutch)",
+          "act1Tier": "T2 (Slot-hungry early; run Create Water + Call Lightning / Spellsparkler through Act 1, spikes at Lv 6–8 & Act 3 Chain Lightning)",
+          "soloTier": "T1 (Darkness safe zone + Strength of the Grave + Portent dice shine in Solo Honour)",
+          "lazyTier": "Breezy (Long Rest dependent; Wet -> twin/quickened max-roll Chain Lightning)",
+          "tacticianNote": "MUST start Lv 1 Shadow Sorcerer (CON save) and take Divination Wizard 2 LAST to lock INT scaling! For the Nimbus Hound sorcery-point refund loop, respec to 6 Shadow Sorc / 4 Cleric (or Wiz) / 2 Wiz (or Cleric) at Lv 12."
+        },
+        "permCalc": {
+          "primaryStat": "INT",
+          "withPerma": {
+            "startStats": "STR 8 / DEX 14 / CON 16 / INT 17 / WIS 10 / CHA 8",
+            "capTarget": "INT 22 (17 + 1 Hair + 2 ASI + 2 Mirror)",
+            "feats": "Lv 6 Dual Wielder -> Lv 8 INT +2",
+            "route": "Start 17 INT -> 18 with Hair -> 20 at Lv 8 -> 22 with Mirror; keep Cleric/Sorc spells strictly utility (Create Water, Shield, Darkness, Metamagic)."
+          },
+          "withoutPerma": {
+            "startStats": "STR 8 / DEX 14 / CON 16 / INT 16 / WIS 12 / CHA 8",
+            "capTarget": "INT 18 (Destructive Wrath maxes dice + Wet 2x + Portent dice override saves)",
+            "feats": "Lv 6 Dual Wielder -> Lv 8 INT +2",
+            "route": "Start even 16 INT without Hair or Mirror—guaranteed max-roll lightning and Portent still shred Honour Mode."
+          },
+          "mirrorOnly": {
+            "startStats": "STR 8 / DEX 14 / CON 16 / INT 16 / WIS 12 / CHA 8",
+            "capTarget": "INT 20 (16 + 2 ASI + 2 Mirror)",
+            "feats": "Lv 6 Dual Wielder -> Lv 8 INT +2",
+            "route": "Leave Hag's Hair for Swords Bard or Fire Sorlock and hit 20 INT cleanly in Act 3 via Mirror."
+          }
+        },
+        "buildGuide": {
+          "raceBackground": "High Elf (Fire Bolt / Minor Illusion) / Half-Elf (Shield Prof.) · Sage / Noble",
+          "levelTimeline": [
+            {
+              "lv": "Lv1 (Shadow Start)",
+              "cls": "1 Shadow Magic Sorcerer",
+              "pick": "Mandatory Lv 1 Sorcerer for CON save proficiency, 24m Superior Darkvision, and Strength of the Grave (1 HP death ward)."
+            },
+            {
+              "lv": "Lv2–3 (Tempest Core)",
+              "cls": "2 Tempest Cleric",
+              "pick": "Heavy Armour/Shield proficiency, Create Water (2x Wet vulnerability), and Destructive Wrath max lightning damage."
+            },
+            {
+              "lv": "Lv4–6 (Metamagic & Darkness)",
+              "cls": "Finish 4 Shadow Sorcerer",
+              "pick": "Twinned & Quickened Spell, Eyes of the Dark: Darkness (see inside own Darkness), and Dual Wielder at Lv 6."
+            },
+            {
+              "lv": "Lv7–12 (2x Max + Portent)",
+              "cls": "6 Tempest Cleric -> 2 Divination Wizard Last",
+              "pick": "Lv 8 INT +2, Lv 10 2nd Channel Divinity (3x/short rest with Amulet of the Devout!), Lv 11–12 Divination Wizard 2 LAST to scribe 6th-lvl Chain Lightning on INT + 2 Portent dice. Swap Lv 7–10 to 6 Shadow Sorc if running the Nimbus Hound refund variant."
+            }
+          ],
+          "skills": [
+            "Arcana",
+            "Perception",
+            "Religion",
+            "Investigation"
+          ],
+          "keyChoices": {
+            "fightingStyle": "Heavy Armour + Shield frontline caster until Act 3 Dual Staves",
+            "secrets": [],
+            "coreSpells": [
+              "Create Water (Cleric)",
+              "Eyes of the Dark: Darkness (Sorc)",
+              "Shield (Sorc)",
+              "Lightning Bolt (Scribed)",
+              "Call Lightning (Cleric)",
+              "Chain Lightning (6th Scribed)",
+              "Hold Monster (Scribed)",
+              "Conjure Elemental: Water (Scribed)"
+            ],
+            "illithid": [
+              "Cull the Weak",
+              "Luck of the Far Realms (Guaranteed Crit Upcast Witch Bolt)",
+              "Black Hole (Cluster Enemies for Wet AoE)"
+            ],
+            "buildPicks": "Metamagic: Twinned Spell, Quickened Spell (bonus-action Create Water or double Chain Lightning); Divination Portent dice force failed Boss saves; 6 Shadow Sorc variant uses Nimbus Hound to refund Sorcery Points",
+            "cantrips": [
+              "Shocking Grasp (2x on Wet)",
+              "Ray of Frost (2x on Wet)",
+              "Minor Illusion",
+              "Guidance (Cleric)"
+            ]
+          },
+          "gearSynergy": {
+            "coreEngine": "Open with Create Water (Wet = 2x Lightning/Cold), unleash scribed 6th-level Chain Lightning + Markoheshkir's free Chain Lightning via Quickened Spell, and maximize up to 3 bursts per short rest (6 Tempest Cleric + Amulet of the Devout) while locking Boss saves with Divination Portent dice.",
+            "virtualSlotNote": "Tempest Cleric grants Heavy Armour and Shield proficiency right away—pair The Spellsparkler + Adamantine/Ketheric's Shield through Acts 1–2 before swapping to Dual Staves in Act 3.",
+            "respecPitfall": "Multiclass order is mandatory: Lv 1 Shadow Sorcerer (CON saves) -> Tempest Cleric -> Divination Wizard 2 LAST so items/scrolls scale with INT! Prepare all save-DC nukes in your Wizard spellbook and keep Cleric/Sorcerer slots on Create Water, Bless, Shield, Darkness, and Metamagic.",
+            "downgradeRule": "Prefer Patch 8's signature Hound of Ill Omen (Nimbus) for sorcery-point refunds? Respec to 6 Shadow Sorc / 4 Tempest Cleric (or Wiz) / 2 Wiz (or Cleric)—exact same INT gear & spellbook, still getting 2x max rolls via Amulet of the Devout."
+          },
+          "lv1Setup": "Lv1 Start: Shadow Magic Sorcerer (MUST start Lv 1 Sorc for CON save & Strength of the Grave; dip Divination Wizard 2 LAST for INT!) | High Elf / Half-Elf · Sage / Noble | +2/+1: INT 15(+2), CON 15(+1)",
+          "lv1Card": {
+            "cls": "Shadow Magic Sorcerer",
+            "race": "High Elf / Half-Elf",
+            "bg": "Sage / Noble"
+          },
+          "levelSteps": [
+            {
+              "lv": 1,
+              "cls": "Shadow Magic Sorcerer 1",
+              "picks": [
+                "Mandatory Lv 1 Sorc for CON saves",
+                "Superior Darkvision + Strength of the Grave",
+                "1st: Shield / Magic Missile"
+              ],
+              "tag": "Start"
+            },
+            {
+              "lv": 2,
+              "cls": "Tempest Cleric 1",
+              "picks": [
+                "Heavy Armour + Shield",
+                "1st: Create Water (2x Wet) / Sanctuary"
+              ],
+              "tag": "Dip"
+            },
+            {
+              "lv": 3,
+              "cls": "Tempest Cleric 2",
+              "picks": [
+                "Destructive Wrath (Max Lightning/Thunder roll)"
+              ],
+              "tag": "Spike"
+            },
+            {
+              "lv": 4,
+              "cls": "Shadow Magic Sorcerer 2",
+              "picks": [
+                "Metamagic: Twinned / Distant Spell",
+                "1st: Chromatic Orb"
+              ]
+            },
+            {
+              "lv": 5,
+              "cls": "Shadow Magic Sorcerer 3",
+              "picks": [
+                "Metamagic: Quickened Spell",
+                "Eyes of the Dark: Darkness"
+              ]
+            },
+            {
+              "lv": 6,
+              "cls": "Shadow Magic Sorcerer 4",
+              "picks": [
+                "Staff + Shield in Act 1–2, dual staves Act 3"
+              ],
+              "tag": "Feat",
+              "feat": "Dual Wielder"
+            },
+            {
+              "lv": 7,
+              "cls": "Tempest Cleric 3",
+              "picks": [
+                "2nd: Aid / Warding Bond (or pivot to Shadow Sorc 5–6 for Nimbus)"
+              ]
+            },
+            {
+              "lv": 8,
+              "cls": "Tempest Cleric 4",
+              "picks": [
+                "Raise INT for scribed Wizard spell & scroll DC"
+              ],
+              "tag": "Feat",
+              "feat": "INT +2"
+            },
+            {
+              "lv": 9,
+              "cls": "Tempest Cleric 5",
+              "picks": [
+                "3rd: Call Lightning / Spirit Guardians"
+              ]
+            },
+            {
+              "lv": 10,
+              "cls": "Tempest Cleric 6",
+              "picks": [
+                "2nd short-rest Destructive Wrath (3x w/ Devout Amulet!) + Push"
+              ],
+              "tag": "Spike"
+            },
+            {
+              "lv": 11,
+              "cls": "Wizard 1",
+              "picks": [
+                "Take LAST to lock INT casting",
+                "Scribe Chain Lightning / Lightning Bolt / Haste"
+              ],
+              "tag": "Dip"
+            },
+            {
+              "lv": 12,
+              "cls": "Divination Wizard 2",
+              "picks": [
+                "2 Portent Dice to force failed saves (or 6 Shadow Sorc Nimbus)"
+              ],
+              "tag": "Spike"
+            }
+          ]
+        }
+      },
+      "lockadin_552": {
+        "category": "Frontline Burst",
+        "name": "552 Burst Lockadin (5 Pal / 5 Blade Lock / 2 Ftr · Tactician 3-Hit)",
+        "classHints": [
+          "Paladin",
+          "Warlock",
+          "Fighter"
+        ],
+        "subHints": [
+          "Oath of Vengeance",
+          "Oathbreaker",
+          "Hexblade",
+          "Great Old One",
+          "The Fiend"
+        ],
+        "role": "Classic Tactician & below melee blender (Tactician T0 / Honour T2): 5 Pact of the Blade + 5 Paladin stacks to 3 attacks/action + 2 Fighter Action Surge = 6 Smite swings in one turn on pure CHA; NOTE: Extra Attack does NOT stack in Honour Mode (use 6/6 Sorcadin or 11 EK / 1 Hexblade for Honour).",
+        "progression": "1-5 Vengeance/Oathbreaker Paladin (Heavy Armour + Smite + Extra Attack) -> 6-10 Hexblade/GOO/Fiend Warlock (Lv 3 Pact of the Blade CHA weapon + Lv 5 Deepened Pact 3rd-lvl short-rest Smite slots; stacks to 3 attacks in Tactician & below!) -> 11-12 Fighter 2 for Action Surge 6-hit burst.",
+        "abilityStats": "STR 8 / DEX 14 / CON 16 / INT 8 / WIS 10 / CHA 17 (Pact of the Blade binds weapon attacks to CHA; 16 CHA / 12 WIS without Hair)",
+        "feats": "Great Weapon Master / CHA +2 / Savage Attacker",
+        "elixir": "Elixir of Bloodlust / Elixir of Vigilance (no STR elixir needed)",
+        "permaNeeds": [
+          {
+            "id": "hag_hair",
+            "stat": "CHA +1 (17 -> 18)"
+          },
+          {
+            "id": "mirror_of_loss",
+            "stat": "CHA +2 (+1 Minor CHA)"
+          }
+        ],
+        "scenarios": {
+          "endgameTier": "Honour T2 / Tactician & Below T0 (6-hit short-rest Action Surge Smite blender)",
+          "act1Tier": "T1 (Solid Lv 1–5 Paladin start; optional Lv 1 Hexblade dip for early CHA swings)",
+          "soloTier": "T2 (Gives up Lv 6 Aura of Protection—needs save/control gear in solo)",
+          "lazyTier": "Super smooth (Short-rest engine: 3rd-lvl Pact slots + Action Surge recharge every fight)",
+          "tacticianNote": "CRITICAL RULESET SPLIT: On Tactician/Balanced & below, Lv 5 Deepened Pact stacks with Paladin Extra Attack for 3 attacks/action (6 with Action Surge = T0 burst). In Honour Mode they do NOT stack and 552 skips Lv 6 Aura of Protection—switch to 6/6 Sorcadin or 11 EK / 1 Hexblade for Honour!"
+        },
+        "permCalc": {
+          "primaryStat": "CHA",
+          "withPerma": {
+            "startStats": "STR 8 / DEX 14 / CON 16 / INT 8 / WIS 10 / CHA 17",
+            "capTarget": "CHA 22 (17 + 1 Hair + 2 ASI + 2 Mirror; Diadem of Arcane Synergy doubles CHA mod on every swing)",
+            "feats": "Lv 4 Great Weapon Master -> Lv 9 CHA +2",
+            "route": "Single-attribute CHA party face and melee carry; Diadem of Arcane Synergy adds +6 extra damage on all 6 Action Surge attacks."
+          },
+          "withoutPerma": {
+            "startStats": "STR 8 / DEX 14 / CON 16 / INT 8 / WIS 12 / CHA 16",
+            "capTarget": "CHA 18 (16 + 2 ASI)",
+            "feats": "Lv 4 Great Weapon Master -> Lv 9 CHA +2",
+            "route": "Even 16 CHA start without Hair or Mirror—3 attacks + Action Surge + GWM still deletes Tactician bosses."
+          },
+          "mirrorOnly": {
+            "startStats": "STR 8 / DEX 14 / CON 16 / INT 8 / WIS 12 / CHA 16",
+            "capTarget": "CHA 20 (16 + 2 ASI + 2 Mirror)",
+            "feats": "Lv 4 Great Weapon Master -> Lv 9 CHA +2",
+            "route": "Leave Hag's Hair for teammates and hit 20 CHA in Act 3 via Mirror (or swap Lv 9 ASI for Savage Attacker to juice crit Smites)."
+          }
+        },
+        "buildGuide": {
+          "raceBackground": "Half-Orc (Savage Attacks crits) / Zariel Tiefling / Githyanki (Silver Sword) · Soldier / Noble",
+          "levelTimeline": [
+            {
+              "lv": "Lv1–5 (Paladin Core)",
+              "cls": "1-5 Vengeance / Oathbreaker Paladin",
+              "pick": "Heavy Armour, Divine Smite, Vow of Enmity (self-cast = 10 turns Advantage), Lv 4 GWM, Lv 5 Extra Attack. (Use Hill Giant Elixir or a Lv 1 Hexblade dip before Pact of the Blade comes online.)"
+            },
+            {
+              "lv": "Lv6–10 (Blade Warlock 3-Hit)",
+              "cls": "1-5 Hexblade / GOO / Fiend Warlock",
+              "pick": "Lv 3 Pact of the Blade binds weapon to CHA, Devil's Sight, Lv 4 CHA +2, Lv 5 Deepened Pact + two short-rest 3rd-lvl Smite slots (stacks to 3 attacks/action in Tactician & below!)."
+            },
+            {
+              "lv": "Lv11–12 (Action Surge Burst)",
+              "cls": "1-2 Fighter",
+              "pick": "Defence (+1 AC) fighting style + Action Surge at Lv 12 for 6-swing single-turn burst on a short-rest loop."
+            }
+          ],
+          "skills": [
+            "Persuasion (CHA Face)",
+            "Intimidation",
+            "Athletics",
+            "Insight"
+          ],
+          "keyChoices": {
+            "fightingStyle": "Great Weapon Fighting (or Defence) from Paladin + Defence (+1 AC) from Fighter",
+            "secrets": [],
+            "coreSpells": [
+              "Divine Smite (Ask on Crit)",
+              "Hex / Hunter's Mark (Triggers Strange Conduit Ring)",
+              "Misty Step",
+              "Darkness (One-way Advantage w/ Devil's Sight)",
+              "Hunger of Hadar (Lock 5)",
+              "Counterspell (Lock 5)"
+            ],
+            "illithid": [
+              "Cull the Weak",
+              "Luck of the Far Realms (Guaranteed Crit 3rd-lvl Smite)"
+            ],
+            "buildPicks": "Invocations: Devil's Sight + Agonising Blast; re-bind your Pact Weapon after every Long Rest; set Divine Smite reaction to Ask on Critical Hit",
+            "cantrips": [
+              "Booming Blade (Patch 8 melee rider)",
+              "Eldritch Blast (ranged fallback)",
+              "Friends"
+            ]
+          },
+          "gearSynergy": {
+            "coreEngine": "Bind your two-hander with Pact of the Blade (pure CHA) + Diadem of Arcane Synergy (adds CHA modifier again on every hit) + Great Weapon Master (+10 flat damage), then unleash 6 attacks with Action Surge and short-rest 3rd-level Smites (pair Bhaalist Armour + Nyrulna / Shar's Spear for 2x Piercing).",
+            "virtualSlotNote": "Keep your Off-Hand EMPTY to two-hand greatswords/polearms/spears and activate Great Weapon Master's +10 damage.",
+            "respecPitfall": "HONOUR MODE WARNING: Deepened Pact does NOT stack with Paladin Extra Attack in Honour Mode (capped at 2 attacks), and 552 skips Paladin's Lv 6 Aura of Protection (+5 party saves). For Honour Mode, use 6/6 Aura Sorcadin or 11 EK / 1 Hexblade instead!",
+            "downgradeRule": "Drink Hill Giant Strength Elixirs (or start 1 Hexblade) until Warlock Lv 3 unlocks Pact of the Blade; if wearing Heavy Armour instead of Bhaalist Armour, Balduran's Giantslayer or Silver Sword of the Astral Plane hits just as hard."
+          },
+          "lv1Setup": "Lv1 Start: Vengeance Paladin (Heavy Armour & martial weapons; drink Hill Giant Elixir early or dip Lv 1 Hexblade until Pact of the Blade unlocks) | Half-Orc / Zariel Tiefling · Soldier / Noble | +2/+1: CHA 15(+2), CON 15(+1)",
+          "lv1Card": {
+            "cls": "Paladin",
+            "race": "Half-Orc / Zariel Tiefling",
+            "bg": "Soldier / Noble"
+          },
+          "levelSteps": [
+            {
+              "lv": 1,
+              "cls": "Vengeance Paladin 1",
+              "picks": [
+                "Heavy Armour & Martial Weapons",
+                "Oath of Vengeance (hard to break)"
+              ],
+              "tag": "Start"
+            },
+            {
+              "lv": 2,
+              "cls": "Paladin 2",
+              "picks": [
+                "Divine Smite (set to Ask)",
+                "Fighting Style: GWF / Defence"
+              ]
+            },
+            {
+              "lv": 3,
+              "cls": "Vengeance Paladin 3",
+              "picks": [
+                "Vow of Enmity (self-cast = 10-turn Advantage to offset GWM -5!)"
+              ]
+            },
+            {
+              "lv": 4,
+              "cls": "Paladin 4",
+              "picks": [
+                "+10 flat damage on every two-handed swing"
+              ],
+              "tag": "Feat",
+              "feat": "Great Weapon Master"
+            },
+            {
+              "lv": 5,
+              "cls": "Paladin 5",
+              "picks": [
+                "Extra Attack (2 hits)",
+                "2nd: Misty Step"
+              ],
+              "tag": "Spike"
+            },
+            {
+              "lv": 6,
+              "cls": "Warlock 1 (Hexblade / GOO)",
+              "picks": [
+                "Hexblade unlocks early CHA attacks + Booming Blade / Shield"
+              ],
+              "tag": "Dip"
+            },
+            {
+              "lv": 7,
+              "cls": "Warlock 2",
+              "picks": [
+                "Invocations: Devil's Sight + Agonising Blast"
+              ]
+            },
+            {
+              "lv": 8,
+              "cls": "Warlock 3",
+              "picks": [
+                "Pact of the Blade (re-bind after Long Rest!)",
+                "2nd-lvl short-rest slots + Darkness"
+              ]
+            },
+            {
+              "lv": 9,
+              "cls": "Warlock 4",
+              "picks": [
+                "Boost CHA attack, damage & Arcane Synergy"
+              ],
+              "tag": "Feat",
+              "feat": "CHA +2"
+            },
+            {
+              "lv": 10,
+              "cls": "Warlock 5",
+              "picks": [
+                "Deepened Pact + 3rd-lvl short-rest Smites + Counterspell (3 hits in Tactician; 2 in Honour)"
+              ],
+              "tag": "Spike"
+            },
+            {
+              "lv": 11,
+              "cls": "Fighter 1",
+              "picks": [
+                "Fighting Style: Defence (+1 AC)",
+                "Second Wind"
+              ],
+              "tag": "Dip"
+            },
+            {
+              "lv": 12,
+              "cls": "Fighter 2",
+              "picks": [
+                "Action Surge: 6-hit single-turn Smite burst on Tactician & below!"
               ],
               "tag": "Spike"
             }

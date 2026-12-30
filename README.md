@@ -12,7 +12,7 @@
 
 <p>
   <a href="https://github.com/dev-null-sec/bg3-save-workbench/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v3.7.1-C9A45C?style=flat-square" alt="Release v3.7.1" />
+    <img src="https://img.shields.io/badge/Release-v3.7.2-C9A45C?style=flat-square" alt="Release v3.7.2" />
   </a>
   <a href="https://www.nexusmods.com/baldursgate3/mods/27175">
     <img src="https://img.shields.io/badge/Nexus%20Mods-%2327175-D98F40?style=flat-square" alt="Nexus Mods #27175" />
@@ -98,7 +98,7 @@
 - 支持四人（及扩编多人 Mod）队伍规划，联动计算鬼婆头皮、永恒活力药水、失落之镜和带上限装备的叠加结果，并可导出单人或整队高清配装图。
 
 ### 4. 顺带整合的参考与多端兼容
-- 内置 24 套 Patch 8 参考配装、21 场高危 Boss 应对要点，以及原版状态词条速查，当作翻手可查的参考。
+- 内置 26 套 Patch 8 参考配装、21 场高危 Boss 应对要点，以及原版状态词条速查，当作翻手可查的参考。
 - **一周目防剧透**：按当前存档幕次遮蔽后续内容和待播长休剧透，切换不同存档时会自动清空临时偷看记录。
 - **联机与 Mod 兼容**：支持扩编超 4 人小队、非原版装备标记，联机存档会区分各玩家自建角色名和多口旅人箱；手机浏览器自带底部导航栏，躺着查图鉴和地图也顺手。
 - **AI 存档简报与本地 MCP 接入**：网页版与本地版均可一键复制脱敏的 Markdown 存档简报直接粘贴给任意 AI 讨论路线与配装；Windows 本地版内置只读 MCP 服务，可接入 Codex CLI / Claude Code / Cursor / Cherry Studio，让 AI 直接查档规划并把配装方案同步回工作台 BD 沙盘（支持一键撤销，绝不修改游戏存档）。

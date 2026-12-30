@@ -4483,6 +4483,455 @@
       }
     },
     {
+      "id": "shadow_storm_642",
+      "tier": "T1",
+      "category": "法系核爆",
+      "name": "642 幽影水电 (6风暴牧/4暗影术/2预言法 · 含6暗影猎犬流)",
+      "classHints": [
+        "牧师",
+        "术士",
+        "法师"
+      ],
+      "subHints": [
+        "暗影魔法",
+        "风暴领域",
+        "预言学派",
+        "塑能学派"
+      ],
+      "role": "Patch 8 暗影魔法水电三兼（全 12 级满 6 环法术位 + 2 专长）：造水潮湿翻倍 + 6 风暴牧两次短休满骰 + 2 预言法抄《闪电链》与预言改命 + 暗影术黑暗免盲与锁 1 血；亦可转「6暗影术/4风暴牧(或法)/2法(或牧)」招凶兆猎犬续航术法点",
+      "progression": "【标准 642 预言双满骰】1暗影术(体质豁免) → 2-3风暴牧(满骰+造水) → 4-6补暗影术4(瞬发+黑暗免盲+双持客) → 7-10补风暴牧6(第2次满骰+智力专长) → 11-12最后兼2预言法(锁定智力抄6环闪电链+预言骰)；【猎犬变体】可将 Lv7-10 改点 6暗影术招凶兆猎犬(宁布斯)打对应元素回术法点",
+      "abilityStats": "力8 敏14 体16 智17 感10 魅8（无鬼婆头皮改智16 感12；最后兼2级预言法抄闪电链，施法属性锁定智力）",
+      "feats": "双持客（玛科赫什基+法威/狂想曲）/ 智力+2 / 警觉",
+      "elixir": "警觉灵药 / 嗜血灵药",
+      "coreSlots": [
+        "mainhand",
+        "amulet",
+        "head"
+      ],
+      "permaNeeds": [
+        {
+          "id": "hag_hair",
+          "priority": 2,
+          "stat": "智力+1 (17→18)"
+        },
+        {
+          "id": "mirror_of_loss",
+          "priority": 3,
+          "stat": "智力+2"
+        }
+      ],
+      "scenarios": {
+        "endgameTier": "T1（荣誉极稳：水电满伤核爆 + 预言改命 + 暗影锁1血/黑暗免盲）",
+        "act1Tier": "T2（前期蓝量吃紧，第 1 幕以造水+唤雷/法术火花过渡，6-8 级发力，第 3 幕抄闪电链大成）",
+        "soloTier": "T1（黑暗自视+坟墓之力1血保底+预言骰极大提升独狼容错）",
+        "lazyTier": "偏爽（需长休，战中造水→双满伤闪电链清场，预言骰兜底控场）",
+        "tacticianNote": "1级必选暗影术拿体质豁免，最后兼 2 级预言法锁定智力施法！喜欢召唤「凶兆猎犬(宁布斯)」回术法点的玩家可在 Lv12 洗成 6暗影术/4风暴牧(或预言法)/2预言法(或风暴牧)。"
+      },
+      "permCalc": {
+        "primaryStat": "智力",
+        "dumpStrElixir": false,
+        "wants": {
+          "hagHair": true,
+          "astarionStr": false,
+          "mirror": true
+        },
+        "withPerma": {
+          "startStats": "力8 敏14 体16 智17 感10 魅8",
+          "capTarget": "智力 22（17 + 1头皮 + 2专长 + 2镜子）",
+          "feats": "6级双持客 → 8级智力+2",
+          "route": "17 智起手吃鬼婆头皮到 18，Lv8 点智力+2 到 20，第 3 幕镜子拉满 22 智；牧师与暗影术只带不吃感/魅的造水、护盾、黑暗与超魔。"
+        },
+        "withoutPerma": {
+          "startStats": "力8 敏14 体16 智16 感12 魅8",
+          "capTarget": "智力 18（破坏狂怒强制满骰 + 潮湿双倍 + 预言骰改豁免，18 智伤害依旧溢出）",
+          "feats": "6级双持客 → 8级智力+2",
+          "route": "不抢头皮镜子直接 16 智偶数起手，靠满骰闪电链与预言改命照样稳通荣誉。"
+        },
+        "mirrorOnly": {
+          "startStats": "力8 敏14 体16 智16 感12 魅8",
+          "capTarget": "智力 20（16 + 2专长 + 2镜子）",
+          "feats": "6级双持客 → 8级智力+2",
+          "route": "第 1 幕头皮让给诗弓/火术，第 3 幕镜子稳上 20 智兼顾双法杖高 DC。"
+        }
+      },
+      "stages": {
+        "Act 1": {
+          "head": [
+            "MAG_Shadow_SpellDCBonusWhileObscured_Circlet",
+            "MAG_ChargedLightning_TempHP_Helmet"
+          ],
+          "cloak": [],
+          "chest": [
+            "MAG_MeleeDebuff_AttackDebuff2_OnDamage_SplintMail",
+            "MAG_ChargedLightning_BonusAC_Robe",
+            "MAG_ChargedLightning_Electrocute_Armor"
+          ],
+          "gloves": [
+            "UNI_ARM_OfDefense_Gloves",
+            "MAG_ChargedLightning_AbilityCheckBoost_Gloves"
+          ],
+          "boots": [
+            "MAG_Thunder_ReverberationOnStatusApply_Boots",
+            "MAG_ChargedLightning_ElectricSurface_Boots"
+          ],
+          "amulet": [
+            "MAG_ChargedLightning_LightningBlast_Amulet",
+            "MAG_PHB_ofPower_Pearl_Amulet"
+          ],
+          "ring1": [
+            "MAG_ChargedLightning_Resistance_Ring",
+            "MAG_PHB_Ring_Of_Protection"
+          ],
+          "ring2": [
+            "UND_Tower_RingArcana",
+            "UND_SocietyOfBrilliance_DarkvisionRing"
+          ],
+          "mainhand": [
+            "MAG_ChargedLightning_Quarterstaff",
+            "MAG_BasicEnchanted_Quarterstaff",
+            "UNI_StaffOfRain"
+          ],
+          "offhand": [
+            "MAG_MeleeDebuff_AttackDebuff1_OnDamage_Shield",
+            "MAG_ChargedLightning_StaticDischarge_Shield",
+            "MAG_Safeguard_Shield"
+          ],
+          "ranged": [
+            "MAG_ChargedLightning_Longbow",
+            "MAG_OfAwareness_Bow"
+          ]
+        },
+        "Act 1.5": {
+          "head": [
+            "MAG_Shadow_SpellDCBonusWhileObscured_Circlet",
+            "MAG_ChargedLightning_TempHP_Helmet"
+          ],
+          "cloak": [],
+          "chest": [
+            "MAG_MeleeDebuff_AttackDebuff2_OnDamage_SplintMail",
+            "MAG_ChargedLightning_BonusAC_Robe"
+          ],
+          "gloves": [
+            "MAG_Thunder_Reverberation_Gloves",
+            "MAG_BG_OfDexterity_Gloves"
+          ],
+          "boots": [
+            "MAG_Thunder_ReverberationOnStatusApply_Boots",
+            "MAG_ChargedLightning_ElectricSurface_Boots"
+          ],
+          "amulet": [
+            "MAG_ElementalGish_CantripBooster_Amulet",
+            "MAG_ChargedLightning_LightningBlast_Amulet",
+            "MAG_PHB_ofPower_Pearl_Amulet"
+          ],
+          "ring1": [
+            "MAG_ChargedLightning_Resistance_Ring",
+            "MAG_Gish_PsychicDamageBonusWhileConcentrating_Ring"
+          ],
+          "ring2": [
+            "UND_Tower_RingArcana",
+            "MAG_PHB_Ring_Of_Protection"
+          ],
+          "mainhand": [
+            "MAG_ChargedLightning_Quarterstaff",
+            "MAG_BasicEnchanted_Quarterstaff"
+          ],
+          "offhand": [
+            "MAG_MeleeDebuff_AttackDebuff1_OnDamage_Shield",
+            "MAG_ChargedLightning_StaticDischarge_Shield"
+          ],
+          "ranged": [
+            "MAG_ChargedLightning_Longbow",
+            "MAG_OfAwareness_Bow"
+          ]
+        },
+        "Act 2": {
+          "head": [
+            "MAG_Shadow_SpellDCBonusWhileObscured_Circlet",
+            "MAG_Thunder_ArcaneAcuityOnThunderDamage_Hat",
+            "MAG_MeleeDebuff_AttackDebuff1_OnDamage_Helmet"
+          ],
+          "cloak": [
+            "MAG_PHB_CloakOfProtection_Cloak",
+            "MAG_ElementalGish_AbsorbElements_Cloak",
+            "MAG_Thunder_InflictDazeOnReverberatedCreature_Cloak"
+          ],
+          "chest": [
+            "MOO_Ketheric_Armor",
+            "MAG_OfArcanicAssault_Robe",
+            "MAG_ChargedLightning_BonusAC_Robe"
+          ],
+          "gloves": [
+            "MAG_Thunder_Reverberation_Gloves",
+            "MAG_BG_OfDexterity_Gloves",
+            "MAG_CQCaster_CloseRangedSpellMastery_Gloves"
+          ],
+          "boots": [
+            "MAG_Thunder_ReverberationOnStatusApply_Boots",
+            "FOR_NightWalkers",
+            "MAG_ChargedLightning_ElectricSurface_Boots"
+          ],
+          "amulet": [
+            "MAG_Thunder_ReverberationOnRangeSpellDamage_Amulet",
+            "MAG_Restoration_SpellSlotRestoration_Amulet",
+            "MAG_PHB_ofPower_Pearl_Amulet"
+          ],
+          "ring1": [
+            "MAG_Shadow_BlindImmunity_Ring",
+            "MAG_ChargedLightning_Resistance_Ring",
+            "MAG_PHB_Ring_Of_Protection"
+          ],
+          "ring2": [
+            "MAG_PHB_Ring_Of_Protection",
+            "MAG_Thunder_InflictDazeOnThunderDamage_Ring",
+            "MAG_Radiant_DamageBonusOnIlluminatedTarget_Ring"
+          ],
+          "mainhand": [
+            "MAG_ChargedLightning_Quarterstaff",
+            "ORI_Wyll_Infernal_Rapier",
+            "MAG_BasicEnchanted_Quarterstaff"
+          ],
+          "offhand": [
+            "MAG_Ketheric_Shield",
+            "MAG_PHB_Sentinel_Shield",
+            "MAG_BG_OfDevotion_Shield"
+          ],
+          "ranged": [
+            "MAG_BG_Darkfire_Shortbow",
+            "MAG_ChargedLightning_Longbow",
+            "MAG_OfAwareness_Bow"
+          ]
+        },
+        "Act 3": {
+          "head": [
+            "MAG_EndGameCaster_Hood",
+            "MAG_Thunder_ArcaneAcuityOnThunderDamage_Hat",
+            "MAG_Shadow_SpellDCBonusWhileObscured_Circlet"
+          ],
+          "cloak": [
+            "MAG_EndGameCaster_Cloak",
+            "MAG_LC_Umberlee_Protection_Cape"
+          ],
+          "chest": [
+            "MAG_EndGameCaster_Robe",
+            "MAG_Infernal_Plate_Armor",
+            "MAG_LC_Umberlee_Regeneration_Robe"
+          ],
+          "gloves": [
+            "MAG_Warlock_Quickened_Gloves",
+            "MAG_Thunder_Reverberation_Gloves",
+            "MAG_BG_OfDexterity_Gloves"
+          ],
+          "boots": [
+            "MAG_Thunder_ReverberationOnStatusApply_Boots",
+            "FOR_NightWalkers",
+            "MAG_Infernal_Metal_Boots"
+          ],
+          "amulet": [
+            "MAG_OfTheDevout_Amulet",
+            "MAG_Restoration_SpellSlotRestoration_Amulet",
+            "MAG_LC_TheAmplifier_Amulet"
+          ],
+          "ring1": [
+            "MAG_PHB_Ring_Of_Protection",
+            "MAG_Shadow_BlindImmunity_Ring",
+            "MAG_ChargedLightning_Resistance_Ring"
+          ],
+          "ring2": [
+            "MAG_OfFeywildSparks_Ring",
+            "MAG_Thunder_InflictDazeOnThunderDamage_Ring",
+            "MAG_Radiant_DamageBonusOnIlluminatedTarget_Ring"
+          ],
+          "mainhand": [
+            "MAG_TheChromatic_Staff",
+            "MAG_OfSpellPower_Quarterstaff",
+            "MAG_ChargedLightning_Quarterstaff"
+          ],
+          "offhand": [
+            "MAG_OfSpellPower_Quarterstaff",
+            "UNI_Cazador_RitualDagger",
+            "MAG_Ketheric_Shield"
+          ],
+          "ranged": [
+            "MAG_BG_Darkfire_Shortbow",
+            "MAG_Gortash_HeavyCrossbow",
+            "MAG_ChargedLightning_Longbow"
+          ]
+        }
+      },
+      "buildGuide": {
+        "raceBackground": "高精灵（火焰箭/次级幻影）/ 半精灵（盾牌熟练）· 智者 / 贵族",
+        "levelTimeline": [
+          {
+            "lv": "Lv1 (暗影开卡)",
+            "cls": "1级暗影魔法术士",
+            "pick": "必须 1 级术士开卡拿体质豁免熟练 + 24米高级黑暗视觉 + 坟墓之力（归零锁 1 血防荣誉暴毙）。"
+          },
+          {
+            "lv": "Lv2–3 (水电底座)",
+            "cls": "2级风暴领域牧师",
+            "pick": "解锁重甲/盾牌、1环《造水术》与 2 级「引导神力：破坏狂怒」（雷电伤害强制满骰）。"
+          },
+          {
+            "lv": "Lv4–6 (超魔与黑暗)",
+            "cls": "补至 4 级暗影术士",
+            "pick": "拿成双/瞬发超魔、3级「暗影之瞳：黑暗」（蹲黑暗术内免疫致盲白嫖优势）与 Lv6 首专长双持客。"
+          },
+          {
+            "lv": "Lv7–12 (双满骰+预言抄书)",
+            "cls": "补6风暴牧 → 最后兼2预言法",
+            "pick": "Lv8 拿智力+2、Lv10 风暴牧 6 解锁第 2 次短休满骰（配虔诚护符共 3 次！）；Lv11-12 最后兼 2 预言法锁定智力抄 6 环《闪电链》+ 2 颗预言改命骰。若偏好 6 级凶兆猎犬续航，可将中后段改为 6暗影术 / 4风暴牧(或法) / 2法(或牧)。"
+          }
+        ],
+        "skills": [
+          "奥秘",
+          "察觉",
+          "宗教",
+          "调查"
+        ],
+        "keyChoices": {
+          "fightingStyle": "重甲+盾牌抗线（第 3 幕双持法杖前用精金/凯瑟里克盾）",
+          "secrets": [],
+          "coreSpells": [
+            "造水术(牧)",
+            "暗影之瞳：黑暗(术)",
+            "护盾术(术)",
+            "闪电束(法抄)",
+            "召雷术(牧)",
+            "链状闪电(6环法抄)",
+            "怪物定身术(法抄)",
+            "水元素召唤(法抄)"
+          ],
+          "illithid": [
+            "恃强凌弱",
+            "异界强运(高环巫术箭满伤必暴)",
+            "黑洞(聚怪群水电)"
+          ],
+          "buildPicks": "超魔：成双法术、瞬发法术（附赠放造水或二连闪电链）；预言学派 2 级拿预兆骰改敌方豁免；6暗影术变体配凶兆猎犬(宁布斯)咬人上预兆回术法点",
+          "cantrips": [
+            "电爪(潮湿双倍)",
+            "冰霜射线(潮湿双倍)",
+            "次级幻影",
+            "神导术(牧)"
+          ]
+        },
+        "gearSynergy": {
+          "coreEngine": "开局用《造水术》给全场挂「潮湿」（电/冷双倍易伤），随后用 2 级预言法抄进法术书的 6 环《链状闪电》+《玛科赫什基》免费闪电链 + 超魔瞬发连轰，并用 6 风暴牧 2 次短休满骰（戴《虔诚护符》共 3 次！）直接清屏，关键豁免用预言骰强制压低。",
+          "virtualSlotNote": "前期风暴牧自带重甲与盾牌熟练，Act 1–2 稳走「法术火花 + 盾牌 + 暗影遮蔽头环」；Act 3 集齐《玛科赫什基》+《法威法杖》或《狂想曲》后切双持法杖。",
+          "respecPitfall": "⚠️ 三兼顺序铁律：1 级必须暗影术（体质豁免），最后兼的职业必须是 2 级预言法（否则物品/卷轴 DC 会吃牧师感知或术士魅力）！所有带豁免的输出法术都放进法师书里吃智力，牧师和术士只带造水、祝福、护盾、黑暗与超魔。",
+          "downgradeRule": "想玩 Patch 8 招牌「凶兆猎犬（宁布斯）」刷术法点循环，洗点成「6暗影术 / 4风暴牧 / 2预言法」或「6暗影术 / 4预言法 / 2风暴牧」，配装与主智力路线完全通用，仅少 1 次风暴牧原生满骰（靠《虔诚护符》仍能有 2 次满骰）。"
+        },
+        "lv1Setup": "1级初始：暗影魔法术士（⚠️必选 1 级术士拿体质豁免熟练与坟墓之力！最后兼 2 预言法锁定智力）｜高精灵 / 半精灵 · 智者 / 贵族｜开卡+2/+1：智15(+2) · 体15(+1)",
+        "lv1Card": {
+          "cls": "暗影魔法术士",
+          "race": "高精灵 / 半精灵",
+          "bg": "智者 / 贵族"
+        },
+        "levelSteps": [
+          {
+            "lv": 1,
+            "cls": "暗影魔法术士 1",
+            "picks": [
+              "⚠️必选术士拿体质豁免",
+              "高级黑暗视觉 + 坟墓之力(1血保命)",
+              "1环: 护盾术/魔法飞弹"
+            ],
+            "tag": "初始"
+          },
+          {
+            "lv": 2,
+            "cls": "风暴牧师 1",
+            "picks": [
+              "解锁重甲/盾牌",
+              "1环: 造水术(潮湿双倍)/庇护术"
+            ],
+            "tag": "兼职"
+          },
+          {
+            "lv": 3,
+            "cls": "风暴牧师 2",
+            "picks": [
+              "引导神力: 破坏狂怒(雷电伤害满骰!)"
+            ],
+            "tag": "质变"
+          },
+          {
+            "lv": 4,
+            "cls": "暗影魔法术士 2",
+            "picks": [
+              "超魔: 成双法术/远距法术",
+              "1环: 繁彩球"
+            ]
+          },
+          {
+            "lv": 5,
+            "cls": "暗影魔法术士 3",
+            "picks": [
+              "超魔: 瞬发法术",
+              "暗影之瞳: 黑暗(自带免盲安全区)"
+            ]
+          },
+          {
+            "lv": 6,
+            "cls": "暗影魔法术士 4",
+            "picks": [
+              "Act1-2先拿法杖+盾, Act3转双杖"
+            ],
+            "tag": "专长",
+            "feat": "双持客"
+          },
+          {
+            "lv": 7,
+            "cls": "风暴牧师 3",
+            "picks": [
+              "2环牧师: 援助术/守卫羁绊(猎犬流可自此改点暗影术5-6)"
+            ]
+          },
+          {
+            "lv": 8,
+            "cls": "风暴牧师 4",
+            "picks": [
+              "拉高法师抄书与卷轴DC(主智力)"
+            ],
+            "tag": "专长",
+            "feat": "智力 +2"
+          },
+          {
+            "lv": 9,
+            "cls": "风暴牧师 5",
+            "picks": [
+              "3环牧师: 召雷术/灵体卫士"
+            ]
+          },
+          {
+            "lv": 10,
+            "cls": "风暴牧师 6",
+            "picks": [
+              "第2次短休满骰(配虔诚护符=3次!) + 雷电击退"
+            ],
+            "tag": "质变"
+          },
+          {
+            "lv": 11,
+            "cls": "法师 1",
+            "picks": [
+              "⚠️最后兼职锁定智力施法",
+              "抄写6环《链状闪电》/《闪电束》/《加速术》"
+            ],
+            "tag": "兼职"
+          },
+          {
+            "lv": 12,
+            "cls": "预言法师 2",
+            "picks": [
+              "2颗预言改命骰(锁死Boss豁免/必中); 猎犬流可洗6暗影术"
+            ],
+            "tag": "质变"
+          }
+        ]
+      }
+    },
+    {
       "id": "hex_paladin",
       "tier": "T1",
       "category": "前排爆发",
@@ -4888,6 +5337,427 @@
             "picks": [
               "4/5环槽灌注超大号至圣斩"
             ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "lockadin_552",
+      "tier": "T2",
+      "category": "前排爆发",
+      "name": "552 爆发锁帕 (5帕/5刃契锁/2战 · 战术三打)",
+      "classHints": [
+        "圣武士",
+        "邪术师",
+        "战士"
+      ],
+      "subHints": [
+        "复仇之誓",
+        "破誓者",
+        "咒剑",
+        "旧日支配者",
+        "邪魔"
+      ],
+      "role": "战术及以下难度传统菜刀神王（非荣誉 T0 / 荣誉 T2）：5 刃契锁 + 5 帕叠加真三打 + 2 战动作如潮一回合 6 刀 + 短休 3 环至圣斩纯魅砍人；⚠️荣誉模式三打不叠加且缺 6 级豁免光环，荣誉请改用 6/6 术帕或 11/1 咒法战",
+      "progression": "1-5复仇/破誓圣武士（重甲+至圣斩+二打）→ 6-10咒剑/旧日/邪魔邪术师（3级刃契魅力砍+5级加深契约短休3环位，战术及以下叠出三打！）→ 11-12补 2 级战士拿动作如潮单回合 6 刀爆发",
+      "abilityStats": "力8 敏14 体16 智8 感10 魅17（刃之魔契绑定主手全吃魅力；无头皮改魅16 感12）",
+      "feats": "巨武器大师 / 魅力+2 / 凶蛮打手",
+      "elixir": "嗜血灵药 / 警觉灵药（无需力量药）",
+      "coreSlots": [
+        "mainhand",
+        "head",
+        "chest",
+        "ring1"
+      ],
+      "permaNeeds": [
+        {
+          "id": "hag_hair",
+          "priority": 2,
+          "stat": "魅力+1 (17→18)"
+        },
+        {
+          "id": "mirror_of_loss",
+          "priority": 1,
+          "stat": "魅力+2 (+1次级魅力)"
+        }
+      ],
+      "scenarios": {
+        "endgameTier": "荣誉 T2 / 战术及以下 T0（非荣誉三打 + 动潮 6 刀短休斩杀王）",
+        "act1Tier": "T1（1-5 级纯圣武士稳扎稳打，第 1 幕也可 1 级挂咒剑提前纯魅砍）",
+        "soloTier": "T2（少 6 级豁免光环，荣誉单通偏吃防控装备）",
+        "lazyTier": "极爽（纯短休循环：3环邪术位+动作如潮每场都能倾泻 6 刀至圣斩）",
+        "tacticianNote": "⚠️ 重要规则分水岭：战术/平衡及以下难度 5 级刃之魔契可与圣武士额外攻击叠加成真三打（配合动作如潮一回合 6 刀，爽感 T0）；但【荣誉模式】官方禁用了三打叠加，且 552 放弃了圣武士 6 级全队 +5 豁免光环，打荣誉建议改用「6复仇帕/6术」或「11奥法骑/1咒剑」！"
+      },
+      "permCalc": {
+        "primaryStat": "魅力",
+        "dumpStrElixir": false,
+        "wants": {
+          "hagHair": true,
+          "astarionStr": false,
+          "mirror": true
+        },
+        "withPerma": {
+          "startStats": "力8 敏14 体16 智8 感10 魅17",
+          "capTarget": "魅力 22（17 + 1头皮 + 2专长 + 2镜子；奥术协同王冠每刀再叠 +6 魅伤）",
+          "feats": "4级巨武器大师 → 9级魅力+2",
+          "route": "纯魅力单属性（兼顾队长游说与武器命中伤害），戴《奥术协同王冠》一回合 6 刀把 22 魅收益吃满。"
+        },
+        "withoutPerma": {
+          "startStats": "力8 敏14 体16 智8 感12 魅16",
+          "capTarget": "魅力 18（16 + 2专长）",
+          "feats": "4级巨武器大师 → 9级魅力+2",
+          "route": "不抢头皮镜子 16 魅偶数起手，战术模式靠三打 + 动作如潮 + 巨武大师伤害依然轻松溢出。"
+        },
+        "mirrorOnly": {
+          "startStats": "力8 敏14 体16 智8 感12 魅16",
+          "capTarget": "魅力 20（16 + 2专长 + 2镜子）",
+          "feats": "4级巨武器大师 → 9级魅力+2",
+          "route": "头皮让给队友，第 3 幕靠镜子稳上 20 魅；亦可 9 级改点凶蛮打手进一步放大暴击至圣斩骰子。"
+        }
+      },
+      "stages": {
+        "Act 1": {
+          "head": [
+            "MAG_MeleeDebuff_AttackDebuff1_OnDamage_Helmet",
+            "MAG_Paladin_SmiteSpellsSupport_Helmet"
+          ],
+          "cloak": [
+            "UNI_DarkUrge_Bhaal_Cloak"
+          ],
+          "chest": [
+            "MAG_MeleeDebuff_AttackDebuff2_OnDamage_SplintMail",
+            "MAG_MeleeDebuff_AttackDebuff1_OnDamage_ScaleMail"
+          ],
+          "gloves": [
+            "MAG_ZOC_AdvantageOnMeleeAttackWhileSurounded_Gloves",
+            "MAG_Paladin_LayOnHandsSupport_Gloves"
+          ],
+          "boots": [
+            "FOR_NightWalkers",
+            "MAG_Paladin_MomentumOnConcentration_Boots"
+          ],
+          "amulet": [
+            "MAG_Healer_HealSelfPoisonWeapon_Amulet",
+            "GOB_DrowCommander_Amulet"
+          ],
+          "ring1": [
+            "MAG_Acid_AcidDamageOnWeaponAttack_Ring",
+            "MAG_PHB_Ring_Of_Protection"
+          ],
+          "ring2": [
+            "ARM_DrunkGoblinRing",
+            "MAG_Shove_ACboost_Ring"
+          ],
+          "mainhand": [
+            "PLA_WPN_SwordOfJustice",
+            "MAG_Fire_AlwaysDippedInFire_Greatsword",
+            "MAG_TheWoundSeeker_Greatsword"
+          ],
+          "offhand": [],
+          "ranged": [
+            "MAG_OfAwareness_Bow",
+            "MAG_Hunting_Shortbow"
+          ]
+        },
+        "Act 1.5": {
+          "head": [
+            "MAG_Gish_ArcaneSynergy_Circlet",
+            "MAG_MeleeDebuff_AttackDebuff1_OnDamage_Helmet"
+          ],
+          "cloak": [
+            "UNI_DarkUrge_Bhaal_Cloak"
+          ],
+          "chest": [
+            "MAG_MeleeDebuff_AttackDebuff2_OnDamage_SplintMail",
+            "MAG_MeleeDebuff_AttackDebuff1_OnDamage_ScaleMail"
+          ],
+          "gloves": [
+            "MAG_ZOC_AdvantageOnMeleeAttackWhileSurounded_Gloves",
+            "MAG_BG_OfDexterity_Gloves"
+          ],
+          "boots": [
+            "FOR_NightWalkers",
+            "MAG_Paladin_MomentumOnConcentration_Boots"
+          ],
+          "amulet": [
+            "MAG_Healer_HealSelfPoisonWeapon_Amulet",
+            "MAG_PHB_PeriaptofWoundClosure_Amulet"
+          ],
+          "ring1": [
+            "MAG_Gish_PsychicDamageBonusWhileConcentrating_Ring",
+            "MAG_Acid_AcidDamageOnWeaponAttack_Ring"
+          ],
+          "ring2": [
+            "MAG_Gish_ArcaneSynergy_Ring",
+            "MAG_PHB_Ring_Of_Protection"
+          ],
+          "mainhand": [
+            "MAG_Invisible_Pike",
+            "MAG_Githborn_Mindcrusher_Greatsword",
+            "MAG_ZOC_ForceConduit_Halberd"
+          ],
+          "offhand": [],
+          "ranged": [
+            "MAG_OfAwareness_Bow",
+            "MAG_Hunting_Shortbow"
+          ]
+        },
+        "Act 2": {
+          "head": [
+            "MAG_Gish_ArcaneSynergy_Circlet",
+            "UNI_DarkJusticiar_Helmet",
+            "MAG_ElementalGish_ArcaneAcuity_Helmet"
+          ],
+          "cloak": [
+            "MAG_PHB_CloakOfProtection_Cloak",
+            "UNI_DarkUrge_Bhaal_Cloak"
+          ],
+          "chest": [
+            "MOO_Ketheric_Armor",
+            "MAG_MeleeDebuff_AttackDebuff2_OnDamage_SplintMail",
+            "MAG_CKM_SerpenScale_Armor"
+          ],
+          "gloves": [
+            "MAG_Lesser_Infernal_Metal_Gloves",
+            "MAG_ZOC_AdvantageOnMeleeAttackWhileSurounded_Gloves",
+            "MAG_BG_OfDexterity_Gloves"
+          ],
+          "boots": [
+            "FOR_NightWalkers",
+            "MAG_Evasive_Shoes"
+          ],
+          "amulet": [
+            "MAG_TWN_Surgeon_ParalyzingCritical_Amulet",
+            "MAG_Healer_HealSelfPoisonWeapon_Amulet"
+          ],
+          "ring1": [
+            "MAG_RiskyAttack_Ring",
+            "MAG_Critical_CriticalExecution_Ring"
+          ],
+          "ring2": [
+            "MAG_Gish_PsychicDamageBonusWhileConcentrating_Ring",
+            "MAG_PHB_Ring_Of_Protection"
+          ],
+          "mainhand": [
+            "MAG_PoR_OfVigilance_Halberd",
+            "MAG_BG_DragonsBreath_Glaive",
+            "MAG_Moonlight_Glaive"
+          ],
+          "offhand": [],
+          "ranged": [
+            "MAG_BG_Darkfire_Shortbow",
+            "MAG_OfAwareness_Bow"
+          ]
+        },
+        "Act 3": {
+          "head": [
+            "MAG_Gish_ArcaneSynergy_Circlet",
+            "UNI_ARM_Sarevok_Horned_Helmet",
+            "MAG_WYRM_OfBalduran_Helmet"
+          ],
+          "cloak": [
+            "MAG_PHB_CloakOfDisplacement_Cloak",
+            "MAG_PHB_CloakOfProtection_Cloak"
+          ],
+          "chest": [
+            "MAG_Bhaalist_Armor",
+            "MAG_EndGame_Plate_Armor",
+            "MAG_Infernal_Plate_Armor"
+          ],
+          "gloves": [
+            "MAG_BG_OfTheMasters_Legacy_Gauntlet",
+            "MAG_Infernal_Metal_Gloves",
+            "MAG_Stalker_Gloves"
+          ],
+          "boots": [
+            "MAG_EndGame_Metal_Boots",
+            "MAG_Infernal_Metal_Boots",
+            "FOR_NightWalkers"
+          ],
+          "amulet": [
+            "MAG_ofGreaterHealth_Amulet",
+            "MAG_TWN_Surgeon_ParalyzingCritical_Amulet"
+          ],
+          "ring1": [
+            "MAG_RiskyAttack_Ring",
+            "MAG_Gish_PsychicDamageBonusWhileConcentrating_Ring"
+          ],
+          "ring2": [
+            "MAG_Critical_CriticalExecution_Ring",
+            "MAG_Acid_AcidDamageOnWeaponAttack_Ring"
+          ],
+          "mainhand": [
+            "MAG_TheThorns_Trident",
+            "MAG_Giantslayer_Greatsword",
+            "MAG_SHA_SharBlessing_Spear",
+            "MAG_Force_Pike"
+          ],
+          "offhand": [],
+          "ranged": [
+            "MAG_WYR_Hellrider_Longbow",
+            "MAG_DeadShot_Longbow",
+            "MAG_Gortash_HeavyCrossbow"
+          ]
+        }
+      },
+      "buildGuide": {
+        "raceBackground": "半兽人（重击多骰）/ 札瑞尔提夫林 / 吉斯洋基人（星界银剑）· 士兵 / 贵族",
+        "levelTimeline": [
+          {
+            "lv": "Lv1–5 (圣武士底座)",
+            "cls": "1-5 复仇/破誓圣武士",
+            "pick": "重甲熟练 + 至圣斩 + 仇敌誓言（对自己放 10 轮攻击优势）+ Lv4 巨武器大师 + Lv5 额外攻击。（前 5 级未出刃契前可喝山丘巨人药或 1 级先挂咒剑）"
+          },
+          {
+            "lv": "Lv6–10 (刃契锁三打)",
+            "cls": "1-5 咒剑/旧日/邪魔邪术师",
+            "pick": "3级刃之魔契绑定主手全吃魅力、2级魔鬼视界防致盲、4级魅力+2、5级加深契约 + 2个短休3环至圣斩位（⚠️战术及以下正式叠加为真三打！）。"
+          },
+          {
+            "lv": "Lv11–12 (动作如潮爆发)",
+            "cls": "1-2 战士",
+            "pick": "补防卫(+1 AC)或巨武器战斗风格 + Lv12 动作如潮，实现战术及以下单回合 6 刀连斩 + 短休满血复活爆发！"
+          }
+        ],
+        "skills": [
+          "游说(纯魅队长)",
+          "威吓",
+          "运动",
+          "洞悉"
+        ],
+        "keyChoices": {
+          "fightingStyle": "圣武士选巨武器战斗(或防卫)，战士补防卫(+1 AC)",
+          "secrets": [],
+          "coreSpells": [
+            "至圣斩(反应询问)",
+            "脆骨诅咒/猎人印记(触发奇异通道戒)",
+            "迷踪步(短腿必带)",
+            "黑暗术(配魔鬼视界单向碾压)",
+            "饥渴哈达(锁5级)",
+            "法术反制(锁5级)"
+          ],
+          "illithid": [
+            "恃强凌弱",
+            "异界强运(手动引爆3环暴击至圣斩)"
+          ],
+          "buildPicks": "邪术师祈唤必选：魔鬼视界 + 苦痛魔爆；每天长休后切记重新「绑定契约武器」；反应面板把至圣斩设为「暴击询问」",
+          "cantrips": [
+            "轰雷剑(Patch 8 近战补伤)",
+            "魔能爆(远程补刀)",
+            "交友术"
+          ]
+        },
+        "gearSynergy": {
+          "coreEngine": "刃之魔契全吃魅力 +《奥术协同王冠》（施加任意状态后每刀额外再加一遍魅力调整值！）+《巨武器大师》+10 固定伤，在战术及以下凭三打 + 动作如潮一回合倾泻 6 刀重击与短休 3 环至圣斩；配巴尔甲+尼鲁纳/莎尔短矛走穿刺翻倍伤害直接破表。",
+          "virtualSlotNote": "⚠️ 全程使用双手武器（或双握长矛/三叉戟）触发《巨武器大师》+10 伤，【副手保持腾空】不要强行装盾牌。",
+          "respecPitfall": "⚠️ 【荣誉模式避坑】荣誉规则下 5 级刃之魔契的加深契约不再与圣武士额外攻击叠加（仍是 2 打），且 552 少了圣武士 6 级全队 +5 豁免光环！打荣誉模式建议改转「6复仇帕/6术」（光环+高环槽）或「11奥法骑/1咒剑」（真三打+战争魔法平地 4 打）。",
+          "downgradeRule": "前 5 级未解锁 3 级刃之魔契前，建议喝《山丘巨人力量药水》或 1 级先挂「咒剑邪术师」拿魅力武器；如果选择穿重甲不穿巴尔甲，主手换《博德安巨人杀手》或吉斯洋基《星界银剑》同样暴力。"
+        },
+        "lv1Setup": "1级初始：复仇圣武士（拿重甲与全武器熟练；前 5 级喝山丘药过渡，或 1 级先挂咒剑走纯魅，8 级后刃契完全成型）｜半兽人 / 札瑞尔提夫林 · 士兵 / 贵族｜开卡+2/+1：魅15(+2) · 体15(+1)",
+        "lv1Card": {
+          "cls": "圣武士",
+          "race": "半兽人 / 札瑞尔提夫林",
+          "bg": "士兵 / 贵族"
+        },
+        "levelSteps": [
+          {
+            "lv": 1,
+            "cls": "复仇圣武士 1",
+            "picks": [
+              "重甲与军用武器熟练",
+              "复仇誓言不易破誓"
+            ],
+            "tag": "初始"
+          },
+          {
+            "lv": 2,
+            "cls": "圣武士 2",
+            "picks": [
+              "至圣斩(设为询问)",
+              "战斗风格: 巨武器战斗/防卫"
+            ]
+          },
+          {
+            "lv": 3,
+            "cls": "复仇圣武士 3",
+            "picks": [
+              "仇敌誓言(对自己放=10轮攻击优势抵消GWM-5!)"
+            ]
+          },
+          {
+            "lv": 4,
+            "cls": "圣武士 4",
+            "picks": [
+              "双手武器每刀+10固定伤"
+            ],
+            "tag": "专长",
+            "feat": "巨武器大师"
+          },
+          {
+            "lv": 5,
+            "cls": "圣武士 5",
+            "picks": [
+              "额外攻击(二打)",
+              "2环: 迷踪步"
+            ],
+            "tag": "质变"
+          },
+          {
+            "lv": 6,
+            "cls": "邪术师 1 (咒剑/旧日)",
+            "picks": [
+              "选咒剑提前纯魅砍人 + 轰雷剑/魔能爆/护盾术"
+            ],
+            "tag": "兼职"
+          },
+          {
+            "lv": 7,
+            "cls": "邪术师 2",
+            "picks": [
+              "祈唤: 魔鬼视界(看穿黑暗) + 苦痛魔爆"
+            ]
+          },
+          {
+            "lv": 8,
+            "cls": "邪术师 3",
+            "picks": [
+              "刃之魔契(长休后记得绑定主手!)",
+              "2环短休槽 + 黑暗术"
+            ]
+          },
+          {
+            "lv": 9,
+            "cls": "邪术师 4",
+            "picks": [
+              "拉高魅力命中/伤害与奥术协同"
+            ],
+            "tag": "专长",
+            "feat": "魅力 +2"
+          },
+          {
+            "lv": 10,
+            "cls": "邪术师 5",
+            "picks": [
+              "加深契约 + 3环短休至圣斩 + 法反(⚠️战术以下三打成型! 荣誉不叠加)"
+            ],
+            "tag": "质变"
+          },
+          {
+            "lv": 11,
+            "cls": "战士 1",
+            "picks": [
+              "补战斗风格: 防卫(+1 AC)",
+              "回气"
+            ],
+            "tag": "兼职"
+          },
+          {
+            "lv": 12,
+            "cls": "战士 2",
+            "picks": [
+              "动作如潮: 战术及以下单回合 6 刀斩杀爆发!"
+            ],
+            "tag": "质变"
           }
         ]
       }

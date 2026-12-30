@@ -39,18 +39,18 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=3.7.1"></script>
-  <script src="data/guide_checklist.js?v=3.7.1"></script>
-  <script src="data/builds_db.js?v=3.7.1"></script>
-  <script src="data/quest_guides.js?v=3.7.1"></script>
-  <script src="data/achievements.js?v=3.7.1"></script>
-  <script src="data/maps_meta.js?v=3.7.1"></script>
-  <script src="data/story_romance.js?v=3.7.1"></script>
-  <script src="data/i18n_en.js?v=3.7.1"></script>
-  <script src="data/mechanics_db.js?v=3.7.1"></script>
-  <script src="data/workbench_core.js?v=3.7.1"></script>
-  <script src="data/version.js?v=3.7.1"></script>
-  <script src="data/demo_snapshot.js?v=3.7.1"></script>
+  <script src="data/catalog.js?v=3.7.2"></script>
+  <script src="data/guide_checklist.js?v=3.7.2"></script>
+  <script src="data/builds_db.js?v=3.7.2"></script>
+  <script src="data/quest_guides.js?v=3.7.2"></script>
+  <script src="data/achievements.js?v=3.7.2"></script>
+  <script src="data/maps_meta.js?v=3.7.2"></script>
+  <script src="data/story_romance.js?v=3.7.2"></script>
+  <script src="data/i18n_en.js?v=3.7.2"></script>
+  <script src="data/mechanics_db.js?v=3.7.2"></script>
+  <script src="data/workbench_core.js?v=3.7.2"></script>
+  <script src="data/version.js?v=3.7.2"></script>
+  <script src="data/demo_snapshot.js?v=3.7.2"></script>
   <script>
     if (location.protocol === "file:") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -65,7 +65,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="vendor/workbench.css?v=3.7.1" />
+  <link rel="stylesheet" href="vendor/workbench.css?v=3.7.2" />
 </head>
 <body translate="no" class="notranslate">
 <div id="app" v-cloak translate="no" class="notranslate"></div>
@@ -2552,10 +2552,10 @@
 
           <div v-if="tierGuideOpen" style="background:var(--bg-inset);border:1px solid var(--bd-soft);border-radius:var(--radius-sm);padding:10px 12px;margin-top:8px;font-size:12px;line-height:1.6;color:var(--tx-body);">
             <div style="margin-bottom:4px;" v-html="t('bdTierT0', '<b>T0 版本答案（荣誉 12 级满配）：</b>剑咏法拉丁(6剑咏4术2帕·暗影刃+轰雷剑+共鸣石)、10/1/1 剑舞控场射手、11/1 巴尔甲特种箭弓战、11奥法骑/1咒剑(轰雷暗影刃战)、2风暴牧/10术 水电工、11火龙术/1邪魔锁、8/9散打盗僧。')"></div>
-            <div style="margin-bottom:4px;" v-html="t('bdTierT1', '<b>T1 一线主力：</b>幽追刺客(5/4/3)、碰瓷白龙防护法(1术1牧10防护)、星辰光辉法球牧(2星辰10光明·巨龙专注保底10)、传统光环术帕(6/6全队豁免光环)、纯咒剑/混伤咒剑、狂战/巨人投掷蛮(受室内天花板限制)、魔能爆机枪。')"></div>
+            <div style="margin-bottom:4px;" v-html="t('bdTierT1', '<b>T1 一线主力：</b>幽追刺客(5/4/3)、碰瓷白龙防护法(1术1牧10防护)、星辰光辉法球牧(2星辰10光明·巨龙专注保底10)、642 幽影水电(6风暴牧4暗影术2预言法·含6暗影猎犬流)、传统光环术帕(6/6全队豁免光环)、纯咒剑/混伤咒剑、狂战/巨人投掷蛮(受室内天花板限制)、魔能爆机枪。')"></div>
             <div style="margin-bottom:4px;" v-html="t('bdTierT2', '<b>T2 & 下调说明：</b>飞弹塑能法、纯战师/风流剑、12奥术射手(后期被真特殊箭弓战反超)、11猎人(前10级坐牢)、12白龙冰术、12月亮德鲁伊/死亡牧。')"></div>
             <div style="margin-bottom:4px;" v-html="t('bdTierAct1', '<b>第 1 幕(1~4 级)开荒霸主与洗点建议：</b>前期最强为 <b>狂战投掷蛮(4级酒馆)、咒剑士(3级2d8暗影刃)、风流剑客(4级甩腕)、散打僧/奥术射手</b>；而<b>剑咏法拉丁、诗帕、水电工、火龙术</b> 1~5 级偏坐牢，建议先用前期霸主过渡到 <b>6~8 级</b>再找守墓人洗点成型！')"></div>
-            <div style="color:var(--tx-muted);" v-html="t('bdTierRules', '<b>规则/模式差异：</b>① <b>硬核及以下</b> 5级刃之魔契可与多打叠加三打，<b>6咒剑/6帕</b>、6咒/6冠军 与多重附伤投掷/魔爆为绝对神王；② <b>独狼单通</b> T0 为幽追刺客与碰瓷白龙防护法；③ <b>懒人轮椅</b> 推荐散打僧(配山丘力棒)、魔能爆术锁、星辰光辉牧、奥术射手/纯战师。')"></div>
+            <div style="color:var(--tx-muted);" v-html="t('bdTierRules', '<b>规则/模式差异：</b>① <b>硬核及以下</b> 5级刃之魔契可与多打叠加三打，<b>552 爆发锁帕(5帕5锁2战)</b>、<b>6咒剑/6帕</b> 与多重附伤投掷/魔爆为绝对神王（荣誉模式不叠三打）；② <b>独狼单通</b> T0 为幽追刺客与碰瓷白龙防护法；③ <b>懒人轮椅</b> 推荐散打僧(配山丘力棒)、魔能爆术锁、星辰光辉牧、奥术射手/纯战师。')"></div>
           </div>
 
           <!-- Conflict Alert (Only Shown When Conflicts Actually Exist) -->
@@ -6393,7 +6393,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "3.7.1";
+  const APP_FALLBACK_VERSION = "3.7.2";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -6565,7 +6565,7 @@
   }
 
   const ICON_PX = 46;
-  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.7.1" };
+  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.7.2" };
   function getIconStyleGlobal(it, sizePx = ICON_PX) {
     if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
     const cols = SPRITE_META.cols || 24;
@@ -6574,7 +6574,7 @@
     const r = it.spr[1] || 0;
     const px = sizePx || ICON_PX;
     return {
-      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.7.1'}")`,
+      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.7.2'}")`,
       backgroundSize: `${cols * px}px ${rows * px}px`,
       backgroundPosition: `${-c * px}px ${-r * px}px`
     };
@@ -15465,7 +15465,7 @@
             const img = new Image();
             img.onload = () => resolve(img);
             img.onerror = () => { _spriteImgPromise = null; resolve(null); };
-            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.7.1";
+            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.7.2";
           });
         }
         return _spriteImgPromise;
