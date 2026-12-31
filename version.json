@@ -1,24 +1,34 @@
 {
-    "version":  "3.7.4",
-    "tag":  "v3.7.4",
+    "version":  "3.7.6",
+    "tag":  "v3.7.6",
     "releasedAt":  "2026-12-31",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "修复智能配装任务互斥装备同时推荐与新增互斥/限量冲突检测",
-    "titleEn":  "Fixed Mutually Exclusive Build Gear \u0026 Added 4 Exclusive/Craft-Limit Conflict Rules",
+    "title":  "全站信息降噪、装备图鉴精简与移动端全页排版重构",
+    "titleEn":  "Site-Wide Declutter, Streamlined Equipment Catalog \u0026 Mobile Layout Overhaul",
     "highlights":  [
-                       "修复智能配装中「水电工核弹（Act 1/1.5/2）」「642 幽影水电（Act 1/1.5）」同时推荐《法术火花》与《闪电射手》（渥金休眠地三选一互斥）的问题，以及「散打盗僧（Act 1/1.5）」同时推荐《不羁库席戈之衣》与《抵御之戒》（复仇之炉交靴子二选一互斥）的问题。",
-                       "智能配装冲突检测与自动填装新增 4 组原版任务互斥/限量规则：渥金休眠地三选一（上限 1 件）、复仇之炉归还速度之靴二选一（上限 1 件）、暗夜之歌路线互斥（莎尔的黄昏短矛 / 塞伦涅的暗夜短矛，上限 1 件）、复仇之炉精金锻造（全周目仅 2 块秘银矿，上限 2 件）。",
-                       "无论是单人还是 4 人队跨角色配出上述互斥或超量组合，顶部冲突栏与对应槽位都会标红提醒，并支持一键替换为非互斥的顺位替补装。"
+                       "装备图鉴卡片移除无参考意义的金币底价（仅保留在装备详情弹窗与按商人采购清单中）；选定具体章节后隐藏重复的章节前缀，副行改为直接展示「部位 · 地区」，同时去掉重复的核心徽章和角标，首屏可见装备数量明显增加。",
+                       "手机端大幅压缩各板块顶部占位：任务、永久增益、背包、剧情与成就顶部的多格大统计盒统一改为自动换行的紧凑分段标签（无右边缘截字），总览五幕进度改为紧凑 5 行条，互动地图移除常驻手势提示并扩展可用画布高度。",
+                       "智能配装移动端将低频操作收进顶部「工具」菜单、Act 切换改为单行四列、快捷阵容改为下拉菜单不裁切，角色卡片默认折叠长段攻略与洗点明细，点进配装首屏即可直接查看装备实穿与缺口。",
+                       "清理全站冗余提示文案：移除总览进度卡废话尾标与冗余满 Buff 提示、背包「右键调取」说明、成就页默认展开的规则大段与英文复读，并修正剧情页标题病句为「队友当前好感」。"
                    ],
     "highlightsEn":  [
-                         "Fixed mutually exclusive default gear recommendations in Storm Nuker \u0026 642 Shadow Storm (Act 1/1.5/2 Spellsparkler + Joltshooter from Waukeen\u0027s Rest 3-choose-1) and Open Hand Thief Monk (Act 1/1.5 Uninhibited Kushigo Garb + Bracing Band from Thrinn\u0027s 2-choose-1).",
-                         "Build Planner conflict detection and auto-fill now enforce 4 vanilla mutually exclusive / limited-craft rules: Waukeen\u0027s Rest 3-choose-1 (max 1), Grymforge Thrinn boots 2-choose-1 (max 1), Nightsong spear choice (max 1), and Adamantine Forge limit (max 2 for 2 Mithral Ore).",
-                         "Both same-hero and cross-party exclusive violations now highlight in red with one-click non-conflicting swap buttons."
+                         "Removed base gold value from standard equipment catalog cards (kept in the item detail modal and merchant shopping list), hid redundant Act prefixes when viewing a specific Act to show \"Slot · Region\" directly, and removed duplicate core badges.",
+                         "Rebuilt mobile section headers across Quests, Milestones, Inventory, Story, and Achievements from tall multi-row stat boxes into compact auto-wrapping filter pills with zero right-edge clipping, turned the mobile 5-Act overview strip into 5 slim bars, and expanded the mobile map viewport.",
+                         "Streamlined mobile Build Planner by grouping secondary actions under a Tools menu, placing Act tabs on one row, turning team presets into an unclipped dropdown, and collapsing long hero text guides by default so equipment slots appear above the fold.",
+                         "Cleaned up redundant helper copy across Overview, Inventory, Achievements, and Story views, including collapsing the Tiefling rule block by default and simplifying the companion approval header."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.7.4",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.7.4/bg3-save-workbench-v3.7.4-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.7.6",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.7.6/bg3-save-workbench-v3.7.6-win.zip",
     "history":  [
+                    {
+                        "version":  "3.7.6",
+                        "date":  "2026-12-31",
+                        "title":  "全站信息降噪、装备图鉴精简与移动端全页排版重构",
+                        "titleEn":  "Site-Wide Declutter, Streamlined Equipment Catalog \u0026 Mobile Layout Overhaul",
+                        "summary":  "装备图鉴去除金币底价与重复章节前缀，全站清理冗余文案，移动端多板块大盒改为不裁切分段标签并重构配装首屏。",
+                        "summaryEn":  "Removed base gold and repeated Act prefixes on catalog cards, decluttered copy site-wide, and rebuilt mobile KPI walls and Build Planner first-fold."
+                    },
                     {
                         "version":  "3.7.4",
                         "date":  "2026-12-31",
@@ -751,18 +761,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  1070297,
-                      "sha256":  "d196cb0d8bf6e9f938324b68e02a21035495922c2415fa6c077872f6d0fcf5be"
+                      "size":  1076742,
+                      "sha256":  "f474b3d5b19b19aee25675aa89bc588f5286adb9e2b89b9eaa1600a46d6e2371"
                   },
                   {
                       "path":  "README.md",
                       "size":  15872,
-                      "sha256":  "f4a40eab4f45d17ea29d9053f69b58e59202dddf624ab0432fba08b1a95e5d5f"
+                      "sha256":  "597b344a959ad21e911fa4bdb18f8442d7ade96a65628505723e42b642be1166"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  15574,
-                      "sha256":  "695e39b7e982fff8c5f16258ab6e5736b7691b7b63a1107e1b7fe17a3a4689cb"
+                      "sha256":  "c9203624ffa15251f30f0f3d32499ba0912fce122944cf90c73dd77cee37e7ba"
                   },
                   {
                       "path":  "启动存档工作台.bat",
@@ -931,8 +941,8 @@
                   },
                   {
                       "path":  "vendor/workbench.css",
-                      "size":  189310,
-                      "sha256":  "e2d3f71da010994a950093fed27ef0ac593c7f5dc051969f0027c1b941d0f942"
+                      "size":  191126,
+                      "sha256":  "f60402c0e34da5c716f04ab4049ae7487748dbfcfaa834bf5a98332d87313631"
                   },
                   {
                       "path":  "data/maps/bgo_ansur.jpg",
