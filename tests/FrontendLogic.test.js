@@ -1258,4 +1258,41 @@ test("Community Data Packs: schema validation, UUID+version64 matching, conflict
   assert.ok(enPrompt.includes(modMissingUuid) && enPrompt.includes("36028797018963969"));
 });
 
+test("EXCLUSIVE_GEAR_GROUPS blocks Waukeen 3-to-1, Thrinn 2-to-1, Nightsong 2-to-1, and >2 Adamantine Forge items", () => {
+  // Waukeen 3-choose-1: Spellsparkler vs Joltshooter vs Sparky Points
+  const usedWaukeen = new Set(["MAG_ChargedLightning_Quarterstaff"]);
+  assert.strictEqual(core.wouldViolateExclusiveGroup("MAG_ChargedLightning_Longbow", usedWaukeen), true);
+  assert.strictEqual(core.wouldViolateExclusiveGroup("MAG_ChargedLightning_Trident", usedWaukeen), true);
+  assert.strictEqual(core.wouldViolateExclusiveGroup("MAG_OfAwareness_Bow", usedWaukeen), false);
+
+  // Thrinn 2-choose-1: Uninhibited Kushigo Garb vs Ring of Absolute Force / Bracing Band
+  const usedThrinn = new Set(["MAG_Monk_Magic_Armor"]);
+  assert.strictEqual(core.wouldViolateExclusiveGroup("MAG_Shove_ACboost_Ring", usedThrinn), true);
+
+  // Nightsong 2-choose-1: Shar's Spear vs Selune's Spear
+  const usedNightsong = new Set(["MAG_SHA_SharBlessing_Spear"]);
+  assert.strictEqual(core.wouldViolateExclusiveGroup("MAG_SHA_SeluneBlessing_Spear", usedNightsong), true);
+
+  // Adamantine Forge max 2 (2 Mithral Ore per run)
+  const usedAdam1 = new Set(["MAG_MeleeDebuff_AttackDebuff2_OnDamage_SplintMail"]);
+  assert.strictEqual(core.wouldViolateExclusiveGroup("MAG_MeleeDebuff_AttackDebuff1_OnDamage_Shield", usedAdam1), false);
+  const usedAdam2 = new Set([
+    "MAG_MeleeDebuff_AttackDebuff2_OnDamage_SplintMail",
+    "MAG_MeleeDebuff_AttackDebuff1_OnDamage_Shield"
+  ]);
+  assert.strictEqual(core.wouldViolateExclusiveGroup("MAG_MeleeDebuff_AttackDebuff1_OnDamage_ScaleMail", usedAdam2), true);
+
+  // findExclusiveGroupViolations detects cross-hero / same-hero conflicts while ignoring single-item duplicate handled elsewhere
+  const usage = new Map([
+    ["MAG_ChargedLightning_Quarterstaff", [{ mIdx: 0, name: "盖尔", sKey: "main", slotLabel: "主手武器", isCoreSlot: true }]],
+    ["MAG_ChargedLightning_Longbow", [{ mIdx: 0, name: "盖尔", sKey: "ranged", slotLabel: "远程武器", isCoreSlot: false }]],
+    ["MAG_MeleeDebuff_AttackDebuff2_OnDamage_SplintMail", [{ mIdx: 0, name: "盖尔", sKey: "armor", slotLabel: "护甲", isCoreSlot: false }]],
+    ["MAG_MeleeDebuff_AttackDebuff1_OnDamage_Shield", [{ mIdx: 1, name: "影心", sKey: "off", slotLabel: "副手/盾", isCoreSlot: false }]],
+    ["MAG_MeleeDebuff_AttackDebuff1_OnDamage_ScaleMail", [{ mIdx: 2, name: "养鸡妹", sKey: "armor", slotLabel: "护甲", isCoreSlot: false }]]
+  ]);
+  const violations = core.findExclusiveGroupViolations(usage);
+  const vIds = violations.map(v => v.group.id).sort();
+  assert.deepStrictEqual(vIds, ["grymforge_adamantine_2max", "waukeen_florrick_3to1"]);
+});
+
 console.log(`FrontendLogic.test.js PASSED (${passed} tests).`);

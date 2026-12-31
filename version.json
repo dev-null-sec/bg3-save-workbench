@@ -1,24 +1,32 @@
 {
-    "version":  "3.7.3",
-    "tag":  "v3.7.3",
-    "releasedAt":  "2026-12-30",
+    "version":  "3.7.4",
+    "tag":  "v3.7.4",
+    "releasedAt":  "2026-12-31",
     "requiresFullZip":  false,
     "minOnlineUpdateVersion":  "2.4.0",
-    "title":  "Windows 本地版新增 .NET 8 运行时一键直达下载引导与页面提示",
-    "titleEn":  "One-Click .NET 8 Direct Download Prompt in Windows Launcher \u0026 In-App UI",
+    "title":  "修复智能配装任务互斥装备同时推荐与新增互斥/限量冲突检测",
+    "titleEn":  "Fixed Mutually Exclusive Build Gear \u0026 Added 4 Exclusive/Craft-Limit Conflict Rules",
     "highlights":  [
-                       "Windows 启动脚本（启动存档工作台.bat / Launch_BG3_Save_Companion.bat）未检测到 .NET 8 时新增交互引导：支持按 D 用浏览器直达下载微软官方 .NET 8.0 安装包、按 W 自动调用 winget 安装，也可直接跳过（8 秒自动继续，用内置浏览器引擎读档）。",
-                       "修复启动脚本未兜底检查默认安装路径导致刚装完 .NET 8 仍误报未安装的问题，并同步补全报错文案中的官方直达链接。",
-                       "本地版自动切换为内置浏览器引擎读档时，页面顶部新增带官方直达按钮的提示条，同时在「使用答疑」中补入 .NET 8 说明与一键下载入口。"
+                       "修复智能配装中「水电工核弹（Act 1/1.5/2）」「642 幽影水电（Act 1/1.5）」同时推荐《法术火花》与《闪电射手》（渥金休眠地三选一互斥）的问题，以及「散打盗僧（Act 1/1.5）」同时推荐《不羁库席戈之衣》与《抵御之戒》（复仇之炉交靴子二选一互斥）的问题。",
+                       "智能配装冲突检测与自动填装新增 4 组原版任务互斥/限量规则：渥金休眠地三选一（上限 1 件）、复仇之炉归还速度之靴二选一（上限 1 件）、暗夜之歌路线互斥（莎尔的黄昏短矛 / 塞伦涅的暗夜短矛，上限 1 件）、复仇之炉精金锻造（全周目仅 2 块秘银矿，上限 2 件）。",
+                       "无论是单人还是 4 人队跨角色配出上述互斥或超量组合，顶部冲突栏与对应槽位都会标红提醒，并支持一键替换为非互斥的顺位替补装。"
                    ],
     "highlightsEn":  [
-                         "Upgraded the Windows launcher scripts with an interactive missing-.NET 8 prompt: press D for Microsoft\u0027s direct .NET 8.0 installer, W to auto-install via winget (falling back to browser download), or S / wait 8 seconds to launch immediately with the built-in browser parser.",
-                         "Launcher detection now also checks the default Program Files dotnet directory so freshly installed .NET 8 runtimes are recognized without rebooting.",
-                         "Added a dismissible in-app banner (when local desktop mode falls back to the browser engine) and an FAQ item with direct Microsoft .NET 8 download buttons."
+                         "Fixed mutually exclusive default gear recommendations in Storm Nuker \u0026 642 Shadow Storm (Act 1/1.5/2 Spellsparkler + Joltshooter from Waukeen\u0027s Rest 3-choose-1) and Open Hand Thief Monk (Act 1/1.5 Uninhibited Kushigo Garb + Bracing Band from Thrinn\u0027s 2-choose-1).",
+                         "Build Planner conflict detection and auto-fill now enforce 4 vanilla mutually exclusive / limited-craft rules: Waukeen\u0027s Rest 3-choose-1 (max 1), Grymforge Thrinn boots 2-choose-1 (max 1), Nightsong spear choice (max 1), and Adamantine Forge limit (max 2 for 2 Mithral Ore).",
+                         "Both same-hero and cross-party exclusive violations now highlight in red with one-click non-conflicting swap buttons."
                      ],
-    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.7.3",
-    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.7.3/bg3-save-workbench-v3.7.3-win.zip",
+    "releaseUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/tag/v3.7.4",
+    "zipUrl":  "https://github.com/dev-null-sec/bg3-save-workbench/releases/download/v3.7.4/bg3-save-workbench-v3.7.4-win.zip",
     "history":  [
+                    {
+                        "version":  "3.7.4",
+                        "date":  "2026-12-31",
+                        "title":  "修复智能配装任务互斥装备同时推荐与新增互斥/限量冲突检测",
+                        "titleEn":  "Fixed Mutually Exclusive Build Gear \u0026 Added 4 Exclusive/Craft-Limit Conflict Rules",
+                        "summary":  "修复水电工与散打僧预设中的任务互斥装备撞车，并为智能配装新增 4 组原版互斥/精金限量冲突检测与自动避让。",
+                        "summaryEn":  "Fixed mutually exclusive gear in Storm/Shadow Storm and Monk presets, and added 4 vanilla exclusive/Adamantine conflict \u0026 auto-avoidance rules."
+                    },
                     {
                         "version":  "3.7.3",
                         "date":  "2026-12-30",
@@ -743,18 +751,18 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "size":  1065992,
-                      "sha256":  "ddd76ae7090a3f3901c356f596d20c7416d03906ca72b62beef35aa3f1349ec6"
+                      "size":  1070297,
+                      "sha256":  "d196cb0d8bf6e9f938324b68e02a21035495922c2415fa6c077872f6d0fcf5be"
                   },
                   {
                       "path":  "README.md",
                       "size":  15872,
-                      "sha256":  "f2fc80c19a420c3529f3621494e2f18e612f7e17385398e822b46a237d389b4a"
+                      "sha256":  "f4a40eab4f45d17ea29d9053f69b58e59202dddf624ab0432fba08b1a95e5d5f"
                   },
                   {
                       "path":  "README.en.md",
                       "size":  15574,
-                      "sha256":  "e37272f10fb428b78f7b6c398691b8e693291b7cb43ab62f213302a34d25b946"
+                      "sha256":  "695e39b7e982fff8c5f16258ab6e5736b7691b7b63a1107e1b7fe17a3a4689cb"
                   },
                   {
                       "path":  "启动存档工作台.bat",
@@ -808,13 +816,13 @@
                   },
                   {
                       "path":  "data/builds_db.js",
-                      "size":  432892,
-                      "sha256":  "2a494e2d3f33060528e723a6419c706686e623a15748aa95549de6c85f9f0d78"
+                      "size":  433056,
+                      "sha256":  "691c32584ce78773ba33dcfcd596bfca1dcc9fb6ebd90a3d1eb53b64688562e3"
                   },
                   {
                       "path":  "data/builds_db.json",
-                      "size":  432864,
-                      "sha256":  "b0a52fd01c8fba016da6db8c64f7d967d7a7b8aefe06ee54c8ba8632b7da9348"
+                      "size":  433028,
+                      "sha256":  "d99c9dce0cf3d2733e0cf2ccb2086c5446f7ac95ed9d20126c5bc76d9cb97485"
                   },
                   {
                       "path":  "data/catalog.js",
@@ -843,13 +851,13 @@
                   },
                   {
                       "path":  "data/i18n_en.js",
-                      "size":  937701,
-                      "sha256":  "86bfe381b590fbd5a2ed28cefb3806bd73dc0e9ec6c37fa17f1513e5d189bdfc"
+                      "size":  937904,
+                      "sha256":  "2cafbce77334f88856817aa0f65f7c8832426ab3de71a6ff373344941c642bc3"
                   },
                   {
                       "path":  "data/i18n_en.json",
-                      "size":  937675,
-                      "sha256":  "0ce24ae81404547074fd52c7b1643034d1e100cc2c06f6cb3eea49933bc5b42b"
+                      "size":  937878,
+                      "sha256":  "b3a21709e8495a75365d21a72f43a158538650be8d7cce5b67da087fc47c02ab"
                   },
                   {
                       "path":  "data/item_catalog.json",
@@ -898,8 +906,8 @@
                   },
                   {
                       "path":  "data/workbench_core.js",
-                      "size":  109519,
-                      "sha256":  "daa2666774bc0015b2409dae82c98f712332cb5ca436c2d8fd60f05ff3d3903b"
+                      "size":  113030,
+                      "sha256":  "ad4e6094a44cca43c94d51810cee71febf5800a96cb8abb2d952959e4e3231f2"
                   },
                   {
                       "path":  "vendor/lucide.min.js",

@@ -1965,8 +1965,9 @@ window.__BG3_BUILDS_DB__ = {
             "MAG_Safeguard_Shield"
           ],
           "ranged": [
-            "MAG_ChargedLightning_Longbow",
-            "MAG_OfAwareness_Bow"
+            "MAG_OfAwareness_Bow",
+            "UNI_Bow_SpellslotRecharge",
+            "MAG_ChargedLightning_Longbow"
           ]
         },
         "Act 2": {
@@ -2021,9 +2022,9 @@ window.__BG3_BUILDS_DB__ = {
             "MAG_BG_OfDevotion_Shield"
           ],
           "ranged": [
-            "MAG_ChargedLightning_Longbow",
             "MAG_BG_Darkfire_Shortbow",
-            "MAG_OfAwareness_Bow"
+            "MAG_OfAwareness_Bow",
+            "MAG_ChargedLightning_Longbow"
           ]
         },
         "Act 3": {
@@ -2123,8 +2124,9 @@ window.__BG3_BUILDS_DB__ = {
             "MAG_ChargedLightning_StaticDischarge_Shield"
           ],
           "ranged": [
-            "MAG_ChargedLightning_Longbow",
-            "MAG_OfAwareness_Bow"
+            "MAG_OfAwareness_Bow",
+            "UNI_Bow_SpellslotRecharge",
+            "MAG_ChargedLightning_Longbow"
           ]
         }
       },
@@ -2831,9 +2833,9 @@ window.__BG3_BUILDS_DB__ = {
             "MAG_Mobility_LowHP_Momentum_Ring"
           ],
           "ring2": [
-            "MAG_Shove_ACboost_Ring",
+            "ARM_DrunkGoblinRing",
             "UND_SocietyOfBrilliance_DarkvisionRing",
-            "ARM_DrunkGoblinRing"
+            "MAG_Shove_ACboost_Ring"
           ],
           "mainhand": [],
           "offhand": [],
@@ -2973,9 +2975,9 @@ window.__BG3_BUILDS_DB__ = {
             "MAG_Mobility_LowHP_Momentum_Ring"
           ],
           "ring2": [
-            "MAG_Shove_ACboost_Ring",
+            "ARM_DrunkGoblinRing",
             "UND_SocietyOfBrilliance_DarkvisionRing",
-            "ARM_DrunkGoblinRing"
+            "MAG_Shove_ACboost_Ring"
           ],
           "mainhand": [],
           "offhand": [],
@@ -4597,8 +4599,9 @@ window.__BG3_BUILDS_DB__ = {
             "MAG_Safeguard_Shield"
           ],
           "ranged": [
-            "MAG_ChargedLightning_Longbow",
-            "MAG_OfAwareness_Bow"
+            "MAG_OfAwareness_Bow",
+            "UNI_Bow_SpellslotRecharge",
+            "MAG_ChargedLightning_Longbow"
           ]
         },
         "Act 1.5": {
@@ -4641,8 +4644,9 @@ window.__BG3_BUILDS_DB__ = {
             "MAG_ChargedLightning_StaticDischarge_Shield"
           ],
           "ranged": [
-            "MAG_ChargedLightning_Longbow",
-            "MAG_OfAwareness_Bow"
+            "MAG_OfAwareness_Bow",
+            "UNI_Bow_SpellslotRecharge",
+            "MAG_ChargedLightning_Longbow"
           ]
         },
         "Act 2": {

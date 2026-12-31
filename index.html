@@ -39,18 +39,18 @@
   <script src="vendor/naive-ui.prod.js"></script>
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/pinyin-pro.js"></script>
-  <script src="data/catalog.js?v=3.7.3"></script>
-  <script src="data/guide_checklist.js?v=3.7.3"></script>
-  <script src="data/builds_db.js?v=3.7.3"></script>
-  <script src="data/quest_guides.js?v=3.7.3"></script>
-  <script src="data/achievements.js?v=3.7.3"></script>
-  <script src="data/maps_meta.js?v=3.7.3"></script>
-  <script src="data/story_romance.js?v=3.7.3"></script>
-  <script src="data/i18n_en.js?v=3.7.3"></script>
-  <script src="data/mechanics_db.js?v=3.7.3"></script>
-  <script src="data/workbench_core.js?v=3.7.3"></script>
-  <script src="data/version.js?v=3.7.3"></script>
-  <script src="data/demo_snapshot.js?v=3.7.3"></script>
+  <script src="data/catalog.js?v=3.7.4"></script>
+  <script src="data/guide_checklist.js?v=3.7.4"></script>
+  <script src="data/builds_db.js?v=3.7.4"></script>
+  <script src="data/quest_guides.js?v=3.7.4"></script>
+  <script src="data/achievements.js?v=3.7.4"></script>
+  <script src="data/maps_meta.js?v=3.7.4"></script>
+  <script src="data/story_romance.js?v=3.7.4"></script>
+  <script src="data/i18n_en.js?v=3.7.4"></script>
+  <script src="data/mechanics_db.js?v=3.7.4"></script>
+  <script src="data/workbench_core.js?v=3.7.4"></script>
+  <script src="data/version.js?v=3.7.4"></script>
+  <script src="data/demo_snapshot.js?v=3.7.4"></script>
   <script>
     if (location.protocol === "file:") {
       document.write('<script src="data/snapshot.js"><\/script>');
@@ -65,7 +65,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="vendor/workbench.css?v=3.7.3" />
+  <link rel="stylesheet" href="vendor/workbench.css?v=3.7.4" />
 </head>
 <body translate="no" class="notranslate">
 <div id="app" v-cloak translate="no" class="notranslate"></div>
@@ -2573,15 +2573,21 @@
 
           <!-- Conflict Alert (Only Shown When Conflicts Actually Exist) -->
           <n-alert v-if="loadoutConflicts.length > 0" type="error" size="small" style="margin-top:8px;">
-            <template #header>{{ t('bdConflictBanner', '检测到 {n} 处唯一装备分配冲突（点击右侧替换为顺位替补装）', { n: loadoutConflicts.length }) }}</template>
-            <div v-for="c in loadoutConflicts" :key="c.id" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12px;padding:3px 0;border-top:1px dashed var(--bd-soft);">
-              <div v-html="t('bdConflictLine', ' • <b class=&quot;rarity-{rarity}&quot;>{name}</b> 被同时分配给：<strong>{holders}</strong>', { rarity: c.rarity || 'Common', name: escHtml(LItemName(getCatalogItem(c.id) || c)), holders: escHtml(c.holders.join(' / ')) })"></div>
+            <template #header>{{ t('bdConflictBanner', '检测到 {n} 处装备冲突（唯一装争抢或任务互斥，点击右侧替换为顺位替补装）', { n: loadoutConflicts.length }) }}</template>
+            <div v-for="c in loadoutConflicts" :key="c.key || c.id" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12px;padding:3px 0;border-top:1px dashed var(--bd-soft);">
+              <div v-if="c.isGroupConflict" v-html="t('bdConflictGroupLine', ' • <b>{group}</b>（最多 {max} 件）同时选了：<strong>{holders}</strong>', { group: escHtml(c.groupName), max: c.maxAllowed, holders: escHtml(c.holders.join(' / ')) })"></div>
+              <div v-else v-html="t('bdConflictLine', ' • <b class=&quot;rarity-{rarity}&quot;>{name}</b> 被同时分配给：<strong>{holders}</strong>', { rarity: c.rarity || 'Common', name: escHtml(LItemName(getCatalogItem(c.id) || c)), holders: escHtml(c.holders.join(' / ')) })"></div>
               <button
                 v-if="c.suggestion"
                 class="bd-swap-btn"
                 @click="applyConflictSuggestion(c.suggestion)"
               >
-                {{ t('bdConflictBtn', '保留给【{keep}】｜【{swap}】改用：{alt}', { keep: LMemberName(c.suggestion.keepName), swap: LMemberName(c.suggestion.swapName), alt: c.suggestion.altName }) }}{{ c.suggestion.altOwned ? t('bdConflictKeepOwned', ' (已有)') : '' }}
+                <template v-if="c.isGroupConflict && c.suggestion.keepIdx === c.suggestion.swapIdx">
+                  {{ t('bdConflictBtnSameHero', '保留【{keepItem}】｜{slot}改用：{alt}', { keepItem: c.suggestion.keepItemName, slot: LSlot(c.suggestion.slotLabel || c.suggestion.slotKey), alt: c.suggestion.altName }) }}{{ c.suggestion.altOwned ? t('bdConflictKeepOwned', ' (已有)') : '' }}
+                </template>
+                <template v-else>
+                  {{ t('bdConflictBtn', '保留给【{keep}】｜【{swap}】改用：{alt}', { keep: LMemberName(c.suggestion.keepName), swap: LMemberName(c.suggestion.swapName), alt: c.suggestion.altName }) }}{{ c.suggestion.altOwned ? t('bdConflictKeepOwned', ' (已有)') : '' }}
+                </template>
               </button>
             </div>
           </n-alert>
@@ -6436,7 +6442,7 @@
     if (DEFAULT_MEMBER_EN[str]) return DEFAULT_MEMBER_EN[str];
     return LOwner(str);
   }
-  const APP_FALLBACK_VERSION = "3.7.3";
+  const APP_FALLBACK_VERSION = "3.7.4";
   const ALL_12_CLASSES = ["野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧", "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师"];
   const LOADOUT_STAGE_LIST = ["Act 1", "Act 1.5", "Act 2", "Act 3"];
   const HAND_CROSSBOW_IDS = new Set([
@@ -6608,7 +6614,7 @@
   }
 
   const ICON_PX = 46;
-  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.7.3" };
+  const SPRITE_META = window.__BG3_SPRITE_META__ || { cols: 24, rows: 18, cell: 64, src: "data/items_sprite.jpg?v=3.7.4" };
   function getIconStyleGlobal(it, sizePx = ICON_PX) {
     if (!it || !Array.isArray(it.spr) || it.spr.length < 2) return null;
     const cols = SPRITE_META.cols || 24;
@@ -6617,7 +6623,7 @@
     const r = it.spr[1] || 0;
     const px = sizePx || ICON_PX;
     return {
-      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.7.3'}")`,
+      backgroundImage: `url("${SPRITE_META.src || 'data/items_sprite.jpg?v=3.7.4'}")`,
       backgroundSize: `${cols * px}px ${rows * px}px`,
       backgroundPosition: `${-c * px}px ${-r * px}px`
     };
@@ -13036,10 +13042,13 @@
             if (!(pm && pm.isNonUnique)) usedIds.add(oid);
           });
         });
-        // Prefer an unused alternative that is already owned, then first unused alternative
+        // Prefer an unused, non-exclusive alternative that is already owned, then first unused alternative
+        const violatesExcl = typeof _WC.wouldViolateExclusiveGroup === "function"
+          ? _WC.wouldViolateExclusiveGroup
+          : () => false;
         let firstUnused = null;
         for (const cid of candidates) {
-          if (!cid || cid === excludeItemId || usedIds.has(cid)) continue;
+          if (!cid || cid === excludeItemId || usedIds.has(cid) || violatesExcl(cid, usedIds)) continue;
           const it = plannerById.value.get(cid);
           if (!it) continue;
           const owned = !!(it._own.owned || it._manualDone);
@@ -13052,6 +13061,7 @@
       const loadoutConflicts = computed(() => {
         const _lang = lang.value;
         const out = [];
+        const coreWord = t("ldCoreTag", "核心");
         loadoutUsageMap.value.forEach((entries, id) => {
           if (entries.length > 1) {
             const item = plannerById.value.get(id) || {};
@@ -13069,6 +13079,7 @@
                   swapIdx: cand.mIdx,
                   swapName: cand.name,
                   slotKey: cand.sKey,
+                  slotLabel: cand.slotLabel,
                   altId: alt.id,
                   altZh: alt.zh,
                   altName: alt.name || alt.zh,
@@ -13088,15 +13099,17 @@
                 swapIdx: cand.mIdx,
                 swapName: cand.name,
                 slotKey: cand.sKey,
+                slotLabel: cand.slotLabel,
                 altId: "",
                 altZh: skipLbl,
                 altName: skipLbl,
                 altOwned: false
               };
             }
-            const coreWord = t("ldCoreTag", "核心");
             out.push({
+              key: "uniq:" + id,
               id,
+              isGroupConflict: false,
               zh: item.zh || id,
               en: item.en || "",
               rarity: item.rarity || "Common",
@@ -13105,10 +13118,86 @@
             });
           }
         });
+
+        // Also detect mutually exclusive quest-reward / limited-craft group conflicts (e.g., Waukeen 3-choose-1, Thrinn 2-choose-1, Adamantine max 2)
+        const findExclViolations = typeof _WC.findExclusiveGroupViolations === "function"
+          ? _WC.findExclusiveGroupViolations
+          : () => [];
+        findExclViolations(loadoutUsageMap.value).forEach(v => {
+          const grp = v.group;
+          const entries = v.entries || [];
+          const sorted = entries.slice().sort((a, b) => (b.isCoreSlot ? 1 : 0) - (a.isCoreSlot ? 1 : 0) || a.mIdx - b.mIdx);
+          let suggestion = null;
+          for (let i = sorted.length - 1; i >= 0; i--) {
+            const cand = sorted[i];
+            const alt = findBestAltForMemberSlot(cand.mIdx, cand.sKey, cand.itemId);
+            if (alt) {
+              const keeper = sorted[i === 0 ? 1 : 0];
+              const keepIt = plannerById.value.get(keeper.itemId) || { id: keeper.itemId, zh: keeper.itemId };
+              suggestion = {
+                keepIdx: keeper.mIdx,
+                keepName: keeper.name,
+                keepItemName: LItemName(keepIt),
+                swapIdx: cand.mIdx,
+                swapName: cand.name,
+                slotKey: cand.sKey,
+                slotLabel: cand.slotLabel,
+                altId: alt.id,
+                altZh: alt.zh,
+                altName: alt.name || alt.zh,
+                altOwned: alt.owned
+              };
+              break;
+            }
+          }
+          if (!suggestion && sorted.length > 1) {
+            const cand = sorted[sorted.length - 1];
+            const keeper = sorted[0];
+            const keepIt = plannerById.value.get(keeper.itemId) || { id: keeper.itemId, zh: keeper.itemId };
+            const skipLbl = t("bdPickerAltSkipName", "暂空 (下幕再补)");
+            suggestion = {
+              keepIdx: keeper.mIdx,
+              keepName: keeper.name,
+              keepItemName: LItemName(keepIt),
+              swapIdx: cand.mIdx,
+              swapName: cand.name,
+              slotKey: cand.sKey,
+              slotLabel: cand.slotLabel,
+              altId: "",
+              altZh: skipLbl,
+              altName: skipLbl,
+              altOwned: false
+            };
+          }
+          out.push({
+            key: "excl:" + grp.id,
+            id: "excl:" + grp.id,
+            isGroupConflict: true,
+            groupId: grp.id,
+            groupName: _lang === "en" ? (grp.labelEn || grp.labelZh) : grp.labelZh,
+            maxAllowed: grp.max,
+            itemIds: v.itemIds,
+            holders: entries.map(e => {
+              const it = plannerById.value.get(e.itemId) || { id: e.itemId, zh: e.itemId };
+              return `${LItemName(it)} (${LMemberName(e.name)}·${LSlot(e.slotLabel)}${e.isCoreSlot ? "·" + coreWord : ""})`;
+            }),
+            suggestion
+          });
+        });
         return out;
       });
 
-      const loadoutConflictIds = computed(() => new Set(loadoutConflicts.value.map(c => c.id)));
+      const loadoutConflictIds = computed(() => {
+        const s = new Set();
+        loadoutConflicts.value.forEach(c => {
+          if (c.isGroupConflict && Array.isArray(c.itemIds)) {
+            c.itemIds.forEach(id => s.add(id));
+          } else if (c.id) {
+            s.add(c.id);
+          }
+        });
+        return s;
+      });
 
       function isMemberCardVisible(m, mIdx) {
         if (bdShowEmptyBenchSlots.value) return true;
@@ -13586,24 +13675,21 @@
         if (!b || !m) return;
         const stg = (b.stages && (b.stages[stage] || b.stages["Act 3"])) || {};
         const nextSlots = {};
+        const usedTracker = avoidSet || new Set();
+        const violatesExcl = typeof _WC.wouldViolateExclusiveGroup === "function"
+          ? _WC.wouldViolateExclusiveGroup
+          : () => false;
         LOADOUT_SLOTS.forEach(sl => {
           if (sl.key === "off" && nextSlots.main && isTwoHandedItem(nextSlots.main)) return;
           if (sl.key === "rangedOff" && (!nextSlots.ranged || !isHandCrossbow(nextSlots.ranged))) return;
           const bKey = BUILD_SLOT_MAP[sl.key];
           const cands = toArr(stg[bKey]);
           if (cands.length === 0) return;
-          let picked = null;
-          if (avoidSet) {
-            picked = cands.find(id => plannerById.value.has(id) && !avoidSet.has(id)) || null;
-          } else {
-            picked = cands.find(id => plannerById.value.has(id)) || null;
-          }
+          const picked = cands.find(id => plannerById.value.has(id) && !usedTracker.has(id) && !violatesExcl(id, usedTracker)) || null;
           if (picked) {
             nextSlots[sl.key] = picked;
-            if (avoidSet) {
-              const pm = plannerById.value.get(picked);
-              if (!(pm && pm.isNonUnique)) avoidSet.add(picked);
-            }
+            const pm = plannerById.value.get(picked);
+            if (!(pm && pm.isNonUnique)) usedTracker.add(picked);
           }
         });
         m.slots = sanitizeSlotsMap(nextSlots);
@@ -15510,7 +15596,7 @@
             const img = new Image();
             img.onload = () => resolve(img);
             img.onerror = () => { _spriteImgPromise = null; resolve(null); };
-            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.7.3";
+            img.src = SPRITE_META.src || "data/items_sprite.jpg?v=3.7.4";
           });
         }
         return _spriteImgPromise;

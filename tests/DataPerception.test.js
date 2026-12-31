@@ -210,6 +210,27 @@ test("Cross-file item ID references in builds_db, quest_guides, and guide_checkl
   assert.deepStrictEqual(missing, [], `Broken item references: ${missing.slice(0, 10).join(", ")}`);
 });
 
+test("No single build or team preset assigns mutually exclusive / over-limit craft items simultaneously", () => {
+  const core = require("../data/workbench_core.js");
+  assert.ok(Array.isArray(core.EXCLUSIVE_GEAR_GROUPS) && core.EXCLUSIVE_GEAR_GROUPS.length >= 4, "Missing EXCLUSIVE_GEAR_GROUPS in workbench_core.js");
+  const issues = [];
+  for (const b of buildsDb.builds || []) {
+    for (const [stageName, slots] of Object.entries(b.stages || {})) {
+      const usage = new Map();
+      for (const [slotName, idList] of Object.entries(slots || {})) {
+        const topId = Array.isArray(idList) && idList[0];
+        if (!topId) continue;
+        if (!usage.has(topId)) usage.set(topId, []);
+        usage.get(topId).push({ mIdx: 0, name: b.id, sKey: slotName });
+      }
+      for (const v of core.findExclusiveGroupViolations(usage)) {
+        issues.push(`build:${b.id}@${stageName}:${v.group.id}=${v.itemIds.join("+")}`);
+      }
+    }
+  }
+  assert.deepStrictEqual(issues, [], `Single-build exclusive gear conflicts detected: ${issues.join("; ")}`);
+});
+
 test("Every version.json manifest file passes server.ps1 Test-AllowedUpdateRelPath", () => {
   assert.ok(serverPs1.includes("function Test-AllowedUpdateRelPath"), "Missing Test-AllowedUpdateRelPath in server.ps1");
   const isAllowed = (rel) => {

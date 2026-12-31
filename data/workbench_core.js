@@ -2131,9 +2131,113 @@
     return `请帮我为下面这个《博德之门3》Mod 生成一份符合 BG3 Save Companion 规范（schemaVersion: 1）的社区资料包 JSON：\n- Mod 名称：${name}\n- Mod UUID：${uuid}${ver64 ? `\n- version64："${ver64}"（必须保持精确十进制字符串，不要转成数字）` : ""}\n\n要求：\n1. 所有装备属性、规则、职业改动和获取方式必须基于我提供的本地 .pak 解包文本或官方说明核实，绝不脑补编造。\n2. 顶层必须包含 schemaVersion (1)、revision (1)、mod ({ uuid, name, ${ver64 ? "version64, " : ""}version, author, description, source })，以及至少一项 catalog[] / rules[] / builds[] / xp.thresholds。\n3. catalog[] 每件装备需含 id（实际 Stats ID）、zh、en、slot（使用标准槽位名：近战武器/远程武器/头盔/饰环/护甲/服装/手套/鞋子/披风/戒指/项链/盾牌/乐器/特殊/永久道具）、act（序章/第一幕/第1.5幕/第二幕/第三幕）、rarity、effect、source。\n4. rules[] 使用 status/passive/spell/feat/class/resource/mechanic/quest/bonus/note；若对应存档里的状态 ID，把 id 或 matchStatus 填为精确状态 ID 以便自动核对角色是否已触发。\n5. 直接输出完整、合法的 UTF-8 JSON，方便我直接导入工作台「社区资料包」。`;
   }
 
+  // Canonical BG3 vanilla mutually exclusive reward / limited-craft equipment groups.
+  // Each group specifies the maximum distinct items from `ids` obtainable in one vanilla playthrough.
+  const EXCLUSIVE_GEAR_GROUPS = [
+    {
+      id: "waukeen_florrick_3to1",
+      max: 1,
+      labelZh: "渥金休眠地救顾问三选一",
+      labelEn: "Waukeen's Rest 3-Choose-1 Reward",
+      ids: [
+        "MAG_ChargedLightning_Quarterstaff",
+        "MAG_ChargedLightning_Longbow",
+        "MAG_ChargedLightning_Trident"
+      ]
+    },
+    {
+      id: "grymforge_thrin_2to1",
+      max: 1,
+      labelZh: "复仇之炉归还速度之靴二选一",
+      labelEn: "Grymforge Thrinn Boots 2-Choose-1",
+      ids: [
+        "MAG_Monk_Magic_Armor",
+        "MAG_Shove_ACboost_Ring"
+      ]
+    },
+    {
+      id: "nightsong_spear_2to1",
+      max: 1,
+      labelZh: "暗夜之歌路线互斥（杀/救艾琳）",
+      labelEn: "Nightsong Route Exclusive (Kill vs Spare)",
+      ids: [
+        "MAG_SHA_SharBlessing_Spear",
+        "MAG_SHA_SeluneBlessing_Spear"
+      ]
+    },
+    {
+      id: "grymforge_adamantine_2max",
+      max: 2,
+      labelZh: "复仇之炉精金锻造（全周目仅 2 块秘银矿）",
+      labelEn: "Adamantine Forge Limit (Only 2 Mithral Ore)",
+      ids: [
+        "MAG_MeleeDebuff_AttackDebuff2_OnDamage_SplintMail",
+        "MAG_MeleeDebuff_AttackDebuff1_OnDamage_Shield",
+        "MAG_MeleeDebuff_AttackDebuff1_OnDamage_ScaleMail",
+        "MAG_MeleeDebuff_AttackDebuff1_OnDamage_Scimitar",
+        "MAG_MeleeDebuff_AttackDebuff1_OnDamage_Mace",
+        "MAG_MeleeDebuff_AttackDebuff12versatile_OnDamage_Longsword"
+      ]
+    }
+  ];
+
+  const EXCLUSIVE_GROUP_BY_ITEM = new Map();
+  for (const grp of EXCLUSIVE_GEAR_GROUPS) {
+    for (const id of grp.ids) {
+      if (!EXCLUSIVE_GROUP_BY_ITEM.has(id)) EXCLUSIVE_GROUP_BY_ITEM.set(id, []);
+      EXCLUSIVE_GROUP_BY_ITEM.get(id).push(grp);
+    }
+  }
+
+  function wouldViolateExclusiveGroup(candidateId, usedIds) {
+    if (!candidateId || !usedIds) return false;
+    const groups = EXCLUSIVE_GROUP_BY_ITEM.get(candidateId);
+    if (!groups || groups.length === 0) return false;
+    const idSet = usedIds instanceof Set ? usedIds : new Set(Array.isArray(usedIds) ? usedIds : []);
+    for (const grp of groups) {
+      let count = 0;
+      for (const gid of grp.ids) {
+        if (gid !== candidateId && idSet.has(gid)) count++;
+      }
+      if (count >= grp.max) return true;
+    }
+    return false;
+  }
+
+  function findExclusiveGroupViolations(usageMap) {
+    const violations = [];
+    if (!usageMap || typeof usageMap.get !== "function") return violations;
+    for (const grp of EXCLUSIVE_GEAR_GROUPS) {
+      const matchedItems = [];
+      const allEntries = [];
+      for (const gid of grp.ids) {
+        const list = usageMap.get(gid);
+        if (Array.isArray(list) && list.length > 0) {
+          matchedItems.push(gid);
+          for (const e of list) {
+            allEntries.push({ ...e, itemId: gid });
+          }
+        }
+      }
+      // Trigger only when distinct mutually-exclusive items exceed group.max
+      // (duplicate assignments of the exact same item ID are already handled by unique-item conflict detection)
+      if (matchedItems.length > grp.max) {
+        violations.push({
+          group: grp,
+          itemIds: matchedItems,
+          entries: allEntries
+        });
+      }
+    }
+    return violations;
+  }
+
   const api = {
     BD_STAT_KEYS,
     GEAR_STAT_EFFECTS,
+    EXCLUSIVE_GEAR_GROUPS,
+    wouldViolateExclusiveGroup,
+    findExclusiveGroupViolations,
     parseStatStringToMap,
     parseElixirStatEffect,
     formatStatMap,
